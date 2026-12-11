@@ -1,0 +1,32 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/model-rosters/005-gpt-6-1-terra-roster",
+  "description": "The Codex model catalog lists `gpt-6.1-terra` (GPT-6.1 Terra), the newest Terra model, but none of the three openai-capable CLI skills names it",
+  "keywords": [
+    "codex",
+    "model",
+    "catalog",
+    "lists",
+    "gpt-6",
+    "1-terra",
+    "terra",
+    "newest",
+    "none",
+    "three",
+    "openai-capable",
+    "cli",
+    "skills",
+    "names"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.087Z",
+  "specId": "005",
+  "folderSlug": "gpt-6-1-terra-roster",
+  "parentChain": [
+    "system-cli-orchestration",
+    "model-rosters"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "27-10-26_07-59__added-gpt-6-1-terra-to-cli-codex-cli-opencode-and.md"
+  ]
+}

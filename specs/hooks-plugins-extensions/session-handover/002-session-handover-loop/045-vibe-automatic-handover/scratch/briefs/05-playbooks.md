@@ -36,7 +36,7 @@ manual tier applies: the wrapper prints the claim command. Code: `.skilled/hooks
 test `node --test .skilled/hooks/session-handover/tests/vibe-adapters.test.cjs`.
 
 ACTION
-1. Create `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/relaunch-automatic-tier-conversation.md`
+1. Create `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/relaunch-automatic-tier-conversation.md`
    as scenario `VIB-HK-027`, "The automatic relaunch tier nudges, ends and relaunches a Vibe session".
    Copy the structure of `relaunch-manual-tier-conversation.md` in the same folder exactly. Its
    preflight turn probes that `.skilled/hooks/session-handover/vibe/handover-parts.mjs` exists, then
@@ -65,5 +65,5 @@ Rules: plain sentences, no em dashes, no semicolons. Never name a spec folder, p
 in new text. Do not touch any other file.
 
 FORMAT
-Run `python3 .skilled/skills/sk-doc/scripts/validate_document.py <file>` on each new file, then `rg -c "VIB-HK-027" .skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md`.
+Run `python3 .skilled/skills/sk-doc/scripts/validate_document.py <file>` on each new file, then `rg -c "VIB-HK-027" .skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md`.
 End your reply with those outputs and the list of files you changed.

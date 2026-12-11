@@ -31,4 +31,4 @@
 .devin/hooks/task-dispatch-guard.cjs	../../.opencode/hooks/task-dispatch/devin/task-dispatch-guard.cjs	yes	no	.opencode/hooks/task-dispatch/devin/task-dispatch-guard.cjs
 .devin/hooks/user-prompt-submit.js	../../.opencode/skills/system-spec-kit/runtime/dist/hooks/devin/user-prompt-submit.js	yes	no	.opencode/skills/system-spec-kit/runtime/dist/hooks/devin/user-prompt-submit.js
 .devin/hooks/worktree-guard.sh	../../.opencode/bin/worktree-guard.sh	yes	no	.opencode/bin/worktree-guard.sh
-.devin/manual-testing-playbook	../.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook	yes	no	.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook
+.devin/manual-testing-playbook	../.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook	yes	no	.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook

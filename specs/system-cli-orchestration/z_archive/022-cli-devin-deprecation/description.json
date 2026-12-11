@@ -1,0 +1,28 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/022-cli-devin-deprecation",
+  "description": "The `.opencode/skills/cli-devin` skill (and the broader Devin surface — the cli-devin executor plus the Devin IDE-runtime hooks) is being retired",
+  "keywords": [
+    "opencode",
+    "skills",
+    "cli-devin",
+    "skill",
+    "broader",
+    "devin",
+    "surface",
+    "executor",
+    "plus",
+    "ide-runtime",
+    "hooks",
+    "retired"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.389Z",
+  "specId": "022",
+  "folderSlug": "cli-devin-deprecation",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

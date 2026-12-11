@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/021-cli-gemini-deprecation/001-runtime-surface-and-skill-deletion",
+  "spec_folder": "system-cli-orchestration/z_archive/021-cli-gemini-deprecation/001-runtime-surface-and-skill-deletion",
+  "parent_id": "system-cli-orchestration/z_archive/021-cli-gemini-deprecation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "gemini deprecation",
+      "project .gemini",
+      "runtime surface cleanup",
+      "gemini deprecation plan",
+      "project .gemini cleanup",
+      "gemini deprecation tasks",
+      "gemini deprecation decision",
+      "gemini deprecation implementation",
+      "resource map",
+      "path catalog",
+      "files touched",
+      "gemini deprecation resource map"
+    ],
+    "key_topics": [
+      "gemini",
+      "deprecation",
+      "project",
+      "runtime",
+      "surface",
+      "cleanup",
+      "plan",
+      "tasks",
+      "decision",
+      "implementation",
+      "resource",
+      "map"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "resource-map.md",
+      "AGENTS.md",
+      "README.md",
+      ".claude/mcp.json",
+      ".codex/config.toml",
+      ".devin/config.json",
+      ".opencode/agents/README.txt",
+      ".opencode/agents/deep-review.md",
+      ".opencode/agents/orchestrate.md",
+      ".opencode/agents/prompt-improver.md",
+      ".opencode/commands/create/README.txt",
+      ".opencode/commands/create/agent.md",
+      ".opencode/commands/create/sk-skill.md",
+      ".opencode/commands/doctor/_routes.yaml",
+      ".opencode/commands/doctor/mcp.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "resource-map.md",
+        "kind": "doc",
+        "path": "resource-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "AGENTS.md",
+        "kind": "doc",
+        "path": "AGENTS.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "README.md",
+        "source": "derived"
+      },
+      {
+        "name": "mcp.json",
+        "kind": "config",
+        "path": ".claude/mcp.json",
+        "source": "derived"
+      },
+      {
+        "name": "config.toml",
+        "kind": "file",
+        "path": ".codex/config.toml",
+        "source": "derived"
+      },
+      {
+        "name": "config.json",
+        "kind": "config",
+        "path": ".devin/config.json",
+        "source": "derived"
+      },
+      {
+        "name": "README.txt",
+        "kind": "file",
+        "path": ".opencode/agents/README.txt",
+        "source": "derived"
+      },
+      {
+        "name": "deep-review.md",
+        "kind": "doc",
+        "path": ".opencode/agents/deep-review.md",
+        "source": "derived"
+      },
+      {
+        "name": "orchestrate.md",
+        "kind": "doc",
+        "path": ".opencode/agents/orchestrate.md",
+        "source": "derived"
+      },
+      {
+        "name": "prompt-improver.md",
+        "kind": "doc",
+        "path": ".opencode/agents/prompt-improver.md",
+        "source": "derived"
+      },
+      {
+        "name": "agent.md",
+        "kind": "doc",
+        "path": ".opencode/commands/create/agent.md",
+        "source": "derived"
+      },
+      {
+        "name": "sk-skill.md",
+        "kind": "doc",
+        "path": ".opencode/commands/create/sk-skill.md",
+        "source": "derived"
+      },
+      {
+        "name": "_routes.yaml",
+        "kind": "config",
+        "path": ".opencode/commands/doctor/_routes.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "mcp.md",
+        "kind": "doc",
+        "path": ".opencode/commands/doctor/mcp.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Remove",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The checked-in project `.gemini/` directory is still treated as an active runtime surface by docs, command scaffolds, tests, runtime capability manifests, and MCP setup guidance",
+    "created_at": "2026-06-05T06:49:52Z",
+    "last_save_at": "2026-12-11T15:09:10.369Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "resource-map.md"
+    ],
+    "source_fingerprint": "sha256:7fd7158bd032cb55fa91244954246b6c08d801518312e24e13ffc52a43585726",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "26736b84b31693a1a843d6a8a1f93b037137f709abba8441a2e6311cd885f540",
+      "plan.md": "1e61ff8f1338f7becda6edf98d6bb71553712583236fb57bc5516f04d361f7dc",
+      "tasks.md": "7b88627b6568052f77ff993d65397e9c2f50d5fd843b139d5b6dc7410d491799",
+      "decision-record.md": "948fd645d76ddc9d8072449e43954106bc393d69574b6457b75a257e5510c0fc",
+      "implementation-summary.md": "b7e5117941d5879ebadd41d2a9b31f82957e302aa1e24ea9a0c027643ccdd243",
+      "resource-map.md": "4d7415ea5d80f69b5dfcd026269e7e64ccae1aa4312fd630f80d0d4e1b5fe3e3"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

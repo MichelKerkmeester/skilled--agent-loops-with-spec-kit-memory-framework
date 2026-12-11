@@ -15,7 +15,7 @@ targets: 42 (system-skill-advisor sections), already done: 0
 2026-09-30T12:59:59Z	.skilled/skills/system-skill-advisor/runtime/lib/prompt-policy.ts	KEPT	sections
 2026-09-30T13:00:52Z	.skilled/skills/system-skill-advisor/runtime/lib/scorer/ablation.ts	KEPT	sections
 2026-09-30T13:02:30Z	.skilled/skills/system-skill-advisor/runtime/lib/scorer/aliases.ts	KEPT	sections
-2026-09-30T13:06:31Z	.skilled/skills/system-skill-advisor/runtime/lib/scorer/beta-reliability.ts	PROVIDER	{"timestamp":"2026-09-30T13:02:32.856Z","runtime":"pi","status":"ok","freshness":"live","durationMs":652,"cacheHit":false,"skillLabel":"cli-external-orchestration","emittedBytes":307,"directivesSuppressed":false}
+2026-09-30T13:06:31Z	.skilled/skills/system-skill-advisor/runtime/lib/scorer/beta-reliability.ts	PROVIDER	{"timestamp":"2026-09-30T13:02:32.856Z","runtime":"pi","status":"ok","freshness":"live","durationMs":652,"cacheHit":false,"skillLabel":"system-cli-orchestration","emittedBytes":307,"directivesSuppressed":false}
 2026-09-30T13:07:09Z	.skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts	KEPT	sections
 2026-09-30T13:07:47Z	.skilled/skills/system-skill-advisor/runtime/lib/scorer/feedback-calibration.ts	KEPT	sections
 2026-09-30T13:09:06Z	.skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts	KEPT	sections

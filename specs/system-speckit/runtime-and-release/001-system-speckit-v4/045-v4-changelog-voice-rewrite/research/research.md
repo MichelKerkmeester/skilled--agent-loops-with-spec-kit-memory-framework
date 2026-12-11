@@ -93,7 +93,7 @@ The duplication table (F-015) distinguishes three legitimate duplicate roles —
 
 | # | Claim | Status at the pinned blob | Class |
 |---|---|---|---|
-| F-003 | "266 commits landed after the last edit (`1d43dbd38b`); none are recorded" | 278 measured; the framing is false (jev/orca are recorded) | Stale + false framing |
+| F-003 | "266 commits landed after the last edit (`1d43dbd38b`); none are recorded" | 278 measured; the framing is false (orca is recorded) | Stale + false framing |
 | F-004/F-022/F-032 | "Every `.opencode/*` path in this document still resolves, as a symlink alias" | `.opencode/bin/`, `.opencode/hooks/` and `.opencode/specs` as a symlink are dead/absent; the sentence is already false | Correctness |
 | F-005 | The rewrite targeted a README snapshot | Five README voice commits landed after `7076dba64b`; the voice baseline moved | Stale baseline (now pinned, F-026) |
 | F-009 | `Using "Six CLI-orchestrator skills"` (L730) | Contradicts L274/L310/L314 and the named seven-name roster | Internal contradiction |

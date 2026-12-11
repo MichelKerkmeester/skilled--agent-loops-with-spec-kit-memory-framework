@@ -324,7 +324,7 @@ Written for the executing swarm. Follow each rule as written. Where a rule and y
 
 ### Pre-Task Checklist
 - [ ] Read this phase's `spec.md`, this plan and `tasks.md` before the first dispatch
-- [ ] Read `.skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md` NEVER rules 1 and 5, which forbid an external CLI dispatch from inside OpenCode, then use the Task tool dispatch below
+- [ ] Read `.skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md` NEVER rules 1 and 5, which forbid an external CLI dispatch from inside OpenCode, then use the Task tool dispatch below
 - [ ] Confirm the working directory is the build worktree recorded in `../goal.md` section 4, never the main checkout
 - [ ] Confirm `rg -c 'deepseek-v4.1-flash-1017' opencode.json` prints a number above 0
 - [ ] Save every brief to `scratch/briefs/<task-id>.txt` before dispatching it

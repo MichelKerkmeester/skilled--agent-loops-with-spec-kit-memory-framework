@@ -1,6 +1,6 @@
 ---
 title: "Implementation Tasks: Migrate manual.* into Typed Edges (Gated)"
-description: "Tasks for migrating graph-metadata.manual.* into edges.*, reconciling the cli-external-orchestration drift, adding an unknown-key lint, and verifying against the 006 routing-accuracy gate."
+description: "Tasks for migrating graph-metadata.manual.* into edges.*, reconciling the system-cli-orchestration drift, adding an unknown-key lint, and verifying against the 006 routing-accuracy gate."
 trigger_phrases:
   - "manual to edges migration tasks"
 importance_tier: "important"
@@ -54,9 +54,9 @@ _memory:
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [x] T-06 manual.depends_on migrated [evidence: cli-external-orchestration gained depends_on system-spec-kit(0.7); other depends_on targets already carried; symmetric prerequisite_for added on system-spec-kit per the compiler's symmetry rule]
-- [x] T-07 manual.related_to migrated with skip rule honored [evidence: 13 edges added then symmetry-balanced; already-carried targets skipped; two non-root targets remapped to owning hubs (cli-opencode→cli-external-orchestration, mcp-chrome-devtools→mcp-tooling); three siblings dropped-with-justification (relationship already carried by the reverse enhances edge — symmetrizing would introduce duplicate pairs): sk-git→system-spec-kit, sk-code→mcp-tooling, system-deep-loop→system-skill-advisor]
-- [x] T-08 Live drift reconciled [evidence: cli-external-orchestration edges.depends_on now carries system-spec-kit; bilateral counterpart present]
+- [x] T-06 manual.depends_on migrated [evidence: system-cli-orchestration gained depends_on system-spec-kit(0.7); other depends_on targets already carried; symmetric prerequisite_for added on system-spec-kit per the compiler's symmetry rule]
+- [x] T-07 manual.related_to migrated with skip rule honored [evidence: 13 edges added then symmetry-balanced; already-carried targets skipped; two non-root targets remapped to owning hubs (cli-opencode→system-cli-orchestration, mcp-chrome-devtools→mcp-tooling); three siblings dropped-with-justification (relationship already carried by the reverse enhances edge — symmetrizing would introduce duplicate pairs): sk-git→system-spec-kit, sk-code→mcp-tooling, system-deep-loop→system-skill-advisor]
+- [x] T-08 Live drift reconciled [evidence: system-cli-orchestration edges.depends_on now carries system-spec-kit; bilateral counterpart present]
 - [x] T-09 manual removed from all 10 [evidence: fleet grep — zero carriers]
 - [x] T-10 Unknown-key lint added — CI-gate half [evidence: GRAPH_METADATA_UNKNOWN_KEY in ci-skill-root-metadata.cjs with the T-05 allowlist, malformed-JSON-as-violation, class-independent; the skill-graph-db.ts runtime half deliberately deferred — a fail-closed parse on the live daemon's scan path is an unguarded blast, recorded in the spec amendment]
 - [ ] T-11 Rebuild skill-graph.sqlite — **DEFERRED to phase 012** (the live daemon owns the DB; 012's charter is exactly the daemon-reindex proof). The no-sqlite regime — which reads the filesystem projection and therefore already sees the migrated edges — was corpus-verified instead [documented]
@@ -80,7 +80,7 @@ _memory:
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-All 10 roots' `manual.*` content migrated into `edges.*` or explicitly justified as dropped; `manual` removed fleet-wide; `cli-external-orchestration` drift closed; unknown-key lint added and verified against both a reintroduction fixture and the 4 legitimate-extra-key roots; no duplicate edges; post-migration routing-accuracy run shows no unapproved regression; `lib/cross-skill-edges/` untouched; `validate.sh --strict` clean.
+All 10 roots' `manual.*` content migrated into `edges.*` or explicitly justified as dropped; `manual` removed fleet-wide; `system-cli-orchestration` drift closed; unknown-key lint added and verified against both a reintroduction fixture and the 4 legitimate-extra-key roots; no duplicate edges; post-migration routing-accuracy run shows no unapproved regression; `lib/cross-skill-edges/` untouched; `validate.sh --strict` clean.
 <!-- /ANCHOR:completion -->
 
 ---

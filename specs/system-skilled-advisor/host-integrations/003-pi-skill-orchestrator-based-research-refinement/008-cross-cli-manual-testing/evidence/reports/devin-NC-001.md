@@ -1,9 +1,9 @@
 <!-- dispatch: devin NC-001; ledger: 2026-09-26T18:38:24Z 2026-09-26T18:39:12Z 0 48 -->
 
-Scenario read. STEP 0: the Advisor line in my context is `Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.` Now running the scenario command.Verifying the prompt-safety signal — searching the captured JSON for the raw prompt literal and checking for `warnings`/`abstainReasons`.All signals verified. Result report:
+Scenario read. STEP 0: the Advisor line in my context is `Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.` Now running the scenario command.Verifying the prompt-safety signal — searching the captured JSON for the raw prompt literal and checking for `warnings`/`abstainReasons`.All signals verified. Result report:
 
 RESULT: PASS | scenario=NC-001 | runtime=devin-cli
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `mkdir -p /tmp/skill-advisor-playbook` + `node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "save this conversation context to memory" --options '{"topK":1,"includeAttribution":true,"includeAbstainReasons":true}' --format json` | 0 | `status:"ok"`; `workspaceRoot` = `/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public`; `effectiveThresholds` = `{confidenceThreshold:0.8, uncertaintyThreshold:0.35, confidenceOnly:false}`; `freshness:"live"`; `trustState.state:"live"` | Envelope `ok`; workspaceRoot is repo root; thresholds exactly `{0.8, 0.35, false}`; freshness `live` or `stale` | yes |

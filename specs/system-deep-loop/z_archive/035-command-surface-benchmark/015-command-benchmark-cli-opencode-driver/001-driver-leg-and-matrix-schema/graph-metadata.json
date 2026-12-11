@@ -45,7 +45,7 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md"
+      ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md"
     ],
     "entities": [
       {
@@ -75,7 +75,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md",
         "source": "derived"
       },
       {
@@ -183,7 +183,7 @@
     ],
     "causal_summary": "The command-surface behavior matrix",
     "created_at": "2026-07-22T06:16:26.969Z",
-    "last_save_at": "2026-10-07T18:15:30.150Z",
+    "last_save_at": "2026-12-11T15:09:17.551Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -192,10 +192,10 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:58645f50c78f0fd038d1b890b92de02c6bec07d5c6433f16d398459b11c161e0",
+    "source_fingerprint": "sha256:6cd895364385da5785fc7b2f9e184c8378c8ea80e329925d234267ef5782d19c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "81be05cd9af10d00867b09c61f22192d242307160d4223e8536283f553bf0c5c",
+      "spec.md": "eb188df974a42576c71b43338a2f8ceb014612e36f39060f65cd37b96c4cc4d8",
       "plan.md": "9552778695948873e894ec104d574a8c90a3dfd724f7aae56eb8c16e2c98637e",
       "tasks.md": "c00e239191ca5e0deeadfc06dcf51ad33dc3ad6a8b472196471f6cf8cf71f70a",
       "implementation-summary.md": "079ed0ac33b57de3d079e434f398382ca307cc0feb2c493f356cccd9a4a72879"

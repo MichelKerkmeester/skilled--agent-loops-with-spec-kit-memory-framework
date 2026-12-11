@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase [sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/003-cli-cursor/spec]"
-description: "Rewrite the cli-cursor skill README at cli-external-orchestration/cli-cursor/README.md purpose-first on the refined README template from phase 001, using the mcp-obsidian README as the exemplar, with a version bump, a changelog entry and validation."
+description: "Rewrite the cli-cursor skill README at system-cli-orchestration/cli-cursor/README.md purpose-first on the refined README template from phase 001, using the mcp-obsidian README as the exemplar, with a version bump, a changelog entry and validation."
 trigger_phrases:
   - "cli cursor readme rewrite"
   - "cli-cursor readme"
@@ -17,8 +17,8 @@ _memory:
     next_safe_action: "Execute README rewrite per tasks.md"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration/cli-cursor/README.md"
-      - ".opencode/skills/cli-external-orchestration/cli-cursor/changelog/<version>.md"
+      - ".opencode/skills/system-cli-orchestration/cli-cursor/README.md"
+      - ".opencode/skills/system-cli-orchestration/cli-cursor/changelog/<version>.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-scaffold/003-cli-cursor"
@@ -56,10 +56,10 @@ _memory:
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-The cli-cursor skill README at `.opencode/skills/cli-external-orchestration/cli-cursor/README.md` still carries the older tabular reference-card style. It predates the pilot standard that the mcp-obsidian README established and that phase 001 captured in the refined README template. A reader arriving at the README gets a card grid of aspects before any statement of the problem the mode solves, which buries the dispatch model: sandboxed coding through Cursor's `cursor-agent` CLI, Composer-model dispatch and read-only plan or ask exploration.
+The cli-cursor skill README at `.opencode/skills/system-cli-orchestration/cli-cursor/README.md` still carries the older tabular reference-card style. It predates the pilot standard that the mcp-obsidian README established and that phase 001 captured in the refined README template. A reader arriving at the README gets a card grid of aspects before any statement of the problem the mode solves, which buries the dispatch model: sandboxed coding through Cursor's `cursor-agent` CLI, Composer-model dispatch and read-only plan or ask exploration.
 
 ### Purpose
-Rewrite `.opencode/skills/cli-external-orchestration/cli-cursor/README.md` as a narrative, purpose-first document on the refined README template from phase 001, using `.opencode/skills/mcp-tooling/mcp-obsidian/README.md` as the exemplar. The rewrite opens with a one-line pitch and a problem-first OVERVIEW, keeps every factual detail from the old README, bumps the version field and records the rewrite in the changelog.
+Rewrite `.opencode/skills/system-cli-orchestration/cli-cursor/README.md` as a narrative, purpose-first document on the refined README template from phase 001, using `.opencode/skills/mcp-tooling/mcp-obsidian/README.md` as the exemplar. The rewrite opens with a one-line pitch and a problem-first OVERVIEW, keeps every factual detail from the old README, bumps the version field and records the rewrite in the changelog.
 
 **End goal:** a cli-cursor README that matches the pilot standard, validates with zero issues and hands a clean bill to phase 006 for the fleet-wide closeout.
 <!-- /ANCHOR:problem -->
@@ -70,7 +70,7 @@ Rewrite `.opencode/skills/cli-external-orchestration/cli-cursor/README.md` as a 
 ## 3. SCOPE
 
 ### In Scope
-- Read the current README at `.opencode/skills/cli-external-orchestration/cli-cursor/README.md` and record the baseline: the version field, the `validate_document.py` output and the link state.
+- Read the current README at `.opencode/skills/system-cli-orchestration/cli-cursor/README.md` and record the baseline: the version field, the `validate_document.py` output and the link state.
 - Rewrite the README purpose-first on the refined README template from phase 001, with the mcp-obsidian README as the structural exemplar.
 - Bump the version field in the README frontmatter and add the matching changelog entry.
 - Validate the rewrite with the sk-doc readme validator, the HVR grep and the link guard.
@@ -86,8 +86,8 @@ Rewrite `.opencode/skills/cli-external-orchestration/cli-cursor/README.md` as a 
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.opencode/skills/cli-external-orchestration/cli-cursor/README.md` | Rewrite | Purpose-first README on the refined template with a one-line pitch, a problem-first OVERVIEW and a bumped version field |
-| `.opencode/skills/cli-external-orchestration/cli-cursor/changelog/<version>.md` | Add | Changelog entry for the README rewrite, named for the bumped version |
+| `.opencode/skills/system-cli-orchestration/cli-cursor/README.md` | Rewrite | Purpose-first README on the refined template with a one-line pitch, a problem-first OVERVIEW and a bumped version field |
+| `.opencode/skills/system-cli-orchestration/cli-cursor/changelog/<version>.md` | Add | Changelog entry for the README rewrite, named for the bumped version |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/003-cli-cursor/spec.md` | Create | Phase specification (this file) |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/003-cli-cursor/plan.md` | Create | Phase implementation plan |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/003-cli-cursor/tasks.md` | Create | Phase task list |
@@ -106,7 +106,7 @@ Read-only references: the refined template (`.opencode/skills/sk-doc/sk-create-s
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
 | REQ-001 | Refined template readiness gate | The phase 001 template at `.opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md` is read and its section model and required-section rule are recorded in tasks.md before any rewrite |
-| REQ-002 | Baseline inventory of the current README | Setup records the version field, the `validate_document.py` output and the link state of `.opencode/skills/cli-external-orchestration/cli-cursor/README.md` |
+| REQ-002 | Baseline inventory of the current README | Setup records the version field, the `validate_document.py` output and the link state of `.opencode/skills/system-cli-orchestration/cli-cursor/README.md` |
 | REQ-003 | Purpose-first rewrite on the refined template | The rewritten README opens with a one-line pitch blockquote and a problem-first OVERVIEW section before any feature list |
 | REQ-004 | Human Voice Rules hold in the rewrite | A grep of the README body returns zero em dashes, zero semicolons and zero Oxford commas |
 | REQ-005 | Version bump plus changelog entry | The README frontmatter version is bumped and `changelog/<version>.md` records the rewrite entry under that version |

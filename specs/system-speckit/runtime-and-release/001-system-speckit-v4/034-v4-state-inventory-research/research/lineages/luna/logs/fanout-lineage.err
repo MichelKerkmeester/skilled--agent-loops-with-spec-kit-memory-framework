@@ -32,7 +32,7 @@ Read .opencode/skills/system-deep-loop/deep-research/SKILL.md and execute the re
 
 CONTEXT: The v4.0.0.0 release of this AI-assistant framework was drafted in specs/system-speckit/033-system-speckit-v4/CHANGELOG-v4.0.0.0.md before the last six weeks of work landed. The draft is known to be stale in at least these ways: it presents memory_search and memory_save as daily commands, but the memory database and the spec-memory MCP server were decommissioned (retrieval is now lexical: .opencode/skills/system-spec-kit/runtime/cli/retrieval/lookup-trigger-index.mjs plus ripgrep recipes); it names an /interface:* command family that no longer exists (the design commands live under .opencode/commands/design/); the spec-kit runtime was renamed and nested (runtime/cli/, formerly scripts/ and mcp-server); a simplification program (033-system-speckit-v4/030-*, 22 children) and a recorded-findings closure (032-*, 16 children) changed validation rules, templates, CI gates and hooks; CI mirror parity and Dependabot hardening landed (033-*). The chronological record of the v4 program is specs/system-speckit/033-system-speckit-v4/timeline.md and its phase map is specs/system-speckit/033-system-speckit-v4/spec.md. The previous tagged release is v3.6.0.0 (2026-06-18); there is a v4.0.0.0-beta.1 tag.
 
-GROUND TRUTH, in precedence order: (1) registries and code: each skill root's mode-registry.json, hub-router.json, leaf-manifest.json, description.json, graph-metadata.json, SKILL.md frontmatter, .opencode/commands/**/*.md frontmatter, .opencode/agents/*.md, .opencode/hooks/**, .github/workflows/*.yml, package.json files, the runtime TypeScript under .opencode/skills/*/runtime; (2) AGENTS.md, CLAUDE.md, REPO RULES.md and repo-rules/*.md; (3) READMEs and feature-catalog documents, which may themselves be stale and must be flagged when they contradict (1). Runtime mirrors to compare against .opencode: .claude, .codex, .cursor, .devin, .pi (agents, hooks, commands, settings). Fourteen skill roots exist under .opencode/skills: cli-external-orchestration, mcp-code-mode, mcp-tooling, sk-code, sk-communication, sk-design, sk-doc, sk-git, sk-prompt, sk-vision, system-deep-loop, system-skill-advisor, system-spec-kit, plus README.txt.
+GROUND TRUTH, in precedence order: (1) registries and code: each skill root's mode-registry.json, hub-router.json, leaf-manifest.json, description.json, graph-metadata.json, SKILL.md frontmatter, .opencode/commands/**/*.md frontmatter, .opencode/agents/*.md, .opencode/hooks/**, .github/workflows/*.yml, package.json files, the runtime TypeScript under .opencode/skills/*/runtime; (2) AGENTS.md, CLAUDE.md, REPO RULES.md and repo-rules/*.md; (3) READMEs and feature-catalog documents, which may themselves be stale and must be flagged when they contradict (1). Runtime mirrors to compare against .opencode: .claude, .codex, .cursor, .devin, .pi (agents, hooks, commands, settings). Fourteen skill roots exist under .opencode/skills: system-cli-orchestration, mcp-code-mode, mcp-tooling, sk-code, sk-communication, sk-design, sk-doc, sk-git, sk-prompt, sk-vision, system-deep-loop, system-skill-advisor, system-spec-kit, plus README.txt.
 
 ANGLES, one per iteration, rotate in this order and do not repeat an angle until all ten have been visited; the second visit to an angle must go deeper (sub-modes, flags, counts), never restate:
 (1) ROSTER: every skill root, whether it is a parent hub or standalone, its modes from mode-registry.json with their workflowMode and routingClass, every command under .opencode/commands with its family, every agent under .opencode/agents, and the hook roster; record counts and cite the registry line for each.
@@ -40,7 +40,7 @@ ANGLES, one per iteration, rotate in this order and do not repeat an angle until
 (3) SYSTEM-DEEP-LOOP: the modes (research, review, ai-council, improvement, alignment?) and their command files, the executor kinds in runtime/lib/deep-loop/executor-config.ts with each allowlist (PI_SUPPORTED_MODELS, DEVIN_SUPPORTED_MODELS, CURSOR_SUPPORTED_MODELS), fan-out flags, convergence modes, stop policy, the ledger and reducer, and which claims in the draft's deep-loop section hold.
 (4) SYSTEM-SKILL-ADVISOR: the daemon, the CLI front door under .opencode/bin, the scorer and its thresholds, graph metadata and hub-level advisor identity, the hook brief, state containment, and the MCP tool ids.
 (5) SK-DOC: the sk-create-* modes and their /create:* commands (skill, skill-parent, readme, agent, command, changelog, diff, benchmark, feature-catalog, manual-testing-playbook, repo-rule, with-human-voice, quality-control), the naming convention guard, templates and the DQI or quality gate.
-(6) CLI-EXTERNAL-ORCHESTRATION: the six executor packets (claude-code, codex, cursor, devin, opencode, pi), each one's model roster, auth model, sandbox or permission flags, the child-dispatch preamble, self-invocation rules, pi's native bridges, and the fan-out reachability table.
+(6) SYSTEM-CLI-ORCHESTRATION: the six executor packets (claude-code, codex, cursor, devin, opencode, pi), each one's model roster, auth model, sandbox or permission flags, the child-dispatch preamble, self-invocation rules, pi's native bridges, and the fan-out reachability table.
 (7) THE OTHER HUBS: sk-code (modes and surfaces), sk-design (modes, commands under design/, the style database and DESIGN.md theming), sk-git (worktree grammar, allocator, hooks, push policy, GitKraken), sk-prompt (modes, per-model profiles), mcp-tooling (modes and transports, Obsidian, Notion, ClickUp, Chrome DevTools, Figma, Refero, Mobbin, MagicPath), mcp-code-mode, sk-communication, sk-vision.
 (8) RUNTIME MIRRORS, HOOKS, CI AND GOALS: what .claude .codex .cursor .devin .pi each mirror and how (symlink or copy), the hook dispatch runtime under .opencode/hooks, the git hooks sk-git installs, every .github/workflows job and what it gates, the goal system (.opencode/skills/.state/goal or wherever it lives) and the goal-resync rule.
 (9) BREAKING CHANGES AND UPGRADE NOTES: every rename, removal, moved path, changed exit code, changed default and retired command since v3.6.0.0 that an operator upgrading would hit; use git log --oneline v3.6.0.0..HEAD with --grep and path filters sparingly, and the timeline.md; separate confirmed-by-code from inferred-from-commit-message.
@@ -229,7 +229,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/README.md",
       "phrases": [
         "deep reasoning"
       ],
@@ -237,7 +237,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/integration-patterns.md",
       "phrases": [
         "claude code deep reasoning delegation"
       ],
@@ -245,7 +245,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/providers-and-models.md",
       "phrases": [
         "claude code effort thinking lever",
         "which model for claude code dispatch"
@@ -254,7 +254,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/assets/prompt-templates.md",
       "phrases": [
         "codex web research template"
       ],
@@ -262,7 +262,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/cli-reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/cli-reference.md",
       "phrases": [
         "codex reasoning effort",
         "codex session resume fork"
@@ -271,7 +271,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/providers-and-models.md",
       "phrases": [
         "codex exec model reasoning effort",
         "codex reasoning effort lever",
@@ -281,7 +281,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-cursor/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-cursor/references/providers-and-models.md",
       "phrases": [
         "cursor grok glm effort suffix",
         "which model for cursor dispatch"
@@ -290,7 +290,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/cloud-handoff.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/cloud-handoff.md",
       "phrases": [
         "devin browser workflow"
       ],
@@ -298,7 +298,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/providers-and-models.md",
       "phrases": [
         "devin glm swe grok deepseek dispatch",
         "devin permission mode effort lever",
@@ -308,7 +308,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/README.md",
       "phrases": [
         "parallel detached"
       ],
@@ -316,7 +316,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md",
       "phrases": [
         "opencode multi agent workflow"
       ],
@@ -324,7 +324,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/cli-reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md",
       "phrases": [
         "opencode variant reasoning effort"
       ],
@@ -332,7 +332,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/destructive-scope-violations.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md",
       "phrases": [
         "opencode deep loop dispatch safety"
       ],
@@ -340,7 +340,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/integration-patterns.md",
       "phrases": [
         "opencode parallel detached session"
       ],
@@ -348,7 +348,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/permissions-matrix.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/permissions-matrix.md",
       "phrases": [
         "deep loop permissions gate"
       ],
@@ -356,7 +356,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
       "phrases": [
         "opencode variant reasoning effort",
         "which model for opencode dispatch"
@@ -365,7 +365,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
       "phrases": [
         "pi thinking reasoning effort",
         "which model for pi dispatch"
@@ -1601,7 +1601,7 @@ It is not. It has no memory of this session, and no access to what you already r
 Five things, in order. None is optional, and the first is a hard rule elsewhere.
 
 1. **Read the executor's own contract.** `AGENTS.md` Dispatch Rules require reading
-   `cli-external-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
+   `system-cli-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
    This file does not repeat what those documents say, and neither should you, a
    dispatch flag copied into prose goes stale the next time the CLI changes.
 2. **Bind the write authority.** Say where the delegate may write before it starts.
@@ -4322,7 +4322,7 @@ Cross-CLI delegation (a running executor invoking other CLIs via its shell) is d
 
 Two containment rules bind every CLI lineage (any `cli-*` executor kind):
 
-- **The lineage is the executor, so it works in-process.** A CLI lineage performs each iteration itself, with its own tools, inside the session the driver already started. The YAML's per-iteration executor dispatch steps are satisfied by the lineage. Spawning a second CLI process for the same iteration is a route violation, not an optimization, and on codex it also fails outright (see `cli-external-orchestration/cli-codex/SKILL.md` Rule 18).
+- **The lineage is the executor, so it works in-process.** A CLI lineage performs each iteration itself, with its own tools, inside the session the driver already started. The YAML's per-iteration executor dispatch steps are satisfied by the lineage. Spawning a second CLI process for the same iteration is a route violation, not an optimization, and on codex it also fails outright (see `system-cli-orchestration/cli-codex/SKILL.md` Rule 18).
 - **Write containment attributes every new dirty path outside the lineage directory to the lineage.** A tracked file changed anywhere in the same checkout while a lineage runs is reverted from HEAD and fails that lineage, even when an operator or a separate session made the edit. So do not edit tracked files in a checkout that has a live lineage. Make those edits after the driver exits, or in a separate worktree. Untracked files are never deleted, but only those in an ancestor directory of the lineage (the packet root or a parent phase) count as advisories. An untracked file in a sibling phase folder or anywhere else still fails the lineage, with one exemption: another run's lineage directory under the same top-level packet is treated as that run's own write surface while its loop lock is live, so two lineages can run in sibling phases of one packet at the same time. A directory with no lock, or a stale one, is still a breach. The runtime writes each reverted diff to `<lineage dir>/containment-reverted/*.patch`, so a wrongly reverted change can be recovered and reapplied.
 
 Failure handling remains unchanged from spec 018: `schema_mismatch` → conflict event → 3 consecutive failures → `stuck_recovery`.

@@ -91,7 +91,7 @@ Two independent lanes read the repository as it is on this branch and write, wit
 ## 3. SCOPE
 
 ### In Scope
-- Ten iterations per lane over `.opencode/skills/**` (with `system-spec-kit`, `system-deep-loop`, `system-skill-advisor`, `sk-doc`, `cli-external-orchestration` first), `.opencode/commands/**`, `.opencode/agents/**`, `.opencode/hooks/**`, the runtime mirrors `.claude .codex .cursor .devin .pi`, `.github/workflows/**`, `AGENTS.md`, `CLAUDE.md`, `README.md` and the v4 parent's timeline
+- Ten iterations per lane over `.opencode/skills/**` (with `system-spec-kit`, `system-deep-loop`, `system-skill-advisor`, `sk-doc`, `system-cli-orchestration` first), `.opencode/commands/**`, `.opencode/agents/**`, `.opencode/hooks/**`, the runtime mirrors `.claude .codex .cursor .devin .pi`, `.github/workflows/**`, `AGENTS.md`, `CLAUDE.md`, `README.md` and the v4 parent's timeline
 - A ranked `research/research.md` whose inventory rows and drift findings each carry `[SOURCE: path:line]` evidence
 - A reproduction pass in this session that confirms or drops every drift row before the rewrite is planned
 

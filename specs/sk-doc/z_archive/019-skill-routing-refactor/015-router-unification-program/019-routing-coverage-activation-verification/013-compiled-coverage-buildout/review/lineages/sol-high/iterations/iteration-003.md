@@ -12,7 +12,7 @@ trigger_phrases: []
 ## Files Reviewed
 - `.opencode/bin/lib/compiled-route-manifest.cjs`
 - `.opencode/bin/lib/compiled-routing/011-runtime-engine/lib/resolve.cjs`
-- `.opencode/bin/lib/compiled-routing/006-parent-hub-rollout/004-cli-external-orchestration/lib/router.cjs`
+- `.opencode/bin/lib/compiled-routing/006-parent-hub-rollout/004-system-cli-orchestration/lib/router.cjs`
 - `.opencode/bin/lib/compiled-routing/006-parent-hub-rollout/007-sk-doc/lib/router.cjs`
 - `.opencode/bin/lib/compiled-routing/006-parent-hub-rollout/002-system-deep-loop/lib/canary-router.cjs`
 - `.opencode/bin/lib/compiled-routing/006-parent-hub-rollout/003-mcp-tooling/lib/router.cjs`

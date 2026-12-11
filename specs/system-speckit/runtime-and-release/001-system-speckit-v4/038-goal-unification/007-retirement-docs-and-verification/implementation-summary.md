@@ -68,7 +68,7 @@ The review lineage caught what the unit tests had not: a fence with trailing whi
 | `.opencode/plugins/opencode-goal.js` | Modified | Review fixes: reminder on injection, budget line on bind, workspace resolution |
 | `007/review/` | Created | Review lineage artifacts and `review-report.md` |
 | `.opencode/hooks/README.md`, `injection-contract.md`, `coverage-rationale.md` | Modified | Goal overview, tree, concern table, coverage matrix, Devin channel, reminder |
-| Feature catalogs: spec-kit `ux-hooks/goal-opencode-plugin.md`, advisor `hooks-and-plugin/goal-opencode-plugin.md`, cli-external-orchestration §6 | Modified | Packet binding, new actions, corrected command path |
+| Feature catalogs: spec-kit `ux-hooks/goal-opencode-plugin.md`, advisor `hooks-and-plugin/goal-opencode-plugin.md`, system-cli-orchestration §6 | Modified | Packet binding, new actions, corrected command path |
 | Playbooks: spec-kit 454, advisor CL-007, hub CE-P03 (new section G), cursor CU-027, pi PI-021, opencode CO-039, claude CC-029, new devin DV-022 | Modified/Created | Packet-bound scenarios and signals |
 | `.opencode/plugins/README.md`, `plugins/tests/README.md`, `system-spec-kit/references/config/hook-system.md`, root `README.md` | Modified | Goal transport and plugin rows |
 <!-- /ANCHOR:what-built -->

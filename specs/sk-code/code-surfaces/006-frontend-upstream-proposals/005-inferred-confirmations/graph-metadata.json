@@ -50,7 +50,6 @@
       "implementation-summary.md",
       ".skilled/bin/tests/compiled-route-hyphen-parity.test.cjs",
       ".skilled/skills/sk-doc/sk-create-skill/scripts/leaf-route-replay.cjs",
-      ".skilled/skills/system-skill-advisor/runtime/lib/scorer/aliases.ts",
       ".skilled/bin/lib/compiled-route-manifest.cjs",
       ".skilled/skills/system-spec-kit/runtime/cli/retrieval/generate-trigger-index.mjs",
       ".skilled/skills/system-spec-kit/runtime/cli/continuity/generate-context.ts",
@@ -60,7 +59,8 @@
       "scratch/rank11-trace.txt",
       "scratch/rank10-after.txt",
       "scratch/rank12-after.txt",
-      "scratch/rank11-reach.txt"
+      "scratch/rank11-reach.txt",
+      "scratch/final-suites.txt"
     ],
     "entities": [
       {
@@ -115,12 +115,6 @@
         "name": "leaf-route-replay.cjs",
         "kind": "file",
         "path": ".skilled/skills/sk-doc/sk-create-skill/scripts/leaf-route-replay.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "aliases.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skill-advisor/runtime/lib/scorer/aliases.ts",
         "source": "derived"
       },
       {
@@ -184,6 +178,12 @@
         "source": "derived"
       },
       {
+        "name": "final-suites.txt",
+        "kind": "file",
+        "path": "scratch/final-suites.txt",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Barter observed four symptoms whose cause in Skilled was not traced",
     "created_at": "2026-11-03T08:33:56Z",
-    "last_save_at": "2026-11-10T08:36:44.863Z",
+    "last_save_at": "2026-12-11T15:11:17.713Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

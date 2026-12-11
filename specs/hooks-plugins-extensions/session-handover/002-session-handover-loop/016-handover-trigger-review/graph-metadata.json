@@ -44,7 +44,7 @@
       "implementation-summary.md",
       ".skilled/commands/speckit/handoff.md",
       ".skilled/skills/sk-doc/sk-create-command/assets/command-contract.json",
-      ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
       ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
       ".cursor/commands/speckit-handoff.md"
     ],
@@ -94,7 +94,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
         "source": "derived"
       },
       {
@@ -196,7 +196,7 @@
     ],
     "causal_summary": "The `/speckit:handoff` command doc used a section name the command template does not approve, \"RECEIVING A HANDOFF\"",
     "created_at": "2026-10-20T16:40:55Z",
-    "last_save_at": "2026-11-15T14:28:41.799Z",
+    "last_save_at": "2026-12-11T15:08:50.538Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,12 +206,12 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:1ce2de6a49681016715accac2eee36e15de5e3b3b27b864d9f3db092fd4b9d5c",
+    "source_fingerprint": "sha256:8777152f9fea94d179f40e05eb316bdbb75b17513f9d8fb642e6ff0e2fa96c70",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "adc805c1e3a8895fe915c73528cce3569a36b7a904603fc40bbad5b333c5ccdf",
       "plan.md": "c7a6d1f3f46b55f0bb38ccc5e4f91a406e2f754bf84630c16546397e8173e694",
-      "tasks.md": "53f2c43f46a92d26039d903302e91cc47c738afdf6f8ce2136d4fc0e962c5fb5",
+      "tasks.md": "1684c867ff233c882c70ecb9e8864cc91373838e91fc5676c8b62c67ba268537",
       "implementation-summary.md": "d5d8ef2f430100b3918dd4ce7564148cca945d51ce69b9a8c1b5783ae85e7374"
     },
     "last_active_at": null

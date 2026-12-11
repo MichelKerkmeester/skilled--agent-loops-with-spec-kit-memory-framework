@@ -1,7 +1,7 @@
 <!-- dispatch: devin CL-006; ledger: 2026-09-27T13:39:49Z 2026-09-27T13:40:20Z 0 31 -->
 
 RESULT: PASS | scenario=CL-006 | runtime=Devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `skill-advisor.cjs list-tools --format json` piped to python3 count | 0 | `ok 9` | `ok 9` — manifest parity with `TOOL_DEFINITIONS` | yes |

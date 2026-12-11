@@ -46,8 +46,7 @@
       ".skilled/commands/doctor/assets/doctor-skill-graph-freshness.yaml",
       "scratch/baseline.md",
       "scratch/recon.md",
-      "scratch/verification.md",
-      ".skilled/skills/cli-classifier/graph-metadata.json"
+      "scratch/verification.md"
     ],
     "entities": [
       {
@@ -108,12 +107,6 @@
         "name": "verification.md",
         "kind": "doc",
         "path": "scratch/verification.md",
-        "source": "derived"
-      },
-      {
-        "name": "graph-metadata.json",
-        "kind": "config",
-        "path": ".skilled/skills/cli-classifier/graph-metadata.json",
         "source": "derived"
       },
       {
@@ -193,11 +186,17 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Four reporting defects were recorded by the doctor command audit and re-verified live while planning this phase",
     "created_at": "2026-10-03T05:27:36Z",
-    "last_save_at": "2026-11-29T20:03:10.280Z",
+    "last_save_at": "2026-12-11T10:20:44.094Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +206,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:1d07984f09782f31acfe2528f163e99f8d22be80eef3e95a5acd427a6c05f584",
+    "source_fingerprint": "sha256:6d33540526be3ab83590afd3da2ca846a646106ab1cb50939f84180968072f0a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "bf939bd3f9bfd75fa33673f487d4f78cc1d34c1d9f35acbd09b333dc2108d815",
+      "spec.md": "6f8323bf6d622ef8e87b4d9259f9bad0b1f47a2c70234b248fc17eb6aef00fdc",
       "plan.md": "8db0b63e6346ab4c77d261e824770d2dfef63ea4ec1bcee62b20807d1ddc5b82",
-      "tasks.md": "ea549c85330df0759ce651e691827f863fe7afbe233804e9abfb7915b336aef1",
-      "implementation-summary.md": "086073c60f45d09379f1c3b3ea162a8fbd44f687a354948fe2b8ef13fe09e9e0"
+      "tasks.md": "851ec1f343fcaedabc831db149914151d7e73d373f5d88119fa444c894088c2e",
+      "implementation-summary.md": "955a0e0b2c13091d3e8568be8ff56914b117ad6eb8fb83bb8c38bb7bbb9cd1c6"
     },
     "last_active_at": null
   }

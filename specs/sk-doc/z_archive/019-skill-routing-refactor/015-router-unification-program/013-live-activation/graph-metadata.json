@@ -188,7 +188,7 @@
     ],
     "causal_summary": "The compiled router contract is shadow-complete but never bound",
     "created_at": "2026-07-19T12:15:36.154Z",
-    "last_save_at": "2026-10-07T18:13:26.790Z",
+    "last_save_at": "2026-12-11T15:08:59.399Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -197,13 +197,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4b733d53dbcd2cdc22d034121e4491e4a5bca9e8c796fb7966e5a7f1c3cf040d",
+    "source_fingerprint": "sha256:1b2a409f8a7c19409c13feb762f014e8897d3719e409106d25155b86e96b91d3",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "30bc13c57bc394ae888b873f5d626272b70e5211851bbcf00685fac1177e7509",
-      "plan.md": "1db592e05240d20b0cab834d4883359be3a4889a242ea65e9846a1d7ac6573ec",
-      "tasks.md": "1c2669849157602dbe83ea28626b6dbff003b95826f7c77f2863c3750e4aebfa",
-      "implementation-summary.md": "405f04f3526c57ba2284b4ad3e6d85c9e5054da6ea15e8f7eb4dd00aaba523cf"
+      "spec.md": "ee0cbd38ff482f84865cba38a39af6605f6ef316ab842c259120b3df2e9285e5",
+      "plan.md": "539bffb15f5431183f432b0f4cb7514ba9cea6fb5aa21418b720f4834a1ea7af",
+      "tasks.md": "5db1d505b7259dffdea34bb18384696f24e4171588d04c5f6bc0504db8f5f8e1",
+      "implementation-summary.md": "c1192fb74e5d0dd337134e2c2eff06fd5bd8c22d956c3beebecbbdbcfab9e8ce"
     },
     "last_active_child_id": null,
     "last_active_at": null

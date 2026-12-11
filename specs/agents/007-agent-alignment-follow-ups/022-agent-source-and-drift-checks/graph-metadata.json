@@ -199,7 +199,7 @@
     ],
     "causal_summary": "The doctor roster check never reads `.dsh/agents` or `.vibe/agents`, so an agent missing there passes, and its header calls `.opencode` and `.codex` independently authored when one is a symlink and the other generated",
     "created_at": "2026-11-15T17:32:05Z",
-    "last_save_at": "2026-11-15T17:44:29.706Z",
+    "last_save_at": "2026-12-11T10:17:14.310Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -209,14 +209,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:99c6ff63bdee09c2bc6baf4637e6e676850ba83ce5636c5614d715b5aa4b41b4",
+    "source_fingerprint": "sha256:c4ebdafad6f6484d26c16603044fdf397a79929575d79d7754aefede76fe8de0",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "6b6089e4114dca5d6c2474e95b02a27dba123f976ab1a97997cdc6ec24008880",
+      "spec.md": "3c75649ddbd48a1e14118cf2b312dc868c23d3745bc236cdbfa57b949b444a7d",
       "plan.md": "14cc67ca6f463d6eda938c736a542cacfe2984103d90459a465a147d90ff56ed",
       "tasks.md": "7d78238137f68649470ab0424a1fca50ec4bbb327b6686474b618ebaf8b8027d",
       "decision-record.md": "0e3446e51dadd5b02efaeaef7400c1ecba021b2af671656737ca31330fa76a53",
-      "implementation-summary.md": "d6f26724de3869429089fd29c2e975734c059e5585bad4f3c09fac09224fe2fb"
+      "implementation-summary.md": "d1e5842de9c996da527f0859cb652ad4e00f12f7e12d05c0776ea12b5082eb75"
     },
     "last_active_at": null
   }

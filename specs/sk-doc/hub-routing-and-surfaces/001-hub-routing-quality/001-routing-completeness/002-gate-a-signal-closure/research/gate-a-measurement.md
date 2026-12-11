@@ -8,7 +8,7 @@ This is a measurement record, not a fix. It sweeps every signal the five parent 
 
 Declared signals came from two sources per hub, unioned and de-duplicated by exact string: the `intent_signals` column on that hub's row in the advisor graph database, and `derived.trigger_phrases` in that hub's `graph-metadata.json`. Cross-hub overlap was checked and found to be zero. Each signal was sent to the daemon-backed advisor CLI (`skill-advisor.cjs advisor_recommend`), not the Python scorer, since the daemon is the transport that governs automatic routing.
 
-The top result for a reply is `recommendations[0]`, the array's own first entry. This was verified against the scorer source, not assumed: the daemon's internal sort key blends the raw `score` field with per-candidate command, intent and conflict bonuses that are not exposed on the record (`lib/scorer/fusion.ts`, the `ranked = recommendations.sort(...)` block). A first attempt re-sorted replies by the bare `score` field instead of trusting the array's own order, and that attempt inflated the `cli-external-orchestration` RESOLVED count from 7 to 44 on tied scores alone. Reading the sort implementation, then re-deriving the count against `recommendations[0]`, was what caught it.
+The top result for a reply is `recommendations[0]`, the array's own first entry. This was verified against the scorer source, not assumed: the daemon's internal sort key blends the raw `score` field with per-candidate command, intent and conflict bonuses that are not exposed on the record (`lib/scorer/fusion.ts`, the `ranked = recommendations.sort(...)` block). A first attempt re-sorted replies by the bare `score` field instead of trusting the array's own order, and that attempt inflated the `system-cli-orchestration` RESOLVED count from 7 to 44 on tied scores alone. Reading the sort implementation, then re-deriving the count against `recommendations[0]`, was what caught it.
 
 Each reply was classified into exactly one bucket:
 
@@ -27,7 +27,7 @@ A confidence of exactly `0.8200` is a floor the daemon applies to anything it su
 | sk-doc | 97 | 87 | 1 | 6 | 3 | 0 |
 | sk-code | 93 | 42 | 1 | 3 | 41 | 6 |
 | mcp-tooling | 109 | 84 | 7 | 4 | 14 | 0 |
-| cli-external-orchestration | 115 | 7 | 47 | 55 | 6 | 0 |
+| system-cli-orchestration | 115 | 7 | 47 | 55 | 6 | 0 |
 | system-deep-loop | 30 | 14 | 3 | 4 | 9 | 0 |
 | **All hubs** | **444** | **234** | **59** | **72** | **73** | **6** |
 
@@ -36,7 +36,7 @@ A confidence of exactly `0.8200` is a floor the daemon applies to anything it su
 - `sk-doc`: 87 / 97
 - `sk-code`: 42 / 93
 - `mcp-tooling`: 84 / 109
-- `cli-external-orchestration`: 7 / 115
+- `system-cli-orchestration`: 7 / 115
 - `system-deep-loop`: 14 / 30
 - **All hubs combined: 234 / 444**
 
@@ -151,7 +151,7 @@ Full list, one row per non-resolved signal, grouped by owning hub then bucket. `
 | stop timer | DEFERRED | mcp-tooling | 0.563612 |  |
 | tag task | DEFERRED | mcp-tooling | 0.57259 |  |
 
-### cli-external-orchestration
+### system-cli-orchestration
 
 108 non-resolved of 115 total.
 
@@ -259,12 +259,12 @@ Full list, one row per non-resolved signal, grouped by owning hub then bucket. `
 | structured claude code output | WRONG_HUB | cli-claude-code | 0.673229 |  |
 | tidd-ec framework | WRONG_HUB | sk-prompt | 0.69786 |  |
 | worker farm opencode | WRONG_HUB | sk-code | 0.783962 |  |
-| claude-cli | DEFERRED | cli-external-orchestration | 0.658348 |  |
-| cli dispatch | DEFERRED | cli-external-orchestration | 0.285227 |  |
-| cli-external-orchestration | DEFERRED | cli-external-orchestration | 0.801897 |  |
-| cognition-cli | DEFERRED | cli-external-orchestration | 0.27643 |  |
-| cross-ai delegation | DEFERRED | cli-external-orchestration | 0.662714 |  |
-| executor delegation | DEFERRED | cli-external-orchestration | 0.646031 |  |
+| claude-cli | DEFERRED | system-cli-orchestration | 0.658348 |  |
+| cli dispatch | DEFERRED | system-cli-orchestration | 0.285227 |  |
+| system-cli-orchestration | DEFERRED | system-cli-orchestration | 0.801897 |  |
+| cognition-cli | DEFERRED | system-cli-orchestration | 0.27643 |  |
+| cross-ai delegation | DEFERRED | system-cli-orchestration | 0.662714 |  |
+| executor delegation | DEFERRED | system-cli-orchestration | 0.646031 |  |
 
 ### system-deep-loop
 
@@ -311,5 +311,5 @@ The sweep itself ran as a background script over the union of all 444 declared s
 
 The daemon's returned `recommendations` array is not sorted by the plain `score` field on each record. The true sort key adds bonuses the reply does not expose. That means `score` alone cannot reconstruct rank order from outside the process, and any future probe against this data must treat `recommendations[0]` as the sole source of truth for rank, never a re-sort. This measurement does that, but a reader diffing against `gate-a-raw.tsv` later should keep the same rule.
 
-A few declared signals are single tokens or fragments rather than full prompts (for example short executor names under `cli-external-orchestration`), which the advisor's low-information abstention path can treat differently from a full sentence. Those rows are still measured and reported as-is. No signal was excluded or rephrased.
+A few declared signals are single tokens or fragments rather than full prompts (for example short executor names under `system-cli-orchestration`), which the advisor's low-information abstention path can treat differently from a full sentence. Those rows are still measured and reported as-is. No signal was excluded or rephrased.
 

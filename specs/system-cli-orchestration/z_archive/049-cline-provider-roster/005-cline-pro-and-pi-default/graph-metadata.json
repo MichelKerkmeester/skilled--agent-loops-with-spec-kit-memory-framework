@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/049-cline-provider-roster/005-cline-pro-and-pi-default",
+  "spec_folder": "system-cli-orchestration/z_archive/049-cline-provider-roster/005-cline-pro-and-pi-default",
+  "parent_id": "system-cli-orchestration/z_archive/049-cline-provider-roster",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "add cline deepseek v4 pro",
+      "cline-pass deepseek-v4-pro roster",
+      "pi default provider cline",
+      "cline pi default model flash",
+      "cline pro pi plan",
+      "cline-pass deepseek-v4-pro plan",
+      "cline pro pi tasks",
+      "cline-pass deepseek-v4-pro tasks",
+      "cline pro added done",
+      "pi default cline live"
+    ],
+    "key_topics": [
+      "cline",
+      "deepseek",
+      "pro",
+      "cline-pass",
+      "deepseek-v4-pro",
+      "roster",
+      "default",
+      "provider",
+      "model",
+      "flash",
+      "plan",
+      "tasks"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".pi/models.json",
+      ".pi/settings.json",
+      ".opencode/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
+      ".opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
+      ".pi/custom-providers.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "models.json",
+        "kind": "config",
+        "path": ".pi/models.json",
+        "source": "derived"
+      },
+      {
+        "name": "settings.json",
+        "kind": "config",
+        "path": ".pi/settings.json",
+        "source": "derived"
+      },
+      {
+        "name": "providers-and-models.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
+        "source": "derived"
+      },
+      {
+        "name": "custom-providers.md",
+        "kind": "doc",
+        "path": ".pi/custom-providers.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Cline Provider Roster",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Add",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Cline Pro",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Additive",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The cline-pass provider carried only DeepSeek V4 Flash, but Cline also fronts DeepSeek V4 Pro (`cline-pass/cline-pass/deepseek-v4-pro`, list-verified)",
+    "created_at": "2026-08-18T14:19:31.420Z",
+    "last_save_at": "2026-12-11T15:09:15.169Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:f8e34c267d323bb49a537b6c9d275c5a269a4451a5ad5485850c1a7925c7a2ce",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b723a541ff75c4b3ed758b824e8be12bf03934f5cd8a7148f95dcfbfbebdb5ec",
+      "plan.md": "84c06c5b705b486fc7fb41c5f44b83883e162987d8f4424f234b08f207106bbc",
+      "tasks.md": "a7fbec7a4292a3b3e3255c492a67b3f66b32ef8896f3f1caf5356fc23b6e8c38",
+      "implementation-summary.md": "129e681d1964f00dc0c5e7deb8c0cff59a25d8fdcef2648d335d1fbde72876e8"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

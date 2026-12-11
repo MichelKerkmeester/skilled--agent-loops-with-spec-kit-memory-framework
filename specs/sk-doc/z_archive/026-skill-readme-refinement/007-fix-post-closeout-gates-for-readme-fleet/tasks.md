@@ -17,7 +17,7 @@ _memory:
     blockers: []
     key_files:
       - ".opencode/skills/system-spec-kit/scripts/check-markdown-links.cjs"
-      - ".opencode/skills/cli-external-orchestration/cli-opencode/README.md"
+      - ".opencode/skills/system-cli-orchestration/cli-opencode/README.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-007-fix-post-closeout-gates-for-readme-fleet"
@@ -52,7 +52,7 @@ _memory:
 
 - [x] T001 Create the Level-3 remediation phase and capture the live baseline. [evidence: `create.sh`, `96` broken reports, `6` missing versions]
 - [x] T002 Read the global link-guard exception policy and frontmatter version standard. [evidence: `check-markdown-links.cjs`, `frontmatter-versioning.md`]
-- [x] T003 Read the CLI hub and `cli-opencode` contracts before planning README changes. [evidence: `cli-external-orchestration/SKILL.md`, `cli-opencode/SKILL.md`]
+- [x] T003 Read the CLI hub and `cli-opencode` contracts before planning README changes. [evidence: `system-cli-orchestration/SKILL.md`, `cli-opencode/SKILL.md`]
 - [x] T004 [P] Classify every link report as a real target repair, exact template placeholder, or intentionally invalid fixture. [evidence: `classification` matrix: `25` repairs, `11` pairs, `2` classes]
 - [x] T005 [P] Derive the six missing frontmatter versions from their nearest skill anchors. [evidence: `frontmatter-version.mjs compute` `6` rows]
 <!-- /ANCHOR:phase-1 -->

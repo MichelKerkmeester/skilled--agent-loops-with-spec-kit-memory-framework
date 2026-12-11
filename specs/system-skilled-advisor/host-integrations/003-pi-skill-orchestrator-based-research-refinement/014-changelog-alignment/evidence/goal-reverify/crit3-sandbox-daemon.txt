@@ -7,8 +7,6 @@ advisor processes:
   pid=21257 ppid=21222 .skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
   pid=63032 ppid=1 barter/ai-speckit/coder/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=63038 ppid=63032 barter/ai-speckit/coder/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
-  pid=63384 ppid=1 .worktrees/069-cli-jev-workflow-integration/.skilled/bin/system-skill-advisor-launcher.cjs
-  pid=63389 ppid=63384 .worktrees/069-cli-jev-workflow-integration/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
 ## steps 2 to 5
 {
   "status": "error",
@@ -76,6 +74,4 @@ advisor processes:
   pid=21257 ppid=21222 .skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
   pid=63032 ppid=1 barter/ai-speckit/coder/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=63038 ppid=63032 barter/ai-speckit/coder/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
-  pid=63384 ppid=1 .worktrees/069-cli-jev-workflow-integration/.skilled/bin/system-skill-advisor-launcher.cjs
-  pid=63389 ppid=63384 .worktrees/069-cli-jev-workflow-integration/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
 sandbox folders left: 0

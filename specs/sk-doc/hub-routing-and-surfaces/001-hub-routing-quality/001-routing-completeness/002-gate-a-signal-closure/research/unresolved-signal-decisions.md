@@ -148,7 +148,7 @@ implements it. `n` counts the signals sharing that exact mechanism, and the grou
 | `pi remote design system` | sk-code | sk-design-md-generator | `sk-code-mobile-cli` |
 | `browser debug` | mcp-tooling | sk-code, `sk-code-webflow` | `mcp-chrome-devtools` |
 | `capture browser screenshots` | mcp-tooling | sk-code, `sk-code-webflow` | `mcp-chrome-devtools` |
-| `codex diff review` | cli-external-orchestration | sk-code, `sk-code-review` | `cli-codex` |
+| `codex diff review` | system-cli-orchestration | sk-code, `sk-code-review` | `cli-codex` |
 | `severity weighted findings` | system-deep-loop | sk-code, `sk-code-review` | `review` |
 | `mcp-magicpath` | mcp-tooling | sk-code | `mcp-magicpath` |
 | `improve agent` | system-deep-loop | sk-prompt | `agent-improvement` |
@@ -184,7 +184,7 @@ measurement.
 | Raise stage-one weight for `dqi score` | `.opencode/skills/sk-doc/graph-metadata.json` | D-09 | Applied. Now routes to `sk-create-quality-control` |
 | Raise stage-one weight for `ink-on-parchment retint` | `.opencode/skills/sk-code/graph-metadata.json` | D-09 | Applied. Now routes to `sk-code-mobile-cli` |
 | Raise stage-one weight for five phrases, and clear an uncertainty gate for `lighthouse` | `.opencode/skills/mcp-tooling/graph-metadata.json` | D-09, D-10 | Three of the five applied and routing to `mcp-magicpath`. `dom inspect` and `task list` were already at the top weight and are held by a read-only floor in the scorer. The `lighthouse` attempt was measured, bought nothing, and was reverted |
-| Raise stage-one weight for `swe-1.7 dispatch` | `.opencode/skills/cli-external-orchestration/graph-metadata.json` | D-09 | Applied. Now routes to `cli-devin` |
+| Raise stage-one weight for `swe-1.7 dispatch` | `.opencode/skills/system-cli-orchestration/graph-metadata.json` | D-09 | Applied. Now routes to `cli-devin` |
 | Raise stage-one weight for `evaluate agent` | `.opencode/skills/system-deep-loop/graph-metadata.json` | D-09 | Applied. Now routes to `agent-improvement` |
 | Re-pin the drifted activation manifest | `.opencode/bin/lib/compiled-routing/013-live-activation/activation/sk-doc/manifest.json` | The serving defect above, which is separate from the fifty | Fixed elsewhere before this work began. sk-doc reports `compiled-serving` and `fresh`, and its 96 signals carry a mode again |
 
@@ -245,7 +245,7 @@ are exit 0.
 | **Declared total** | **389** | **388** |
 
 No hub lost a signal. sk-code 58 to 59, sk-doc 96 to 97, mcp-tooling 96 to 99, system-deep-loop
-19 to 20, cli-external-orchestration 69 to 70. Every bucket change in the whole sweep is one of
+19 to 20, system-cli-orchestration 69 to 70. Every bucket change in the whole sweep is one of
 the seven signals below moving from NO_RECOMMENDATION to RESOLVED, and nothing else moved.
 
 The after sweep was run twice against the same state, and the two runs agree on all 388 rows
@@ -263,7 +263,7 @@ with no bucket differing, so the total is a property of the routing rather than 
 | D-09, `mcp-tooling/graph-metadata.json` | `magicpath` | NO_RECOMMENDATION | RESOLVED, `mcp-magicpath` at 0.4852 |
 | D-09, `mcp-tooling/graph-metadata.json` | `magicpath ai` | NO_RECOMMENDATION | RESOLVED, `mcp-magicpath` at 0.6489 |
 | D-09, `mcp-tooling/graph-metadata.json` | `magicpath canvas` | NO_RECOMMENDATION | RESOLVED, `mcp-magicpath` at 0.7418 |
-| D-09, `cli-external-orchestration/graph-metadata.json` | `swe-1.7 dispatch` | NO_RECOMMENDATION | RESOLVED, `cli-devin` at 0.7545 |
+| D-09, `system-cli-orchestration/graph-metadata.json` | `swe-1.7 dispatch` | NO_RECOMMENDATION | RESOLVED, `cli-devin` at 0.7545 |
 | D-09, `system-deep-loop/graph-metadata.json` | `evaluate agent` | NO_RECOMMENDATION | RESOLVED, `agent-improvement` at 0.5516 |
 
 D-03 changing nothing a caller sees is the row working as written. The two phrases already
@@ -346,7 +346,7 @@ against sk-doc two days ago. The manifest was refreshed in both the runtime clos
 authored copy, `compiled-route-sync.cjs --check` and `--verify` both exit 0, and
 `compiled-route-guard.cjs` reports all five hubs fresh. All five canaries were rebuilt and
 re-pinned through their own harnesses and print green: sk-code, mcp-tooling and
-cli-external-orchestration `GREEN`, system-deep-loop `real-green`, sk-doc `REAL-GREEN`. The four
+system-cli-orchestration `GREEN`, system-deep-loop `real-green`, sk-doc `REAL-GREEN`. The four
 hubs whose source bytes did not move rebuilt byte-identically and left no diff.
 
 The `graph-metadata.json` files are not compiled-routing inputs. They feed the advisor through

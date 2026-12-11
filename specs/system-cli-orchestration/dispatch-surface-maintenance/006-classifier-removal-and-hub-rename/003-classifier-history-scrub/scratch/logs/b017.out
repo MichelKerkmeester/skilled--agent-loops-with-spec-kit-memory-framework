@@ -1,0 +1,35 @@
+`LEFT: none` across all 20 files. Eleven files were edited this session, nine were already edited by the interrupted attempt and I re-verified them unchanged.
+
+What changed:
+
+- `013-root-cause-and-ux-research/spec.md`: removed the phase-map row and both handoff rows for the missing `003-stale-jev-canary` child, removed the digest bullet whose only subject was the retired harness, dropped the deferred-canary clause from the problem statement, dropped the stale-canary clause from the confirmed issues, and moved the digest from nine fixes to seven with de-pinning as the lead.
+- `014` lineage docs: deleted the classifier finding and renumbered the list in iteration-002, removed the classifier entry from the README warn list and corrected the "four READMEs" count, dropped the classifier parenthetical from the staleness finding, cut the failing classifier clause from both proof lines, rewrote the final snapshot to one live defect, and dropped the two-drift framing in the lineage summary and in `research/research.md`.
+- `014` packets: deleted the "fails until phase 009 regenerates it" limitation, deleted the classifier sentence and file table row plus trimmed the verification row in 009, and rewrote 009's objective.
+
+Residual risk, stated plainly: the handoff chain now jumps from 002 to 004 because 003 no longer exists, and the 013 digest no longer carries a highest-impact bullet since the harness it described is gone. The folder name `008-authored-classifier-fixture` stays in the phase map because that folder still exists.
+
+Your item, outside my write scope: `014-skill-authoring-ux-research/009-advisor-vocabulary-freshness/description.json` was left by the earlier attempt with `"description": ""` and keywords from the old check state. Someone who owns that file should restore a real description or revert that one file.
+
+FILES:
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/spec.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/research/lineages/dsflash-llmgw/deep-research-dashboard.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/research/lineages/dsflash-llmgw/deep-research-strategy.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/research/lineages/dsflash-llmgw/iterations/iteration-002.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/research/lineages/dsflash-llmgw/iterations/iteration-003.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/research/lineages/dsflash-llmgw/iterations/iteration-010.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/research/lineages/dsflash-llmgw/research.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/research/lineages/dsflash-llmgw/resource-map.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/research/research.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/research/resource-map.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/001-authoring-ux-research/research/lineages/t3-dsflash-llmgw/deep-research-dashboard.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/001-authoring-ux-research/research/lineages/t3-dsflash-llmgw/iterations/iteration-002.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/001-authoring-ux-research/research/lineages/t3-dsflash-llmgw/iterations/iteration-003.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/001-authoring-ux-research/research/lineages/t3-dsflash-llmgw/iterations/iteration-005.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/001-authoring-ux-research/research/lineages/t3-dsflash-llmgw/iterations/iteration-010.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/001-authoring-ux-research/research/lineages/t3-dsflash-llmgw/research.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/001-authoring-ux-research/research/research.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/004-commit-hook-checks/implementation-summary.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/009-advisor-vocabulary-freshness/goal.md
+specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/009-advisor-vocabulary-freshness/implementation-summary.md
+
+LEFT: none

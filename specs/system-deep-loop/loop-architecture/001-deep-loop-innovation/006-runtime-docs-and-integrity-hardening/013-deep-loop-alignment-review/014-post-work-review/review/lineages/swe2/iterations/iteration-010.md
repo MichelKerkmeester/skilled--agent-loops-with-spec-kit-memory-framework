@@ -16,7 +16,7 @@
 
 - `EXECUTOR_KINDS` has 8 entries: `native` + seven CLI kinds (`cli-codex`, `cli-claude-code`, `cli-opencode`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-hermes`) [SOURCE: executor-config.ts:11].
 - `mode-registry.json` carries **7** modes and its own `:5` description says "All seven modes."
-- **But the same file's field glossary still says "six" three times**: `:9` "cli-dispatch for all six external CLI workflows", `:14` "All six cli-external-orchestration modes use folder == packetSkillName", `:15` "None of the six executor modes has a dedicated command". This is the file phase 002's problem statement named — its sweep fixed the roster statements but not the field-documentation counts.
+- **But the same file's field glossary still says "six" three times**: `:9` "cli-dispatch for all six external CLI workflows", `:14` "All six system-cli-orchestration modes use folder == packetSkillName", `:15` "None of the six executor modes has a dedicated command". This is the file phase 002's problem statement named — its sweep fixed the roster statements but not the field-documentation counts.
 - `SKILL.md` is consistent now: "seven workflow modes" at :3, :15, :56, :192 and all seven CLIs in the keyword line.
 
 ### Phase 012 — verified clean

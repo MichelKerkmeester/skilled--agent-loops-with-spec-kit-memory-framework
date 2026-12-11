@@ -58,7 +58,7 @@ Frozen choices. Changing one is an amendment.
 ## 3. COMPLETION CRITERIA
 
 - [ ] `.skilled/skills/system-skill-advisor/changelog/` holds no three-part `v*.md` name, and `validate_document.py` reports each of its entries valid
-- [ ] Advisor v0.11.2.0 and v0.12.0.0, system-spec-kit v4.1.4.0, deep-loop runtime v1.5.1.0, deep-review v1.11.1.0, deep-research v1.15.1.0, cli-codex v1.9.5.0, cli-external-orchestration v1.7.1.0 and sk-code-skilled v1.0.1.0 exist, and each passes `validate_document.py` and `hvr_scan.py` with zero hard findings
+- [ ] Advisor v0.11.2.0 and v0.12.0.0, system-spec-kit v4.1.4.0, deep-loop runtime v1.5.1.0, deep-review v1.11.1.0, deep-research v1.15.1.0, cli-codex v1.9.5.0, system-cli-orchestration v1.7.1.0 and sk-code-skilled v1.0.1.0 exist, and each passes `validate_document.py` and `hvr_scan.py` with zero hard findings
 - [ ] Each bumped `SKILL.md` version equals its newest entry, `compiled-route-guard.cjs` prints `All hubs fresh or excused` and the Hermes check reports every copy in sync
 - [ ] `.skilled/changelog/skilled/v4.0.0.2.md` has a skill advisor section and passes `validate_document.py` and `hvr_scan.py`
 - [ ] `validate.sh` on packet 030 with `--strict --recursive` prints `RESULT: PASSED` for every folder
@@ -92,7 +92,7 @@ and findings belong here.
 | Item | Note |
 |------|------|
 | Two advisor entries, not one | v4.0.0.0 shipped the source-root move and v4.0.0.1 the packet 028 and 029 fixes, so that window gets v0.11.2.0 and the packet 030 work gets v0.12.0.0 |
-| Advisor commits outside packet 030 | The trace of all 48 advisor commits since 2026-09-12 found three changes no entry recorded: two-character executor names, the either-root repository lookup and compiled routes for `cli-jev` and `sk-design`. v0.11.2.0 now records them |
+| Advisor commits outside packet 030 | The trace of all 48 advisor commits since 2026-09-12 found three changes no entry recorded: two-character executor names, the either-root repository lookup and the compiled-route default gaining `sk-design`. v0.11.2.0 now records them |
 | Stories dated against the tags | Two v0.11.2.0 bullets described states that lasted one day and never reached a tag. Both now describe the change between releases |
 | Review judgment calls | B11 and B12 are kept with their reasons in `evidence/review/verification.md`: the Codex installer change is not marked Breaking and stays in cli-codex |
 <!-- /ANCHOR:log -->

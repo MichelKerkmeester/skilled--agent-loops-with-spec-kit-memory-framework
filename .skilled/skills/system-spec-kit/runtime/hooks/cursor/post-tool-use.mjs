@@ -16,7 +16,7 @@
 //
 // Deliberately NOT a thin proxy through shared.ts's runClaudeHookAdapter():
 // both targets live outside runtime/hooks/claude/ (sk-code and
-// cli-external-orchestration respectively), so
+// system-cli-orchestration respectively), so
 // runClaudeHookAdapter's `../claude/<filename>` resolution does not reach
 // them. Spawns each directly by its known repo-relative path instead,
 // mirroring spec-gate-enforce.mjs's plain-.mjs style. FAILS OPEN -- a

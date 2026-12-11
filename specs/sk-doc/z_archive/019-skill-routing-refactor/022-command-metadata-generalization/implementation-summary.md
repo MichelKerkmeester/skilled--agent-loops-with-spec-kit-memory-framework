@@ -50,7 +50,7 @@ _memory:
 - **Core schema library** (`create-skill/scripts/lib/command-metadata-schema.cjs`): pure validation of `command`, `ownerMode`, `description`, `argumentHint`, `userIntent{job, ownedSignals[]}`, `choreography[{order, skill, resource, action}]`; per-file uniqueness of command ids and owned signals; unknown extension fields legal so richer per-hub validators layer above the core.
 - **Fleet-gate integration**: for every H root the gate parses the file, binds owner modes to `mode-registry.json`, resolves choreography resources and `.opencode/commands/<family>/<name>.md` definition files on disk, and reports `COMMAND_METADATA_*` violations naming the offending command.
 - **Contract flip**: required for H, forbidden for S (entries bind to registry modes a standalone lacks); the overlay set is now empty with the mechanism retained.
-- **Authored surfaces**: sk-doc 11 `/create:*` entries and system-deep-loop 8 `/deep:*` entries (LUNA xhigh, self-validated against the gate), sk-prompt 1 `/prompt:improve` entry, empty declarations for cli-external-orchestration, mcp-tooling, sk-code. sk-design's existing file passes the core schema byte-unchanged — the subset proof.
+- **Authored surfaces**: sk-doc 11 `/create:*` entries and system-deep-loop 8 `/deep:*` entries (LUNA xhigh, self-validated against the gate), sk-prompt 1 `/prompt:improve` entry, empty declarations for system-cli-orchestration, mcp-tooling, sk-code. sk-design's existing file passes the core schema byte-unchanged — the subset proof.
 - **Scaffolder + doctrine**: the parent-hub scaffold writes `[]`; canonical contract doc v1.1.0.0; SKILL.md workflow step; both script READMEs; contract and doctor test suites extended.
 <!-- /ANCHOR:what-built -->
 
@@ -107,7 +107,7 @@ Consumer-first: the schema library and gate wiring landed before any file widene
 This supersedes the "H-required" claims in the Verification section above. The original standard required every hub to carry `command-metadata.json` even when it owned no slash commands, which forced the command-less hubs to keep an empty-array placeholder that no consumer reads. Per operator direction ("if there are no related commands, don't have the json for that skill"), the presence rule was reversed:
 
 - **`command-metadata.json` moved from the class-H required set to the class-H optional set** in `skill-root-metadata-contract.cjs`: it is validated against the core schema when present, allowed absent when the hub owns no commands, and still **forbidden on standalone (S) roots** (they have no registry mode to bind a command to). The fleet gate already validated the file present-only (`if (!existsSync) return []`), so no gate-body change was needed once the required-set entry was removed.
-- **The empty `command-metadata.json` files were removed** for the three command-less hubs `sk-code`, `mcp-tooling`, and `cli-external-orchestration`.
+- **The empty `command-metadata.json` files were removed** for the three command-less hubs `sk-code`, `mcp-tooling`, and `system-cli-orchestration`.
 - **`init_skill.py` no longer scaffolds an empty `[]`** for a new hub; the file is authored only when the hub gains its first command.
 - The contract unit test's "missing command-metadata on a hub is a violation" case was flipped to assert the absence is now conformant.
 

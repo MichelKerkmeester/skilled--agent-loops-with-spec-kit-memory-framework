@@ -93,9 +93,9 @@ A deep-review iteration in the agent's own shape reaches the registry with its r
 | `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` | Modify | Exact-key pass-through for `PI_BLACKHOLE_PASSIVE` on cli-pi |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/executor-audit.vitest.ts` | Modify | Three tests: filter, other kinds, spawned child |
 | `.skilled/skills/system-deep-loop/runtime/changelog/v1.9.3.0.md` | Create | Runtime changelog entry |
-| `.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md` | Modify | Gotcha sentence and version 1.5.14.0 |
-| `.skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md` | Modify | Dispatch envelope sets the variable, one bullet explains it |
-| `.skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.14.0.md` | Create | cli-pi changelog entry |
+| `.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md` | Modify | Gotcha sentence and version 1.5.14.0 |
+| `.skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md` | Modify | Dispatch envelope sets the variable, one bullet explains it |
+| `.skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.14.0.md` | Create | cli-pi changelog entry |
 | `.skilled/skills/system-deep-loop/deep-review/assets/review-mode-contract.yaml` | Modify | Header comment points to `review-core.md` for severity meanings; no YAML key changes |
 | `.skilled/skills/system-deep-loop/deep-review/README.md` | Modify | The contract row says the same as the new header |
 | `.skilled/skills/system-deep-loop/deep-review/SKILL.md` | Modify | Version 1.11.3.0 to 1.11.4.0 |
@@ -150,7 +150,7 @@ A deep-review iteration in the agent's own shape reaches the registry with its r
 | Risk | Two real folders gain findings, one of which may restate another iteration's finding | Low | Both folders had iterations with summary counts only, so the narrative replaces placeholder slots; recorded in plan.md |
 | Dependency | Hermes copy of cli-pi `SKILL.md` | `--check` reports drift until regenerated | The orchestrator runs the Hermes generator after all builds |
 | Dependency | Compiled deep-review command contract (`.skilled/commands/deep/assets/compiled/deep-review.contract.md`) records a digest of the YAML | `check-contract-drift.cjs` already exits 2 on a stale agent digest and will also see the YAML | The orchestrator re-mints with `compile-command-contracts.cjs --command deep/review --write` after all builds |
-| Dependency | Compiled-route manifest for cli-external-orchestration | It could read stale after the `SKILL.md` edit | The builder records it; the re-mint belongs to the orchestrator |
+| Dependency | Compiled-route manifest for system-cli-orchestration | It could read stale after the `SKILL.md` edit | The builder records it; the re-mint belongs to the orchestrator |
 <!-- /ANCHOR:risks -->
 
 ---

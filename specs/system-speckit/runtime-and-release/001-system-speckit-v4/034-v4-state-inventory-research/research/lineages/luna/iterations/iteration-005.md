@@ -55,7 +55,7 @@ Confirmed: mode names, routing class, packet kind, backend kind, dedicated comma
 
 ## Next Focus
 
-CLI-EXTERNAL-ORCHESTRATION: inspect the six executor packets, model/auth/sandbox flags, child-dispatch preamble, self-invocation rules, Pi bridges and fan-out reachability.
+SYSTEM-CLI-ORCHESTRATION: inspect the six executor packets, model/auth/sandbox flags, child-dispatch preamble, self-invocation rules, Pi bridges and fan-out reachability.
 
 ## Reflection
 

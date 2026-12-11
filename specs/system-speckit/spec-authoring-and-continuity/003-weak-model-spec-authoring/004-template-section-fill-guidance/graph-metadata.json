@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A fresh Level 2 scaffold holds 97 bracketed hints and validates clean",
     "created_at": "2026-10-23T11:27:22Z",
-    "last_save_at": "2026-11-10T05:48:31.692Z",
+    "last_save_at": "2026-12-11T15:09:26.007Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +221,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:84f64addf444d4dc8da415f251a4cded4ac4e4840437c5fa30cf57ceced3212f",
+    "source_fingerprint": "sha256:a745433e80dd38c65e8d1a122972e0420db719e65db5e19ea65d4e4132f56b8a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "39c34c08b9d861e4c7b163012205ba20c35c8704705c1bdeba58891c0fefb75a",
-      "plan.md": "b6d825e0fc9b76ee243f289feb82b6c260e26f7ee3526e03acbe59401c17c795",
-      "tasks.md": "99e1d3cc1b41ff5d5ebb292fe17e16ebbc72917e6146b1f33a763cdec4790649",
+      "plan.md": "a10c47f9368e1aafcc73e36ac55eb73830d690aa4173f7da6b1f153691605bfb",
+      "tasks.md": "a3465e2464344130dd9051c26c6a35f3209aa4f090349e1784089750de85c916",
       "implementation-summary.md": "5a33f447a007da2b9e776735006a79707b42d3238c2d69ecca1543085e6a8146"
     },
     "last_active_at": null

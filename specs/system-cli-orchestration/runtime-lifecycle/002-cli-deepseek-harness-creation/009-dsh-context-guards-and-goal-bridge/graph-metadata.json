@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/009-dsh-context-guards-and-goal-bridge",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/009-dsh-context-guards-and-goal-bridge",
+  "parent_id": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "dsh context guards and goal bridge",
+      "phase 9 dsh context guards and goal bridge",
+      "dsh goal-context adapter",
+      "dsh packet goal bridge",
+      "dsh context guards and goal bridge plan",
+      "dsh context guards and goal bridge tasks",
+      "dsh context guards and goal bridge acceptance criteria",
+      "dsh context guards and goal bridge goal",
+      "dsh context guards and goal bridge implementation summary"
+    ],
+    "key_topics": [
+      "dsh",
+      "context",
+      "guards",
+      "goal",
+      "bridge",
+      "phase",
+      "goal-context",
+      "adapter",
+      "packet",
+      "plan",
+      "tasks",
+      "acceptance"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/hooks/goal/lib/goal-core.cjs",
+      ".skilled/skills/system-spec-kit/runtime/dist/hooks/claude/session-prime.js",
+      ".skilled/skills/sk-git/scripts/lib/git-context.mjs",
+      ".skilled/skills/sk-git/scripts/hooks/git-message-gate.mjs",
+      ".dsh/plugins/repo-guards/README.md",
+      ".dsh/plugins/repo-guards/adapters/goal-context.mjs",
+      ".dsh/plugins/repo-guards/adapters/dsh-llm.mjs",
+      ".dsh/plugins/repo-guards/index.mjs",
+      ".dsh/patches/guards.patch.yml",
+      ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/guards-and-hooks.md",
+      ".dsh/SYNC.md",
+      "evidence/keyless-guards-boot.txt",
+      "evidence/message-contract-run.txt",
+      ".pi/extensions/session-start-context.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal-core.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/goal/lib/goal-core.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "session-prime.js",
+        "kind": "code",
+        "path": ".skilled/skills/system-spec-kit/runtime/dist/hooks/claude/session-prime.js",
+        "source": "derived"
+      },
+      {
+        "name": "git-context.mjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-git/scripts/lib/git-context.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "git-message-gate.mjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-git/scripts/hooks/git-message-gate.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".dsh/plugins/repo-guards/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal-context.mjs",
+        "kind": "file",
+        "path": ".dsh/plugins/repo-guards/adapters/goal-context.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "dsh-llm.mjs",
+        "kind": "file",
+        "path": ".dsh/plugins/repo-guards/adapters/dsh-llm.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "index.mjs",
+        "kind": "file",
+        "path": ".dsh/plugins/repo-guards/index.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "guards.patch.yml",
+        "kind": "config",
+        "path": ".dsh/patches/guards.patch.yml",
+        "source": "derived"
+      },
+      {
+        "name": "guards-and-hooks.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/guards-and-hooks.md",
+        "source": "derived"
+      },
+      {
+        "name": "SYNC.md",
+        "kind": "doc",
+        "path": ".dsh/SYNC.md",
+        "source": "derived"
+      },
+      {
+        "name": "keyless-guards-boot.txt",
+        "kind": "file",
+        "path": "evidence/keyless-guards-boot.txt",
+        "source": "derived"
+      },
+      {
+        "name": "message-contract-run.txt",
+        "kind": "file",
+        "path": "evidence/message-contract-run.txt",
+        "source": "derived"
+      },
+      {
+        "name": "session-start-context.ts",
+        "kind": "code",
+        "path": ".pi/extensions/session-start-context.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The dsh native goal service holds one goal per session and reads no `goal.md`, so a dsh dispatch never sees the bound packet goal",
+    "created_at": "2026-11-05T23:21:57Z",
+    "last_save_at": "2026-12-11T15:09:08.358Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:ddf88a9912ae4a77242e8f8c81e715cf52723dbca9caae411ea182a3844e6379",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "fc414b77b554ab3cc58c6cd25de3d02eac17a07852388cfdc9a011c06f26874a",
+      "plan.md": "887f8a0719a3bffcf4bc2e54ec3c75977f647bff0fe437daef39579f15116848",
+      "tasks.md": "966bb8f2eb3683fb73802b0cc68ffcee1090607c1029d2148fba7a5be71ac296",
+      "implementation-summary.md": "5a1f5ad9cc12971e1ca323f072dd930473db8fddce9451711c0bf7db0b5152bd"
+    },
+    "last_active_at": null
+  }
+}

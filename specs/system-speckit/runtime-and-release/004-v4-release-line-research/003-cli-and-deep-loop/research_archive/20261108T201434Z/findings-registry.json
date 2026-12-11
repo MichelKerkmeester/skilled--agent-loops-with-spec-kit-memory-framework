@@ -9,7 +9,7 @@
     {
       "id": "question-1-hermes-removal-v4-0-2-0-which-live-references-to-cli-hermes-hermes-or-the-hermes",
       "inboxId": null,
-      "text": "Hermes removal (v4.0.2.0): which live references to cli-hermes, .hermes/ or the hermes shell function remain in .skilled/skills/cli-external-orchestration/**, .skilled/skills/system-deep-loop/** or .skilled/commands/deep/**?",
+      "text": "Hermes removal (v4.0.2.0): which live references to cli-hermes, .hermes/ or the hermes shell function remain in .skilled/skills/system-cli-orchestration/**, .skilled/skills/system-deep-loop/** or .skilled/commands/deep/**?",
       "origin": "legacy-import",
       "source": "key-questions",
       "injectedAtIteration": 0,
@@ -19,9 +19,9 @@
       "resolved": true
     },
     {
-      "id": "question-2-deepseek-harness-v4-0-2-0-does-skilled-skills-cli-external-orchestration-cli-dee",
+      "id": "question-2-deepseek-harness-v4-0-2-0-does-skilled-skills-system-cli-orchestration-cli-dee",
       "inboxId": null,
-      "text": "DeepSeek Harness (v4.0.2.0): does .skilled/skills/cli-external-orchestration/cli-deepseek-harness/** match its release-note claims (thirteen dispatch rules, three patches, pinned dsh release, two-id model roster) and the cli-deepseek-harness builder in .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs?",
+      "text": "DeepSeek Harness (v4.0.2.0): does .skilled/skills/system-cli-orchestration/cli-deepseek-harness/** match its release-note claims (thirteen dispatch rules, three patches, pinned dsh release, two-id model roster) and the cli-deepseek-harness builder in .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs?",
       "origin": "legacy-import",
       "source": "key-questions",
       "injectedAtIteration": 0,
@@ -82,30 +82,6 @@
       "id": "question-7-write-containment-and-lane-resume-v4-0-0-16-does-runtime-lib-deep-loop-write-con",
       "inboxId": null,
       "text": "Write containment and lane resume (v4.0.0.16): does runtime/lib/deep-loop/write-containment.ts and the fan-out resume path do what the v4.0.0.16 note claims?",
-      "origin": "legacy-import",
-      "source": "key-questions",
-      "injectedAtIteration": 0,
-      "promotedQuestionId": null,
-      "addedAtIteration": 0,
-      "resolvedAtIteration": null,
-      "resolved": false
-    },
-    {
-      "id": "question-8-cli-classifier-and-cli-jev-v4-0-0-2-v4-0-0-3-v4-0-1-0-do-the-router-phrases-jev-",
-      "inboxId": null,
-      "text": "cli-classifier and cli-jev (v4.0.0.2, v4.0.0.3, v4.0.1.0): do the router phrases, Jev feature switches and stored-key behavior in .skilled/skills/cli-classifier/** match the notes and their own hub-router.json, mode-registry.json and ROUTER.md?",
-      "origin": "legacy-import",
-      "source": "key-questions",
-      "injectedAtIteration": 0,
-      "promotedQuestionId": null,
-      "addedAtIteration": 0,
-      "resolvedAtIteration": null,
-      "resolved": false
-    },
-    {
-      "id": "question-9-hub-canon-v4-0-1-0-do-the-cli-external-orchestration-and-cli-classifier-hubs-and",
-      "inboxId": null,
-      "text": "Hub canon (v4.0.1.0): do the cli-external-orchestration and cli-classifier hubs and every mode follow the parent-hub canon and the rule that each skill routes from its own ROUTER.md?",
       "origin": "legacy-import",
       "source": "key-questions",
       "injectedAtIteration": 0,
@@ -208,28 +184,6 @@
       "resolvedAtIteration": null
     },
     {
-      "id": "question-8-cli-classifier-and-cli-jev-v4-0-0-2-v4-0-0-3-v4-0-1-0-do-the-router-phrases-jev-",
-      "inboxId": null,
-      "text": "cli-classifier and cli-jev (v4.0.0.2, v4.0.0.3, v4.0.1.0): do the router phrases, Jev feature switches and stored-key behavior in .skilled/skills/cli-classifier/** match the notes and their own hub-router.json, mode-registry.json and ROUTER.md?",
-      "origin": "legacy-import",
-      "source": "key-questions",
-      "injectedAtIteration": 0,
-      "promotedQuestionId": null,
-      "addedAtIteration": 0,
-      "resolvedAtIteration": null
-    },
-    {
-      "id": "question-9-hub-canon-v4-0-1-0-do-the-cli-external-orchestration-and-cli-classifier-hubs-and",
-      "inboxId": null,
-      "text": "Hub canon (v4.0.1.0): do the cli-external-orchestration and cli-classifier hubs and every mode follow the parent-hub canon and the rule that each skill routes from its own ROUTER.md?",
-      "origin": "legacy-import",
-      "source": "key-questions",
-      "injectedAtIteration": 0,
-      "promotedQuestionId": null,
-      "addedAtIteration": 0,
-      "resolvedAtIteration": null
-    },
-    {
       "id": "question-10-over-engineering-which-system-deep-loop-runtime-surfaces-divergent-pivot-legacy-",
       "inboxId": null,
       "text": "Over-engineering: which system-deep-loop runtime surfaces (divergent pivot, legacy projection, idea lifecycle, observability, wave planner) have no live caller or test, and what would break if each were removed?",
@@ -267,7 +221,7 @@
     {
       "id": "question-1-hermes-removal-v4-0-2-0-which-live-references-to-cli-hermes-hermes-or-the-hermes",
       "inboxId": null,
-      "text": "Hermes removal (v4.0.2.0): which live references to cli-hermes, .hermes/ or the hermes shell function remain in .skilled/skills/cli-external-orchestration/**, .skilled/skills/system-deep-loop/** or .skilled/commands/deep/**?",
+      "text": "Hermes removal (v4.0.2.0): which live references to cli-hermes, .hermes/ or the hermes shell function remain in .skilled/skills/system-cli-orchestration/**, .skilled/skills/system-deep-loop/** or .skilled/commands/deep/**?",
       "origin": "legacy-import",
       "source": "key-questions",
       "injectedAtIteration": 0,
@@ -276,9 +230,9 @@
       "resolvedAtIteration": 1
     },
     {
-      "id": "question-2-deepseek-harness-v4-0-2-0-does-skilled-skills-cli-external-orchestration-cli-dee",
+      "id": "question-2-deepseek-harness-v4-0-2-0-does-skilled-skills-system-cli-orchestration-cli-dee",
       "inboxId": null,
-      "text": "DeepSeek Harness (v4.0.2.0): does .skilled/skills/cli-external-orchestration/cli-deepseek-harness/** match its release-note claims (thirteen dispatch rules, three patches, pinned dsh release, two-id model roster) and the cli-deepseek-harness builder in .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs?",
+      "text": "DeepSeek Harness (v4.0.2.0): does .skilled/skills/system-cli-orchestration/cli-deepseek-harness/** match its release-note claims (thirteen dispatch rules, three patches, pinned dsh release, two-id model roster) and the cli-deepseek-harness builder in .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs?",
       "origin": "legacy-import",
       "source": "key-questions",
       "injectedAtIteration": 0,
@@ -334,11 +288,6 @@
       "source": "iteration-markdown"
     },
     {
-      "text": "Single-executor dispatch, mode retirement, convergence, write containment, cli-classifier/cli-jev, hub canon, over-engineering, UX and extension remain open from the strategy.",
-      "addedAtIteration": 2,
-      "source": "iteration-markdown"
-    },
-    {
       "text": "Fan-out parity: for every executor kind, do `LINEAGE_COMMAND_ADAPTERS`, `EXECUTOR_KINDS`, `EXECUTOR_KIND_FLAG_SUPPORT`, the model allowlists in `executor-config.ts`, and each `cli-*/SKILL.md` agree? (next focus)",
       "addedAtIteration": 2,
       "source": "iteration-markdown"
@@ -350,8 +299,6 @@
     "Mode retirement (v4.0.0.7): which remnants of agent-improvement or model-benchmark survive in system-deep-loop runtime code, mode-registry.json, /deep:* commands or tests?",
     "Convergence (v4.0.0.3, v4.0.0.16): do runtime/scripts/convergence.cjs and deep-research/scripts/reduce-state.cjs honor stopPolicy, minIterations and the four convergence modes as deep-research/references/convergence/convergence.md documents?",
     "Write containment and lane resume (v4.0.0.16): does runtime/lib/deep-loop/write-containment.ts and the fan-out resume path do what the v4.0.0.16 note claims?",
-    "cli-classifier and cli-jev (v4.0.0.2, v4.0.0.3, v4.0.1.0): do the router phrases, Jev feature switches and stored-key behavior in .skilled/skills/cli-classifier/** match the notes and their own hub-router.json, mode-registry.json and ROUTER.md?",
-    "Hub canon (v4.0.1.0): do the cli-external-orchestration and cli-classifier hubs and every mode follow the parent-hub canon and the rule that each skill routes from its own ROUTER.md?",
     "Over-engineering: which system-deep-loop runtime surfaces (divergent pivot, legacy projection, idea lifecycle, observability, wave planner) have no live caller or test, and what would break if each were removed?",
     "UX: which steps of deep-research-auto.yaml, deep-research-presentation.txt or the cli-*/SKILL.md dispatch rules are unclear, contradictory or impossible to execute for the operator or an AI user?",
     "Extension: which concrete extensions of the fan-out runner, the executor registry or ai-council would remove the manual steps and defects found in this cluster?"
@@ -431,7 +378,7 @@
     },
     {
       "id": "finding-1-4-the-packet-documents-a-narrower-rule-and-an-explicit-fan-out-exception-a-single-",
-      "text": "The packet documents a narrower rule and an explicit fan-out exception: a single dispatch uses a scratch cwd outside the checkout, but deep-loop fan-out \"runs with `cwd` set to its lineage directory and a disposable `DSH_HOME` under the OS temp directory\" [SOURCE: .skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md:105]. The packet's NEVER list forbids only the repository root as cwd [SOURCE: .skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md:116].",
+      "text": "The packet documents a narrower rule and an explicit fan-out exception: a single dispatch uses a scratch cwd outside the checkout, but deep-loop fan-out \"runs with `cwd` set to its lineage directory and a disposable `DSH_HOME` under the OS temp directory\" [SOURCE: .skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md:105]. The packet's NEVER list forbids only the repository root as cwd [SOURCE: .skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md:116].",
       "addedAtIteration": 1,
       "sources": []
     },
@@ -467,7 +414,7 @@
     },
     {
       "id": "finding-1-8-verify-rg-n-start-outside-the-repository-skilled-changelog-skilled-v4-0-2-0-md-r",
-      "text": "Verify: `rg -n \"start outside the repository\" .skilled/changelog/skilled/v4.0.2.0.md`; `rg -n \"cwd: path.resolve\\\\(options.lineageDir\\\\)\" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`; `rg -n \"Never start dsh with the repository root\" .skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md`.",
+      "text": "Verify: `rg -n \"start outside the repository\" .skilled/changelog/skilled/v4.0.2.0.md`; `rg -n \"cwd: path.resolve\\\\(options.lineageDir\\\\)\" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`; `rg -n \"Never start dsh with the repository root\" .skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md`.",
       "addedAtIteration": 1,
       "sources": []
     },
@@ -479,19 +426,19 @@
     },
     {
       "id": "finding-2-20-cli-opencode-skill-md-states-the-same-default-variant-and-format-for-both-versio",
-      "text": "`cli-opencode/SKILL.md` states the same default, variant and format for both versions [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:103].",
+      "text": "`cli-opencode/SKILL.md` states the same default, variant and format for both versions [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:103].",
       "addedAtIteration": 2,
       "sources": []
     },
     {
       "id": "finding-2-11-executor-config-ts-exports-dsh-supported-models-with-exactly-two-ids-and-dsh-def",
-      "text": "`executor-config.ts` exports `DSH_SUPPORTED_MODELS` with exactly two ids and `DSH_DEFAULT_MODEL` [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:264] [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:270], plus `isDshModelAllowed` [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:272]. It exports no `DSH_VERSION`; the pin lives only in the runner [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2948] and the packet [SOURCE: .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/cli-reference.md:53].",
+      "text": "`executor-config.ts` exports `DSH_SUPPORTED_MODELS` with exactly two ids and `DSH_DEFAULT_MODEL` [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:264] [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:270], plus `isDshModelAllowed` [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:272]. It exports no `DSH_VERSION`; the pin lives only in the runner [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2948] and the packet [SOURCE: .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/cli-reference.md:53].",
       "addedAtIteration": 2,
       "sources": []
     },
     {
       "id": "finding-2-3-hard-rules-json-contains-exactly-13-entries-source-skilled-skills-cli-external-o",
-      "text": "`hard-rules.json` contains exactly 13 entries [SOURCE: .skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json:1], and the packet calls them \"the thirteen rules this shape satisfies\" [SOURCE: .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/cli-reference.md:201].",
+      "text": "`hard-rules.json` contains exactly 13 entries [SOURCE: .skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json:1], and the packet calls them \"the thirteen rules this shape satisfies\" [SOURCE: .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/cli-reference.md:201].",
       "addedAtIteration": 2,
       "sources": []
     },
@@ -575,13 +522,13 @@
     },
     {
       "id": "finding-2-13-the-three-sources-agree-today-packet-roster-deepseek-v4-1-flash-1017-and-deepsee",
-      "text": "The three sources agree today: packet roster `deepseek-v4.1-flash-1017` and `deepseek-v4.1-flash` [SOURCE: .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/providers-and-models.md:45], registry roster and default [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:264], runner roster and default [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2943]. The installed binary reports `0.2.2-rc.1`, matching the pin.",
+      "text": "The three sources agree today: packet roster `deepseek-v4.1-flash-1017` and `deepseek-v4.1-flash` [SOURCE: .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/providers-and-models.md:45], registry roster and default [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:264], runner roster and default [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2943]. The installed binary reports `0.2.2-rc.1`, matching the pin.",
       "addedAtIteration": 2,
       "sources": []
     },
     {
       "id": "finding-2-5-the-unenforced-rule-is-the-same-cwd-gap-iteration-1-recorded-as-f1-this-iteratio",
-      "text": "The unenforced rule is the same cwd gap iteration 1 recorded as F1. This iteration ties it to the rule inventory: `no-repo-root-dotenv` [SOURCE: .skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json:69] has no corresponding check in the builder.",
+      "text": "The unenforced rule is the same cwd gap iteration 1 recorded as F1. This iteration ties it to the rule inventory: `no-repo-root-dotenv` [SOURCE: .skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json:69] has no corresponding check in the builder.",
       "addedAtIteration": 2,
       "sources": []
     },
@@ -604,8 +551,8 @@
       "sources": []
     },
     {
-      "id": "finding-2-8-verify-node-e-console-log-require-skilled-skills-cli-external-orchestration-cli-",
-      "text": "Verify: `node -e \"console.log(require('./.skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json').length)\"` prints 13; `rg -n \"cwd: path.resolve\\\\(options.lineageDir\\\\)\" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`.",
+      "id": "finding-2-8-verify-node-e-console-log-require-skilled-skills-system-cli-orchestration-cli-",
+      "text": "Verify: `node -e \"console.log(require('./.skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json').length)\"` prints 13; `rg -n \"cwd: path.resolve\\\\(options.lineageDir\\\\)\" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`.",
       "addedAtIteration": 2,
       "sources": []
     },
@@ -617,7 +564,7 @@
     },
     {
       "id": "finding-2-24-verify-rg-n-opencode-default-model-skilled-skills-system-deep-loop-runtime-scrip",
-      "text": "Verify: `rg -n \"OPENCODE_DEFAULT_MODEL\" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`; `rg -n \"llmgateway/deepseek-v4.1-flash-1017\" .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md`.",
+      "text": "Verify: `rg -n \"OPENCODE_DEFAULT_MODEL\" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`; `rg -n \"llmgateway/deepseek-v4.1-flash-1017\" .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md`.",
       "addedAtIteration": 2,
       "sources": []
     }

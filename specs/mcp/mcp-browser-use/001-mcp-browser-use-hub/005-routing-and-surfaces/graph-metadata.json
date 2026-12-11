@@ -51,10 +51,10 @@
       ".skilled/skills/mcp-browser-use/mcp-chrome-devtools/feature-catalog/feature-catalog.md",
       ".skilled/skills/mcp-tooling/graph-metadata.json",
       ".skilled/skills/mcp-code-mode/graph-metadata.json",
-      ".skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts",
-      ".skilled/skills/system-skill-advisor/references/scoring/advisor-scorer.md",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/capture-local-native-divergence-ledger.mjs",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/fixtures/gate2-golden-prompts.jsonl"
+      ".skilled/skills/sk-doc/sk-create-skill/scripts/tests/skill-root-metadata-contract.test.cjs",
+      ".skilled/commands/doctor/scripts/tests/check-mcp-mutation-class.test.sh",
+      ".skilled/bin/tests/compiled-route-admission.test.cjs",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/mcp-tooling/manifest.json"
     ],
     "entities": [
       {
@@ -142,27 +142,27 @@
         "source": "derived"
       },
       {
-        "name": "explicit.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts",
-        "source": "derived"
-      },
-      {
-        "name": "advisor-scorer.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skill-advisor/references/scoring/advisor-scorer.md",
-        "source": "derived"
-      },
-      {
-        "name": "capture-local-native-divergence-ledger.mjs",
+        "name": "skill-root-metadata-contract.test.cjs",
         "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/capture-local-native-divergence-ledger.mjs",
+        "path": ".skilled/skills/sk-doc/sk-create-skill/scripts/tests/skill-root-metadata-contract.test.cjs",
         "source": "derived"
       },
       {
-        "name": "gate2-golden-prompts.jsonl",
+        "name": "check-mcp-mutation-class.test.sh",
+        "kind": "script",
+        "path": ".skilled/commands/doctor/scripts/tests/check-mcp-mutation-class.test.sh",
+        "source": "derived"
+      },
+      {
+        "name": "compiled-route-admission.test.cjs",
         "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/fixtures/gate2-golden-prompts.jsonl",
+        "path": ".skilled/bin/tests/compiled-route-admission.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "manifest.json",
+        "kind": "config",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/mcp-tooling/manifest.json",
         "source": "derived"
       },
       {
@@ -204,7 +204,7 @@
     ],
     "causal_summary": "The advisor still sends browser requests to `mcp-tooling`: a Chrome DevTools request scores `mcp-tooling` at 0.95 today",
     "created_at": "2026-11-21T08:11:45Z",
-    "last_save_at": "2026-11-24T07:03:24.091Z",
+    "last_save_at": "2026-12-11T15:11:17.569Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [

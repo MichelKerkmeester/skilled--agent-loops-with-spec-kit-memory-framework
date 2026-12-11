@@ -52,7 +52,7 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
 | AC-001 | REQ-001 | Given the wired sk-code router, When `verify-router-sync.cjs` runs, Then it prints `router-sync: 5/5 checks passed` with no orphan line | Observed `router-sync: 5/5 checks passed`; the baseline printed `4/5` with four orphans | Met | - |
-| AC-002 | REQ-002 | Given the edited hubs, When `parent-skill-check.cjs` runs on sk-code, cli-external-orchestration and sk-doc, Then each passes with 0 warnings | Each printed `OK: parent-skill-check — all hard invariants passed, 0 warnings` | Met | - |
+| AC-002 | REQ-002 | Given the edited hubs, When `parent-skill-check.cjs` runs on sk-code, system-cli-orchestration and sk-doc, Then each passes with 0 warnings | Each printed `OK: parent-skill-check — all hard invariants passed, 0 warnings` | Met | - |
 | AC-003 | REQ-003 | Given the sk-git and sk-create-skill routers, When their maps are read, Then FINISH names `references/blast-radius.md` and PARENT_HUB names `references/parent-skill/skill-hub-routing.md` | `rg` finds both map lines; leaf-manifest `--check` prints OK for all four skills; `node --test` prints `pass 152`, `fail 0` | Met | - |
 | AC-004 | REQ-004 | Given the moved references, When `rg 'expands .AGENTS\|WHAT THIS RULE IS NOT'` runs over them, Then it prints nothing | rg exit 1 with no output | Met | - |
 | AC-005 | REQ-005 | Given the four patch entries, When the shape gate runs, Then each exits 0 | `check_changelog_shape.py` exit 0 on all four and on `v4.3.0.0.md`; voice scan 0 hard blockers | Met | - |

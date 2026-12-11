@@ -59,7 +59,7 @@ None of these changes runtime behavior. Agents load from the right files. The co
 |---|---|---|---|---|
 | D1 | `.skilled/skills/system-deep-loop/deep-review/SKILL.md:264`, `.../references/protocol/loop-state-and-gates.md` (status enum after `:76`) | Status enum `complete \| timeout \| error \| stuck \| insight` | `.skilled/agents/deep-review.md:236` also allows `thought`. The research sibling lists all six | **[merge-verified]** (SKILL line) |
 | D2 | `.skilled/skills/system-deep-loop/deep-research/README.md:28` | The loop runs through the agent's "Read, WebFetch, Grep and Glob tool set" | The agent also has `write`, `edit` and `bash`, and the same README relies on writes at `:88` | **[merge-verified]** |
-| D3 | `.skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247` | "11 agents via `.skilled/agents/*.md`", counted with the built-ins `general` and `plan` | It leaves out `code` and `design`. It calls `prompt-improver` `/deep:*`-owned, but its dispatchers are `/prompt:improve` and `orchestrate`. It says `ai-council` is "never direct", but `/speckit:ai-council` reaches it directly | **[merge-verified]** |
+| D3 | `.skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247` | "11 agents via `.skilled/agents/*.md`", counted with the built-ins `general` and `plan` | It leaves out `code` and `design`. It calls `prompt-improver` `/deep:*`-owned, but its dispatchers are `/prompt:improve` and `orchestrate`. It says `ai-council` is "never direct", but `/speckit:ai-council` reaches it directly | **[merge-verified]** |
 | D4 | `README.md:1017` | Deep Review is "read-only on code" | The agent may write and edit, and a rule forbids code changes. Read as "changes no code" it holds. Read as a tool claim it does not | **[lineage]**, wording |
 
 ---
@@ -80,7 +80,7 @@ None of these changes runtime behavior. Agents load from the right files. The co
 
 These came from running the research, not from the docs under study. They are recorded because they change how the next Vibe run must be set up.
 
-- **V1. Mistral bills two separate pools.** `GET /v1/billing/budget` returns a `vibe_budget` (€255, 0% used) and an `api_budget` (€25.50, 100% used). A Vibe dispatch with `MISTRAL_API_KEY` in its environment billed the API pool and failed with `402 API budget exhausted`. After a browser sign-in (`vibe --setup`), the keychain held a second key. A dispatch with `MISTRAL_API_KEY` removed from its environment used that key and billed the Vibe pool. One probe moved the Vibe budget from 0% to 0.00053% and left the API budget unchanged. This run then used 0.17% of the Vibe budget. It settles part of the UNKNOWN in `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/references/providers-and-models.md` §7. It also contradicts that skill's rule that a dispatch must export `MISTRAL_API_KEY` (`SKILL.md` §3 Provider Preflight), since the key in the environment overrides the keychain sign-in. **[merge-verified]**
+- **V1. Mistral bills two separate pools.** `GET /v1/billing/budget` returns a `vibe_budget` (€255, 0% used) and an `api_budget` (€25.50, 100% used). A Vibe dispatch with `MISTRAL_API_KEY` in its environment billed the API pool and failed with `402 API budget exhausted`. After a browser sign-in (`vibe --setup`), the keychain held a second key. A dispatch with `MISTRAL_API_KEY` removed from its environment used that key and billed the Vibe pool. One probe moved the Vibe budget from 0% to 0.00053% and left the API budget unchanged. This run then used 0.17% of the Vibe budget. It settles part of the UNKNOWN in `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/references/providers-and-models.md` §7. It also contradicts that skill's rule that a dispatch must export `MISTRAL_API_KEY` (`SKILL.md` §3 Provider Preflight), since the key in the environment overrides the keychain sign-in. **[merge-verified]**
 - **V2. The runner reads a billing refusal as a crash.** `detectQuotaExhaustion` in `runtime/scripts/lib/cli-guards.cjs:209-216` does not match Mistral's `API budget exhausted` / `billing_api_budget_exhausted` line. It returns `null` for it, so the 402 counted as failure class `exit` instead of `quota`. **[merge-verified]**: called the function on the captured line.
 
 ---
@@ -115,7 +115,7 @@ Ranked by how far each one misleads a reader or an operator:
 - **Saturated:** runtime lists (eight surfaces found), the sync docs, the deep-loop skill and playbook surface.
 - **Lineage disagreement:** one, the `.opencode/agents` symlink. It was settled by a re-read in favor of `vibe-b`.
 - **Pivots, Council artifacts, overrides:** none. The run used `stopPolicy: max-iterations` and default convergence mode.
-- **Remaining frontier:** skill docs outside `system-deep-loop`, `cli-external-orchestration` and `system-spec-kit` were not swept line by line. Neither were the `.claude/README.md` and `.dsh/README.md` bodies beyond their tree claims.
+- **Remaining frontier:** skill docs outside `system-deep-loop`, `system-cli-orchestration` and `system-spec-kit` were not swept line by line. Neither were the `.claude/README.md` and `.dsh/README.md` bodies beyond their tree claims.
 
 ---
 

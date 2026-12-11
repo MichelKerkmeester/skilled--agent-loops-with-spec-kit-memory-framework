@@ -247,7 +247,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/README.md",
       "phrases": [
         "opencode cli"
       ],
@@ -255,15 +255,15 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/benchmark/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/benchmark/README.md",
       "phrases": [
-        "cli external orchestration skill benchmark artifacts"
+        "system cli orchestration skill benchmark artifacts"
       ],
       "score": 0
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/README.md",
       "phrases": [
         "deep reasoning"
       ],
@@ -271,7 +271,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/benchmark/README.md",
       "phrases": [
         "cli claude code skill benchmark artifacts"
       ],
@@ -279,7 +279,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md",
       "phrases": [
         "claude code plan mode read only",
         "claude code vs opencode comparison"
@@ -288,7 +288,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/integration-patterns.md",
       "phrases": [
         "claude code deep reasoning delegation"
       ],
@@ -296,7 +296,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/assets/prompt-templates.md",
       "phrases": [
         "codex web research template"
       ],
@@ -304,7 +304,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/providers-and-models.md",
       "phrases": [
         "devin glm swe grok deepseek dispatch"
       ],
@@ -312,7 +312,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/README.md",
       "phrases": [
         "delegate to opencode",
         "opencode run"
@@ -321,7 +321,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/assets/prompt-quality-card.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/assets/prompt-quality-card.md",
       "phrases": [
         "opencode dispatch framework precedence",
         "opencode model overrides",
@@ -331,7 +331,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/assets/prompt-templates.md",
       "phrases": [
         "opencode ablation suite template",
         "opencode memory epilogue",
@@ -343,7 +343,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/benchmark/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/benchmark/README.md",
       "phrases": [
         "cli opencode benchmark",
         "cli opencode goal hook validation report",
@@ -1398,7 +1398,7 @@ It is not. It has no memory of this session, and no access to what you already r
 Five things, in order. None is optional, and the first is a hard rule elsewhere.
 
 1. **Read the executor's own contract.** `AGENTS.md` Dispatch Rules require reading
-   `cli-external-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
+   `system-cli-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
    This file does not repeat what those documents say, and neither should you, a
    dispatch flag copied into prose goes stale the next time the CLI changes.
 2. **Bind the write authority.** Say where the delegate may write before it starts.
@@ -2045,7 +2045,7 @@ It is not. It has no memory of this session, and no access to what you already r
 Five things, in order. None is optional, and the first is a hard rule elsewhere.
 
 1. **Read the executor's own contract.** `AGENTS.md` Dispatch Rules require reading
-   `cli-external-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
+   `system-cli-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
    This file does not repeat what those documents say, and neither should you, a
    dispatch flag copied into prose goes stale the next time the CLI changes.
 2. **Bind the write authority.** Say where the delegate may write before it starts.

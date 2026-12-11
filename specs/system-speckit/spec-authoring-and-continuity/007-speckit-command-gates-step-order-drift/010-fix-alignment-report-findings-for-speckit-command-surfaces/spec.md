@@ -123,7 +123,7 @@ The run reported 26 findings, of which 3 are outside the scope. Of the 23 in sco
 | `.skilled/skills/system-spec-kit/feature-catalog/lifecycle/speckit-autopilot-lifecycle.md` | Modify | Plan carries the same autopilot contract as implement and complete |
 | `.skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/spec-folder-literal-naming-ai-derived-slugs.md` | Modify | The activity lives in the shared include |
 | `.skilled/skills/system-spec-kit/manual-testing-playbook/retrieval/session-recovery-spec-kit-resume.md` | Modify | Scenario tests the detection order the workflow has |
-| `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` | Modify | One check per file, each with the wording that file holds |
+| `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` | Modify | One check per file, each with the wording that file holds |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/test-phase-command-workflows.js` | Modify | Pin the `predicate_grammar`, `checkpoint_options` and `documentation_levels` pointers |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/speckit-autopilot-contract.vitest.ts` | Modify | Fail when `merge_on_clean` is in the lifecycle sequence |
 | `.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/scoring-compatibility.json` | Modify | Python rows: plan 7 steps, complete 13 steps |

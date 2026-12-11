@@ -129,7 +129,7 @@ Deterministic `route-gold` proves config-replay equivalence, but the **primary**
 - **BUILD:** cli-codex `gpt-5.6-sol`, reasoning `high`, tier `fast`.
 - **VERIFY:** cli-codex `gpt-5.6-sol`, reasoning `xhigh`, tier `fast`, refute-first / adversarial; neutral framing to avoid content-filter blocks, structural self-trace fallback.
 - **Model-subject runs:** cli-opencode (native live path) + the new cli-codex adapter.
-- **Discipline:** READ `.opencode/skills/cli-external-orchestration/cli-X/SKILL.md` before composing any cli-X prompt. Executor name is the HOW; it runs inside the skill's workflow, never replaces it.
+- **Discipline:** READ `.opencode/skills/system-cli-orchestration/cli-X/SKILL.md` before composing any cli-X prompt. Executor name is the HOW; it runs inside the skill's workflow, never replaces it.
 
 ---
 

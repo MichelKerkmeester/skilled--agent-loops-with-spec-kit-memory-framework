@@ -106,4 +106,4 @@ Each command exits 0 and writes nothing. The `/doctor-runtime-mirrors` prompt ru
 - [`.skilled/hooks/README.md`](../.skilled/hooks/README.md): the hook cores and the coverage matrix
 - [`AGENTS.md`](../AGENTS.md): the shared instruction file
 - [`README.md`](../README.md): the repository overview
-- [The Codex dispatch skill](../.skilled/skills/cli-external-orchestration/cli-codex/README.md): how another runtime hands work to Codex
+- [The Codex dispatch skill](../.skilled/skills/system-cli-orchestration/cli-codex/README.md): how another runtime hands work to Codex

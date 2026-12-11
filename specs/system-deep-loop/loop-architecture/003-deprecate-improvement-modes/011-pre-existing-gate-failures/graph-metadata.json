@@ -40,7 +40,6 @@
       "tasks.md",
       "acceptance-criteria.md",
       "implementation-summary.md",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py",
       ".skilled/skills/system-deep-loop/graph-metadata.json",
       ".github/scripts/tests/broken-move-drill.sh",
       ".skilled/skills/system-spec-kit/runtime/cli/spec/template-phrase-lint.mjs",
@@ -81,12 +80,6 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "skill_advisor.py",
-        "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py",
         "source": "derived"
       },
       {
@@ -196,11 +189,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Overview Five",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The compiled-route sync builds its runtime closure from the authored program under `specs/sk-doc/zarchive/019-skill-routing-refactor/015-router-unification-program/`",
     "created_at": "2026-10-11T04:57:15Z",
-    "last_save_at": "2026-11-10T05:41:04.533Z",
+    "last_save_at": "2026-12-11T10:20:39.706Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,13 +209,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ed58c0bea6fa70f26e243daf0eea021209a03afbce2f3de296d3a1e77c4f3ebd",
+    "source_fingerprint": "sha256:991fe63d16e67b382ab3dfa221f0ab382000c903a7238660d27683afdb73e088",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "16bf5ffaabde74f2ec0dc4b3f7553cf795430f483bd6f96e8a75ac88c974c228",
+      "spec.md": "68d54ed449d37a694f02743cddf91df43598bcb45f9d8e692c75d4c965937cc5",
       "plan.md": "3648fe1abc41f3bdeecda8be7b886d4af60733ee381d19608678bfc80c6323d5",
       "tasks.md": "2418d8f54991a69c1db831cd7cb16832354e965d44075566dae80f53c5ba27c8",
-      "implementation-summary.md": "9a4db48c53c8deab6e9c8a17e8bf256e89ee1415d39b50dc3430405b72281ef0"
+      "implementation-summary.md": "52a42feb075d84db0fc903a24eaa9332de987b1725c489f9d66daf75e663a5af"
     },
     "last_active_at": null
   }

@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/015-vibe-turn-start-advisor-and-dist",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/015-vibe-turn-start-advisor-and-dist",
+  "parent_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "vibe turn start advisor and dist",
+      "phase 15 vibe turn start",
+      "vibe pre_agent advisor brief",
+      "vibe dist freshness post_tool",
+      "vibe turn start advisor and dist plan",
+      "vibe turn start advisor and dist tasks",
+      "vibe turn start advisor and dist goal",
+      "vibe turn start advisor and dist implementation summary"
+    ],
+    "key_topics": [
+      "vibe",
+      "turn",
+      "start",
+      "advisor",
+      "dist",
+      "phase",
+      "brief",
+      "freshness",
+      "plan",
+      "tasks",
+      "goal",
+      "implementation"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/hooks/session-lifecycle/vibe/turn-start.mjs",
+      ".vibe/plugins/repo-guards/dist-freshness.mjs",
+      ".vibe/hooks.toml",
+      ".vibe/SYNC.md",
+      ".skilled/hooks/session-lifecycle/vibe/turn-start.test.mjs",
+      ".vibe/plugins/repo-guards/tests/dist-freshness.test.mjs",
+      ".skilled/hooks/session-lifecycle/vibe/README.md",
+      ".skilled/hooks/dist-freshness/README.md",
+      "scratch/wire.md",
+      "scratch/latency.md",
+      "scratch/dedupe.txt",
+      ".skilled/skills/sk-code/sk-code-quality/scripts/check-dist-staleness.sh"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "turn-start.mjs",
+        "kind": "file",
+        "path": ".skilled/hooks/session-lifecycle/vibe/turn-start.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "dist-freshness.mjs",
+        "kind": "file",
+        "path": ".vibe/plugins/repo-guards/dist-freshness.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.toml",
+        "kind": "file",
+        "path": ".vibe/hooks.toml",
+        "source": "derived"
+      },
+      {
+        "name": "SYNC.md",
+        "kind": "doc",
+        "path": ".vibe/SYNC.md",
+        "source": "derived"
+      },
+      {
+        "name": "turn-start.test.mjs",
+        "kind": "file",
+        "path": ".skilled/hooks/session-lifecycle/vibe/turn-start.test.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "dist-freshness.test.mjs",
+        "kind": "file",
+        "path": ".vibe/plugins/repo-guards/tests/dist-freshness.test.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/hooks/session-lifecycle/vibe/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "wire.md",
+        "kind": "doc",
+        "path": "scratch/wire.md",
+        "source": "derived"
+      },
+      {
+        "name": "latency.md",
+        "kind": "doc",
+        "path": "scratch/latency.md",
+        "source": "derived"
+      },
+      {
+        "name": "dedupe.txt",
+        "kind": "file",
+        "path": "scratch/dedupe.txt",
+        "source": "derived"
+      },
+      {
+        "name": "check-dist-staleness.sh",
+        "kind": "script",
+        "path": ".skilled/skills/sk-code/sk-code-quality/scripts/check-dist-staleness.sh",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Mistral Vibe",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Every other governed runtime injects the skill advisor brief on each prompt, but a Vibe session sees it only if the model runs the skill step itself",
+    "created_at": "2026-11-14T20:13:08Z",
+    "last_save_at": "2026-12-11T15:09:09.159Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:9dfa5991a993968b9ff948cc0c085eea313ec9d53e6538e7cdddcb6bb949f9a0",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "69c18530f24357a50180c5b4692743871dc7c5dd2b16537f151bc7df8a9be22e",
+      "plan.md": "b58e6cc6b3585f6a24080575a2367d6c152798710efc9db530c79e141fdf5ce9",
+      "tasks.md": "61a64ce491811c78689527eec68328c06ad7953bbddc0b6a33e1a03364bf9bde",
+      "implementation-summary.md": "528b246828462252595f00edcf2cb9c5988c4d9f36e06cf112cc66d4c36fd6eb"
+    },
+    "last_active_at": null
+  }
+}

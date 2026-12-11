@@ -19,7 +19,7 @@ Q3: the concrete recommended section order, and the first-draft keep/merge/move/
 ### F-009 — The CLI-orchestrator count contradicts itself inside one document
 
 - `Internal Seams` line 730: "Six CLI-orchestrator skills became one hub."
-- `Orchestrating Other AIs` line 310: "Seven separate CLI-orchestrator skills became one hub", line 313: "The seven CLI-orchestrator skills live under one `cli-external-orchestration` hub", line 274: "any of the seven external CLIs" with a seven-name list, and line 45: the hub keeps "seven workflow modes".
+- `Orchestrating Other AIs` line 310: "Seven separate CLI-orchestrator skills became one hub", line 313: "The seven CLI-orchestrator skills live under one `system-cli-orchestration` hub", line 274: "any of the seven external CLIs" with a seven-name list, and line 45: the hub keeps "seven workflow modes".
 - One of the two numbers is wrong. The body's seven matches the named roster (`cli-opencode`, `cli-codex`, `cli-devin`, `cli-cursor`, `cli-pi`, `cli-claude-code`, `cli-hermes`) and the Upgrade Notes. This is a P1 consistency defect and a stale-count symptom of the same class as F-001/F-008.
 
 ### F-010 — "The agent names behave as before" is false as written
@@ -91,7 +91,7 @@ Ordering principles, in priority order: (1) why-first then what, (2) core system
 | 15 | `Plain-English Output` | doctrine block |
 | 16 | `Upgrade Notes` | position kept. Shape restructured, see below |
 | 17 | Appendix: `Under the Hood` | was `Internal Seams`, renamed, collapsed, deduped, `Six` fixed to `Seven` (F-009) |
-| — | `After This Draft` | removed (F-014). Four facts fold into owners: `.skilled/` root into Upgrade Notes, `cli-orca` and `cli-jev` into Orchestrating, mobile-surface retirement into One Code Skill |
+| — | `After This Draft` | removed (F-014). Three facts fold into owners: `.skilled/` root into Upgrade Notes, `cli-orca` into Orchestrating, mobile-surface retirement into One Code Skill |
 
 Remaining tie-break to verify in iteration 3: the relative order of Code, Documentation and Design inside the family block should be checked against README §7 SKILL LIBRARY's own sub-order. The current recommendation puts the authoring pair first with Code ahead of Documentation, which follows the F-007 README library observation. If §7 disagrees, the middle of the block flips without touching anything else.
 

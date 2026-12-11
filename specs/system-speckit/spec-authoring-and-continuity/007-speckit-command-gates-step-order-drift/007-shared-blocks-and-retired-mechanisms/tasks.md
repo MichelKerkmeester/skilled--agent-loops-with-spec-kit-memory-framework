@@ -77,7 +77,7 @@ Run every command from the repository root. `A` is `.skilled/commands/speckit/as
 - [x] T026 [P] Add the include row to Owned Assets (`.skilled/commands/speckit/implement.md`). Verify: `rg -c 'speckit-lifecycle-shared\.yaml' .skilled/commands/speckit/implement.md` prints 1.
 - [x] T027 [P] Add the include row to Owned Assets (`.skilled/commands/speckit/complete.md`). Verify: `rg -c 'speckit-lifecycle-shared\.yaml' .skilled/commands/speckit/complete.md` prints 1.
 - [x] T028 Repoint the goal offer test: `packet_goal` once in the include, the `#goal_prompting` pointer in each lifecycle workflow and the include in the `goal_prompt_choice` confinement list (`.opencode/plugins/tests/speckit-goal-offer-contract.test.cjs`). Verify: `node --test .opencode/plugins/tests/speckit-goal-offer-contract.test.cjs` exits 0 and prints `ℹ fail 0`.
-- [x] T029 Repoint the source rows at lines 34 and 48 to the include (`.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md`). Verify: `rg -n 'speckit-lifecycle-shared\.yaml' .skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` prints the lines that name `goal_prompting` and `packet_goal`.
+- [x] T029 Repoint the source rows at lines 34 and 48 to the include (`.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md`). Verify: `rg -n 'speckit-lifecycle-shared\.yaml' .skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` prints the lines that name `goal_prompting` and `packet_goal`.
 <!-- /ANCHOR:phase-2 -->
 
 ---

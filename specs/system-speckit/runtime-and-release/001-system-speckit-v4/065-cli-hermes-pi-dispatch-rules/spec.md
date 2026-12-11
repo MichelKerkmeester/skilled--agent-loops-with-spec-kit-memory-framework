@@ -71,10 +71,10 @@ An orchestrator reading cli-hermes or cli-pi knows which dispatches go through t
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.skilled/skills/cli-external-orchestration/cli-hermes/SKILL.md` | Modify | Five rule sites, version 1.0.4.0 |
-| `.skilled/skills/cli-external-orchestration/cli-hermes/changelog/v1.0.4.0.md` | Create | Changelog entry |
-| `.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md` | Modify | Five rule sites, version 1.5.11.0 |
-| `.skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.11.0.md` | Create | Changelog entry |
+| `.skilled/skills/system-cli-orchestration/cli-hermes/SKILL.md` | Modify | Five rule sites, version 1.0.4.0 |
+| `.skilled/skills/system-cli-orchestration/cli-hermes/changelog/v1.0.4.0.md` | Create | Changelog entry |
+| `.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md` | Modify | Five rule sites, version 1.5.11.0 |
+| `.skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.11.0.md` | Create | Changelog entry |
 <!-- /ANCHOR:scope -->
 
 ---

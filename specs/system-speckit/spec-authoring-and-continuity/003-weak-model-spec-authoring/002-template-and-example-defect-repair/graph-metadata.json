@@ -52,7 +52,6 @@
       "templates/examples/README.md",
       "templates/README.md",
       "templates/CONTRACT.md",
-      "templates/changelog/README.md",
       "templates/core/implementation-summary.md.tmpl",
       "runtime/cli/tests/snapshots/scaffold-golden-snapshots.vitest.ts.snap",
       "scratch/ledger/known-rows.jsonl",
@@ -60,7 +59,8 @@
       "scratch/tools/lib.sh",
       ".skilled/skills/system-spec-kit/templates/examples/level-2/tasks.md",
       ".skilled/skills/system-spec-kit/references/workflows/spec-folder-authoring-checklist.md",
-      ".skilled/skills/system-spec-kit/references/templates/template-style-guide.md"
+      ".skilled/skills/system-spec-kit/references/templates/template-style-guide.md",
+      "references/workflows/spec-folder-authoring-checklist.md"
     ],
     "entities": [
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The example docs a model imitates carry broken descriptions in 18 of 21 files, three of them still cite a `Checklist.md` that no longer exists",
     "created_at": "2026-10-23T11:27:20Z",
-    "last_save_at": "2026-11-10T05:48:31.265Z",
+    "last_save_at": "2026-12-11T15:09:25.929Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +221,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:12322be710679bfdb4bd8aec20dd10c1ec9d1effbef89c287ec427ff55d08e6d",
+    "source_fingerprint": "sha256:3bfc4bb840f341e3fe1f3ffc47d6d14d16b6135be7f219f61fc34d6ed468f71b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "fedd7dc6f3e27505f634364333aaab9f073d6adecd9df58585cf9d70110dcd75",
-      "plan.md": "6773c4bcb15eb8214253aca27f56784be0b1b6d3cb95e3a532a48a1f2e786b8c",
-      "tasks.md": "b80a1d3e2c236957f497f0052e25e0ca6b8d58d9d081fc2f52285261a14fe7e4",
+      "plan.md": "91f93689bee97207e8999c39dd499b7d0f100e4b7ddaaf9415605ecd31e0abf3",
+      "tasks.md": "4f1e64efbb7e9733663e0c58c136a31292224a550a962b49580e107ae5aa1997",
       "implementation-summary.md": "c95397ca4a78a8406e6c5ab15c728542a0311da6525dc061ee81148c1211562c"
     },
     "last_active_at": null

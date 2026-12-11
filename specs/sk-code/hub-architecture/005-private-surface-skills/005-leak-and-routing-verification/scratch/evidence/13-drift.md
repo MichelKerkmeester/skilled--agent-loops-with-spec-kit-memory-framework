@@ -14,8 +14,7 @@ node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs -
 Output:
 
 ```text
-OK   [H] cli-classifier
-OK   [H] cli-external-orchestration
+OK   [H] system-cli-orchestration
 OK   [S] cli-orca
 OK   [S] mcp-code-mode
 OK   [H] mcp-tooling
@@ -48,8 +47,7 @@ node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-leaf-manifest-freshness.c
 Output:
 
 ```text
-OK    cli-classifier  a24927396214ab841312a00a75e03ae22c74b0002f3b1edbd2925288a5002197
-OK    cli-external-orchestration  6cd87adea8cbe4a8e64c8b18880ce8373305abb3453f1cf7b5efcda115576035
+OK    system-cli-orchestration  6cd87adea8cbe4a8e64c8b18880ce8373305abb3453f1cf7b5efcda115576035
 OK    cli-orca  9193b5032798148726de1eaabf59627d5834ecbadb9592eec7f24247818d7600
 OK    mcp-code-mode  e8614e5a111ea5e51370589f56929693242c8a71496af4f9d6914526dfc79b11
 OK    mcp-tooling  a79578496e244358f7fc87a9ed74cbebc468231dec3d4e80b888abbc7dab2fd7
@@ -111,7 +109,7 @@ Compiled skill-graph.json: 18465 bytes (14 skills)
   Families: 6
   Adjacency entries: 14
   Conflicts: 0
-  Hub skills: ['cli-external-orchestration', 'sk-code', 'sk-git', 'system-spec-kit']
+  Hub skills: ['system-cli-orchestration', 'sk-code', 'sk-git', 'system-spec-kit']
   Output: /private/tmp/claude-501/-Users-michelkerkmeester-MEGA-Development-Code-Environment-Public/7aa0d8d1-05fa-460d-ab2a-780167092e31/scratchpad/psurf-skill-graph.json
 exit=0
 0

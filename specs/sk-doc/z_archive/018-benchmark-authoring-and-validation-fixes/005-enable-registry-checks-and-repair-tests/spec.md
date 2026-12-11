@@ -4,7 +4,7 @@ description: "Closes the two runtime/test limitations documented by packet 004: 
 trigger_phrases:
   - "d5 registry gate wiring"
   - "blocked-by-registry reachable"
-  - "cli-external-orchestration test repair"
+  - "system-cli-orchestration test repair"
 importance_tier: "important"
 contextType: "planning"
 _memory:
@@ -48,7 +48,7 @@ _memory:
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-Packet 004 shipped the D5 exit-code hard-fail but recorded two limitations it left untouched as out-of-scope. First, `scanHubRegistry()` in `d5-connectivity.cjs` (the only producer of the `BLOCKED-BY-REGISTRY` verdict) is defined, exported, and called in that module's own `main()`, but `run-skill-benchmark.cjs` imports and calls only `scanConnectivity()` — so `BLOCKED-BY-REGISTRY` is unreachable through the real run path, and the exit-3 gate can never fire on a broken hub registry. Second, of the 8 failing tests in `skill-benchmark.vitest.ts`, 6 still resolve `join(REPO_SKILLS, 'cli-opencode')` at a pre-relocation path (`cli-opencode` / `cli-claude-code` were moved to `cli-external-orchestration/`), while the remaining 2 command-recipe tests were regressed independently: a thin-router restructure of the `/design:*` commands dropped the `## CHOREOGRAPHY` wrapper section that the choreography check (reachable only for `/design:*` commands) required, turning a satisfiable check into an unsatisfiable one.
+Packet 004 shipped the D5 exit-code hard-fail but recorded two limitations it left untouched as out-of-scope. First, `scanHubRegistry()` in `d5-connectivity.cjs` (the only producer of the `BLOCKED-BY-REGISTRY` verdict) is defined, exported, and called in that module's own `main()`, but `run-skill-benchmark.cjs` imports and calls only `scanConnectivity()` — so `BLOCKED-BY-REGISTRY` is unreachable through the real run path, and the exit-3 gate can never fire on a broken hub registry. Second, of the 8 failing tests in `skill-benchmark.vitest.ts`, 6 still resolve `join(REPO_SKILLS, 'cli-opencode')` at a pre-relocation path (`cli-opencode` / `cli-claude-code` were moved to `system-cli-orchestration/`), while the remaining 2 command-recipe tests were regressed independently: a thin-router restructure of the `/design:*` commands dropped the `## CHOREOGRAPHY` wrapper section that the choreography check (reachable only for `/design:*` commands) required, turning a satisfiable check into an unsatisfiable one.
 
 ### Purpose
 Wire the hub-registry scan into the real run path so `BLOCKED-BY-REGISTRY` is reachable and gates the exit code, without any change to how non-hub skills score; and repair the relocated-path test references (and any router-parse assertions the relocation's SKILL.md condensation shifted) so the skill-benchmark suite is green again.
@@ -63,12 +63,12 @@ Wire the hub-registry scan into the real run path so `BLOCKED-BY-REGISTRY` is re
 - Import and call `scanHubRegistry()` in `run-skill-benchmark.cjs`; thread its result into `aggregate()`.
 - Add a `BLOCKED-BY-REGISTRY` verdict branch in `aggregate()` with defined precedence (structural gate first, then registry).
 - A test proving a hub skill with a broken/missing registry yields `BLOCKED-BY-REGISTRY` + exit 3, and a non-hub skill is unaffected.
-- Repair the 6 `cli-opencode` / `cli-claude-code` test references to `cli-external-orchestration/…` (path-only substitutions).
+- Repair the 6 `cli-opencode` / `cli-claude-code` test references to `system-cli-orchestration/…` (path-only substitutions).
 - Align the `/design:*` wrapper-choreography check to the thin-router architecture so the 2 command-recipe tests pass again — the substantive recipe-vs-metadata match stays intact; only the now-absent prose-section penalty is removed.
 
 ### Out of Scope
 - The `deadPackets` scan's hardcoded `design-` prefix (a pre-existing sk-design-specific limitation).
-- The broader `cli-external-orchestration` migration itself (settled + committed elsewhere).
+- The broader `system-cli-orchestration` migration itself (settled + committed elsewhere).
 - create-benchmark SKILL.md word-count trim — an accepted documented exception (operator-confirmed).
 - Repointing the wrapper-choreography *discoverability* check at the thin-router asset YAML step keys (`design_<mode>_auto.yaml` step keys) — a follow-up; this packet only stops penalizing the absent prose section.
 
@@ -91,7 +91,7 @@ Wire the hub-registry scan into the real run path so `BLOCKED-BY-REGISTRY` is re
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
 | REQ-001 | `BLOCKED-BY-REGISTRY` reachable via run() | `run-skill-benchmark.cjs` calls `scanHubRegistry`; `aggregate` emits `BLOCKED-BY-REGISTRY` when the hub registry gate fails; `run()` returns exit 3 on it; a test proves it |
-| REQ-002 | Full skill-benchmark suite green | The 6 relocated-path tests resolve `cli-external-orchestration/…` and pass; the 2 `/design:*` command-recipe tests pass via the thin-router choreography alignment; no expected-value assertion weakened to mask a routing regression |
+| REQ-002 | Full skill-benchmark suite green | The 6 relocated-path tests resolve `system-cli-orchestration/…` and pass; the 2 `/design:*` command-recipe tests pass via the thin-router choreography alignment; no expected-value assertion weakened to mask a routing regression |
 
 ### P1 - Required (complete OR user-approved deferral)
 

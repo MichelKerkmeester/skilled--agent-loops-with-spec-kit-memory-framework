@@ -2,11 +2,6 @@
 .skilled/hooks/ask-surface-guard/lib/advisory-stop.test.mjs
 .skilled/hooks/ask-surface-guard/lib/ask-surface-core.test.mjs
 .skilled/hooks/ask-surface-guard/tests/dsh-ask-surface-guard.test.mjs
-.skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.test.mjs
-.skilled/hooks/classifier-injection-screen/devin/classifier-injection-screen-posttooluse.test.mjs
-.skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.test.mjs
-.skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.test.mjs
-.skilled/hooks/classifier-injection-screen/tests/dsh-classifier-injection-screen.test.mjs
 .skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.test.mjs
 .skilled/hooks/cli-dispatch/tests/dsh-dispatch.test.mjs
 .skilled/hooks/completion-evidence/tests/dsh-completion-evidence.test.mjs

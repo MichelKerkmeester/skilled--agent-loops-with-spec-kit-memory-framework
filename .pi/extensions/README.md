@@ -15,7 +15,7 @@ trigger_phrases:
 
 `.pi/extensions/` is where Pi finds the hook adapters this repository registers. Pi scans the top-level `*.ts` files in the folder and calls each file's default export with an `ExtensionAPI` handle. Nothing here needs a line in the `extensions` list of [`.pi/settings.json`](../settings.json).
 
-All 22 entries are plain files that `sync-hook-registrations.cjs` renders from one template. Each imports its adapter inside an async factory and hands Pi to it. The adapter holds the handlers, so a behavior change belongs in the adapter or in the core it calls, and a change to the entry belongs in the template. When the import fails, because the Skilled checkout is missing or out of date, the entry turns its hook off. Pi then shows one notice for the session that names every such entry and the first error, in place of one load error per entry. An adapter that throws while it registers is not caught, so Pi still reports it as a load error. The folder holds one symlink, `lib/claude-hook-adapter.ts`, and Pi never loads it as an entry. The two session bridges import the same adapter at its real path under `.skilled/`, so the link is there for browsing only.
+All 21 entries are plain files that `sync-hook-registrations.cjs` renders from one template. Each imports its adapter inside an async factory and hands Pi to it. The adapter holds the handlers, so a behavior change belongs in the adapter or in the core it calls, and a change to the entry belongs in the template. When the import fails, because the Skilled checkout is missing or out of date, the entry turns its hook off. Pi then shows one notice for the session that names every such entry and the first error, in place of one load error per entry. An adapter that throws while it registers is not caught, so Pi still reports it as a load error. The folder holds one symlink, `lib/claude-hook-adapter.ts`, and Pi never loads it as an entry. The two session bridges import the same adapter at its real path under `.skilled/`, so the link is there for browsing only.
 
 The adapters live with the concern that owns them. The guard adapters sit under `.skilled/hooks/<concern>/pi/`, and the rest sit in a `pi/` folder under the skill that owns them. The shared cores and the link folders are indexed in the [hook library README](../../.skilled/hooks/README.md).
 
@@ -65,7 +65,6 @@ extensions/
 +-- dispatch-audit.ts              # Records a completed dispatch
 +-- post-edit-quality.ts           # Appends post-edit findings and a stale-dist banner
 +-- completion-evidence.ts         # Queues an unevidenced claim onto the next prompt
-+-- classifier-injection-screen.ts # Appends the injection-screen advisory
 +-- decision-capture.ts            # Queues each answer and counts what is pending
 +-- ask-surface-guard.ts           # Sends a prose option menu back to be asked properly
 +-- mcp-route-guard.ts             # Returns MCP route warnings on the call
@@ -100,7 +99,6 @@ extensions/
 | `dispatch-audit.ts` | `tool_result` on `bash` | `.skilled/hooks/cli-dispatch/lib/dispatch-audit.mjs` | Writes a redacted record of a completed dispatch to the shared audit log and leaves the result alone. |
 | `post-edit-quality.ts` | `tool_result` on `edit` and `write` | `.skilled/hooks/post-edit-quality/lib/post-edit-router.cjs` | Appends the routed checks' findings and a stale-dist banner to the tool result. |
 | `completion-evidence.ts` | `turn_end` | `.skilled/skills/system-spec-kit/runtime/hooks/lib/completion-evidence-sentinel.cjs` | Holds a claim that lacks evidence and sends it as context with the next prompt. Never blocks. |
-| `classifier-injection-screen.ts` | `tool_result` on `fetch_content` | `.skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.mjs` | Appends one advisory block when fetched text reads like instructions aimed at the agent. |
 | `decision-capture.ts` | `tool_result` on `question` and `ask_user_question`, `turn_end` | `.skilled/hooks/decision-capture/bin/sweep-pi.mjs`, `.skilled/hooks/decision-capture/lib/capture-core.mjs` | Queues each answer for the decision record. At the end of an interactive turn it notifies the number of answers still pending. |
 | `ask-surface-guard.ts` | `agent_end` | `.skilled/hooks/ask-surface-guard/lib/ask-surface-core.cjs` | When a run ends in a typed option menu and no question tool ran, starts one follow-up turn that asks through it. Requires a UI. |
 | `mcp-route-guard.ts` | `tool_call` on `mcp_*` | `.skilled/hooks/mcp-route-guard/lib/mcp-route-guard.cjs` | Returns the route warnings as a `reason` on the call. |
@@ -143,7 +141,6 @@ Most switches below resolve through `.skilled/hooks/shared/hook-flags.cjs`.
 |---|---|
 | `SYSTEM_HOOKS_DISABLED=1` | Master off switch for every adapter that reads a hook flag. |
 | `SYSTEM_ASK_SURFACE_DISABLED=1` | Stops the follow-up turn. |
-| `SYSTEM_INJECTION_SCREEN_DISABLED=1` | Stops the fetch advisory. |
 | `SYSTEM_DECISION_CAPTURE_DISABLED=1` | Stops the decision queue and the pending count. |
 | `CLI_DISPATCH_AUDIT_DISABLED=1` | Stops the dispatch audit record. |
 | `SYSTEM_DISPATCH_GUARD_DISABLED=1` | Stops the dispatch lint. |
@@ -178,18 +175,17 @@ node --test .skilled/hooks/goal/pi/goal-pi.test.mjs
 
 Expected result: `pass 29` and `fail 0`, with exit code 0.
 
-The second command runs five of the Pi suites that sit under `.skilled/hooks/`, where the hooks config collects them.
+The second command runs four of the Pi suites that sit under `.skilled/hooks/`, where the hooks config collects them.
 
 ```bash
 .skilled/node_modules/.bin/vitest run --config .skilled/hooks/vitest.config.ts \
   .skilled/hooks/ask-surface-guard/pi/ask-surface-guard.test.ts \
-  .skilled/hooks/classifier-injection-screen/pi/classifier-injection-screen.test.ts \
   .skilled/hooks/decision-capture/pi/decision-capture.test.ts \
   .skilled/hooks/cli-dispatch/pi/dispatch-preflight-lint.test.ts \
   .skilled/hooks/cli-dispatch/pi/directive-dedup.test.ts
 ```
 
-Expected result: `Test Files 5 passed (5)` and `Tests 295 passed (295)`.
+Expected result: `Test Files 4 passed (4)` and `Tests 291 passed (291)`.
 
 The third command proves that every entry still resolves. It reads the hook registry, compares the Pi bindings with this folder and checks that each entry matches the rendered template and names an existing adapter. Without `--check` it rewrites a drifted entry, an older one-line re-export included.
 
@@ -197,7 +193,7 @@ The third command proves that every entry still resolves. It reads the hook regi
 node .skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-hook-registrations.cjs --check
 ```
 
-Expected result: `[hook-registration-sync] PASS: 4 registration files match the 36-hook registry; 22 Pi extensions resolve.` with exit code 0.
+Expected result: `[hook-registration-sync] PASS: 4 registration files match the 35-hook registry; 21 Pi extensions resolve.` with exit code 0.
 
 ---
 
@@ -212,4 +208,4 @@ Expected result: `[hook-registration-sync] PASS: 4 registration files match the 
 - [The sk-git Pi hook README](../../.skilled/skills/sk-git/scripts/hooks/pi/README.md): the message gate and the git advisory.
 - [The cache optimizer README](pi-cache-optimizer/README.md): the local cache package.
 - [The fast mode README](pi-fast-mode-w-subagent-support/README.md): the local fast-mode package.
-- [The Pi runtime reference](../../.skilled/skills/cli-external-orchestration/cli-pi/references/native-skills-and-extensions.md): discovery details for this extension surface.
+- [The Pi runtime reference](../../.skilled/skills/system-cli-orchestration/cli-pi/references/native-skills-and-extensions.md): discovery details for this extension surface.

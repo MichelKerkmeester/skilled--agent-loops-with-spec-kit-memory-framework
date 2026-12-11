@@ -641,862 +641,862 @@
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/assets/prompt_quality_card.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/assets/prompt_quality_card.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/assets/prompt_templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/assets/prompt_templates.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/agent_routing",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/agent_routing",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/context_agent_codebase_exploration.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/context_agent_codebase_exploration.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/debug_agent_fresh_perspective_root_cause.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/debug_agent_fresh_perspective_root_cause.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/handover_agent_context_transfer.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/handover_agent_context_transfer.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/multi_ai_council_multi_strategy_planning.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/multi_ai_council_multi_strategy_planning.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/orchestrate_agent_multi_step.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/orchestrate_agent_multi_step.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/research_agent_investigation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/research_agent_investigation.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/review_agent_security_audit.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/review_agent_security_audit.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/speckit_agent_spec_folder.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/agent_routing/speckit_agent_spec_folder.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/cli_invocation",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/cli_invocation",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/cli_invocation/base_non_interactive_invocation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/cli_invocation/base_non_interactive_invocation.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/cli_invocation/default_model_selection_sonnet.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/cli_invocation/default_model_selection_sonnet.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/cli_invocation/output_format_text_vs_json.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/cli_invocation/output_format_text_vs_json.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/cli_invocation/stream_json_incremental_output.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/cli_invocation/stream_json_incremental_output.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/cost_and_background",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/cost_and_background",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/cost_and_background/background_execution.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/cost_and_background/background_execution.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/cost_and_background/max_budget_usd_cap.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/cost_and_background/max_budget_usd_cap.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/integration_patterns",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/integration_patterns",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/integration_patterns/generate_review_fix_cycle.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/integration_patterns/generate_review_fix_cycle.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/integration_patterns/structured_output_with_json_schema.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/integration_patterns/structured_output_with_json_schema.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/intra_routing_recall",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/intra_routing_recall",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/intra_routing_recall/agent_delegation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/intra_routing_recall/agent_delegation.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/intra_routing_recall/code_editing.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/intra_routing_recall/code_editing.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/intra_routing_recall/deep_reasoning.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/intra_routing_recall/deep_reasoning.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/intra_routing_recall/holdout_editing.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/intra_routing_recall/holdout_editing.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/intra_routing_recall/holdout_reasoning.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/intra_routing_recall/holdout_reasoning.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/intra_routing_recall/structured_output.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/intra_routing_recall/structured_output.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/manual_testing_playbook.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/manual_testing_playbook.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/permission_modes",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/permission_modes",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/permission_modes/accept_edits_auto_approve_writes_sandboxed.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/permission_modes/accept_edits_auto_approve_writes_sandboxed.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/permission_modes/bypass_permissions_guard_rail_sandboxed.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/permission_modes/bypass_permissions_guard_rail_sandboxed.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/permission_modes/plan_mode_read_only_enforcement.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/permission_modes/plan_mode_read_only_enforcement.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/prompt_templates",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/prompt_templates",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/prompt_templates/clear_quality_card_5_check.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/prompt_templates/clear_quality_card_5_check.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/prompt_templates/prompt_template_usage_from_assets.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/prompt_templates/prompt_template_usage_from_assets.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/reasoning_and_models",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/reasoning_and_models",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/reasoning_and_models/haiku_fast_classification.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/reasoning_and_models/haiku_fast_classification.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/reasoning_and_models/opus_extended_thinking.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/reasoning_and_models/opus_extended_thinking.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/reasoning_and_models/sonnet_balanced_default.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/reasoning_and_models/sonnet_balanced_default.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/session_continuity",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/session_continuity",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/session_continuity/continue_previous_conversation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/session_continuity/continue_previous_conversation.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/manual_testing_playbook/session_continuity/resume_specific_session_by_id.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/manual_testing_playbook/session_continuity/resume_specific_session_by_id.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/agent_delegation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/agent_delegation.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/claude_tools.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/claude_tools.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/cli_reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/cli_reference.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/integration_patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/integration_patterns.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/assets/prompt_quality_card.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/assets/prompt_quality_card.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/assets/prompt_templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/assets/prompt_templates.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/agent_routing",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/agent_routing",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/agent_routing/context_profile.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/agent_routing/context_profile.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/agent_routing/debug_profile.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/agent_routing/debug_profile.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/agent_routing/multi_ai_council_profile.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/agent_routing/multi_ai_council_profile.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/agent_routing/research_profile.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/agent_routing/research_profile.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/agent_routing/review_profile.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/agent_routing/review_profile.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/built_in_tools",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/built_in_tools",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/built_in_tools/mcp_server_registration.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/built_in_tools/mcp_server_registration.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/built_in_tools/review_tui_command.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/built_in_tools/review_tui_command.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/built_in_tools/search_exec_mode.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/built_in_tools/search_exec_mode.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/cli_invocation",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/cli_invocation",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/cli_invocation/codex_exec_review.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/cli_invocation/codex_exec_review.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/cli_invocation/default_invocation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/cli_invocation/default_invocation.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/cli_invocation/explicit_fast_service_tier.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/cli_invocation/explicit_fast_service_tier.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/cli_invocation/gpt_5_5_model_lock.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/cli_invocation/gpt_5_5_model_lock.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/codex_cloud",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/codex_cloud",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/codex_cloud/codex_cloud_dispatch.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/codex_cloud/codex_cloud_dispatch.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/integration_patterns",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/integration_patterns",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/integration_patterns/generate_review_fix_cycle.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/integration_patterns/generate_review_fix_cycle.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/integration_patterns/image_input.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/integration_patterns/image_input.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/integration_patterns/web_search.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/integration_patterns/web_search.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/manual_testing_playbook.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/manual_testing_playbook.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/prompt_templates",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/prompt_templates",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/prompt_templates/clear_scoring_quality_card.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/prompt_templates/clear_scoring_quality_card.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/prompt_templates/prompt_templates_inventory.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/prompt_templates/prompt_templates_inventory.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/reasoning_effort",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/reasoning_effort",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/reasoning_effort/high_xhigh_override.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/reasoning_effort/high_xhigh_override.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/reasoning_effort/low_minimal_none_baseline.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/reasoning_effort/low_minimal_none_baseline.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/reasoning_effort/medium_skill_default.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/reasoning_effort/medium_skill_default.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/sandbox_modes",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/sandbox_modes",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/sandbox_modes/approval_policies.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/sandbox_modes/approval_policies.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/sandbox_modes/danger_full_access_sandbox.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/sandbox_modes/danger_full_access_sandbox.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/sandbox_modes/read_only_sandbox.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/sandbox_modes/read_only_sandbox.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/sandbox_modes/workspace_write_sandbox.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/sandbox_modes/workspace_write_sandbox.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/session_continuity",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/session_continuity",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/session_continuity/full_auto_hooks.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/session_continuity/full_auto_hooks.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/manual_testing_playbook/session_continuity/session_resume_fork.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/manual_testing_playbook/session_continuity/session_resume_fork.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/agent_delegation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/agent_delegation.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/cli_reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/cli_reference.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/codex_tools.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/codex_tools.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/hook_contract.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/hook_contract.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/integration_patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/integration_patterns.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/assets/permissions_matrix.example-packet-local.json",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/assets/permissions_matrix.example-packet-local.json",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/assets/permissions_matrix.example-readonly.json",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/assets/permissions_matrix.example-readonly.json",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/assets/permissions_matrix.example-repo-wide.json",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/assets/permissions_matrix.example-repo-wide.json",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/assets/permissions_matrix.schema.json",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/assets/permissions_matrix.schema.json",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/assets/prompt_quality_card.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/assets/prompt_quality_card.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/assets/prompt_templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/assets/prompt_templates.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/agent_routing",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/agent_routing",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/agent_routing/context_leaf_agent.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/agent_routing/context_leaf_agent.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/agent_routing/deep_research_agent_iterations.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/agent_routing/deep_research_agent_iterations.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/agent_routing/deep_review_agent_audit.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/agent_routing/deep_review_agent_audit.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/agent_routing/general_agent_default.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/agent_routing/general_agent_default.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/agent_routing/multi_ai_council_multi_strategy.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/agent_routing/multi_ai_council_multi_strategy.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/agent_routing/orchestrate_agent_multi_agent.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/agent_routing/orchestrate_agent_multi_agent.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/agent_routing/review_agent_security_audit.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/agent_routing/review_agent_security_audit.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/cli_invocation",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/cli_invocation",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/cli_invocation/base_non_interactive_invocation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/cli_invocation/base_non_interactive_invocation.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/cli_invocation/dir_flag_working_directory.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/cli_invocation/dir_flag_working_directory.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/cli_invocation/file_attachment_via_f_flag.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/cli_invocation/file_attachment_via_f_flag.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/cli_invocation/format_default_vs_json.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/cli_invocation/format_default_vs_json.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/cli_invocation/pure_and_print_logs.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/cli_invocation/pure_and_print_logs.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/cross_repo_cross_server",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/cross_repo_cross_server",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/cross_repo_cross_server/attach_remote_server.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/cross_repo_cross_server/attach_remote_server.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/cross_repo_cross_server/cross_repo_dispatch.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/cross_repo_cross_server/cross_repo_dispatch.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/cross_repo_cross_server/self_invocation_guard_nested.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/cross_repo_cross_server/self_invocation_guard_nested.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/external_dispatch",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/external_dispatch",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/external_dispatch/from_claude_code.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/external_dispatch/from_claude_code.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/external_dispatch/self_invocation_refusal.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/external_dispatch/self_invocation_refusal.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/integration_patterns",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/integration_patterns",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/integration_patterns/memory_epilogue_handback.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/integration_patterns/memory_epilogue_handback.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/agent_dispatch.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/agent_dispatch.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/cross_ai_handback.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/cross_ai_handback.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/cross_repo.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/cross_repo.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/external_dispatch.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/external_dispatch.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/holdout_background_fanout.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/holdout_background_fanout.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/holdout_full_runtime.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/holdout_full_runtime.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/negative_out_of_domain.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/negative_out_of_domain.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/parallel_detached.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/intra_routing_recall/parallel_detached.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/manual_testing_playbook.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/manual_testing_playbook.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/multi_provider",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/multi_provider",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/multi_provider/deepseek_direct_api.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/multi_provider/deepseek_direct_api.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/multi_provider/variant_levels_comparison.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/multi_provider/variant_levels_comparison.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/parallel_detached",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/parallel_detached",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/parallel_detached/ablation_suite.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/parallel_detached/ablation_suite.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/parallel_detached/parallel_detached_session.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/parallel_detached/parallel_detached_session.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/parallel_detached/worker_farm_loop.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/parallel_detached/worker_farm_loop.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/prompt_templates",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/prompt_templates",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/prompt_templates/clear_quality_card.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/prompt_templates/clear_quality_card.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/prompt_templates/deepseek_v4_direct_with_sk_prompt_models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/prompt_templates/deepseek_v4_direct_with_sk_prompt_models.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/prompt_templates/kimi_k2_7_direct_with_sk_prompt_models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/prompt_templates/kimi_k2_7_direct_with_sk_prompt_models.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/prompt_templates/minimax_design_context_manifest.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/prompt_templates/minimax_design_context_manifest.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/prompt_templates/template_applied_to_real_dispatch.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/prompt_templates/template_applied_to_real_dispatch.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/prompt_templates/templates_inventory.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/prompt_templates/templates_inventory.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/session_continuity",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/session_continuity",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/session_continuity/continue_last_session.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/session_continuity/continue_last_session.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/session_continuity/fork_and_share.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/session_continuity/fork_and_share.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/session_continuity/resume_by_session_id.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/session_continuity/resume_by_session_id.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/agent_delegation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/agent_delegation.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/cli_reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/cli_reference.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/context_budget.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/context_budget.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/destructive_scope_violations.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/destructive_scope_violations.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/integration_patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/integration_patterns.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/opencode_tools.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/opencode_tools.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/permissions_matrix.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/permissions_matrix.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/self_invocation_guard.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/self_invocation_guard.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/manual_testing_playbook",
+      "path": ".opencode/skills/system-cli-orchestration/manual_testing_playbook",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/manual_testing_playbook/hub_routing",
+      "path": ".opencode/skills/system-cli-orchestration/manual_testing_playbook/hub_routing",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/manual_testing_playbook/hub_routing/ambiguous_defer.md",
+      "path": ".opencode/skills/system-cli-orchestration/manual_testing_playbook/hub_routing/ambiguous_defer.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/manual_testing_playbook/hub_routing/claude_code_second_opinion.md",
+      "path": ".opencode/skills/system-cli-orchestration/manual_testing_playbook/hub_routing/claude_code_second_opinion.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/manual_testing_playbook/hub_routing/holdout_external_runtime.md",
+      "path": ".opencode/skills/system-cli-orchestration/manual_testing_playbook/hub_routing/holdout_external_runtime.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/manual_testing_playbook/hub_routing/holdout_second_opinion.md",
+      "path": ".opencode/skills/system-cli-orchestration/manual_testing_playbook/hub_routing/holdout_second_opinion.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/manual_testing_playbook/hub_routing/opencode_full_runtime_dispatch.md",
+      "path": ".opencode/skills/system-cli-orchestration/manual_testing_playbook/hub_routing/opencode_full_runtime_dispatch.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/manual_testing_playbook/manual_testing_playbook.md",
+      "path": ".opencode/skills/system-cli-orchestration/manual_testing_playbook/manual_testing_playbook.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/manual_testing_playbook/plugins_and_hooks",
+      "path": ".opencode/skills/system-cli-orchestration/manual_testing_playbook/plugins_and_hooks",
       "kind": "dir",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/manual_testing_playbook/plugins_and_hooks/cli_dispatch_audit_trail.md",
+      "path": ".opencode/skills/system-cli-orchestration/manual_testing_playbook/plugins_and_hooks/cli_dispatch_audit_trail.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/manual_testing_playbook/plugins_and_hooks/codex_hook_parity.md",
+      "path": ".opencode/skills/system-cli-orchestration/manual_testing_playbook/plugins_and_hooks/codex_hook_parity.md",
       "kind": "file",
       "exemption-class": "rename"
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/shared/references/smart_routing.md",
+      "path": ".opencode/skills/system-cli-orchestration/shared/references/smart_routing.md",
       "kind": "file",
       "exemption-class": "rename"
     },

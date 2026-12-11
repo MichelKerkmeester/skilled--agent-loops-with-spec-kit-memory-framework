@@ -86,8 +86,8 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `runtime/cli/lib/template-utils.sh` | Same resolution, spelled correctly at three levels up | unchanged | `grep -n 'node_modules/tsx' runtime/cli/lib/template-utils.sh` shows the three-level path |
 | `runtime/cli/spec/create.sh` line 1678 | Consumer: backfill loader | update | Backfill runs on a real packet, skipped only outside a specs root |
 | `runtime/cli/spec/validate.sh` line 28 | Consumer: TypeScript orchestrator lane | update | `validate.sh --strict` still prints rule lines and `RESULT: PASSED` |
-| `cli-external-orchestration/graph-metadata.json` | Routing input: two intent-signal lists | update | Guard fresh, doctor check OK, live replay on `system-spec-kit` |
-| `013-live-activation/activation/cli-external-orchestration/manifest.json` | Serving manifest | unchanged, confirmed by mint | Mint reports `already-exists`, guard reports fresh |
+| `system-cli-orchestration/graph-metadata.json` | Routing input: two intent-signal lists | update | Guard fresh, doctor check OK, live replay on `system-spec-kit` |
+| `013-live-activation/activation/system-cli-orchestration/manifest.json` | Serving manifest | unchanged, confirmed by mint | Mint reports `already-exists`, guard reports fresh |
 
 Required inventories:
 - Same-class producers: `rg -n 'node_modules/tsx/dist/loader.mjs' .opencode/skills/system-spec-kit/runtime --glob '!node_modules'` finds six spellings; three were one level short and are fixed, two are absolute and correct, one in `template-utils.sh` was already three levels up.
@@ -184,7 +184,7 @@ Measure (both gates, all checks) ──► Repair (loader paths, signal) ──�
 
 ### Rollback Procedure
 1. `git checkout -- .opencode/skills/system-spec-kit/runtime/cli/templates/inline-gate-renderer.sh .opencode/skills/system-spec-kit/runtime/cli/spec/create.sh .opencode/skills/system-spec-kit/runtime/cli/spec/validate.sh`
-2. `git checkout -- .opencode/skills/cli-external-orchestration/graph-metadata.json`, then run `compiled-route-guard.cjs`
+2. `git checkout -- .opencode/skills/system-cli-orchestration/graph-metadata.json`, then run `compiled-route-guard.cjs`
 3. Re-run the scaffold suite and expect the pre-fix failure to return, which proves the revert took
 
 ### Data Reversal

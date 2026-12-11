@@ -51,7 +51,7 @@ _memory:
 The SKILL.md fleet had a half-adopted icon convention: 13 files carried `✅ ALWAYS / ❌ NEVER / ⚠️ ESCALATE IF`, the rest were plain. One idempotent Python sweep (`scratchpad/icon-sweep.py`) normalized every rule header to **✅ ALWAYS · ⛔ NEVER · ⚠️ ESCALATE IF**, converting the 8 stray `❌ NEVER` headers to `⛔` so the negative glyph is uniform. The `## RULES` H2 stays plain per operator preference, and incidental prose headers ("First Step (Always)", "the always-current live branch") are left untouched.
 
 ### Files Changed
-42 SKILL.md across 11 hubs — sk-doc (11), sk-design (7), system-deep-loop (6), cli-external-orchestration (4), mcp-tooling (4), sk-code (3), sk-prompt (3), mcp-code-mode (1), sk-git (1), system-code-graph (1), system-spec-kit (1) — 95 header lines.
+42 SKILL.md across 11 hubs — sk-doc (11), sk-design (7), system-deep-loop (6), system-cli-orchestration (4), mcp-tooling (4), sk-code (3), sk-prompt (3), mcp-code-mode (1), sk-git (1), system-code-graph (1), system-spec-kit (1) — 95 header lines.
 <!-- /ANCHOR:what-built -->
 
 ---

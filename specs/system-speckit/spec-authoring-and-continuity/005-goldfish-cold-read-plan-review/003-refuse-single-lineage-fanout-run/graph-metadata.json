@@ -52,7 +52,7 @@
       ".skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fixtures/adapter-fixture.ts",
       ".skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fanout.vitest.ts",
       ".skilled/skills/system-deep-loop/runtime/tests/unit/lineage-timestamp-window.vitest.ts",
-      ".skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md",
+      ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md",
       "assets/complexity-decision-matrix.md",
       "specs/system-speckit/spec-authoring-and-continuity/005-goldfish-cold-read-plan-review/003-refuse-single-lineage-fanout-run/scratch/edit-T002.txt",
       "specs/system-speckit/spec-authoring-and-continuity/005-goldfish-cold-read-plan-review/003-refuse-single-lineage-fanout-run/scratch/edit-T003.txt",
@@ -132,7 +132,7 @@
       {
         "name": "repin-runbook.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The runner expands a count-1 executor into one runnable lineage, as the measured helper output shows",
     "created_at": "2026-11-11T21:06:13Z",
-    "last_save_at": "2026-11-12T07:18:07.513Z",
+    "last_save_at": "2026-12-11T15:09:26.693Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:46d364348a873c834e8891a0fd6c72018ef27fe36db92569495ca4e726bf1013",
+    "source_fingerprint": "sha256:6a29870dd3883a1fe1570b6463a5ad6bd009f5db1cbaea36dc958cf6cf5c3c02",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9a8ab3b46c5cc70b1b7f4a5e065b76f1cf30e1ef7530f2565bd55669efdc9a91",
-      "plan.md": "165a7cade62911a4593967e84ad5e15cbb28287d075ea11f00e92f58b3d29439",
-      "tasks.md": "9264b9c39647796f362e3d80c2604705795198b30653045c9f86305a9d14a6f9",
-      "implementation-summary.md": "49c713f5d5e0b2a57be3fd50615d54a1e1258ac98c0522deeb1af204a18bcbbd"
+      "spec.md": "9a636f53f347e0a55f53f86644153ad0e6d9fbc4bd4f37a99c482fb03677e5a6",
+      "plan.md": "70a44d08e2ad0b8506993641789ad76d809c282699b27ca54539e84d939994cc",
+      "tasks.md": "94c1464741d19d58c5eae588f2627c16124164f7eb2bb48ce38c7171358d2d6d",
+      "implementation-summary.md": "729c5241d992a16ca0dec5045e459d5940cbe15fa2a9a6cc300a62c673b18c66"
     },
     "last_active_at": null
   }

@@ -105,7 +105,6 @@ Four DeepSeek V4.1 Flash max builds through cli-pi on the LLM gateway, one chang
 ## Known Limitations
 
 1. The gate runs from the hook in the main checkout, so this branch's own commits use it only after merge.
-2. cli-classifier fails its intent-signal check until phase 009 regenerates it, so a commit staging cli-classifier blocks until then.
 <!-- /ANCHOR:limitations -->
 
 ---

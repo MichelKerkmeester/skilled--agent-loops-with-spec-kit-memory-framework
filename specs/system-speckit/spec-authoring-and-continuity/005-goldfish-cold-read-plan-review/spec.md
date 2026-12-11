@@ -105,7 +105,7 @@ Use the research and the five follow-on phases to make plan checks easier for a 
 | .skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fixtures/adapter-fixture.ts | Modify | 003 lineage refusal | Pass the opt-in from the shared one-executor fixture. |
 | .skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fanout.vitest.ts | Modify | 003 lineage refusal | Pass the opt-in to intentional one-lineage stress cases. |
 | .skilled/skills/system-deep-loop/runtime/tests/unit/lineage-timestamp-window.vitest.ts | Modify | 003 lineage refusal | Pass the opt-in to the one-lineage review fixture. |
-| .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md | Modify | 003 lineage refusal | Update the intentional direct-run procedure. |
+| .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md | Modify | 003 lineage refusal | Update the intentional direct-run procedure. |
 | .skilled/skills/system-spec-kit/templates/core/plan.md.tmpl | Modify | 004 plan file naming | Name a file in each phase example. |
 | .skilled/skills/system-spec-kit/references/workflows/spec-authoring-card.md | Modify | 004 plan file naming | Align the authoring-card phase example. |
 | .skilled/skills/system-spec-kit/SKILL.md | Modify | 004 plan file naming | Scope the card entry sentence to plan and implement requests. |

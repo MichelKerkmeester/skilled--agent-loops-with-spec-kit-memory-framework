@@ -54,7 +54,7 @@ The rule text changes first: `communication-handoff.md` §4 and §5 make the §5
 <!-- FILL: Name the pattern in three words, then list the one component that changes. GOOD: Single script branch. The component is `scripts/rotate-logs.sh`. WEAK: Standard architecture. -->
 
 ### Pattern
-Shared core, thin runtime shims, the layout `.skilled/hooks/classifier-injection-screen/` already uses.
+Shared core, thin runtime shims, the layout `.skilled/hooks/overlay-guard/` already uses.
 
 ### Key Components
 - **`lib/ask-surface-core.cjs`**: `detectProseMenu(text)` strips fences, inline code, blockquotes and tables, then fires on a closing paragraph with a `?` and two or more option lines (`A)`, `A.`, `1)`, `**A)**`). `evaluateTurn({lastMessage, askToolCalled, surfaceAvailable})` returns `fire` or `pass`, and `markTurn(session, turnKey)` suppresses a second fire in the same turn. It does not reuse `chat-questions.mjs`, because that file's `isProcessQuestion` filter drops Gate 3 menus, which is the case this guard exists for.

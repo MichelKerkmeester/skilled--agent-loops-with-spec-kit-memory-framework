@@ -103,16 +103,16 @@
     ],
     "causal_summary": "`system-deep-loop` registers five modes",
     "created_at": "2026-10-10T18:23:47Z",
-    "last_save_at": "2026-11-10T05:41:01.456Z",
+    "last_save_at": "2026-12-11T15:09:16.909Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md"
     ],
-    "source_fingerprint": "sha256:3ae481189be9d834adc0be829bc08afad4f31aa3084b72ef7bf04c0ccf986fca",
+    "source_fingerprint": "sha256:c098e41fa2b9c03e3590cbf0248926f8826322ac627b03c67adffe8cfd2b9413",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "29c5b4717fe6ffc8557b2cb9fc2ad4b149ce8545c283c9790ded2555def4430f"
+      "spec.md": "7f5deba7bac000964bd30641739a07830334b1cf7fd830a58feac6efe0d051ca"
     },
     "last_active_child_id": "system-deep-loop/loop-architecture/003-deprecate-improvement-modes/013-drift-guard-repairs",
     "last_active_at": "2026-10-11T15:02:21.429Z"

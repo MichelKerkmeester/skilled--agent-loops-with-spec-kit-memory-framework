@@ -48,7 +48,7 @@ Every path below was actually READ (fully, or header+targeted lines) during this
 - `.opencode/plugins/` (system-speckit-completion.js) [9]
 - `.github/workflows/` (spec-kit-check.yml, markdown-link-integrity.yml:29, command-tree-parity.yml, strict-pass-freshness-report.yml, routing-registry-drift.yml:88-96) [4,5,7,8]
 - `.opencode/agents/` + `.opencode/modes/` (optimizer: zero mentions) [7]
-- Sibling skills (sk-code, sk-doc, system-deep-loop, system-skill-advisor, cli-external-orchestration/cli-pi) [1,4,6,7,9]
+- Sibling skills (sk-code, sk-doc, system-deep-loop, system-skill-advisor, system-cli-orchestration/cli-pi) [1,4,6,7,9]
 
 <!-- /ANCHOR:caller-surfaces -->
 <!-- ANCHOR:gaps -->

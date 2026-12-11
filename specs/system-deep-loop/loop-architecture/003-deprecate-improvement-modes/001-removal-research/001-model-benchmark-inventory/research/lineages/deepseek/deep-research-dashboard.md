@@ -36,7 +36,7 @@ Reducer-generated observability surface for the active research packet.
 | 3 | The deep-improvement packet Lane B wiring: SKILL.md, references/assets/scripts model-benchmark trees, shared script mode branches, catalogs, playbooks, rollout JSON, routing allowlist | - | 0.90 | 14 | complete |
 | 4 | system-skill-advisor model-benchmark wiring: aliases, phrase boosts, projections, generated command bridges, Python advisor catalog, shadow diff, skill graph | - | 1.00 | 10 | complete |
 | 5 | sk-doc surfaces incl. sk-create-benchmark family, sk-doc hub registries, create:benchmark command, sk-create-command contract, test manifests, token baseline | - | 1.00 | 12 | complete |
-| 6 | cli-external-orchestration, cli-classifier, sk-code/sk-prompt benchmark surfaces, agents/deep-improvement.md, .skilled/bin compiled-routing rollout files | - | 1.00 | 10 | complete |
+| 6 | system-cli-orchestration, sk-code/sk-prompt benchmark surfaces, agents/deep-improvement.md, .skilled/bin compiled-routing rollout files | - | 1.00 | 10 | complete |
 | 7 | Runtime mirrors .claude .opencode .codex .cursor .pi .devin .hermes: symlink vs generated copy vs hand-written; guard tests; sync generators; .opencode/bin gap resolution | - | 0.95 | 14 | complete |
 | 8 | Repo-level surfaces: hook trees, env examples, root README, changelogs, sibling mode READMEs, external-consumer probe | - | 1.00 | 8 | complete |
 | 9 | Indirect wiring: gateway mode branch, runtime schema/reducer/sealed packages, authority-flip + write-set-conflict declarations, blinded adjudication, deep-improvement-common, runtime tests, spec-kit references and retrieval fixtures, compiled-routing recheck | - | 1.00 | 14 | complete |
@@ -95,8 +95,6 @@ Reducer-generated observability surface for the active research packet.
 - `benchmark/reports/compiled-routing/**` under sk-doc: historical benchmark reports, KEEP-AS-HISTORY, no edit needed. (iteration 5)
 - Treating `cite-drift-redirects.json` as an in-scope reference: verified false positive from the dot wildcard. (iteration 5)
 - Treating the whole `sk-create-benchmark` skill as DELETE: it is a four-family skill; only the model-benchmark family is removed and the shared/other families stay. (iteration 5)
-- `cli-classifier/README.md` beyond the JEV table has no other mode references. (iteration 6)
-- Editing the JEV feature implementations for this deletion: only documentation caller references change. (iteration 6)
 - Treating the sk-prompt/system-deep-loop benchmark reports as editable: they are historical measurements; no edit, KEEP-AS-HISTORY. (iteration 6)
 - Covering `.worktrees/**`/`barter/**` in this inventory: duplicate checkouts; recorded as an explicit scope assumption. (iteration 7)
 - Editing `.cursor`, `.devin`, `.opencode` file copies directly: they are symlinks or generated mirrors. (iteration 7)

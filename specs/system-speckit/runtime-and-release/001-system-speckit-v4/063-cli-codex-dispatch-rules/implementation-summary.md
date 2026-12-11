@@ -15,7 +15,7 @@ _memory:
     next_safe_action: "Hand the cli-devin and cli-cursor rule 2 question to the operator"
     blockers: []
     key_files:
-      - ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md"
+      - ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md"
     session_dedup:
       fingerprint: "sha256:e41b505b1750b2468ace0efc59f52e4416e506430732857e66b06e8984aaec92"
       session_id: "scaffold-063-cli-codex-dispatch-rules"
@@ -61,11 +61,11 @@ A fifth dispatch gotcha says a child under `--sandbox workspace-write` cannot ru
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` | Modified | Rule 2, Execution Ownership, a fifth gotcha, version 1.9.4.0 |
-| `.skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.4.0.md` | Created | Changelog entry |
+| `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` | Modified | Rule 2, Execution Ownership, a fifth gotcha, version 1.9.4.0 |
+| `.skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.4.0.md` | Created | Changelog entry |
 | `.hermes/skills/cli-codex/SKILL.md` | Regenerated | Hermes copy of the skill |
-| `.skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json` | Regenerated | Runtime routing manifest for the cli hub |
-| `specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/cli-external-orchestration/manifest.json` | Regenerated | Authored source of that manifest |
+| `.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json` | Regenerated | Runtime routing manifest for the cli hub |
+| `specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/system-cli-orchestration/manifest.json` | Regenerated | Authored source of that manifest |
 | `specs/system-speckit/runtime-and-release/001-system-speckit-v4/spec.md` | Modified | Row 63 in the phase map |
 | `specs/system-speckit/runtime-and-release/001-system-speckit-v4/062-v4-parent-data-repairs/spec.md` | Modified | Phase count and successor |
 <!-- /ANCHOR:what-built -->

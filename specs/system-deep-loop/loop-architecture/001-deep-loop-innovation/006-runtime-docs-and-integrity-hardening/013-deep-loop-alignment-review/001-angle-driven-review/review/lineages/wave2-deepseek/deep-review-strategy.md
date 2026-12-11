@@ -36,7 +36,7 @@ Angle-driven alignment review of the deep-loop system, its neighbours and its hu
 - No changes to any reviewed file: routing artifacts, generators, routers, catalogs, playbooks, READMEs, protocols or the phase spec itself.
 - No fixes. Every confirmed finding routes to a parent phase in a separate follow-up.
 - No re-run of wave one's angles 1 to 10 as first-principles reviews; wave-two iterations re-verify the specific wave-one findings their angle names and then sweep the same class wider.
-- No structural review of surfaces outside the deep-loop, sk-code and cli-external-orchestration trees except where an angle crosses into them.
+- No structural review of surfaces outside the deep-loop, sk-code and system-cli-orchestration trees except where an angle crosses into them.
 
 ---
 
@@ -146,7 +146,7 @@ None — the lane is complete (5 of 5 iterations, synthesis done). Wave-two angl
 
 ### Bounded Context Snapshot
 
-- **Target pointers**: `.opencode/skills/{system-deep-loop,sk-code,cli-external-orchestration}/` hub roots (`SKILL.md`, `ROUTER.md`, `mode-registry.json`, `hub-router.json`, `leaf-manifest.json`, `graph-metadata.json`, `description.json`), their mode packets, the leaf-manifest generator at `.opencode/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs`, the compiled-routing layout at `.opencode/bin/lib/compiled-routing/`, the runtime executor roster at `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts`, and every catalog, README and playbook under the three hubs.
+- **Target pointers**: `.opencode/skills/{system-deep-loop,sk-code,system-cli-orchestration}/` hub roots (`SKILL.md`, `ROUTER.md`, `mode-registry.json`, `hub-router.json`, `leaf-manifest.json`, `graph-metadata.json`, `description.json`), their mode packets, the leaf-manifest generator at `.opencode/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs`, the compiled-routing layout at `.opencode/bin/lib/compiled-routing/`, the runtime executor roster at `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts`, and every catalog, README and playbook under the three hubs.
 - **Behaviour claims to verify**: the phase spec's wave-two angle list (`spec.md:98-102`) is the authoritative statement of what each iteration must check; wave one's twenty `wave1-deepseek` findings are prior art this lane re-verifies, never assumes.
 - **Reuse and conventions**: hubs follow a common seven-artifact shape; the leaf-manifest generator is the fleet's single manifest producer for both hubs and standalone packets; the compiled-routing layout generations are named with numeric directory prefixes.
 - **Review risks and gaps**: no code graph and no semantic search were available to this lane; every claim rests on direct reads and exact-path searches. Convergence is off by configuration, so the lane's coverage is bounded by the angle list, not by a stop signal.
@@ -175,26 +175,26 @@ None — the lane is complete (5 of 5 iterations, synthesis done). Wave-two angl
 |------|-------------------|----------------|----------|--------|
 | `.opencode/skills/system-deep-loop/{SKILL.md,ROUTER.md,mode-registry.json,hub-router.json,description.json}` | D3, D4 | 1 | 2 P1, 1 P2 | partial |
 | `.opencode/skills/sk-code/{SKILL.md,ROUTER.md,mode-registry.json,hub-router.json,description.json}` | D3 | 1 | ref F022 | partial |
-| `.opencode/skills/cli-external-orchestration/{SKILL.md,ROUTER.md,mode-registry.json,hub-router.json,description.json}` | D3 | 1 | ref F022 | partial |
+| `.opencode/skills/system-cli-orchestration/{SKILL.md,ROUTER.md,mode-registry.json,hub-router.json,description.json}` | D3 | 1 | ref F022 | partial |
 | All 17 mode-packet `SKILL.md` + `changelog/` roots | D3 | 1 | 0 | complete |
 | `.opencode/skills/sk-doc/sk-create-skill/references/parent-skill/{parent-hub-router-schema,parent-skills-nested-packets}.md` | D4 | 1 | 1 P2 | partial |
 | `.opencode/skills/sk-doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs` + `lib/skill-root-metadata-contract.cjs` | D3 | 1 | ref F023 | partial |
 | `.opencode/skills/sk-doc/sk-create-skill/scripts/{generate-leaf-manifest,ci-leaf-manifest-freshness}.cjs` | D3, D4 | 2 | 1 P1 | partial |
 | `.opencode/skills/sk-code/{sk-code-webflow,sk-code-skilled,sk-code-mobile-cli,sk-code-obsidian}/references/workflow-{implement,debug,verify}.md` | D3 | 2 | 1 P1 | partial |
 | `.opencode/skills/sk-code/{shared/references/workflow-*.md,SKILL.md,ROUTER.md,shared/README.md}` | D3 | 2 | 1 P1 | partial |
-| `.opencode/skills/{system-deep-loop,cli-external-orchestration}/leaf-manifest.json` | D3 | 2 | 0 | complete |
-| `.opencode/skills/{system-deep-loop,sk-code,cli-external-orchestration}/{hub-router.json,ROUTER.md}` | D3, D1 | 3 | 1 P1, ref F027 | partial |
+| `.opencode/skills/{system-deep-loop,system-cli-orchestration}/leaf-manifest.json` | D3 | 2 | 0 | complete |
+| `.opencode/skills/{system-deep-loop,sk-code,system-cli-orchestration}/{hub-router.json,ROUTER.md}` | D3, D1 | 3 | 1 P1, ref F027 | partial |
 | `.opencode/bin/lib/compiled-routing/009-parent-hub-rollout/*/lib/registry-compiler.cjs` + `harness/build-artifacts.cjs` | D1, D3 | 3 | ref F026 | partial |
 | `.opencode/bin/lib/compiled-routing/014-runtime-engine/lib/{resolve,compiled-route}.cjs` + `.opencode/bin/compiled-route.cjs` | D1 | 3 | ref F026 | complete |
 | `.opencode/skills/system-deep-loop/leaf-manifest.json` (improvement lanes) | D4 | 3 | 1 P2 | partial |
-| `.opencode/skills/cli-external-orchestration/{ROUTER.md,SKILL.md,README.md,mode-registry.json,description.json}` | D3, D4 | 4 | 1 P1, 1 P2 | partial |
+| `.opencode/skills/system-cli-orchestration/{ROUTER.md,SKILL.md,README.md,mode-registry.json,description.json}` | D3, D4 | 4 | 1 P1, 1 P2 | partial |
 | `.opencode/skills/system-deep-loop/{SKILL.md,description.json,mode-registry.json}` (count statements) | D4 | 4 | 1 P2 | partial |
-| `.opencode/skills/cli-external-orchestration/cli-*/{SKILL.md,references/*.md}` (sibling rosters) | D4 | 4 | 1 P2 | partial |
+| `.opencode/skills/system-cli-orchestration/cli-*/{SKILL.md,references/*.md}` (sibling rosters) | D4 | 4 | 1 P2 | partial |
 | `.opencode/skills/system-deep-loop/{deep-review,deep-research,deep-ai-council}/**` (executor-kind prose) | D3 | 4 | 1 P2 | partial |
 | `.opencode/skills/system-deep-loop/runtime/{lib/deep-loop/executor-config.ts,lib/deep-loop/executor-audit.ts,scripts/fanout-run.cjs}` | D3 | 4 | 0 (positive control) | complete |
 | `.opencode/skills/system-deep-loop/{deep-review,runtime,deep-improvement}/feature-catalog/` (executor-kind claims) | D3 | 4 | 1 P2 | partial |
 | `.opencode/commands/deep/assets/*.yaml` + `compiled/*.contract.md` (roster statements, branch sets) | D3 | 4 | ref F030, 1 deferred | partial |
-| `.opencode/skills/{system-deep-loop,sk-code,cli-external-orchestration}/feature-catalog/compiled-routing-and-legacy-fallback/*.md` | D3 | 5 | 1 P1 | partial |
+| `.opencode/skills/{system-deep-loop,sk-code,system-cli-orchestration}/feature-catalog/compiled-routing-and-legacy-fallback/*.md` | D3 | 5 | 1 P1 | partial |
 | `.opencode/skills/system-deep-loop/{runtime/feature-catalog/**,deep-research/feature-catalog/**,deep-review/feature-catalog/**}` (reference sweep) | D3 | 5 | 1 P1, 1 P2 | partial |
 | `.opencode/skills/system-deep-loop/{deep-review,deep-ai-council}/manual-testing-playbook/**` (test cross-references) | D3 | 5 | 2 P1 | partial |
 | `.opencode/commands/deep/assets/{compiled,legacy}/README.md` + `commands/scripts/validate-command-references.cjs` | D3 | 5 | 1 P1, 1 P2 | partial |

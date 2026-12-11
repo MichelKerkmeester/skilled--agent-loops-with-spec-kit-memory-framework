@@ -32,8 +32,8 @@
 - Mirrors: none
 - Kill switch: SYSTEM_HOOK_INSTALL_DISABLED
 - Packets:
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Feature Specification: Phase 1: hermes-hook-parity
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Feature Specification: Phase 1: hermes-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/012-playbook-fails-remediation | Design Specification: Manual Testing Playbook FAIL Remediation
   - MENTIONS | CHILD | specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/011-pre-existing-gate-failures | Feature Specification: Phase 11: pre-existing-gate-failures
   - MENTIONS | CHILD | specs/system-skill-advisor/host-integrations/003-pi-skill-orchestrator-based-research-refinement/009-test-findings-remediation | Feature Specification: Remediating the Cross-CLI Test Findings
@@ -50,13 +50,13 @@
 - Mirrors: .opencode/plugins/mcp-route-guard.js, .pi/extensions/mcp-route-guard.ts
 - Kill switch: MCP_ROUTE_GUARD_DISABLED
 - Packets:
-  - MENTIONS | TOP-LEVEL | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat | Research Record: OpenCode v1 and v2 dual compatibility research
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/002-pins-imports-dual-export | Feature Specification: Phase 2: pins-imports-dual-export
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes | Feature Specification: Phase 42: hooks-and-plugins-held-fixes
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Feature Specification: Phase 1: hermes-hook-parity
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/008-dsh-repo-guards-safety-wave | Feature Specification: Phase 8: dsh-repo-guards-safety-wave
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/010-dsh-mcp-code-mode | Feature Specification: Phase 10: dsh-mcp-code-mode
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | TOP-LEVEL | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat | Research Record: OpenCode v1 and v2 dual compatibility research
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/002-pins-imports-dual-export | Feature Specification: Phase 2: pins-imports-dual-export
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes | Feature Specification: Phase 42: hooks-and-plugins-held-fixes
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Feature Specification: Phase 1: hermes-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/008-dsh-repo-guards-safety-wave | Feature Specification: Phase 8: dsh-repo-guards-safety-wave
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/010-dsh-mcp-code-mode | Feature Specification: Phase 10: dsh-mcp-code-mode
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/007-opencode-plugin-symlinks | Feature Specification: OpenCode plugin browsability symlinks in the hooks tree
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/hook-platform/003-hook-library-mk-rename | Feature Specification: Hook Library mk- Prefix Rename
   - MENTIONS | CHILD | specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/009-round-two-follow-ups/005-hook-stdin-deadlines | Feature Specification: Phase 5: hook-stdin-deadlines
@@ -81,7 +81,7 @@
   - OWNS | CHILD | specs/system-skilled-doctor/001-skill-and-overlay-build/009-overlay-write-checks-follow-up | Feature Specification: Phase 9: overlay-write-checks-follow-up
   - MENTIONS | TOP-LEVEL | specs/system-skilled-doctor/001-skill-and-overlay-build | Feature Specification: Build system-skilled-doctor and the doctor overlay command
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/hook-platform/006-file-relative-adapter-imports | Feature Specification: Pi loads hook adapters on every version
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
 - Evidence: .skilled/hooks/overlay-guard/lib/overlay-guard.cjs:108 (`evaluateWrite` allows at once when the tree carries no overlay setting or folder, and otherwise denies only on an engine refusal), .skilled/hooks/overlay-guard/lib/overlay-guard.cjs:80 (`guardOne` spawns `<engine> --guard <path> --root <treeRoot>` with a timeout), .skilled/hooks/overlay-guard/lib/overlay-guard.cjs:61 (`couldHaveOverlays` is the two file-existence checks behind the no-manifest fast exit)
 - Unsure: The OWNS classification for `004-guard-hook` rests on its problem statement (Barter's private guard hooks with a hard-coded `barter-overlays` folder); I did not read that packet's tasks to confirm it shipped this exact `lib/overlay-guard.cjs`. The README also says the guard's registrations come from `hook-registry.json`, which I did not open.
 
@@ -95,7 +95,7 @@
 - Mirrors: none
 - Kill switch: SYSTEM_PERMISSION_POLICY_DISABLED
 - Packets:
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Feature Specification: Phase 1: hermes-hook-parity
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Feature Specification: Phase 1: hermes-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
 - Evidence: .skilled/skills/system-spec-kit/runtime/hooks/devin/permission-request-policy.mjs:145 (`evaluatePermission` denies on bad identity, routes write and exec classes, and denies any unknown tool class), .skilled/skills/system-spec-kit/runtime/hooks/devin/permission-request-policy.mjs:124 (`evaluateWrite` allows only when `guardCore.isExemptTargetPath` is true), .skilled/skills/system-spec-kit/runtime/hooks/devin/permission-request-policy.mjs:133 (`evaluateExec` allows only when `readHardRules` reports no violation)
 - Unsure: Only two `spec.md` files mention this feature and neither owns it, so no packet records why the Devin-only scope was chosen beyond the README's coverage-matrix sentence. The real adapter lives outside the feature folder under `system-spec-kit`, so `Code` spans two trees and the hub entry is a relative symlink.

@@ -193,7 +193,7 @@
     ],
     "causal_summary": "Phases 002 to 004 were planned from one research run and two review passes, and none of them has been built",
     "created_at": "2026-11-18T11:59:56Z",
-    "last_save_at": "2026-11-29T20:03:25.996Z",
+    "last_save_at": "2026-12-11T15:09:18.237Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -204,10 +204,10 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:d7c44009ce4ab91ccbf96f14dc6d5afa6f38dab4203f41039ede2098ee878eae",
+    "source_fingerprint": "sha256:3b6f9476816a6262b3ad8fbb12172d2657c46d4376dd26b790aee2a96bd24cab",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "c9453bf058321151eb63f2e089dbee18e194ee12a66c6a6221cc6561361e8f75",
+      "spec.md": "06f4fe26aa46f954c17c774409da99f957f3dd1ac99ea1c9660ca987201cf669",
       "plan.md": "4a3914d2741a5e01d2d2f0ba934944b5f93f913b89d48b715ccdd8e9e47f4ac9",
       "tasks.md": "93059049cef1e84e1db2dfad26105a42cf152251c903ba0f4cfed97509ef8f82",
       "implementation-summary.md": "fcea157aeffab9be4b76bb5929a483f48ec509da1bf17aeb1d8d23c4d4065340",

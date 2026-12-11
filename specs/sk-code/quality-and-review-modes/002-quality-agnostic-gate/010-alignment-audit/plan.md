@@ -81,7 +81,7 @@ Other: audit, fix, re-audit, release. Each stage hands the next a typed list, an
 | `hub-router.json`, `mode-registry.json`, `ROUTER.md` vocabulary | Decides which mode a request reaches | update: CI and quality-config words added | `compiled-route.cjs` prompts, `compiled-route-admission.cjs --all` |
 | Route manifests of four hubs | Generated from the router files | regenerate | `compiled-route-guard.cjs` exits 0 |
 | `derive-command-bridges.cjs` and `_routes.yaml` | Derives advisor bridges from routes | update: `default_target` | `derive-command-bridges.cjs --check`, the advisor probe for `/doctor:ci` |
-| `playbook-corpus-manifest.json` | Lists homogeneous routing-gold roots | update: narrowed to subfolders | `validate-playbook-package.cjs --package cli-external-orchestration` |
+| `playbook-corpus-manifest.json` | Lists homogeneous routing-gold roots | update: narrowed to subfolders | `validate-playbook-package.cjs --package system-cli-orchestration` |
 | Hermes skill copies | Generated from `SKILL.md` | regenerate | `sync-skills-hermes.cjs --check` |
 | `.claude/agents/code.md` | The Claude dialect copy, written by hand | update | `check-agent-mirror-sync.cjs --all` |
 

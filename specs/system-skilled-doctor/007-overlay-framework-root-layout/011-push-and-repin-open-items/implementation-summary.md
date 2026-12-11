@@ -54,7 +54,7 @@ The operator pushed Skilled main with the owner account. The push carries phases
 
 The ai-speckit session moved the pin from `b5a630c6efa` to `542748515e8`. The first stage was refused, the second blocked, and the third staged. The live run `20261121T071540Z-e1a262` printed `RESULT: PASSED`.
 
-- **The refused file.** The generated `cli-external-orchestration` compiled-route manifest was refused. It was restored from `b5a630c` and refreshed after the re-pin.
+- **The refused file.** The generated `system-cli-orchestration` compiled-route manifest was refused. It was restored from `b5a630c` and refreshed after the re-pin.
 - **16 rebased overlays.** Each was three-way merged with the Barter delta unchanged, and its `pinnedSha256` moved. 10 merged cleanly. 6 had adjacent-edit conflicts, resolved by keeping Barter's lines beside upstream's: `fanout-run.cjs`, `append-mode-event.cjs`, `review-research-paths.cjs`, `compiled-route-guard.cjs`, `pre-push.test.sh` and cli-opencode `providers-and-models.md`. Where a delta shrank, upstream had adopted Barter's own comment lines. The `pi-settings-default-model` json entry gained `opencode-go/glm-5.3` and `hy4-flash-free`.
 - **One retired overlay.** `verify-router-sync.cjs` matched upstream byte for byte, so its entry and the `sk-code-skilled/` overlay folder with its 3 READMEs were removed.
 - **record-base.** It exited 0, and 74 of 74 units name `542748515e8`, with `verified:false`.

@@ -40,7 +40,7 @@ None.
 
 ## Traceability Checks
 
-- `spec_code` -- pass -- the ten commits are one per spec track, matching D3's "one commit per spec track": agents, agents-md, cli-external-orchestration, hooks-plugins-extensions, sk-code, sk-doc, sk-git, system-skill-advisor, system-skilled-doctor, system-speckit.
+- `spec_code` -- pass -- the ten commits are one per spec track, matching D3's "one commit per spec track": agents, agents-md, system-cli-orchestration, hooks-plugins-extensions, sk-code, sk-doc, sk-git, system-skill-advisor, system-skilled-doctor, system-speckit.
 - `checklist_evidence` -- partial -- the D3 completion criterion (the orphan scan lists no ended session that was not skipped with a reason) is reported as met in the summary's evidence table, but the count reconciliation above keeps this protocol partial.
 
 ## Integration Evidence

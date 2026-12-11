@@ -78,7 +78,7 @@ Every goal-capable CLI runtime has an authored goal-hook manual-testing-playbook
 
 ### In Scope
 - Author `goal-hook.md` manual-testing-playbook scenarios (ids `DV/CU/PI/CO/CC-###`) for cli-devin, cli-cursor, cli-pi, cli-opencode, and cli-claude-code, each in its own skill tree
-- Author the shared `goal-manage-cli.md` playbook covering the manage CLI the cross-runtime hooks share, under `cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/`
+- Author the shared `goal-manage-cli.md` playbook covering the manage CLI the cross-runtime hooks share, under `system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/`
 - Run live validation of the goal-hook injection for Pi (offline gpt, free), Devin (glm-5-2, free), and Cursor (composer-2.5, paid) and capture transcript-level evidence per runtime
 - Attempt live validation of OpenCode's native `mk-goal` plugin under headless `opencode run` and document the structural limitation as a finding
 - Record Claude-native `/goal` as an upstream, doc-only feature that is not headless-scriptable in this environment
@@ -91,12 +91,12 @@ Every goal-capable CLI runtime has an authored goal-hook manual-testing-playbook
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md` | Create | DV-### goal-hook playbook scenario (authored in the CLI skill tree, referenced by path here) |
-| `cli-external-orchestration/cli-cursor/manual-testing-playbook/goal-hook/goal-hook.md` | Create | CU-### goal-hook playbook scenario, including the RECORDED-EVIDENCE tier |
-| `cli-external-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook.md` | Create | PI-### goal-hook playbook scenario, manual-only (not fanout-dispatchable) |
-| `cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md` | Create | CO-### goal-hook playbook scenario, covering mk-goal plus the symlink mirror |
-| `cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` | Create | CC-### goal-hook playbook scenario, native `/goal`, doc-only |
-| `cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md` | Create | Shared playbook for the manage CLI used by the cross-runtime hooks |
+| `system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md` | Create | DV-### goal-hook playbook scenario (authored in the CLI skill tree, referenced by path here) |
+| `system-cli-orchestration/cli-cursor/manual-testing-playbook/goal-hook/goal-hook.md` | Create | CU-### goal-hook playbook scenario, including the RECORDED-EVIDENCE tier |
+| `system-cli-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook.md` | Create | PI-### goal-hook playbook scenario, manual-only (not fanout-dispatchable) |
+| `system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md` | Create | CO-### goal-hook playbook scenario, covering mk-goal plus the symlink mirror |
+| `system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` | Create | CC-### goal-hook playbook scenario, native `/goal`, doc-only |
+| `system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md` | Create | Shared playbook for the manage CLI used by the cross-runtime hooks |
 | `.opencode/specs/hooks/004-goal-hook-playbooks-and-validation/evidence/*.txt` | Create | Live validation capture files (already staged, this packet) |
 <!-- /ANCHOR:scope -->
 
@@ -110,7 +110,7 @@ Every goal-capable CLI runtime has an authored goal-hook manual-testing-playbook
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
 | REQ-001 | Every goal-capable CLI runtime has an authored goal-hook manual-testing-playbook scenario | 5 `goal-hook.md` files exist at their runtime-owned paths, each using the runtime's `DV/CU/PI/CO/CC-###` id prefix |
-| REQ-002 | The shared manage-CLI playbook documents the CLI the cross-runtime hooks share | `goal-manage-cli.md` exists at `cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/` |
+| REQ-002 | The shared manage-CLI playbook documents the CLI the cross-runtime hooks share | `goal-manage-cli.md` exists at `system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/` |
 | REQ-003 | Live validation is captured for every runtime whose hook is headless-scriptable, with honest verdict tiers | `evidence/` contains pi, devin, and cursor capture files, each cited with a verdict in `checklist.md` |
 
 ### P1 - Required (complete OR user-approved deferral)

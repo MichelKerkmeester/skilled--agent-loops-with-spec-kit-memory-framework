@@ -7,7 +7,7 @@ trigger_phrases:
   - "session-handover-pi-opencode"
   - "skilled-loop pi"
   - "skilled-loop opencode"
-version: 1.0.32.0
+version: 1.0.33.0
 id: session-handover-pi-opencode
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -386,7 +386,7 @@ rm -rf "$sandbox"
 
 Expected after run 2: the nudge file reads `{"level":2}` and the session file holds the nudge text once. The model then follows the nudge, so it writes a note under the sandbox and runs `prepare`, and its reply reports that. That is the extra nudge doing its job.
 
-For OpenCode the equivalent runs go through the capture runner, which also records the system prompt of every request. They are the second scenario of `CO-046` in [session-handover](../../../cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-handover.md). They arm a record for the OpenCode session id that a first run printed, send a second user message to that session with `--session`, and then read the nudge from the captured system prompt.
+For OpenCode the equivalent runs go through the capture runner, which also records the system prompt of every request. They are the second scenario of `CO-046` in [session-handover](../../../system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-handover.md). They arm a record for the OpenCode session id that a first run printed, send a second user message to that session with `--session`, and then read the nudge from the captured system prompt.
 
 Evidence: the printed fields, log, history row and nudge file for each run. PASS when run 1 disarms the record with `user-message` and logs `arm-cancelled`, and run 2 delivers the nudge and removes `rearm`. FAIL when the record stays armed, no `arm-cancelled` line appears or the nudge file keeps `rearm` after run 2.
 
@@ -532,7 +532,7 @@ Pi 1.4.0 with `openai/gpt-6-luna` and OpenCode 2.1.4, live in tmux with a privat
 |---|---|
 | `manual-testing-playbook.md` | Root index and execution verdict rules. |
 | `../../feature-catalog/context-preservation/session-handover-loop.md` | Shared handoff implementation and runtime coverage. |
-| `../../../cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-handover.md` | OpenCode runner scenario with the withdraw and extra-nudge steps. |
+| `../../../system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-handover.md` | OpenCode runner scenario with the withdraw and extra-nudge steps. |
 | `../../../../hooks/session-handover/runtime-behavior.md` | Adapter matrix, launch syntax and known live-TUI limits. |
 | `../../../../../specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/scratch/contracts/interface-contract.md` | Section 11 contract for events and seed syntax. |
 | `../../../../../specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/002-pi-opencode-adapters/scratch/spike/SPIKE-REPORT.md` | Adapter spike verdicts and UNVERIFIED items. |

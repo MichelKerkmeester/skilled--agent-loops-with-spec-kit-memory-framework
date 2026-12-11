@@ -121,16 +121,16 @@
     ],
     "causal_summary": "The 11 hub `manual-testing-playbook/` trees are not one corpus",
     "created_at": "2026-07-30T19:29:16.238Z",
-    "last_save_at": "2026-10-07T18:13:28.189Z",
+    "last_save_at": "2026-12-11T15:09:01.645Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md"
     ],
-    "source_fingerprint": "sha256:21163d4e0b0a9b18a742bed3a2325d7b3aeedd17e18d00f5c449e2684afe18cc",
+    "source_fingerprint": "sha256:3ba8010855e8b7ddb2b92e57ad779bb2756850e5ac154e4065731254a31db0bc",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "74657c4401006967400552db8747deb78c88b9311208b5f1e426ebb7531008a6"
+      "spec.md": "4d2e5ffdd81396cb0d710898b55dc1baac90bf45a902f362a4ab155249084915"
     },
     "last_active_child_id": "sk-doc/024-playbook-scenario-coverage/001-playbook-standard-and-fleet-normalization",
     "last_active_at": "2026-07-31T05:13:19.364Z"

@@ -62,7 +62,7 @@ The invocation surface needs a runtime-neutral normalized record. OpenCode attac
 
 `argument-hint` should be rendered from semantic input metadata rather than used as that metadata. `memory/save` proves that angle brackets do not reliably mean surface-required because the command accepts an empty invocation and resolves a fallback. [SOURCE: .opencode/commands/memory/save.md:1-15]
 
-Detached fan-out also needs distinct lineage-host and leaf-executor roles. The Codex adapter forbids self-invocation, while the fan-out runtime can hand the receiving Codex process a `cli-codex` lineage prompt. [SOURCE: .opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:20-45] [SOURCE: .opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:1003-1084]
+Detached fan-out also needs distinct lineage-host and leaf-executor roles. The Codex adapter forbids self-invocation, while the fan-out runtime can hand the receiving Codex process a `cli-codex` lineage prompt. [SOURCE: .opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:20-45] [SOURCE: .opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:1003-1084]
 
 ### RQ5 — Authoring ergonomics
 

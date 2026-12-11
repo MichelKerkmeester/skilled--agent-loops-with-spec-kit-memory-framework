@@ -21,7 +21,7 @@ Verify whether runtime mirrors are symlinks or real copies. Inspect agent files 
 `.claude/SYNC.md` claims "commands, skills, specs and the changelog are whole-directory symlinks" [SOURCE: .claude/SYNC.md:8-9], but in THIS worktree they are REAL directories:
 - `.claude/skills/sk-code` → `directory` (not symlink) [SOURCE: `file .claude/skills/sk-code` → "directory"; `ls -la` shows `drwxr-xr-x`, no `->` arrow]
 - `.devin/skills/create-skill` → `directory` [SOURCE: `file .devin/skills/create-skill` → "directory"]
-- `.claude/skills/` contains all four hubs (sk-code, sk-design, sk-doc, sk-prompt) plus cli-external-orchestration, mcp-*, system-* [SOURCE: ls .claude/skills/]
+- `.claude/skills/` contains all four hubs (sk-code, sk-design, sk-doc, sk-prompt) plus system-cli-orchestration, mcp-*, system-* [SOURCE: ls .claude/skills/]
 - `.devin/skills/` uses a DIFFERENT naming layer — advisor-facing skill names, not packet dirs: `create-skill`, `create-skill-parent`, `interface-design`, `interface-design-reference`, `prompt-improve`, plus deep-*, doctor-*, speckit-*, memory-* [SOURCE: ls .devin/skills/]
 
 **Implication:** mirrors are SEPARATE consumer surfaces. Either (a) re-sync mirrors from `.opencode` after the rename, or (b) sweep each mirror's typed manifests separately. The `.devin/skills/` naming layer (`interface-design`, `interface-design-reference`, `prompt-improve`, `create-skill`, `create-skill-parent`) is a DISTINCT set of names that does NOT directly equal the workflowMode keys or packet dirs — it must be checked separately for whether the sk- prefix rename applies to it at all (likely NOT, since these are advisor skill identities, not mode keys). Carried to iteration 5.
@@ -42,7 +42,7 @@ Mirrors:
 
 ### Class J — Benchmark gold (generated reports)
 
-`.opencode/skills/sk-code/benchmark/reports/baseline/skill-benchmark-report.json` carries `workflowMode` fields with values `"quality"`, `"code-quality"` [SOURCE: .opencode/skills/sk-code/benchmark/reports/baseline/skill-benchmark-report.json:1045-1060]. Also `workflowMode: null` at :690. Benchmark reports exist under `skills/{sk-code,sk-design,sk-doc,sk-prompt,cli-external-orchestration,mcp-tooling}/benchmark/reports/` [SOURCE: grep]. These are GENERATED Lane-C skill-benchmark reports.
+`.opencode/skills/sk-code/benchmark/reports/baseline/skill-benchmark-report.json` carries `workflowMode` fields with values `"quality"`, `"code-quality"` [SOURCE: .opencode/skills/sk-code/benchmark/reports/baseline/skill-benchmark-report.json:1045-1060]. Also `workflowMode: null` at :690. Benchmark reports exist under `skills/{sk-code,sk-design,sk-doc,sk-prompt,system-cli-orchestration,mcp-tooling}/benchmark/reports/` [SOURCE: grep]. These are GENERATED Lane-C skill-benchmark reports.
 **Classification:** GENERATED — rebuild via the skill-benchmark runner; old reports become stale gold. The benchmark gold-scoring compares advisor routing against expected mode keys, so gold fixtures (expected-routing JSON) may need the new keys.
 
 ### Verification levers (Q5) — doctor routes + test guards

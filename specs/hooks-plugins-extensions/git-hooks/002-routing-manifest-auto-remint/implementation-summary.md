@@ -76,7 +76,7 @@ Run against the real hook, with the tree restored afterwards and the guard repor
 - `bash -n` on the hook: clean. ShellCheck: zero findings in the block, at every severity.
 - The discriminator that detects a throwaway index was proved against values measured from real git: a plain commit runs with `.git/index`, `git commit -a` with `.git/index.lock` and a pathspec commit with `.git/next-index-<pid>.lock`. Only the last blocks. An earlier draft tested for "not index" and would have blocked every `-a` commit in the repository.
 - No routing input staged: zero `route-remint` output, no work done.
-- A nested mode `SKILL.md` staged: `re-minted cli-external-orchestration and staged both manifests`, the index carried the edit plus both manifests, and the guard reported the hub fresh.
+- A nested mode `SKILL.md` staged: `re-minted system-cli-orchestration and staged both manifests`, the index carried the edit plus both manifests, and the guard reported the hub fresh.
 - The same input staged and unstaged at once: exit code 1 with the file named.
 
 Restored state after testing: index empty, no dirty file under the hub or either manifest root, all five hubs fresh.

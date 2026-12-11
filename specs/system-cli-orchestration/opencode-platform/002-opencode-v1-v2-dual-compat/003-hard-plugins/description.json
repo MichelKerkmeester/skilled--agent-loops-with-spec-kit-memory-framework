@@ -1,0 +1,22 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/003-hard-plugins",
+  "description": "Five plugins need more than a wrapper to run on v2",
+  "keywords": [
+    "five",
+    "plugins",
+    "need",
+    "wrapper",
+    "run"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.212Z",
+  "specId": "003",
+  "folderSlug": "hard-plugins",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

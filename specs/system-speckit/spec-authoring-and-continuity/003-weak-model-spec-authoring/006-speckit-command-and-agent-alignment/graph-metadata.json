@@ -50,7 +50,6 @@
       "scratch/mirrors/gen-hermes.txt",
       ".skilled/commands/speckit/plan.md",
       ".skilled/agents/markdown.md",
-      ".skilled/commands/deep/assets/deep-review-auto.yaml",
       ".skilled/commands/deep/assets/compiled/deep-review.contract.markdown",
       "scratch/suite-end.txt",
       ".skilled/skills/system-deep-loop/deep-review/SKILL.md",
@@ -60,7 +59,8 @@
       "runtime/cli/spec/check-example-drift.sh",
       "scratch/audit/applied.txt",
       "scratch/audit/searches.txt",
-      "scratch/suite-before.txt"
+      "scratch/suite-before.txt",
+      ".skilled/commands/speckit/assets/speckit-plan.yaml"
     ],
     "entities": [
       {
@@ -109,12 +109,6 @@
         "name": "markdown.md",
         "kind": "doc",
         "path": ".skilled/agents/markdown.md",
-        "source": "derived"
-      },
-      {
-        "name": "deep-review-auto.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/deep/assets/deep-review-auto.yaml",
         "source": "derived"
       },
       {
@@ -178,6 +172,12 @@
         "source": "derived"
       },
       {
+        "name": "speckit-plan.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/speckit/assets/speckit-plan.yaml",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A speckit command tells a writer where to find authoring guidance, how a placeholder is treated and which files a packet holds",
     "created_at": "2026-10-23T12:53:05Z",
-    "last_save_at": "2026-11-10T05:48:31.903Z",
+    "last_save_at": "2026-12-11T15:09:26.159Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +221,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:71cfde40081f32fc243a8195795448ff7d50682b0806d8ee5cc309582becc11d",
+    "source_fingerprint": "sha256:7e00ad2ee377b17d3b68be23bc60f9ea6be7c084f546d84ef29897799350bf91",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "a486e0da1e1e8f118fb5de2e98851914e9d9b106267a741c6ba84d7e47178909",
-      "plan.md": "29f257b18a4b85dcbefc4639778a9b79e7a4c2f3f51996952ae35bc679228c71",
-      "tasks.md": "68e23e17fac73a3535539a69bbfca45d90ca5577b785245861c9be3bdd8ee12f",
+      "plan.md": "23062c146c9ba5701f69f8847eeccfbfa5c90f531e8c21045fda6673ec89682a",
+      "tasks.md": "90a6a840c053e4a0c4b98693628b1b0cd05aca84800387ba30b233c908d60754",
       "implementation-summary.md": "60a80669515d3b61ec21571cb0b0145d86f0c23aa7d1f5efa112f47b808f2900"
     },
     "last_active_at": null

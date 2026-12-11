@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/022-cli-devin-deprecation",
+  "spec_folder": "system-cli-orchestration/z_archive/022-cli-devin-deprecation",
+  "parent_id": null,
+  "children_ids": [
+    "system-cli-orchestration/z_archive/022-cli-devin-deprecation/001-canonical-rehome-and-ci-gate",
+    "system-cli-orchestration/z_archive/022-cli-devin-deprecation/002-runtime-code-and-executor-removal",
+    "system-cli-orchestration/z_archive/022-cli-devin-deprecation/003-registry-graph-and-skill-advisor-removal",
+    "system-cli-orchestration/z_archive/022-cli-devin-deprecation/004-docs-agents-governance-removal",
+    "system-cli-orchestration/z_archive/022-cli-devin-deprecation/005-historical-record-reference-sweep",
+    "system-cli-orchestration/z_archive/022-cli-devin-deprecation/006-delete-skill-directory-and-verify"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli-devin deprecation",
+      "remove cli-devin"
+    ],
+    "key_topics": [
+      "cli-devin",
+      "deprecation",
+      "remove",
+      "opencode",
+      "skills",
+      "skill",
+      "broader",
+      "devin",
+      "surface",
+      "executor",
+      "plus",
+      "ide-runtime"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      ".devin/hooks.v1.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.v1.json",
+        "kind": "config",
+        "path": ".devin/hooks.v1.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Remove",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The `.opencode/skills/cli-devin` skill (and the broader Devin surface — the cli-devin executor plus the Devin IDE-runtime hooks) is being retired",
+    "created_at": "2026-06-08T16:10:27Z",
+    "last_save_at": "2026-12-11T15:09:10.467Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md"
+    ],
+    "source_fingerprint": "sha256:514002080ee067ea7625f7b668b3e4fe9a451a16cae2ee20cabb1935dcde52c3",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "0530b141bc13911baa234e204256cb58ef5b44450725e72546e9e2c4eac049f0"
+    },
+    "last_active_child_id": "system-cli-orchestration/z_archive/022-cli-devin-deprecation/001-canonical-rehome-and-ci-gate",
+    "last_active_at": null
+  }
+}

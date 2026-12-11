@@ -45,7 +45,6 @@
       "implementation-summary.md",
       ".skilled/hooks/shared/hook-adapter-shared.cjs",
       ".skilled/hooks/shared/hook-adapter-shared.test.cjs",
-      ".skilled/hooks/post-edit-quality/claude/claude-posttooluse.cjs",
       ".skilled/hooks/post-edit-quality/codex/post-edit-quality.cjs",
       ".skilled/hooks/post-edit-quality/devin/post-edit-quality.cjs",
       ".skilled/hooks/shared/README.md",
@@ -98,12 +97,6 @@
         "name": "hook-adapter-shared.test.cjs",
         "kind": "file",
         "path": ".skilled/hooks/shared/hook-adapter-shared.test.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "claude-posttooluse.cjs",
-        "kind": "file",
-        "path": ".skilled/hooks/post-edit-quality/claude/claude-posttooluse.cjs",
         "source": "derived"
       },
       {
@@ -201,11 +194,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "`readStdin` in `.skilled/hooks/shared/hook-adapter-shared.cjs` reads with `for await` until the stream closes, and it has no deadline (lines 14-18)",
     "created_at": "2026-10-10T05:26:28Z",
-    "last_save_at": "2026-11-10T05:20:13.780Z",
+    "last_save_at": "2026-12-11T10:18:30.943Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,11 +214,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3e61dff6be2e98021fb7780b52f40f4bdddddd90c23b91ac2b20f96cf050a833",
+    "source_fingerprint": "sha256:309d096f11431ce2d1668dff27e3bd323eca72ec425b028203452364e58e2cea",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "55a597c625898b02b7adacc9b5051630f6e5a60de40a948eb3dba08bda8cd982",
-      "plan.md": "993173461b6da70f09cbf5a865211242fcca1de1e8a855508b0ba3a584706fce",
+      "plan.md": "f807d3aa5e3f5f17e0b14e2c18df7b26d80e3c18db754a41dddbb1447e79b023",
       "tasks.md": "382e5c7a3768304dddf187982da6f232c41ba6e1c1e271b5f9755b738ed15736",
       "implementation-summary.md": "c21f2c51ff0b09fbc12d0a55056b542a4cf12615723a6e24c91fd429189e2184"
     },

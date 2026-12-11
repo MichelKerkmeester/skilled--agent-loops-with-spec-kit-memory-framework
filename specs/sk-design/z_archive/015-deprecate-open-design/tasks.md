@@ -77,7 +77,7 @@ _memory:
 - [x] T025 [P] Strip agents: `.opencode/agents/design.md`, `deep-alignment.md`; `.claude/agents/*`; `.codex/agents/*.toml`; `.pi/agents/*.md` — [evidence: targeted `check-agent-mirror-sync.cjs` passes]
 - [x] T026 [P] Strip commands: `.opencode/commands/interface/design.md`, `design-reference.md`; `doctor/mcp.md`, `doctor-mcp-install.yaml`; `install-guides/README.md` — [evidence: generated `deep-alignment.contract.md` is byte-identical to a fresh compile]
 - [x] T027 Strip deep-alignment: adapters, feature-catalog, playbook, scripts/adapters/sk-design-live-render.cjs, tests — [evidence: coverage-integrity `36/36` and scoping-adapter pass]
-- [x] T028 [P] Strip sibling skills: mcp-code-mode, mcp-figma, cli-external-orchestration, sk-code checklist, sk-prompt improve, sk-doc fixtures/tests/templates, system-spec-kit playbook/eval — [evidence: expanded `git grep -E` live-surface gate passes]
+- [x] T028 [P] Strip sibling skills: mcp-code-mode, mcp-figma, system-cli-orchestration, sk-code checklist, sk-prompt improve, sk-doc fixtures/tests/templates, system-spec-kit playbook/eval — [evidence: expanded `git grep -E` live-surface gate passes]
 - [x] T029 Re-point system-skill-advisor corpus (skill_advisor.py, skill-graph.json) — [evidence: regenerated `skill-graph.json` has zero retired signals]
 - [x] T030 [P] Strip root docs: README.md, AGENTS.md, BARTER.md — [evidence: expanded `git grep -E` live-surface gate passes]
 - [x] T031 Adjudicate compiled-routing canary fixture per review finding — [evidence: `canary-cases.v1.json` parses after the retired case removal]

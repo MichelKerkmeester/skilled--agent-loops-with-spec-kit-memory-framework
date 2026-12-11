@@ -59,8 +59,6 @@ Scenario counts come from each root index. "No candidate" means every scenario s
 
 | Package | Scenarios | Verdict | Deciding Q | Source |
 |---------|-----------|---------|------------|--------|
-| cli-classifier | 7 | Keep all; no candidate | Q4 | [SOURCE: .skilled/skills/cli-classifier/manual-testing-playbook/manual-testing-playbook.md:83] |
-| cli-classifier/cli-jev | 22 | Keep all; no candidate | Q4 | [SOURCE: .skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/manual-testing-playbook.md:98] |
 | mcp-code-mode | 27 | Add a live-session companion for mcp-route-guard; keep 26 | Q2 | [SOURCE: .skilled/skills/mcp-code-mode/manual-testing-playbook/plugins-and-hooks/mcp-route-guard.md:109] |
 | mcp-tooling (hub) | 16 | Keep all; no candidate | Q4 | [SOURCE: .skilled/skills/mcp-tooling/manual-testing-playbook/manual-testing-playbook.md:31] |
 | mcp-tooling/mcp-mobbin | 9 | Keep all; no candidate | Q4 | [SOURCE: .skilled/skills/mcp-tooling/mcp-mobbin/manual-testing-playbook/manual-testing-playbook.md:25] |
@@ -123,7 +121,6 @@ Ranked by the risk a conversation newly covers, then by authoring and setup cost
 |----------|-------------------|----------|--------------|
 | Convert every scenario with a long TEST EXECUTION section | A command followed by a status read is still one request. Length is not Q2 | `research.md:179` | first lineage |
 | Read "restart Code Mode" or "fresh Code Mode session" as the runner's `restart` | The runner restarts the subject runtime, not the MCP server; no check observes the server reload | `iteration-001.md:25` | 1, 2 |
-| Convert cli-classifier routing because it gates release | Q3's regression-gate clause still needs turns a shell check can decide; a one-send conversation adds setup without a new check | `iteration-001.md:26` | 1 |
 | Convert create-command CMI-001/CMI-002 | The gate and confirm mode are properties of the authored command, not an exchange in the authoring session | `iteration-005.md:27` | 5 |
 | Count goal injection again for SCG-007/SCG-008 | The first lineage already recommends the goal-injection companion family; counting it here double-counts the same behavior | `research.md:148` | first lineage, 6 |
 | Treat SKD-022's shadow choice as an approval gate | The reference tells the agent to choose from the project's needs, not to ask the operator | `iteration-003.md:26` | 3 |

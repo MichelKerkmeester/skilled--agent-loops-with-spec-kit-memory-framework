@@ -52,15 +52,12 @@ c9326183a2 2026-10-07 chore(system-spec-kit): rebuild the trigger index after th
 c5a1f147f0 2026-10-06 chore(system-spec-kit): rebuild the trigger index after the packet grouping
 408b40eeed 2026-10-06 chore(system-spec-kit): rebuild the trigger index after the remediation docs
 535c20d688 2026-10-05 chore(system-spec-kit): rebuild the trigger index after rebasing onto main
-a2416d46ff 2026-10-05 chore(system-spec-kit): rebuild the trigger index after the Jev auto-enable merge
 9c2a06443b 2026-10-04 chore(system-spec-kit): rebuild the trigger index after the Pi provider fix merge
 def633052c 2026-10-04 chore(system-spec-kit): rebuild the trigger index after the doctor rebase
-0bd298037e 2026-10-04 chore(system-spec-kit): rebuild the trigger index after the cli-classifier v0.8.0.0 merge
 98e872a114 2026-10-04 chore(system-spec-kit): rebuild the trigger index after merging main with the quality fixes
 df787170a8 2026-10-04 chore(system-spec-kit): rebuild the trigger index for the research packet
 a3c2d0973f 2026-10-04 chore(system-spec-kit): rebuild the trigger index after merging main again
 4caa38414a 2026-10-04 chore(system-spec-kit): rebuild the trigger index after the deletion review
-44eb6ede59 2026-10-04 chore(system-spec-kit): rebuild the trigger index after merging main into the Jev follow-ups
 a5959a12d1 2026-10-04 chore(system-spec-kit): rebuild the trigger index after closing phase 051
 33afd25a33 2026-10-03 chore(system-spec-kit): rebuild the trigger index after closing phase 050
 45a118ecdf 2026-10-03 chore(system-spec-kit): rebuild the trigger index after closing 049

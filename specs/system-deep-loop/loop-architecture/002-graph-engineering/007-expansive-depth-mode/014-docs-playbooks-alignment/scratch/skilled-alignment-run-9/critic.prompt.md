@@ -528,7 +528,7 @@ PROBES
    "actual": "system-deep-loop",
    "actualMode": "research",
    "confidence": 0.924,
-   "runnerUp": "cli-external-orchestration"
+   "runnerUp": "system-cli-orchestration"
   },
   {
    "id": "P02",
@@ -542,7 +542,7 @@ PROBES
    "actual": "system-deep-loop",
    "actualMode": "research",
    "confidence": 0.9204,
-   "runnerUp": "cli-external-orchestration"
+   "runnerUp": "system-cli-orchestration"
   },
   {
    "id": "P03",
@@ -570,7 +570,7 @@ PROBES
    "actual": "system-deep-loop",
    "actualMode": "review",
    "confidence": 0.9014,
-   "runnerUp": "cli-external-orchestration"
+   "runnerUp": "system-cli-orchestration"
   },
   {
    "id": "P05",
@@ -612,7 +612,7 @@ PROBES
    "actual": "system-deep-loop",
    "actualMode": "research",
    "confidence": 0.8829,
-   "runnerUp": "cli-external-orchestration"
+   "runnerUp": "system-cli-orchestration"
   },
   {
    "id": "P08",

@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/066-pi-self-dispatch-and-subagents-retirement",
+  "spec_folder": "system-cli-orchestration/z_archive/066-pi-self-dispatch-and-subagents-retirement",
+  "parent_id": null,
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "pi self dispatch",
+      "cli-pi self invocation removal",
+      "pi-subagents retirement",
+      "pi subagents deprecated",
+      "pi dispatch guard carve-out",
+      "pi self dispatch plan",
+      "executor audit carve-out",
+      "pi preflight hook change",
+      "pi-subagents retirement plan",
+      "cli-pi packet tasks",
+      "pi self dispatch tasks",
+      "executor audit exemption"
+    ],
+    "key_topics": [
+      "self",
+      "dispatch",
+      "cli-pi",
+      "invocation",
+      "removal",
+      "pi-subagents",
+      "retirement",
+      "subagents",
+      "deprecated",
+      "guard",
+      "carve-out",
+      "plan"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".opencode/skills/system-cli-orchestration/cli-pi/SKILL.md",
+      ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
+      ".pi/extensions/dispatch-preflight-lint.ts",
+      "scratch/vitest.pi-hook.config.mts",
+      ".pi/SYNC.md",
+      ".opencode/skills/README.txt",
+      "scratch/baseline/vitest-guard-suites.txt",
+      "scratch/baseline/typecheck.txt",
+      "scratch/baseline/residue-self-invocation.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-pi/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "executor-audit.ts",
+        "kind": "code",
+        "path": ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "dispatch-preflight-lint.ts",
+        "kind": "code",
+        "path": ".pi/extensions/dispatch-preflight-lint.ts",
+        "source": "derived"
+      },
+      {
+        "name": "vitest.pi-hook.config.mts",
+        "kind": "file",
+        "path": "scratch/vitest.pi-hook.config.mts",
+        "source": "derived"
+      },
+      {
+        "name": "SYNC.md",
+        "kind": "doc",
+        "path": ".pi/SYNC.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.txt",
+        "kind": "file",
+        "path": ".opencode/skills/README.txt",
+        "source": "derived"
+      },
+      {
+        "name": "vitest-guard-suites.txt",
+        "kind": "file",
+        "path": "scratch/baseline/vitest-guard-suites.txt",
+        "source": "derived"
+      },
+      {
+        "name": "typecheck.txt",
+        "kind": "file",
+        "path": "scratch/baseline/typecheck.txt",
+        "source": "derived"
+      },
+      {
+        "name": "residue-self-invocation.txt",
+        "kind": "file",
+        "path": "scratch/baseline/residue-self-invocation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Two",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Change Type",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Inside Pi",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Four",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Two facts changed under the `cli-pi` packet and neither is reflected in it",
+    "created_at": "2026-09-08T12:09:08.809Z",
+    "last_save_at": "2026-12-11T15:09:16.096Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:7a2ff3cfbc58b60ae300117d354ab36e9763b5dfc9eb32be278f1f101d9c3ca6",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "3a725fb4f9d9a8cc682e6e43624df7120e3cb5f94bd3251e8f24eec9d80f4f6d",
+      "plan.md": "10d767faf834a517cf1a07a0330baf40a795ac1f270cf39464904da78b7fb0c1",
+      "tasks.md": "60b193d1b847b903dd593e7adcdfa8f4972b344fa592c25409367b3f98e7802f",
+      "decision-record.md": "477b8121c30bc6195d239a78535d17316cbad376b410d0b48e9e1a093cf39736",
+      "implementation-summary.md": "4a5a5ec5a89640c5075eff7087c4ef13d4ccdac061768fff25f76de6f00ea5ef"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

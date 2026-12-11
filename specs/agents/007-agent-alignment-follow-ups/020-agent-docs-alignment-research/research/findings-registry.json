@@ -176,7 +176,7 @@
         ".dsh/README.md, .dsh/agents/",
         ".vibe/SYNC.md, .vibe/agents/*.toml",
         ".opencode/agents/",
-        ".skilled/skills/cli-external-orchestration/mode-registry.json"
+        ".skilled/skills/system-cli-orchestration/mode-registry.json"
       ],
       "_lineages": [
         "vibe-a"
@@ -219,7 +219,7 @@
         ".dsh/README.md, .dsh/agents/",
         ".vibe/SYNC.md, .vibe/agents/*.toml",
         ".opencode/agents/",
-        ".skilled/skills/cli-external-orchestration/mode-registry.json"
+        ".skilled/skills/system-cli-orchestration/mode-registry.json"
       ],
       "_lineages": [
         "vibe-a"
@@ -283,7 +283,7 @@
         ".dsh/README.md, .dsh/agents/",
         ".vibe/SYNC.md, .vibe/agents/*.toml",
         ".opencode/agents/",
-        ".skilled/skills/cli-external-orchestration/mode-registry.json"
+        ".skilled/skills/system-cli-orchestration/mode-registry.json"
       ],
       "_lineages": [
         "vibe-a"
@@ -305,7 +305,7 @@
         ".dsh/README.md, .dsh/agents/",
         ".vibe/SYNC.md, .vibe/agents/*.toml",
         ".opencode/agents/",
-        ".skilled/skills/cli-external-orchestration/mode-registry.json"
+        ".skilled/skills/system-cli-orchestration/mode-registry.json"
       ],
       "_lineages": [
         "vibe-a"
@@ -369,7 +369,7 @@
         ".dsh/README.md, .dsh/agents/",
         ".vibe/SYNC.md, .vibe/agents/*.toml",
         ".opencode/agents/",
-        ".skilled/skills/cli-external-orchestration/mode-registry.json"
+        ".skilled/skills/system-cli-orchestration/mode-registry.json"
       ],
       "_lineages": [
         "vibe-a"
@@ -412,7 +412,7 @@
         ".dsh/README.md, .dsh/agents/",
         ".vibe/SYNC.md, .vibe/agents/*.toml",
         ".opencode/agents/",
-        ".skilled/skills/cli-external-orchestration/mode-registry.json"
+        ".skilled/skills/system-cli-orchestration/mode-registry.json"
       ],
       "_lineages": [
         "vibe-a"
@@ -455,7 +455,7 @@
         ".dsh/README.md, .dsh/agents/",
         ".vibe/SYNC.md, .vibe/agents/*.toml",
         ".opencode/agents/",
-        ".skilled/skills/cli-external-orchestration/mode-registry.json"
+        ".skilled/skills/system-cli-orchestration/mode-registry.json"
       ],
       "_lineages": [
         "vibe-a"
@@ -477,7 +477,7 @@
         ".dsh/README.md, .dsh/agents/",
         ".vibe/SYNC.md, .vibe/agents/*.toml",
         ".opencode/agents/",
-        ".skilled/skills/cli-external-orchestration/mode-registry.json"
+        ".skilled/skills/system-cli-orchestration/mode-registry.json"
       ],
       "_lineages": [
         "vibe-a"
@@ -514,7 +514,7 @@
         ".skilled/skills/system-deep-loop/deep-review/SKILL.md:14, :262",
         ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-state-and-gates.md:76",
         ".skilled/skills/system-deep-loop/SKILL.md:28, :33",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247",
         ".skilled/agents/agent-registry.json",
         ".skilled/agents/ai-council.md:38, .skilled/agents/deep-research.md:6, .skilled/agents/deep-review.md:236, .skilled/agents/review.md:110",
         ".skilled/agents/orchestrate.md:76, :98, :171",
@@ -562,7 +562,7 @@
         ".skilled/skills/system-deep-loop/deep-review/SKILL.md:14, :262",
         ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-state-and-gates.md:76",
         ".skilled/skills/system-deep-loop/SKILL.md:28, :33",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247",
         ".skilled/agents/agent-registry.json",
         ".skilled/agents/ai-council.md:38, .skilled/agents/deep-research.md:6, .skilled/agents/deep-review.md:236, .skilled/agents/review.md:110",
         ".skilled/agents/orchestrate.md:76, :98, :171",
@@ -601,8 +601,8 @@
       ]
     },
     {
-      "id": "finding-2-3-skilled-skills-cli-external-orchestration-cli-claude-code-references-claude-tool",
-      "text": "`.skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247` describes the OpenCode column as \"11 agents via `.skilled/agents/*.md`, split into 3 classes\". The split it then gives names nine project agents — `orchestrate` under primary, `context`, `markdown`, `review`, `debug`, `ai-council` under subagent, and `deep-research`, `deep-review`, `prompt-improver` under command-owned — and pads the count with `general` and `plan`, which are Claude Code built-ins with no file in `.skilled/agents/`. The two project agents missing from the classification are `code` and `design`. [SOURCE: .skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247] [SOURCE: .skilled/agents/agent-registry.json:1] [SOURCE: .skilled/agents/code.md:1] [SOURCE: .skilled/agents/design.md:1]",
+      "id": "finding-2-3-skilled-skills-system-cli-orchestration-cli-claude-code-references-claude-tool",
+      "text": "`.skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247` describes the OpenCode column as \"11 agents via `.skilled/agents/*.md`, split into 3 classes\". The split it then gives names nine project agents — `orchestrate` under primary, `context`, `markdown`, `review`, `debug`, `ai-council` under subagent, and `deep-research`, `deep-review`, `prompt-improver` under command-owned — and pads the count with `general` and `plan`, which are Claude Code built-ins with no file in `.skilled/agents/`. The two project agents missing from the classification are `code` and `design`. [SOURCE: .skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247] [SOURCE: .skilled/agents/agent-registry.json:1] [SOURCE: .skilled/agents/code.md:1] [SOURCE: .skilled/agents/design.md:1]",
       "addedAtIteration": 2,
       "sources": [
         ".skilled/skills/system-deep-loop/deep-research/SKILL.md:15, :225",
@@ -610,7 +610,7 @@
         ".skilled/skills/system-deep-loop/deep-review/SKILL.md:14, :262",
         ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-state-and-gates.md:76",
         ".skilled/skills/system-deep-loop/SKILL.md:28, :33",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247",
         ".skilled/agents/agent-registry.json",
         ".skilled/agents/ai-council.md:38, .skilled/agents/deep-research.md:6, .skilled/agents/deep-review.md:236, .skilled/agents/review.md:110",
         ".skilled/agents/orchestrate.md:76, :98, :171",
@@ -677,7 +677,7 @@
     },
     {
       "id": "finding-2-4-the-same-line-classifies-prompt-improver-as-command-owned-dispatched-only-by-the",
-      "text": "The same line classifies `prompt-improver` as \"command-owned ... dispatched only by their parent `/deep:*` command\". Its registry dispatchers are `/prompt:improve` and `orchestrate`; no `/deep:*` command dispatches it. The two genuinely `/deep:*`-owned agents are `deep-research` and `deep-review`. [SOURCE: .skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247] [SOURCE: .skilled/agents/agent-registry.json:1]",
+      "text": "The same line classifies `prompt-improver` as \"command-owned ... dispatched only by their parent `/deep:*` command\". Its registry dispatchers are `/prompt:improve` and `orchestrate`; no `/deep:*` command dispatches it. The two genuinely `/deep:*`-owned agents are `deep-research` and `deep-review`. [SOURCE: .skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247] [SOURCE: .skilled/agents/agent-registry.json:1]",
       "addedAtIteration": 2,
       "sources": [
         ".skilled/skills/system-deep-loop/deep-research/SKILL.md:15, :225",
@@ -685,7 +685,7 @@
         ".skilled/skills/system-deep-loop/deep-review/SKILL.md:14, :262",
         ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-state-and-gates.md:76",
         ".skilled/skills/system-deep-loop/SKILL.md:28, :33",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247",
         ".skilled/agents/agent-registry.json",
         ".skilled/agents/ai-council.md:38, .skilled/agents/deep-research.md:6, .skilled/agents/deep-review.md:236, .skilled/agents/review.md:110",
         ".skilled/agents/orchestrate.md:76, :98, :171",
@@ -725,7 +725,7 @@
     },
     {
       "id": "finding-2-5-the-same-line-says-ai-council-is-routed-via-agent-orchestrate-never-direct-the-r",
-      "text": "The same line says `ai-council` is \"routed via `--agent orchestrate`, never direct\". The registry lists `/speckit:ai-council` and `operator` among its dispatchers, and `.skilled/skills/system-deep-loop/SKILL.md:33` states the council \"runs as the standalone `@ai-council` agent, reached through `/speckit:ai-council`\". The \"never direct\" clause contradicts both. [SOURCE: .skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247] [SOURCE: .skilled/agents/agent-registry.json:1] [SOURCE: .skilled/skills/system-deep-loop/SKILL.md:33]",
+      "text": "The same line says `ai-council` is \"routed via `--agent orchestrate`, never direct\". The registry lists `/speckit:ai-council` and `operator` among its dispatchers, and `.skilled/skills/system-deep-loop/SKILL.md:33` states the council \"runs as the standalone `@ai-council` agent, reached through `/speckit:ai-council`\". The \"never direct\" clause contradicts both. [SOURCE: .skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247] [SOURCE: .skilled/agents/agent-registry.json:1] [SOURCE: .skilled/skills/system-deep-loop/SKILL.md:33]",
       "addedAtIteration": 2,
       "sources": [
         ".skilled/skills/system-deep-loop/deep-research/SKILL.md:15, :225",
@@ -733,7 +733,7 @@
         ".skilled/skills/system-deep-loop/deep-review/SKILL.md:14, :262",
         ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-state-and-gates.md:76",
         ".skilled/skills/system-deep-loop/SKILL.md:28, :33",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247",
         ".skilled/agents/agent-registry.json",
         ".skilled/agents/ai-council.md:38, .skilled/agents/deep-research.md:6, .skilled/agents/deep-review.md:236, .skilled/agents/review.md:110",
         ".skilled/agents/orchestrate.md:76, :98, :171",
@@ -754,7 +754,7 @@
         ".skilled/skills/system-deep-loop/deep-review/SKILL.md:14, :262",
         ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-state-and-gates.md:76",
         ".skilled/skills/system-deep-loop/SKILL.md:28, :33",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247",
         ".skilled/agents/agent-registry.json",
         ".skilled/agents/ai-council.md:38, .skilled/agents/deep-research.md:6, .skilled/agents/deep-review.md:236, .skilled/agents/review.md:110",
         ".skilled/agents/orchestrate.md:76, :98, :171",
@@ -775,7 +775,7 @@
         ".skilled/skills/system-deep-loop/deep-review/SKILL.md:14, :262",
         ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-state-and-gates.md:76",
         ".skilled/skills/system-deep-loop/SKILL.md:28, :33",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247",
         ".skilled/agents/agent-registry.json",
         ".skilled/agents/ai-council.md:38, .skilled/agents/deep-research.md:6, .skilled/agents/deep-review.md:236, .skilled/agents/review.md:110",
         ".skilled/agents/orchestrate.md:76, :98, :171",
@@ -1125,7 +1125,7 @@
     },
     {
       "id": "ruled-out-f7561d7cf198",
-      "text": "Counting the CLI bridges as an agent-inventory error: `README.md:69`'s \"Eight CLI bridges\" resolves correctly against `.skilled/skills/cli-external-orchestration/mode-registry.json`, which declares exactly eight `workflow` modes (`cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-deepseek-harness`, `cli-mistral-vibe`). Not a finding.",
+      "text": "Counting the CLI bridges as an agent-inventory error: `README.md:69`'s \"Eight CLI bridges\" resolves correctly against `.skilled/skills/system-cli-orchestration/mode-registry.json`, which declares exactly eight `workflow` modes (`cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-deepseek-harness`, `cli-mistral-vibe`). Not a finding.",
       "contentHash": "f7561d7cf198",
       "addedAtIteration": 1,
       "_lineages": [

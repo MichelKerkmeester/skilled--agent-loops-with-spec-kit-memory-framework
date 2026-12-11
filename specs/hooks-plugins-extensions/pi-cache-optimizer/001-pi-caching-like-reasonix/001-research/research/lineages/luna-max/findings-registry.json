@@ -795,7 +795,7 @@
       "sources": [
         "`https://pi.dev/docs/latest/usage`",
         "`https://pi.dev/docs/latest/rpc`",
-        "`.opencode/skills/cli-external-orchestration/cli-pi/references/mcp-and-third-party-packages.md`",
+        "`.opencode/skills/system-cli-orchestration/cli-pi/references/mcp-and-third-party-packages.md`",
         "`.opencode/specs/hooks/008-pi-caching-like-reasonix/lumo.md:23-32`"
       ]
     },
@@ -806,7 +806,7 @@
       "sources": [
         "`https://pi.dev/docs/latest/usage`",
         "`https://pi.dev/docs/latest/rpc`",
-        "`.opencode/skills/cli-external-orchestration/cli-pi/references/mcp-and-third-party-packages.md`",
+        "`.opencode/skills/system-cli-orchestration/cli-pi/references/mcp-and-third-party-packages.md`",
         "`.opencode/specs/hooks/008-pi-caching-like-reasonix/lumo.md:23-32`"
       ]
     },
@@ -817,18 +817,18 @@
       "sources": [
         "`https://pi.dev/docs/latest/usage`",
         "`https://pi.dev/docs/latest/rpc`",
-        "`.opencode/skills/cli-external-orchestration/cli-pi/references/mcp-and-third-party-packages.md`",
+        "`.opencode/skills/system-cli-orchestration/cli-pi/references/mcp-and-third-party-packages.md`",
         "`.opencode/specs/hooks/008-pi-caching-like-reasonix/lumo.md:23-32`"
       ]
     },
     {
       "id": "finding-12-3-the-local-cli-pi-integration-references-preserve-the-same-boundary-third-party-m",
-      "text": "The local cli-pi integration references preserve the same boundary: third-party MCP packages and Pi RPC should not be conflated with first-party core features. [SOURCE: .opencode/skills/cli-external-orchestration/cli-pi/references/mcp-and-third-party-packages.md]",
+      "text": "The local cli-pi integration references preserve the same boundary: third-party MCP packages and Pi RPC should not be conflated with first-party core features. [SOURCE: .opencode/skills/system-cli-orchestration/cli-pi/references/mcp-and-third-party-packages.md]",
       "addedAtIteration": 12,
       "sources": [
         "`https://pi.dev/docs/latest/usage`",
         "`https://pi.dev/docs/latest/rpc`",
-        "`.opencode/skills/cli-external-orchestration/cli-pi/references/mcp-and-third-party-packages.md`",
+        "`.opencode/skills/system-cli-orchestration/cli-pi/references/mcp-and-third-party-packages.md`",
         "`.opencode/specs/hooks/008-pi-caching-like-reasonix/lumo.md:23-32`"
       ]
     },

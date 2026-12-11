@@ -3,20 +3,10 @@
 ## Scope and method
 
 Reviewed the release's enforcement surface end-to-end for the security dimension:
-injection screening, message-contract gates, dispatch guards, the new completion
-sentinel, gate kill-switch plumbing, and per-runtime hook wiring.
+message-contract gates, dispatch guards, the new completion sentinel, gate
+kill-switch plumbing, and per-runtime hook wiring.
 
-- `.opencode/plugins/classifier-injection-screen.js` (new) — webfetch screen that
-  buffers advisories per session and drains into `experimental.chat.system.transform`.
-- `.skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs`
-  (new) — sectioning, 12-section/4-concurrent/20 s-budget classifier fan-out.
-- `.skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.mjs`
-  (new) — fetched-text extraction + fixed-template advisory line.
-- `.skilled/hooks/classifier-injection-screen/devin|claude/*-posttooluse.mjs` (new) —
-  PostToolUse adapters; `.pi/extensions`, `.claude/hooks`, `.devin/hooks` mirrors are
-  symlinks into `.skilled/`.
-- `.skilled/skills/cli-classifier/shared/scripts/jev-transport.mjs` — `spawn` argv +
-  stdin transport (no shell interpolation of fetched text).
+- `.devin/hooks.v1.json` (new), `.cursor/hooks.json` (new) — full matcher inventory.
 - `.devin/hooks.v1.json` (new), `.cursor/hooks.json` (new) — full matcher inventory.
 - `.skilled/skills/system-spec-kit/runtime/hooks/devin/spec-gate-enforce.mjs` and the
   cursor twin — tool maps compared.
@@ -39,9 +29,7 @@ sentinel, gate kill-switch plumbing, and per-runtime hook wiring.
   trailing slice; blocking pattern gained zero-count exclusions.
 - `steer.md` — re-read.
 
-Verified-but-clean: advisory text is a fixed template interpolating only counts —
-fetched page text never reaches the system prompt; every adapter fails open with
-bounded budgets; `execFileSync` argv in the sentinel is injection-free; the dedup
+Verified-but-clean: `execFileSync` argv in the sentinel is injection-free; the dedup
 store write is atomic; `MK_COMMUNICATION_PROJECTION` alias removal matches the
 deleted plugin.
 
@@ -86,18 +74,6 @@ None.
    Tool-derived text is attacker-influenceable, so "append a conclusive tail" is the
    cheapest spoof of this window.
 
-3. **sw2m-P2-008 — injection-screen `UNKNOWN_SESSION` bucket bleeds or strands
-   advisories across sessions.**
-   The opencode plugin keys pending advisories by `sessionID`; a missing id folds
-   into shared `'__unknown-session__'` (`classifier-injection-screen.js:31-41`), and
-   the system transform drains whatever bucket its own (optional) id resolves to.
-   Two loss modes: (a) a fetch under a real session whose transform arrives without
-   a sessionID leaves the advisory pending forever — the screen ran, the warning is
-   never delivered; (b) an advisory buffered under UNKNOWN drains into the next
-   transform that lacks an id, attributing page X's warning to an unrelated turn.
-   Bounded — the advisory is a fixed safety template carrying no fetched content —
-   but the screen's delivery is best-effort in exactly the fan-out/headless paths
-   where sessionID is most likely to be absent.
 
 ## Expansion note
 

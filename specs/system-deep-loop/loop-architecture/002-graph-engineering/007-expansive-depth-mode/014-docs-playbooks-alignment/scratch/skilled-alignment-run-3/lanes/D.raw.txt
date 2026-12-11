@@ -38,8 +38,7 @@ worktrees/455-expansive-depth-integration
 Let me write the pre-metadata probes now, before reading any advisor metadata.
 [0m$ [0mecho "TMPDIR=$TMPDIR"; ls .skilled/skills | head -40
 TMPDIR=/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/local-skilled-alignment-scratch/skilled-alignment-run-3/D
-cli-classifier
-cli-external-orchestration
+system-cli-orchestration
 cli-orca
 mcp-code-mode
 mcp-tooling
@@ -478,14 +477,14 @@ Now let me test the probe runner and score the pre-authored probes.
         "policy": "ask"
       },
       {
-        "skillId": "cli-external-orchestration",
+        "skillId": "system-cli-orchestration",
         "score": 0.129035,
         "confidence": 0.82,
         "uncertainty": 0.22,
         "dominantLane": "lexical",
         "status": "active",
         "compiledRoute": {
-          "hubId": "cli-external-orchestration",
+          "hubId": "system-cli-orchestration",
           "action": "defer",
           "selectionKind": null,
           "targets": [],
@@ -2216,7 +2215,6 @@ for (const prompt of ps) {
  console.log([prompt, r.skillId||'NONE', r.score??'', r.confidence??'', r.compiledRoute?.targets?.[0]?.workflowMode||r.compiledRoute?.action||''].join('\t'));
 }
 NODE
-Run an expansive depth frontier on the auth parser	cli-classifier	0.093333	0.82	defer
 Use depth mode expansive to review the payment module	sk-code	0.58913	0.8367	sk-code-review
 Audit the payment module with expansive depth	sk-code	0.484906	0.82	defer
 Grow a frontier of follow-up questions while researching the parser bug	NONE			
@@ -2379,8 +2377,7 @@ def _load_mode_registry_projection(classes: Set[str]) -> List[Dict[str, Any]]:
 .skilled/skills/system-spec-kit/runtime/tests/folder-discovery-idempotent.vitest.ts:81:    savePerFolderDescription(buildDescription({ lastUpdated: '2026-09-09T09:09:09.000Z' }), tmpDir);
 > build · deepseek-v4.1-flash
 [0m$ [0mnode .skilled/bin/compiled-route-guard.cjs; echo "guard=$?"; node .skilled/bin/compiled-route-admission.cjs --all; echo "admission=$?"
-cli-classifier              fresh
-  cli-external-orchestration  fresh
+  system-cli-orchestration  fresh
   mcp-tooling                 fresh
   sk-code                     fresh
   sk-design                   fresh
@@ -2389,8 +2386,7 @@ cli-classifier              fresh
 
 All hubs fresh or excused: serving matches inputs, and the runtime matches its source.
 guard=0
-  cli-classifier              pass                    4 pass, 0 drift, 0 stale, 0 n/a
-  cli-external-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold
+  system-cli-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold
   mcp-tooling                 pass                    16 pass, 0 drift, 0 stale, 0 n/a
   sk-code                     pass                    9 pass, 0 drift, 0 stale, 0 n/a
   sk-design                   pass                    4 pass, 0 drift, 0 stale, 0 n/a; 2 mode(s) without gold
@@ -3919,7 +3915,7 @@ shape: `researchTopic`, `specFolder`, `maxIterations`, `convergenceThreshold`, `
 {"top":null,"count":0}
 > build · deepseek-v4.1-flash
 [0m$ [0mprintf '%s' '{"prompt":"audit this spec folder"}' | node .skilled/bin/skill-advisor.cjs advisor_recommend --json - --format json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);const rs=(j.data.recommendations||[]).slice(0,3).map(r=>({skill:r.skillId,mode:r.compiledRoute?.targets?.[0]?.workflowMode||r.compiledRoute?.action||null,score:r.score}));console.log(JSON.stringify(rs))})'
-[{"skill":"system-spec-kit","mode":null,"score":0.907912},{"skill":"sk-code","mode":"defer","score":0.686651},{"skill":"cli-external-orchestration","mode":"defer","score":0.348237}]
+[{"skill":"system-spec-kit","mode":null,"score":0.907912},{"skill":"sk-code","mode":"defer","score":0.686651},{"skill":"system-cli-orchestration","mode":"defer","score":0.348237}]
 [0m$ [0mprintf '%s' '{"prompt":"run a convergence check on the cache design"}' | node .skilled/bin/skill-advisor.cjs advisor_recommend --json - --format json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);const rs=(j.data.recommendations||[]).slice(0,3).map(r=>({skill:r.skillId,mode:r.compiledRoute?.targets?.[0]?.workflowMode||r.compiledRoute?.action||null,score:r.score}));console.log(JSON.stringify(rs))})'
 [{"skill":"sk-design","mode":"defer","score":0.367958},{"skill":"sk-code","mode":"defer","score":0.240151},{"skill":"mcp-tooling","mode":"defer","score":0.143197}]
 > build · deepseek-v4.1-flash

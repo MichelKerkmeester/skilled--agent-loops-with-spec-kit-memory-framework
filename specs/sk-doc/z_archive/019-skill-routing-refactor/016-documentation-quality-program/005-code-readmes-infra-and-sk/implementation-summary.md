@@ -50,7 +50,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Thirty-three code and script folders that had no README now carry a lean per-folder one. The folders span sk-doc (8), sk-code (6), system-code-graph (6), system-skill-advisor (5), mcp-code-mode (4), mcp-tooling (3) and cli-external-orchestration (1). Each README follows the code-folder template: a numbered ALL-CAPS OVERVIEW, a CONTENTS file table read from the folder's real files, and the CONSUMERS, TESTS or VALIDATION and RELATED sections the folder earns. The one layered library folder (`system-code-graph/runtime/lib/code-graph`) carries a small architecture note; the flat script folders stay lean at roughly 22 to 58 lines.
+Thirty-three code and script folders that had no README now carry a lean per-folder one. The folders span sk-doc (8), sk-code (6), system-code-graph (6), system-skill-advisor (5), mcp-code-mode (4), mcp-tooling (3) and system-cli-orchestration (1). Each README follows the code-folder template: a numbered ALL-CAPS OVERVIEW, a CONTENTS file table read from the folder's real files, and the CONSUMERS, TESTS or VALIDATION and RELATED sections the folder earns. The one layered library folder (`system-code-graph/runtime/lib/code-graph`) carries a small architecture note; the flat script folders stay lean at roughly 22 to 58 lines.
 
 ### How it ran
 
@@ -66,7 +66,7 @@ A shared code-README brief carried the template, the council lean exemplar, the 
 | system-skill-advisor | 5 | 22 to 33 |
 | mcp-code-mode | 4 | 22 to 40 |
 | mcp-tooling | 3 | 36 to 42 |
-| cli-external-orchestration | 1 | 30 |
+| system-cli-orchestration | 1 | 30 |
 <!-- /ANCHOR:what-built -->
 
 ---

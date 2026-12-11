@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/029-cli-devin-revival/005-devin-model-registry-and-quota",
+  "spec_folder": "system-cli-orchestration/z_archive/029-cli-devin-revival/005-devin-model-registry-and-quota",
+  "parent_id": "system-cli-orchestration/z_archive/029-cli-devin-revival",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "devin model registry restoration",
+      "swe-1.6 model card",
+      "devin quota tiers",
+      "cli-devin executor rows",
+      "devin model allowlist",
+      "devin model registry plan",
+      "devin model registry tasks"
+    ],
+    "key_topics": [
+      "devin",
+      "model",
+      "registry",
+      "restoration",
+      "swe-1",
+      "card",
+      "quota",
+      "tiers",
+      "cli-devin",
+      "executor",
+      "rows",
+      "allowlist"
+    ],
+    "importance_tier": "normal",
+    "status": "planned",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "High Fast",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Restore",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Restore",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Data",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Begin Phase",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Reliability Notes",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Dispatch Notes",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "See Also",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The 2026-06-08 deprecation deleted the `swe-1.6` model entirely from `model-profiles.json` (it was cli-devin-exclusive; no `cli-opencode` alternative existed) and stripped `cli-devin` executor rows from 3 sibling models",
+    "created_at": "2026-07-23T19:51:59.010Z",
+    "last_save_at": "2026-12-11T15:09:12.098Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md"
+    ],
+    "source_fingerprint": "sha256:e1644a946aed7a2c6a1ffe4a053bf9ced71cf69fdf93ef5bf3a54353d1ade11c",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "70ed1ef8ec819b4e85aca01cad283f90b75f8bbfffcb02375fbecc99083927a2",
+      "plan.md": "ef47b7aee22854a41ef6183e035e57d3649853a6beb77fa1277ba8c9f986f320",
+      "tasks.md": "5b2bb37ec437212fc5127d4c64aa94c7f99e24a9a85b2445e2349448d50745ec"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

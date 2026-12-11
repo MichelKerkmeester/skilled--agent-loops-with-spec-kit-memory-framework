@@ -1873,7 +1873,7 @@ exec
 hook: PostToolUse Completed
 hook: PostToolUse
  succeeded in 0ms:
-.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-review-agent-audit.md
+.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-review-agent-audit.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/deep-review-contract-parity.vitest.ts
 .skilled/skills/system-spec-kit/runtime/cli/tests/deep-review-reducer-schema.vitest.ts
 .skilled/skills/system-spec-kit/runtime/cli/tests/deep-review-auto-restart-contract.vitest.ts

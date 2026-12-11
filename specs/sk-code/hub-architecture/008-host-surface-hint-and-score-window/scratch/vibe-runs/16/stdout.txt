@@ -28,8 +28,7 @@ twin-same
 **Step 3a** — `cd R && node .skilled/bin/compiled-route-guard.cjs; echo "guard exit=$?"` — exit 0
 
 ```
-  cli-classifier              fresh
-  cli-external-orchestration  fresh
+  system-cli-orchestration  fresh
   mcp-tooling                 fresh
   sk-code                     fresh
   sk-design                   fresh

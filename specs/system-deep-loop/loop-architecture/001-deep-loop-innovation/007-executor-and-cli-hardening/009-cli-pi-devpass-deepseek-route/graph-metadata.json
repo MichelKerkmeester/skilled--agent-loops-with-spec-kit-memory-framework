@@ -46,7 +46,7 @@
       ".opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
       ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
       ".opencode/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts",
-      ".opencode/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md",
+      ".opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
       ".pi/models.json"
     ],
     "entities": [
@@ -95,7 +95,7 @@
       {
         "name": "providers-and-models.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
         "source": "derived"
       },
       {
@@ -197,7 +197,7 @@
     ],
     "causal_summary": "The operator asked for a second research round on DeepSeek V4 Flash at `max` through cli-pi",
     "created_at": "2026-09-20T08:33:39.580Z",
-    "last_save_at": "2026-11-10T05:40:51.728Z",
+    "last_save_at": "2026-12-11T15:09:16.757Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,10 +206,10 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:63a79b820edbbb2f4b8f019c7aa43c4334cda21c750fd6a40c139d9f0b714098",
+    "source_fingerprint": "sha256:415e4b1de81af6e4f44fc1eb0e2b98f60f34cbbc84fc858246dce91ac98d7fac",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "af484ce11256e7c8ede87ea79642c5d89dd869f799db26c633872f7b1dcae581",
+      "spec.md": "e2dbf7edea0123242aa62e925088eef59b11f802725322f0a65d331d142728b8",
       "plan.md": "33e22bc194f06f3efbda41749f469c3c4e937fbc08fb19613fcd1ec6e082a6d4",
       "tasks.md": "e61872dddebf0c4eb5dae570c3d270a64ae849f9948b51571e47adfb8e560185",
       "implementation-summary.md": "8b7365c3ff153c6e36d9f8f67bba8baa2c4811cd452ed276a2e4022371020069"

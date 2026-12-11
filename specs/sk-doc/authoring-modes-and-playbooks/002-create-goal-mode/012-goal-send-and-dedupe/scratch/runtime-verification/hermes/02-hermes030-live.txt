@@ -22,8 +22,8 @@ STATE_DIR=/tmp/goal-hermes030.6XuoLZ
 EXIT=0
 ELAPSED_SECONDS=27
 --- stdout (out.txt):
-specs/cli-external-orchestration/071-cli-hermes-creation
-Hermes Agent is integrated as `cli-hermes`, the seventh `cli-external-orchestration` runtime, and every runtime's dispatch preflight actually enforces the rules it declares.
+specs/system-cli-orchestration/071-cli-hermes-creation
+Hermes Agent is integrated as `cli-hermes`, the seventh `system-cli-orchestration` runtime, and every runtime's dispatch preflight actually enforces the rules it declares.
 
 --- stderr (err.txt):
 
@@ -39,7 +39,7 @@ status=active
 --- show, packet fields:
 turns_used=0
 runtime=hermes
-packet_path="specs/cli-external-orchestration/071-cli-hermes-creation"
+packet_path="specs/system-cli-orchestration/071-cli-hermes-creation"
 packet_state=bound
 packet_bound=true
 --- state dir contents:

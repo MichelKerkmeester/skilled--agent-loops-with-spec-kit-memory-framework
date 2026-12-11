@@ -42,7 +42,7 @@ The agent needs the decision rule: which intent loads which resources, when, and
 
 ## 7. RQ-4: Hubs and the Router Replay Projection
 
-The seven hubs (cli-classifier, cli-external-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, system-deep-loop) already have a root `ROUTER.md`, and their SKILL.md MACHINE ROUTER sections hold no assignment rows. Their moved prose goes into a separate named section of that file; the existing stage-two assignment block stays the only replay source, with no second map. Replay, `leaf-route-replay.cjs`, `root-router-contract.cjs` and the registry compiler read that file; the regression test compares the projected route before and after while letting provenance hashes refresh.
+The six hubs (system-cli-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, system-deep-loop) already have a root `ROUTER.md`, and their SKILL.md MACHINE ROUTER sections hold no assignment rows. Their moved prose goes into a separate named section of that file; the existing stage-two assignment block stays the only replay source, with no second map. Replay, `leaf-route-replay.cjs`, `root-router-contract.cjs` and the registry compiler read that file; the regression test compares the projected route before and after while letting provenance hashes refresh.
 
 ## 8. RQ-5: Migration That Holds the Baseline
 

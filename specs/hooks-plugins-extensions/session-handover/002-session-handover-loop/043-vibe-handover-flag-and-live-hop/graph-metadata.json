@@ -204,7 +204,7 @@
     ],
     "causal_summary": "The relaunch loop accepts `--runtime vibe`, but `hook-flags.cjs` and `hook-flags.sh` list only six runtimes, so a Vibe caller gets the global-only answer and `SYSTEMSESSIONRELAUNCHVIBEENABLED=1` is ignored without a word",
     "created_at": "2026-11-15T06:50:04Z",
-    "last_save_at": "2026-11-15T14:28:43.130Z",
+    "last_save_at": "2026-12-11T15:08:50.722Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -213,10 +213,10 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:a39148be96fb8bee2c01e6d3c64d635d06b014002f8ea150c31dd3c550a9ab20",
+    "source_fingerprint": "sha256:3854e1844a42bb202e1b4906031e6a644bd35a81858068d0d87cef4e441a7648",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "ba16a50649a6e2b32703fe012a7d8983d3311a49720fc1c7a9d0eed183b5e107",
+      "spec.md": "dc5c62064db1d145265426bdbfddfc30dc04ec3ed03f5288594be5d8782491e2",
       "plan.md": "259a7e0f0e3a50963e14c8cbeaf0dd46d5679445bf683e1a0f2acb4f07213882",
       "tasks.md": "093dc5700b2372860ae1c7348157f66e02587346e71f9d61be84fa7c34426b3d",
       "implementation-summary.md": "c70901f3a6428c14e771b669af6b016643514f206f76a739165b7f1c2d11040b"

@@ -2,7 +2,7 @@ files=33
 rows=36
 mismatches=0
 left_alone=16
-.skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md	mode=wrap-overview	rewritten=0	left=0	h3_shifted=0	dividers_added=0	errors=0
+.skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md	mode=wrap-overview	rewritten=0	left=0	h3_shifted=0	dividers_added=0	errors=0
 .skilled/skills/mcp-code-mode/references/tool-catalog.md	mode=wrap-overview	rewritten=0	left=0	h3_shifted=0	dividers_added=1	errors=0
 .skilled/skills/mcp-code-mode/references/workflows.md	mode=wrap-overview	rewritten=0	left=0	h3_shifted=0	dividers_added=1	errors=0
 .skilled/skills/mcp-tooling/mcp-obsidian/references/plugins/iconic/iconic.md	mode=wrap-overview	rewritten=0	left=0	h3_shifted=0	dividers_added=1	errors=0

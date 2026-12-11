@@ -1000,7 +1000,7 @@
     {
       "category": "naming-exception",
       "line": 0,
-      "path": "specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/compiled/PolicyCardV1.md",
+      "path": "specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/compiled/PolicyCardV1.md",
       "rawKey": "PolicyCardV1.md",
       "reason": "document basename is not lowercase hyphen-separated: 'PolicyCardV1.md'",
       "severity": "warn"

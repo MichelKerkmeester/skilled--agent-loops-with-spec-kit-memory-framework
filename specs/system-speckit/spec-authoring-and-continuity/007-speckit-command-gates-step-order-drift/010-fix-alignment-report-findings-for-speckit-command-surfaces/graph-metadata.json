@@ -52,7 +52,7 @@
       ".skilled/skills/system-spec-kit/manual-testing-playbook/retrieval/session-recovery-spec-kit-resume.md",
       ".skilled/skills/system-spec-kit/feature-catalog/lifecycle/speckit-autopilot-lifecycle.md",
       ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/spec-folder-literal-naming-ai-derived-slugs.md",
-      ".skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md",
+      ".skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md",
       ".skilled/skills/system-spec-kit/runtime/cli/tests/test-phase-command-workflows.js",
       ".skilled/skills/system-deep-loop/runtime/tests/unit/speckit-autopilot-contract.vitest.ts",
       ".skilled/skills/system-spec-kit/graph-metadata.json"
@@ -151,7 +151,7 @@
       {
         "name": "goal-hook.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md",
         "source": "derived"
       },
       {
@@ -205,7 +205,7 @@
     ],
     "causal_summary": "Phases 1 to 8 changed the speckit workflows and their routers, and several surfaces further out still state the old facts",
     "created_at": "2026-11-14T19:44:23Z",
-    "last_save_at": "2026-11-15T16:19:27.428Z",
+    "last_save_at": "2026-12-11T15:09:26.759Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,14 +216,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e3458928957f3b60c62ec78c0b93428acdab252803de77657cd7aea39203f1a3",
+    "source_fingerprint": "sha256:a87afffeb3efdaea0543e8cd1cad9c8f9e43e0ac4371d0b148c594d2dddf97a9",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "de804a24bab8308e911fdfcfbc01e868cecef713cf821340d207134a0b3b78a1",
+      "spec.md": "41d8c22835e984d80a455b07c66b2ce2db4534901271d734c5bdb7d854df9565",
       "plan.md": "88c9a97418b2bf9d07699bcde050cba83bf5efee16d85e5eb181d8614c6fcc80",
-      "tasks.md": "6fc1f25d8c0c49224730b728be19b925da4e8b517f30f18a05f7c1baa687f777",
+      "tasks.md": "cdf605e225fcdde7bbea0f5a0d1ddd8dfea31e097dd7c20e91dbbd279b1bf645",
       "decision-record.md": "9acdb66f1f2dc95eb0cc30bdcfa365e88fa8b4e42d96ce3928843c59be3932db",
-      "implementation-summary.md": "7b5800db4de33412ccbcfdee48f34c357d0ee07b8800ca9b51007c44c68603f7"
+      "implementation-summary.md": "99a81c53348fb0e43e557c555b2d58ea192ed304383103e3950529fe23cffcfd"
     },
     "last_active_at": null
   }

@@ -86,7 +86,7 @@ Follow the ordered tasks in `tasks.md`. Setup pins the baseline and confirms the
 |-------|--------|-------|--------------|--------------|-------------------|--------------|
 | 1 | `sk-doc` mode packets | 14 | 6,970 | 14,490 | 21 | 33 |
 | 2 | `mcp-tooling` mode packets | 8 | 9,059 | 21,034 | 29 | 25 |
-| 3 | CLI mode packets under `cli-external-orchestration` and `cli-classifier` | 8 | 5,153 | 12,351 | 37 | 17 |
+| 3 | CLI mode packets under `system-cli-orchestration` | 8 | 5,153 | 12,351 | 37 | 17 |
 | 4 | `sk-code`, `sk-design` and `system-deep-loop` mode packets | 11 | 7,196 | 18,503 | 48 | 6 |
 | 5 | Standalone skills: `cli-orca`, `mcp-code-mode`, `sk-git`, `sk-prompt`, `system-skill-advisor`, `system-spec-kit` | 6 | 6,884 | 16,061 | 54 | 0 |
 | **Total** | | **47** | **35,262** | **82,439** | **54** | **0** |

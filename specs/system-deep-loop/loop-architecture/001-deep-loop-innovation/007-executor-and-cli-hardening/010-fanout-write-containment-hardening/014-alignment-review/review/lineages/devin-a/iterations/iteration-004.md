@@ -2,7 +2,7 @@
 
 ## Focus
 
-Lane 3 + Lane 2 of the packet spec: for `system-deep-loop`, its modes, `cli-external-orchestration` and its cli-* modes, and `sk-code`, whether each SKILL.md's routing, rules and claims match the files under its `references/` and `assets/`; then the `feature-catalog/` and `manual-testing-playbook/` trees under system-deep-loop (hub, runtime, deep-research, deep-review) against the runtime as shipped.
+Lane 3 + Lane 2 of the packet spec: for `system-deep-loop`, its modes, `system-cli-orchestration` and its cli-* modes, and `sk-code`, whether each SKILL.md's routing, rules and claims match the files under its `references/` and `assets/`; then the `feature-catalog/` and `manual-testing-playbook/` trees under system-deep-loop (hub, runtime, deep-research, deep-review) against the runtime as shipped.
 
 Files reviewed:
 - `.opencode/skills/system-deep-loop/SKILL.md` (lines 22-27, 57-60, 80, 120, 161)
@@ -13,9 +13,9 @@ Files reviewed:
 - `.opencode/skills/system-deep-loop/deep-review/manual-testing-playbook/fanout/fanout-cli-lineages-review.md` (lines 3, 21-31)
 - `.opencode/skills/system-deep-loop/deep-improvement/feature-catalog/feature-catalog.md` (lines 23-24: Lane A/Lane B)
 - `.opencode/skills/system-deep-loop/ROUTER.md` (line 23)
-- `.opencode/skills/cli-external-orchestration/SKILL.md` (lines 3, 15, 74)
-- `.opencode/skills/cli-external-orchestration/ROUTER.md` (lines 24-70)
-- `.opencode/skills/cli-external-orchestration/mode-registry.json` + `leaf-manifest.json` (programmatic read: 7 modes)
+- `.opencode/skills/system-cli-orchestration/SKILL.md` (lines 3, 15, 74)
+- `.opencode/skills/system-cli-orchestration/ROUTER.md` (lines 24-70)
+- `.opencode/skills/system-cli-orchestration/mode-registry.json` + `leaf-manifest.json` (programmatic read: 7 modes)
 - `.opencode/skills/sk-code/SKILL.md` (routing claims, re-checked)
 
 ## Scorecard
@@ -36,7 +36,7 @@ Files reviewed:
 
 - **F009**: `system-deep-loop/SKILL.md` contradicts itself on the improvement-lane count, `.opencode/skills/system-deep-loop/SKILL.md:27` vs `.opencode/skills/system-deep-loop/SKILL.md:161` and `:120`. Section 1's mode table says "improvement (2 lanes)" and section 2's discriminator says "the two improvement lanes `agent-improvement` and `model-benchmark`"; section 7 says "improvement (3 lanes)" and the ALWAYS rule at line 120 says "the three improvement lanes stay distinct". The registry (2 lanes) and the deep-improvement packet catalog (Lane A / Lane B) confirm two. Dimension: maintainability.
 
-- **F010**: `cli-external-orchestration/ROUTER.md` stage-2 leaf sets cover six modes while the registry and leaf-manifest register seven, `.opencode/skills/cli-external-orchestration/ROUTER.md:24-70` vs `.opencode/skills/cli-external-orchestration/mode-registry.json`. `cli-hermes` has a registry entry, a leaf-manifest entry, and a mode packet, but no ROUTER.md leaf section; SKILL.md:74's "all six modes" sits against the same file's "seven workflow modes" (line 3, 15). Either the ROUTER is missing the hermes leaf set or the exclusion is deliberate but undocumented in the SKILL.md. Dimension: traceability.
+- **F010**: `system-cli-orchestration/ROUTER.md` stage-2 leaf sets cover six modes while the registry and leaf-manifest register seven, `.opencode/skills/system-cli-orchestration/ROUTER.md:24-70` vs `.opencode/skills/system-cli-orchestration/mode-registry.json`. `cli-hermes` has a registry entry, a leaf-manifest entry, and a mode packet, but no ROUTER.md leaf section; SKILL.md:74's "all six modes" sits against the same file's "seven workflow modes" (line 3, 15). Either the ROUTER is missing the hermes leaf set or the exclusion is deliberate but undocumented in the SKILL.md. Dimension: traceability.
 
 ## Claim Adjudication
 

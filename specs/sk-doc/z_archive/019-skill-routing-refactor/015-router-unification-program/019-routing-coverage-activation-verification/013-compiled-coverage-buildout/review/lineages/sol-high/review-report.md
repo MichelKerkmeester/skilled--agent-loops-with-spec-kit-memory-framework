@@ -89,7 +89,7 @@ The promoted runtime is fresh and compiled-serving for all seven hubs, the fleet
 ### F002 - P1 - Correctness
 
 - **Title:** Cutover gate false-passes compiled `clarify` and `reject` decisions
-- **Evidence:** `.opencode/skills/system-deep-loop/deep-improvement/scripts/skill-benchmark/cutover-playbook-executor.cjs:207-217`; `.opencode/skills/system-deep-loop/deep-improvement/scripts/skill-benchmark/tests/compiled-routing-cutover-luna.test.cjs:62-70`; `.opencode/bin/lib/compiled-routing/006-parent-hub-rollout/004-cli-external-orchestration/lib/router.cjs:40-66`; `.opencode/bin/lib/compiled-routing/006-parent-hub-rollout/007-sk-doc/lib/router.cjs:140-153`
+- **Evidence:** `.opencode/skills/system-deep-loop/deep-improvement/scripts/skill-benchmark/cutover-playbook-executor.cjs:207-217`; `.opencode/skills/system-deep-loop/deep-improvement/scripts/skill-benchmark/tests/compiled-routing-cutover-luna.test.cjs:62-70`; `.opencode/bin/lib/compiled-routing/006-parent-hub-rollout/004-system-cli-orchestration/lib/router.cjs:40-66`; `.opencode/bin/lib/compiled-routing/006-parent-hub-rollout/007-sk-doc/lib/router.cjs:140-153`
 - **Impact:** A terminal compiled decision can disagree with legacy and still receive PASS because every non-route action is mislabeled as defer.
 - **Recommendation:** Treat only `action === 'defer'` as fallback; normalize and compare `clarify` and `reject`, with focused tests for both.
 - **Disposition:** Active; first seen in iteration 2 and confirmed in iteration 10.

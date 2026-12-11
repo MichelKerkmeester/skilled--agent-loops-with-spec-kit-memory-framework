@@ -138,7 +138,7 @@ in-hub. The radical answer is "in-advisor, for every skill."
   2810-2812, 2815-2866, 4009) — the one shipped precedent for advisor-side mode pre-resolution.
 - `.opencode/skills/sk-doc/hub-router.json` (full file, 12 modes, 1 bundle rule, weight: 4 uniform).
 - `.opencode/skills/sk-design/hub-router.json` (full file, 6 modes, 1 bundle rule, weight: 4 uniform).
-- `.opencode/skills/cli-external-orchestration/hub-router.json` (3 modes, weight: 4 uniform).
+- `.opencode/skills/system-cli-orchestration/hub-router.json` (3 modes, weight: 4 uniform).
 - `.opencode/skills/system-deep-loop/hub-router.json` (7 modes, the hub the advisor already bypasses).
 - `.opencode/skills/sk-doc/create-skill/assets/skill/skill_smart_router.md` — the canonized router
   template abolition would invert.

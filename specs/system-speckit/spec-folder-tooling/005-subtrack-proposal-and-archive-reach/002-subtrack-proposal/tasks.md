@@ -33,7 +33,7 @@ contextType: "general"
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [x] T001 Pick `FLAT` and record its name and packet count, a fixture because the largest real flat track, `cli-classifier`, holds 6 live packets (`goal.md` section 4 of this phase). Verify: `rg -c "FLAT track" goal.md` prints 1.
+- [x] T001 Pick `FLAT` and record its name and packet count, a fixture because no real flat track holds 8 or more live packets (`goal.md` section 4 of this phase). Verify: `rg -c "FLAT track" goal.md` prints 1.
 - [x] T002 Inventory every file that pins the spec gate wording (`$K/runtime/hooks/lib/spec-gate/spec-gate-core.mjs`). Verify: `rg -l "GATE_3_QUESTION|GATE_3_CHOICE_RELATED|GATE_3_MUTATION_NOTICE" .skilled` prints the list saved to `scratch/gate-consumers.txt`.
 - [x] T003 Reuse the test baseline that phase 001 captured and closed on unchanged (`../001-relocation-engine/scratch/baseline.txt`). Verify: the file holds the `npm test` exit status and the pass and fail counts.
 <!-- /ANCHOR:phase-1 -->
@@ -46,7 +46,7 @@ contextType: "general"
 - [x] T004 Create the CLI with `--track`, `--threshold` and `--describe`, reading tracks through `readWorkingTreeTracks` (`$S`). Verify: `node $S --track does-not-exist` exits 2 and names the track.
 - [x] T005 Add clustering by overlap of `description.json` keywords and `graph-metadata.json` `trigger_phrases` and `key_topics` (`$S`). Verify: in `CLONE`, `node $S --track demo` exits 0 and prints a JSON map that `relocate.mjs --map` reads.
 - [x] T006 Add the whole-track map output with candidate subtrack names from shared terms and one remainder cluster named `general` (`$S`). Verify: in `CLONE`, the map holds 10 `from` entries for the 10 live packets of `demo`.
-- [x] T007 Add the threshold of 8 and the `--threshold <n>` override (`$S`). Verify: `node $S --track cli-classifier` prints that the track is below the threshold of 8 and no map, and `--threshold 3` prints a 6-entry map.
+- [x] T007 Add the threshold of 8 and the `--threshold <n>` override (`$S`). Verify: a flat track below the threshold prints that it is below the threshold of 8 and no map, and `--threshold 3` prints a 6-entry map.
 - [x] T008 Add present mode for `--track <track> --describe "<text>"` (`$S`). Verify: `node $S --track system-speckit --describe "archive a spec folder"` prints one existing subtrack name or `none fits`.
 - [x] T009 Add the advisory stderr line as `advise_sub_track`, called right after `list_recent_track_packets` (`$K/runtime/cli/spec/create.sh`). Verify: `bash -n $K/runtime/cli/spec/create.sh` exits 0 and a `--json` run in a scratch tree prints stdout that `node -e` parses. [EVIDENCE: orchestrator run, 2026-11-13. `bash -n` exited 0. In a throwaway clone at commit 3f2c1f9d61 with the 10-packet track `demo`, `create.sh --json --skip-branch --track demo --short-name probe-json "Probe json"` exited 0, its stdout parsed with `node -e JSON.parse` and the advisory line was line 1 of stderr]
 - [x] T010 Add the subtrack clause to `GATE_3_CHOICE_RELATED`, `GATE_3_QUESTION` and `GATE_3_MUTATION_NOTICE` (`$K/runtime/hooks/lib/spec-gate/spec-gate-core.mjs`). Verify: `rg -c -i "subtrack|sub-track" $K/runtime/hooks/lib/spec-gate/spec-gate-core.mjs` prints 3 or more.

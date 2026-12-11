@@ -54,7 +54,7 @@ The entry keeps its structure. Claims are corrected in place and new sections jo
 Every claim cites a source a reader can check.
 
 ### Key Components
-- **Claim fixes**: injection screen runtimes, Jev defaults and routes, frontmatter counts, hook install wording, projection
+- **Claim fixes**: frontmatter counts, hook install wording, projection
 - **Coverage**: advisor status, sk-git checks, Gate 6, deep loop, dispatch, Code Mode, workflow security
 
 ### Data Flow

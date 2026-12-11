@@ -1,0 +1,4 @@
+.skilled/skills/system-cli-orchestration/README.md
+.skilled/skills/system-cli-orchestration/ROUTER.md
+.skilled/skills/system-cli-orchestration/SKILL.md
+.skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md

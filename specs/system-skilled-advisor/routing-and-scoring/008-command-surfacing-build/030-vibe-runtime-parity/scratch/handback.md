@@ -1,10 +1,10 @@
 # Hand-back: Vibe gaps this phase does not build
 
-This phase builds Vibe support in the command-surfacing packet's own surfaces. The gaps below belong to the Vibe packet (`specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/`, called 004 here) or to hooks documents main is still changing. Each one is listed with the lines read on 2026-11-15 at `e58d450985c` and the owner it goes to. The close-out rechecks every line with `rg -n` and corrects a number main moved.
+This phase builds Vibe support in the command-surfacing packet's own surfaces. The gaps below belong to the Vibe packet (`specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/`, called 004 here) or to hooks documents main is still changing. Each one is listed with the lines read on 2026-11-15 at `e58d450985c` and the owner it goes to. The close-out rechecks every line with `rg -n` and corrects a number main moved.
 
 ## G7 goal binding and resend
 
-- **What was seen.** The goal slice reaches a Vibe session only from `VIBE_SPEC_FOLDER`. The dispatch command in `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:72` is the only place that sets it. An interactive Vibe session gets no slice. 004 phase 011 leaves per-turn refresh out because a strict `post_agent` is rejected (`011-vibe-context-and-goal-hooks/spec.md:101`). 004 phase 019 records that a relaunched Vibe session gets no start slice, because the wrapper exports `SESSION_RELAUNCH_GOAL_PACKET` and the Vibe hook reads `VIBE_SPEC_FOLDER` (`019-vibe-relaunch-command-tier/scratch/manual-hop.md:53-58`).
+- **What was seen.** The goal slice reaches a Vibe session only from `VIBE_SPEC_FOLDER`. The dispatch command in `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md:72` is the only place that sets it. An interactive Vibe session gets no slice. 004 phase 011 leaves per-turn refresh out because a strict `post_agent` is rejected (`011-vibe-context-and-goal-hooks/spec.md:101`). 004 phase 019 records that a relaunched Vibe session gets no start slice, because the wrapper exports `SESSION_RELAUNCH_GOAL_PACKET` and the Vibe hook reads `VIBE_SPEC_FOLDER` (`019-vibe-relaunch-command-tier/scratch/manual-hop.md:53-58`).
 - **Owner.** 004, its goal hooks under `.skilled/hooks/goal/vibe/`.
 - **Question for the operator.** Should an interactive or relaunched Vibe session read the bound packet the way the other runtimes do?
 

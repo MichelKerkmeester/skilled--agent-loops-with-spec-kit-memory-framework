@@ -115,7 +115,7 @@
     ".skilled/commands/doctor/scripts/parent-skill-check.cjs",
     ".skilled/commands/doctor/scripts/tests/parent-skill-check-invariants.test.cjs",
     ".skilled/scripts/git-hooks/README.md",
-    ".skilled/skills/cli-external-orchestration/README.md",
+    ".skilled/skills/system-cli-orchestration/README.md",
     ".skilled/skills/mcp-code-mode/INSTALL-GUIDE.md",
     ".skilled/skills/sk-doc/README.md",
     ".skilled/skills/sk-doc/sk-create-frontmatter/references/frontmatter-versioning.md",

@@ -14,7 +14,7 @@ Codex/Devin envelopes and cadence confirmed. Now confirming the Pi suite actuall
 Pi suite covers full/repeat/boundary/kill-switch/fail-open. Checking the receipt-count, evidence-class and host-delivery assertions specifically.
 Pi boundary + diagnostic classifications confirmed. Final check: confirm my only repository write is the named evidence directory.
 RESULT: PASS | scenario=457 (ux-hooks-directive-lifecycle-dedup) | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

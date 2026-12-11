@@ -55,7 +55,7 @@ This is **Phase 3** of the Remediate the alignment review findings specification
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-The three hubs carried six disagreeing version values across their routing artifacts: system-deep-loop spanned 1.0.1.0 to 3.0.0.0 across five files, sk-code's registry and router lagged its release by a minor version, and cli-external-orchestration split the registry/router pair that sk-code kept paired. The hub-router schema doc defined version as either the router schema version or the artifact version in one sentence, and nothing validated it.
+The three hubs carried six disagreeing version values across their routing artifacts: system-deep-loop spanned 1.0.1.0 to 3.0.0.0 across five files, sk-code's registry and router lagged its release by a minor version, and system-cli-orchestration split the registry/router pair that sk-code kept paired. The hub-router schema doc defined version as either the router schema version or the artifact version in one sentence, and nothing validated it.
 
 ### Purpose
 One version per hub, declared in one artifact, carried by the rest.
@@ -80,7 +80,7 @@ One version per hub, declared in one artifact, carried by the rest.
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.opencode/skills/{system-deep-loop,sk-code,cli-external-orchestration}/ five routing artifacts each` | Modify | One version per hub; the authority sentence in each SKILL.md |
+| `.opencode/skills/{system-deep-loop,sk-code,system-cli-orchestration}/ five routing artifacts each` | Modify | One version per hub; the authority sentence in each SKILL.md |
 | `.opencode/skills/sk-doc/sk-create-skill/references/parent-skill/parent-hub-router-schema.md` | Modify | Version defined as one thing |
 | `.opencode/bin/lib/compiled-routing activation manifests and their authored copies` | Regenerate | Re-minted; the edited files are SHA inputs to the compiled policy |
 <!-- /ANCHOR:scope -->

@@ -338,7 +338,7 @@ Written for the executing swarm. Follow each rule as written. Where a rule and y
 ### Pre-Task Checklist
 - [ ] Read this phase's `spec.md`, this plan and `tasks.md` before the first command
 - [ ] Confirm the working directory is the build worktree recorded in `../goal.md` section 4, never the main checkout
-- [ ] Read `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` before the review command
+- [ ] Read `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` before the review command
 - [ ] Write each file with the quoted heredoc exactly as shown, then run the check printed under it
 - [ ] Save every brief to `scratch/briefs/` before sending it
 

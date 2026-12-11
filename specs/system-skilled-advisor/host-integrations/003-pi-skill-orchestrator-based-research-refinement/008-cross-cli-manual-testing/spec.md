@@ -90,7 +90,7 @@ Every related scenario has a verdict from inside each CLI, and each runtime's ow
 | `.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` | Modify | The same ids in its mirror `CURSOR_ALLOWED_MODELS` |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/executor-config.vitest.ts` | Modify | The 29-id allowlist assertion |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts` | Modify | The accepted-model list |
-| `.skilled/skills/cli-external-orchestration/cli-cursor/` | Modify | Roster, counts and a changelog entry for Grok 4.7 |
+| `.skilled/skills/system-cli-orchestration/cli-cursor/` | Modify | Roster, counts and a changelog entry for Grok 4.7 |
 <!-- /ANCHOR:scope -->
 
 ---

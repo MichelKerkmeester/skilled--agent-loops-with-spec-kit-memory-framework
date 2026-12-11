@@ -107,7 +107,7 @@ Deletion happened only after every dependent code path (the `sk-doc/scripts/` fa
 ## Known Limitations
 
 1. `.opencode/bin/lib/compiled-routing/009-parent-hub-rollout/007-sk-doc/` still contains stale `sk-create-flowchart` references in its compiled/generated artifacts. This is a separate, deep compiled-routing program (packet `sk-doc/019-skill-routing-refactor`); hand-editing generated output there would drift from its own build process. Deferred as a named follow-up.
-2. `durable-directory-manifest.json`'s live-vs-frozen reproduction test (`test_readme_manifest.py`) has a pre-existing 284-entry drift, dominated by `cli-external-orchestration` benchmark-report directories — unrelated to this deletion and already broken before this phase started. Only the 3 flowchart-specific stale entries were removed; the broader drift is out of scope.
+2. `durable-directory-manifest.json`'s live-vs-frozen reproduction test (`test_readme_manifest.py`) has a pre-existing 284-entry drift, dominated by `system-cli-orchestration` benchmark-report directories — unrelated to this deletion and already broken before this phase started. Only the 3 flowchart-specific stale entries were removed; the broader drift is out of scope.
 3. `.opencode/changelog/sk-doc/*` global changelog symlinks have a repo-wide, pre-existing bug: every packet's symlink target is missing its `sk-` prefix (confirmed on both the flowchart and diff entries). Only the dead flowchart symlink itself was removed; the systemic bug affecting every other packet is out of scope.
 4. The worktree contains unrelated concurrent edits and untracked spec folders from other work in this session. They were not reverted or modified.
 <!-- /ANCHOR:limitations -->

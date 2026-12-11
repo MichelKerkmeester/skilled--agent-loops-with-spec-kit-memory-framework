@@ -42,6 +42,6 @@ Fix the write recipe's bare spec-folder move destination.
 GATES (literal commands with expected output): applier prints APPLIED; the row evidence no longer reproduces; the diff
 names only the recipe file; `npm --prefix .skilled/skills/system-spec-kit test` matches 054 phase 001's suite-start.txt
 summary; `validate.sh <your folder> --strict` PASSED; one read-only frontier review at close (cli-codex gpt-6-luna,
-copy the invocation form from 054 phase 001 tasks.md T011 after reading it and .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md).
+copy the invocation form from 054 phase 001 tasks.md T011 after reading it and .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md).
 This is a one-row phase: keep it proportionate. The Level 3 scaffold sections stay (anchors, headings) but their
 content is short and specific to this one edit.

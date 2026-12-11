@@ -1,0 +1,19 @@
+All 20 files are clean. Here is the handback.
+
+**What changed, by area:**
+
+1. **015 packet (`spec.md`, `plan.md`, `tasks.md`, `implementation-summary.md`, `decision-record.md`)** — removed the Jev transport and classifier-hub scope, deliverables, requirements, files-to-change rows, tasks T002/T003, test-suite rows, limitations item and the classifier benchmark note. Kept the OpenCode Go routing and hook-doctor content, and repaired the arithmetic the deletions touched (scopes, counts, suite lists).
+
+2. **004 parent (`spec.md`, `research/research.md`, `verification/outputs/batch-2.md`, `batch-3.md`)** — dropped findings V18 and V19 rows plus their batch-3 evidence blocks, removed the two classifier files from the phase 015 row and its finding list, removed the phase-map mention, and replaced the quarantine-archive filename with a neutral description.
+
+3. **024/025 (`implementation-summary.md`, `decision-record.md`, five iteration files, `research.md`, `resource-map.md`)** — removed the injection-screen risk from `SECURITY.md` notes (six risks became five, in the verbatim Q/A too), the hook-core name and its two registry arithmetic lines, the classifier skill from the hub/standalone split and link counts, the flattening counts, the FAQ row's Jev-screen clause and two `[SOURCE:]` citations.
+
+4. **007-test-and-ci-bloat lineage files** — removed the packet-name reference from four dead-end notes, keeping the finding text.
+
+**Verification:** anchors balanced in every file that has them (11/11, 12/12, 15/15 and so on), all code fences even, tables and frontmatter intact. `validate.sh --strict` on 015 and 025 now reports one error class I caused: `SOURCE_FINGERPRINT_MISMATCH` on `graph-metadata.json`, because editing a source doc invalidates its derived fingerprint. The repair is `node .skilled/skills/system-spec-kit/runtime/cli/spec/repair-derived.cjs --folder <packet> --apply`, which rewrites `description.json` and `graph-metadata.json`. Both files sit outside the FILES list I was given, so I left them alone. The other persistent error, `SOURCE_TAGS: check skipped`, fails on every packet in that folder including ones I never opened, and is environmental.
+
+**Residual risk you should know about:** `specs/.../015-cli-hub-routing-and-classifier/acceptance-criteria.md` still has `AC-005` pointing at `REQ-001`, which no longer exists, and that file is not in my write scope. It was already modified before this turn, so whoever owns the rest of the packet should reconcile that reference.
+
+FILES: specs/system-speckit/runtime-and-release/004-v4-release-line-research/015-cli-hub-routing-and-classifier/decision-record.md, implementation-summary.md, plan.md, spec.md, tasks.md; specs/system-speckit/runtime-and-release/004-v4-release-line-research/024-root-release-docs-alignment/implementation-summary.md; specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/decision-record.md; .../025-root-readme-rewrite/research/{research.md, resource-map.md}; .../025-root-readme-rewrite/research/iterations/{iteration-003.md, iteration-004.md, iteration-005.md, iteration-014.md, iteration-015.md}; specs/system-speckit/runtime-and-release/004-v4-release-line-research/{spec.md, research/research.md, research/verification/outputs/batch-2.md, research/verification/outputs/batch-3.md}; specs/system-speckit/runtime-and-release/006-test-cycle-speed/007-test-and-ci-bloat-research/research/lineages/opencode-go/{deep-research-dashboard.md, deep-research-strategy.md}
+
+LEFT: none

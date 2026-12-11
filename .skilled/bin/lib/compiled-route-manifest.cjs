@@ -525,7 +525,7 @@ function compileCanonicalParent({ hubId, skillRoot, generation }) {
 // falls back to below. Recompiling a graduated hub's inputs through that
 // generic compiler either throws (PACKET_KIND_UNSUPPORTED on packetKinds
 // the generic PACKET_AUTHORITY map never learned, e.g. mcp-tooling's/
-// cli-external-orchestration's 'transport') or silently yields a different
+// system-cli-orchestration's 'transport') or silently yields a different
 // basePolicyHash (different vocabulary/composition-rule construction), so
 // the freshness check can never agree with compiled-route-status.cjs's
 // loadHubEngine-sourced verdict for those hubs. This reuses the identical

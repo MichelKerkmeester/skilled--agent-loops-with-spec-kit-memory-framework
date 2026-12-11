@@ -82,7 +82,7 @@ description: "Auto-generated research resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/system-deep-loop/deep-research/manual-testing-playbook/command-flow-stress-tests/exhausted-approach-respect.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/system-deep-loop/deep-research/manual-testing-playbook/command-flow-stress-tests/pause-sentinel-halt.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/system-deep-loop/deep-research/manual-testing-playbook/command-flow-stress-tests/setup-cp-sandbox.sh | Cited | OK | Citations=1; Iterations=1 |

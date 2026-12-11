@@ -18,7 +18,7 @@ version: 1.0.1.0
 
 ## 1. OVERVIEW
 
-`.opencode/plugins/` holds the plugin files that OpenCode discovers (20 on 2026-11-15) as local plugins. Every file default-exports `{ id, setup }`, where `setup` is the OpenCode 2 entry and the hook factory rides along as a non-enumerable `factory` property, so tests and helpers can build the hooks directly. A plugin that exported no `setup` would be a silent no-op. The per-file inventory table lives in [README.md](./README.md) and is linked here rather than repeated.
+`.opencode/plugins/` holds the plugin files that OpenCode discovers (19 on 2026-12-11) as local plugins. Every file default-exports `{ id, setup }`, where `setup` is the OpenCode 2 entry and the hook factory rides along as a non-enumerable `factory` property, so tests and helpers can build the hooks directly. A plugin that exported no `setup` would be a silent no-op. The per-file inventory table lives in [README.md](./README.md) and is linked here rather than repeated.
 
 The doctor battery proves the folder on OpenCode 2: it starts a private server with the pinned binary and reports every plugin file active.
 
@@ -59,7 +59,6 @@ The diagram shows the bridged plugins. Every entry file in the folder is one.
 ```text
 .opencode/plugins/
 ├── ask-surface-guard.js             # every entry from here to system-speckit-completion.js is built with definePlugin, each default-exporting { id, setup }
-├── classifier-injection-screen.js
 ├── cli-dispatch-audit.js
 ├── codex-hooks-watchdog.js
 ├── decision-capture.js
@@ -79,7 +78,6 @@ The diagram shows the bridged plugins. Every entry file in the folder is one.
 ├── system-spec-gate.js
 ├── system-speckit-completion.js
 ├── lib/                       # shared modules the entry files import, never plugin sources
-│   ├── classifier-injection-screen-core.js
 │   ├── completion-sentinel-core.js
 │   ├── opencode-goal-core.js
 │   ├── opencode-message-identity.js
@@ -205,7 +203,7 @@ node .skilled/commands/doctor/scripts/opencode-version-battery.cjs --family=v2
 
 **Doctor battery.** The second command checks OpenCode 2, and the run starts a private server on its own port. On 2026-10-19, after main added `session-handover.js`, the battery reported all 17 plugin files then in the folder active on OpenCode 2.0.32. That count is dated history: the folder holds 20 plugin files today. In a worktree nested inside another checkout, OpenCode 2 also loads the outer checkout's plugin folder, so the battery's read turns that walk off with `OPENCODE_CONFIG_PROJECT_DISABLE=1`, sets `OPENCODE_CONFIG_DIR` to the root's own `.opencode`, and names each outer folder in an `isolated:` line of the plugin-active result. A plain checkout and CI keep OpenCode 2's normal discovery.
 
-**CI workflow.** `.github/workflows/opencode-v2-battery.yml` runs one job: it provisions every dependency tree the plugins import, runs the config-shape, battery, default-model-id, models-form and setup-helper classify unit tests, installs `@opencode/cli@2.3.2` into its own prefix and runs the battery with `--family=v2`. It runs on pushes and pull requests to `main` and `skilled/**` that touch the plugin, agent or dispatch-hook trees, the cli-opencode skill (`.skilled/skills/cli-external-orchestration/cli-opencode/**` and `.opencode/skills/cli-external-orchestration/cli-opencode/**`), the setup action (`.github/actions/**`), the package manifests and lockfiles, the battery script and its test, the config-shape test, `opencode.json` or the workflow itself.
+**CI workflow.** `.github/workflows/opencode-v2-battery.yml` runs one job: it provisions every dependency tree the plugins import, runs the config-shape, battery, default-model-id, models-form and setup-helper classify unit tests, installs `@opencode/cli@2.3.2` into its own prefix and runs the battery with `--family=v2`. It runs on pushes and pull requests to `main` and `skilled/**` that touch the plugin, agent or dispatch-hook trees, the cli-opencode skill (`.skilled/skills/system-cli-orchestration/cli-opencode/**` and `.opencode/skills/system-cli-orchestration/cli-opencode/**`), the setup action (`.github/actions/**`), the package manifests and lockfiles, the battery script and its test, the config-shape test, `opencode.json` or the workflow itself.
 
 ---
 
@@ -224,7 +222,7 @@ node .skilled/commands/doctor/scripts/opencode-version-battery.cjs --family=v2
 - On 2026-10-20, OpenCode 2.0.32 delivered neither `server.instance.disposed` nor `global.disposed` to a plugin; it sent `location.shutdown` and ran the cleanup the bridge returns. The disposal branches still handle `global.disposed`, because OpenCode 2.3.2 defines that bus type (read from the 2.3.2 binary's strings on 2026-11-19, which hold no `server.instance.disposed`). Delivery of `global.disposed` on 2.3.2 is not captured. Both facts are listed in `tests/plugin-inventory.json`.
 - The event-name guard in `tests/plugin-inventory.test.cjs` parses each bridged plugin with rolldown, which `.skilled/package.json` now declares directly as a dev dependency. Comments and strings are never read as code, and an escaped name reads as the name it spells. The guard resolves every name through its lexical scope and reports every other check on the event type for `unscannedEventChecks`, including one that wraps the type in a call. A `typeof` check reads only the value's type, so the guard does not count it as an event check. A file it cannot parse fails the test. It knows the event type by name: `type`, a name ending in `Type`, a `.type` field, or a local declared from one of those. An object key or member property with such a name is not a value. A parameter with such a name counts as the event type. It stops counting only when the function has a name, is not exported, never escapes, has calls in the file, never writes the parameter, and every call passes no event type at that position, a default included. The guard follows a helper result stored in a variable through declarations, plain assignments and object or array literals built from it, and it reports the helper call when any read of that binding decides a branch: an `if`, a loop, a conditional, a `switch` or a `case`. It still does not follow values across files, through a function's return value or through a function that escapes. An unrelated value named `type` that is not a traced parameter is still read as the event type, and a check on an event type held under any other name is invisible to it. The authoritative guard for what each plugin does on the host is still the doctor battery.
 - OpenCode 2.0.32 merges every ancestor `.opencode` folder, so a session started in a worktree nested inside another checkout, such as `.worktrees/NNN-slug`, registers the outer checkout's plugins first and the worktree's own copies fail with `Duplicate plugin ID` (observed 2026-10-20). That session runs the outer checkout's plugin code. To run a worktree's own plugins on OpenCode 2, start it with `OPENCODE_CONFIG_PROJECT_DISABLE=1 OPENCODE_CONFIG_DIR=<worktree>/.opencode`, or use a checkout outside the other one.
-- Live delivery is verified per plugin by the `plugin-utilization` playbook in `cli-opencode`. On 2026-10-20 all 17 plugins showed their checked effect on OpenCode 2.0.32 (`specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/035-v2-bridge-plugin-effects/scratch/live-runs/results-matrix.md`).
+- Live delivery is verified per plugin by the `plugin-utilization` playbook in `cli-opencode`. On 2026-10-20 all 17 plugins showed their checked effect on OpenCode 2.0.32 (`specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/035-v2-bridge-plugin-effects/scratch/live-runs/results-matrix.md`).
 
 ---
 

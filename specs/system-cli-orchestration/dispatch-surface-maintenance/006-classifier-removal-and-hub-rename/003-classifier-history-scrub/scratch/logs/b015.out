@@ -1,0 +1,14 @@
+Done. All 20 files are clean of the retired classifier, and the verify command prints `LEFT: none`.
+
+What I did:
+1. Deleted whole rows, list items and blocks that existed only for the removed items: the classifier injection-screen row in `iteration-005.md`, the `jev` canary finding with its adjudication block in `iteration-006.md`, the `jev` exhausted-approach block and ruled-out bullet in `deep-review-strategy.md`, the fixture and epic-record rows in `iteration-006.md`, the `leaf-route-replay` closure row in `iteration-007.md`, the canary known-item row in `review-report.md`, and the harness rows in both `01
+3` file tables plus its `goal.md` diff check.
+2. Rewrote sentences that mixed a removed item with surviving content: the goal-3 result, D3, the plan baselines, the risk row, task T004, the strategy focus rows, the `013` description, scope boundary and problem statement, and the manifest known-item row.
+3. Trimmed the `cli-classifier` hub count out of the canary and admission listings and the `008-cli-classifier` entry from the hub suite tally.
+
+Residual risk, stated plainly: the dashboard's `0/0/2` P0/P1/P2 tally for focus 6 and the identical count in the run-summary snapshots still count the canary finding I deleted. I left those as recorded run telemetry rather than rewriting history across four more prompt files. Separately, `013/.../description.json` and `graph-metadata.json` now hold empty `description` and `causal_summary` strings from earlier branch work outside my file list, which the operator may want to check.
+
+What is left for the operator: nothing from my side, unless you want the P0/P1/P2 tallies reconciled or the two empty JSON strings repaired by whoever owns those files.
+
+FILES: specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/008-session-aware-tie-break/implementation-summary.md, .../008-session-aware-tie-break/plan.md, .../008-session-aware-tie-break/spec.md, .../008-session-aware-tie-break/tasks.md, specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/012-post-merge-deep-review/review/deep-review-dashboard.md, .../review/deep-review-strategy.md, .../review/iterations/iteration-003.md, .../review/iterations/iteration-005.md, .../review/iterations/iteration-006.md, .../review/iterations/iteration-007.md, .../review/iterations/iteration-008.md, .../review/prompts/iteration-6.md, .../review/prompts/iteration-7.md, .../review/prompts/iteration-8.md, .../review/prompts/iteration-9.md, .../review/review-report.md, specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/012-post-merge-deep-review/spec.md, specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/001-compiled-route-manifest-suite/goal.md, .../001-compiled-route-manifest-suite/implementation-summary.md, .../001-compiled-route-manifest-suite/spec.md
+LEFT: none

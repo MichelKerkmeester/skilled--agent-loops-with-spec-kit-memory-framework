@@ -1,5 +1,4 @@
-OK   [H] cli-classifier
-OK   [H] cli-external-orchestration
+OK   [H] system-cli-orchestration
 OK   [H] mcp-browser-use
 OK   [S] mcp-code-mode
 OK   [H] mcp-tooling

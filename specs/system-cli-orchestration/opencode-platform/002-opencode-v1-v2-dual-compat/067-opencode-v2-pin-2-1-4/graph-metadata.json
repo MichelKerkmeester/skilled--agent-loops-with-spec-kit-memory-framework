@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/067-opencode-v2-pin-2-1-4",
+  "spec_folder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/067-opencode-v2-pin-2-1-4",
+  "parent_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "opencode v2 pin 2.1.4",
+      "phase 67 opencode v2 pin",
+      "opencode v2 pin 2.1.4 plan",
+      "opencode v2 pin 2.1.4 tasks",
+      "opencode v2 pin 2.1.4 implementation summary"
+    ],
+    "key_topics": [
+      "opencode",
+      "pin",
+      "phase",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "skill",
+      "pinned",
+      "npm",
+      "latest",
+      "installed"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/scripts/opencode-setup.sh",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+      ".github/workflows/README.md",
+      ".skilled/CROSS-CLI.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "opencode-setup.sh",
+        "kind": "script",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/scripts/opencode-setup.sh",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".github/workflows/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "CROSS-CLI.md",
+        "kind": "doc",
+        "path": ".skilled/CROSS-CLI.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Run",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Version",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The skill pinned OpenCode 2 at 2.0.32, but 2.1.4 is the npm `latest` and the installed version",
+    "created_at": "2026-10-24T07:52:29Z",
+    "last_save_at": "2026-12-11T15:09:07.103Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:70708dcc151d30fea64a713f95e4659b85e27e26410c636a61cbbce975ea2b8f",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "283f84f1e94ff1dd785938d400ad093f74afb656386a3e0f29657e28f01ebc68",
+      "plan.md": "fefe00a5e1f8a2bbc575813ab5d9ab7dc711a2578e7812ddea2cdd7ec0727fcf",
+      "tasks.md": "31c6426144b8b2f84c5a5d7112e6372d3d60a207e3133d82f58ace4f058fed6e",
+      "implementation-summary.md": "0d47c2e08b55749ac527d90bca17a9f5f72567b1fdb53c4cb1e5db6eef6da2a9"
+    },
+    "last_active_at": null
+  }
+}

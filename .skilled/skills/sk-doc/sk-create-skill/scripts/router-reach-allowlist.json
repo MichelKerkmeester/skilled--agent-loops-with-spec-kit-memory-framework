@@ -95,8 +95,8 @@
     {
       "phrase": "claude code agent",
       "declaredBy": "sk-doc",
-      "wonBy": "cli-external-orchestration",
-      "reason": "Authoring a Claude Code agent file is sk-doc's; dispatching work to the Claude Code CLI is cli-external-orchestration's. The bare phrase reads as either."
+      "wonBy": "system-cli-orchestration",
+      "reason": "Authoring a Claude Code agent file is sk-doc's; dispatching work to the Claude Code CLI is system-cli-orchestration's. The bare phrase reads as either."
     },
     {
       "phrase": "release readiness",

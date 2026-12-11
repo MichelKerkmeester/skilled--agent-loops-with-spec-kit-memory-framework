@@ -192,7 +192,7 @@
     ],
     "causal_summary": "Skilled's large spec tracks keep active packets in one flat folder list, so readers scan every folder name to find work on one subsystem",
     "created_at": "2026-11-10T05:05:27Z",
-    "last_save_at": "2026-11-19T17:38:08.780Z",
+    "last_save_at": "2026-12-11T15:09:27.116Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -203,14 +203,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:05ef08d071a483f8c1ac8f3413b21a54ebbf0546b8fd9fe39c837b72dacce4ad",
+    "source_fingerprint": "sha256:30a80780686d7f8be0ec30c1cca9e2e5711fa8532aebeb37994a8f52f081832b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "5f6b24b07041159ce7a784e5700ffab67596c3b21d55f6f02e9c64845b3c2afb",
+      "spec.md": "4a5a5664865a09d847e92ef2cd885d53ad5297f82743e11f3c61efcacec1c0ae",
       "plan.md": "9c0f1be3736ff709460400f9d7fd78ffbc98a49dc588ddf6dfe88ddddd7c5814",
-      "tasks.md": "c731379d2ce40ec3e00c0f9c7aa2df3e992b468e88da6d1e4540a3d4878e016d",
+      "tasks.md": "82c046dd831f12db8b2d552f8032bf47500beddc780851117da5419b4c766880",
       "decision-record.md": "719d7adfd2500ec09114ae11b917cd4cc8ad4881cb3d2edc4575d08bbd43c932",
-      "implementation-summary.md": "0d8f235e9b18674b6e3b69b6fb11a5e9d93b1e757d40c86865f60d6b17994516"
+      "implementation-summary.md": "6b30243413de57e011a211eeafc1da7eccef6532648eae7562c9ec9dc1e57246"
     },
     "last_active_at": null
   }

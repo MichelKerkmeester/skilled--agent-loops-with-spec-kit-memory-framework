@@ -41,7 +41,7 @@ Write each scenario from `.skilled/skills/sk-doc/sk-create-manual-testing-playbo
 
 ### Definition of Done
 - [x] All acceptance criteria met. Evidence: both Devin runs PASS; package validator reports 0 violations.
-- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook` prints PASS with 0 violations. Evidence: PASS, 0 violations, 2 warnings.
+- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook` prints PASS with 0 violations. Evidence: PASS, 0 violations, 2 warnings.
 - [x] Each live run's `result.json` reports every turn PASS and `repo.changed` false. Evidence: both Devin results show all turns PASS, unchanged repo and cleanup complete.
 <!-- /ANCHOR:quality-gates -->
 
@@ -54,8 +54,8 @@ Write each scenario from `.skilled/skills/sk-doc/sk-create-manual-testing-playbo
 Scripted conversation scenarios
 
 ### Key Components
-- **resume-continue** (`.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/session-continuity/resume-continue-conversation.md`): plant a fact, `restart`, ask for it, check it returns
-- **Devin goal hook** (`.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook-conversation.md`): bind a goal, send a later task, check the goal reached that turn
+- **resume-continue** (`.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/session-continuity/resume-continue-conversation.md`): plant a fact, `restart`, ask for it, check it returns
+- **Devin goal hook** (`.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook-conversation.md`): bind a goal, send a later task, check the goal reached that turn
 
 ### Data Flow
 The runner reads the scenario's `json conversation` block, plays each `send` into a live devin session in a scratch project, runs each `check` after the turn, and writes `result.json` with per-turn verdicts.

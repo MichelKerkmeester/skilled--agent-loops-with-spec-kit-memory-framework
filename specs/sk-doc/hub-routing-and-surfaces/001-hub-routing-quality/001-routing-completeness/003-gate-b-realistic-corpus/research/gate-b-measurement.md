@@ -24,7 +24,7 @@ two different ways, so they are a check on each other rather than two separate
 experiments.
 
 The 12-row gap between them is not noise. Six of those twelve rows belong to one hub,
-`cli-external-orchestration`, and share one exact mechanism: a leftover, uncompiled
+`system-cli-orchestration`, and share one exact mechanism: a leftover, uncompiled
 advisor entry carrying the same name as the correct mode (for example a bare
 `cli-claude-code` entry with no `compiledRoute` at all) outranks the hub's own correct,
 compiled entry for that same mode. The other six are ordinary near-misses where a
@@ -33,7 +33,7 @@ detailed under Miss mechanism distribution below.
 
 | Hub | Top-only hits | Any-position hits | Total | Top-only rate | Any-position rate |
 |---|---|---|---|---|---|
-| cli-external-orchestration | 0 | 8 | 24 | 0.0% | 33.3% |
+| system-cli-orchestration | 0 | 8 | 24 | 0.0% | 33.3% |
 | mcp-tooling | 0 | 0 | 37 | 0.0% | 0.0% |
 | sk-code | 7 | 7 | 26 | 26.9% | 26.9% |
 | sk-doc | 1 | 4 | 68 | 1.5% | 5.9% |
@@ -42,13 +42,13 @@ detailed under Miss mechanism distribution below.
 
 sk-code is the only hub that clears a quarter of its own corpus. Every other hub sits
 under 6% on the strict count, and two of the five (`mcp-tooling` and
-`cli-external-orchestration`) score zero.
+`system-cli-orchestration`) score zero.
 
 ## How this was measured
 
 A 180-prompt corpus was written by hand, at least four prompts per mode across all
 forty-three modes in the five parent hubs (`sk-doc`, `sk-code`, `mcp-tooling`,
-`cli-external-orchestration`, `system-deep-loop`), read out of each hub's
+`system-cli-orchestration`, `system-deep-loop`), read out of each hub's
 `mode-registry.json` plus its packets' `SKILL.md` files. No prompt names its own mode.
 Eight prompts sit deliberately on a boundary between two modes, each carrying a one-line
 reason for which mode should win and why.
@@ -76,12 +76,12 @@ whether a competing hub was a real contender or floor noise.
 
 | Hub / Mode | Top-only | Any-position | Total |
 |---|---|---|---|
-| cli-external-orchestration / cli-claude-code | 0 | 4 | 4 |
-| cli-external-orchestration / cli-codex | 0 | 0 | 4 |
-| cli-external-orchestration / cli-cursor | 0 | 1 | 4 |
-| cli-external-orchestration / cli-devin | 0 | 0 | 4 |
-| cli-external-orchestration / cli-opencode | 0 | 3 | 4 |
-| cli-external-orchestration / cli-pi | 0 | 0 | 4 |
+| system-cli-orchestration / cli-claude-code | 0 | 4 | 4 |
+| system-cli-orchestration / cli-codex | 0 | 0 | 4 |
+| system-cli-orchestration / cli-cursor | 0 | 1 | 4 |
+| system-cli-orchestration / cli-devin | 0 | 0 | 4 |
+| system-cli-orchestration / cli-opencode | 0 | 3 | 4 |
+| system-cli-orchestration / cli-pi | 0 | 0 | 4 |
 | mcp-tooling / mcp-aside-devtools | 0 | 0 | 4 |
 | mcp-tooling / mcp-chrome-devtools | 0 | 0 | 4 |
 | mcp-tooling / mcp-click-up | 0 | 0 | 4 |
@@ -182,12 +182,12 @@ table below, grouped by hub and mode.
 
 | Hub / Mode | Prompt | What won instead |
 |---|---|---|
-| cli-external-orchestration / cli-devin | Hand this task off to Devin and have it delegate pieces to its own subagents. | - |
-| cli-external-orchestration / cli-devin | Kick off a cloud handoff so Devin can work on this while I'm away from my machine. | - |
-| cli-external-orchestration / cli-devin | I want Devin to spin up its own helpers to split this work up. | - |
-| cli-external-orchestration / cli-pi | Delegate this to Pi in guarded mode so it can only touch files inside this folder. | - |
-| cli-external-orchestration / cli-pi | Can you have Pi pull in one of its community packages for this task? | - |
-| cli-external-orchestration / cli-pi | I need Pi running headless, callable from a script, not one that needs a terminal session open. | - |
+| system-cli-orchestration / cli-devin | Hand this task off to Devin and have it delegate pieces to its own subagents. | - |
+| system-cli-orchestration / cli-devin | Kick off a cloud handoff so Devin can work on this while I'm away from my machine. | - |
+| system-cli-orchestration / cli-devin | I want Devin to spin up its own helpers to split this work up. | - |
+| system-cli-orchestration / cli-pi | Delegate this to Pi in guarded mode so it can only touch files inside this folder. | - |
+| system-cli-orchestration / cli-pi | Can you have Pi pull in one of its community packages for this task? | - |
+| system-cli-orchestration / cli-pi | I need Pi running headless, callable from a script, not one that needs a terminal session open. | - |
 | mcp-tooling / mcp-aside-devtools | Can you have an AI-driven browser click through the signup flow and tell me if it completes without errors? | - |
 | mcp-tooling / mcp-aside-devtools | Can you use Aside to run through five different sign-in combinations and tell me which ones fail? | - |
 | mcp-tooling / mcp-chrome-devtools | Inspect this element in the live browser and tell me why the layout is broken. | - |
@@ -296,7 +296,7 @@ functionally equivalent to no signal, listed separately from true silence.
 | sk-doc / sk-create-readme | Draft a getting-started guide for this package, including a five-phase install walkthrough. | system-spec-kit score=0.012334 action=None targets=[] |
 | sk-doc / sk-create-repo-rule | We keep hitting the same footgun across three different tasks. Should this become an enforced project rule? | system-spec-kit score=0.165702 action=None targets=[] |
 | system-deep-loop / agent-improvement | I changed the reviewer persona's instructions. Is it safe to promote that change or should it roll back? | sk-doc score=0.104222 action=defer targets=[] |
-| system-deep-loop / model-benchmark | I want a deterministic run across a few models to see which one handles this task best. | cli-external-orchestration score=0.060874 action=defer targets=[] |
+| system-deep-loop / model-benchmark | I want a deterministic run across a few models to see which one handles this task best. | system-cli-orchestration score=0.060874 action=defer targets=[] |
 | system-deep-loop / research | Run an open-ended investigation into whether we should migrate off this library, checking in each pass with what's new. | sk-design score=0.07 action=None targets=[] |
 | system-deep-loop / review | We only ever get one shallow pass before merging and things slip through. Can you run this through several rounds of scrutiny instead? | sk-doc score=0.06 action=defer targets=[] |
 | system-deep-loop / skill-benchmark | Measure how this package performs against realistic requests and give me a ranked list of what to fix. | mcp-tooling score=0.100559 action=defer targets=[] |
@@ -306,9 +306,9 @@ functionally equivalent to no signal, listed separately from true silence.
 The top recommendation names a real, different skill with a meaningful score. The two
 skills that win this bucket most often are not in this corpus's own five hubs at all:
 `sk-git` (14 wins, spread across `sk-code`, `system-deep-loop`, `sk-doc` and
-`cli-external-orchestration`) and `sk-code` itself, which wins over three other hubs
+`system-cli-orchestration`) and `sk-code` itself, which wins over three other hubs
 sixteen times (eight over `sk-doc`, four over `mcp-tooling`, four over
-`cli-external-orchestration`). Together those two skills account for more than
+`system-cli-orchestration`). Together those two skills account for more than
 three-quarters of every genuine wrong-hub loss in the corpus.
 
 `sk-git` absorbs almost every prompt that mentions a pull request, a review pass, or
@@ -322,12 +322,12 @@ first.
 
 | Hub / Mode | Prompt | What won instead |
 |---|---|---|
-| cli-external-orchestration / cli-codex | Have Codex take a pass at reviewing this PR for anything I might have missed. | sk-git score=0.491341 action=None targets=[] |
-| cli-external-orchestration / cli-codex | Can you delegate a repo-wide analysis to Codex and cross-check its findings against mine? | sk-code score=0.551794 action=defer targets=[] |
-| cli-external-orchestration / cli-devin | Can you get a cross-model validation pass on this from Devin? | system-spec-kit score=0.415065 action=None targets=[] |
-| cli-external-orchestration / cli-opencode | Can you kick off this refactor as a parallel OpenCode session while I keep working here? | sk-code score=0.660256 action=route targets=['sk-code-skilled'] |
-| cli-external-orchestration / cli-opencode | Delegate this to a detached OpenCode session so I'm not blocked waiting on it. | sk-code score=0.713533 action=route targets=['sk-code-skilled'] |
-| cli-external-orchestration / cli-opencode | I need three variations of this explored at once in OpenCode, each isolated, then reported back together. | sk-code score=0.660256 action=route targets=['sk-code-skilled'] |
+| system-cli-orchestration / cli-codex | Have Codex take a pass at reviewing this PR for anything I might have missed. | sk-git score=0.491341 action=None targets=[] |
+| system-cli-orchestration / cli-codex | Can you delegate a repo-wide analysis to Codex and cross-check its findings against mine? | sk-code score=0.551794 action=defer targets=[] |
+| system-cli-orchestration / cli-devin | Can you get a cross-model validation pass on this from Devin? | system-spec-kit score=0.415065 action=None targets=[] |
+| system-cli-orchestration / cli-opencode | Can you kick off this refactor as a parallel OpenCode session while I keep working here? | sk-code score=0.660256 action=route targets=['sk-code-skilled'] |
+| system-cli-orchestration / cli-opencode | Delegate this to a detached OpenCode session so I'm not blocked waiting on it. | sk-code score=0.713533 action=route targets=['sk-code-skilled'] |
+| system-cli-orchestration / cli-opencode | I need three variations of this explored at once in OpenCode, each isolated, then reported back together. | sk-code score=0.660256 action=route targets=['sk-code-skilled'] |
 | mcp-tooling / mcp-aside-devtools | I need an automated browser to fill out this form repeatedly with different test data. | sk-code score=0.6847 action=route targets=['sk-code-webflow'] |
 | mcp-tooling / mcp-aside-devtools | Drive a browser session through our checkout flow and report where it breaks. | sk-code score=0.647432 action=route targets=['sk-code-webflow'] |
 | mcp-tooling / mcp-chrome-devtools | Can you run a performance audit on this page and tell me what's dragging the score down? | sk-code score=0.395803 action=defer targets=[] |
@@ -365,7 +365,7 @@ first.
 
 ### Right hub, shadowed by a legacy duplicate entry (12)
 
-This mechanism belongs to one hub only: `cli-external-orchestration`. Five of its six
+This mechanism belongs to one hub only: `system-cli-orchestration`. Five of its six
 leaf modes (every one except `cli-devin`) carry a second, older advisor entry under the
 mode's own bare name (`cli-claude-code`, `cli-opencode`, `cli-codex`, `cli-cursor`,
 `cli-pi`), and that entry has no `compiledRoute` object at all, meaning it never routes
@@ -373,7 +373,7 @@ anywhere and reports no action. It nonetheless outranks the hub's correct, compi
 entry by score in every one of these twelve rows.
 
 Six of the twelve are pure ranking defects: the correct compiled entry (`skillId:
-"cli-external-orchestration"`, with the right mode in its `targets`) is present at
+"system-cli-orchestration"`, with the right mode in its `targets`) is present at
 position two or three of the same response, just outranked. `cli-claude-code` accounts
 for four of those six on its own, all four of that mode's rows in the corpus. Fixing the
 ranking alone (dropping the score of the bare legacy entry, or removing it) would turn
@@ -387,18 +387,18 @@ ranking fix can matter.
 
 | Hub / Mode | Prompt | What won instead |
 |---|---|---|
-| cli-external-orchestration / cli-claude-code | Get a second opinion from Claude Code on whether this refactor is sound. | cli-claude-code score=0.67111 action=None targets=[] |
-| cli-external-orchestration / cli-claude-code | Can you hand this off to Claude Code and bring the structured findings back here? | cli-claude-code score=0.608353 action=None targets=[] |
-| cli-external-orchestration / cli-claude-code | Dispatch this edit to Claude Code so it applies the change directly. | cli-claude-code score=0.648533 action=None targets=[] |
-| cli-external-orchestration / cli-claude-code | I want a completely independent Claude Code pass on this before I trust my own read of it. | cli-claude-code score=0.561247 action=None targets=[] |
-| cli-external-orchestration / cli-codex | Ask Codex to do some quick web research and report back before I decide. | cli-codex score=0.280276 action=None targets=[] |
-| cli-external-orchestration / cli-codex | I want a Codex second opinion on this PR before I approve it. | cli-codex score=0.467683 action=None targets=[] |
-| cli-external-orchestration / cli-cursor | Spin up Cursor in ask mode so it can look at the code without touching anything. | cli-cursor score=0.446972 action=None targets=[] |
-| cli-external-orchestration / cli-cursor | Can you isolate this experiment in its own native git worktree using Cursor's agent? | cli-cursor score=0.685141 action=None targets=[] |
-| cli-external-orchestration / cli-cursor | Hand this task off to a cloud worker running Cursor's agent. | cli-cursor score=0.077907 action=None targets=[] |
-| cli-external-orchestration / cli-cursor | I want Cursor's agent to just answer questions about this file, not edit it. | cli-cursor score=0.092913 action=None targets=[] |
-| cli-external-orchestration / cli-opencode | I want to hand this task to a separate OpenCode run and get the results back with full context. | cli-opencode score=0.683762 action=None targets=[] |
-| cli-external-orchestration / cli-pi | Run this through Pi's JSON and RPC integration so I can wire it into our own tooling. | cli-pi score=0.558453 action=None targets=[] |
+| system-cli-orchestration / cli-claude-code | Get a second opinion from Claude Code on whether this refactor is sound. | cli-claude-code score=0.67111 action=None targets=[] |
+| system-cli-orchestration / cli-claude-code | Can you hand this off to Claude Code and bring the structured findings back here? | cli-claude-code score=0.608353 action=None targets=[] |
+| system-cli-orchestration / cli-claude-code | Dispatch this edit to Claude Code so it applies the change directly. | cli-claude-code score=0.648533 action=None targets=[] |
+| system-cli-orchestration / cli-claude-code | I want a completely independent Claude Code pass on this before I trust my own read of it. | cli-claude-code score=0.561247 action=None targets=[] |
+| system-cli-orchestration / cli-codex | Ask Codex to do some quick web research and report back before I decide. | cli-codex score=0.280276 action=None targets=[] |
+| system-cli-orchestration / cli-codex | I want a Codex second opinion on this PR before I approve it. | cli-codex score=0.467683 action=None targets=[] |
+| system-cli-orchestration / cli-cursor | Spin up Cursor in ask mode so it can look at the code without touching anything. | cli-cursor score=0.446972 action=None targets=[] |
+| system-cli-orchestration / cli-cursor | Can you isolate this experiment in its own native git worktree using Cursor's agent? | cli-cursor score=0.685141 action=None targets=[] |
+| system-cli-orchestration / cli-cursor | Hand this task off to a cloud worker running Cursor's agent. | cli-cursor score=0.077907 action=None targets=[] |
+| system-cli-orchestration / cli-cursor | I want Cursor's agent to just answer questions about this file, not edit it. | cli-cursor score=0.092913 action=None targets=[] |
+| system-cli-orchestration / cli-opencode | I want to hand this task to a separate OpenCode run and get the results back with full context. | cli-opencode score=0.683762 action=None targets=[] |
+| system-cli-orchestration / cli-pi | Run this through Pi's JSON and RPC integration so I can wire it into our own tooling. | cli-pi score=0.558453 action=None targets=[] |
 
 ### Right hub, deferred with no target (11)
 

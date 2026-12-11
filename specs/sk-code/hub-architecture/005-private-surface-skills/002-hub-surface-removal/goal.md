@@ -93,6 +93,6 @@ and findings belong here.
 |------|------|
 | T103 partial | The advisor returns sk-code first, but the compiled route remains the legacy sentinel pending the T108 manifest refresh |
 | D6 proof drift | T081 and T094 retain five mcp-obsidian records; corrected scans find no removed sk-code paths |
-| T104 scope | One z_archive diff is an unrelated cli-external-orchestration manifest; the phase-scoped result is 20, 0 and 0 |
+| T104 scope | One z_archive diff is an unrelated system-cli-orchestration manifest; the phase-scoped result is 20, 0 and 0 |
 | Work uncommitted | T108 has not run; the phase has not been committed or pushed |
 <!-- /ANCHOR:log -->

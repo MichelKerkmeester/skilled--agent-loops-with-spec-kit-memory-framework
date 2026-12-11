@@ -275,81 +275,81 @@ mcp-tooling	magicpath	NO_RECOMMENDATION
 mcp-tooling	magicpath ai	NO_RECOMMENDATION			
 mcp-tooling	magicpath component	RESOLVED	mcp-tooling	0.295313	mcp-magicpath
 mcp-tooling	magicpath canvas	NO_RECOMMENDATION			
-cli-external-orchestration	opencode cli	RESOLVED	cli-external-orchestration	0.753132	cli-opencode
-cli-external-orchestration	opencode run	RESOLVED	cli-external-orchestration	0.761929	cli-opencode
-cli-external-orchestration	delegate to opencode	RESOLVED	cli-external-orchestration	0.76064	cli-opencode
-cli-external-orchestration	parallel detached session	RESOLVED	cli-external-orchestration	0.828265	cli-opencode
-cli-external-orchestration	spec kit runtime	RESOLVED	cli-external-orchestration	0.866789	cli-opencode
-cli-external-orchestration	claude code	RESOLVED	cli-external-orchestration	0.728562	cli-claude-code
-cli-external-orchestration	claude cli	RESOLVED	cli-external-orchestration	0.73813	cli-claude-code
-cli-external-orchestration	delegate to claude	RESOLVED	cli-external-orchestration	0.73334	cli-claude-code
-cli-external-orchestration	codex cli	RESOLVED	cli-external-orchestration	0.734629	cli-codex
-cli-external-orchestration	codex exec	RESOLVED	cli-external-orchestration	0.725832	cli-codex
-cli-external-orchestration	delegate to codex	RESOLVED	cli-external-orchestration	0.73334	cli-codex
-cli-external-orchestration	openai cli second opinion	RESOLVED	cli-external-orchestration	0.819165	cli-codex
-cli-external-orchestration	cli-codex	RESOLVED	cli-external-orchestration	0.734629	cli-codex
-cli-external-orchestration	cursor cli	RESOLVED	cli-external-orchestration	0.725832	cli-cursor
-cli-external-orchestration	cursor agent	RESOLVED	cli-external-orchestration	0.632499	cli-cursor
-cli-external-orchestration	delegate to cursor	RESOLVED	cli-external-orchestration	0.73334	cli-cursor
-cli-external-orchestration	composer	RESOLVED	cli-external-orchestration	0.632499	cli-cursor
-cli-external-orchestration	cli-cursor	RESOLVED	cli-external-orchestration	0.725832	cli-cursor
-cli-external-orchestration	devin cli	RESOLVED	cli-external-orchestration	0.725832	cli-devin
-cli-external-orchestration	delegate to devin	RESOLVED	cli-external-orchestration	0.73334	cli-devin
-cli-external-orchestration	cognition cli second opinion	RESOLVED	cli-external-orchestration	0.819165	cli-devin
-cli-external-orchestration	devin handoff	RESOLVED	cli-external-orchestration	0.665422	cli-devin
-cli-external-orchestration	cli-devin	RESOLVED	cli-external-orchestration	0.725832	cli-devin
-cli-external-orchestration	pi cli	RESOLVED	cli-external-orchestration	0.632499	cli-pi
-cli-external-orchestration	pi agent	RESOLVED	cli-external-orchestration	0.539165	cli-pi
-cli-external-orchestration	delegate to pi	RESOLVED	cli-external-orchestration	0.622131	cli-pi
-cli-external-orchestration	pi.dev cli	RESOLVED	cli-external-orchestration	0.737965	cli-pi
-cli-external-orchestration	pi coding agent	RESOLVED	cli-external-orchestration	0.614624	cli-pi
-cli-external-orchestration	cli-pi	RESOLVED	cli-external-orchestration	0.632499	cli-pi
-cli-external-orchestration	cli-external-orchestration	DEFERRED	cli-external-orchestration	0.831299	
-cli-external-orchestration	cli dispatch	DEFERRED	cli-external-orchestration	0.314629	
-cli-external-orchestration	cross-ai delegation	DEFERRED	cli-external-orchestration	0.692115	
-cli-external-orchestration	executor delegation	DEFERRED	cli-external-orchestration	0.675432	
-cli-external-orchestration	opencode cli orchestration	RESOLVED	cli-external-orchestration	0.856231	cli-opencode
-cli-external-orchestration	full plugin runtime dispatch	RESOLVED	cli-external-orchestration	0.279997	cli-opencode
-cli-external-orchestration	in-opencode parallel session	RESOLVED	cli-external-orchestration	0.435565	cli-opencode
-cli-external-orchestration	cross-ai handback opencode	RESOLVED	cli-external-orchestration	0.719415	cli-opencode
-cli-external-orchestration	ablation suite opencode	RESOLVED	cli-external-orchestration	0.239799	cli-opencode
-cli-external-orchestration	worker farm opencode	RESOLVED	cli-external-orchestration	0.239799	cli-opencode
-cli-external-orchestration	cli-opencode	RESOLVED	cli-external-orchestration	0.702732	cli-opencode
-cli-external-orchestration	cli opencode	RESOLVED	cli-external-orchestration	0.702732	cli-opencode
-cli-external-orchestration	claude code cli orchestration	RESOLVED	cli-external-orchestration	0.850998	cli-claude-code
-cli-external-orchestration	delegate to claude code	RESOLVED	cli-external-orchestration	0.839413	cli-claude-code
-cli-external-orchestration	anthropic cli second opinion	RESOLVED	cli-external-orchestration	0.329165	cli-claude-code
-cli-external-orchestration	structured claude code output	RESOLVED	cli-external-orchestration	0.70263	cli-claude-code
-cli-external-orchestration	cli-claude-code	RESOLVED	cli-external-orchestration	0.845523	cli-claude-code
-cli-external-orchestration	cli claude code	RESOLVED	cli-external-orchestration	0.845523	cli-claude-code
-cli-external-orchestration	claude-code	RESOLVED	cli-external-orchestration	0.678162	cli-claude-code
-cli-external-orchestration	claude-cli	RESOLVED	cli-external-orchestration	0.687729	cli-claude-code
-cli-external-orchestration	cli codex	RESOLVED	cli-external-orchestration	0.734628	cli-codex
-cli-external-orchestration	codex cli orchestration	RESOLVED	cli-external-orchestration	0.837727	cli-codex
-cli-external-orchestration	openai coding agent	RESOLVED	cli-external-orchestration	0.305832	cli-codex
-cli-external-orchestration	codex web search	RESOLVED	cli-external-orchestration	0.366032	cli-codex
-cli-external-orchestration	codex diff review	WRONG_HUB	sk-code	0.794079	sk-code-review
-cli-external-orchestration	codex sandbox	RESOLVED	cli-external-orchestration	0.212498	cli-codex
-cli-external-orchestration	gpt codex dispatch	RESOLVED	cli-external-orchestration	0.305832	cli-codex
-cli-external-orchestration	cli cursor	RESOLVED	cli-external-orchestration	0.725832	cli-cursor
-cli-external-orchestration	cursor composer	RESOLVED	cli-external-orchestration	0.725832	cli-cursor
-cli-external-orchestration	cursor plan mode	RESOLVED	cli-external-orchestration	0.325002	cli-cursor
-cli-external-orchestration	cursor ask mode	RESOLVED	cli-external-orchestration	0.305832	cli-cursor
-cli-external-orchestration	cursor worktree	RESOLVED	cli-external-orchestration	0.212498	cli-cursor
-cli-external-orchestration	cursor cloud worker	RESOLVED	cli-external-orchestration	0.212498	cli-cursor
-cli-external-orchestration	cli devin	RESOLVED	cli-external-orchestration	0.725832	cli-devin
-cli-external-orchestration	devin-handoff	RESOLVED	cli-external-orchestration	0.295822	cli-devin
-cli-external-orchestration	cognition-cli	RESOLVED	cli-external-orchestration	0.305832	cli-devin
-cli-external-orchestration	delegate-to-devin	RESOLVED	cli-external-orchestration	0.313339	cli-devin
-cli-external-orchestration	devin subagent	RESOLVED	cli-external-orchestration	0.212498	cli-devin
-cli-external-orchestration	devin cloud handoff	RESOLVED	cli-external-orchestration	0.305832	cli-devin
-cli-external-orchestration	swe-1.7 dispatch	NO_RECOMMENDATION			
-cli-external-orchestration	pi json event stream	RESOLVED	cli-external-orchestration	0.230698	cli-pi
-cli-external-orchestration	pi rpc integration	RESOLVED	cli-external-orchestration	0.119165	cli-pi
-cli-external-orchestration	pi community package	RESOLVED	cli-external-orchestration	0.119165	cli-pi
-cli-external-orchestration	cli pi	RESOLVED	cli-external-orchestration	0.632498	cli-pi
-cli-external-orchestration	parallel opencode session	RESOLVED	cli-external-orchestration	0.435565	cli-opencode
-cli-external-orchestration	detached opencode session	RESOLVED	cli-external-orchestration	0.435565	cli-opencode
+system-cli-orchestration	opencode cli	RESOLVED	system-cli-orchestration	0.753132	cli-opencode
+system-cli-orchestration	opencode run	RESOLVED	system-cli-orchestration	0.761929	cli-opencode
+system-cli-orchestration	delegate to opencode	RESOLVED	system-cli-orchestration	0.76064	cli-opencode
+system-cli-orchestration	parallel detached session	RESOLVED	system-cli-orchestration	0.828265	cli-opencode
+system-cli-orchestration	spec kit runtime	RESOLVED	system-cli-orchestration	0.866789	cli-opencode
+system-cli-orchestration	claude code	RESOLVED	system-cli-orchestration	0.728562	cli-claude-code
+system-cli-orchestration	claude cli	RESOLVED	system-cli-orchestration	0.73813	cli-claude-code
+system-cli-orchestration	delegate to claude	RESOLVED	system-cli-orchestration	0.73334	cli-claude-code
+system-cli-orchestration	codex cli	RESOLVED	system-cli-orchestration	0.734629	cli-codex
+system-cli-orchestration	codex exec	RESOLVED	system-cli-orchestration	0.725832	cli-codex
+system-cli-orchestration	delegate to codex	RESOLVED	system-cli-orchestration	0.73334	cli-codex
+system-cli-orchestration	openai cli second opinion	RESOLVED	system-cli-orchestration	0.819165	cli-codex
+system-cli-orchestration	cli-codex	RESOLVED	system-cli-orchestration	0.734629	cli-codex
+system-cli-orchestration	cursor cli	RESOLVED	system-cli-orchestration	0.725832	cli-cursor
+system-cli-orchestration	cursor agent	RESOLVED	system-cli-orchestration	0.632499	cli-cursor
+system-cli-orchestration	delegate to cursor	RESOLVED	system-cli-orchestration	0.73334	cli-cursor
+system-cli-orchestration	composer	RESOLVED	system-cli-orchestration	0.632499	cli-cursor
+system-cli-orchestration	cli-cursor	RESOLVED	system-cli-orchestration	0.725832	cli-cursor
+system-cli-orchestration	devin cli	RESOLVED	system-cli-orchestration	0.725832	cli-devin
+system-cli-orchestration	delegate to devin	RESOLVED	system-cli-orchestration	0.73334	cli-devin
+system-cli-orchestration	cognition cli second opinion	RESOLVED	system-cli-orchestration	0.819165	cli-devin
+system-cli-orchestration	devin handoff	RESOLVED	system-cli-orchestration	0.665422	cli-devin
+system-cli-orchestration	cli-devin	RESOLVED	system-cli-orchestration	0.725832	cli-devin
+system-cli-orchestration	pi cli	RESOLVED	system-cli-orchestration	0.632499	cli-pi
+system-cli-orchestration	pi agent	RESOLVED	system-cli-orchestration	0.539165	cli-pi
+system-cli-orchestration	delegate to pi	RESOLVED	system-cli-orchestration	0.622131	cli-pi
+system-cli-orchestration	pi.dev cli	RESOLVED	system-cli-orchestration	0.737965	cli-pi
+system-cli-orchestration	pi coding agent	RESOLVED	system-cli-orchestration	0.614624	cli-pi
+system-cli-orchestration	cli-pi	RESOLVED	system-cli-orchestration	0.632499	cli-pi
+system-cli-orchestration	system-cli-orchestration	DEFERRED	system-cli-orchestration	0.831299	
+system-cli-orchestration	cli dispatch	DEFERRED	system-cli-orchestration	0.314629	
+system-cli-orchestration	cross-ai delegation	DEFERRED	system-cli-orchestration	0.692115	
+system-cli-orchestration	executor delegation	DEFERRED	system-cli-orchestration	0.675432	
+system-cli-orchestration	opencode cli orchestration	RESOLVED	system-cli-orchestration	0.856231	cli-opencode
+system-cli-orchestration	full plugin runtime dispatch	RESOLVED	system-cli-orchestration	0.279997	cli-opencode
+system-cli-orchestration	in-opencode parallel session	RESOLVED	system-cli-orchestration	0.435565	cli-opencode
+system-cli-orchestration	cross-ai handback opencode	RESOLVED	system-cli-orchestration	0.719415	cli-opencode
+system-cli-orchestration	ablation suite opencode	RESOLVED	system-cli-orchestration	0.239799	cli-opencode
+system-cli-orchestration	worker farm opencode	RESOLVED	system-cli-orchestration	0.239799	cli-opencode
+system-cli-orchestration	cli-opencode	RESOLVED	system-cli-orchestration	0.702732	cli-opencode
+system-cli-orchestration	cli opencode	RESOLVED	system-cli-orchestration	0.702732	cli-opencode
+system-cli-orchestration	claude code cli orchestration	RESOLVED	system-cli-orchestration	0.850998	cli-claude-code
+system-cli-orchestration	delegate to claude code	RESOLVED	system-cli-orchestration	0.839413	cli-claude-code
+system-cli-orchestration	anthropic cli second opinion	RESOLVED	system-cli-orchestration	0.329165	cli-claude-code
+system-cli-orchestration	structured claude code output	RESOLVED	system-cli-orchestration	0.70263	cli-claude-code
+system-cli-orchestration	cli-claude-code	RESOLVED	system-cli-orchestration	0.845523	cli-claude-code
+system-cli-orchestration	cli claude code	RESOLVED	system-cli-orchestration	0.845523	cli-claude-code
+system-cli-orchestration	claude-code	RESOLVED	system-cli-orchestration	0.678162	cli-claude-code
+system-cli-orchestration	claude-cli	RESOLVED	system-cli-orchestration	0.687729	cli-claude-code
+system-cli-orchestration	cli codex	RESOLVED	system-cli-orchestration	0.734628	cli-codex
+system-cli-orchestration	codex cli orchestration	RESOLVED	system-cli-orchestration	0.837727	cli-codex
+system-cli-orchestration	openai coding agent	RESOLVED	system-cli-orchestration	0.305832	cli-codex
+system-cli-orchestration	codex web search	RESOLVED	system-cli-orchestration	0.366032	cli-codex
+system-cli-orchestration	codex diff review	WRONG_HUB	sk-code	0.794079	sk-code-review
+system-cli-orchestration	codex sandbox	RESOLVED	system-cli-orchestration	0.212498	cli-codex
+system-cli-orchestration	gpt codex dispatch	RESOLVED	system-cli-orchestration	0.305832	cli-codex
+system-cli-orchestration	cli cursor	RESOLVED	system-cli-orchestration	0.725832	cli-cursor
+system-cli-orchestration	cursor composer	RESOLVED	system-cli-orchestration	0.725832	cli-cursor
+system-cli-orchestration	cursor plan mode	RESOLVED	system-cli-orchestration	0.325002	cli-cursor
+system-cli-orchestration	cursor ask mode	RESOLVED	system-cli-orchestration	0.305832	cli-cursor
+system-cli-orchestration	cursor worktree	RESOLVED	system-cli-orchestration	0.212498	cli-cursor
+system-cli-orchestration	cursor cloud worker	RESOLVED	system-cli-orchestration	0.212498	cli-cursor
+system-cli-orchestration	cli devin	RESOLVED	system-cli-orchestration	0.725832	cli-devin
+system-cli-orchestration	devin-handoff	RESOLVED	system-cli-orchestration	0.295822	cli-devin
+system-cli-orchestration	cognition-cli	RESOLVED	system-cli-orchestration	0.305832	cli-devin
+system-cli-orchestration	delegate-to-devin	RESOLVED	system-cli-orchestration	0.313339	cli-devin
+system-cli-orchestration	devin subagent	RESOLVED	system-cli-orchestration	0.212498	cli-devin
+system-cli-orchestration	devin cloud handoff	RESOLVED	system-cli-orchestration	0.305832	cli-devin
+system-cli-orchestration	swe-1.7 dispatch	NO_RECOMMENDATION			
+system-cli-orchestration	pi json event stream	RESOLVED	system-cli-orchestration	0.230698	cli-pi
+system-cli-orchestration	pi rpc integration	RESOLVED	system-cli-orchestration	0.119165	cli-pi
+system-cli-orchestration	pi community package	RESOLVED	system-cli-orchestration	0.119165	cli-pi
+system-cli-orchestration	cli pi	RESOLVED	system-cli-orchestration	0.632498	cli-pi
+system-cli-orchestration	parallel opencode session	RESOLVED	system-cli-orchestration	0.435565	cli-opencode
+system-cli-orchestration	detached opencode session	RESOLVED	system-cli-orchestration	0.435565	cli-opencode
 system-deep-loop	deep loop workflow	DEFERRED	system-deep-loop	0.755986	
 system-deep-loop	deep-research	RESOLVED	system-deep-loop	0.680935	research
 system-deep-loop	deep-review	WRONG_HUB	sk-design	0.297227	

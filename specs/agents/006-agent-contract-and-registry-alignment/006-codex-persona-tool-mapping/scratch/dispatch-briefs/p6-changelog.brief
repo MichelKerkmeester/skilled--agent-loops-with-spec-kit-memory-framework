@@ -1,7 +1,7 @@
 Create one new file: the changelog entry for cli-codex v1.9.16.0. It must not exist yet.
 
 File (new, no twin; ignore the twin instructions in RUN CONTEXT):
-1. .skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.16.0.md
+1. .skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.16.0.md
 
 Write exactly the text between the two marker lines below, with a final newline and nothing else. The marker lines are not part of the file.
 <<<<<<< FILE
@@ -34,5 +34,5 @@ The agent personas name Claude Code tools, and `codex exec` has only its shell. 
 >>>>>>> END
 
 Verification (run all, paste the output in the handback):
-  wc -l < .skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.16.0.md      # expect: 26
-  wc -w < .skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.16.0.md      # expect: 236
+  wc -l < .skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.16.0.md      # expect: 26
+  wc -w < .skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.16.0.md      # expect: 236

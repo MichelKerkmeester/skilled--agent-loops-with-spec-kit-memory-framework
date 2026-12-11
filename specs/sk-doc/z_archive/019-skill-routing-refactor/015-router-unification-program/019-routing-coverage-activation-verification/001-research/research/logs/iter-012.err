@@ -182,7 +182,7 @@ ls -la .opencode/skills/sk-code/benchmark/full 2>/dev/null | head -10
 total 40
 drwxr-xr-x@ 11 michelkerkmeester  staff    352 Jul 20 19:45 .
 drwxr-xr-x@ 12 michelkerkmeester  staff    384 Jul 20 19:45 ..
-drwxr-xr-x@  4 michelkerkmeester  staff    128 Jul 20 19:45 cli-external-orchestration
+drwxr-xr-x@  4 michelkerkmeester  staff    128 Jul 20 19:45 system-cli-orchestration
 drwxr-xr-x@  4 michelkerkmeester  staff    128 Jul 20 19:45 mcp-tooling
 -rw-r--r--@  1 michelkerkmeester  staff   7999 Jul 20 19:45 prompts.json
 -rw-r--r--@  1 michelkerkmeester  staff  10330 Jul 20 19:45 run-log.txt
@@ -330,7 +330,7 @@ drwxr-xr-x@  4 michelkerkmeester  staff  128 Jul 20 19:45 ..
                 "run2_skill": "sk-code"
             },
 [0m
-[0m$ [0mfor hub in cli-external-orchestration mcp-tooling sk-code sk-design sk-doc sk-prompt system-deep-loop; do
+[0m$ [0mfor hub in system-cli-orchestration mcp-tooling sk-code sk-design sk-doc sk-prompt system-deep-loop; do
   echo "=== $hub ==="
   cat .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/$hub/manifest.json 2>/dev/null
   echo ""
@@ -338,11 +338,11 @@ drwxr-xr-x@  4 michelkerkmeester  staff  128 Jul 20 19:45 ..
   echo "serving-flip: $(cat .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/$hub/serving-flip-record.json 2>/dev/null)"
   echo ""
 done
-=== cli-external-orchestration ===
+=== system-cli-orchestration ===
 {"schemaVersion":"V1","selectedPolicy":{"effectivePolicyHash":"8421624a5e7550ff0471728ea9ec6c116c083a21a3880169e5a1b57fa1b5cd7f","generation":5},"servingAuthority":"compiled","shadowOnly":false}
 
 fence: {"fencingEpoch":2,"schemaVersion":"V1"}
-serving-flip: {"fenceEpoch":{"after":2,"before":1},"gate":{"canaryGreen":true,"effectivePolicyHash":"8421624a5e7550ff0471728ea9ec6c116c083a21a3880169e5a1b57fa1b5cd7f","routedScenarios":5,"scorerFrozen":true,"totalScenarios":8},"hubId":"cli-external-orchestration","rollbackTo":"manifest.serving-prior.json","selectedPolicy":{"effectivePolicyHash":"8421624a5e7550ff0471728ea9ec6c116c083a21a3880169e5a1b57fa1b5cd7f","generation":5},"servingAuthority":"compiled","shadowOnly":false}
+serving-flip: {"fenceEpoch":{"after":2,"before":1},"gate":{"canaryGreen":true,"effectivePolicyHash":"8421624a5e7550ff0471728ea9ec6c116c083a21a3880169e5a1b57fa1b5cd7f","routedScenarios":5,"scorerFrozen":true,"totalScenarios":8},"hubId":"system-cli-orchestration","rollbackTo":"manifest.serving-prior.json","selectedPolicy":{"effectivePolicyHash":"8421624a5e7550ff0471728ea9ec6c116c083a21a3880169e5a1b57fa1b5cd7f","generation":5},"servingAuthority":"compiled","shadowOnly":false}
 
 === mcp-tooling ===
 {"schemaVersion":"V1","selectedPolicy":{"effectivePolicyHash":"afe102ea655e81025a471e6b33479b3d84fa2bb990a533da21467294e38a9ff0","generation":4},"servingAuthority":"compiled","shadowOnly":false}

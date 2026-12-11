@@ -17,7 +17,7 @@ The registry check: both wave-one lanes' findings-registries carry the orphans a
 7. The parity-fixture search: `.opencode/commands/doctor/` (4 hits: the routes/assets/parent-skill-check — none the executor kind/flag fixture) + `.opencode/skills/system-deep-loop/runtime/tests/unit/lifecycle-taxonomy-yaml-parity.vitest.ts` (a DIFFERENT parity: the taxonomy-vs-YAML)
 8. `.opencode/skills/system-deep-loop/graph-metadata.json:113` ("skill benchmark" — STILL THERE) + `:124` ("standard-authority" — STILL THERE) + the SKILL.md:10 Keywords line (1 line carrying the 5 retired terms: conformance, standard-authority, conformance-review, read-only-default, reuse-catalog)
 9. `.opencode/skills/system-deep-loop/mode-registry.json:147` (the FOUR-alias registration: "model benchmark", "benchmark a model", "prompt framework benchmark", "benchmark-harness") + `hub-router.json:41` + `:58` (the model-benchmark-aliases scoring class — present; the MEMBERSHIP list = the 1-line coda, read this iteration)
-10. `.opencode/skills/cli-external-orchestration/leaf-manifest.json:68` ("references/mcp-policy.md" — STILL in the hermes leaf) + `ROUTER.md` (ZERO "mcp-policy" mentions — STILL undescribed)
+10. `.opencode/skills/system-cli-orchestration/leaf-manifest.json:68` ("references/mcp-policy.md" — STILL in the hermes leaf) + `ROUTER.md` (ZERO "mcp-policy" mentions — STILL undescribed)
 11. This lane's iterations 1-4 (the whole-system read: F001-F015, the 25:3 vote, the 7-stage relay, the 4-site/11-surface severity, the receipts-privilege, the 5/5-convention-held verdict record)
 
 # Scorecard

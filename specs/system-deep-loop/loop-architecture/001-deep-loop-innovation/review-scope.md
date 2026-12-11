@@ -5,7 +5,7 @@ trigger_phrases: []
 # 036 Deep-Loop-Innovation — Conformance Review Scope
 
 Focused acceptance criteria for this review. The review target is this packet, but most artifacts
-under audit live in the shipped `system-deep-loop` skill tree and its sibling `cli-external-orchestration`
+under audit live in the shipped `system-deep-loop` skill tree and its sibling `system-cli-orchestration`
 skill; cross-reference the packet's documented work against those surfaces. Cite every finding with
 `[SOURCE: file:line]`.
 
@@ -34,7 +34,7 @@ Every feature added or updated by the 036 program must have BOTH a corresponding
 Authorities:
 - `.opencode/skills/system-deep-loop/**/manual-testing-playbook/`
 - `.opencode/skills/system-deep-loop/**/feature-catalog/`
-- `.opencode/skills/cli-external-orchestration/**/manual-testing-playbook/` and `.../feature-catalog/`
+- `.opencode/skills/system-cli-orchestration/**/manual-testing-playbook/` and `.../feature-catalog/`
   (the six external CLI adapters exercised by 007/001).
 
 Finding when: a shipped 036 feature has no matching playbook scenario, or no feature-catalog snippet

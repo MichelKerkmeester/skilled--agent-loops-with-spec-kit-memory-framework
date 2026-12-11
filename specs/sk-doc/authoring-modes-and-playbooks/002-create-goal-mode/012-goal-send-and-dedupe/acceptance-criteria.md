@@ -202,7 +202,7 @@ for f in .skilled/skills/sk-code/sk-code-{webflow,opencode,obsidian}/SKILL.md .h
 # V50
 git status --porcelain --untracked-files=all | cut -c4- | grep '\.md$' | grep -v '^specs/' | while read -r f; do python3 .skilled/skills/sk-doc/scripts/validate_document.py "$f"; done
 # V51
-node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook
+node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook
 # V52, from an isolated clone with this phase's files copied in
 ONLY_TESTS=test_rename_tooling_fixture_harness.py bash .skilled/skills/sk-doc/scripts/tests/run-script-tests.sh
 # V53
@@ -214,7 +214,7 @@ for f in .skilled/skills/sk-doc/sk-create-goal/changelog/v1.*.md; do python3 .sk
 # V56
 grep -c '^> ' .skilled/skills/sk-doc/sk-create-goal/changelog/v1.*.md
 # V57
-grep -h -E '^version:|"version":' .skilled/skills/sk-doc/{SKILL.md,ROUTER.md,description.json,hub-router.json,mode-registry.json} .skilled/skills/mcp-tooling/{SKILL.md,README.md,ROUTER.md,description.json,hub-router.json,mode-registry.json} .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md
+grep -h -E '^version:|"version":' .skilled/skills/sk-doc/{SKILL.md,ROUTER.md,description.json,hub-router.json,mode-registry.json} .skilled/skills/mcp-tooling/{SKILL.md,README.md,ROUTER.md,description.json,hub-router.json,mode-registry.json} .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md
 # V58
 node .skilled/bin/compiled-route-guard.cjs && node .skilled/skills/system-spec-kit/runtime/cli/hermes/sync-skills-hermes.cjs --check
 # V59

@@ -29,7 +29,7 @@ Q3: where compiled-route freshness should block (pre-commit, pre-push, CI, sessi
 Broad "hook" greps hit benchmark transcripts; narrowing to workflow + hook entrypoints worked.
 
 ## Edge Cases
-- Partial success: guard currently fails three hubs; CI without an escape hatch would red-fail main until `sk-design`/`cli-external-orchestration` compile again — so the allowlist must ship with the CI job.
+- Partial success: guard currently fails three hubs; CI without an escape hatch would red-fail main until `sk-design`/`system-cli-orchestration` compile again — so the allowlist must ship with the CI job.
 - UNVERIFIED: exact path filters and job name for the new workflow — recommendation only.
 
 ## Sources Consulted

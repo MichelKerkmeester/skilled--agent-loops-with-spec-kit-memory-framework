@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "packet_id": "sk-doc/z_archive/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/001-hub-root-and-shared",
+  "spec_folder": "sk-doc/z_archive/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/001-hub-root-and-shared",
+  "parent_id": "sk-doc/z_archive/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli-external hub root kebab-case",
+      "cli external shared boundary",
+      "cli-external phase 001 naming",
+      "cli-external hub root implementation plan",
+      "cli external shared boundary plan",
+      "cli-external phase 001 plan",
+      "cli-external hub root tasks",
+      "cli external shared boundary tasks",
+      "cli-external phase 001 tasks",
+      "cli-external hub root decision record",
+      "cli external shared boundary decisions",
+      "cli-external phase 001 decisions"
+    ],
+    "key_topics": [
+      "cli-external",
+      "hub",
+      "root",
+      "kebab-case",
+      "cli",
+      "external",
+      "shared",
+      "boundary",
+      "phase",
+      "naming",
+      "implementation",
+      "plan"
+    ],
+    "importance_tier": "important",
+    "status": "planned",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      ".opencode/skills/system-cli-orchestration/SKILL.md",
+      ".opencode/skills/system-cli-orchestration/README.md",
+      ".opencode/skills/system-cli-orchestration/hub-router.json",
+      ".opencode/skills/system-cli-orchestration/mode-registry.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "hub-router.json",
+        "kind": "config",
+        "path": ".opencode/skills/system-cli-orchestration/hub-router.json",
+        "source": "derived"
+      },
+      {
+        "name": "mode-registry.json",
+        "kind": "config",
+        "path": ".opencode/skills/system-cli-orchestration/mode-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Change Type",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Acceptance Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "no",
+        "kind": "key_phrase",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Use",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow Pinned",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "one",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The live hub root has exact routing files, delegated component trees, a root manual-testing-playbook tree, and an empty shared boundary. This phase records ownership and renames only hub/shared-owned authored names without crossing delegated playbook or benchmark scope.",
+    "created_at": "2026-07-14T15:17:35Z",
+    "last_save_at": "2026-12-11T15:09:01.162Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md"
+    ],
+    "source_fingerprint": "sha256:768aa5ac2fedb6a404d4a7bcaa4e2d81a4520b8fc0405aaa2827295b970f9848",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "84824bcadc521525b0f27a55afcdcb58b6f39bc0bb413871bafa72b5c4981859",
+      "plan.md": "aca14fe8209523ecccc765972fc15109fbebdb272281cfdf5cbcbb9b71932f93",
+      "tasks.md": "2681556abbed503b049c01b68782a7c2a316181618911d8037d83526f1a1c6f9",
+      "decision-record.md": "b4525b36b003112eb2a390d0671a1468f81eff8a74b9c51331ae5dc4a48f5a6d"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

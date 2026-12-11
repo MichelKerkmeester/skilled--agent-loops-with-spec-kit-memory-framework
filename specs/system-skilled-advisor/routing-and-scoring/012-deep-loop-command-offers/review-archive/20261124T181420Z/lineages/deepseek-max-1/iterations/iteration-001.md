@@ -69,7 +69,7 @@ None.
    }
    ```
 
-2. **REQ-035 promises a command for eight plural run prompts; two carry none anywhere** -- `spec.md:326` -- Measured through the built advisor: "run two deep loops on the cache layer" returns `cli-external-orchestration` first and a `system-deep-loop` row with `command=null`, and "run two research loops on the cache and pick the better one" returns no `system-deep-loop` row at all. `deferredLoopCommand` returns undefined when the named cues resolve to no single mode (`command-attach.ts:1489`), and the hub router's keyword lists (`hub-router.json:34,37`) carry `research loop`/`review loop`/`deep loop` only in the singular, so a plural phrase is not what makes the hub top the list. AC-044 nevertheless reads `Met`, because its verification asserts only the fixture's `asksForLoopRun` column, which is true for both prompts.
+2. **REQ-035 promises a command for eight plural run prompts; two carry none anywhere** -- `spec.md:326` -- Measured through the built advisor: "run two deep loops on the cache layer" returns `system-cli-orchestration` first and a `system-deep-loop` row with `command=null`, and "run two research loops on the cache and pick the better one" returns no `system-deep-loop` row at all. `deferredLoopCommand` returns undefined when the named cues resolve to no single mode (`command-attach.ts:1489`), and the hub router's keyword lists (`hub-router.json:34,37`) carry `research loop`/`review loop`/`deep loop` only in the singular, so a plural phrase is not what makes the hub top the list. AC-044 nevertheless reads `Met`, because its verification asserts only the fixture's `asksForLoopRun` column, which is true for both prompts.
    Case: an operator types "run two deep loops on the cache layer" — one of the thirteen rows AC-044 says it covers — and no recommendation carries a `/deep:*` command, so the offer the requirement promises never appears. The same happens for "run two research loops on the cache and pick the better one".
    Finding class: `spec-mismatch` (requirement outcome not observable; the gate predicate is right and the routing layer loses it).
    Scope proof: `spec.md:326` (REQ-035), `acceptance-criteria.md:122` (AC-044) and `deep-loop-offer-cases.json:253-261` are review-scope entries; the served result was read from the built advisor and the branch at `command-attach.ts:1489`. The hub keyword lines are context evidence for the mechanism.
@@ -80,7 +80,7 @@ None.
      "type": "spec_mismatch",
      "claim": "REQ-035 says eight plural run prompts carry /deep:review or /deep:research; two of the eight carry no /deep:* command on any served row, while AC-044 reads Met on the fixture predicate alone.",
      "evidenceRefs": [
-       "advisor_recommend('run two deep loops on the cache layer') -> top cli-external-orchestration (no command), system-deep-loop row command=null",
+       "advisor_recommend('run two deep loops on the cache layer') -> top system-cli-orchestration (no command), system-deep-loop row command=null",
        "advisor_recommend('run two research loops on the cache and pick the better one') -> no system-deep-loop recommendation in top 3",
        "command-attach.ts:1489",
        "hub-router.json:34",

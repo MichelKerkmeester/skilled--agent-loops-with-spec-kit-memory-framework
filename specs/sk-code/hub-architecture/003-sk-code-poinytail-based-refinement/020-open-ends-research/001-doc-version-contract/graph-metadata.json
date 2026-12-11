@@ -49,7 +49,6 @@
       "research/research.md",
       ".skilled/skills/sk-doc/sk-create-frontmatter/references/frontmatter-versioning.md",
       ".skilled/skills/sk-doc/scripts/frontmatter-version.mjs",
-      ".skilled/repo-rules/prevent-overengineering.md",
       ".skilled/skills/sk-doc/shared/scripts/frontmatter-version.mjs",
       ".skilled/skills/sk-doc/sk-create-frontmatter/assets/frontmatter-templates.md",
       ".skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py",
@@ -107,12 +106,6 @@
         "name": "frontmatter-version.mjs",
         "kind": "file",
         "path": ".skilled/skills/sk-doc/scripts/frontmatter-version.mjs",
-        "source": "derived"
-      },
-      {
-        "name": "prevent-overengineering.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/prevent-overengineering.md",
         "source": "derived"
       },
       {
@@ -204,11 +197,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "`node .skilled/skills/sk-doc/scripts/frontmatter-version.mjs verify --skill <name>` exits 1 on every skill checked: 340 files flagged in sk-code, 320 in sk-doc and 115 in system-skill-advisor",
     "created_at": "2026-10-11T15:54:52Z",
-    "last_save_at": "2026-11-10T05:20:34.820Z",
+    "last_save_at": "2026-12-11T15:11:18.256Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [

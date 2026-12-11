@@ -1,7 +1,7 @@
 <!-- dispatch: opencode NC-001; ledger: 2026-09-27T13:59:56Z 2026-09-27T14:04:06Z 0 250 -->
 
 RESULT: PASS | scenario=NC-001 | runtime=claude-code
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

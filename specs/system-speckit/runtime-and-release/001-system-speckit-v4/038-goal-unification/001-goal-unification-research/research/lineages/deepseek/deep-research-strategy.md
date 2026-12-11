@@ -45,7 +45,7 @@ Captured at init from the packet charter (`../../deep-research-strategy.md`), re
   and `objective_shape: "Pointer plus copied completion criteria; never a file body"`.
 - Contracts: `.opencode/hooks/hooks/injection-contract.md`,
   `.opencode/skills/system-spec-kit/references/config/hook-system.md`,
-  `.opencode/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md`.
+  `.opencode/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md`.
 - History packets: `specs/hooks/003-goal-hooks-cross-runtime`, `specs/hooks/009-goal-isolation` (removed a
   process-global current-goal pointer), `specs/system-speckit/033-system-speckit-v4/010-goal-file-addon`,
   `.../029-goal-operator-resync-rule`.

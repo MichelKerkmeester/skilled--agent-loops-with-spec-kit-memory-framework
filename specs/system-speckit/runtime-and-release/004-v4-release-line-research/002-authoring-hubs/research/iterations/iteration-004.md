@@ -53,13 +53,13 @@ The card's Mirror Sync section says "All three cli-* cards (`cli-claude-code`, `
 - Verify:
   ```bash
   rg -n 'All three cli' .skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md   # line 192
-  fd -HI 'prompt-quality-card.md' .skilled/skills/cli-external-orchestration | wc -l  # 8 (7 executor cards + 1 playbook subfile)
+  fd -HI 'prompt-quality-card.md' .skilled/skills/system-cli-orchestration | wc -l  # 8 (7 executor cards + 1 playbook subfile)
   bash .skilled/skills/system-skill-advisor/runtime/scripts/check-prompt-quality-card-sync.sh
   ```
 
 ### F3 — Two RELATED RESOURCES links in the canonical card resolve outside the skills tree (bug, P2)
 
-Both §9 links climb one directory too far. From `sk-prompt/assets/`, `../../../` lands on `.skilled/`, so the targets become `.skilled/cli-claude-code/...` and `.skilled/cli-external-orchestration/...`; neither exists. The correct prefix is `../../`, which reaches `.skilled/skills/cli-external-orchestration/...`. The same two lines were present at tag `v4.0.0.0`.
+Both §9 links climb one directory too far. From `sk-prompt/assets/`, `../../../` lands on `.skilled/`, so the targets become `.skilled/cli-claude-code/...` and `.skilled/system-cli-orchestration/...`; neither exists. The correct prefix is `../../`, which reaches `.skilled/skills/system-cli-orchestration/...`. The same two lines were present at tag `v4.0.0.0`.
 
 - Type: bug
 - Severity: P2
@@ -67,12 +67,12 @@ Both §9 links climb one directory too far. From `sk-prompt/assets/`, `../../../
 - Confidence: high
 - Evidence:
   - [SOURCE: .skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md:211] "- `../../../cli-claude-code/assets/prompt-quality-card.md`"
-  - [SOURCE: .skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md:212] "- `../../../cli-external-orchestration/cli-opencode/assets/prompt-quality-card.md`"
+  - [SOURCE: .skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md:212] "- `../../../system-cli-orchestration/cli-opencode/assets/prompt-quality-card.md`"
 - Repro:
   ```bash
   test -f .skilled/skills/sk-prompt/assets/../../../cli-claude-code/assets/prompt-quality-card.md || echo MISSING
-  test -f .skilled/skills/sk-prompt/assets/../../../cli-external-orchestration/cli-opencode/assets/prompt-quality-card.md || echo MISSING
-  test -f .skilled/skills/cli-external-orchestration/cli-claude-code/assets/prompt-quality-card.md && echo TARGET_EXISTS
+  test -f .skilled/skills/sk-prompt/assets/../../../system-cli-orchestration/cli-opencode/assets/prompt-quality-card.md || echo MISSING
+  test -f .skilled/skills/system-cli-orchestration/cli-claude-code/assets/prompt-quality-card.md && echo TARGET_EXISTS
   ```
   Both `MISSING` lines print; `TARGET_EXISTS` prints.
 

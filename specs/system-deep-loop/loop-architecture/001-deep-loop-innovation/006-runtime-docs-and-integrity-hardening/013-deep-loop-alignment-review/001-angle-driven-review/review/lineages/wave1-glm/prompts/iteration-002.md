@@ -25,7 +25,7 @@ Review Iteration: 2 of 5
 Mode: review
 Dimension: traceability (primary), maintainability (secondary) — Angle 7
 Review Target: specs/system-deep-loop/049-deep-loop-alignment-review/001-angle-driven-review
-Review Scope Files: .opencode/agents/*.md and their mirrors under .claude/agents/, .codex/agents/, .pi/agents/; delegation and tool vocabulary the mirrors must preserve (strategy §13 Angle 7 pointer). The three mirror trees sit outside the four in-scope skill trees; the angle's unless-clause (target spec, out-of-scope section) sanctions crossing into them. Four-tree blast radius: system-deep-loop, sk-code, cli-external-orchestration, sk-doc.
+Review Scope Files: .opencode/agents/*.md and their mirrors under .claude/agents/, .codex/agents/, .pi/agents/; delegation and tool vocabulary the mirrors must preserve (strategy §13 Angle 7 pointer). The three mirror trees sit outside the four in-scope skill trees; the angle's unless-clause (target spec, out-of-scope section) sanctions crossing into them. Four-tree blast radius: system-deep-loop, sk-code, system-cli-orchestration, sk-doc.
 Prior Findings: P0=0 P1=1 P2=7 (F001-F008, iteration 1: the .opencode/commands/deep/ surface — see the findings registry; do not restate them, extend or refute them only where Angle 7 evidence touches the same root cause)
 
 ## PIVOT LINEAGE

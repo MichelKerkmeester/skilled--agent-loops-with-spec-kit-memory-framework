@@ -13,7 +13,7 @@
     "trigger_phrases": [
       "external cli delegation",
       "orchestrate agent rule 7",
-      "cli-external-orchestration",
+      "system-cli-orchestration",
       "executor cli is not a skill route",
       "opt-in external executor",
       "orchestrate rule 7 plan",
@@ -31,7 +31,7 @@
       "orchestrate",
       "agent",
       "rule",
-      "cli-external-orchestration",
+      "system-cli-orchestration",
       "executor",
       "skill",
       "route",
@@ -55,8 +55,7 @@
       ".codex/agents/debug.toml",
       ".cursor/agents/orchestrate.md",
       ".devin/agents/orchestrate/AGENT.md",
-      ".opencode/skills/sk-doc/sk-create-agent/SKILL.md",
-      "repo-rules/delegation-and-orchestration.md"
+      ".opencode/skills/sk-doc/sk-create-agent/SKILL.md"
     ],
     "entities": [
       {
@@ -132,12 +131,6 @@
         "source": "derived"
       },
       {
-        "name": "delegation-and-orchestration.md",
-        "kind": "doc",
-        "path": "repo-rules/delegation-and-orchestration.md",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -202,11 +195,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The `orchestrate` agent carries no documented policy for the six external CLI executor modes under",
     "created_at": "2026-09-02T11:03:33Z",
-    "last_save_at": "2026-10-31T15:23:29.734Z",
+    "last_save_at": "2026-12-11T15:08:48.977Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +215,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:34678004f7d58cd3c98e8a9a7863eee3bee21b9b79caeb53da66626756610e14",
+    "source_fingerprint": "sha256:f825342ad9aa5e37aa6fde97b5cd7f57690510515436dda2e8bb420c75597b98",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "bbca1e1bf39d783b588cfceaee3a0bbcab81e8ac41d7c60babf9f97ef84d6d96",
-      "plan.md": "3c2d777f53974e2c0ec23118e2bdf04a540901ac721bbdd729db6ee2d918da37",
+      "spec.md": "cfda950666c7f59a08138d6ad7afc7bf2c1cd7c7def6bf80003e51b4a3ffafc8",
+      "plan.md": "a8f0fe283d78c68d04c8aa4f496abb9ce59db4abff84bfbcb31a137553be5283",
       "tasks.md": "5a4fc525ba1b1833a10c82dfc02fab10dc300a8ce55194da83249a6da4494384",
-      "implementation-summary.md": "bdf569f09d3aa43ab44ded22cbb71446bbb6c45d8af0d9fc6ae604eb0e10f34e"
+      "implementation-summary.md": "32f1ec987276bc0f5e2a8a29fa2ce0fbb9b76d9d287629208b3d586fb755b970"
     },
     "last_active_child_id": null,
     "last_active_at": null

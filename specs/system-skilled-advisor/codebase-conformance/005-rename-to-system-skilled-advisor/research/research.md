@@ -50,7 +50,7 @@ Commands: `git grep -l system-skill-advisor` with the path filters named above, 
 ### 4.3 Doc and prose (D)
 
 - `AGENTS.md:64`, the Gate 2 hook doc path. `~/.claude/CLAUDE.md` is a symlink to this file, not a copy, so one edit covers both (corrects the earlier reading that it was a separate identical file).
-- `cli-external-orchestration/mode-registry.json` (1, description text), comments in `.opencode/plugins/system-spec-gate.js`, `ci-router-vocabulary-reach.cjs`, `architecture-seam.vitest.ts`, `validation-gate-hardening.vitest.ts`.
+- `system-cli-orchestration/mode-registry.json` (1, description text), comments in `.opencode/plugins/system-spec-gate.js`, `ci-router-vocabulary-reach.cjs`, `architecture-seam.vitest.ts`, `validation-gate-hardening.vitest.ts`.
 - 133 markdown and text files outside the folder: READMEs, skill docs, hook docs, playbooks and feature catalogs that cite the old path. Root `README.md`, `INSTALL-SKILLED.md`, `CONTRIBUTING.md`, `SECURITY.md` and `.skilled/skills/README.txt` are among them.
 
 ## 5. Inventory inside the skill folder

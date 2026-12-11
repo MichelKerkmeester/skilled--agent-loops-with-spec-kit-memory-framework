@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "packet_id": "sk-doc/z_archive/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/008-skill-gate",
+  "spec_folder": "sk-doc/z_archive/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/008-skill-gate",
+  "parent_id": "sk-doc/z_archive/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli-external subtree rollup gate",
+      "cli-external kebab-clean verifier",
+      "cli-external phase 008 acceptance",
+      "cli-external subtree rollup gate plan",
+      "cli-external kebab-clean plan",
+      "cli-external phase 008 plan",
+      "cli-external subtree rollup gate tasks",
+      "cli-external final naming census",
+      "cli-external phase 008 tasks"
+    ],
+    "key_topics": [
+      "cli-external",
+      "subtree",
+      "rollup",
+      "gate",
+      "kebab-clean",
+      "verifier",
+      "phase",
+      "acceptance",
+      "plan",
+      "tasks",
+      "final",
+      "naming"
+    ],
+    "importance_tier": "important",
+    "status": "planned",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Approved Python",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Changing Python",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Acceptance Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Use",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow Sibling",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "no",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 2: Implementation",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "This read-only rollup gate aggregates phases 001–007 and proves that the complete system-cli-orchestration naming surface is kebab-clean within the 020 exemption boundary. It performs no new rename, reference rewrite, changelog repair, or metadata mutation.",
+    "created_at": "2026-07-14T15:17:40Z",
+    "last_save_at": "2026-12-11T15:09:01.384Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md"
+    ],
+    "source_fingerprint": "sha256:997e92a01955ee7de69ad6df3fcc1f70761b307158a5292a25592586e0258096",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "db5cc483a893955802a564527d9196cc475db8ff103c7cb8fdbc1af9b4e964a1",
+      "plan.md": "ea152ef8fa5c2bed4e556c77db0eec253873f7d376835976a0dd44490debbc95",
+      "tasks.md": "db1fe7a4a08d916b07b67d6619c922e67ea56d2677ff092bca588a49ce833dc1"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

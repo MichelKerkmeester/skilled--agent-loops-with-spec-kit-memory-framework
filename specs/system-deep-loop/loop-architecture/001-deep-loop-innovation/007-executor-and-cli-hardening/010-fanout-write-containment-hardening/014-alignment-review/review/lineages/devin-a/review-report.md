@@ -31,14 +31,14 @@ CONDITIONAL verdict routes to `/speckit:plan` for remediation of the five P1 fin
 | F004 | P2 | maintainability | Duplicated banner comment block in both deep-review YAMLs | `.opencode/commands/deep/assets/deep-review-auto.yaml:1-5`, `deep-review-confirm.yaml:1-5` | 2 / 2 |
 | F007 | P2 | traceability | .pi mirrors drop webfetch/external_directory with declared unmapping comments | `.pi/agents/deep-research.md:8`; `.pi/agents/deep-improvement.md:8` | 3 / 3 |
 | F009 | P2 | maintainability | system-deep-loop SKILL.md contradicts itself on improvement-lane count (2 vs 3) | `.opencode/skills/system-deep-loop/SKILL.md:27,57-60,120,161` | 4 / 4 |
-| F010 | P2 | traceability | cli-external-orchestration ROUTER.md stage-2 leaf sets cover six modes; registry/leaf-manifest register seven (cli-hermes missing) | `.opencode/skills/cli-external-orchestration/ROUTER.md:24-70` vs `mode-registry.json`/`leaf-manifest.json` | 4 / 4 |
+| F010 | P2 | traceability | system-cli-orchestration ROUTER.md stage-2 leaf sets cover six modes; registry/leaf-manifest register seven (cli-hermes missing) | `.opencode/skills/system-cli-orchestration/ROUTER.md:24-70` vs `mode-registry.json`/`leaf-manifest.json` | 4 / 4 |
 
 ## 4. Remediation Workstreams
 
 - **WS-1 — State-write mechanism reconciliation (F003).** Decide the live contract: either implement the projection refresh the prompt pack describes (`append-mode-event.cjs` gains a review-mode projection) or rewrite the prompt pack to match the YAML's direct-write-plus-gateway-intent mechanism. Owner: deep-review command surface; verification: grep both artifacts for agreement + one fan-out run with gateway call observed.
 - **WS-2 — Fan-out flag forwarding (F005).** Add `--convergence-mode {convergence_mode}` (and `--convergence-threshold`/`--stop-policy` in the confirm variant) to the three `fanout-run.cjs` call sites in `deep-{review,research}-{auto,confirm}.yaml`. Verification: `grep fanout-run.cjs` on the YAMLs shows the flags; a fan-out run with `--convergence-mode=off` carries `config.convergenceMode: off` in the leaf prompt.
 - **WS-3 — orchestrate delegation surface (F006).** Grant the task/Agent tool in `.opencode/agents/orchestrate.md` and `.pi/agents/orchestrate.md` frontmatter (or document the runtime default), matching `.claude/agents/orchestrate.md`. Verification: frontmatter parity diff across four runtimes.
-- **WS-4 — Catalog and lane-count truth (F008, F009, F010).** Rewrite `feature-catalog.md` to the five-mode registry (drop `alignment`, two improvement lanes); unify SKILL.md lane wording on two lanes; add the cli-hermes leaf set to `cli-external-orchestration/ROUTER.md` or document the deliberate exclusion. Verification: programmatic registry read vs catalog claims; ROUTER.md mode-key grep.
+- **WS-4 — Catalog and lane-count truth (F008, F009, F010).** Rewrite `feature-catalog.md` to the five-mode registry (drop `alignment`, two improvement lanes); unify SKILL.md lane wording on two lanes; add the cli-hermes leaf set to `system-cli-orchestration/ROUTER.md` or document the deliberate exclusion. Verification: programmatic registry read vs catalog claims; ROUTER.md mode-key grep.
 - **WS-5 — Confirm native fan-out rewire (F011).** Replace the raw LEAF dispatch in `deep-review-confirm.yaml` `step_fanout_spawn_native` with the command-surface single-lineage invocation (`config.fanout_lineage_artifact_dir`), matching the auto path. Verification: confirm-mode fan-out with a native executor produces a compliant lineage dir.
 - **WS-6 — Housekeeping advisories (F001, F002, F004, F007).** Version-field parity for sk-code hub; canonical workflowMode keys in sk-code-skilled; remove duplicated YAML banners; document pi webfetch drop in the canonical deep-research agent.
 
@@ -94,7 +94,7 @@ CONDITIONAL verdict routes to `/speckit:plan` for remediation of the five P1 fin
 
 ### File coverage matrix
 
-Covered per lane: sk-code hub + surfaces + compiled-route bin + opencode.json + plugins (it. 1); deep-review/research auto+confirm YAML fan-out call sites, compiled contract, prompt pack, gateway, runner (it. 2); four deep-loop agents × four runtimes (it. 3); system-deep-loop + cli-external-orchestration hubs, registries, catalogs, playbooks, ROUTERs (it. 4); fanout-merge, confirm-native branch, lock model (it. 5). 57 files cumulative.
+Covered per lane: sk-code hub + surfaces + compiled-route bin + opencode.json + plugins (it. 1); deep-review/research auto+confirm YAML fan-out call sites, compiled contract, prompt pack, gateway, runner (it. 2); four deep-loop agents × four runtimes (it. 3); system-deep-loop + system-cli-orchestration hubs, registries, catalogs, playbooks, ROUTERs (it. 4); fanout-merge, confirm-native branch, lock model (it. 5). 57 files cumulative.
 
 ### Quality gates
 

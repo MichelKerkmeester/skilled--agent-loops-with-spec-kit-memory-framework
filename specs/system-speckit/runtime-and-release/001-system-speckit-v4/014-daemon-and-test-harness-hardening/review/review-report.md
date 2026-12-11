@@ -13,7 +13,7 @@ Spec folder: `specs/system-speckit/033-system-speckit-v4/014-daemon-and-test-har
 - **Overall verdict: CONDITIONAL**
 - **hasAdvisories: true** (eight P2 advisory carry-forwards remain)
 - **P0 = 0 · P1 = 3 active · P2 = 8 advisory · Resolved this lineage: 2**
-- Review scope: implementation across four phases (production-db isolation, orphan daemon reaping, test-hang containment, live-follow log hygiene), `specs/cli-external-orchestration/058-flag-enum-authority`, the `cli-external-orchestration` skill surface, and the cli-devin documentation surface.
+- Review scope: implementation across four phases (production-db isolation, orphan daemon reaping, test-hang containment, live-follow log hygiene), `specs/system-cli-orchestration/058-flag-enum-authority`, the `system-cli-orchestration` skill surface, and the cli-devin documentation surface.
 - Three iterations ran on Grok 4.6 xhigh, DeepSeek V4 Flash Max, and Codex gpt-5.6-luna. Iteration 4 was a deliberate adversarial final pass: confirm or refute every still-open P1 and verify the operator's claim that P1-004 / P1-005 are now fixed.
 
 ## 2. Planning Trigger
@@ -54,12 +54,12 @@ Spec folder: `specs/system-speckit/033-system-speckit-v4/014-daemon-and-test-har
   "specSeed": [
     "P1-001 — `process-sweep.ts` exported boundary needs an explicit opt-in/fail-closed contract for `enabled`.",
     "P1-002 — `process-sweep.ts applyCandidate` needs fresh parent evidence at apply time; one-pass contract must be documented if intentional.",
-    "P1-003 — cli-devin root playbook must align with `cli-external-orchestration/SKILL.md` installed-binary authority rule and reflect packet 058 enum reconciliation."
+    "P1-003 — cli-devin root playbook must align with `system-cli-orchestration/SKILL.md` installed-binary authority rule and reflect packet 058 enum reconciliation."
   ],
   "planSeed": [
     "Workstream WS-P1-001: 1 file (process-sweep.ts) + 1 regression case (orphan-daemon-reaping.vitest.ts).",
     "Workstream WS-P1-002: 2 files (process-memory-harness.ts, process-sweep.ts) + 1 transition test (orphan-daemon-reaping.vitest.ts).",
-    "Workstream WS-P1-003: 3 files (cli-devin/manual-testing-playbook/manual-testing-playbook.md, cli-devin/references/cli-reference.md, optional .opencode/skills/cli-external-orchestration/SKILL.md note)."
+    "Workstream WS-P1-003: 3 files (cli-devin/manual-testing-playbook/manual-testing-playbook.md, cli-devin/references/cli-reference.md, optional .opencode/skills/system-cli-orchestration/SKILL.md note)."
   ],
   "findingClasses": {
     "P1-001": "cross-consumer",
@@ -111,9 +111,9 @@ None.
 
 #### P1-003 — cli-devin still exposes contradictory permission-mode authority
 
-- **File:** `.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md:42-50, 91-99, 136-141`; `.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:110-134, 599-605`
+- **File:** `.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md:42-50, 91-99, 136-141`; `.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:110-134, 599-605`
 - **Class:** cross-consumer
-- **Evidence:** The root playbook says its audit was against Devin 3000.6.7 and that `smart` is accepted, but its global precondition still says `smart` must not be treated as valid. The stale DV-004 row remains reachable. The reference's environment table omits `autonomous` and keeps an incomplete old enum. The parent rule at `.opencode/skills/cli-external-orchestration/SKILL.md:169` makes the installed binary authoritative.
+- **Evidence:** The root playbook says its audit was against Devin 3000.6.7 and that `smart` is accepted, but its global precondition still says `smart` must not be treated as valid. The stale DV-004 row remains reachable. The reference's environment table omits `autonomous` and keeps an incomplete old enum. The parent rule at `.opencode/skills/system-cli-orchestration/SKILL.md:169` makes the installed binary authoritative.
 - **Counterevidence sought:** a version-scoped qualifier that makes the old values historical only, or a narrower parser contract that excludes the audited runtime.
 - **Final severity:** P1. **Confidence:** high. **Downgrade trigger:** version-scope every historical result and align the root precondition/table with the canonical probe.
 - **Disposition:** active.
@@ -159,20 +159,20 @@ Ordered P0 → P1 → P2 advisory. P0 absent.
 
 1. **WS-P1-001** — Enforce orphan-sweep kill switch at the apply API boundary. File: `process-sweep.ts`. Companion regression case in `orphan-daemon-reaping.vitest.ts`.
 2. **WS-P1-002** — Re-evaluate orphan classification at apply time using fresh parent evidence. Files: `process-memory-harness.ts`, `process-sweep.ts`. Companion transition test in `orphan-daemon-reaping.vitest.ts`.
-3. **WS-P1-003** — Reconcile cli-devin root precondition and environment table with the canonical probe. Files: `cli-devin/manual-testing-playbook/manual-testing-playbook.md`, `cli-devin/references/cli-reference.md`. Optional: a clarifying note in `cli-external-orchestration/SKILL.md`.
+3. **WS-P1-003** — Reconcile cli-devin root precondition and environment table with the canonical probe. Files: `cli-devin/manual-testing-playbook/manual-testing-playbook.md`, `cli-devin/references/cli-reference.md`. Optional: a clarifying note in `system-cli-orchestration/SKILL.md`.
 4. **(Advisory)** P2-001 through P2-008 — collected into a deferred advisory workstream. None are release-blocking. P2-007 and P2-008 deserve a proportional second look if vitest worker behavior under symlinked deployments ever matters in production.
 
 ## 5. Spec Seed
 
 - P1-001 — `process-sweep.ts` exported boundary needs an explicit opt-in/fail-closed contract for `enabled`. Document the CLI-only-vs-library distinction in the help banner and in a doc-comment at `applySweep`.
 - P1-002 — `process-sweep.ts applyCandidate` needs fresh parent evidence at apply time; one-pass contract must be documented if intentional, with a transition test that proves the deferral.
-- P1-003 — cli-devin root playbook must align with `cli-external-orchestration/SKILL.md` installed-binary authority rule and reflect packet 058 enum reconciliation (five canonical values plus both alias groups).
+- P1-003 — cli-devin root playbook must align with `system-cli-orchestration/SKILL.md` installed-binary authority rule and reflect packet 058 enum reconciliation (five canonical values plus both alias groups).
 
 ## 6. Plan Seed
 
 - WS-P1-001: 1 file (process-sweep.ts) + 1 regression case (orphan-daemon-reaping.vitest.ts).
 - WS-P1-002: 2 files (process-memory-harness.ts, process-sweep.ts) + 1 transition test (orphan-daemon-reaping.vitest.ts).
-- WS-P1-003: 2 files (cli-devin/manual-testing-playbook/manual-testing-playbook.md, cli-devin/references/cli-reference.md); optional 1 file (.opencode/skills/cli-external-orchestration/SKILL.md note).
+- WS-P1-003: 2 files (cli-devin/manual-testing-playbook/manual-testing-playbook.md, cli-devin/references/cli-reference.md); optional 1 file (.opencode/skills/system-cli-orchestration/SKILL.md note).
 
 ## 7. Traceability Status
 
@@ -215,7 +215,7 @@ Resource Map Coverage Gate: `resource-map.md` is absent at the spec folder; the 
 - Convergence summary: 4 iterations completed; iteration 4 reached max_iterations under stopPolicy=max-iterations; convergence signals treated as telemetry.
 - Coverage summary: 4 of 4 review dimensions covered (correctness, security, traceability, maintainability). Search coverage mode: graphless_fallback.
 - Ruled-out claims: completion_evidence_gap (Phases 3 and 4) ruled out as required bug classes after adversarial verification; iter-1 ancestor/self/unknown-owner process termination, bind-mount/symlink identity defeat, fast-forward merge/reset clobbering, and packet 058 core authority drift ruled out.
-- Sources reviewed: implementation files in `.opencode/skills/system-spec-kit/{shared,scripts/ops,vitest.config.ts}`, `.opencode/bin/{system-spec-memory-launcher.cjs,lib/model-server-supervision.cjs,git-live-follow.sh}`, `.opencode/plugins/session-cleanup.js`, `.opencode/skills/system-spec-kit/mcp-server/{scripts/run-tests.mjs,vitest.config.ts,tests/*.vitest.ts}`, `specs/system-speckit/033-system-speckit-v4/014-daemon-and-test-harness-hardening/{goal.md,001-004/*}`, `specs/cli-external-orchestration/058-flag-enum-authority/{spec.md,plan.md,tasks.md,implementation-summary.md}`, and `.opencode/skills/cli-external-orchestration/{SKILL.md,cli-devin/SKILL.md,cli-devin/references/cli-reference.md,cli-devin/manual-testing-playbook/}`.
+- Sources reviewed: implementation files in `.opencode/skills/system-spec-kit/{shared,scripts/ops,vitest.config.ts}`, `.opencode/bin/{system-spec-memory-launcher.cjs,lib/model-server-supervision.cjs,git-live-follow.sh}`, `.opencode/plugins/session-cleanup.js`, `.opencode/skills/system-spec-kit/mcp-server/{scripts/run-tests.mjs,vitest.config.ts,tests/*.vitest.ts}`, `specs/system-speckit/033-system-speckit-v4/014-daemon-and-test-harness-hardening/{goal.md,001-004/*}`, `specs/system-cli-orchestration/058-flag-enum-authority/{spec.md,plan.md,tasks.md,implementation-summary.md}`, and `.opencode/skills/system-cli-orchestration/{SKILL.md,cli-devin/SKILL.md,cli-devin/references/cli-reference.md,cli-devin/manual-testing-playbook/}`.
 
 ### Core Protocols
 

@@ -4,7 +4,7 @@ Now running Step 1 (Native CLI with sandbox):
 Step 1 passed. Verifying no leftover sandbox, then running Step 2 (Python shim) and Step 3 (plugin test):
 Steps 2–3 pass. Now Step 4 (hook adapter):
 RESULT: PASS | scenario=CP-003 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | --- | --- | --- | --- | --- | --- |

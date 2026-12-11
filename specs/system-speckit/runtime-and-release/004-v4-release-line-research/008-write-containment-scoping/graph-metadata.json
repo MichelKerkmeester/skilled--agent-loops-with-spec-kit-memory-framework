@@ -195,7 +195,7 @@
     ],
     "causal_summary": "`snapshotOutOfScopeDirtyPaths` and `detectNewOutOfScopeViolations` read repo-wide `git status`",
     "created_at": "2026-11-08T23:39:00Z",
-    "last_save_at": "2026-11-10T05:48:27.325Z",
+    "last_save_at": "2026-12-11T10:21:45.166Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,10 +206,10 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:6c2d049a6b30ac68a7afca5d12aaa5affea1b17555bad0fb8b9936bdfb3ae77d",
+    "source_fingerprint": "sha256:8aeaad0c6fc599f742eacff64a894e4cf14396f52815e02e9a1e973c3de7774c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "32318490a02af4d7e824611d8dea12289ab66a0fc0cdbf748118392a095c7b26",
+      "spec.md": "cbf58bf8c0983e4a56f354e322acbc33fd043fad2294e5efc31774365a104429",
       "plan.md": "e86e3fdaa17e4c1335f5978258db1759bb1a00c5fae4a8cf47cc25765ca884a4",
       "tasks.md": "4388804ceeae63e0f2dcd8e557b98ba83b35f7561592f026b8882b739cdd400d",
       "decision-record.md": "29c4a8933b7920e88592c4d3f7f5f135a35bcb874c44c00612f5708f3c26c2d7",

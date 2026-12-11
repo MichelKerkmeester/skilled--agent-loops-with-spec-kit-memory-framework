@@ -45,7 +45,6 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      "repo-rules/skill-hub-routing.md",
       ".opencode/skills/sk-doc/ROUTER.md",
       ".opencode/skills/sk-doc/hub-router.json",
       ".opencode/skills/sk-doc/mode-registry.json",
@@ -85,12 +84,6 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "skill-hub-routing.md",
-        "kind": "doc",
-        "path": "repo-rules/skill-hub-routing.md",
         "source": "derived"
       },
       {
@@ -206,11 +199,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Change Type",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Wave A landed a fourteenth `sk-doc` mode and three audits, each of which recorded a",
     "created_at": "2026-08-31T20:37:06.842Z",
-    "last_save_at": "2026-10-07T18:14:12.111Z",
+    "last_save_at": "2026-12-11T15:09:02.965Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,13 +218,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:292f54b6c5a5862adc58600607402d8ef493ea5bc1d60f0bfab0bf29dd465485",
+    "source_fingerprint": "sha256:f2e72c45358106a3ea652a99d2413258ceb5cd108cf0f799fe43cf4e49025147",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "55c654bf084f78980c53a1f115efdb0b212a23bf3124aae3f725817e3613d1cc",
+      "spec.md": "12a41a3f7352590fe6235ddf15e4c85398ce9c56dab731aba8f922875010fb14",
       "plan.md": "68a311808e313e237552372f143e43a60a3325e89588e9e0fc115052de43f6e3",
       "tasks.md": "b39a6f060d9bc93db2fbf2897df9265dc47634e11c5561112079927b5b96abc1",
-      "implementation-summary.md": "6a3f9a04a68b5c5858d40ef187f42576fa0199f6d4677d9b80807eb95f40d189"
+      "implementation-summary.md": "1fef58c8b798bc5de1bdeb3c8f25806f6ce6a9248623842fe53209e6e9a29b06"
     },
     "last_active_child_id": null,
     "last_active_at": null

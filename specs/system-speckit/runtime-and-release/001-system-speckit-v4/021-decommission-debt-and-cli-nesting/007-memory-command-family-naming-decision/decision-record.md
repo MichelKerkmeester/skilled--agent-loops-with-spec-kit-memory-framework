@@ -65,7 +65,7 @@ The command-name blast radius measured before this phase's edits, by consumer cl
 | Root docs (`CLAUDE.md`/`AGENTS.md` symlink pair, `README.md`, install-guides) | 3 |
 | Agent files (`.opencode/agents/orchestrate.md` + `.claude/agents/orchestrate.md`, mirrored to `.codex`/`.pi`) | 2 authored + 2 regenerated mirrors |
 | `system-spec-kit` reference docs (`ARCHITECTURE.md`, `README.md`, `SKILL.md`, `references/**`, `templates/addons/handover.md.tmpl`) | 18 |
-| Other skills' `SKILL.md` and references (cli-external-orchestration, mcp-code-mode, mcp-tooling, sk-code, sk-git, sk-prompt, system-deep-loop) | 20 |
+| Other skills' `SKILL.md` and references (system-cli-orchestration, mcp-code-mode, mcp-tooling, sk-code, sk-git, sk-prompt, system-deep-loop) | 20 |
 | sk-doc contract/template assets (`command-contract.json`, `command-template.md`, `frontmatter-templates.md`) | 3 |
 | A live manual-testing-playbook scenario naming the writer by its command name | 1 |
 

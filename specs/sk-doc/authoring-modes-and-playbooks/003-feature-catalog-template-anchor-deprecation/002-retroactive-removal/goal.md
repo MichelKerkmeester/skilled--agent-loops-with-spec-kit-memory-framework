@@ -75,7 +75,7 @@ and findings belong here.
 |------|-------|----------|
 | Sweep | Done | `files_changed=548 markers_removed=548 inline_copies_left=0` |
 | Validator comparison | Done | Identical output modulo line numbers |
-| Version bumps | Done | 27 entries, cli-classifier 0.8.1.0 through system-spec-kit 2.7.3.0 |
+| Version bumps | Done | 27 entries, ending at system-spec-kit 2.7.3.0 |
 | Derived artifacts | Done | Guard all fresh, Hermes PASS, trigger index exit 0 |
 
 ### Deviations and findings

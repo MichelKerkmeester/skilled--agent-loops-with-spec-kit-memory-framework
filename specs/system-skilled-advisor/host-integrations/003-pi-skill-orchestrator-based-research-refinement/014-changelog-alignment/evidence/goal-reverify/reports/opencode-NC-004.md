@@ -3,7 +3,7 @@
 Reading the scenario done. Now running test execution steps in order.
 REPORT
 RESULT: PASS | scenario=NC-004 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | cd .skilled/skills/system-skill-advisor/runtime && npm exec -- vitest run tests/handlers/advisor-recommend.vitest.ts tests/legacy/advisor-renderer.vitest.ts --reporter=default | 0 | RUN v4.1.11; ✓ advisor-recommend.vitest.ts (22 tests); ✓ advisor-renderer.vitest.ts (13 tests); Test Files 2 passed (2); Tests 35 passed (35); Duration 1.18s | Tests pass (recorded evidence: 22 + 13 tests, 2 files, 35 tests passed) | YES |

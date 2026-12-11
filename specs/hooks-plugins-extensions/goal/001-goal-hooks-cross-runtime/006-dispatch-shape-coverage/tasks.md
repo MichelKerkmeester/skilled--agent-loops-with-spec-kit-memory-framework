@@ -51,7 +51,7 @@ _memory:
 
 - [x] T001 Read `evaluate()`'s current severity-mapping line verbatim and quote it in `plan.md` before any edit (`.opencode/hooks/dispatch/lib/dispatch-rule-checks.mjs`). [evidence: `severity === 'block' ? 'block' : 'warn'`, quoted in plan.md Definition of Ready]
 - [x] T002 [P] `rg` confirm the `CHECKS` registry lacks `command-v-<cli>-required`/`<cli>-self-invocation-guard`/`deep-loop-runtime-delegation` entries (`.opencode/hooks/dispatch/lib/dispatch-rule-checks.mjs`). [evidence: 0 hits; `CHECKS` still lists only 5 pre-existing entries post-change]
-- [x] T003 [P] Confirm real dispatch command examples for `devin -p`, `cursor-agent … -p`, `pi -p` from each skill's own SKILL.md/references (`.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md`, `cli-cursor/SKILL.md`, `cli-pi/SKILL.md`). [evidence: shapes tested against real command forms in `dispatch-audit.test.mjs`]
+- [x] T003 [P] Confirm real dispatch command examples for `devin -p`, `cursor-agent … -p`, `pi -p` from each skill's own SKILL.md/references (`.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md`, `cli-cursor/SKILL.md`, `cli-pi/SKILL.md`). [evidence: shapes tested against real command forms in `dispatch-audit.test.mjs`]
 <!-- /ANCHOR:phase-1 -->
 
 ---

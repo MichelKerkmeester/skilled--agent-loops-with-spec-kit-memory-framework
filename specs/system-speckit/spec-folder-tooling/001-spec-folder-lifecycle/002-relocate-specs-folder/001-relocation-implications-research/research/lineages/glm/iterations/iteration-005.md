@@ -32,7 +32,7 @@ Mirrors resolve the specs folder **indirectly**: (a) via the root `specs` symlin
 
 ### F5.3 — Only 2 mirror files reference `.opencode/specs`, both prose (cosmetic)
 - `.claude/SYNC.md:28` — documents the root `specs` symlink as "whole-dir symlink -> `../.opencode/specs`" (a documentation row, "No" in the needs-sync column). Cosmetic; would become stale prose after relocation.
-- `.devin/hooks/README.md:52` — a prose citation `[Canonical live evidence](../../.opencode/specs/cli-external-orchestration/029-cli-devin-revival/hook-testing-results.md)`. Cosmetic; the link target resolves via the back-symlink (F4.5) so it would not actually break, but the path string would be stale.
+- `.devin/hooks/README.md:52` — a prose citation `[Canonical live evidence](../../.opencode/specs/system-cli-orchestration/029-cli-devin-revival/hook-testing-results.md)`. Cosmetic; the link target resolves via the back-symlink (F4.5) so it would not actually break, but the path string would be stale.
 **Verdict:** Zero functional break in mirrors. Two prose updates for cleanliness.
 [SOURCE: `rg -n '\.opencode/specs' .claude/SYNC.md` L28; `.devin/hooks/README.md` L52]
 

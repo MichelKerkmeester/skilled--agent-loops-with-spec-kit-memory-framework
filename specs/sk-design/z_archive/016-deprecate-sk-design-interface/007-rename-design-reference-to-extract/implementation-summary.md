@@ -61,7 +61,7 @@ Before editing anything, the mirror-generation scripts (`sync-runtime-mirrors.cj
 
 A pre-change baseline (`find` for every `*interface*design*` mirror, `rg` for the literal old invocation path) was captured before any edit, then re-run after, to prove the delta rather than assume it.
 
-Scope for the doc-reference sweep followed the precedent 016/006 already set: literal command-path/invocation references were updated; purely descriptive prose using "design-reference" as a generic capability description (README.md, README.txt agent-index one-liners, `cli-external-orchestration` docs, `sk-code-handoff.md`) was left, since it remains accurate regardless of the command's name; the `sk-create-command/assets/command-contract.json` worked example (already carrying the pre-016 `/interface:design-reference` alias, already classified illustrative by 016/006) and frozen benchmark/fixture evidence were left untouched.
+Scope for the doc-reference sweep followed the precedent 016/006 already set: literal command-path/invocation references were updated; purely descriptive prose using "design-reference" as a generic capability description (README.md, README.txt agent-index one-liners, `system-cli-orchestration` docs, `sk-code-handoff.md`) was left, since it remains accurate regardless of the command's name; the `sk-create-command/assets/command-contract.json` worked example (already carrying the pre-016 `/interface:design-reference` alias, already classified illustrative by 016/006) and frozen benchmark/fixture evidence were left untouched.
 <!-- /ANCHOR:how-delivered -->
 
 ---

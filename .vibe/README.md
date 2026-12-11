@@ -126,6 +126,6 @@ CI runs the same sync checks in the `vibe-mirror` job of `.github/workflows/comm
 - [`plugins/README.md`](./plugins/README.md): the hook map and the plugin map, with the bundle test commands
 - [`manual-testing-playbook`](./manual-testing-playbook/manual-testing-playbook.md): the live probes and their evidence rules
 - [the hook cores](../.skilled/hooks/README.md): the shared guard cores and their switches
-- [the Vibe dispatch skill](../.skilled/skills/cli-external-orchestration/cli-mistral-vibe/README.md): the command shape and the rules the preflight enforces
+- [the Vibe dispatch skill](../.skilled/skills/system-cli-orchestration/cli-mistral-vibe/README.md): the command shape and the rules the preflight enforces
 - [the repository overview](../README.md): what the shared framework holds
 - [`AGENTS.md`](../AGENTS.md): the shared instruction file

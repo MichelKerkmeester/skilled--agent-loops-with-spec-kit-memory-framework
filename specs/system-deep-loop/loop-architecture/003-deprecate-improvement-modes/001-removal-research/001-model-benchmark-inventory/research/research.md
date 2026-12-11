@@ -72,8 +72,8 @@ A final gap sweep corrected the record twice: the first sweep missed `BARTER.md`
 - **KEEP-AS-HISTORY:** sk-create-benchmark changelogs v1.2.0.0/v1.3.0.0, sk-doc benchmark reports.
 
 ### 3.6 Other skills and compiled routing (iteration 6)
-- **EDIT:** `.skilled/agents/deep-improvement.md:58`; `cli-external-orchestration/benchmark/README.md:46`; `cli-claude-code/benchmark/README.md:44`; `sk-code/benchmark/README.md:116`; `cli-classifier/README.md:72-73`; `cli-classifier/feature-catalog/measurements/pi-transport-integration.md:95-96,114-116`; `deep-ai-council/README.md:134`; `deep-review/README.md:176`; `.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/{registry-compiler.cjs:32-33,canary-router.cjs:19-21}` and `fixtures/canary-cases.v1.json:82-96,180-181`.
-- **KEEP-AS-HISTORY:** cli-external-orchestration changelog v1.5.0.0, cli-hermes changelog v1.0.0.0, system-deep-loop benchmark reports, sk-prompt verify report.
+- **EDIT:** `.skilled/agents/deep-improvement.md:58`; `system-cli-orchestration/benchmark/README.md:46`; `cli-claude-code/benchmark/README.md:44`; `sk-code/benchmark/README.md:116`; `deep-ai-council/README.md:134`; `deep-review/README.md:176`; `.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/{registry-compiler.cjs:32-33,canary-router.cjs:19-21}` and `fixtures/canary-cases.v1.json:82-96,180-181`.
+- **KEEP-AS-HISTORY:** system-cli-orchestration changelog v1.5.0.0, cli-hermes changelog v1.0.0.0, system-deep-loop benchmark reports, sk-prompt verify report.
 - Compiled-routing recheck (iteration 9): stages 003-014 anchor the mode only in 009.
 
 ### 3.7 Runtime mirrors (iteration 7)

@@ -192,7 +192,7 @@
     ],
     "causal_summary": "The `model-benchmark` mode of `system-deep-loop` is registered in the hub's mode registry, exposed as the `/deep:model-benchmark` command, and runs through the shared `deep-improvement` packet and its loop host",
     "created_at": "2026-10-10T18:24:02Z",
-    "last_save_at": "2026-11-10T05:41:07.241Z",
+    "last_save_at": "2026-12-11T15:09:16.932Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -202,14 +202,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:8ff7123f15a8468d4093e9bc027a77d29d61e9c2d6a79427287a6ed6a5b436f8",
+    "source_fingerprint": "sha256:0509b010352dd74b5d1a7de5bd45a8eedc6b8c29fe208f374a81d1cf401a7b98",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d33b5d856ca251a6de3555768fc1f69c215c4647da098ee941940babb64900db",
+      "spec.md": "2260e76dbde4d813e11843b47f7dbac5f37a1aca33b3d2cabac7caed9ca58a79",
       "plan.md": "b44cf339ccb602c4736ec9ec12423d52b9d9370bb8e71de4c8bb0963838de003",
       "tasks.md": "b2b075f8c8c6e8eeb25af8807f0ddbf2a01d2c93e993e1f6f9311c298ac4ab7e",
       "implementation-summary.md": "f183053be9b1a3b54d8afdc40ee3785fe82c8748055038a52fdb72b4d0551569",
-      "research/research.md": "0369a3833890f1f140b8b6916d7dcf1a7ec8df1e890605213d78ee2a3ba89088"
+      "research/research.md": "976e4e9a6535dc8811dc511bba32309b74c244cf69b4bc572b6ce4480d760dfd"
     },
     "last_active_at": null
   }

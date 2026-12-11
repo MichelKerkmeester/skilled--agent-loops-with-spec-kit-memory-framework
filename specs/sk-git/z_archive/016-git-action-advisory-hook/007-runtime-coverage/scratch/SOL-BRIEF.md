@@ -17,7 +17,7 @@ then STOP. Do not commit, do not push, do not touch git state.
 3. `.opencode/skills/sk-git/scripts/lib/git-context.mjs` — lazy repository-state collector.
 4. `.opencode/skills/sk-git/scripts/lib/git-rule-checks.test.mjs` — 23 tests. MUST stay green.
 5. `.opencode/skills/sk-git/scripts/lib/advisory-noise-audit.mjs` — fire-rate audit.
-6. `.opencode/skills/cli-external-orchestration/cli-opencode/scripts/lib/dispatch-rule-checks.mjs`
+6. `.opencode/skills/system-cli-orchestration/cli-opencode/scripts/lib/dispatch-rule-checks.mjs`
    — the shared frontmatter parser + evaluator (`readHardRules`, `evaluate(cmd, rules, {checks, context})`).
 
 ## Style authority
@@ -110,7 +110,7 @@ Create `.pi/extensions/git-preflight-advisory.ts`.
 Create `.opencode/skills/sk-git/scripts/lib/README.md` and
 `.opencode/skills/sk-git/scripts/hooks/README.md`.
 
-- Pattern: `.opencode/skills/cli-external-orchestration/cli-opencode/scripts/lib/README.md`
+- Pattern: `.opencode/skills/system-cli-orchestration/cli-opencode/scripts/lib/README.md`
   (YAML frontmatter with title/description/trigger_phrases, `# Title`, `## 1. OVERVIEW`,
   `## 2. ARCHITECTURE` with a box diagram, key-files table, `## VALIDATION` with the exact
   commands). Uppercase H2 headers.

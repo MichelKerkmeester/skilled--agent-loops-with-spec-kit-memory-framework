@@ -121,7 +121,6 @@
     ".skilled/scripts/git-hooks/pre-commit",
     ".skilled/scripts/git-hooks/README.md",
     ".skilled/scripts/git-hooks/tests/pre-commit.test.sh",
-    ".skilled/skills/cli-classifier/shared/README.md",
     ".skilled/skills/mcp-code-mode/INSTALL-GUIDE.md",
     ".skilled/skills/mcp-tooling/mcp-aside-devtools/INSTALL-GUIDE.md",
     ".skilled/skills/mcp-tooling/mcp-chrome-devtools/INSTALL-GUIDE.md",

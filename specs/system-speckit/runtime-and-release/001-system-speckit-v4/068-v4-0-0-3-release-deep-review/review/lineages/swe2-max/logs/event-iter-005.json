@@ -5,7 +5,9 @@
   "run": 5,
   "status": "complete",
   "focus": "traceability — spec↔code claims: contract digests, version authority, feature-catalog constants, gates.tsv, packet-047 file claims, SOURCE_TAGS/FRONTMATTER_VALUES wiring",
-  "dimensions": ["traceability"],
+  "dimensions": [
+    "traceability"
+  ],
   "filesReviewed": [
     "specs/system-speckit/047-plugin-scanner-readiness/spec.md",
     ".gitignore",
@@ -34,8 +36,16 @@
     "specs/system-speckit/033-system-speckit-v4/068-v4-0-0-3-release-deep-review/review/lineages/swe2-max/steer.md"
   ],
   "findingsCount": 1,
-  "findingsSummary": { "P0": 0, "P1": 0, "P2": 1 },
-  "findingsNew": { "P0": 0, "P1": 0, "P2": 1 },
+  "findingsSummary": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 1
+  },
+  "findingsNew": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 1
+  },
   "findingDetails": [
     {
       "id": "sw2m-P2-009",
@@ -54,7 +64,7 @@
   "traceabilityChecks": {
     "spec_code": "packet-047 all six claims verified; contract digests recomputed byte-equal; version authority 2.3.0.0 consistent across 5 artifacts; leaf-manifest aliases resolve via diskPath; SOURCE_TAGS+FRONTMATTER_VALUES registered warn-only as documented",
     "checklist_evidence": "finding carries file:line and failure scenario; a second candidate (source-tag cutoff exempting this packet) was verified false and withdrawn",
-    "feature_catalog_code": "citation-drift doc constants (60/40/0.10/5/jev-0.6.2/20-cap/60s) all match code"
+    "feature_catalog_code": ""
   },
   "newFindingsRatio": 1,
   "lineageMode": "new",

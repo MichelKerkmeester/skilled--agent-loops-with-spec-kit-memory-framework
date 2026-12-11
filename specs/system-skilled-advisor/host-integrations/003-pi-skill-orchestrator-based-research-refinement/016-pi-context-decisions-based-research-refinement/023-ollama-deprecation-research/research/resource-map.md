@@ -85,7 +85,7 @@ description: "Auto-generated research resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .skilled/skills/cli-external-orchestration/cli-codex/references/cli-reference.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-codex/references/cli-reference.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/mcp-tooling/mcp-click-up/feature-catalog/cupt-task-completion/auto-note.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/mcp-tooling/mcp-figma/references/figma-cli-reference.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-design/sk-design-md-generator/styles/lib/database/vectors.mjs | Cited | OK | Citations=1; Iterations=1 |

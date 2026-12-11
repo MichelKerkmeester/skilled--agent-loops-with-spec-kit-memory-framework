@@ -28,9 +28,8 @@
    - (1x) b8c17906f78
    - (1x) bbb7d23386
    - (1x) c34e1bd73b
-   - (2x) cli-external-orchestration
+   - (2x) system-cli-orchestration
    - (1x) cli-hermes
-   - (1x) cli-jev
    - (1x) cli-pi
    - (2x) cli-usage
    - (1x) create-*
@@ -38,7 +37,6 @@
    - (1x) doc-quality
    - (1x) ec25183f806
    - (1x) hub-router.json
-   - (1x) jev
    - (1x) mcp-orca-cli
    - (2x) mcp-tooling
    - (1x) memory_save

@@ -1,0 +1,28 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/z_archive/054-combo-matrix-devin-arg-conformance",
+  "description": "`fanout-run.cjs` unconditionally appends `--respect-workspace-trust false` to the `cli-devin` dispatch command (the packet-046 devin-CLI repair:",
+  "keywords": [
+    "fanout-run",
+    "cjs",
+    "unconditionally",
+    "appends",
+    "respect-workspace-trust",
+    "false",
+    "cli-devin",
+    "dispatch",
+    "command",
+    "packet-046",
+    "devin-cli",
+    "repair"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.948Z",
+  "specId": "054",
+  "folderSlug": "combo-matrix-devin-arg-conformance",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

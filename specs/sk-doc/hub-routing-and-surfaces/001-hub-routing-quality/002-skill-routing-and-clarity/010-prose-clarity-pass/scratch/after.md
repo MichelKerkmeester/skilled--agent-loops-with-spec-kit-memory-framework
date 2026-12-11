@@ -20,8 +20,7 @@ $ diff .scratch-dc90/072-010/baseline.txt .scratch-dc90/072-010/after.txt | grep
 
 | Gate | Before (exit) | After (exit) |
 |------|---------------|--------------|
-| psc-cli-classifier | 0 | 0 |
-| psc-cli-external-orchestration | 0 | 0 |
+| psc-system-cli-orchestration | 0 | 0 |
 | psc-mcp-tooling | 0 | 0 |
 | psc-sk-code | 0 | 0 |
 | psc-sk-design | 0 | 0 |
@@ -30,8 +29,7 @@ $ diff .scratch-dc90/072-010/baseline.txt .scratch-dc90/072-010/after.txt | grep
 | route-guard | 0 | 0 |
 | route-sync-check | 0 | 0 |
 | verify-router-sync | 0 | 0 |
-| pkg-cli-classifier | 0 | 0 |
-| pkg-cli-external-orchestration | 0 | 0 |
+| pkg-system-cli-orchestration | 0 | 0 |
 | pkg-cli-orca | 0 | 0 |
 | pkg-mcp-code-mode | 0 | 0 |
 | pkg-mcp-tooling | 0 | 0 |

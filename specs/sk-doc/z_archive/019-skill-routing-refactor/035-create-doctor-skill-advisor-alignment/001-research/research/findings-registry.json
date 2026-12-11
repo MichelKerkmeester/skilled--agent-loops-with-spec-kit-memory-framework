@@ -499,7 +499,7 @@
     },
     {
       "id": "finding-4-5-do-not-expose-allow-worktree-through-the-doctor-route-it-bypasses-the-installer-",
-      "text": "Do not expose --allow-worktree through the doctor route. It bypasses the installer’s linked-worktree anchor refusal, while the design record explicitly chose refusal-by-default and a deliberate override for testing (.opencode/specs/cli-external-orchestration/027-cli-codex-revival/009-codex-hook-install-robustness/decision-record.md:90-110). If testing a worktree intentionally, that should remain an explicit installer command outside the doctor route.",
+      "text": "Do not expose --allow-worktree through the doctor route. It bypasses the installer’s linked-worktree anchor refusal, while the design record explicitly chose refusal-by-default and a deliberate override for testing (.opencode/specs/system-cli-orchestration/027-cli-codex-revival/009-codex-hook-install-robustness/decision-record.md:90-110). If testing a worktree intentionally, that should remain an explicit installer command outside the doctor route.",
       "addedAtIteration": 4,
       "sources": []
     },

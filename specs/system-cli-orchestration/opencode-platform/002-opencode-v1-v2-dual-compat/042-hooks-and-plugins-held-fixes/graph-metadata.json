@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes",
+  "spec_folder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes",
+  "parent_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "hooks and plugins held fixes",
+      "phase 42 hooks and plugins held fixes",
+      "039 held findings",
+      "bearer token redaction",
+      "stdin byte cap",
+      "hooks and plugins held fixes plan",
+      "hooks and plugins held fixes tasks",
+      "hooks and plugins held fixes implementation summary"
+    ],
+    "key_topics": [
+      "hooks",
+      "plugins",
+      "held",
+      "phase",
+      "findings",
+      "bearer",
+      "token",
+      "redaction",
+      "stdin",
+      "byte",
+      "cap",
+      "plan"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".opencode/plugins/tests/sk-code-post-edit-quality.test.cjs",
+      ".opencode/plugins/tests/claude-task-dispatch-guard.test.cjs",
+      ".skilled/hooks/mcp-route-guard/lib/mcp-route-guard.test.cjs",
+      ".skilled/hooks/shared/hook-adapter-shared.test.cjs",
+      ".opencode/plugins/tests/system-spec-gate.test.cjs",
+      ".opencode/plugins/tests/session-cleanup.test.cjs",
+      ".skilled/hooks/post-edit-quality/lib/post-edit-router.cjs",
+      ".skilled/hooks/mcp-route-guard/cursor/mcp-route-guard.mjs",
+      ".skilled/hooks/shared/hook-adapter-shared.cjs",
+      "scratch/mutation/revert-checks.txt",
+      "scratch/perf/advisor-signature.txt",
+      "scratch/perf/relaunch-flags.txt",
+      ".skilled/hooks/post-edit-quality/codex/post-edit-quality.cjs",
+      "specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/spec.md",
+      ".skilled/hooks/mcp-route-guard/lib/mcp-route-guard.cjs",
+      ".opencode/plugins/system-spec-gate.js"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "sk-code-post-edit-quality.test.cjs",
+        "kind": "file",
+        "path": ".opencode/plugins/tests/sk-code-post-edit-quality.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "claude-task-dispatch-guard.test.cjs",
+        "kind": "file",
+        "path": ".opencode/plugins/tests/claude-task-dispatch-guard.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "mcp-route-guard.test.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/mcp-route-guard/lib/mcp-route-guard.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "hook-adapter-shared.test.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/shared/hook-adapter-shared.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "system-spec-gate.test.cjs",
+        "kind": "file",
+        "path": ".opencode/plugins/tests/system-spec-gate.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "session-cleanup.test.cjs",
+        "kind": "file",
+        "path": ".opencode/plugins/tests/session-cleanup.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "post-edit-router.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/post-edit-quality/lib/post-edit-router.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "mcp-route-guard.mjs",
+        "kind": "file",
+        "path": ".skilled/hooks/mcp-route-guard/cursor/mcp-route-guard.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "hook-adapter-shared.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/shared/hook-adapter-shared.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "revert-checks.txt",
+        "kind": "file",
+        "path": "scratch/mutation/revert-checks.txt",
+        "source": "derived"
+      },
+      {
+        "name": "advisor-signature.txt",
+        "kind": "file",
+        "path": "scratch/perf/advisor-signature.txt",
+        "source": "derived"
+      },
+      {
+        "name": "relaunch-flags.txt",
+        "kind": "file",
+        "path": "scratch/perf/relaunch-flags.txt",
+        "source": "derived"
+      },
+      {
+        "name": "post-edit-quality.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/post-edit-quality/codex/post-edit-quality.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "mcp-route-guard.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/mcp-route-guard/lib/mcp-route-guard.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "system-spec-gate.js",
+        "kind": "code",
+        "path": ".opencode/plugins/system-spec-gate.js",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Phase 039 confirmed seven P1 and nine P2 findings in the hook tree and the OpenCode plugins whose fixes change behaviour, so it held them",
+    "created_at": "2026-10-21T04:53:45Z",
+    "last_save_at": "2026-12-11T15:09:06.283Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:0b364f1c9897987b744e91d721634f399b0e55e56d278d07902a65870ce41f1b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "20fa5992b440677979f95597b677a5be78dda804e554e923843a1b0e23f88cdd",
+      "plan.md": "392738fe70c068b1956eb1fbf72ee494c631256661b17bf782afee4dc9b0d7db",
+      "tasks.md": "7b32c2001a12381e5858d4a8afcbdf1f275227ee5755e7a5e1f6c281c40691b7",
+      "implementation-summary.md": "9c3eca9dc69a6c2bd2660746851000319aa5700acbcbeb907bbdb7eea861e558"
+    },
+    "last_active_at": null
+  }
+}

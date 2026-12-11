@@ -322,7 +322,7 @@
     },
     {
       "id": "finding-2-3-hub-and-standalone-roster-p2-six-hubs-now-route-to-modes-l21-holds-exactly-six-f",
-      "text": "**Hub and standalone roster (P2).** \"Six hubs now route to modes\" (L21) holds: exactly six families carry a `mode-registry.json` - `sk-code`, `sk-doc`, `sk-design`, `mcp-tooling`, `cli-external-orchestration`, `system-deep-loop`. The seven standalones named at L55/L491 all exist (`sk-vision`, `sk-communication`, `sk-git`, `mcp-code-mode`, `system-spec-kit`, `system-skill-advisor`, `sk-prompt`); 6 + 7 = 13 matches `.skilled/skills`.",
+      "text": "**Hub and standalone roster (P2).** \"Six hubs now route to modes\" (L21) holds: exactly six families carry a `mode-registry.json` - `sk-code`, `sk-doc`, `sk-design`, `mcp-tooling`, `system-cli-orchestration`, `system-deep-loop`. The seven standalones named at L55/L491 all exist (`sk-vision`, `sk-communication`, `sk-git`, `mcp-code-mode`, `system-spec-kit`, `system-skill-advisor`, `sk-prompt`); 6 + 7 = 13 matches `.skilled/skills`.",
       "addedAtIteration": 2,
       "sources": []
     },
@@ -340,7 +340,7 @@
     },
     {
       "id": "finding-2-8-renames-sampled-p2-doc-quality-to-create-quality-control-registry-create-dirs-to",
-      "text": "**Renames sampled (P2).** `doc-quality` to `create-quality-control` (registry), `create-*` dirs to `sk-create-*`, `cli-external` to `cli-external-orchestration`, `prose-mechanics.md` to `communication-prose.md` (REPO RULES index), Gate 3 letters C/D (root `AGENTS.md` shows A-D), `/prompt:improve` (`.skilled/commands/prompt/improve.md`). L579/L501 hold where sampled.",
+      "text": "**Renames sampled (P2).** `doc-quality` to `create-quality-control` (registry), `create-*` dirs to `sk-create-*`, `cli-external` to `system-cli-orchestration`, `prose-mechanics.md` to `communication-prose.md` (REPO RULES index), Gate 3 letters C/D (root `AGENTS.md` shows A-D), `/prompt:improve` (`.skilled/commands/prompt/improve.md`). L579/L501 hold where sampled.",
       "addedAtIteration": 2,
       "sources": []
     },
@@ -351,8 +351,8 @@
       "sources": []
     },
     {
-      "id": "finding-2-5-seven-cli-executors-p2-cli-external-orchestration-registry-carries-the-l211-rost",
-      "text": "**Seven CLI executors (P2).** `cli-external-orchestration` registry carries the L211 roster exactly: `cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-hermes`. (`cli-devin` is the packet's known-stale exclusion; not re-litigated.)",
+      "id": "finding-2-5-seven-cli-executors-p2-system-cli-orchestration-registry-carries-the-l211-rost",
+      "text": "**Seven CLI executors (P2).** `system-cli-orchestration` registry carries the L211 roster exactly: `cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-hermes`. (`cli-devin` is the packet's known-stale exclusion; not re-litigated.)",
       "addedAtIteration": 2,
       "sources": []
     },

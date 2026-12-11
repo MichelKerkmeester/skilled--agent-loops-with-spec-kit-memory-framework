@@ -60,7 +60,7 @@ _memory:
 ### Problem Statement
 These are the catalogs an agent reads to learn what a hub does, and their leaves are indexed in the `leaf-manifest.json`
 that every skill root carries — the progressive-disclosure surface that Lane C skill-benchmark `resourceRecall` scores
-against. They are wrong in ways an agent will act on. `cli-external-orchestration` advertises four executor packets
+against. They are wrong in ways an agent will act on. `system-cli-orchestration` advertises four executor packets
 against a registry that declares six, so an agent reading it will never consider `cli-devin` or `cli-pi`. `sk-prompt`
 names packet directories `prompt-improve` and `prompt-models` when the registry keys and the directories on disk are
 `sk-prompt-improve` and `sk-prompt-models`, which sends a consumer to a path that does not exist. `mcp-tooling` asserts
@@ -164,7 +164,7 @@ Count: 28 findings, 10 P1 and 18 P2.
 | `.opencode/skills/{sk-code,sk-design,sk-doc,sk-prompt,system-deep-loop,...}/feature-catalog/compiled-routing-and-legacy-fallback.md` | Modify | Lane A: retired path substitution across the mirrored leaves |
 | `.opencode/skills/system-spec-kit/feature-catalog/governance/feature-flag-governance.md` | Modify | Lane A: the one prose citation the validator cannot see |
 | `.opencode/skills/system-skill-advisor/feature-catalog/**` | Modify | Lane A anchors, Lane C new leaf, Lane D reshape and phantom row |
-| `.opencode/skills/cli-external-orchestration/feature-catalog/**` | Modify | Lane B roster, Lane D parity |
+| `.opencode/skills/system-cli-orchestration/feature-catalog/**` | Modify | Lane B roster, Lane D parity |
 | `.opencode/skills/mcp-tooling/feature-catalog/**` | Modify | Lane B safety claim, Lane D parity |
 | `.opencode/skills/sk-design/feature-catalog/**` | Modify | Lane B counts and owner, Lane C two new leaves |
 | `.opencode/skills/sk-git/feature-catalog/**` | Modify | Lane C new leaf, Lane D anchors and parity |

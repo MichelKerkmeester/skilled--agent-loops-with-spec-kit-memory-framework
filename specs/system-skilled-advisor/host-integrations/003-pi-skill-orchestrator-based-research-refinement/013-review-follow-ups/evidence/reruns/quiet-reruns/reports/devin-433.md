@@ -2,10 +2,10 @@
 
 STEP 0 — Advisor line captured from this prompt's context:
 
-`Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
+`Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
 
 Now reading the scenario file.The scenario drives the compiled hook three times against a sandbox socket/DB dir, then tears down without signals. `gtimeout` is absent, so per instructions I'll drop `gtimeout 20` from each hook call and note it under DEVIATIONS. First, a quick check that the compiled hook exists.The glob didn't match the dotfile path — checking directly:Hook exists. Running the full scenario block in one shell, verbatim except `gtimeout 20` removed from the three hook calls. The teardown loop waits ~25+ s for the sandbox daemon's 12 s idle exit, so I'm giving it a generous timeout.All three hook runs exited 0 with the expected first lines. The teardown loop is still waiting for the sandbox daemon's idle exit — waiting for it to finish.Teardown printed both expected lines. Quick check that no sandbox folder remains:RESULT: PASS | scenario=433 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

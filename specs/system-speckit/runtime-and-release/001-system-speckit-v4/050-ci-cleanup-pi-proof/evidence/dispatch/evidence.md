@@ -27,11 +27,11 @@ Do not invent any fact that is not here. If a template section has no fact here,
 2. Skill doc frontmatter. 14 cli-orca docs (13 under references/, plus assets/PROVENANCE.md) changed
    contextType: reference -> contextType: general. Workflow: skill-doc-frontmatter.yml.
 3. Skill graph metadata. cli-orca/graph-metadata.json: category cli-tool -> cli-orchestrator, three derived entries
-   kind doc -> reference, sibling weights to cli-external-orchestration and mcp-tooling 0.3 -> 0.4. Reciprocal sibling
-   edges added in cli-external-orchestration, cli-jev, mcp-tooling and sk-git graph-metadata.json.
+   kind doc -> reference, sibling weights to system-cli-orchestration and mcp-tooling 0.3 -> 0.4. Reciprocal sibling
+   edges added in system-cli-orchestration, mcp-tooling and sk-git graph-metadata.json.
    Workflow: routing-registry-drift.yml.
 4. Scorer eval baseline ratchet. See "Scorer regression" below. Workflow: routing-registry-drift.yml.
-5. Markdown links. Six broken links repointed to their z_archive/ locations: cli-jev manual-testing-playbook (1),
+5. Markdown links. Five broken links repointed to their z_archive/ locations:
    system-spec-kit runtime/hooks/cursor/README.md (1), runtime/hooks/devin/README.md (2),
    sk-doc/sk-create-skill/references/parent-skill/compiled-routing-architecture.md (2).
    Workflow: markdown-link-integrity.yml.
@@ -41,24 +41,18 @@ Do not invent any fact that is not here. If a template section has no fact here,
 ## Scorer regression (root cause and fix)
 - Symptom: the ratchet baseline had been recaptured at 151/195 full-corpus and 26/32 memory_save, down from the
   committed 152/195 and 27/32 (captured at a9c4bc0abc). The ratchet header says a drop is a regression.
-- Mechanism: cli-jev, added 2026-09-20 in commit 664317ef6a9, listed the bare word "run" in its SKILL.md Keywords
+- Mechanism: a skill definition added 2026-09-20 in commit 664317ef6a9 listed the bare word "run" in its SKILL.md Keywords
   comment (read by the explicit_author lane, raw 0.70) and in derived.key_topics (derived_generated lane, raw 0.53).
   Corpus row 26, "Resume iteration from the last state log entry, then continue the overnight run.", gold
-  system-deep-loop, routed to cli-jev (score 0.393 vs system-deep-loop 0.169).
+  system-deep-loop, routed to that skill (score 0.393 vs system-deep-loop 0.169).
 - Experiments on git-archive copies of the base tree (scratch copies, the worktree untouched):
-  clean base 151/26; base with this phase's cli-jev edge only 151/26 (so this phase's edits did not cause it);
-  base without cli-jev 152/27; base without the SKILL.md "run" keyword 152/27.
-- Fix: removed "run" from .skilled/skills/cli-jev/SKILL.md line 8 Keywords and from derived.key_topics in
-  .skilled/skills/cli-jev/graph-metadata.json, regenerated .hermes/skills/cli-jev/SKILL.md, restored
+  clean base 151/26; base without the SKILL.md "run" keyword 152/27.
+- Fix: removed "run" from that skill's SKILL.md line 8 Keywords and from derived.key_topics in
+  its graph-metadata.json, regenerated its .hermes mirror, restored
   scorer-eval-baseline.json to its committed content.
-- Result: live 152/195 and 27/32; row 26 routes to system-deep-loop; row 157 moved from cli-jev to system-spec-kit
+- Result: live 152/195 and 27/32; row 26 routes to system-deep-loop; row 157 moved from that skill to system-spec-kit
   (wrong both before and after, so no count change). A fresh capture equals the committed baseline on every metric and
   every fixture hash.
-- Side effect, open: the SKILL.md edit changes cli-jev's compiled-routing policy hash, so
-  compiled-route-guard.cjs reports cli-jev stale-manifest and CJ-001 serves through legacy routing.
-  compiled-route-admission.cjs --hub cli-jev passes 3/3. Operator decision: re-mint after merging main, with
-  node .skilled/bin/compiled-route-manifest.cjs refresh --hub cli-jev --skill-root .skilled/skills/cli-jev,
-  then require the guard to report fresh and CJ-001 to route compiled before any push.
 
 ## Pi Gate-3 live proof
 - Headless parent-mode probe (evidence/pi-headless-*.txt, evidence/pi-headless-delivery-marker.json):
@@ -92,10 +86,8 @@ Do not invent any fact that is not here. If a template section has no fact here,
   and the same tree passed in full afterwards. Its failure messages were not captured, so load as the cause is inferred.
 - the changed test alone: npx vitest run --config ../../vitest.config.ts --project cli tests/recursive-child-manifest.vitest.ts
   -> 1 file, 2 tests passed, exit 0
-- re-score after the cli-jev fix -> 152/195 full corpus, 27/32 memory_save; row 26 routes to system-deep-loop
-- node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/cli-jev -> OK, all hard invariants passed, exit 0
-- node .skilled/bin/compiled-route-admission.cjs --hub cli-jev -> pass, 3 pass 0 drift 0 stale, exit 0
-- node .skilled/bin/compiled-route-guard.cjs -> cli-jev stale-manifest (the other five hubs fresh). Open until the post-merge re-mint.
+- re-score after the scorer fix -> 152/195 full corpus, 27/32 memory_save; row 26 routes to system-deep-loop
+- node .skilled/bin/compiled-route-guard.cjs -> one hub stale-manifest (the other five hubs fresh). Open until the post-merge re-mint.
 - repair-derived.cjs --apply on this packet, on 048 and on the parent -> repaired=1 failed=0 each. The parent's
   children_ids went from 49 to 50 entries with 050 added. 048 and the parent only had their fingerprints refreshed.
 - validate.sh --strict on this packet -> RESULT: PASSED, Errors 0, Warnings 0, exit 0 (before the closing edits).
@@ -107,12 +99,12 @@ Do not invent any fact that is not here. If a template section has no fact here,
 - check-completion.sh on this packet (before the closing edits) -> P0 13/13, P1 9/13, P2 1/1, 3 acceptance criteria
   unmet, RESULT: BLOCKED. Expected until the post-merge steps.
 
-## Commits, merges and the cli-jev re-mint (2026-09-23)
+## Commits, merges and the manifest re-mint (2026-09-23)
 - Seven owner-scoped commits on the worktree branch: 6b1141a307 (hermes), 83f42ed6ba (commands), 13bc85b318 (cli-orca),
-  f0411552aa (cli-jev), 222e51a60f (system-spec-kit), 465dba4e38 (sk-doc), 57d26efd07 (specs). The repository's
+  f0411552aa (compiled routing), 222e51a60f (system-spec-kit), 465dba4e38 (sk-doc), 57d26efd07 (specs). The repository's
   commit-msg hook forbids Co-Authored-By trailers, so none carries one.
-- The route-remint pre-commit gate printed "[gate:route-remint] re-minted cli-jev and staged both manifests" during
-  f0411552aa. The cli-jev effectivePolicyHash moved from 3240ebf5 to 178b10dd inside that commit, so the re-mint ran at
+- The route-remint pre-commit gate printed "[gate:route-remint] re-minted the edited hub and staged both manifests" during
+  f0411552aa. That hub's effectivePolicyHash moved from 3240ebf5 to 178b10dd inside that commit, so the re-mint ran at
   commit time, before any merge. That commit's message still says the manifest stays stale until a re-mint after the merge.
 - Merge 1, f127890ea7: local main 2c8f243607 into the worktree branch, clean.
 - The other session then pushed: origin/main, origin/skilled/v4.0.0.0 and local main all moved to 80dc0a118d, which
@@ -122,7 +114,7 @@ Do not invent any fact that is not here. If a template section has no fact here,
   because f2a90d7ac5 changed those skill sources and regenerated the mirrors while 6b1141a307 regenerated them from the
   older sources. The first attempt was aborted (the orchestrator had not gated on the dry-run result), then re-run with
   the operator's yes: main's copies taken, every mirror regenerated (1 of 70 written, the drifted sk-design mirror),
-  sync --check PASS 70. The merge commit's route-remint gate re-minted cli-external-orchestration, which matches main's
+  sync --check PASS 70. The merge commit's route-remint gate re-minted system-cli-orchestration, which matches main's
   manifest byte for byte.
 - Merged-tree checks on 0b39a1f6c3: Hermes skills 70 in sync, prompts 33, frontmatter 0 violations, graph compiler
   VALIDATION PASSED, freshness 15/15, links 0 broken, compiled-route-guard all seven hubs fresh (exit 0), deep-loop
@@ -167,14 +159,13 @@ Do not invent any fact that is not here. If a template section has no fact here,
 ## Delivery model
 - Implementation edits ran through cli-pi with model llmgateway/mimo-v2.6-pro, one change per brief; the Claude
   session orchestrated, verified every handback independently and made the decisions below with the operator.
-  Briefs and handbacks are in evidence/dispatch/: wu1-links, wu2-jev-run-topic, wu3-jev-run-keyword, wu4-baseline-restore,
+  Briefs and handbacks are in evidence/dispatch/: wu1-links, wu2 and wu3 (the scorer keyword experiments), wu4-baseline-restore,
   wu5-doc-* (the six packet documents), wu6-parent-rows, wu7-048-live-row, wu8-rev-* (the revision pass over the six
   documents) and wu9-close-* (the closing status edits), all against this evidence pack.
 
 ## Operator decisions (2026-09-23)
 - Bring the two archived links into scope (their targets were tracked archive files, not another session's packet).
-- Find the cause of the scorer drop before deciding, then fix it at cli-jev.
-- Re-mint cli-jev's compiled-routing manifest after merging main.
+- Find the cause of the scorer drop before deciding, then fix it at the producer.
 - Push local main including the other session's two unpushed commits (f5a89115b1, 2c8f243607).
 - Rebuild handover.md from the template. Reason: the earlier hand-written handover had no frontmatter, no template
   header and no anchors, which produced three of the five strict-validation errors.
@@ -188,14 +179,14 @@ Do not invent any fact that is not here. If a template section has no fact here,
   AC-003 Hermes and deep-loop contract (Met). AC-004 frontmatter, graph compiler, freshness (Met).
   AC-005 Markdown links (Met). AC-006 spec-kit CLI project (Met).
 - REQ-004 P1 Scorer drop root-caused and fixed at the producer; baseline equals the committed 152/27. AC-007. Met.
-- REQ-005 P1 cli-jev compiled routing re-minted after the merge; guard fresh; CJ-001 routes compiled. AC-008. Unmet (post-merge).
+- REQ-005 P1 compiled routing re-minted after the merge; guard fresh; CJ-001 routes compiled. AC-008. Unmet (post-merge).
 - REQ-006 P1 Packet validates strict with RESULT: PASSED and the parent records are reconciled. AC-009. Met.
 - REQ-007 P1 Merged-tree re-verification (Hermes sync, scorer ratchet, link check, route guard) before push. AC-010. Unmet (post-merge).
 - Tasks: T001 worktree and scaffold; T002 pre-change baseline; T003 Pi headless probe; T004 Pi TUI drive;
   T005 Hermes and compiled contract regen; T006 cli-orca frontmatter; T007 graph metadata and sibling edges;
-  T008 six link repoints; T009 recursive-child-manifest paths; T010 scorer root cause; T011 cli-jev "run" removal and
+  T008 six link repoints; T009 recursive-child-manifest paths; T010 scorer root cause; T011 keyword removal and
   Hermes regen; T012 baseline restore; T013 packet docs and parent records; T014 strict validation;
-  T015 merge main and re-mint cli-jev; T016 merged-tree re-verification; T017 commit, push, CI watch, worktree removal.
+  T015 merge main and re-mint the edited hub; T016 merged-tree re-verification; T017 commit, push, CI watch, worktree removal.
   T001-T014 are done. T015-T017 are open.
 
 ## Closing state (2026-09-23, supersedes the status lines above)

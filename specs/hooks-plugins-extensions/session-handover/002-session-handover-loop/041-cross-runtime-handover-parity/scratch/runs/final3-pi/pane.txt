@@ -12,7 +12,6 @@
   AGENTS.md
 
 [Skills]
-  btw, cli-classifier, cli-external-orchestration, cli-orca, mcp-code-mode, mcp-tooling, sk-code, sk-design, sk-doc, sk-git, sk-prompt, system-deep-loop, system-skill-advisor, system-skilled-doctor,
 system-spec-kit
 
 [Prompts]
@@ -27,7 +26,6 @@ system-spec-kit
 
 [Extensions]
   .pi/extensions/pi-cache-optimizer, .pi/extensions/pi-fast-mode-w-subagent-support/src, @juicesharp/rpiv-ask-user-question, @juicesharp/rpiv-todo, agent/extensions/pi-cache-optimizer,
-agent/extensions/pi-fast-mode-w-subagent-support/src, ask-surface-guard.ts, classifier-injection-screen.ts, completion-evidence.ts, dbachelder/pi-btw:btw.ts, decision-capture.ts, dispatch-audit.ts,
 dispatch-preflight-lint.ts, env-secret-guard.ts, git-message-gate.ts, git-preflight-advisory.ts, goal-context.ts, janvitos/pi-plan-build, mcp-route-guard.ts, orca-agent-status.ts, orca-prefill.ts,
 orca-titlebar-spinner.ts, overlay-guard.ts, pi-blackhole:dist, pi-claude-code-ui, pi-claude-code-ui:spinner.ts, pi-statusline:src, pi-web-access:dist, post-edit-quality.ts, prompt-advisor.ts,
 session-compact-context.ts, session-relaunch.ts, session-start-advisories.ts, session-start-context.ts, session-stop-context.ts, spec-gate-classify.ts, spec-gate-enforce.ts, task-dispatch-guard.ts

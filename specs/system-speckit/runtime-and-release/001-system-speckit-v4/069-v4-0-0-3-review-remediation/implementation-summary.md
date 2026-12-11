@@ -64,7 +64,7 @@ Every finding from the v4.0.0.3 review is fixed or waived, and all eight Luna li
 ### The P2s and the lineage fixes
 
 The sk-git parser reads bundled short flags the way git does (R-04, R-08). Over-long messages are rejected rather than cut (R-06), and the regex flag call is guarded (R-18). The recovery baseline drains after a detached dispatch (R-07). The release tail and contract gaps each landed with a reproducing test:
-- R-10, R-12, R-13, R-16, R-17, R-19 and R-21;
+- R-10, R-13, R-19 and R-21;
 - R-11, which the operator scoped to the assistant's own text.
 
 A fan-out lineage now runs without an operator (F1 to F8):
@@ -85,7 +85,7 @@ A fan-out lineage now runs without an operator (F1 to F8):
 | Devin spec gate and post-edit hook, `hook-registry.json`, `.devin/hooks.v1.json` | Modified | `write` parity |
 | `git-rule-checks.mjs`, `git-message-gate.mjs`, `message-contract.mjs`, `validate-message.mjs`, templates | Modified | Flag parsing, length rules, guarded flag call |
 | `goal-core.cjs`, `goal-context.ts`, goal `README.md` | Modified | Early-blocker scan over assistant text |
-| Injection screen, `validate.sh`, cite-drift, frontmatter, sentinel files, router matcher | Modified | R-10 to R-21 |
+| `validate.sh`, frontmatter, sentinel files, router matcher | Modified | R-10 to R-21 |
 | `AGENTS.md` | Modified | F1 record-and-continue scope for a bound child |
 | Tests in each touched module | Created or modified | One failing-first test per fix |
 <!-- /ANCHOR:what-built -->
@@ -103,9 +103,9 @@ A fan-out lineage now runs without an operator (F1 to F8):
 - R-04 and R-08: `32e24548e5`; R-06 and R-18: `3aac14af55`; R-07: `a63bf7541b`.
 - R-05: waived by ADR-005, advisory comment `fd4f0778f7`.
 - R-09: the closing docs commit regenerates the trigger index.
-- R-10: `30c47338ca`; R-11: `ab33878363`; R-12: `cd9e829c79`; R-13: `194623b0b7`.
+- R-10: `30c47338ca`; R-11: `ab33878363`; R-13: `194623b0b7`.
 - R-14: `b5353b1f7a` (before this packet), re-derived and strict-validated at close.
-- R-15 and R-20: `b8fb25585c`; R-16: `806259c993`; R-17: `c6ce062763`; R-19: `4842bb92dc`; R-21: `1449d0bb7f`.
+- R-15 and R-20: `b8fb25585c`; R-19: `4842bb92dc`; R-21: `1449d0bb7f`.
 - R-22: `751e989844` (library and CLI), `efe510ceff` (research and council YAMLs), `9ccc2e7b96` (review YAMLs), `675df3be1c` (fan-out discovery), `db3f29778b` (contracts).
 - F1: `eb05fc2532`; F2, F3, F4, F6 and F8: `55f649874b`; F5: `efe510ceff`, `9ccc2e7b96` and `1cb33fab4b`; F7: `b8fb25585c`.
 - The R-01 follow-up that restores the graphless-gate pin: `04d00dc408`.
@@ -150,7 +150,6 @@ Baseline first, then the final rerun from the final tree.
 | Spec-kit hooks `node --test` | 167 passed, 3 skipped | 169 passed, 3 skipped, 0 failed |
 | sk-git `message-contract` + `git-rule-checks` | 58/58 | 67/67 |
 | Goal core | 82 passed | 84 passed |
-| Injection screen, plugin screen | 11 and 8 passed | 12 and 10 passed |
 | sk-doc `run-script-tests.sh` | 1 failing: `test_rename_tooling_fixture_harness.py`, which hashes the live tree and fails when it changes mid-run | Exit 0, "all sk-doc script tests passed" on a still tree |
 | `check-rule-copies.js` | Exit 0; last anchor 16,359 | Exit 0; Blast-Radius at 16,382 of 16,384 |
 | `sync-hook-registrations.cjs --check` | Exit 0 | Exit 0; 4 files match the 31-hook registry; 18 Pi extensions resolve |

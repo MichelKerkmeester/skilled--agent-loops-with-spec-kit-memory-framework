@@ -1,4 +1,4 @@
-P1 LOSS cli-external-orchestration 0.95
+P1 LOSS system-cli-orchestration 0.95
 P2 WIN sk-code 0.8501
 P3 WIN sk-code 0.82
 P4 LOSS system-deep-loop 0.93
@@ -18,6 +18,6 @@ P17 WIN sk-code 0.9409
 N1 FALSE-POSITIVE sk-code 0.9333
 N2 OK none 0
 N3 OK system-deep-loop 0.95
-N4 OK cli-external-orchestration 0.95
+N4 OK system-cli-orchestration 0.95
 N5 FALSE-POSITIVE sk-code 0.8609
 positives 13/17 negatives-false-positive 2/5

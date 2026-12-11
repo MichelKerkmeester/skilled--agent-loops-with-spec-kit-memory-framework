@@ -26,7 +26,7 @@ contextType: "general"
 
 **Task Format**: `T### [P?] Description (file path). Verify: <command> prints <expected output>`
 
-Shell variables used below. `R` is `.skilled/skills/system-deep-loop/runtime`. `A` is `.skilled/skills/system-skill-advisor/runtime`. `K` is `.skilled/skills/system-spec-kit/runtime/cli`. `O` is `.skilled/skills/cli-external-orchestration/cli-opencode`. `H` is this folder. Run every command from the repository root.
+Shell variables used below. `R` is `.skilled/skills/system-deep-loop/runtime`. `A` is `.skilled/skills/system-skill-advisor/runtime`. `K` is `.skilled/skills/system-spec-kit/runtime/cli`. `O` is `.skilled/skills/system-cli-orchestration/cli-opencode`. `H` is this folder. Run every command from the repository root.
 <!-- /ANCHOR:notation -->
 
 ---

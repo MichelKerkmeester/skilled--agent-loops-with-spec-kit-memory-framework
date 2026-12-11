@@ -72,7 +72,7 @@ Every authored commit carries a prose body that says why, and the `commit-msg` h
 | `.skilled/skills/sk-git/feature-catalog/`, `manual-testing-playbook/` | Modify | Catalog page, GIT-004 and GIT-044 |
 | `.skilled/commands/deep/assets/*.yaml`, `.skilled/skills/system-deep-loop/deep-research/references/protocol/loop-protocol.md` | Modify | Checkpoint commits pass a body |
 | `.skilled/scripts/install-git-hooks.sh`, `.skilled/hooks/git/README.md` | Modify | Test commit and example pass a body |
-| `.skilled/skills/system-spec-kit/runtime/cli/references/spec-root-alias-retirement-runbook.md`, `.skilled/skills/cli-external-orchestration/cli-opencode/references/destructive-scope-violations.md` | Modify | Runbook commands pass a body |
+| `.skilled/skills/system-spec-kit/runtime/cli/references/spec-root-alias-retirement-runbook.md`, `.skilled/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md` | Modify | Runbook commands pass a body |
 | `AI Systems/z — Claude Project Sync Loop/prove_review_expiry.py` | Modify | Fixture commit passes a body (AI Systems repo) |
 <!-- /ANCHOR:scope -->
 

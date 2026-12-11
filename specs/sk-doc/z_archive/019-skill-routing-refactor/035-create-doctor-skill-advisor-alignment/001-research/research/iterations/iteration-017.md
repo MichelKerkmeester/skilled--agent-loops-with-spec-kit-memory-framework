@@ -33,7 +33,7 @@ That is a schema-boundary check, not a graph-validation omission. The parent des
 
 ### 3. P2 — Current hub data shows no graph-shaped top-level vocabulary in descriptions
 
-The read-only fleet scan found seven hub descriptions: `cli-external-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`, `sk-prompt`, and `system-deep-loop`. Every file uses the descriptive top-level shape (`name`, `description`, `version`, `importance_tier`, `keywords`, `lastUpdated`); none contains the graph metadata keys `schema_version`, `skill_id`, `family`, `category`, `edges`, `domains`, `intent_signals`, or `derived`.
+The read-only fleet scan found seven hub descriptions: `system-cli-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`, `sk-prompt`, and `system-deep-loop`. Every file uses the descriptive top-level shape (`name`, `description`, `version`, `importance_tier`, `keywords`, `lastUpdated`); none contains the graph metadata keys `schema_version`, `skill_id`, `family`, `category`, `edges`, `domains`, `intent_signals`, or `derived`.
 
 The live `sk-doc` pair illustrates the intended split: `description.json` contains the hub paragraph and keywords, while `graph-metadata.json` contains schema version, identity, edges, domains, intent signals, and derived advisor metadata. [SOURCE: `.opencode/skills/sk-doc/description.json:1-35`; `.opencode/skills/sk-doc/graph-metadata.json:1-70`]
 

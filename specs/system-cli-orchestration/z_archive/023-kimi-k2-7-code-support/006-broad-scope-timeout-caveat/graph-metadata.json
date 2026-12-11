@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/023-kimi-k2-7-code-support/006-broad-scope-timeout-caveat",
+  "spec_folder": "system-cli-orchestration/z_archive/023-kimi-k2-7-code-support/006-broad-scope-timeout-caveat",
+  "parent_id": "system-cli-orchestration/z_archive/023-kimi-k2-7-code-support",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "kimi k2.7 timeout caveat",
+      "kimi over-exploration broad scope",
+      "kimi k2.7 dispatch timeout mitigation",
+      "kimi k2.7 timeout caveat plan",
+      "broad scope over-exploration mitigation",
+      "phase 006 plan",
+      "kimi k2.7 timeout caveat tasks",
+      "phase 006 tasks",
+      "over-exploration mitigation tasks",
+      "kimi k2.7 timeout caveat status",
+      "over-exploration mitigation done",
+      "kimi k2.6 refs repaired"
+    ],
+    "key_topics": [
+      "kimi",
+      "timeout",
+      "caveat",
+      "over-exploration",
+      "broad",
+      "scope",
+      "dispatch",
+      "mitigation",
+      "plan",
+      "phase",
+      "tasks",
+      "status"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Document Kimi",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The Kimi",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Record",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Additive",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Document",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow Finding",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 2: Implementation",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 3: Verification",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Documented Kimi",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The Kimi K2.7 Code docs note `--variant high` is \"accepted-unverified\" but do NOT capture a real operational failure mode: on a broad / large-repo dispatch at `--variant high`, `kimi-for-coding/k2p7` over-explores (many sequential file reads) and exceeds a 600s timeout WITHOUT emitting — and because opencode flushes only the final assistant message to stdout, the killed run yields 0 bytes (looks like a hang though the model was working)",
+    "created_at": "2026-06-17T11:00:00Z",
+    "last_save_at": "2026-12-11T15:09:10.780Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:fc89bc48a44b4be2cb0b111cf31d7b89b6fcf8bc08824868b78646050fc5044d",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5b772dfdb238e903894f6efcf2c97cd371c1a2bbc8d295bb33df9b7489c4b068",
+      "plan.md": "bf6d9e3378665058c9644906b9bde2dd5f044d8731106ea3eb2738ed4121f4b3",
+      "tasks.md": "cfe5cb35b2f89b2cf03852b40283a0d3e5de60cbb9201744aa72e9fea8f4e7c4",
+      "implementation-summary.md": "2834ac8592fded890c98db83505168cdffd25df166f3c1dab42b546f54affc9f"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

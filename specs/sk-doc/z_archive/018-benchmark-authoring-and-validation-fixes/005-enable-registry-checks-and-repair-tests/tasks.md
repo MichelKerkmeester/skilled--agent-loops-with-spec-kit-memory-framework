@@ -53,7 +53,7 @@ _memory:
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [x] T004 Repair the 6 relocated cli-* test references to `cli-external-orchestration/…` in `skill-benchmark.vitest.ts` (deep-improvement)
+- [x] T004 Repair the 6 relocated cli-* test references to `system-cli-orchestration/…` in `skill-benchmark.vitest.ts` (deep-improvement)
 - [x] T005 Align the `/design:*` wrapper-choreography check to the thin-router architecture in `score-skill-benchmark.cjs`; no routing assertion weakened (deep-improvement)
 <!-- /ANCHOR:phase-2 -->
 

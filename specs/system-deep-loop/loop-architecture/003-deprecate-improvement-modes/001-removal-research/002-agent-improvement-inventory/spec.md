@@ -77,7 +77,7 @@ Produce a complete, path-cited inventory of everything that must change, be dele
 - Hub wiring: `mode-registry.json`, `hub-router.json`, `ROUTER.md`, `SKILL.md`, `graph-metadata.json`, `leaf-manifest.json`, `leaf-scopes.json`, `command-metadata.json`, compiled contracts
 - Advisor wiring: the `deep-improvement` legacy id, its alias group, the alias-fold and default-mode projection, scorer entries, the routing-registry drift guard and skill-graph entries
 - Runtime mirrors under `.claude`, `.opencode`, `.codex`, `.cursor`, `.pi`, `.devin` and `.hermes`, plus hooks, task-dispatch, git hooks, `bin/` and env examples
-- Cross-skill mentions in `sk-doc`, `cli-external-orchestration`, `system-spec-kit`, `sk-prompt`, `sk-code`, `sk-design`, `cli-classifier` and `mcp-tooling`
+- Cross-skill mentions in `sk-doc`, `system-cli-orchestration`, `system-spec-kit`, `sk-prompt`, `sk-code`, `sk-design` and `mcp-tooling`
 - READMEs, changelogs, `CROSS-CLI.md`, agent and command index files and the root `README.md`
 - Whether anything outside this repository consumes the mode or the agent, and where that is recorded
 

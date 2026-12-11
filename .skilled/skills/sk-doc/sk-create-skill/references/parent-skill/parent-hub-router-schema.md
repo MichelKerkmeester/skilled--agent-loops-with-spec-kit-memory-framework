@@ -9,7 +9,7 @@ trigger_phrases:
   - "vocabulary class ownership"
 importance_tier: important
 contextType: implementation
-version: 1.2.10.0
+version: 1.2.11.0
 ---
 
 # Parent Hub Router Schema
@@ -236,7 +236,7 @@ On a **keyword-routed hub** (one with a `routerPolicy.defaultMode`), `hub-identi
 
 A **detection-routed hub** (`defaultMode: null`, mode resolved from surface/stack markers rather than keyword scoring — e.g. sk-code) is the exception: detection selects the mode, so a shared identity class across modes does not drive selection. Such a hub is scored with subset resource semantics, not exact-set intent equality, so it is not subject to the over-emission failure above.
 
-A **defer-routed hub** (`defaultMode: null`, keyword-scored — NOT detection-based) is the third pattern, for a hub whose modes are materially distinct with no dominant common case, so no child is a safe zero-signal lean. A request that scores no mode **defers** rather than guessing. Keep any catch-all class (`hub-identity`) as **discovery-only** — defined but referenced by no mode's `classes`, so it never drives selection — and point `defaultResource` at the routing helper (root `ROUTER.md` + `mode-registry.json`, the mode-map) so the deferred request is pointed at *how to choose*, never at a guessed child. This is the shape of `system-deep-loop`, `mcp-tooling`, and `cli-external-orchestration`. Choosing a named default over defer-routed is an evidence-bearing decision, never the scaffold default.
+A **defer-routed hub** (`defaultMode: null`, keyword-scored — NOT detection-based) is the third pattern, for a hub whose modes are materially distinct with no dominant common case, so no child is a safe zero-signal lean. A request that scores no mode **defers** rather than guessing. Keep any catch-all class (`hub-identity`) as **discovery-only** — defined but referenced by no mode's `classes`, so it never drives selection — and point `defaultResource` at the routing helper (root `ROUTER.md` + `mode-registry.json`, the mode-map) so the deferred request is pointed at *how to choose*, never at a guessed child. This is the shape of `system-deep-loop`, `mcp-tooling`, and `system-cli-orchestration`. Choosing a named default over defer-routed is an evidence-bearing decision, never the scaffold default.
 
 ---
 

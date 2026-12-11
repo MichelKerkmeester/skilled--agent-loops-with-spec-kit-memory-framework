@@ -102,7 +102,7 @@ NODE
 | .skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fixtures/adapter-fixture.ts | Modify | Pass the opt-in from the shared one-executor adapter fixture. |
 | .skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fanout.vitest.ts | Modify | Pass the opt-in to existing one-lineage research/review stress cases. |
 | .skilled/skills/system-deep-loop/runtime/tests/unit/lineage-timestamp-window.vitest.ts | Modify | Pass the opt-in to the one-lineage review fixture. |
-| .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md | Modify | Add the opt-in to the intentional one-lineage direct runner procedure. |
+| .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md | Modify | Add the opt-in to the intentional one-lineage direct runner procedure. |
 <!-- /ANCHOR:scope -->
 
 ---

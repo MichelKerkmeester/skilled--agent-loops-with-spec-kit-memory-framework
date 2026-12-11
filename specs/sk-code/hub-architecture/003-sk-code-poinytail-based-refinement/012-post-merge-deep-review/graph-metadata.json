@@ -54,7 +54,6 @@
       "implementation-summary.md",
       "review/review-report.md",
       "review/deep-review-state.jsonl",
-      ".skilled/repo-rules/prevent-overengineering.md",
       "001-hook-stdin-deadlines/goal.md",
       "002-webflow-runtime-and-references/goal.md",
       "003-drift-guard-warning-count/goal.md",
@@ -106,12 +105,6 @@
         "name": "deep-review-state.jsonl",
         "kind": "file",
         "path": "review/deep-review-state.jsonl",
-        "source": "derived"
-      },
-      {
-        "name": "prevent-overengineering.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/prevent-overengineering.md",
         "source": "derived"
       },
       {
@@ -209,11 +202,17 @@
         "kind": "key_phrase",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The 092 epic shipped 37 commits, then a merge brought in 45 upstream commits and resolved eight conflicts by hand",
     "created_at": "2026-10-10T18:38:32Z",
-    "last_save_at": "2026-11-10T05:20:26.210Z",
+    "last_save_at": "2026-12-11T10:18:40.905Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -223,10 +222,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:631bd18b08647ded11c7995aeb7eb297a320f50b05a19c7d88a71ab1adfd2a47",
+    "source_fingerprint": "sha256:72d8d4fc16f74bdf1af4bf90ce449a4569452588d690664374bc1c066614e22a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b6a21624df9da939c127b60e5f9a857c49fa706efd31d87ddc3a203860ea6b5a",
+      "spec.md": "6fe3c7acce0a76461f492ac634b57154878fc59e096abf1855675d201e3bfac7",
       "plan.md": "5fe6822c4268e57bb51994379b07540ed57fe5f3707431a49a9093a26ef472cd",
       "tasks.md": "cbfc607a4026f7ecf29527a81521a87be944f70c5ddf466786babe51872bc539",
       "implementation-summary.md": "b8819a61aadb2704d70459d8d3792431351b1ec2f04fb1540498339c1038d832"

@@ -1,5 +1,4 @@
-OK    cli-classifier               declared= 40 signals= 44 missing=  0 orphans=  0
-OK    cli-external-orchestration   declared=107 signals=114 missing=  0 orphans=  0
+OK    system-cli-orchestration   declared=107 signals=114 missing=  0 orphans=  0
 OK    cli-orca                     declared=  9 signals= 17 missing=  0 orphans=  0
 OK    mcp-browser-use              declared= 50 signals= 75 missing=  0 orphans=  0
 OK    mcp-code-mode                declared=  9 signals= 15 missing=  0 orphans=  0

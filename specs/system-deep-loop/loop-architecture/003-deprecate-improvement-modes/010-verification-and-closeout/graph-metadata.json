@@ -193,7 +193,7 @@
     ],
     "causal_summary": "A removal this wide can pass each phase's gate and still leave a stale generated copy or a broken route that only a whole-repo check sees",
     "created_at": "2026-10-10T18:23:55Z",
-    "last_save_at": "2026-11-10T05:41:04.394Z",
+    "last_save_at": "2026-12-11T15:09:17.309Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -203,13 +203,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4434aaabf555d901babb3349326a81336e470cc05274e28497aae5944f76abc5",
+    "source_fingerprint": "sha256:e2e6c1e5ad0845c5e6fc9f9b2d62ccfd4f6a9aafa13a28a0639cf9b2663cf3c2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "eaeae60687f9810550cb8a60dc2aff2525ec01ba12f322088ba52694e2a24368",
       "plan.md": "ac6ac3fa87bf5167f8e0a6f97548eb1884b581d9693a5628abe4e5d2f4ca44a2",
       "tasks.md": "b067d3da93a7880982360892b26fd8192dd69de1ba9fa06efb0321a89dd4ceb6",
-      "implementation-summary.md": "d652eed9e14ddb367cc9fb65d7a62f44d1c6cc6b1ef2dac5855fe22bc66bc7c3"
+      "implementation-summary.md": "70e931b21767cc31030be8305fd2a52d356f0ecbb5483358fdcb21cf55f6742a"
     },
     "last_active_at": null
   }

@@ -23,7 +23,7 @@ _memory:
       - ".opencode/skills/system-skill-advisor/mcp-server/tests/parity/python-ts-parity.vitest.ts"
       - ".opencode/skills/system-skill-advisor/mcp-server/scripts/skill_advisor.py"
       - ".opencode/skills/system-spec-kit/SKILL.md"
-      - ".opencode/skills/cli-external-orchestration/graph-metadata.json"
+      - ".opencode/skills/system-cli-orchestration/graph-metadata.json"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "2026-09-05-052-008-drift-after-closure"
@@ -212,7 +212,7 @@ beside them.
 
 The Gate A re-run differs from the 2026-09-04 recording in two of 388 rows.
 
-`spec kit runtime`, declared by `cli-external-orchestration` since the hub was renamed in
+`spec kit runtime`, declared by `system-cli-orchestration` since the hub was renamed in
 July, went from RESOLVED to WRONG_HUB: `system-spec-kit` now wins it at 0.93 against the CLI
 hub at 0.467. Between the two dates spec-kit's engine was moved under `runtime/` and its
 vocabulary curated, so the word is spec-kit's. The CLI hub's own boundary is dispatch to an

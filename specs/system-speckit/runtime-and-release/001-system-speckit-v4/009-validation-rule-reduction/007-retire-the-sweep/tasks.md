@@ -72,7 +72,7 @@ _memory:
 - [x] T-201 [P0] Resolution replayed on one commit. Evidence: resolves to the single child packet touched, not its parent.
 - [x] T-202 [P0] Resolution replayed on an eight-commit range. Evidence: 129 changed files under `specs/` resolve to 15 distinct packets, parents and children both.
 - [x] T-203 [P0] The gate passes on real work. Evidence: 15 of 15 of those packets validate clean, so the gate would not have blocked the last eight commits.
-- [x] T-204 [P0] Negative control. Evidence: run against `specs/cli-external-orchestration/029-cli-devin-revival`, a packet known to fail from the phase 6 sample, the gate blocks with `Errors: 1` and `RESULT: FAILED`.
+- [x] T-204 [P0] Negative control. Evidence: run against `specs/system-cli-orchestration/029-cli-devin-revival`, a packet known to fail from the phase 6 sample, the gate blocks with `Errors: 1` and `RESULT: FAILED`.
 - [x] T-205 [P1] The workflow is well formed. Evidence: YAML parses with the expected trigger, job and four steps; the embedded shell passes `bash -n`.
 - [x] T-206 [P1] Keeping the sweep script did not break it. Evidence: `strict-pass-freshness.vitest.ts` and `validation-gate-hardening.vitest.ts` both pass.
 

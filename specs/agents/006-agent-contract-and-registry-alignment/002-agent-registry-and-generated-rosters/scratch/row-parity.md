@@ -14,7 +14,7 @@ Taken at commit 0a72104ead. Forty-four cells: eleven agents by four rosters. `ab
 | 6 | Deep-loop iterative code-audit pass (`/deep:review` only — explicit deep-loop convergence request, not a one-shot review) | `@deep-review` | LEAF | `system-spec-kit`, `deep-review` | `"deep-review"` |
 | 7 | Implementation / testing | `@code` | LEAF | `sk-code` (stack-agnostic; sk-code performs detection at dispatch time); orchestrator dispatches `@review` separately for formal review | `"code"` |
 | 8 | Debugging when `failure_count >= 3` — workflow surfaces a prompted offer; user opts in via the runtime's delegation tool. Never auto-dispatched. | `@debug` | LEAF | Code analysis tools | `"debug"` |
-| 9 | External CLI execution — ONLY when the user names an executor; never auto-selected | `cli-<mode>` via the `cli-external-orchestration` hub | LEAF | `cli-external-orchestration` → the named `cli-X` packet | n/a (external process) |
+| 9 | External CLI execution — ONLY when the user names an executor; never auto-selected | `cli-<mode>` via the `system-cli-orchestration` hub | LEAF | `system-cli-orchestration` → the named `cli-X` packet | n/a (external process) |
 
 ## Leaf list (orchestrate.md, Agent Tier Classification)
 

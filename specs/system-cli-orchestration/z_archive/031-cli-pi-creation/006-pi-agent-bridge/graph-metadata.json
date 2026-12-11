@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/031-cli-pi-creation/006-pi-agent-bridge",
+  "spec_folder": "system-cli-orchestration/z_archive/031-cli-pi-creation/006-pi-agent-bridge",
+  "parent_id": "system-cli-orchestration/z_archive/031-cli-pi-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "pi agent bridge",
+      "pi-subagents translation",
+      "pi subagent schema mapping",
+      "pi agent bridge plan",
+      "pi-subagents field mapping",
+      "claude agents pi-subagents translation tiers",
+      "pi agent bridge tasks",
+      "pi-subagents translation tasks",
+      "pi agent bridge summary",
+      "pi-subagents translation implementation"
+    ],
+    "key_topics": [
+      "agent",
+      "bridge",
+      "pi-subagents",
+      "translation",
+      "subagent",
+      "schema",
+      "mapping",
+      "plan",
+      "field",
+      "claude",
+      "agents",
+      "tiers"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".pi/settings.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "settings.json",
+        "kind": "config",
+        "path": ".pi/settings.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview This",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Inventory",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Hard Constraint",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria This",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Hard Constraints",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "the MCP-dependency",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "This repo's 13 real `.claude/agents/.md` role files (confirmed via `find .claude/agents -name '.md' | wc -l` = 13, not the 14 files this phase's driving brief assumed, and not the 12 the directory's own `README.txt` inventories — `README.txt` predates `deep-alignment.md` and is stale) encode Claude Code-specific runtime conventions — hard-block dispatch gates, an \"ILLEGAL NESTING\" no-sub-dispatch rule, hook-injected advisor-context prose, and MCP tool wildcards (`mcpmkspecmemory`, `mcpmkcodeindex`) in the `tools:` frontmatter field — that have no native Pi equivalent",
+    "created_at": "2026-07-27T06:48:17.834Z",
+    "last_save_at": "2026-12-11T15:09:13.413Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:1cb2cae2c09bb13926af1956d8af7ec4929e84fd649424ae312884e5a0e8d06c",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "2e67c1280143408d2f6301c059aab23dbb2ea890d5b63d7395eb1686670154ae",
+      "plan.md": "02ea6f045a4a9997c51294bc1de589fccbd674e94ac00a563b6802e9452d07a9",
+      "tasks.md": "20b2088dabadb31640a57d1c9e80b3535909c3780ad58e1064ccd6cccd5094c6",
+      "implementation-summary.md": "f6336573661dbced5711ed97a5ab12123335bd8bb23dd3954d29431505bf13b7"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

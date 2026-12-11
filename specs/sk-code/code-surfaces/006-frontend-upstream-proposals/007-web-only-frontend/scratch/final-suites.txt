@@ -14,8 +14,7 @@ sk-doc compiled compiled-serving fresh
 sk-design compiled compiled-serving fresh
 mcp-tooling compiled compiled-serving fresh
 system-deep-loop compiled compiled-serving fresh
-cli-external-orchestration compiled compiled-serving fresh
-cli-classifier compiled compiled-serving fresh
+system-cli-orchestration compiled compiled-serving fresh
 ## sync check
 all 7 hubs resolve
 all 55 served copies match their authored files
@@ -53,8 +52,7 @@ sk-doc compiled-serving fresh
 sk-design compiled-serving fresh
 mcp-tooling compiled-serving fresh
 system-deep-loop compiled-serving fresh
-cli-external-orchestration compiled-serving fresh
-cli-classifier compiled-serving fresh
+system-cli-orchestration compiled-serving fresh
 all 55 served copies match their authored files
 Every hub passes the admission check.
 router-sync: 5/5 checks passed

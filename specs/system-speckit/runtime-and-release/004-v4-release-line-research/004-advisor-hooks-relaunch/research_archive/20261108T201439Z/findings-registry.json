@@ -568,7 +568,7 @@
     },
     {
       "id": "finding-2-13-v4-0-0-16-promises-the-named-workflow-stays-first-and-the-executor-sits-just-bel",
-      "text": "v4.0.0.16 promises the named workflow \"stays first and the executor sits just below it.\" P4 confirms the ordering: `system-deep-loop` is rank 1 at score 0.642453 while `cli-external-orchestration` is rank 2 at the higher score 0.737707. The lift and workflow-owner handling lives in [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:572], with the code hub capped so it cannot out-rank or tie the executor [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:592].",
+      "text": "v4.0.0.16 promises the named workflow \"stays first and the executor sits just below it.\" P4 confirms the ordering: `system-deep-loop` is rank 1 at score 0.642453 while `system-cli-orchestration` is rank 2 at the higher score 0.737707. The lift and workflow-owner handling lives in [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:572], with the code hub capped so it cannot out-rank or tie the executor [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:592].",
       "addedAtIteration": 2,
       "sources": []
     }

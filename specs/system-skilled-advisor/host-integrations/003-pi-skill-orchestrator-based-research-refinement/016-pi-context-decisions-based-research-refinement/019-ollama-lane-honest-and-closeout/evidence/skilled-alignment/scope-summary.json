@@ -364,21 +364,21 @@
       "truncated": false
     },
     {
-      "id": "spec:specs/cli-external-orchestration/runtime-lifecycle",
+      "id": "spec:specs/system-cli-orchestration/runtime-lifecycle",
       "kind": "spec",
-      "root": "specs/cli-external-orchestration/runtime-lifecycle",
+      "root": "specs/system-cli-orchestration/runtime-lifecycle",
       "files": 10,
       "sample": [
-        "specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/017-dsh-rc3-repin/decision-record.md",
-        "specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/017-dsh-rc3-repin/description.json",
-        "specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/017-dsh-rc3-repin/graph-metadata.json",
-        "specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/017-dsh-rc3-repin/implementation-summary.md",
-        "specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/decision-record.md",
-        "specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/description.json",
-        "specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/graph-metadata.json",
-        "specs/cli-external-orchestration/runtime-lifecycle/003-cli-hermes-deprecation/decision-record.md",
-        "specs/cli-external-orchestration/runtime-lifecycle/003-cli-hermes-deprecation/description.json",
-        "specs/cli-external-orchestration/runtime-lifecycle/003-cli-hermes-deprecation/graph-metadata.json"
+        "specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/017-dsh-rc3-repin/decision-record.md",
+        "specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/017-dsh-rc3-repin/description.json",
+        "specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/017-dsh-rc3-repin/graph-metadata.json",
+        "specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/017-dsh-rc3-repin/implementation-summary.md",
+        "specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/decision-record.md",
+        "specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/description.json",
+        "specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/graph-metadata.json",
+        "specs/system-cli-orchestration/runtime-lifecycle/003-cli-hermes-deprecation/decision-record.md",
+        "specs/system-cli-orchestration/runtime-lifecycle/003-cli-hermes-deprecation/description.json",
+        "specs/system-cli-orchestration/runtime-lifecycle/003-cli-hermes-deprecation/graph-metadata.json"
       ],
       "truncated": false
     },
@@ -445,15 +445,15 @@
       "truncated": false
     },
     {
-      "id": "spec:specs/cli-external-orchestration/model-rosters",
+      "id": "spec:specs/system-cli-orchestration/model-rosters",
       "kind": "spec",
-      "root": "specs/cli-external-orchestration/model-rosters",
+      "root": "specs/system-cli-orchestration/model-rosters",
       "files": 4,
       "sample": [
-        "specs/cli-external-orchestration/model-rosters/007-hy4-flash-free-opencode-roster/decision-record.md",
-        "specs/cli-external-orchestration/model-rosters/007-hy4-flash-free-opencode-roster/description.json",
-        "specs/cli-external-orchestration/model-rosters/007-hy4-flash-free-opencode-roster/graph-metadata.json",
-        "specs/cli-external-orchestration/model-rosters/007-hy4-flash-free-opencode-roster/implementation-summary.md"
+        "specs/system-cli-orchestration/model-rosters/007-hy4-flash-free-opencode-roster/decision-record.md",
+        "specs/system-cli-orchestration/model-rosters/007-hy4-flash-free-opencode-roster/description.json",
+        "specs/system-cli-orchestration/model-rosters/007-hy4-flash-free-opencode-roster/graph-metadata.json",
+        "specs/system-cli-orchestration/model-rosters/007-hy4-flash-free-opencode-roster/implementation-summary.md"
       ],
       "truncated": false
     },

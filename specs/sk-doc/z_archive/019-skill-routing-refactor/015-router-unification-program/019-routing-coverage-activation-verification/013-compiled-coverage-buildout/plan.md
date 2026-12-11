@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Compiled-Routing Coverage Build-Out & Genuine Default-On"
-description: "Phased plan: sk-code pilot build-out, replicate to cli-external-orchestration/mcp-tooling/sk-prompt, fix 2 over-detection bugs, re-mint and build sk-doc/system-deep-loop, stage the default-on flip, verify the fleet."
+description: "Phased plan: sk-code pilot build-out, replicate to system-cli-orchestration/mcp-tooling/sk-prompt, fix 2 over-detection bugs, re-mint and build sk-doc/system-deep-loop, stage the default-on flip, verify the fleet."
 trigger_phrases:
   - "compiled routing coverage plan"
   - "sk-code pilot build-out"
@@ -124,7 +124,7 @@ match | safe-defer | unsafe-misroute | stale
 |---------|--------------|--------|--------------|
 | sk-design `006-sk-design/lib/registry-compiler.cjs` (TV-003) | Compiles the interface/foundations detector that over-fires on the TV-003 scenario | Update: narrow the detector so it stops adding `foundations` when only `interface` should match | Route-gold parity: TV-003 compiled == legacy `[interface]` |
 | mcp-tooling compiler (MT-008) | Compiles the md-generator/mcp-refero detector that over-fires on MT-008 | Update: narrow the detector so it stops adding `md-generator` | Route-gold parity: MT-008 compiled == legacy `[mcp-refero]`, gold-pass |
-| sk-code / cli-external-orchestration / mcp-tooling / sk-prompt compilers + routers + fixtures | Thin coverage (3, 3, 1, 0 matches respectively) | Update: grow detectors + canary cases to legacy parity | Route-gold parity: hub reaches `compiled-serving` |
+| sk-code / system-cli-orchestration / mcp-tooling / sk-prompt compilers + routers + fixtures | Thin coverage (3, 3, 1, 0 matches respectively) | Update: grow detectors + canary cases to legacy parity | Route-gold parity: hub reaches `compiled-serving` |
 | `compiled-route-manifest.cjs` | Mint is create-if-absent only; no refresh verb | Update: add a safe refresh path for stale manifests | sk-doc/system-deep-loop manifest `{gen, hash}` matches `compileCanonicalParent(current inputs)` |
 
 Required inventories:
@@ -144,7 +144,7 @@ Required inventories:
 - [ ] Grow sk-code's detectors, router, and canary fixtures to legacy parity
 - [ ] Route-gold parity run: sk-code reaches `compiled-serving`
 
-### Phase 2: Replicate to cli-external-orchestration, mcp-tooling, sk-prompt
+### Phase 2: Replicate to system-cli-orchestration, mcp-tooling, sk-prompt
 - [ ] Repeat the sk-code pattern per hub
 - [ ] Fix the mcp-tooling MT-008 over-detection bug alongside its coverage build-out
 - [ ] Route-gold parity run per hub: each reaches `compiled-serving`
@@ -302,14 +302,14 @@ Phase 3 (TV-003 fix + re-mint) ────────────────�
 ## L3: CRITICAL PATH
 
 1. **sk-code pilot** - establishes the reference pattern - CRITICAL
-2. **Replicate to cli-external-orchestration, mcp-tooling, sk-prompt** - CRITICAL
+2. **Replicate to system-cli-orchestration, mcp-tooling, sk-prompt** - CRITICAL
 3. **sk-doc/system-deep-loop coverage (post-remint)** - CRITICAL, blocked on re-mint which can run in parallel with 1-2
 4. **Staged flip** - CRITICAL, blocked on all 5 preceding hub build-outs plus sk-design's existing coverage
 5. **Fleet verify** - CRITICAL
 
 **Parallel Opportunities**:
 - The TV-003 fix and the manifest re-mint path (Phase 3) can run in parallel with the sk-code pilot and replicate phases (Phases 1-2).
-- Once the sk-code pattern is proven, cli-external-orchestration, mcp-tooling, and sk-prompt build-outs are independent of each other.
+- Once the sk-code pattern is proven, system-cli-orchestration, mcp-tooling, and sk-prompt build-outs are independent of each other.
 <!-- /ANCHOR:critical-path -->
 
 ---
@@ -320,7 +320,7 @@ Phase 3 (TV-003 fix + re-mint) ────────────────�
 | Milestone | Description | Success Criteria | Target |
 |-----------|-------------|-------------------|--------|
 | M1 | sk-code pilot proven | sk-code reaches `compiled-serving` | End of Phase 1 |
-| M2 | Thin hubs replicated | cli-external-orchestration, mcp-tooling, sk-prompt reach `compiled-serving`; MT-008 fixed | End of Phase 2 |
+| M2 | Thin hubs replicated | system-cli-orchestration, mcp-tooling, sk-prompt reach `compiled-serving`; MT-008 fixed | End of Phase 2 |
 | M3 | sk-design clean, manifests fresh | TV-003 fixed; sk-doc/system-deep-loop manifests fresh | End of Phase 3 |
 | M4 | Stale hubs covered | sk-doc, system-deep-loop reach `compiled-serving` | End of Phase 4 |
 | M5 | Fleet default-on | All 7 hubs flipped, fleet verified, reversibility proven | End of Phase 6 |
@@ -352,7 +352,7 @@ Phase 3 (TV-003 fix + re-mint) ────────────────�
 ### Status Reporting Format
 
 ```text
-Hub: [sk-code|cli-external-orchestration|mcp-tooling|sk-prompt|sk-design|sk-doc|system-deep-loop|fleet]
+Hub: [sk-code|system-cli-orchestration|mcp-tooling|sk-prompt|sk-design|sk-doc|system-deep-loop|fleet]
 Phase: [1-pilot|2-replicate|3-fix-and-remint|4-coverage|5-flip|6-verify]
 Status: [planned|in-progress|blocked|verified]
 Route-gold parity: [command + result]

@@ -30,11 +30,11 @@ edit says REPLACE.
 
 EDIT 1 in specs/system-speckit/031-system-speckit-v4/spec.md (ANCHOR, add one row after it)
 ANCHOR: | 53 | 053-legacy-template-default-detection/ | Template default text already left in older packets is reported as a warning by exact match, without changing any exit code. A repository baseline records how much remains, and a read-only `gpt-6-luna` sample measures whether a cheap backfill is viable | planned |
-NEW: | 54 | 054-ci-cleanup-follow-ups/ | The spec gate stops exempting a repository that itself lives under /tmp, so the CI temp-dir workaround goes, two playbooks stop describing the old rule, and the six recorded cli-jev probe scripts run under pipefail, which clears the drift guard's last errors | complete |
+NEW: | 54 | 054-ci-cleanup-follow-ups/ | The spec gate stops exempting a repository that itself lives under /tmp, so the CI temp-dir workaround goes, two playbooks stop describing the old rule, and the six recorded probe scripts run under pipefail, which clears the drift guard's last errors | complete |
 
 EDIT 2 in specs/system-speckit/031-system-speckit-v4/spec.md (ANCHOR, add one row after it)
 ANCHOR: | 052-core-template-canonical-markers | 053-legacy-template-default-detection | 053 matches against the retired-default list that 052 records, so 052 must close first | 053 validates strict, the legacy-default warning leaves every exit code unchanged, and the baseline counts are recorded |
-NEW: | 050-ci-cleanup-pi-proof | 054-ci-cleanup-follow-ups | 050 is Complete and leaves the spec gate's /tmp rule, its CI workaround and six cli-jev scripts without pipefail, and 054 shares no files with 051 to 053 | 054 validates strict, every spec-gate suite passes with the temp dir at /tmp and the drift guards report 0 errors |
+NEW: | 050-ci-cleanup-pi-proof | 054-ci-cleanup-follow-ups | 050 is Complete and leaves the spec gate's /tmp rule, its CI workaround and six probe scripts without pipefail, and 054 shares no files with 051 to 053 | 054 validates strict, every spec-gate suite passes with the temp dir at /tmp and the drift guards report 0 errors |
 
 EDIT 3 in specs/system-deep-loop/036-deep-loop-innovation/007-executor-and-cli-hardening/010-fanout-write-containment-hardening/spec.md (ANCHOR, add one row after it)
 ANCHOR: | 20 | `020-direct-append-sites-through-gateway/` | complete | Stop a projection refresh from dropping state-log rows the command YAMLs still append directly: every remaining direct append goes through the gateway, and the exemptions that allowed them are retired. |

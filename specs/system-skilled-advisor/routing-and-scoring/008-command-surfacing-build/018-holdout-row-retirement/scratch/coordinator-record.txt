@@ -23,6 +23,6 @@ T008, rerun at the time of writing:
     .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/scorer-eval-baseline.json
   untracked under .skilled .opencode: []
   git diff --numstat BASE -- HP | cut -f1,2 -> 0 1
-  git diff --quiet BASE -- build-holdout.mjs skill-graph.json cli-external-orchestration lib tests -> exit 0
+  git diff --quiet BASE -- build-holdout.mjs skill-graph.json system-cli-orchestration lib tests -> exit 0
   code files changed: []
   package files changed: []

@@ -12,42 +12,10 @@
   "mergedVerdict": "CONDITIONAL",
   "openFindings": [
     {
-      "findingId": "R1-P1-001",
-      "severity": "P1",
-      "title": "Authored cli-classifier fixture still expects the removed cli-deem mode, so the next documented rebuild reinstalls a fixture that fails its own gold",
-      "file": "specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json",
-      "line": 70,
-      "description": "",
-      "findingClass": null,
-      "deltaStatus": null,
-      "scopeProof": null,
-      "affectedSurfaceHints": [],
-      "contentHash": null,
-      "dimension": "correctness",
-      "firstSeen": 1,
-      "lastSeen": 1,
-      "status": "active",
-      "transitions": [
-        {
-          "iteration": 1,
-          "from": null,
-          "to": "P1",
-          "reason": "Initial discovery (delta)"
-        }
-      ],
-      "dimensions": [
-        "correctness"
-      ],
-      "mergedFindingIds": [],
-      "_lineages": [
-        "dsflash-llmgw"
-      ]
-    },
-    {
       "findingId": "R3-P2-001",
       "severity": "P2",
       "title": "Capability and playbook docs describe wrapper commands as ambiguous, but shell -c wrappers classify none and bypass the guard",
-      "file": ".skilled/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md",
+      "file": ".skilled/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md",
       "line": 21,
       "description": "",
       "findingClass": null,

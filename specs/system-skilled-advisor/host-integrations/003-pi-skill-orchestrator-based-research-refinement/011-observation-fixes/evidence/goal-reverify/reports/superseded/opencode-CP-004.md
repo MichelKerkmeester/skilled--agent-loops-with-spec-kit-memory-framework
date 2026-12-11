@@ -16,7 +16,7 @@ Steps 2-5 require the sandbox recipe (`mktemp` directory creation, launcher/daem
 
 **RESULT: BLOCKED | scenario=CP-004 | runtime=opencode**
 
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |

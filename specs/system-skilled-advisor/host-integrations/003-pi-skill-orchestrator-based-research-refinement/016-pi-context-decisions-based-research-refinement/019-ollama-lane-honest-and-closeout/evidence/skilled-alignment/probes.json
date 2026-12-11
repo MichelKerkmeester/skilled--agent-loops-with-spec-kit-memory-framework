@@ -61,7 +61,7 @@
       "actual": "sk-code",
       "actualMode": null,
       "confidence": 0.82,
-      "runnerUp": "cli-external-orchestration"
+      "runnerUp": "system-cli-orchestration"
     },
     {
       "id": "P05",

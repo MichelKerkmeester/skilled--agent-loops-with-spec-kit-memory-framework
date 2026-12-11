@@ -24,7 +24,7 @@
     },
     {
       "id": "q2-closure-resolution-mechanism",
-      "text": "Q2. What exact mechanism makes authored closure tracing fail for `cli-external-orchestration` and `sk-design` while byte-identical runtime manifests resolve?",
+      "text": "Q2. What exact mechanism makes authored closure tracing fail for `system-cli-orchestration` and `sk-design` while byte-identical runtime manifests resolve?",
       "origin": "analyst-strategy",
       "source": "key-questions",
       "injectedAtIteration": 0,
@@ -113,7 +113,7 @@
     "newInfoRatioHistory": [1.0, 1.0, 1.0, 1.0, 0.85]
   },
   "baselineContradictions": [
-    "Runtime resolution currently fails for cli-external-orchestration and sk-design",
+    "Runtime resolution currently fails for system-cli-orchestration and sk-design",
     "sk-design authored vs runtime manifests currently differ"
   ]
 }

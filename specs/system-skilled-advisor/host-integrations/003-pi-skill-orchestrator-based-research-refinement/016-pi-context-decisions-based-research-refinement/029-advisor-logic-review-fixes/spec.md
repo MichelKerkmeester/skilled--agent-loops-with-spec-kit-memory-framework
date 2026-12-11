@@ -58,7 +58,7 @@ A copy of the live graph database, indexed through the built `indexSkillMetadata
 $ SYSTEM_SKILL_ADVISOR_DB_DIR=/private/tmp/dr532-measure/db node probe-scan2.mjs /Users/michelkerkmeester/worktrees/public/532-advisor-review-extension
 [skill-graph] UNKNOWN-TARGET: rejected sk-code enhances system-spec-kit (.../.skilled/skills/sk-code/graph-metadata.json)
 [skill-graph] UNKNOWN-TARGET: rejected sk-code siblings sk-prompt (.../.skilled/skills/sk-code/graph-metadata.json)
-[skill-graph] UNKNOWN-TARGET: rejected sk-code siblings cli-external-orchestration (.../.skilled/skills/sk-code/graph-metadata.json)
+[skill-graph] UNKNOWN-TARGET: rejected sk-code siblings system-cli-orchestration (.../.skilled/skills/sk-code/graph-metadata.json)
 [skill-graph] UNKNOWN-TARGET: rejected sk-code siblings sk-git (.../.skilled/skills/sk-code/graph-metadata.json)
 [skill-graph] UNKNOWN-TARGET: rejected sk-code prerequisite_for system-skill-advisor (.../.skilled/skills/sk-code/graph-metadata.json)
 [skill-graph] UNKNOWN-TARGET: rejected sk-code prerequisite_for system-deep-loop (.../.skilled/skills/sk-code/graph-metadata.json)

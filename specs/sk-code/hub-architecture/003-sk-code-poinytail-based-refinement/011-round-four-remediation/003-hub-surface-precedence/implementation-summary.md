@@ -100,7 +100,7 @@ Four items are left to the orchestrator because they are shared generators or re
 |-------|--------|
 | Goal 1, `probe-route.cjs "obsidian plugin webflow implementation"` (exit 0) | PASS: `route orderedBundle sk-code-obsidian,sk-code-webflow`. Before the change it printed `sk-code-webflow,sk-code-obsidian` |
 | Goal 2, `canary-assert.cjs` (exit 0) and `cmp` of the two fixture copies (exit 0) | PASS: `OK surface-collision-obsidian-over-webflow-implementation route orderedBundle sk-code-obsidian,sk-code-webflow`, `cases 13 failures 0`, `cmp` printed nothing. Negative control before the reorder: `cases 13 failures 1` |
-| Goal 3, `all-canaries.cjs` filtered for FAIL lines | PASS: `001-sk-code cases 13 failures 0` (was 12), `all hubs failures 1` as at baseline, the filtered grep printed nothing (exit 1). The one failure is the baseline `004-cli-external-orchestration jev-transport-single` |
+| Goal 3, `all-canaries.cjs` filtered for FAIL lines | PASS: `001-sk-code cases 13 failures 0` (was 12), `all hubs failures 1` as at baseline, the filtered grep printed nothing (exit 1). The one failure is the baseline one in `004-system-cli-orchestration` |
 | Goal 4, six carriers at 2.2.6.0 and a valid changelog | PASS: `grep -l ... \| wc -l` printed 6, the changelog printed `VALID` and `Total issues: 0` with 0 voice hard blockers, `SKILL.md` kept 0 issues and 36 hard blockers |
 | Goal 5, `compiled-route-guard.cjs` fresh and front door serving `sk-code-obsidian` | PASS after the orchestrator's re-mint (T024, T025): the guard prints `sk-code fresh` (exit 0) and the front door prints `"workflowMode":"sk-code-obsidian"`. Before it, the guard printed `sk-code stale-manifest` |
 | Goal 6, `validate.sh --strict` on this folder | PASS: `RESULT: PASSED` |
@@ -120,7 +120,7 @@ Four items are left to the orchestrator because they are shared generators or re
 ## Known Limitations
 
 1. **The archived `compiled/route-gold.typed.json` is not updated.** Earlier rounds added canary cases without rebuilding it, and router-sync check 3 only reads its destinations.
-2. **The `004-cli-external-orchestration jev-transport-single` canary still fails.** It failed at baseline and is not an sk-code file.
+2. **The `004-system-cli-orchestration` canary still fails.** It failed at baseline and is not an sk-code file.
 <!-- /ANCHOR:limitations -->
 
 ---

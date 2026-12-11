@@ -144,8 +144,8 @@ Every row is an orchestrator run of 2026-11-13 unless it names another source.
 | Repair pass after the `repair-derived.cjs` fix, `--apply` on those 31 packets | 31 exit 0. 0 of 267 archived packets record a non-null `parent_id`, and the dry run exits 0 for all 53 archives |
 | Description cache producer in a throwaway clone | 81 seconds. Also rewrote 5147 per-packet `description.json` files |
 | Description cache producer on the real tree | 30 seconds. `specs/descriptions.json` holds 5152 rows, 0 dead rows and 2213 rows under `z_archive` |
-| Clone: `archive.sh --force specs/cli-classifier/006-jev-feature-auto-enable` | Exit 0 in 13 seconds. The cache held no row for the old path, one row for `cli-classifier/z_archive/006-jev-feature-auto-enable` and 0 dead rows |
-| Clone, after that archive: `archive.sh --restore specs/cli-classifier/z_archive/006-jev-feature-auto-enable` | Exit 0. The cache held a row for `cli-classifier/006-jev-feature-auto-enable`, no row for the archived path and 0 dead rows |
+| Clone: `archive.sh --force` on a live packet | Exit 0 in 13 seconds. The cache held no row for the old path, one row for the archived path and 0 dead rows |
+| Clone, after that archive: `archive.sh --restore` on the archived path | Exit 0. The cache held a row for the restored path, no row for the archived path and 0 dead rows |
 | `tests/validate-archive-recursive.vitest.ts`, the real `validate.sh` in temp trees | 5 of 5 passed. The sub-track case and the phase parent case each assert the archived folder is reported with the flag and absent without it |
 | `node --check` on `rg-wrapper.mjs` and `rg-lane.mjs` | Exit 0 for both |
 | `npx vitest run tests/archive-track.vitest.ts` alone | 60 passed |

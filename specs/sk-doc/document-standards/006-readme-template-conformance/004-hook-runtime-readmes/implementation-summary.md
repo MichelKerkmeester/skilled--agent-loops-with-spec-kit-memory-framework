@@ -133,10 +133,6 @@ Before numbers come from `baseline-004-before.tsv`, taken before the first write
 
 One line per README. Every reviewer session was separate from the writer of the file it checked, and every finding was confirmed against the code before it was applied.
 
-- **classifier-injection-screen/claude:** 61 claims. Applied 1 (the other runtimes on the same core are Devin, DSH, OpenCode, Pi and Vibe, confirmed by an rg of classifier-injection-advisory importers). Rejected 0.
-- **classifier-injection-screen/devin:** 66 claims. Applied 0. Rejected 0 (no findings). Blocking review: applied 1 P2 (`JEV_FEATURE_INJECTION_SCREEN=0` turns screening off and an unset variable leaves it on, classifier-injection-screen-posttooluse.test.mjs:53-61 and 124-130).
-- **classifier-injection-screen/dsh:** 49 claims. Applied 0. Rejected 0 (no findings).
-- **classifier-injection-screen/pi:** 58 claims. Applied 0. Rejected 0 (no findings, the writer's UNSURE note on Pi discovery from .pi/extensions/ is backed by the hook-adapter-path-parity suite, which reads those entries).
 - **cli-dispatch/claude:** 50 claims. Applied 0. Rejected 0 (no findings) Addendum: Applied 1 more by the main session: the template asks OVERVIEW for any fallback, and both .claude/settings.json entries carry the drift fallback.
 - **cli-dispatch/codex:** 62 claims. Applied 1 from review (the preflight is never given a tool_response, codex-shell-tool.test.mjs:60 vs :92-95) plus 1 by the main session (one audit line per call that matches a dispatch shape, not per dispatch: matchDispatchShape takes the first packet, lib/dispatch-audit.mjs:562). Rejected 0.
 - **cli-dispatch/cursor:** 76 claims. Applied 0. Rejected 0 (no findings) Addendum: Applied 1 more by the main session: both .cursor/hooks.json entries carry the drift fallback with an allow envelope Addendum: Applied 1 more by the main session: dispatch-preflight-lint.mjs:108 exits 2 on a deny inside the same || wrapper, so the deny is followed by the drift line and an allow envelope. Blocking review: applied 1 P2 (the proxy forwards the child's raw stdout, a JSON envelope, as `agent_message`, post-tool-use.mjs:70 and 117-122).

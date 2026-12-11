@@ -4,7 +4,7 @@ description: "The orchestrate agent documented no policy for external CLI execut
 trigger_phrases:
   - "external cli delegation"
   - "orchestrate agent rule 7"
-  - "cli-external-orchestration"
+  - "system-cli-orchestration"
   - "executor cli is not a skill route"
   - "opt-in external executor"
 importance_tier: "normal"
@@ -35,7 +35,7 @@ contextType: "general"
 
 ### Problem Statement
 The `orchestrate` agent carries no documented policy for the six external CLI executor modes under
-`cli-external-orchestration`. Nothing in its body states that an external executor is opt-in, that the
+`system-cli-orchestration`. Nothing in its body states that an external executor is opt-in, that the
 skill-owned route still governs the work, or that an external run's own `COMPLETE` is a claim rather
 than evidence. An orchestrator reading only its own definition could self-select an executor, let the
 executor name displace the skill route, and quote back an exit status as proof.
@@ -61,7 +61,7 @@ skill-owned route and frozen scope authoritative, and treats what the run return
 - Any change to either file's frontmatter - the two schemas differ by design (`permission:` under
   `.opencode`, `tools:` under `.claude`) and swapping them silently disarms the runtime tool policy.
 - Restructuring, renumbering, or editing any other section of the agent - frozen scope.
-- Any change to the `cli-external-orchestration` hub or its six mode packets - the rule points at the
+- Any change to the `system-cli-orchestration` hub or its six mode packets - the rule points at the
   hub and deliberately does not copy it; a second copy is what goes stale.
 - Hand-editing `.codex/agents/orchestrate.toml` or `.pi/agents/orchestrate.md` - both are generated.
 
@@ -88,7 +88,7 @@ skill-owned route and frozen scope authoritative, and treats what the run return
 |----|-------------|
 | REQ-001 | The orchestrator dispatches an external CLI executor ONLY when the user names one in their own words; it never auto-selects, and an advisor score is not a request. |
 | REQ-002 | Rule 7 restates AGENTS.md GATE 4 verbatim ("Executor CLI is not a skill route") plus the `command-spec-kit` tiebreaker. |
-| REQ-003 | Rule 7 requires reading `cli-external-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt. |
+| REQ-003 | Rule 7 requires reading `system-cli-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt. |
 | REQ-004 | Rule 7 states an external run is a LEAF at depth 1 that inherits the frozen scope, cannot widen it, cannot dispatch further, and never dispatches itself. |
 
 ### P1 - Required (complete OR user-approved deferral)

@@ -1,4 +1,4 @@
-P1	cli-external-orchestration 0.95
+P1	system-cli-orchestration 0.95
 P2	sk-code 0.8502
 P3	sk-code 0.82
 P4	system-deep-loop 0.93
@@ -16,5 +16,5 @@ P15	sk-doc 0.82
 N1	sk-code 0.934
 N2	null null
 N3	system-deep-loop 0.95
-N4	cli-external-orchestration 0.95
+N4	system-cli-orchestration 0.95
 N5	sk-code 0.861

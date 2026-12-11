@@ -193,9 +193,9 @@
         "source": "derived"
       }
     ],
-    "causal_summary": "The three hubs carried six disagreeing version values across their routing artifacts: system-deep-loop spanned 1.0.1.0 to 3.0.0.0 across five files, sk-code's registry and router lagged its release by a minor version, and cli-external-orchestration split the registry/router pair that sk-code kept paired",
+    "causal_summary": "The three hubs carried six disagreeing version values across their routing artifacts: system-deep-loop spanned 1.0.1.0 to 3.0.0.0 across five files, sk-code's registry and router lagged its release by a minor version, and system-cli-orchestration split the registry/router pair that sk-code kept paired",
     "created_at": "2026-09-20T08:33:44.101Z",
-    "last_save_at": "2026-11-10T05:40:45.661Z",
+    "last_save_at": "2026-12-11T15:09:16.305Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,13 +206,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:08cd4c0ec469e0a957cabdaeeeaafb44b97f0c7e48a35cae854e7e3e1ea403b7",
+    "source_fingerprint": "sha256:e7e699a4230358dd1d501e0b95a0637caacabb4d1ca4d305fafa8fce1334395b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "a580d886457184fef074a05b0b50d876f169150ee36b625ba98ebc3629db1e62",
+      "spec.md": "4b1ca36539d3ade8b640bf808a5b3576c7143f260b3afb2a67bcdbb397e870b5",
       "plan.md": "4492414b8697c8f32d6e2524155243a27158f94e98dcfc90938d555892f51901",
       "tasks.md": "cd703c3f7734be2cf142311cdb3c1e76dac85a992a678fae8a27cabc0def91be",
-      "implementation-summary.md": "461db669c90019b3da869b63ec1bbaed7757631bc8eb9c24fe045988739c5b60"
+      "implementation-summary.md": "2cf369bfb3cb8149436c53a3497b635a60a442051db4025733b12d96c64f4e2d"
     },
     "last_active_child_id": null,
     "last_active_at": null

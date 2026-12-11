@@ -90,7 +90,7 @@ Total issues: 1
 exit=0
 
 $ for s in .skilled/skills/*/; do n=$(basename $s); python3 .skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py $s --check --strict >/dev/null 2>&1; echo "$n exit=$?"; done
-cli-classifier exit=0 ... system-spec-kit exit=0   (13 lines, all exit=0, middle lines elided)
+system-cli-orchestration exit=0 ... system-spec-kit exit=0   (13 lines, all exit=0, middle lines elided)
 
 $ bash .skilled/skills/sk-doc/scripts/tests/run-script-tests.sh | tail -1
 all sk-doc script tests passed   (49 PASS lines)
@@ -153,7 +153,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 |----|-------------|
 | REQ-001 | Item 1. `validate_document.py` gains `render_overview_subsections`: a reference OVERVIEW needs `### Purpose` then `### When to Use`, an asset OVERVIEW needs `### Purpose` then `### Usage`. Evidence: references get only `requiredSections ["overview"]` in `template-rules.json`, and 80 of 479 references opening with OVERVIEW lack `### Purpose`. A fixture fires and a fixed copy clears |
 | REQ-002 | Item 2. One gate command, `validate_skill_package.py <path> --strict`, appears in `sk-create-skill/SKILL.md` Validation, creation-workflow and README, and "The gate reads resource frontmatter only" is gone. Evidence: `SKILL.md:93` and `:246` lack `--strict`, `validate_skill_package.py:264-270` keeps render findings as warnings, `creation-workflow.md:335` is stale since `package_skill.py:280` promoted "render check" |
-| REQ-003 | Item 3. `package_skill.py` render scan covers SKILL.md, ROUTER.md and hub `shared/` trees (`sk-code/shared/references`, `sk-doc/shared/references`, `cli-external-orchestration/shared/references`) and `system-deep-loop/runtime/references`. Evidence: `_render_findings` reads only `references/` and `assets/` (`package_skill.py:138`, `941-960`). The sweep reports `integration-points.md` as a `render advisory:` warning until phase 003 fixes it |
+| REQ-003 | Item 3. `package_skill.py` render scan covers SKILL.md, ROUTER.md and hub `shared/` trees (`sk-code/shared/references`, `sk-doc/shared/references`, `system-cli-orchestration/shared/references`) and `system-deep-loop/runtime/references`. Evidence: `_render_findings` reads only `references/` and `assets/` (`package_skill.py:138`, `941-960`). The sweep reports `integration-points.md` as a `render advisory:` warning until phase 003 fixes it |
 | REQ-004 | Item 3. A CI step sweeps every skill under `.skilled/skills` with `package_skill.py --check --strict`. Staged findings print as advisory warnings, and the step fails only on an enforced finding. Evidence: no `.github/workflows` file runs `validate_document` or `package_skill` |
 | REQ-005 | Item 4. `render-known-debt-ratchet.test.cjs` compares the live ledger and the staged sets with a frozen fixture. It fails when `debt` gains an entry, an exempt key appears, or a code or scope is added to a staged set. Removing a staged entry is allowed. Evidence: only the routing-shape ledger has a ratchet, run by `routing-registry-drift.yml:198-203`, while `render-known-debt.json:2` says "never raise one" with no test |
 

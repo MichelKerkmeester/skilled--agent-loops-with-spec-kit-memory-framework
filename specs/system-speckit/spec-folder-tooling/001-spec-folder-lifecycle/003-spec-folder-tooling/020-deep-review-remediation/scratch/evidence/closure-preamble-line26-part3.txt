@@ -2,10 +2,10 @@
 # Operator decision: fix line 26 now. Lines 52-53 keep both variables.
 
 ## 1. git diff (working tree vs HEAD)
-diff --git a/.skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md b/.skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md
+diff --git a/.skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md b/.skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md
 index bab0eac40df..d15afe11d85 100644
---- a/.skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md
-+++ b/.skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md
+--- a/.skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md
++++ b/.skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md
 @@ -23,7 +23,7 @@ dispatch ends having written nothing.
  ## 1. WHY SETTING THE ENVIRONMENT VARIABLE IS NOT ENOUGH
  
@@ -17,7 +17,7 @@ index bab0eac40df..d15afe11d85 100644
  being waived is a language model, and a model cannot see an environment variable. It sees the
 
 ## 2. lines 25-26 and 52-53 now
-$ sed -n '25,26p;52,53p' .skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md
+$ sed -n '25,26p;52,53p' .skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md
 `AGENTS.md` waives that gate for a dispatched child, and conditions the waiver on
 `AI_SESSION_CHILD=1` being set in the environment.
 You are a non-interactive dispatched worker. `AI_SESSION_CHILD=1` and

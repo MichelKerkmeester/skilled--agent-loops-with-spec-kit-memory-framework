@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/023-kimi-k2-7-code-support/004-discriminating-bakeoff",
+  "spec_folder": "system-cli-orchestration/z_archive/023-kimi-k2-7-code-support/004-discriminating-bakeoff",
+  "parent_id": "system-cli-orchestration/z_archive/023-kimi-k2-7-code-support",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "kimi discriminating bakeoff",
+      "run 007 strict validators",
+      "rcaf retired costar promoted",
+      "framework separation",
+      "phase 004 spec",
+      "kimi bakeoff plan",
+      "strict validator profile",
+      "sweep engine throttled serial",
+      "promote run 007",
+      "phase 004 plan",
+      "kimi bakeoff tasks",
+      "phase 004 tasks"
+    ],
+    "key_topics": [
+      "kimi",
+      "discriminating",
+      "bakeoff",
+      "run",
+      "strict",
+      "validators",
+      "rcaf",
+      "retired",
+      "costar",
+      "promoted",
+      "framework",
+      "separation"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Clone",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Profile",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "throttled",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "per-fixture",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The phase 002 bakeoff (run 006) scored every prompt framework at correctness 1.0 because its T3 fixtures were too easy for a frontier coding model, so it returned an uninformative TIE and left `rcaf` as a convention default with no empirical backing",
+    "created_at": "2026-06-15T11:56:39Z",
+    "last_save_at": "2026-12-11T15:09:10.783Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:5a5daf59da08d1afd2fea3d8d9c93d2a9b0c9000343998438f50b52db411374c",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "142d8e86ed4a185b1856f79c8f5ba4b3088485df2a1c2bb89b9f1855364496c9",
+      "plan.md": "dec223a3be214d4a20e442c960f036a31982daf7d80a319959afb2943b311521",
+      "tasks.md": "5e5830cf9202440b57f64c0e270452271a57592ede601f6a5968c68571d66f55",
+      "implementation-summary.md": "7c74ed1dac945af7cf08d2fc80e342f2ca72655078eb28b1458d31f419c8649d"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

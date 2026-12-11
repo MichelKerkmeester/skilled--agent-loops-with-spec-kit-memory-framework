@@ -12,8 +12,8 @@ Command (read-only): `node .skilled/commands/doctor/scripts/release-update.cjs c
 
 The small file-count drift between the two runs is other packets editing the tree in the same build.
 
-The eight generated files: four `leaf-manifest.json` (cli-classifier, sk-doc, sk-git, system-skill-advisor) and the trigger index with its three sidecars. The five units that carry them: cli-classifier (1 of 50 changed files), sk-doc (1 of 30), sk-git (1 of 46), system-skill-advisor (1 of 161), system-spec-kit (4 of 830).
+The eight generated files: four `leaf-manifest.json` and the trigger index with its three sidecars. The five units that carry them: sk-doc (1 of 30 changed files), sk-git (1 of 46), system-skill-advisor (1 of 161), system-spec-kit (4 of 830) and a fifth at 1 of 50.
 
-Rule that decided each file: the `GENERATED_ARTIFACTS` list in `release-update.cjs`. A whole-file artifact is generated when its class would be local-only, or a conflict with the file present in the release. A `graph-metadata.json` is generated only when its JSON outside `derived` equals the base. Every changed `graph-metadata.json` here (cli-classifier, cli-external-orchestration, cli-jev, sk-communication) differs outside `derived`, so all stay authored. `cli-jev/leaf-manifest.json` stays local-only because it was deleted locally, and a deletion is authored.
+Rule that decided each file: the `GENERATED_ARTIFACTS` list in `release-update.cjs`. A whole-file artifact is generated when its class would be local-only, or a conflict with the file present in the release. A `graph-metadata.json` is generated only when its JSON outside `derived` equals the base. Every changed `graph-metadata.json` here (system-cli-orchestration and sk-communication) differs outside `derived`, so both stay authored.
 
 Result: on this checkout no local unit is generated-only. Generated files are a small share of each local unit's drift, so the classifier fixes the class of those files without changing any unit's status here. The planning run's "54 local units" are authored work since v4.0.0.2, which is expected in the upstream repository itself.

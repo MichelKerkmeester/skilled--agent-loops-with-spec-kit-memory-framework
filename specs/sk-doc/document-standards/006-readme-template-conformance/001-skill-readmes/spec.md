@@ -67,8 +67,7 @@ The baseline script runs `validate_document.py`, `hvr_scan.py` and an emoji head
 
 ```text
 $ bash baseline.sh .skilled/skills/*/README.md
-.skilled/skills/cli-classifier/README.md	lines=138	✅ VALID issues=0	hard=2	ceil=89/100	emojiH=0
-.skilled/skills/cli-external-orchestration/README.md	lines=148	✅ VALID issues=0	hard=2	ceil=89/100	emojiH=0
+.skilled/skills/system-cli-orchestration/README.md	lines=148	✅ VALID issues=0	hard=2	ceil=89/100	emojiH=0
 .skilled/skills/cli-orca/README.md	lines=93	✅ VALID issues=0	hard=1	ceil=95/100	emojiH=0
 .skilled/skills/local-webflow/README.md	lines=129	❌ INVALID issues=2	hard=4	ceil=76/100	emojiH=0
 .skilled/skills/mcp-code-mode/README.md	lines=223	✅ VALID issues=0	hard=0	ceil=90/100	emojiH=0
@@ -115,8 +114,7 @@ The 13 tracked files hold 3,052 lines. None has an emoji in a heading, so the em
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.skilled/skills/cli-classifier/README.md` | Modify | Rewrite to the template, 2 hard blockers to clear |
-| `.skilled/skills/cli-external-orchestration/README.md` | Modify | Rewrite to the template, 2 hard blockers to clear |
+| `.skilled/skills/system-cli-orchestration/README.md` | Modify | Rewrite to the template, 2 hard blockers to clear |
 | `.skilled/skills/cli-orca/README.md` | Modify | Rewrite to the template, 1 hard blocker to clear |
 | `.skilled/skills/mcp-code-mode/README.md` | Modify | Rewrite to the template |
 | `.skilled/skills/mcp-tooling/README.md` | Modify | Rewrite to the template |

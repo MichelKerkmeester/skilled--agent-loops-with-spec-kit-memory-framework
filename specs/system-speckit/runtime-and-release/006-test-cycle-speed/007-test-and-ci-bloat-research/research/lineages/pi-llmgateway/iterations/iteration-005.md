@@ -13,7 +13,7 @@ Key question 4: which test files under `specs/` belong to closed packets, and wh
 
 ## Findings
 
-1. All 111 test-shaped files under `specs/` are captured or archived artifacts, not live suites: 91 sit under `scratch/`, `context/`, `baseline/` or `logs/`, and the remaining 20 are archived packet tests, eval-rig fixture seeds, stress-measurement scripts and one-time history-rewrite script tests. The 77 files in `specs/cli-classifier/003-cli-jev-workflow-integration` are all under `scratch/` or `context/`. [SOURCE: specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/02.vitest.txt:1] [INFERENCE: based on the path classification of every matching file]
+1. All 111 test-shaped files under `specs/` are captured or archived artifacts, not live suites: 91 sit under `scratch/`, `context/`, `baseline/` or `logs/`, and the remaining 20 are archived packet tests, eval-rig fixture seeds, stress-measurement scripts and one-time history-rewrite script tests. [INFERENCE: based on the path classification of every matching file]
 
 2. No CI path runs them. `run-node-tests.mjs` excludes the spec tree wholesale, and the only `specs/` references inside workflows are path filters plus one JSON baseline read in `routing-registry-drift.yml`; no workflow has a run step that executes a file from `specs/`. [SOURCE: .skilled/scripts/run-node-tests.mjs:20] [SOURCE: .github/workflows/routing-registry-drift.yml:335]
 
@@ -44,7 +44,6 @@ Key question 4: which test files under `specs/` belong to closed packets, and wh
 - `git ls-files specs` (111 matching paths, classified)
 - `.github/workflows/routing-registry-drift.yml`
 - `.skilled/scripts/run-node-tests.mjs`
-- `specs/cli-classifier/003-cli-jev-workflow-integration/**` (path listing)
 - `specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/007-guardrail-controls-and-activation/`
 - `specs/sk-git/commit-standards/001-crawlable-commit-history/005-history-rewrite/scripts/tests/`
 - `.skilled/hooks/` (directory listing)

@@ -30,7 +30,7 @@ routers=29 clean=26 path-drift=3 shape-drift=0
 ===== contract-drift (exit 0): node .skilled/skills/system-deep-loop/runtime/scripts/check-contract-drift.cjs
 [CONTRACT DRIFT] OK commands=3
 ===== leaf-manifests (exit 0): node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-leaf-manifest-freshness.cjs
-OK    cli-external-orchestration  6b0e8212d0bdcb9d086bf917d4b033bb69f4ba40bff1d2af065d0803572b61e7
+OK    system-cli-orchestration  6b0e8212d0bdcb9d086bf917d4b033bb69f4ba40bff1d2af065d0803572b61e7
 OK    mcp-code-mode  b3f1d72303c12901966aa22203c3d3784051a07c04078e5c01105183127901b8
 OK    mcp-tooling  a79578496e244358f7fc87a9ed74cbebc468231dec3d4e80b888abbc7dab2fd7
 OK    sk-code  e72482a83835bf2a22977974f253baaeaf26da32828b8560b698d44be0ad3cd5
@@ -78,17 +78,17 @@ All watched dist outputs are fresh.
   009-parent-hub-rollout/003-mcp-tooling/lib/policy-card.cjs
   009-parent-hub-rollout/003-mcp-tooling/lib/registry-compiler.cjs
   009-parent-hub-rollout/003-mcp-tooling/lib/router.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/fixtures/canary-cases.v1.json
-  009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/policy-card.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/registry-compiler.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/router.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/fixtures/canary-cases.v1.json
+  009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/policy-card.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/registry-compiler.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/router.cjs
   009-parent-hub-rollout/007-sk-doc/fixtures/canary-cases.v1.json
   009-parent-hub-rollout/007-sk-doc/harness/build-artifacts.cjs
   009-parent-hub-rollout/007-sk-doc/lib/policy-card.cjs
   009-parent-hub-rollout/007-sk-doc/lib/registry-compiler.cjs
   009-parent-hub-rollout/007-sk-doc/lib/router.cjs
-  013-live-activation/activation/cli-external-orchestration/manifest.json
+  013-live-activation/activation/system-cli-orchestration/manifest.json
   013-live-activation/activation/mcp-tooling/manifest.json
   013-live-activation/activation/sk-code/manifest.json
   013-live-activation/activation/sk-doc/manifest.json

@@ -69,7 +69,7 @@ computed two ways, so they check each other rather than being two experiments.
 
 | Hub | Top-only hits | Any-position hits | Total | Top-only rate |
 |---|---|---|---|---|
-| cli-external-orchestration | 0 | 8 | 24 | 0.0% |
+| system-cli-orchestration | 0 | 8 | 24 | 0.0% |
 | mcp-tooling | 0 | 0 | 37 | 0.0% |
 | sk-code | 7 | 7 | 26 | 26.9% |
 | sk-doc | 1 | 4 | 68 | 1.5% |

@@ -86,7 +86,7 @@ D03 docs        only-mentions=3
 D03 cli         ["the /create:sk-skill command is slow","sk-doc","/create:sk-skill","start"]
 D03 cli         ["what does /create:sk-skill do","sk-doc",null,null]
 BS401 playbook  scenario-files=50 new-ids=0 test-pin="live 50-scenario"
-PRB P01         [["cli-external-orchestration","cli-mistral-vibe",0.95],["system-skill-advisor",null,0.845]]
+PRB P01         [["system-cli-orchestration","cli-mistral-vibe",0.95],["system-skill-advisor",null,0.845]]
 PRB P02         [["sk-prompt",null,0.832],["sk-code",null,0.82]]
 PRB P04         [["sk-prompt",null,0.82]]
 PRB P07         []

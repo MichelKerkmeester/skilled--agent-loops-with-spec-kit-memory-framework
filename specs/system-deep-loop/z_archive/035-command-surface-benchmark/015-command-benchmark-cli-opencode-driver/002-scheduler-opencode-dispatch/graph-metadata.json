@@ -46,7 +46,7 @@
       "tasks.md",
       "implementation-summary.md",
       ".opencode/skills/system-deep-loop/shared/behavior-benchmark/behavior-bench-run.cjs",
-      ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md"
+      ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md"
     ],
     "entities": [
       {
@@ -82,7 +82,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md",
         "source": "derived"
       },
       {
@@ -196,7 +196,7 @@
     ],
     "causal_summary": "The runner `behavior-bench-run.cjs` builds a leg's spawn command from a fixed `LEGTABLE`",
     "created_at": "2026-07-22T06:16:27.208Z",
-    "last_save_at": "2026-10-07T18:15:30.805Z",
+    "last_save_at": "2026-12-11T15:09:17.617Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,11 +205,11 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:dccacb04bf0ca80dc7148ab56b408b668b7351966522cac0bb539e9c3c852b79",
+    "source_fingerprint": "sha256:f5aa4b2785eadcce929f34128f099fbdc5e0597370c7d3209a252450f48dd029",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8091f9f0520565ddbfb58115ffacdb7f4e7c92c094a0c25f2d1fff3687303982",
-      "plan.md": "4a177ad63cc0bae17e62cbec8fc11dfc802bb651dbdd71ceb50630fd1fce598d",
+      "spec.md": "c5dab7c99e99934915d4b6f4e93889722422f8b3f304de4dd3a4163c6f5ef3f5",
+      "plan.md": "9cd32f76f2eea8a1b48d45dc9d5d81866546af87810ffc0ef8e0918213383ddc",
       "tasks.md": "17cdb7e65a02b9501c21eed2ef7715a8332ca498be4def83653179f77769ba96",
       "implementation-summary.md": "18257f3cc43102239087d5cb345491787b810c8352c1c885d46abf17c73ca5cb"
     },

@@ -90,7 +90,7 @@ discriminator, and every later phase reads it that way.
 **Rank comes from the array's own order, never from re-sorting by `score`.** The daemon
 blends per-candidate command, intent and conflict bonuses into its sort key, and those
 bonuses are not exposed on the record. A first attempt at the Gate A sweep re-sorted replies
-by the bare `score` field, and that alone inflated the `cli-external-orchestration` resolved
+by the bare `score` field, and that alone inflated the `system-cli-orchestration` resolved
 count from 7 to 44 on tied scores. Reading `lib/scorer/fusion.ts` and re-deriving against
 `recommendations[0]` is what caught it.
 

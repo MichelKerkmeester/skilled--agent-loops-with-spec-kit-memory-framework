@@ -194,7 +194,7 @@
     ],
     "causal_summary": "The 028 dedup fix half-landed",
     "created_at": "2026-09-22T12:49:47Z",
-    "last_save_at": "2026-11-29T20:03:38.726Z",
+    "last_save_at": "2026-12-11T15:09:19.035Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -203,13 +203,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5129b301fbf0492a5feb0d72b95c63ea194bdff997938d753f1219de43540c5e",
+    "source_fingerprint": "sha256:e431f4476de75a6f321c8a7af58da4e2190d43c70320b9b5d6b2352bfa08eec4",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "7fbe04d1493224b2b6cc7f14ef172b997f019c173c2b5b8ce323e63a22ead6b6",
+      "spec.md": "8a21d2a551fcd8974e2b2976e2760a5dd64ef1d877512e897af02532c3a65980",
       "plan.md": "7b6a7a48036d1fc7166251a4783599a48e35029bb68b39ff7349146877457485",
-      "tasks.md": "fa9db7d94bf2cc89317b9f35b1dec9da81c7ff203803fbd3334e9f68f5fe9c75",
-      "implementation-summary.md": "435db658db53fa2bc40590f7ac02ba0c02cbabf750a4d21c37f527cc2a51efc4"
+      "tasks.md": "3c8ecc4bc72f367bc71ed2e89f9c325659f0ed79ecc51fe0bfd877c75e1bd4a1",
+      "implementation-summary.md": "ac50a2a7b22ee799f8ca19b7b33cf58da69332569b6df6a225da2c63a2722246"
     },
     "last_active_at": null
   }

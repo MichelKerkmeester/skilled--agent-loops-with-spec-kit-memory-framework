@@ -106,5 +106,5 @@ Each command exits 0 and writes nothing. `/doctor-runtime-mirrors` runs the mirr
 - [`hooks/README.md`](./hooks/README.md): the link index and what each entry runs
 - [`.skilled/hooks/README.md`](../.skilled/hooks/README.md): the hook cores and the coverage matrix
 - [`.devin/README.md`](../.devin/README.md): the Devin runtime, which inherits the routing rule
-- [the cli-cursor skill](../.skilled/skills/cli-external-orchestration/cli-cursor/README.md): dispatching Cursor from another runtime
+- [the cli-cursor skill](../.skilled/skills/system-cli-orchestration/cli-cursor/README.md): dispatching Cursor from another runtime
 - [`README.md`](../README.md): the repository overview

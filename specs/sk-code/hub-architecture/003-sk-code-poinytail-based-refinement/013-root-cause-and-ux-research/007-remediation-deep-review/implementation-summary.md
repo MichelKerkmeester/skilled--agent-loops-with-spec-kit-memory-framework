@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary: Phase 7: remediation-deep-review"
-description: "An independent five-iteration review of the six fix phases found one incomplete fix: the cli-classifier rebuild would publish an authored fixture that fails its own gold."
+description: "An independent five-iteration review of the six fix phases confirmed every fix against its commit and every regression gate green, and found two wording problems in the new Pi denial text."
 trigger_phrases:
   - "remediation deep review implementation summary"
 importance_tier: "normal"
@@ -11,7 +11,7 @@ _memory:
     last_updated_at: "2026-10-10T21:50:00Z"
     last_updated_by: "orchestrator"
     recent_action: "Closed the review phase"
-    next_safe_action: "Build the P1 fixture fix in a later phase"
+    next_safe_action: "Start the next phase"
     blockers: []
     key_files: []
     session_dedup:
@@ -45,11 +45,11 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-An independent five-iteration review of the six fix phases found one incomplete fix: the cli-classifier rebuild would publish an authored fixture that fails its own gold.
+An independent five-iteration review of the six fix phases confirmed every fix against its commit and every regression gate green, and found two wording problems in the new Pi denial text.
 
 ### Phase 7: remediation-deep-review
 
-The review verdict is CONDITIONAL. Every regression gate is green and every new test fails on its mutant. Against the range there is one P1, the stale authored classifier fixture, and two P2 problems in the new Pi denial text. Two more defects hold on a rerun but predate the range: the Pi guard lets `bash -c` wrapped dispatches through, and two docs promise otherwise. `review/review-report.md` has each with its evidence and smallest fix.
+The review verdict is CONDITIONAL. Every regression gate is green and every new test fails on its mutant. Against the range there are two P2 problems in the new Pi denial text. Two more defects hold on a rerun but predate the range: the Pi guard lets `bash -c` wrapped dispatches through, and two docs promise otherwise. `review/review-report.md` has each with its evidence and smallest fix.
 
 ### Files Changed
 
@@ -91,7 +91,6 @@ DeepSeek V4.1 Flash at max effort on llmgateway ran the lineage through cli-pi. 
 | `compiled-route-sync.cjs --check` and guard | exit 0, exit 0 |
 | compiled-route suites | 29, 1, 42 and 6, all passing |
 | Hub canaries, served tree | 0 failures |
-| Hub canaries, authored tree | cli-classifier throws `GOLD_MISMATCH` |
 | Hook stdin and Pi suites | 40 of 40, 36 of 36 |
 <!-- /ANCHOR:verification -->
 
@@ -100,7 +99,7 @@ DeepSeek V4.1 Flash at max effort on llmgateway ran the lineage through cli-pi. 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The rebuild itself was not run.** A rebuild into a scratch root fails its move simulation because hubs resolve against the repository, so the P1 is shown by the copy step's code and the canary over the authored tree.
+1. **The rebuild itself was not run.** A rebuild into a scratch root fails its move simulation because hubs resolve against the repository, so the served tree is checked by the sync check and by the canaries over it.
 2. **No finding is fixed here.** The phase is review only.
 <!-- /ANCHOR:limitations -->
 

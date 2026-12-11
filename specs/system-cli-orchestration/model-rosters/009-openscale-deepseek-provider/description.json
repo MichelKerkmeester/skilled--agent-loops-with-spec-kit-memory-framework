@@ -1,0 +1,24 @@
+{
+  "specFolder": "system-cli-orchestration/model-rosters/009-openscale-deepseek-provider",
+  "description": "OpenScale DeepSeek V4.1 Flash provider for cli-pi, cli-opencode and deep-loop fan-out",
+  "keywords": [
+    "openscale",
+    "deepseek",
+    "flash",
+    "provider",
+    "cli-pi",
+    "cli-opencode",
+    "deep-loop",
+    "fan-out"
+  ],
+  "lastUpdated": "2026-12-09T08:47:49.539Z",
+  "specId": "009",
+  "folderSlug": "openscale-deepseek-provider",
+  "parentChain": [
+    "system-cli-orchestration",
+    "model-rosters"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

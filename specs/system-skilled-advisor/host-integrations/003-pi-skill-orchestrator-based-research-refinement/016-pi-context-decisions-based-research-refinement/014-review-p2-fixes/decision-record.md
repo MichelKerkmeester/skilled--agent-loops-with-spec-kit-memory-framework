@@ -276,7 +276,7 @@ Forward it to the daemon (Recommended)
 
 Question:
 ```text
-Probe P04 ("rotate the session lifecycle clock when dsh starts an agent or finishes compaction") still routes to cli-external-orchestration at 0.95, with system-skill-advisor second. You asked for P04 to route to the advisor. Metadata can't do it: executor-delegation.ts:55 deliberately lifts any prompt that names an executor CLI such as dsh to 0.95. That file isn't in phase 014's file list (D5), so T032 is blocked. All other work is done, reviewed, and green (full suite 2533 passed vs 2531 on main). How should P04 close?
+Probe P04 ("rotate the session lifecycle clock when dsh starts an agent or finishes compaction") still routes to system-cli-orchestration at 0.95, with system-skill-advisor second. You asked for P04 to route to the advisor. Metadata can't do it: executor-delegation.ts:55 deliberately lifts any prompt that names an executor CLI such as dsh to 0.95. That file isn't in phase 014's file list (D5), so T032 is blocked. All other work is done, reviewed, and green (full suite 2533 passed vs 2531 on main). How should P04 close?
 ```
 
 Options:

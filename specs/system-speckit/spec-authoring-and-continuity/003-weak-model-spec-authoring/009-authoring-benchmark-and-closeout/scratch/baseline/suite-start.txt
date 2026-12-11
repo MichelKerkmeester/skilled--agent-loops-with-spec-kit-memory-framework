@@ -903,7 +903,6 @@ stdout | ../system-deep-loop/runtime/tests/integration/deep-research-postflip-fa
  ✓ ../system-deep-loop/runtime/tests/integration/divergent-pivot.vitest.ts (14 tests) 1534ms
      ✓ produces an identical completed result via prepare / recordPivotSeatResult / finalize as via runDivergentPivot  323ms
  ✓ ../system-deep-loop/runtime/tests/unit/score-fanout-pairs.vitest.ts (42 tests) 1338ms
-     ✓ writes one Jev report and one call record per arm request  473ms
  ✓ runtime/tests/validation-optional-anchors.vitest.ts (1 test) 1230ms
      ✓ does not require optional L2 spec and plan anchors for ANCHORS_VALID  1229ms
  ✓ ../system-deep-loop/runtime/tests/unit/deep-review-recovery-baseline-drain.vitest.ts (2 tests) 1019ms

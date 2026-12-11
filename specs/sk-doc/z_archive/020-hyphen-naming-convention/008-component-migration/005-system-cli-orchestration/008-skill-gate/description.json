@@ -1,0 +1,31 @@
+{
+  "level": "2",
+  "specFolder": "sk-doc/z_archive/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/008-skill-gate",
+  "description": "This read-only rollup gate aggregates phases 001–007 and proves that the complete system-cli-orchestration naming surface is kebab-clean within the",
+  "keywords": [
+    "read-only",
+    "rollup",
+    "gate",
+    "aggregates",
+    "phases",
+    "proves",
+    "complete",
+    "system-cli-orchestration",
+    "naming",
+    "surface",
+    "kebab-clean",
+    "within"
+  ],
+  "lastUpdated": "2026-11-13T10:04:53.721Z",
+  "specId": "008",
+  "folderSlug": "skill-gate",
+  "parentChain": [
+    "sk-doc",
+    "z_archive",
+    "020-hyphen-naming-convention",
+    "008-component-migration",
+    "005-system-cli-orchestration"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

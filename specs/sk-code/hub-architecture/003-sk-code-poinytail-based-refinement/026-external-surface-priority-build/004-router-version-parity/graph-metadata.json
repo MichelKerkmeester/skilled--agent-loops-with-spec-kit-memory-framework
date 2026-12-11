@@ -199,7 +199,7 @@
     ],
     "causal_summary": "`checkVersionParity` in `.skilled/commands/doctor/scripts/parent-skill-check.cjs` (around line 1839) lists `ROUTER.md` among the routing artifacts that must carry the `SKILL.md` version, and soft-fails 13a when it differs",
     "created_at": "2026-10-13T04:45:54Z",
-    "last_save_at": "2026-11-10T05:20:37.722Z",
+    "last_save_at": "2026-12-11T15:08:52.261Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,13 +210,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:36ebffc7c92a60f47a06489a240feea49de9032de6eedf2455163392441a3fbf",
+    "source_fingerprint": "sha256:4d9f7377ddce04344555670aad5377f7455e9c3c08b9d4e4ca819d93a6224ca1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "228c9b28c6624104abc8d94b6af724c13f9ef1f3fde973fe1b563c71ed5754ac",
+      "spec.md": "05524c95c42991c76b662bf28d87297c705597be1c9c7d288bd2ff913c3e52ca",
       "plan.md": "3c551e2a253fbf8da6643e1a7f3c9b97fb850aabdb1822b3398d6cffcd1d8e5e",
       "tasks.md": "d08d79930dfe14157a0e5f38674b00e183836afebd709700c8a0d3c8a35f0bce",
-      "implementation-summary.md": "2f73ce5c1c4e3142fa7e5a65b24cb66d3faa81d04f3ca9aca66c4fe85650f465"
+      "implementation-summary.md": "2a4189d280e102b9c21a3071ded28511191538260992ea31ef4ac5a16edca116"
     },
     "last_active_at": null
   }

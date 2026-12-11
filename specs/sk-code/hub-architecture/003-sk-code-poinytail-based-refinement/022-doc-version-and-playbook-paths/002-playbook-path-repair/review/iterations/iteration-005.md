@@ -29,7 +29,7 @@ None.
 
 ### P1
 
-None new. R1-P1-001 (carried, active) remains the only P1: at HEAD the fleet validator prints exactly one `BACKTICK_PATH_UNRESOLVED` warning (`.cursor/worktrees.json` at `.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:14`) while no Remaining row documents it. Not re-raised here; no new P1 this iteration.
+None new. R1-P1-001 (carried, active) remains the only P1: at HEAD the fleet validator prints exactly one `BACKTICK_PATH_UNRESOLVED` warning (`.cursor/worktrees.json` at `.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:14`) while no Remaining row documents it. Not re-raised here; no new P1 this iteration.
 
 ### P2
 

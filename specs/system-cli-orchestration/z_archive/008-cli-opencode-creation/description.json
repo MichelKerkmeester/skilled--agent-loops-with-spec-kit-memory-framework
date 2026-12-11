@@ -1,0 +1,31 @@
+{
+  "level": "3",
+  "specFolder": "system-cli-orchestration/z_archive/008-cli-opencode-creation",
+  "description": "The framework already ships four cli- orchestrator skills (`cli-claude-code`, `cli-codex`, `cli-copilot`, `cli-gemini`) that let any AI assistant",
+  "keywords": [
+    "framework",
+    "already",
+    "ships",
+    "four",
+    "cli",
+    "orchestrator",
+    "skills",
+    "cli-claude-code",
+    "cli-codex",
+    "cli-copilot",
+    "cli-gemini",
+    "let",
+    "assistant"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.284Z",
+  "specId": "008",
+  "folderSlug": "cli-opencode-creation",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "26-04-26_08-45__drafted-dispatched-implemented-audited-and.md"
+  ]
+}

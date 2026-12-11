@@ -59,7 +59,7 @@ Each moved file is a skill reference now. The rule statement and its firing cond
 |------|--------|---------|
 | `sk-code/shared/references/universal/{evidence-and-proof,root-cause-and-debugging,prevent-overengineering,scope-discipline}.md` | Moved | Rules the implement, debug and verify workflows apply |
 | `sk-git/references/blast-radius.md` | Moved | Reversibility and the stop-for-yes ladder |
-| `cli-external-orchestration/shared/references/delegation-and-orchestration.md` | Moved | The orchestrating posture for dispatch |
+| `system-cli-orchestration/shared/references/delegation-and-orchestration.md` | Moved | The orchestrating posture for dispatch |
 | `sk-doc/sk-create-skill/references/parent-skill/skill-hub-routing.md` | Moved | What may be claimed about hub wiring |
 | `AGENTS.md`, `agents-md-manifest.json` | Modified | Pointers and section numbers retargeted, manifest regenerated |
 | Orchestrate agent in six runtime folders | Modified | Delegation pointer retargeted |

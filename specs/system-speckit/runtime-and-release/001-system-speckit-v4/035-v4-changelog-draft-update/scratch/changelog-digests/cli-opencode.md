@@ -1,6 +1,6 @@
 # cli-opencode changelog digest
 
-Skill path: `.opencode/skills/cli-external-orchestration/cli-opencode/`. Versions covered: v1.3.12.0 through v1.4.3.0 (the last 10 of 24 entries in `changelog/`). Dated entries run 2026-06-07 (`v1.3.14.0.md`) to 2026-08-14 (the confirmation date inside `v1.4.2.0.md`). Three entries carry no release date: `v1.3.12.0.md`, `v1.3.13.0.md` and `v1.4.3.0.md`.
+Skill path: `.opencode/skills/system-cli-orchestration/cli-opencode/`. Versions covered: v1.3.12.0 through v1.4.3.0 (the last 10 of 24 entries in `changelog/`). Dated entries run 2026-06-07 (`v1.3.14.0.md`) to 2026-08-14 (the confirmation date inside `v1.4.2.0.md`). Three entries carry no release date: `v1.3.12.0.md`, `v1.3.13.0.md` and `v1.4.3.0.md`.
 
 ---
 
@@ -20,7 +20,7 @@ Purpose-first rewrite of `README.md` onto the refined skill README template: a o
 
 ### v1.4.0.0
 
-Added a new routable reference leaf, `references/providers-and-models.md`, registered in the hub `leaf-manifest.json`, as the single authority for providers, model ids, the `--variant` effort map and dispatch shapes. REMOVED from the published roster: `kimi-for-coding`, `zai-coding-plan` (GLM), the Token Plan providers `minimax-coding-plan` and `xiaomi-token-plan-ams`, and the plain `gpt-5.6` slugs. The roster kept `deepseek` (v4-pro default and v4-flash), `minimax` Direct (MiniMax-M3), `xiaomi` Direct (mimo-v2.5-pro and -ultraspeed) and OpenAI GPT-5.6 across sol, terra and luna times base, fast and pro. `cli-reference.md` section 5 and the SKILL.md roster were trimmed to a compact residue plus a pointer to the new catalog. No default-model, dispatch-envelope or auth pre-flight behavior changed. Source: `v1.4.0.0.md`, packet `specs/cli-external-orchestration/033-per-mode-provider-model-reference/`.
+Added a new routable reference leaf, `references/providers-and-models.md`, registered in the hub `leaf-manifest.json`, as the single authority for providers, model ids, the `--variant` effort map and dispatch shapes. REMOVED from the published roster: `kimi-for-coding`, `zai-coding-plan` (GLM), the Token Plan providers `minimax-coding-plan` and `xiaomi-token-plan-ams`, and the plain `gpt-5.6` slugs. The roster kept `deepseek` (v4-pro default and v4-flash), `minimax` Direct (MiniMax-M3), `xiaomi` Direct (mimo-v2.5-pro and -ultraspeed) and OpenAI GPT-5.6 across sol, terra and luna times base, fast and pro. `cli-reference.md` section 5 and the SKILL.md roster were trimmed to a compact residue plus a pointer to the new catalog. No default-model, dispatch-envelope or auth pre-flight behavior changed. Source: `v1.4.0.0.md`, packet `specs/system-cli-orchestration/033-per-mode-provider-model-reference/`.
 
 ### v1.3.15.3
 
@@ -63,4 +63,4 @@ Pure formatting sweep adding the sk-doc section dividers that five reference doc
 
 `SKILL.md` frontmatter carries `version: 1.4.3.0`, matching the newest changelog entry `v1.4.3.0.md`. Note a drift worth flagging: `README.md` frontmatter still reads `version: 1.4.2.0`, one release behind, and `v1.4.3.0.md` records only a SKILL.md version bump.
 
-cli-opencode is a mode, not a hub and not standalone. There is no `mode-registry.json` at `cli-opencode/`, and the parent `.opencode/skills/cli-external-orchestration/mode-registry.json` lists it as `workflowMode: "cli-opencode"` with `packetKind` "workflow" and `routingClass: "metadata"`, meaning it is resolved by hub membership and carries no advisor map entry of its own. The parent holds the hub-only files `description.json`, `mode-registry.json` and `hub-router.json`, and `hub-router.json` sets `defaultMode: null`. The mode root holds `SKILL.md`, `README.md`, `references/`, `assets/`, `benchmark/`, `changelog/` and `manual-testing-playbook/`, with no root metadata of its own.
+cli-opencode is a mode, not a hub and not standalone. There is no `mode-registry.json` at `cli-opencode/`, and the parent `.opencode/skills/system-cli-orchestration/mode-registry.json` lists it as `workflowMode: "cli-opencode"` with `packetKind` "workflow" and `routingClass: "metadata"`, meaning it is resolved by hub membership and carries no advisor map entry of its own. The parent holds the hub-only files `description.json`, `mode-registry.json` and `hub-router.json`, and `hub-router.json` sets `defaultMode: null`. The mode root holds `SKILL.md`, `README.md`, `references/`, `assets/`, `benchmark/`, `changelog/` and `manual-testing-playbook/`, with no root metadata of its own.

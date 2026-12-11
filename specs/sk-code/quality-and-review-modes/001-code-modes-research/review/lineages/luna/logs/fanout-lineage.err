@@ -241,7 +241,7 @@ exec
     },
     {
       "matchClass": "query-containment",
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.11.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.11.0.md",
       "phrases": [
         "research review lineages"
       ],

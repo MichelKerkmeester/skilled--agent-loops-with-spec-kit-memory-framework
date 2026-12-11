@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/034-live-plugin-playbook",
+  "spec_folder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/034-live-plugin-playbook",
+  "parent_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "live plugin playbook",
+      "live plugin utilization playbook on opencode v1",
+      "plugin utilization matrix",
+      "live plugin playbook plan",
+      "live plugin playbook tasks",
+      "live plugin playbook acceptance criteria",
+      "live plugin playbook implementation summary"
+    ],
+    "key_topics": [
+      "live",
+      "plugin",
+      "playbook",
+      "utilization",
+      "opencode",
+      "matrix",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      "benchmark/reports/README.md",
+      "scratch/live-runs/results-matrix.md",
+      "scratch/live-runs/round4-rerun.txt",
+      "scratch/live-runs/local-checks.txt",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md",
+      "scratch/live-runs/event-probe-summary.txt",
+      "manual-testing-playbook/manual-testing-playbook.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "benchmark/reports/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "results-matrix.md",
+        "kind": "doc",
+        "path": "scratch/live-runs/results-matrix.md",
+        "source": "derived"
+      },
+      {
+        "name": "round4-rerun.txt",
+        "kind": "file",
+        "path": "scratch/live-runs/round4-rerun.txt",
+        "source": "derived"
+      },
+      {
+        "name": "local-checks.txt",
+        "kind": "file",
+        "path": "scratch/live-runs/local-checks.txt",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "event-probe-summary.txt",
+        "kind": "file",
+        "path": "scratch/live-runs/event-probe-summary.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Every",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Change Type",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Each",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Record",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow Prompt",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The doctor's version battery reports all 17 files in `.opencode/plugins/` as loaded on OpenCode 1.19.3 and active on OpenCode 2.0.32",
+    "created_at": "2026-10-20T16:42:45Z",
+    "last_save_at": "2026-12-11T15:09:05.936Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:80d936219867744c523591624c3f0322e91a8d4908192cf7f13b14ff07a07842",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a5fb8695b36bed198243ac44d16127190ff64e8a4ab8ce2393d44deb18732169",
+      "plan.md": "964a7e234b7ca10c4aa036405124dabfee19396ce33dbe09275f7a9335432a30",
+      "tasks.md": "bd68294b1712122adb3d4eee73a1737c543f1d869339ef9d7bbe59a269a8a162",
+      "implementation-summary.md": "2a9551a49c049bcd42ddbecd8b8dc4feede2be3d5234a507f32a429fc9f2efff"
+    },
+    "last_active_at": null
+  }
+}

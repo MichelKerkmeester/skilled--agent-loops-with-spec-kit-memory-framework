@@ -52,10 +52,10 @@
       ".skilled/skills/sk-git/scripts/worktree-provision-paths.txt",
       ".github/actions/setup/action.yml",
       ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py",
       "scratch/alignment-triage.md",
       "scratch/routing-replay.txt",
-      ".skilled/commands/assets/local-skilled-alignment/executors.json"
+      ".skilled/commands/assets/local-skilled-alignment/executors.json",
+      ".skilled/skills/system-skilled-bots/runtime/README.md"
     ],
     "entities": [
       {
@@ -149,12 +149,6 @@
         "source": "derived"
       },
       {
-        "name": "skill_advisor.py",
-        "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py",
-        "source": "derived"
-      },
-      {
         "name": "alignment-triage.md",
         "kind": "doc",
         "path": "scratch/alignment-triage.md",
@@ -201,11 +195,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The bots skill ships about 10,700 lines of runtime code with no code-folder README in any of its code folders, no feature catalog, and a manual testing playbook that covers hub routing only",
     "created_at": "2026-11-23T18:48:00Z",
-    "last_save_at": "2026-11-24T18:41:02.399Z",
+    "last_save_at": "2026-12-11T15:09:19.069Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,14 +216,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4e294e175d176d68021a879923e7c4689d7107e73f6d66df3b21f9a7708041ab",
+    "source_fingerprint": "sha256:b9330200f17c343eaf73b39dca14c647059b0ab9547794ddc5ebb9b94607bbf9",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e1773a1f30cd47b59b9beb1716e73ca1594b8955efb435caeba1dee8dd72caa0",
-      "plan.md": "69352257e05cf1f763d16bbfed4770318991bc440fb00b7fcdaeb2308e5a2f94",
-      "tasks.md": "7f07ab0b80c599e94a3fc1385135ebc15d30d081724d4719a2a592154a33f22d",
+      "spec.md": "641b071d1a9118ad63ec9a433b8abcf432fc2f49fa9e0a41b1da84340d2c308f",
+      "plan.md": "ba7848479d1783f8401375fec8624162999b0d47b399cbf7ec9512e01147b85e",
+      "tasks.md": "34bf9b720e53d74e0f1ed79c5d1fdb65af711e8cd3f36d8110396398a6a6cac4",
       "decision-record.md": "946d5c40d2dc7fdb7d55891d4d4fab9ede3365b19b861c0d69946bceb2a11a55",
-      "implementation-summary.md": "666d414e5bdac93fb7a1d40f8ed0c430be71ae87f29ebdd32eef0aabf3a0584d"
+      "implementation-summary.md": "3538978ba8b1902259dc62146c0ba2da13c1dc44d260ef5121961789a9d045b2"
     },
     "last_active_at": null
   }

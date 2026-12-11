@@ -20,12 +20,12 @@ Traceability: core=pending overlay=pending
 Resource Map Coverage: resource-map.md not present; skipping coverage gate.
 Coverage Age: 6
 Last 2 ratios: 0.375 -> 0.2
-Last 3 summaries: run 4: Deep-loop reducer and findings parser: 0221336dd4, 900d0bcf85, 77df558665 (correctness) (0.2, {'P0': 0, 'P1': 0, 'P2': 1}) | run 5: Path containment and untrusted input across the epic: generate-leaf-manifest.cjs symlink and git-ignore handling, hook stdin readers (unbounded input, JSON parse of partial input), the Webflow runtime check fix 82d297a374, and drift-guard or checker scripts that shell out with interpolated paths (security) (0.375, {'P0': 0, 'P1': 0, 'P2': 3}) | run 6: sk-code-review checkers and rule canary: 637eeaeb2e, da9ded3b36, 26df6c4a8a, 4dab32444c, 3cf65c519e, eda0cb91e4. Ran check-rule-copies.js and its test and the hub canaries read-only; the jev-transport-single defer is confirmed on main (0.2, {'P0': 0, 'P1': 0, 'P2': 2})
+Last 3 summaries: run 4: Deep-loop reducer and findings parser: 0221336dd4, 900d0bcf85, 77df558665 (correctness) (0.2, {'P0': 0, 'P1': 0, 'P2': 1}) | run 5: Path containment and untrusted input across the epic: generate-leaf-manifest.cjs symlink and git-ignore handling, hook stdin readers (unbounded input, JSON parse of partial input), the Webflow runtime check fix 82d297a374, and drift-guard or checker scripts that shell out with interpolated paths (security) (0.375, {'P0': 0, 'P1': 0, 'P2': 3}) | run 6: sk-code-review checkers and rule canary: 637eeaeb2e, da9ded3b36, 26df6c4a8a, 4dab32444c, 3cf65c519e, eda0cb91e4. Ran check-rule-copies.js and its test and the hub canaries read-only (0.2, {'P0': 0, 'P1': 0, 'P2': 2})
 Stuck count: 0
 Provisional Verdict: PENDING hasAdvisories=false
 Stop policy: max-iterations (convergence is telemetry only; broaden the angle, never synthesize early)
 
-ITERATION FOCUS (orchestrator-assigned): sk-code-skilled drift guards and doc-claim checks: 817ff5b2a7, d2701afc3b, e9ecf8bb5f, 07189a66f8, 0da902346a. Run run-all-drift-guards.sh read-only. Confirm or refute: the leaf manifest tests show 26 pass 16 fail (cli-classifier closure, fixed-routing count 7 vs 6)
+ITERATION FOCUS (orchestrator-assigned): sk-code-skilled drift guards and doc-claim checks: 817ff5b2a7, d2701afc3b, e9ecf8bb5f, 07189a66f8, 0da902346a. Run run-all-drift-guards.sh read-only. Confirm or refute: the leaf manifest tests show 26 pass 16 fail
 Before starting, read .skilled/agents/deep-review.md (your agent definition) and follow its contract.
 The repository is a git checkout at main 5d9c970447; use `git show`, `git diff`, `git log` and test commands read-only to prove each finding.
 Every finding must carry a reproducing command or an exact file:line read in its evidence; a claim you could not prove goes under a 'Not proven' heading, never as a finding.

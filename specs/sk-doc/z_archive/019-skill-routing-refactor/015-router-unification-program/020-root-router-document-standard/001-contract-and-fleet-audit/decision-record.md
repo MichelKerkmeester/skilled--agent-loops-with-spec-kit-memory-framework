@@ -185,7 +185,7 @@ A location migration does not authorize a fallback-policy change. Only three sta
 
 ### Decision
 
-**We chose**: Repoint the literal legacy path to `ROUTER.md` only for cli-external-orchestration, sk-design, and system-deep-loop. Preserve sk-prompt, sk-doc, and sk-code stage-one defaults. Leave mcp-tooling unchanged. Record stage-two `DEFAULT_RESOURCE` independently.
+**We chose**: Repoint the literal legacy path to `ROUTER.md` only for system-cli-orchestration, sk-design, and system-deep-loop. Preserve sk-prompt, sk-doc, and sk-code stage-one defaults. Leave mcp-tooling unchanged. Record stage-two `DEFAULT_RESOURCE` independently.
 
 ### Alternatives Considered
 

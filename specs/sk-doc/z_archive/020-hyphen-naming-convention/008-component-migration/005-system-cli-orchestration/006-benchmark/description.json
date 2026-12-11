@@ -1,0 +1,32 @@
+{
+  "level": "2",
+  "specFolder": "sk-doc/z_archive/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/006-benchmark",
+  "description": "The system-cli-orchestration benchmark boundary currently contains only a .gitkeep marker, but the phase must protect the surface if fixtures,",
+  "keywords": [
+    "system-cli-orchestration",
+    "benchmark",
+    "boundary",
+    "currently",
+    "contains",
+    "only",
+    "gitkeep",
+    "marker",
+    "phase",
+    "must",
+    "protect",
+    "surface",
+    "fixtures"
+  ],
+  "lastUpdated": "2026-11-13T10:04:53.720Z",
+  "specId": "006",
+  "folderSlug": "benchmark",
+  "parentChain": [
+    "sk-doc",
+    "z_archive",
+    "020-hyphen-naming-convention",
+    "008-component-migration",
+    "005-system-cli-orchestration"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

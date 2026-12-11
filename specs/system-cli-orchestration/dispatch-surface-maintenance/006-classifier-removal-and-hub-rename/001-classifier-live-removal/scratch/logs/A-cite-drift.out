@@ -1,0 +1,18 @@
+Both prior-attempt files were already complete (`classifier-cite-drift-scan.mjs` and `test_cite_drift_advisory.py` deleted, `cite-drift-scan.mjs` census-only). I finished the remaining five.
+
+**What I changed**
+
+- `validate_document.py`: dropped the "Citation drift advisory" docstring block, the `CITE_DRIFT_*` constants, `print_cite_drift_advisory()` and its call at the end of the human report, plus the now-unused `shutil` and `subprocess` imports.
+- `test-cite-drift-scan.mjs`: 1947 → 688 lines. Removed the classifier import, the stub `jev` binary and its PATH entry, `makeDrawFixture`, `makeGitShowCounter`, the overlap-advisory test, the draw tests, and every gate/verdict/arm/advise test. Adapted `runMain`, `runCensus` and the malformed-redirect test to the smaller CLI (no `--labels`, `--draw`, `--out`, `--overlap`, `--jev`, `--advise`), and dropped the `MARGIN_LINE`, `parseLabels` and `USAGE` imports.
+- `test-cite-drift-gate.mjs`: kept — it tests `cite-drift-gate.mjs`, not the advisory — and removed the four `JEV_*`/`SKDOC_CITE_DRIFT_*` names and the "backend endpoints" clause from `cleanEnv`.
+- `test_render_checks.py`, `test_validate_exempt.py`: `dict(os.environ)` without the override.
+- `test_validation_switch.py`: the line-81 comment now cites `SESSION_HANDOVER_GOAL=0`, a real off-value line in `hook-flags.env.example`.
+- Tidy in `cite-drift-scan.mjs`: the entry-point divider had a stray double blank and no section number; it is now `3. ENTRY POINT` with the file's standard rule.
+
+**Verification** — all green: census suite 23/23, census script runs, pytest 48 passed, validator exit 0, gate suite 5/5.
+
+Two things need someone else: `.skilled/skills/sk-doc/scripts/tests/README.md:78` still names the deleted `classifier-cite-drift-scan.mjs` arm, and `cite-drift-redirects.json` (changed by the earlier attempt, outside my file list) still carries rules pointing at the removed `cli-classifier`/`cli-jev` paths.
+
+FILES: `.skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs` (deleted), `.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs`, `.skilled/skills/sk-doc/shared/scripts/validate_document.py`, `.skilled/skills/sk-doc/scripts/tests/test-cite-drift-scan.mjs`, `.skilled/skills/sk-doc/scripts/tests/test_cite_drift_advisory.py` (deleted), `.skilled/skills/sk-doc/scripts/tests/test-cite-drift-gate.mjs`, `.skilled/skills/sk-doc/scripts/tests/test_render_checks.py`, `.skilled/skills/sk-doc/scripts/tests/test_validate_exempt.py`, `.skilled/skills/sk-doc/scripts/tests/test_validation_switch.py`
+VERIFY: `node --test …/test-cite-drift-scan.mjs` → tests 23, pass 23, fail 0; `node …/cite-drift-scan.mjs | tail -3` → exit 0, dead lines printed; `pytest -q test_render_checks.py test_validate_exempt.py test_validation_switch.py` → 48 passed; `validate_document.py .skilled/skills/sk-doc/SKILL.md` → VALID, exit=0; `node --test …/test-cite-drift-gate.mjs` → tests 5, pass 5, fail 0
+LEFT: none in my files — `rg -n -i "jev|cli-classifier|classifier-cite"` over all nine paths returns no match (the two deleted paths no longer exist)

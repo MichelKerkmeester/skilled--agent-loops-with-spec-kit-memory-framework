@@ -48,7 +48,7 @@ _memory:
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [x] T-001 Read the grandfather list and confirm every entry is a parent identifier whose nested modes inherit its exemption. Evidence: the ten entries are `cli-external-orchestration`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-doc`, `sk-git`, `sk-prompt`, `system-deep-loop`, `system-skill-advisor`, `system-spec-kit`, all parent ids.
+- [x] T-001 Read the grandfather list and confirm every entry is a parent identifier whose nested modes inherit its exemption. Evidence: the ten entries are `system-cli-orchestration`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-doc`, `sk-git`, `sk-prompt`, `system-deep-loop`, `system-skill-advisor`, `system-spec-kit`, all parent ids.
 - [x] T-002 Establish the discovered root set so the allowlist is written against measurement rather than an assumed inventory. Evidence: a `--strict` fleet run emits exactly 41 package result lines, which is the set the allowlist names.
 <!-- /ANCHOR:phase-1 -->
 

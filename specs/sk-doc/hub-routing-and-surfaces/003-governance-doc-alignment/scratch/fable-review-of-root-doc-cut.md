@@ -112,7 +112,7 @@ Evidence for the unchanged core: the Four Laws, PLAN-WORKFLOW LOCK steps 1-3, Co
 | word 299 | `sk-git/SKILL.md:78-99` | confirmed |
 | word 77 | `delegation-and-orchestration.md:86-91` | confirmed |
 | word 117 | "command-spec-kit is not a live skill ... appears in no advisor data file" | **absent, claim is false.** `system-skill-advisor/runtime/lib/scorer/projection.ts:65-78` (hand-authored bridge) and `:159-163` (generated bridge, `routingEnabled: true`, `lifecycleStatus: 'active'`) define it, keyed to `/speckit:plan`, `/speckit:resume`, `/deep:research`, `/deep:review`. The audit searched `runtime/data/` and test fixtures only. |
-| word 116 | `cli-external-orchestration/SKILL.md:186` | confirmed |
+| word 116 | `system-cli-orchestration/SKILL.md:186` | confirmed |
 | word 123-125 | `REPO RULES.md:15-18, 29-32` | confirmed |
 | word 344-352 | `system-spec-kit/SKILL.md:536`, `folder-structure.md:94` | confirmed |
 
@@ -147,7 +147,7 @@ Evidence for the unchanged core: the Four Laws, PLAN-WORKFLOW LOCK steps 1-3, Co
    - **Never choose the workspace yourself, and never create a branch with git primitives.** When a git workspace trigger fires, ask the operator to choose **A) Create a git worktree** or **B) Work on current branch**, and wait. Branches come only from `sk-git`'s commands.
    ```
 
-Pre-existing and out of scope, noted only: `cli-external-orchestration/SKILL.md:179` and the seven `cli-*/SKILL.md` files cite "AGENTS.md §7" for the agent directory, which is §9 in every version. `.opencode/agents/code.md:360-361` cites §4 for confidence and Logic-Sync, which are §2 and §7.
+Pre-existing and out of scope, noted only: `system-cli-orchestration/SKILL.md:179` and the seven `cli-*/SKILL.md` files cite "AGENTS.md §7" for the agent directory, which is §9 in every version. `.opencode/agents/code.md:360-361` cites §4 for confidence and Logic-Sync, which are §2 and §7.
 
 **4. Semantic drift**
 

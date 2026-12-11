@@ -190,7 +190,7 @@
     ],
     "causal_summary": "A repo-wide scan found one hundred thirty-one code and script folders under `.opencode/skills` that contain source files but no `README.md`, so a developer opening one gets no orientation before reading the code",
     "created_at": "2026-07-22T13:08:27.050Z",
-    "last_save_at": "2026-11-10T05:27:08.045Z",
+    "last_save_at": "2026-12-11T15:09:00.105Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -199,13 +199,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:a27804651ab508770478595beef5f013e876276e8a6e63c67fa7c6cf66e587f2",
+    "source_fingerprint": "sha256:1f150519ba6b21b34500f20995d5eea5f73795db42974961537956ccca7a0678",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "27964a33ce8a1577a2bf39a7d4959d1e69b9e73512cb9ce0696f57430556a3c3",
+      "spec.md": "943125d6533a913305778837de694d7a3b0c1b6129ac4f12e11177f10c721103",
       "plan.md": "32942642e3126ba0a1d79846c2a8f6a5e01f7040959168571ca39f0f12efb522",
-      "tasks.md": "63198598d74ee0e3064a2a9aaa6517dbbf852c44d396e497426c25b6000abdb1",
-      "implementation-summary.md": "4cbe20b0f10493e62c0255b9c9b91ee5fa33ce4e31beeb090ecc973402e2932f"
+      "tasks.md": "0ade29b0558fe0b972b8c72cc3ddf316d40f5aa1779e2e08bcdd1dc35b4381da",
+      "implementation-summary.md": "6f8582d49fb83a7ff1b0e5311e22d70a55396940d835eb6141438233a6b2fc90"
     },
     "last_active_child_id": null,
     "last_active_at": null

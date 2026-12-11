@@ -79,14 +79,14 @@
       "severity": "P2",
       "title": "The cli-codex hard rule and its default non-interactive example disagree about stdin closure",
       "dimension": "maintainability",
-      "file": ".opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:7-10,207-218",
+      "file": ".opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:7-10,207-218",
       "evidence": "The hard rule requires </dev/null for every non-interactive codex exec, but the default non-interactive invocation example omits it; the shared runtime separately closes child stdin.",
       "recommendation": "Add </dev/null to non-interactive examples or explicitly mark interactive examples and exempt them by contract.",
       "disposition": "active",
       "findingClass": "documentation-contract-drift",
       "scopeProof": "Read the canonical skill, its README and executor runtime; traced actual child input handling to bound severity.",
       "affectedSurfaceHints": [
-        ".opencode/skills/cli-external-orchestration/cli-codex/SKILL.md",
+        ".opencode/skills/system-cli-orchestration/cli-codex/SKILL.md",
         ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts"
       ],
       "content_hash": "b3d7a1bfd0a53b7fbf180fe4e0a274ffe042939ee8ca344ab40f9542bb7ef938"

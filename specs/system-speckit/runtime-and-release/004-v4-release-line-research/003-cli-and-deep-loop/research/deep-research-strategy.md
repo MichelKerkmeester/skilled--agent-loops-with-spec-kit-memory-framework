@@ -54,7 +54,7 @@ When an inbox row targets an existing registry question but carries different te
 ---
 
 ## 2. TOPIC
-Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-loop cluster: .skilled/skills/cli-external-orchestration/**, .skilled/skills/cli-classifier/**, .skilled/skills/system-deep-loop/** and .skilled/commands/deep/**. Find seven types: drift (release note vs code vs docs), misalignment with sk-code, sk-doc or Skilled canon, bugs (each with a repro command or failing check), improvement, operator and AI-user UX, over-engineering (name what breaks if removed), extension. Each finding states type, severity P0/P1/P2, a [SOURCE: path:line] you opened this iteration, the release that introduced it, confidence and a verify command. Release notes: .skilled/changelog/skilled/v4.0.*.md. Tags: v4.0.0.0 3fed08373e, .1 bcb775402e, .2 7980001709, .3 c9bd4b156c, .4-.10 4d8f403355, .11 e2b2e393fa, .12 7fecd5f219, .13 42b41dd286, .14 bb9b9d1c09, .15 22c3a9b2c7, .16 f459b06479, v4.0.1.0 6a93a2cfeb, v4.0.2.0 51f70a0317; always path-limit git diff. Read-only outside your research folder.
+Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-loop cluster: .skilled/skills/system-cli-orchestration/**, .skilled/skills/system-deep-loop/** and .skilled/commands/deep/**. Find seven types: drift (release note vs code vs docs), misalignment with sk-code, sk-doc or Skilled canon, bugs (each with a repro command or failing check), improvement, operator and AI-user UX, over-engineering (name what breaks if removed), extension. Each finding states type, severity P0/P1/P2, a [SOURCE: path:line] you opened this iteration, the release that introduced it, confidence and a verify command. Release notes: .skilled/changelog/skilled/v4.0.*.md. Tags: v4.0.0.0 3fed08373e, .1 bcb775402e, .2 7980001709, .3 c9bd4b156c, .4-.10 4d8f403355, .11 e2b2e393fa, .12 7fecd5f219, .13 42b41dd286, .14 bb9b9d1c09, .15 22c3a9b2c7, .16 f459b06479, v4.0.1.0 6a93a2cfeb, v4.0.2.0 51f70a0317; always path-limit git diff. Read-only outside your research folder.
 
 ---
 
@@ -65,8 +65,7 @@ Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-lo
 - [x] Mode retirement (v4.0.0.7): which remnants of agent-improvement or model-benchmark survive in system-deep-loop runtime code, mode-registry.json, /deep:* commands or tests?
 - [x] Convergence (v4.0.0.3, v4.0.0.16): do runtime/scripts/convergence.cjs and deep-research/scripts/reduce-state.cjs honor stopPolicy, minIterations and the four convergence modes as deep-research/references/convergence/convergence.md documents?
 - [x] Write containment and lane resume (v4.0.0.16): does runtime/lib/deep-loop/write-containment.ts and the fan-out resume path do what the v4.0.0.16 note claims?
-- [x] cli-classifier and cli-jev (v4.0.0.2, v4.0.0.3, v4.0.1.0): do the router phrases, Jev feature switches and stored-key behavior in .skilled/skills/cli-classifier/** match the notes and their own hub-router.json, mode-registry.json and ROUTER.md?
-- [ ] Hub canon (v4.0.1.0): do the cli-external-orchestration and cli-classifier hubs and every mode follow the parent-hub canon and the rule that each skill routes from its own ROUTER.md?
+- [ ] Hub canon (v4.0.1.0): does the system-cli-orchestration hub and every mode follow the parent-hub canon and the rule that each skill routes from its own ROUTER.md?
 - [x] Over-engineering: which system-deep-loop runtime surfaces (divergent pivot, legacy projection, idea lifecycle, observability, wave planner) have no live caller or test, and what would break if each were removed?
 - [x] UX: which steps of deep-research-auto.yaml, deep-research-presentation.txt or the cli-*/SKILL.md dispatch rules are unclear, contradictory or impossible to execute for the operator or an AI user?
 - [x] Extension: which concrete extensions of the fan-out runner, the executor registry or ai-council would remove the manual steps and defects found in this cluster?
@@ -96,7 +95,7 @@ Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-lo
 - Mode retirement (v4.0.0.7): which remnants of agent-improvement or model-benchmark survive in system-deep-loop runtime code, mode-registry.json, /deep:* commands or tests?
 - Convergence (v4.0.0.3, v4.0.0.16): do runtime/scripts/convergence.cjs and deep-research/scripts/reduce-state.cjs honor stopPolicy, minIterations and the four convergence modes as deep-research/references/convergence/convergence.md documents?
 - Write containment and lane resume (v4.0.0.16): does runtime/lib/deep-loop/write-containment.ts and the fan-out resume path do what the v4.0.0.16 note claims?
-- cli-classifier and cli-jev (v4.0.0.2, v4.0.0.3, v4.0.1.0): do the router phrases, Jev feature switches and stored-key behavior in .skilled/skills/cli-classifier/** match the notes and their own hub-router.json, mode-registry.json and ROUTER.md?
+- Hub canon (v4.0.1.0): does the system-cli-orchestration hub and every mode follow the parent-hub canon and the rule that each skill routes from its own ROUTER.md?
 - Over-engineering: which system-deep-loop runtime surfaces (divergent pivot, legacy projection, idea lifecycle, observability, wave planner) have no live caller or test, and what would break if each were removed?
 - UX: which steps of deep-research-auto.yaml, deep-research-presentation.txt or the cli-*/SKILL.md dispatch rules are unclear, contradictory or impossible to execute for the operator or an AI user?
 - Extension: which concrete extensions of the fan-out runner, the executor registry or ai-council would remove the manual steps and defects found in this cluster?
@@ -163,9 +162,9 @@ Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-lo
 <!-- ANCHOR:carried-forward-open-questions -->
 ## 11A. CARRIED-FORWARD OPEN QUESTIONS
 - Single-executor dispatch: the *ordering* and *missing-branch* defects are now evidenced, but the (iteration 1)
-- Convergence, write containment, cli-classifier/cli-jev, hub canon, over-engineering beyond the (iteration 1)
+- Convergence, write containment, hub canon, over-engineering beyond the (iteration 1)
 - Mode retirement (v4.0.0.7): not started. (iteration 1)
-- Convergence (`convergence.cjs`, `reduce-state.cjs` vs `convergence.md`), write containment/lane resume, `cli-classifier`/`cli-jev`, hub canon, over-engineering beyond the census case — all still open. (iteration 2)
+- Convergence (`convergence.cjs`, `reduce-state.cjs` vs `convergence.md`), write containment/lane resume, hub canon, over-engineering beyond the census case — all still open. (iteration 2)
 - Single-executor dispatch: which `if_cli_*` branches in `deep-research-auto.yaml` and `deep-review-auto.yaml` carry placeholder, field-name or ordering defects? (deferred from iteration 1) (iteration 2)
 - Where does `check-review-findings.js` / `check-review-final-line.js` live (v4.0.0.6 names them in "the review mode's `scripts/` folder"), and does it enforce the `Case:` line on saved reviews? Not found at two guessed `sk-code/scripts` and `sk-code/assets/scripts` paths. (iteration 2)
 - Executor failure handling: quota errors and builder throws under the single-executor workflow. (iteration 2)
@@ -176,18 +175,15 @@ Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-lo
 - Write containment and lane resume (v4.0.0.16): does `runtime/lib/deep-loop/write-containment.ts` (iteration 3)
 - NEW — `stopPolicy: max-iterations` makes convergence telemetry-only. Is there a config value or (iteration 3)
 - Extension: what would remove the manual steps and defects found in this cluster. (iteration 3)
-- `cli-classifier` and `cli-jev` (v4.0.0.2, v4.0.0.3, v4.0.1.0): router phrases, Jev feature (iteration 3)
-- Hub canon (v4.0.1.0): parent-hub canon across `cli-external-orchestration` and `cli-classifier`. (iteration 3)
+- Hub canon (v4.0.1.0): parent-hub canon across `system-cli-orchestration`. (iteration 3)
 - UX: which steps of `deep-research-auto.yaml` are unclear, contradictory or impossible. (iteration 3)
-- `cli-classifier` / `cli-jev`: router phrases, Jev feature switches, stored-key behaviour. (iteration 4)
 - UX: which steps of `deep-research-auto.yaml` / `deep-research-presentation.txt` are unclear, (iteration 4)
 - NEW — does anything validate the `containment.mode` value in `deep-research-config.json` for (iteration 4)
 - Executor failure handling: quota errors (devin `resource_exhausted`) and builder throws under (iteration 4)
 - Hub canon (v4.0.1.0): parent-hub canon and per-skill `ROUTER.md` routing. (iteration 4)
 - Extension: what concrete change removes the manual steps and defects in this cluster. (iteration 4)
-- NEW — F5's class: is there any validator that compares `ROUTER.md` frontmatter version and the (iteration 5)
 - UX: which steps of `deep-research-auto.yaml`, `deep-research-presentation.txt` or the (iteration 5)
-- Hub canon beyond the classifier: do `cli-external-orchestration` and its seven modes follow the (iteration 5)
+- Hub canon beyond the hub: do `system-cli-orchestration` and its seven modes follow the (iteration 5)
 - Extension: what removes the manual steps and defects in this cluster? F1 and F3 now suggest one: (iteration 5)
 - Over-engineering: which system-deep-loop runtime surfaces have no live caller or test? (iteration 5)
 - **Over-engineering:** unresolved in the other direction — this iteration *falsified* one removal candidate (`mode-registry` `aliases` is live, F3) but the divergent pivot, legacy projection, idea lifecycle, observability and wave planner surfaces remain uncensused. (iteration 6)
@@ -223,7 +219,7 @@ Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-lo
 - **UX**: two of the three `*-presentation.txt` assets are still unexamined; F2 and F4 are `deep-review-*` instances and the `deep-research-*` twin has not been compared against them. (iteration 11)
 - **Shell-hop class**: does the same raw-interpolation pattern exist in `deep-research-auto.yaml` and in the `if_cli_*` branches? F2 gives the search key (`"{...}"` inside a `--flag` in a YAML `command`/`run` step). (iteration 11)
 - **Over-engineering** — `runtime-capabilities.json` plus the un-called `dispatchSeat` seam, blast radius still unchecked. (iteration 12)
-- **Hub canon, narrowed twice.** New evidence: 9 of 9 hub packets (7 cli modes + both hubs) ship a `ROUTER.md`, and every `SKILL.md` references it (1–13 references each), so the "each skill routes from its own `ROUTER.md`" rule holds structurally. Still unproven: parent-hub canon under `package_skill.py --strict` for the hub and its seven modes. That is now the only unexplained half. (iteration 12)
+- **Hub canon, narrowed twice.** New evidence: 8 of 8 hub packets (7 cli modes + the hub) ship a `ROUTER.md`, and every `SKILL.md` references it (1–13 references each), so the "each skill routes from its own `ROUTER.md`" rule holds structurally. Still unproven: parent-hub canon under `package_skill.py --strict` for the hub and its seven modes. That is now the only unexplained half. (iteration 12)
 - **UX** — two of three `*-presentation.txt` assets unread; the `deep-research-*` twin never compared against the `deep-review-*` instances in F2/F4 of earlier iterations. (iteration 12)
 - **Drift method** — F1 is a second instance of "release note claims a sweep, tree shows a partial sweep". A `git log --name-only` pass per tag against each note's headline list would close the class in one action. (iteration 12)
 - **Executor failure handling** — eighth iteration carried. Unread: what a single-executor run records for a devin `resource_exhausted` or a builder throw. (iteration 12)
@@ -234,13 +230,13 @@ Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-lo
 - **v4.0.0.16 fast-mode half** — "Pi's fast mode also sends GPT-6.1 Terra on the priority service tier". A `priority` grep over `.pi/extensions/pi-fast-mode-w-subagent-support` matched only benchmark fixtures, no source, so the claim is neither confirmed nor refuted. Needs the tier map read directly. (iteration 13)
 - **Executor failure handling** (v4.0.0.3, v4.0.0.16) — ninth iteration carried. Still unread: what a single-executor run records for a devin `resource_exhausted`, or a builder throw. (iteration 13)
 - **Executor failure handling** (v4.0.0.3, v4.0.0.16) — tenth iteration carried, still unread: what a single-executor run records for a devin `resource_exhausted` or a builder throw. (iteration 14)
-- **Hub canon, mode half:** `package_skill.py --check --strict` across the seven `cli-external-orchestration` modes and the three `system-deep-loop` modes. Two of nine packets proven. (iteration 14)
+- **Hub canon, mode half:** `package_skill.py --check --strict` across the seven `system-cli-orchestration` modes and the three `system-deep-loop` modes. Two of nine packets proven. (iteration 14)
 - **`v4.0.0.12` doctor routing for deep-loop:** the note claims deep-loop prompts suggest `/doctor:deep-loop`; no cluster commit corroborates it, so the fix must live in the doctor/advisor trees. One read of `.skilled/commands/doctor/deep-loop.md` and the advisor hint map closes it. (iteration 14)
 - **F1's runtime repro** needs write authority the leaf does not have: `--bogus-flag` exiting 0 through the gateway is still unconfirmed. (iteration 14)
 - **`/doctor:setup` "lists all 17 doctor commands"** — uncounted in this iteration; cheap to verify against `.skilled/commands/doctor/`. (iteration 14)
 - **v4.0.0.16 fast-mode half** — "Pi's fast mode also sends GPT-6.1 Terra on the priority service tier": a `priority` grep over `.pi/extensions/pi-fast-mode-w-subagent-support` matched only fixtures, so the tier map still needs a direct read. (iteration 14)
 - **UX:** two of three `*-presentation.txt` assets remain unread; the `deep-research-*` twin has never been compared with the `deep-review-*` instances. (iteration 14)
-- package_skill.py --strict conformance across the cli-external-orchestration hub, the cli-classifier hub and the deep-loop modes. Structural routing is proven; conformance is not. (iteration 15)
+- package_skill.py --strict conformance across the system-cli-orchestration hub and the deep-loop modes. Structural routing is proven; conformance is not. (iteration 15)
 - Which token map binds {generation} versus {config.lineage.generation}? The spelling split is proven; the binding is not. (iteration 15)
 - f-iter015-010 — drift, P2. The append gateway strips the fields the leaf contract requires. (iteration 15)
 - Item 9 above: does append-mode-event.cjs parseArgs reject unknown options? Body unread; parseArgs at line 58 is the entry point. (iteration 15)
@@ -273,11 +269,10 @@ Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-lo
 - Mid-run quota handling (devin `resource_exhausted`) and builder throws: still unread across the whole run; only the pre-spawn refusal path is evidenced. (iteration 20)
 - `--pure` validity for the installed OpenCode (f-iter018-003); unknown-token `{...}` render policy. (iteration 20)
 - Hub canon (v4.0.1.0) `package_skill.py --strict` conformance for the hub and its seven modes — carried to the ceiling, unresolved. (iteration 20)
-- **A third confirmation of the "documented surface absent from the tree" class** (f-iter021-002 (iteration 21)
+- **A third confirmation of the "documented surface absent from the tree" class** (the second after the `check-review-findings.js` question) — where else does a release note name a command or script the line no longer ships? (iteration 21)
 - **Hub canon** (`package_skill.py --strict` across the hub and its seven modes): still unproven, (iteration 21)
 - **Mid-run executor failure** (devin `resource_exhausted`, a builder throw): still unread across (iteration 21)
 - **`--pure` validity** for the installed OpenCode (f-iter018-003) and the unknown-token `{...}` (iteration 21)
-- **Whether `spawnCli`'s `code: null` timeout outcome reaches a caller as exit 0.** `spawnCli` (iteration 21)
 - `divergence.overrides` is still summarised by `step_read_state` on both sides, but the auto (iteration 22)
 - Does `validateSessionStateHierarchy` in `runtime/lib/council/session-state-hierarchy.cjs` (iteration 22)
 - Carried: hub canon `package_skill.py --strict`; mid-run executor failure (devin (iteration 22)
@@ -322,12 +317,12 @@ Release notes: .skilled/changelog/skilled/v4.0.<x>.md (19 files).
 
 Evidence bar set by the orchestrator: every finding names its type (drift, misalignment, bug, improvement, UX, over-engineering, extension), severity P0/P1/P2, a [SOURCE: path:line] opened in this iteration, the release that introduced it, a confidence and a verify command. A bug needs a repro command or a failing check. Restating a release note is not a finding. The orchestrator opens at least two citations per iteration.
 
-Cluster diff size per release (files changed, path-limited to cli-external-orchestration, cli-classifier, system-deep-loop, commands/deep): beta.1->.0 3564; .0->.1 132; .1->.2 284; .2->.3 657; .3->.4-10 1130; ->.11 19; ->.12 0; ->.13 188; ->.14 68; ->.15 294; ->.16 65; ->4.0.1.0 761; ->4.0.2.0 258.
+Cluster diff size per release (files changed, path-limited to the cluster paths): beta.1->.0 3564; .0->.1 132; .1->.2 284; .2->.3 657; .3->.4-10 1130; ->.11 19; ->.12 0; ->.13 188; ->.14 68; ->.15 294; ->.16 65; ->4.0.1.0 761; ->4.0.2.0 258.
 
 Orchestrator observations to verify, not conclusions: deep-research-auto.yaml names the executor field `config.executor.type`, while runtime/lib/deep-loop/executor-config.ts treats `type` as a deprecated alias of `kind`. The if_cli_devin branch builds dispatchId from `{generation}` while post_dispatch_validate uses `{config.lineage.generation}`.
 
 Generation 1 (archived under research_archive/, executor cli-devin deepseek-v4-1-flash-max) completed two iterations before Devin's daily quota ran out (`Your daily usage quota has been exhausted`, errorKind resource_exhausted). Its findings, verified by the orchestrator, are settled; do not redo them:
-- Hermes removal: no live reference to cli-hermes, .hermes/ or the hermes function remains in cli-external-orchestration, system-deep-loop or commands/deep outside changelog history.
+- Hermes removal: no live reference to cli-hermes, .hermes/ or the hermes function remains in system-cli-orchestration, system-deep-loop or commands/deep outside changelog history.
 - DeepSeek Harness: hard-rules.json declares 13 rules; the fan-out builder enforces 12, with no-repo-root-dotenv unchecked because cwd is path.resolve(options.lineageDir) and never compared with repoRoot (fanout-run.cjs:3005,3056). One error message covers a missing route or lineage patch (fanout-run.cjs:3011-3012). The note's "three patches" omits the optional persona and MCP patches. The DSH roster lives twice (executor-config.ts DSH_SUPPORTED_MODELS and fanout-run.cjs DSH_ALLOWED_MODELS) and DSH_VERSION only in fanout-run.cjs.
 - Orchestrator-confirmed bug: deep-research-auto.yaml has no if_cli_deepseek_harness branch, and the shared builder throws `cli-deepseek-harness requires a lineage directory` on the single-executor path because that branch passes only { env, cwd }. Repro: node -e "require('./.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs').buildLineageCommand({kind:'cli-deepseek-harness',model:'deepseek-v4.1-flash',sandboxMode:'workspace-write'},'x','workspace-write','acceptEdits',{env:process.env,cwd:process.cwd()})".
 - Orchestrator observation: the gateway-projected iteration row in deep-research-state.jsonl keeps only type, iteration, run, status, newInfoRatio, ruledOut and timestamp, while the YAML's post_dispatch_validate lists focus and mode as required JSONL fields; verify-iteration.cjs passed anyway.

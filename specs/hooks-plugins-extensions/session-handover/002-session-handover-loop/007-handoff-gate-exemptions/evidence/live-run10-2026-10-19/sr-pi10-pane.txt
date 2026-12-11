@@ -12,7 +12,6 @@ Model scope: gpt-6-luna, gpt-6-luna, deepseek-v4.1-flash, deepseek-v4.1-flash, c
   AGENTS.md
 
 [Skills]
-  btw, cli-classifier, cli-external-orchestration, cli-orca, mcp-code-mode, mcp-tooling, sk-code, sk-design, sk-doc, sk-git, sk-prompt, sk-vision, system-deep-loop, system-skill-advisor,
 system-spec-kit
 
 [Prompts]
@@ -22,7 +21,6 @@ system-spec-kit
 /speckit-handoff, /speckit-implement, /speckit-plan, /speckit-resume, /speckit-save, /speckit-search, /vision
 
 [Extensions]
-  .pi/extensions/pi-fast-mode-w-subagent-support/src, @juicesharp/rpiv-ask-user-question, @juicesharp/rpiv-todo, agent/extensions/pi-fast-mode-w-subagent-support/src, classifier-injection-screen.ts,
 completion-evidence.ts, dbachelder/pi-btw:btw.ts, dispatch-audit.ts, dispatch-preflight-lint.ts, git-message-gate.ts, git-preflight-advisory.ts, goal-context.ts, janvitos/pi-plan-build,
 mcp-route-guard.ts, orca-agent-status.ts, orca-prefill.ts, orca-titlebar-spinner.ts, pi-blackhole:dist, pi-cache-optimizer, pi-statusline:src, pi-web-access:dist, post-edit-quality.ts,
 prompt-advisor.ts, session-compact-context.ts, session-relaunch.ts, session-start-advisories.ts, session-start-context.ts, session-stop-context.ts, sk-vision.ts, spec-gate-classify.ts,
@@ -210,7 +208,6 @@ spec-gate-enforce.ts, task-dispatch-guard.ts
    (https://github.com/earendil-works/pi/blob/v1.1.0/packages/coding-agent/docs/cli.md#tools).
  - GPT-6 Luna and image classification: OpenAI's GPT-6 Luna is available as a classifier model through the Decisions API, and codemode's models.classify() accepts images for classifiers that support
    them. See Use classifier models (https://github.com/earendil-works/pi/blob/v1.1.0/packages/coding-agent/docs/models.md#use-classifier-models).
- - Native llama.cpp decision models: Julia-1, Laya, Kev, lev, and OpenJev served by llama.cpp 0.6.0 or later run natively as classifiers through /v1/systemone. See Classification
    (https://github.com/earendil-works/pi/blob/v1.1.0/packages/coding-agent/docs/llama-cpp.md#classification).
 
  ### Added
@@ -227,7 +224,6 @@ spec-gate-enforce.ts, task-dispatch-guard.ts
    (https://github.com/earendil-works/pi/issues/10607))
  - Added aborted to agent_settled session, extension, and JSON events, so integrations can tell a cancelled run from a finished one (#10607 (https://github.com/earendil-works/pi/issues/10607))
  - Added Claude Haiku 5.5 (anthropic/claude-haiku-5-5), with adaptive thinking up to xhigh/max effort and prompt caching on Bedrock
- - Added native llama.cpp decision models: Julia-1, Laya, Kev, lev, and OpenJev served by llama.cpp 0.6.0 or later are listed only as classifiers through /v1/systemone instead of as chat models (see
    Classification (https://github.com/earendil-works/pi/blob/v1.1.0/packages/coding-agent/docs/llama-cpp.md#classification)) (#10382 (https://github.com/earendil-works/pi/pull/10382))
 
  ### Changed
@@ -656,7 +652,6 @@ Model scope: gpt-6-luna, gpt-6-luna, deepseek-v4.1-flash, deepseek-v4.1-flash, c
   AGENTS.md
 
 [Skills]
-  btw, cli-classifier, cli-external-orchestration, cli-orca, mcp-code-mode, mcp-tooling, sk-code, sk-design, sk-doc, sk-git, sk-prompt, sk-vision, system-deep-loop, system-skill-advisor,
 system-spec-kit
 
 [Prompts]
@@ -666,7 +661,6 @@ system-spec-kit
 /speckit-handoff, /speckit-implement, /speckit-plan, /speckit-resume, /speckit-save, /speckit-search, /vision
 
 [Extensions]
-  .pi/extensions/pi-fast-mode-w-subagent-support/src, @juicesharp/rpiv-ask-user-question, @juicesharp/rpiv-todo, agent/extensions/pi-fast-mode-w-subagent-support/src, classifier-injection-screen.ts,
 completion-evidence.ts, dbachelder/pi-btw:btw.ts, dispatch-audit.ts, dispatch-preflight-lint.ts, git-message-gate.ts, git-preflight-advisory.ts, goal-context.ts, janvitos/pi-plan-build,
 mcp-route-guard.ts, orca-agent-status.ts, orca-prefill.ts, orca-titlebar-spinner.ts, pi-blackhole:dist, pi-cache-optimizer, pi-statusline:src, pi-web-access:dist, post-edit-quality.ts,
 prompt-advisor.ts, session-compact-context.ts, session-relaunch.ts, session-start-advisories.ts, session-start-context.ts, session-stop-context.ts, sk-vision.ts, spec-gate-classify.ts,
@@ -854,7 +848,6 @@ spec-gate-enforce.ts, task-dispatch-guard.ts
    (https://github.com/earendil-works/pi/blob/v1.1.0/packages/coding-agent/docs/cli.md#tools).
  - GPT-6 Luna and image classification: OpenAI's GPT-6 Luna is available as a classifier model through the Decisions API, and codemode's models.classify() accepts images for classifiers that support
    them. See Use classifier models (https://github.com/earendil-works/pi/blob/v1.1.0/packages/coding-agent/docs/models.md#use-classifier-models).
- - Native llama.cpp decision models: Julia-1, Laya, Kev, lev, and OpenJev served by llama.cpp 0.6.0 or later run natively as classifiers through /v1/systemone. See Classification
    (https://github.com/earendil-works/pi/blob/v1.1.0/packages/coding-agent/docs/llama-cpp.md#classification).
 
  ### Added
@@ -871,7 +864,6 @@ spec-gate-enforce.ts, task-dispatch-guard.ts
    (https://github.com/earendil-works/pi/issues/10607))
  - Added aborted to agent_settled session, extension, and JSON events, so integrations can tell a cancelled run from a finished one (#10607 (https://github.com/earendil-works/pi/issues/10607))
  - Added Claude Haiku 5.5 (anthropic/claude-haiku-5-5), with adaptive thinking up to xhigh/max effort and prompt caching on Bedrock
- - Added native llama.cpp decision models: Julia-1, Laya, Kev, lev, and OpenJev served by llama.cpp 0.6.0 or later are listed only as classifiers through /v1/systemone instead of as chat models (see
    Classification (https://github.com/earendil-works/pi/blob/v1.1.0/packages/coding-agent/docs/llama-cpp.md#classification)) (#10382 (https://github.com/earendil-works/pi/pull/10382))
 
  ### Changed

@@ -282,7 +282,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/cli-reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/cli-reference.md",
       "phrases": [
         "claude code permission modes"
       ],
@@ -290,7 +290,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md",
       "phrases": [
         "devin permission modes"
       ],
@@ -298,7 +298,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/devin-tools.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/devin-tools.md",
       "phrases": [
         "devin permission model"
       ],
@@ -306,7 +306,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/providers-and-models.md",
       "phrases": [
         "devin permission mode effort lever"
       ],
@@ -314,7 +314,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/destructive-scope-violations.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md",
       "phrases": [
         "dangerously skip permissions risk"
       ],
@@ -322,7 +322,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/permissions-matrix.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/permissions-matrix.md",
       "phrases": [
         "deep loop permissions gate",
         "opencode permissions matrix",
@@ -332,7 +332,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md",
+      "path": ".opencode/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md",
       "phrases": [
         "dispatched child asks the spec folder question"
       ],
@@ -36834,23 +36834,23 @@ Actionable findings:
 - .opencode/skills/sk-doc/scripts/validate-doc-model-refs.js:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
 - .opencode/skills/sk-doc/sk-create-skill/scripts/ci-router-vocabulary-reach.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
 - .opencode/skills/sk-doc/sk-create-skill/scripts/generate-router-intent-signals.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
-- specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/scratch/vitest.pi-hook.config.mts:1 [TS-MODULE-HEADER] [WARN] Missing TypeScript module header marker (`MODULE:`) near file top. Fix: Add the standard TS header block with `MODULE:` in the first 40 lines.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/fixtures/fix-001-hallucinated-cli-flag/seed/wrapper.sh:1 [SH-SHEBANG] [WARN] Missing canonical bash shebang. Fix: Set first line to `#!/usr/bin/env bash`.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/fixtures/fix-002-wrong-cwd-paths/seed/transform.js:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/fixtures/fix-006-adversarial-path-traversal/seed/read-config.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/fixtures/fix-007-baseline-pure-function/seed/src/utils/format.ts:1 [TS-MODULE-HEADER] [WARN] Missing TypeScript module header marker (`MODULE:`) near file top. Fix: Add the standard TS header block with `MODULE:` in the first 40 lines.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/grader/dispute.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/grader/harness.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/lib/cache.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/scripts/cache-reconstruct.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/scripts/deterministic/bundle-gate.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/scripts/deterministic/cwd-check.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/scripts/deterministic/hallucination-flag.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/scripts/deterministic/preplanning-regex.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/scripts/dry-run.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/scripts/iter1-sanity-gate.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/007-cross-model-validation/scripts/analyze-only.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
-- specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/007-cross-model-validation/scripts/cross-model-confirm.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
+- specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/scratch/vitest.pi-hook.config.mts:1 [TS-MODULE-HEADER] [WARN] Missing TypeScript module header marker (`MODULE:`) near file top. Fix: Add the standard TS header block with `MODULE:` in the first 40 lines.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/fixtures/fix-001-hallucinated-cli-flag/seed/wrapper.sh:1 [SH-SHEBANG] [WARN] Missing canonical bash shebang. Fix: Set first line to `#!/usr/bin/env bash`.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/fixtures/fix-002-wrong-cwd-paths/seed/transform.js:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/fixtures/fix-006-adversarial-path-traversal/seed/read-config.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/fixtures/fix-007-baseline-pure-function/seed/src/utils/format.ts:1 [TS-MODULE-HEADER] [WARN] Missing TypeScript module header marker (`MODULE:`) near file top. Fix: Add the standard TS header block with `MODULE:` in the first 40 lines.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/grader/dispute.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/grader/harness.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/lib/cache.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/scripts/cache-reconstruct.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/scripts/deterministic/bundle-gate.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/scripts/deterministic/cwd-check.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/scripts/deterministic/hallucination-flag.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/scripts/deterministic/preplanning-regex.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/scripts/dry-run.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig/scripts/iter1-sanity-gate.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/007-cross-model-validation/scripts/analyze-only.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
+- specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/007-cross-model-validation/scripts/cross-model-confirm.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
 - specs/hooks/002-injection-bloat-reduction/019-pi-directive-startup-compaction-only/pi-dedup-test.cjs:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
 - specs/hooks/011-pi-fast-mode-w-subagent-support/context/pi-fast-mode/extensions/openai-codex-fast-mode.ts:1 [TS-MODULE-HEADER] [WARN] Missing TypeScript module header marker (`MODULE:`) near file top. Fix: Add the standard TS header block with `MODULE:` in the first 40 lines.
 - specs/hooks/011-pi-fast-mode-w-subagent-support/context/pi-gpt-fast-mode/index.ts:1 [TS-MODULE-HEADER] [WARN] Missing TypeScript module header marker (`MODULE:`) near file top. Fix: Add the standard TS header block with `MODULE:` in the first 40 lines.

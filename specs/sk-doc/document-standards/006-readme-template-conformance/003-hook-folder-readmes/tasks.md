@@ -43,7 +43,7 @@ contextType: "general"
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [x] T004 Run one canary writer on the smallest file (`$S/runs/`). Verify: its handback says `STATUS: DONE`, and `baseline.sh` on it prints `✅ VALID` and `hard=0`. Evidence: classifier-injection-screen came back `STATUS: DONE`, `✅ VALID issues=0 hard=0`.
+- [x] T004 Run one canary writer on the smallest file (`$S/runs/`). Verify: its handback says `STATUS: DONE`, and `baseline.sh` on it prints `✅ VALID` and `hard=0`. Evidence: the canary came back `STATUS: DONE`, `✅ VALID issues=0 hard=0`.
 - [x] T005 [P] Run the remaining writers in waves (the 26 files in `$S/r003.txt`). Verify: every handback says `STATUS: DONE`, and `baseline.sh` prints `✅ VALID` and `hard=0` for each. Evidence: 24 writers returned. goal reported BLOCKED only on its sandbox spec validation, skill-advisor-hook only on the pre-existing type warning, and env-secret-guard was written through the operator-authorized session. All 25 print `✅ VALID` and `hard=0`.
 - [x] T006 [P] Run one reviewer per README, never its writer (`$S/runs/*.review.jsonl`). Verify: every handback carries `CLAIMS_CHECKED` and a findings list. Evidence: 25 review handbacks, each with `CLAIMS_CHECKED`, 3,371 claims in all.
 - [x] T007 Confirm each finding against the code and apply or reject it (`implementation-summary.md`). Verify: one line per README records claims checked, findings applied and findings rejected with a reason. Evidence: the Review Record in `implementation-summary.md` holds one line per README, 65 applied and 51 rejected with a reason.

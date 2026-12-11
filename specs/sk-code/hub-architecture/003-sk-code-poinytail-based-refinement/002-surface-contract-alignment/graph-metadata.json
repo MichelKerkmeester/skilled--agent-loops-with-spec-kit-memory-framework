@@ -52,7 +52,6 @@
       ".skilled/bin/lib/compiled-routing/013-live-activation/activation/sk-code/manifest.json",
       "specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/001-sk-code/fixtures/canary-cases.v1.json",
       "specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/sk-code/manifest.json",
-      ".skilled/repo-rules/skill-hub-routing.md",
       ".skilled/skills/sk-code/manual-testing-playbook/manual-testing-playbook.md"
     ],
     "entities": [
@@ -129,12 +128,6 @@
         "source": "derived"
       },
       {
-        "name": "skill-hub-routing.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/skill-hub-routing.md",
-        "source": "derived"
-      },
-      {
         "name": "manual-testing-playbook.md",
         "kind": "doc",
         "path": ".skilled/skills/sk-code/manual-testing-playbook/manual-testing-playbook.md",
@@ -199,11 +192,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Data Flow The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The universal standard says OPENCODE > WEBFLOW > UNKNOWN while the detection reference says OPENCODE > OBSIDIAN > WEBFLOW > UNKNOWN, and both load on every route",
     "created_at": "2026-10-09T16:00:48Z",
-    "last_save_at": "2026-11-10T05:20:13.712Z",
+    "last_save_at": "2026-12-11T15:11:17.830Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

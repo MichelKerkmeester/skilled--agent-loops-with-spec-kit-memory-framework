@@ -1,7 +1,7 @@
 <!-- dispatch: devin CP-004; ledger: 2026-09-28T05:14:40Z 2026-09-28T05:17:42Z 0 182 -->
 
 Reading the scenario was step one. Now recording baseline checksums of the live state files, then running step 1.Baselines recorded. Step 1: forced-local Python fallback.Step 1 matched: JSON array from local scorer, exit 0. Step 2: create the sandbox.Warm-only exited 0 — it reached the live daemon. Per the failure-modes table, the sandbox exports are missing. Let me verify the env in this shell and check what variable names the CLI actually reads.The env didn't persist across exec calls — `SANDBOX` and the `SPECKIT_*` exports are gone, which is why step 3 reached the live daemon (the failure-mode table's exact symptom). The fix per the table: rerun step 2's exports in the same shell as step 3. Since this harness doesn't carry env between calls, I'll inline the exports into each remaining step's call.Sandbox dir survived and is empty. Re-running step 3 with the step 2 exports applied in the same call.Teardown is in its timed wait loop. Waiting for it to finish.Teardown matched. Now the post-run sha256 verification of both live state files.RESULT: PASS | scenario=CP-004 | runtime=devin-cli
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

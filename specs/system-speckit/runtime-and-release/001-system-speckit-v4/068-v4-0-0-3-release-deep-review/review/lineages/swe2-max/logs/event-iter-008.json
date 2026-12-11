@@ -5,7 +5,9 @@
   "run": 8,
   "status": "complete",
   "focus": "correctness — sk-code hub (renumbering, verify_alignment_drift new checks, check-comment-hygiene multi-file) + sk-prompt scoped-read contract",
-  "dimensions": ["correctness"],
+  "dimensions": [
+    "correctness"
+  ],
   "filesReviewed": [
     ".skilled/skills/sk-code/SKILL.md",
     ".skilled/skills/sk-code/description.json",
@@ -29,13 +31,21 @@
     "specs/system-speckit/033-system-speckit-v4/068-v4-0-0-3-release-deep-review/review/lineages/swe2-max/steer.md"
   ],
   "findingsCount": 0,
-  "findingsSummary": { "P0": 0, "P1": 0, "P2": 0 },
-  "findingsNew": { "P0": 0, "P1": 0, "P2": 0 },
+  "findingsSummary": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "findingsNew": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
   "findingDetails": [],
   "traceabilityChecks": {
     "spec_code": "sk-code v2.2.4.0 consistent across 5 hub-root artifacts + newest changelog; renumber disclosed in release notes; fixtures/index moved with it; downgrade path operates on release tags not skill versions",
     "checklist_evidence": "no findings; new opt-in checks exercised via shipped test suite (26/26) and comment-hygiene suite (all pass incl. multi_file)",
-    "skill_contract": "sk-prompt scoped-read sections 2/3/10 exist verbatim; all 7 frameworks have §3 subsections; registry description now matches the 5-entry set; persona table tracks cli-classifier rename"
+    "skill_contract": "sk-prompt scoped-read sections 2/3/10 exist verbatim; all 7 frameworks have §3 subsections; registry description now matches the 5-entry set;"
   },
   "newFindingsRatio": 0,
   "lineageMode": "new",

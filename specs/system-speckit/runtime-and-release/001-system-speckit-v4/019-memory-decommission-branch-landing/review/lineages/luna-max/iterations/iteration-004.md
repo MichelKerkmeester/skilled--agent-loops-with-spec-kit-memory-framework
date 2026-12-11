@@ -42,7 +42,7 @@ Dimension: maintainability. This slice compares canonical and translated deep-re
 
 ### P2, Suggestion
 
-- **F005 — The cli-codex hard rule and its default non-interactive example disagree about stdin closure.** `[SOURCE: .opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:7-10]` The skill requires every non-interactive `codex exec` to close or redirect stdin with `</dev/null`, specifically to prevent an apparent hang. `[SOURCE: .opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:207-218]` Its default invocation is a non-interactive `codex exec` example but ends after the prompt and does not include the required redirect. The shared executor's actual asynchronous path does call `child.stdin.end()` `[SOURCE: .opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts:1192-1226]`, so this review did not find a current runtime hang. The mismatch remains a maintenance trap for operators copying the documented direct command.
+- **F005 — The cli-codex hard rule and its default non-interactive example disagree about stdin closure.** `[SOURCE: .opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:7-10]` The skill requires every non-interactive `codex exec` to close or redirect stdin with `</dev/null`, specifically to prevent an apparent hang. `[SOURCE: .opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:207-218]` Its default invocation is a non-interactive `codex exec` example but ends after the prompt and does not include the required redirect. The shared executor's actual asynchronous path does call `child.stdin.end()` `[SOURCE: .opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts:1192-1226]`, so this review did not find a current runtime hang. The mismatch remains a maintenance trap for operators copying the documented direct command.
   - Recommendation: append `</dev/null` to the default and every non-interactive direct example, or mark examples that intentionally remain interactive and explicitly exempt them from the hard rule.
 
 ## Claim adjudication
@@ -52,8 +52,8 @@ Dimension: maintainability. This slice compares canonical and translated deep-re
   "findingId": "F005",
   "claim": "The cli-codex skill's mandatory stdin rule is not reflected in its default non-interactive invocation example.",
   "evidenceRefs": [
-    ".opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:7-10",
-    ".opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:207-218",
+    ".opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:7-10",
+    ".opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:207-218",
     ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts:1192-1226"
   ],
   "counterevidenceSought": "Followed the real shared executor spawn path to determine whether the mismatch also affects orchestrated dispatch; it ends child stdin after optional input.",
@@ -71,7 +71,7 @@ Dimension: maintainability. This slice compares canonical and translated deep-re
 
 - The canonical `.opencode` deep-review agent and the `.claude`, `.pi` and `.codex` representations differ in frontmatter/tool syntax and runtime path references as expected for their hosts. The translated mirrors preserve the one-iteration leaf boundary and nested-dispatch refusal `[SOURCE: .opencode/agents/deep-review.md:1-28]` `[SOURCE: .claude/agents/deep-review.md:1-14]` `[SOURCE: .pi/agents/deep-review.md:1-21]`; no independent mirror-drift finding was opened.
 - The executor configuration has an explicit per-kind capability matrix and rejects unsupported fields before command construction `[SOURCE: .opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:58-100]`. The audit path checks fan-out lineage, dispatch stack, ancestry, runtime environment and lockfile before spawn `[SOURCE: .opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts:818-880]`; no recursion-guard gap was supported in this slice.
-- The cli-codex skill routes actual process construction to the shared deep-loop runtime and labels its direct snippets as operator references `[SOURCE: .opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:174-178]`. That is why F005 remains P2 rather than a runtime P1.
+- The cli-codex skill routes actual process construction to the shared deep-loop runtime and labels its direct snippets as operator references `[SOURCE: .opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:174-178]`. That is why F005 remains P2 rather than a runtime P1.
 
 ## Traceability checks
 

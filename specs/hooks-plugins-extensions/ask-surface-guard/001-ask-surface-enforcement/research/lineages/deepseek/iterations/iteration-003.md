@@ -20,13 +20,13 @@ the observe-only class.
 
 ## Findings
 
-1. **Devin's ask tool is `ask_user_question`, and it is not available to subagents.** The tool inventory lists it under clarification with the explicit parenthetical "not available to subagents", and the decision-capture sweep keys on the same name. [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/references/devin-tools.md:212] [SOURCE: .skilled/hooks/decision-capture/bin/sweep-devin.mjs:41]
+1. **Devin's ask tool is `ask_user_question`, and it is not available to subagents.** The tool inventory lists it under clarification with the explicit parenthetical "not available to subagents", and the decision-capture sweep keys on the same name. [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/references/devin-tools.md:212] [SOURCE: .skilled/hooks/decision-capture/bin/sweep-devin.mjs:41]
 2. **Devin's only block-capable event in this repository is `PermissionRequest`, not `Stop`.** The permission policy emits `{decision: 'block', reason, hookSpecificOutput.permissionDecision}`, while the Stop registrations run the advisory session-stop and completion-evidence adapters. A Devin turn-end guard would observe, not block, on today's contract. [SOURCE: .skilled/skills/system-spec-kit/runtime/hooks/devin/permission-request-policy.mjs:102] [SOURCE: .devin/hooks.v1.json:1]
-3. **Cursor has no evidenced ask tool.** The Cursor skill's tool reference documents worktrees, the cloud worker, the plugin marketplace and MCP, but no question tool; `.skilled/hooks/decision-capture/` has no Cursor adapter; and no `ask_user_question`-style name appears in the Cursor references. Treat Cursor as a runtime without a native ask surface until a tool name is proven. [SOURCE: .skilled/skills/cli-external-orchestration/cli-cursor/references/cursor-tools.md:1] [SOURCE: .skilled/hooks/decision-capture/bin/README.md:1]
-4. **Cursor's turn-end events are post-hoc.** `afterAgentResponse` and `stop` are listed as documented agent events, and the response envelope carries `permission: allow | deny | ask`, but the envelope is a gate for the action a hook intercepts; the repository's Cursor completion adapter returns no decision at all and is advisory. Cursor turn-end blocking is therefore unproven, and the honest classification is observe-only. [SOURCE: .skilled/skills/cli-external-orchestration/cli-cursor/references/hook-contract.md:83] [SOURCE: .skilled/skills/system-spec-kit/runtime/hooks/cursor/completion-evidence-response.mjs:1]
+3. **Cursor has no evidenced ask tool.** The Cursor skill's tool reference documents worktrees, the cloud worker, the plugin marketplace and MCP, but no question tool; `.skilled/hooks/decision-capture/` has no Cursor adapter; and no `ask_user_question`-style name appears in the Cursor references. Treat Cursor as a runtime without a native ask surface until a tool name is proven. [SOURCE: .skilled/skills/system-cli-orchestration/cli-cursor/references/cursor-tools.md:1] [SOURCE: .skilled/hooks/decision-capture/bin/README.md:1]
+4. **Cursor's turn-end events are post-hoc.** `afterAgentResponse` and `stop` are listed as documented agent events, and the response envelope carries `permission: allow | deny | ask`, but the envelope is a gate for the action a hook intercepts; the repository's Cursor completion adapter returns no decision at all and is advisory. Cursor turn-end blocking is therefore unproven, and the honest classification is observe-only. [SOURCE: .skilled/skills/system-cli-orchestration/cli-cursor/references/hook-contract.md:83] [SOURCE: .skilled/skills/system-spec-kit/runtime/hooks/cursor/completion-evidence-response.mjs:1]
 5. **DSH's ask tool is `ask_user_question`, and headless runs have no question tool.** The repo-guards adapter table says so in the decision-capture row: "runs, headless has no question tool". Since fan-out lineages are headless, a DSH worker cannot satisfy an ask-the-operator obligation. [SOURCE: .dsh/plugins/repo-guards/README.md:94] [SOURCE: .skilled/hooks/decision-capture/bin/sweep-dsh.mjs:33]
-6. **DSH is the only non-Claude runtime with a genuine turn-end block seam.** `agent/turn-stopping` is documented as "Force another step before the turn ends", and the repository's own completion-evidence adapter is attached there — but with the error policy "Log and continue", so it observes. The seam exists; the policy is what would change. [SOURCE: .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/guards-and-hooks.md:53] [SOURCE: .dsh/plugins/repo-guards/README.md:84]
-7. **Hermes is no longer a runtime in this repository.** The v4.0.2.0 changelog states that `cli-hermes`, the `.hermes/` folder and the `hermes` launcher function are gone, `.hermes/` is absent from the checkout, and the CLI hub's mode registry holds seven modes with no `cli-hermes` entry. Any rule text or hook wiring that still names Hermes is stale. [SOURCE: .skilled/changelog/skilled/v4.0.2.0.md:47] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:1]
+6. **DSH is the only non-Claude runtime with a genuine turn-end block seam.** `agent/turn-stopping` is documented as "Force another step before the turn ends", and the repository's own completion-evidence adapter is attached there — but with the error policy "Log and continue", so it observes. The seam exists; the policy is what would change. [SOURCE: .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/guards-and-hooks.md:53] [SOURCE: .dsh/plugins/repo-guards/README.md:84]
+7. **Hermes is no longer a runtime in this repository.** The v4.0.2.0 changelog states that `cli-hermes`, the `.hermes/` folder and the `hermes` launcher function are gone, `.hermes/` is absent from the checkout, and the CLI hub's mode registry holds seven modes with no `cli-hermes` entry. Any rule text or hook wiring that still names Hermes is stale. [SOURCE: .skilled/changelog/skilled/v4.0.2.0.md:47] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:1]
 8. **The runtime matrix resolves into three classes.** Blocking turn-end seams exist on Claude Code (`Stop`, `decision: "block"`) and DSH (`agent/turn-stopping`, "force another step"). Codex, Cursor and Devin have turn-end events with no documented block contract in this repository, so they are observe-only in practice. OpenCode and Pi have no turn-end seam at all. Hermes is out of scope. [INFERENCE: from findings 1-7 above]
 
 ## Ruled Out
@@ -54,18 +54,18 @@ the observe-only class.
 
 ## Sources Consulted
 
-- .skilled/skills/cli-external-orchestration/cli-devin/references/devin-tools.md
+- .skilled/skills/system-cli-orchestration/cli-devin/references/devin-tools.md
 - .skilled/hooks/decision-capture/bin/sweep-devin.mjs
 - .skilled/skills/system-spec-kit/runtime/hooks/devin/permission-request-policy.mjs
 - .devin/hooks.v1.json
-- .skilled/skills/cli-external-orchestration/cli-cursor/references/cursor-tools.md
-- .skilled/skills/cli-external-orchestration/cli-cursor/references/hook-contract.md
+- .skilled/skills/system-cli-orchestration/cli-cursor/references/cursor-tools.md
+- .skilled/skills/system-cli-orchestration/cli-cursor/references/hook-contract.md
 - .skilled/skills/system-spec-kit/runtime/hooks/cursor/completion-evidence-response.mjs
 - .dsh/plugins/repo-guards/README.md
-- .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/guards-and-hooks.md
+- .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/guards-and-hooks.md
 - .skilled/hooks/decision-capture/bin/sweep-dsh.mjs
 - .skilled/changelog/skilled/v4.0.2.0.md
-- .skilled/skills/cli-external-orchestration/mode-registry.json
+- .skilled/skills/system-cli-orchestration/mode-registry.json
 
 ## Assessment
 

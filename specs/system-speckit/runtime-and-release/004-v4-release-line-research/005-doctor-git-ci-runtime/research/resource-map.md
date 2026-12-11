@@ -163,13 +163,13 @@ description: "Auto-generated research resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .skilled/skills/cli-external-orchestration/cli-claude-code/references/agent-delegation.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-claude-code/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-codex/references/agent-delegation.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/skill-benchmark-report.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-claude-code/references/agent-delegation.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-claude-code/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-codex/references/agent-delegation.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/skill-benchmark-report.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-code/sk-code-ci/repository/ci.json | Cited | OK | Citations=3; Iterations=3 |
 | .skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-doc/sk-create-command/assets/command-template.md | Cited | OK | Citations=1; Iterations=1 |

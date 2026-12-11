@@ -44,8 +44,8 @@
       "tasks.md",
       "research/research.md",
       "prior-findings.md",
-      ".opencode/skills/cli-external-orchestration/cli-devin/SKILL.md",
-      ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+      ".opencode/skills/system-cli-orchestration/cli-devin/SKILL.md",
+      ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md",
       ".opencode/skills/mcp-tooling/mcp-notion/SKILL.md",
       ".opencode/skills/mcp-tooling/mcp-obsidian/SKILL.md",
       "research/findings-registry.json",
@@ -85,7 +85,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-devin/SKILL.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-devin/SKILL.md",
         "source": "derived"
       },
       {
@@ -199,7 +199,7 @@
     ],
     "causal_summary": "We need to flawlessly migrate a COMPLEX Notion environment — databases, relations, rollups, formulas, nested pages, files, comments, views — fully into Obsidian, using `mcp-notion` (the 24-tool Notion MCP mode) and `mcp-obsidian` (Local REST API + notesmd CLI + plugins) as the migration engine",
     "created_at": "2026-08-21T20:10:21.172Z",
-    "last_save_at": "2026-11-21T07:55:10.260Z",
+    "last_save_at": "2026-12-11T15:08:51.124Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -208,12 +208,12 @@
       "tasks.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:aacf9a636306a5cc5016ab26e1b9be0e71f68f38452f28ee7b449c89745dd9f0",
+    "source_fingerprint": "sha256:14c4cae55949966f5ed3d841d32322bec9b41fc7c16ee602dfe76260407fc0f8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2c9aedbc77344d00d5bb507d0b1345211cf53bd3079664c4c260029e0c49abb6",
+      "spec.md": "dde726332f836b75b5ab47e31a07b1e7c5d7a5dae6e56fef4244acb250b5b8a9",
       "plan.md": "3a62ddd8cf9491c52c22f9a22144bfe7d206d0b22c66a6226ce6066d5a5bc20e",
-      "tasks.md": "0f4646c503d85925f4813bea6ff08ffe04df8dae292aa8c6438f643de4fec1a9",
+      "tasks.md": "c6db4fce0c88ad8a00aa9394094dc9ff76042af5fccc61a696c30a001b529051",
       "research/research.md": "9821b9b6456e1fd502d3a63c7ee766a80184ca96170e32ce1a44cc76a05f51fc"
     },
     "last_active_child_id": null,

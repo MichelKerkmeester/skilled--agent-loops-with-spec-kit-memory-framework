@@ -57,10 +57,10 @@
       ".opencode/SYNC.md",
       ".opencode/README.md",
       ".opencode/bin/compiled-route-guard.cjs",
-      "shared/embeddings/factory.ts",
       ".opencode/skills/system-spec-kit/SKILL.md",
       ".codex/hooks.json",
-      ".pi/extensions/lib/claude-hook-adapter.ts"
+      ".pi/extensions/lib/claude-hook-adapter.ts",
+      ".skilled/skills/system-spec-kit/runtime/cli/lib/dist-freshness.cjs"
     ],
     "entities": [
       {
@@ -160,12 +160,6 @@
         "source": "derived"
       },
       {
-        "name": "factory.ts",
-        "kind": "code",
-        "path": "shared/embeddings/factory.ts",
-        "source": "derived"
-      },
-      {
         "name": "SKILL.md",
         "kind": "doc",
         "path": ".opencode/skills/system-spec-kit/SKILL.md",
@@ -181,6 +175,12 @@
         "name": "claude-hook-adapter.ts",
         "kind": "code",
         "path": ".pi/extensions/lib/claude-hook-adapter.ts",
+        "source": "derived"
+      },
+      {
+        "name": "dist-freshness.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/lib/dist-freshness.cjs",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Phase 007 moves the files, and nothing that points at them moves along",
     "created_at": "2026-09-16T17:54:08Z",
-    "last_save_at": "2026-11-10T05:48:20.617Z",
+    "last_save_at": "2026-12-11T15:09:23.059Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,11 +221,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:7eac2f15ea848360c3232ebd07f70e97791a5658b00029d523d29cb9e8e98b28",
+    "source_fingerprint": "sha256:adc33e3afb821275f5648657b6e19d0ec7d33761e46378d8a17986d215d6777c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "8003b8ebb800d4c731e457ce2fad8d4571fff63d59409efe954c626ebdbed068",
-      "plan.md": "98c0144c345fcd4241cffc203c254f6b81b41a22bb2bea193e0f290886433aa7",
+      "plan.md": "13e1802331c9dac7dc97b8d3587d6a214ee310bd11fdd9e1e470131a78baf176",
       "tasks.md": "fbf920a9d95058d5b00cce8662897815d519529055d71bdd64213f8843b57862",
       "implementation-summary.md": "e600ed89d34300b05a41193439622873f91967783976810c92dcfd0bdd9ff7b6"
     },

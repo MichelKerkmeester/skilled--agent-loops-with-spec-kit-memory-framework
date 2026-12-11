@@ -8897,7 +8897,7 @@ function validateReadme(validatorPath, filePath) {
     maxBuffer: VALIDATOR_MAX_BUFFER,
     timeout: timeoutMs,
     killSignal: 'SIGKILL',
-    env: { ...process.env, JEV_FEATURE_CITE_DRIFT: '0', PYTHONDONTWRITEBYTECODE: '1' },
+    env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
   });
   if (result.error && result.error.code === 'ETIMEDOUT') {
     return { errors: [`the validator did not finish in ${timeoutMs / 1000}s`] };

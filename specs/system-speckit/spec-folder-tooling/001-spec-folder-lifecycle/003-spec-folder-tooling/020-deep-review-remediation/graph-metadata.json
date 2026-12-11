@@ -205,7 +205,7 @@
     ],
     "causal_summary": "The deep review of phases 016 to 019 found three default paths that check a name, then follow a symlink at the step that writes, reads or moves a file: the default healer, the leaf walker and the archive destination",
     "created_at": "2026-10-10T05:30:19Z",
-    "last_save_at": "2026-11-10T05:48:44.177Z",
+    "last_save_at": "2026-12-11T15:09:27.068Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,13 +215,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b35f83231c5d1fc50e798b2270cb964233f72772e190840811b9a55f380b90ee",
+    "source_fingerprint": "sha256:6ddd0722bdbcdb98b8aa3415a540166b0edaea3e8cd94c400d0393fcc0008385",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "cf28199988840f98dd5128d32169a505b7d8eda7ecd646680ad845122c2ad672",
       "plan.md": "a63717c7e3e019494e253d49e1c8946602ac588d669350f7021f6ebc0ac2254a",
       "tasks.md": "f1da0ad617aa4525da455873ffeac874c38427a6e972c49331055b225ab1c695",
-      "implementation-summary.md": "b1d51331ba6ff412dc88296b9e5a047654820ab5e59c9f877932bb40f4d549bd"
+      "implementation-summary.md": "163cfe1209850f144b7903516c52b646a90c128fec152db161cc66695b732854"
     },
     "last_active_at": null
   }

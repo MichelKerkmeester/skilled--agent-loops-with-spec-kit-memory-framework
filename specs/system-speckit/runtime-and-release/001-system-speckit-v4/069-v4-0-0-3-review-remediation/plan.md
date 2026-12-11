@@ -128,7 +128,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 - **Phase A, P1s:** T010 to T019. R-01, R-02, R-03 and R-22, each opening with a test recorded failing. Waves 1 and 1b.
 - **Phase B, WS-4 and WS-5:** T020 to T029. Wave 2.
-- **Phase C, WS-6 and WS-7:** T030 to T039. Wave 3, up to eight agents.
+- **Phase C, WS-6 and WS-7:** T030 to T039. Wave 3, up to five agents.
 - **Phase D, F1 to F8:** T040 to T049. Wave 4; F1 waits on ADR-001.
 - **Close:** T050 to T053. Wave 5.
 
@@ -142,7 +142,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | Test Type | Scope | Tools |
 |-----------|-------|-------|
 | Regression (failing first) | R-01, R-02, R-03 | vitest CLI test, `node --test` adapter test, vitest interleaving test |
-| Unit | sk-git scanner, cap, gate guard; salvage; injection screen; goal verifier; cite-drift; repo-rule stems; cli-guards class | `node --test`, vitest, pytest |
+| Unit | sk-git scanner, cap, gate guard; salvage; goal verifier; repo-rule stems; cli-guards class | `node --test`, vitest, pytest |
 | Contract | Hook registry, rule copies, trigger index, repo rules | `sync-hook-registrations.cjs --check`, `check-rule-copies.js`, `generate-trigger-index.mjs --check`, `check-repo-rules.cjs` |
 | Smoke | One Luna fan-out lineage, two iterations, after F1 to F8 | `fanout-run.cjs` with one Codex or Pi Luna lineage |
 
@@ -204,7 +204,7 @@ Baseline ──► Phase A (P1s + R-22) ──► Phase B (WS-4, WS-5) ──►
 | Baseline | Low | 30 minutes |
 | A (P1s and R-22) | High | 5 hours of agent time, about 2.5 hours of wall clock in parallel |
 | B (WS-4, WS-5) | Med | 3 hours |
-| C (WS-6, WS-7) | Med | 3 hours of agent time, under 1 hour of wall clock across eight agents |
+| C (WS-6, WS-7) | Med | 3 hours of agent time, under 1 hour of wall clock across five agents |
 | D (F1 to F8) and smoke | Med | 3 hours |
 | Verify and close | Low | 1 hour |
 | **Total** | | **about 15 hours of agent time, about 7 hours of wall clock** |
@@ -278,7 +278,7 @@ W-H baseline
 
 **Parallel Opportunities**:
 - W-A R-01 and W-B R-02 run beside the W-C chain in wave 1.
-- Wave 3 runs eight independent W-G rows at once.
+- Wave 3 runs five independent W-G rows at once.
 - W-E's Phase D prompt work and W-F's Phase D copies touch disjoint files.
 
 <!-- /ANCHOR:critical-path -->
@@ -388,7 +388,7 @@ The full records are in `decision-record.md`.
 **Agent**: Primary
 
 ### Tier 2: Parallel Execution
-Seven implementer workstreams (W-A to W-G) run in the waves defined under L3+: WORKSTREAM COORDINATION, with up to eight agents in wave 3. Each agent receives the Agent Dispatch Contract and its work package from L3+: WORK PACKAGES. The integrator (W-H) dispatches, verifies each return and commits.
+Seven implementer workstreams (W-A to W-G) run in the waves defined under L3+: WORKSTREAM COORDINATION, with up to five agents in wave 3. Each agent receives the Agent Dispatch Contract and its work package from L3+: WORK PACKAGES. The integrator (W-H) dispatches, verifies each return and commits.
 
 ### Tier 3: Integration
 **Agent**: Primary
@@ -432,7 +432,7 @@ Seven implementer workstreams (W-A to W-G) run in the waves defined under L3+: W
 | W-D | sk-git argv and input bounds | R-04, R-06, R-08, R-18 (plus `validate-message.mjs:45` and the `-s`/`-u` arity bug) | Implementer D | `git-rule-checks.mjs`, `git-message-gate.mjs`, `message-contract.mjs`, `validate-message.mjs`, two templates, two test files | B | Blocked on SYNC-2 |
 | W-E | Fan-out runner | F2, F3, F4, F6, F8, R-05 (waiver comment), R-22 mapping | Implementer E | `fanout-run.cjs`, `fanout-pool.cjs`, `fanout-salvage.cjs`, `lib/cli-guards.cjs`, their tests | A (mapping), B (comment), D | Mapping blocked on SYNC-1 |
 | W-F | Docs and non-review workflow copies | R-15, R-20/F7, R-22 and F5 wording (research, council, improvement), staging skip (research), blast-radius carve-out | Implementer F | nine playbooks, two SKILL.md files, `state-format.md`, `deep-research-auto.yaml`, `deep-research-confirm.yaml`, `deep-ai-council-auto.yaml`, `deep-ai-council-confirm.yaml`, `deep-agent-improvement-auto.yaml`, `spec-check-protocol.md`, `.skilled/repo-rules/blast-radius.md` | A (lock YAML, after SYNC-1), B, D | Lock part blocked on SYNC-1 |
-| W-G | Contract gaps and NUL bytes | R-10, R-11, R-12, R-13, R-16, R-17, R-19, R-21 | Up to eight implementers, one per row G1 to G8 | the files in each WP-G row | C | Blocked on SYNC-3 |
+| W-G | Contract gaps and NUL bytes | R-10, R-11, R-13, R-19, R-21 | Up to five implementers, one per row below | the files in each WP-G row | C | Blocked on SYNC-3 |
 | W-H | Integrator | Baseline, R-09, R-14, F1, smoke, closure, every commit | Primary session | `AGENTS.md`, `trigger-index.json`, this packet, the 033 parent docs, git | All | Active |
 
 ### Execution Waves
@@ -443,11 +443,11 @@ Seven implementer workstreams (W-A to W-G) run in the waves defined under L3+: W
 | 1 | W-A R-01; W-B; W-C R-03 then R-22 | wave 0 recorded |
 | 1b | W-A R-22 YAML; W-F lock YAMLs; W-E R-22 mapping | SYNC-1 |
 | 2 | W-D; W-F R-15 and R-20; W-A R-07; W-E R-05 comment | SYNC-2 |
-| 3 | W-G rows G1 to G8 (up to eight agents) | SYNC-3 |
+| 3 | W-G rows G1, G2, G4, G7 and G8 (up to five agents) | SYNC-3 |
 | 4 | W-E F2 to F8; W-A and W-F staging skip; W-F blast-radius; W-H F1 once ADR-001 is accepted | SYNC-4 |
 | 5 | W-H smoke, R-09, R-14, closure | SYNC-5 |
 
-Wave 3 is the widest, with up to eight agents at once.
+Wave 3 is the widest, with up to five agents at once.
 
 Commits land in the phase order frozen by goal decision D2. Work inside a wave runs in parallel, and W-H commits each accepted package before it opens the next wave.
 
@@ -1034,25 +1034,21 @@ Both transports import the gate's `evaluateCommand` and copy no parsing (`pi/git
 
 ---
 
-### WP-G: Advisory contract gaps and NUL bytes (R-10, R-11, R-12, R-13, R-16, R-17, R-19, R-21)
+### WP-G: Advisory contract gaps and NUL bytes (R-10, R-11, R-13, R-19, R-21)
 
-**Agent profile:** up to eight implementers, one per row below. The rows touch disjoint files. **Phase:** C. **Blocked by:** SYNC-3.
+**Agent profile:** up to five implementers, one per row below. The rows touch disjoint files. **Phase:** C. **Blocked by:** SYNC-3.
 
 | Row | Finding | Owns | Change | Failing-first test (today's result probed unless marked) | Verify | Posture to keep |
 |-----|---------|------|--------|-----------------------------------------------------------|--------|-----------------|
 | G1 | R-10 | `.skilled/skills/sk-doc/shared/scripts/validate_document.py`, `.skilled/skills/sk-doc/scripts/tests/test_frontmatter_values.py` | `_load_frontmatter_values` (`:1607-1616`): keep `FileNotFoundError → None` (silent, no list in this checkout). Add `except (OSError, ValueError)` plus a shape check (both keys present, each with `canonical` and `aliases` lists). On failure return an unreadable sentinel, so `validate_frontmatter_values` emits one `frontmatter_values_unreadable` warning naming the file and skips the comparison | "unreadable list degrades to one warning": a list holding `{"contextType": `, then a list missing `contextType`. Expect one warning; today `JSONDecodeError`, then `KeyError` | `cd .skilled/skills/sk-doc/scripts/tests && python3 test_frontmatter_values.py` | Warn-only; never a traceback or exit 1 |
 | G2 | R-11 | `.skilled/hooks/goal/lib/goal-core.cjs`, `goal-core.test.cjs` | After the tail passes the blocking test, scan the evidence before the tail with `VERIFIER_BLOCKING_PATTERN` (`:135`). On a hit, return `unclear` ("Earlier evidence includes blocking language the closing summary does not settle"). Update the comment at `:597-600` | "does not return met when a blocker precedes a conclusive tail": `'The P0 widget shipping test failed with an error. ' + 'x '.repeat(1500) + ' The widget shipping work is done and tests passed for the widget shipping change.'`. Expect not `met`; today `met` | `node --test .skilled/hooks/goal/lib/goal-core.test.cjs .skilled/hooks/goal/pi/goal-pi.test.mjs` | Advisory; never forces continuation |
-| G3 | R-12 | `.skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs`, its test, the hook README Bounds row | `MAX_SECTION_CHARS = 8000` and `MAX_SCREENED_CHARS = 8000 * MAX_SCREENED_SECTIONS` (96,000). Slice the text before `prepareSections`, and count the dropped part as `Math.ceil(dropped / 8000)` unchecked. Split any piece longer than 8,000 into slices that keep its heading. Units are UTF-16 code units, so no character splits | "one huge single-line page is capped per section and in total": `'a'.repeat(1_000_000)`. Expect every stdin ≤ 8,000, `checked 12`, `unchecked 113`; today one section, maximum stdin 1,000,000 | `node --test .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.test.mjs` | Fail-open and advisory; lost coverage is reported as unchecked |
 | G4 | R-13 | `.skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh`; new `runtime/cli/tests/validate-recursive-artifact-skip.vitest.ts` | `:386-388`: skip only when the child holds no top-level `*.md` and no `graph-metadata.json`. On a skip, print `Skipped <dir>: no packet docs (holds: <entries>)` to stderr unless quiet. The 24 artifact-only children under real packets today stay skipped | "a numbered child that kept plan.md but lost spec.md is validated, not skipped", using fixtures `002-lost-docs/plan.md` and `003-review-only/review/x.md` (today's result inferred from the code) | `cd .skilled/skills/system-spec-kit && npx vitest run --project cli runtime/cli/tests/validate-recursive-artifact-skip.vitest.ts`, plus `bash runtime/cli/tests/test-validation.sh` | Artifact-only children stay skipped; stdout stays clean for `--json` |
-| G5 | R-16 | `.skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs`, `.skilled/skills/sk-doc/scripts/tests/test-cite-drift-scan.mjs` | **Corrected symptom.** With no citation in range, `runAdvise` returns before printing (`:911`), so nothing is reported at all. `adviseCitations` returns `{ inRange, notInRange }`. Stay silent only when both are 0 or the gate is null. Append ` not_in_range=N` to the summary, and update the exact-string test at `:1741-1742` | "advise reports moved and past-end citations as not in range". Expect a summary with `not_in_range=2`; today no lines | `node --test .skilled/skills/sk-doc/scripts/tests/test-cite-drift-scan.mjs`. No runner picks this file up, so run it by name | Warn-only; always exits 0 |
-| G6 | R-17 | `.opencode/plugins/classifier-injection-screen.js`, `.opencode/plugins/tests/classifier-injection-screen.test.cjs` | `sessionIdOf` reads `sessionID ?? sessionId ?? session?.id ?? properties?.sessionID` (pattern from `system-spec-gate.js:66-69`). When the transform resolves to the unknown bucket and that bucket is empty, drain the one session holding advisories, only if exactly one does. The cross-session leak test (`:117-133`) stays green | "a transform without a sessionID drains the only pending session". Expect `[ADVISORY]`; today `[]` | `node --test .opencode/plugins/tests/classifier-injection-screen.test.cjs` | Fail-open; silent on stdout and stderr |
 | G7 | R-19 | `.skilled/skills/system-spec-kit/runtime/hooks/lib/completion-evidence-sentinel.cjs:318`, `.skilled/skills/system-deep-loop/deep-improvement/scripts/shared/rubric-guard.cjs:59`, a no-NUL test beside each | Replace the raw byte with the six characters `\u0000` using a byte-level write (`bytes.replace(b'\x00', b'\\u0000')`), because Edit cannot match a raw NUL. The strings are identical, so stored digests do not change | "source file carries no raw NUL byte": `!readFileSync(target).includes(0)`. Today one NUL in each file (lead-counted) | NUL count 0 and 0. `cd .skilled/skills/system-spec-kit && npx vitest run --project root runtime/tests/completion-evidence-sentinel.vitest.ts`, and the deep-improvement vitest per its config | Byte-identical behavior |
 | G8 | R-21 | `.skilled/skills/sk-doc/sk-create-repo-rule/scripts/check-repo-rules.cjs`, `.skilled/skills/sk-doc/scripts/tests/test_check_repo_rules.py` | Add `SHORT_STEM_SUFFIXES = new Set(['ed', 'ing'])`. At `:230` the floor becomes 3 for those suffixes and stays 4 otherwise. The prefix floor at `:241` stays. Fix the comment at `:224` | `test_moved_bullet_meets_moving_router_item`: today exit 1 with `FAIL fires-when coverage`; after, exit 0 | `cd .skilled/skills/sk-doc/scripts/tests && python3 -m pytest -q -p no:cacheprovider test_check_repo_rules.py`. Then `node .skilled/skills/sk-doc/sk-create-repo-rule/scripts/check-repo-rules.cjs` prints `RESULT: PASSED (11/11 checks)` | Check 10 is blocking; this may only widen what meets |
 
-**Serial step after all rows:** `bash .skilled/skills/sk-doc/scripts/tests/run-script-tests.sh` once from the merged state, because G1, G5 and G8 all touch sk-doc tests.
+**Serial step after all rows:** `bash .skilled/skills/sk-doc/scripts/tests/run-script-tests.sh` once from the merged state, because G1 and G8 both touch sk-doc tests.
 
 **Recorded, not fixed here:**
-- The G3 caps derive from existing constants, not from measured classifier latency.
 - The OpenCode goal plugin keeps its own copy of the G2 heuristic.
 - Whether the two artifact-directory lists should become one is separate from G4.
 - **Done shape:** one commit per row, or one per row pair where a single agent ran two rows.

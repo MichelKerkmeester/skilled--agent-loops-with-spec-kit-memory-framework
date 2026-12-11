@@ -42,7 +42,6 @@ This is **Phase 26** of the doctor audit follow-ups. Phase 025 found the sk-doc 
 
 **Dependencies**:
 - The sanitizer in `system-skill-advisor/runtime/lib/derived/sanitizer.ts`
-- The Jev feature switch reader, which reads hook-flags config
 
 **Deliverables**:
 - A passing `test_validation_switch.py` that accepts kill-switch example lines
@@ -59,7 +58,7 @@ This is **Phase 26** of the doctor audit follow-ups. Phase 025 found the sk-doc 
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-The test required every uncommented example line to turn its switch on, but `JEV_FEATURE_*=0` lines are kill switches whose written value turns a feature off. The graph validator warns on any v2 derived block without `sanitizer_version`, and the only writer of that field replaces curated routing phrases with extracted ones.
+The test required every uncommented example line to turn its switch on, but a `0` kill switch is a line whose written value turns a feature off. The graph validator warns on any v2 derived block without `sanitizer_version`, and the only writer of that field replaces curated routing phrases with extracted ones.
 
 ### Purpose
 A green sk-doc test run on main, and sanitizer warnings that point only at labels the sanitizer really would change.

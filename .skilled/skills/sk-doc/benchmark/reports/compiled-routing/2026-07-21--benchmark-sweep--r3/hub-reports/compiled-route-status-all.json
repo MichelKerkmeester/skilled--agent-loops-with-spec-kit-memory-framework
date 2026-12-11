@@ -1,6 +1,6 @@
 [
   {
-    "hubId": "cli-external-orchestration",
+    "hubId": "system-cli-orchestration",
     "servingAuthority": "compiled",
     "shadowOnly": false,
     "selectedPolicy": {

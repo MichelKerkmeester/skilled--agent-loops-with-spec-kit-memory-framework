@@ -1,5 +1,4 @@
-OK    cli-classifier  a24927396214ab841312a00a75e03ae22c74b0002f3b1edbd2925288a5002197
-OK    cli-external-orchestration  082d761306fc18d83a526fcd5f7a0992f65cad3eb13d1bb6ae7fd7235fd9ac20
+OK    system-cli-orchestration  082d761306fc18d83a526fcd5f7a0992f65cad3eb13d1bb6ae7fd7235fd9ac20
 OK    mcp-browser-use  092611dda02c62bae8f035056a650306e9da0db60df53a857a839957986526fc
 OK    mcp-code-mode  cb54d539bb572416bfdce288b0a8214e7cb872f8559458d09985e048b27c28b1
 OK    mcp-tooling  79cbdf6249e58221696752edcfc7d751a0e354fd7395938bce96b44dcca4a9fe

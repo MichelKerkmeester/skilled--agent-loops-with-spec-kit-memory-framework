@@ -7,7 +7,7 @@ importance_tier: "important"
 contextType: "implementation"
 _memory:
   continuity:
-    packet_pointer: "scaffold/012-residual-reference-sweep"
+    packet_pointer: "system-deep-loop/loop-architecture/003-deprecate-improvement-modes/012-residual-reference-sweep"
     last_updated_at: "2026-10-11T07:17:19Z"
     last_updated_by: "scaffold"
     recent_action: "Authored the acceptance criteria for this packet"

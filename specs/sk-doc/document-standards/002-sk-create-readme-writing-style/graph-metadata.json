@@ -50,7 +50,6 @@
       ".skilled/skills/sk-doc/sk-create-readme/assets/readme-template.md",
       ".skilled/skills/sk-doc/shared/references/core-standards.md",
       ".skilled/skills/sk-doc/sk-create-readme/changelog/v1.2.0.0.md",
-      ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md",
       ".skilled/skills/sk-doc/sk-create-skill/assets/parent-skill/parent-skill-readme-template.md",
       ".skilled/skills/sk-doc/sk-create-skill/changelog/v1.3.0.0.md"
     ],
@@ -134,12 +133,6 @@
         "source": "derived"
       },
       {
-        "name": "skill-readme-template.md",
-        "kind": "doc",
-        "path": ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md",
-        "source": "derived"
-      },
-      {
         "name": "parent-skill-readme-template.md",
         "kind": "doc",
         "path": ".skilled/skills/sk-doc/sk-create-skill/assets/parent-skill/parent-skill-readme-template.md",
@@ -198,11 +191,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Overview Add",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The root README rework produced formatting patterns the skill never documented: decorative section emoji on a marketing front page versus semantic-only emoji elsewhere, headings that name the feature and its benefit, inventories where every item carries a description and a per-feature H2 structure for large documents",
     "created_at": "2026-09-20T12:52:07Z",
-    "last_save_at": "2026-11-10T05:26:23.212Z",
+    "last_save_at": "2026-12-11T10:19:40.689Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -213,10 +212,10 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:71adc0c3c08ac164d7e48b8db5f754526b1a35e48058df3b5cfec9912b65ad30",
+    "source_fingerprint": "sha256:63acc27a4c2b772542313e06009351857b15bee1667bd5dab4161fb71ccbf139",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8799dc3ef9b7b11558a316872d2f65e536317d0b97f1be4785a975d2a971cf6f",
+      "spec.md": "a9765efd0db98014b81bc54ae9d23ffab5e566817e44f60a76354d54fe054325",
       "plan.md": "97b862a85b5837f71b7d0f0b0f058a766fc969d538ef54bd4a8dedc592534947",
       "tasks.md": "85f23a10f647e5f15b8a160548cc1149e4a8cb26337a105aef5bb012d42c58d6",
       "decision-record.md": "e5a37eb6e2fedaf800f86176cc01446d03ee4e716a52e33e69fe784568ffdffd",

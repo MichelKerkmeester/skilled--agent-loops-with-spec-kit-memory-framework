@@ -195,7 +195,7 @@
     ],
     "causal_summary": "Other sessions filled the v4.0.0.4 release entry with the spec tooling, deep-loop and security work",
     "created_at": "2026-10-11T13:36:05Z",
-    "last_save_at": "2026-11-10T05:34:42.122Z",
+    "last_save_at": "2026-12-11T10:19:02.888Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,13 +205,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f6a17f501a5d062eae678ec76a1886ff62865f2b06dc137393549d589ea116e6",
+    "source_fingerprint": "sha256:d3cc83f5044089e9296a891f1e78457a283014673b98824d56c9802d77e8650b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "5cae2404dea8164d062b4abeaec163f3db21b6b172da5b7f85343056a0a7f2c0",
       "plan.md": "822d35952c70335322b49340ddf5796d357db54d9bfa2077ba0814e923369bf4",
-      "tasks.md": "3a7b4816993874b7b33c7f8a5c394a195538f649c2ac17a199ad91899f37b799",
-      "implementation-summary.md": "59f33445daa83af59399ebe73adca267b989865b709feb7d79f49fdfc26599f8"
+      "tasks.md": "7675b80fb5732427c55cc3f44eb1a7f8e6d7b15e7aaa2945df8694f50372c643",
+      "implementation-summary.md": "2620f12fa56d4c1932534f8a7147d32cfd3689489ea69510c6d79330ba660b62"
     },
     "last_active_at": null
   }

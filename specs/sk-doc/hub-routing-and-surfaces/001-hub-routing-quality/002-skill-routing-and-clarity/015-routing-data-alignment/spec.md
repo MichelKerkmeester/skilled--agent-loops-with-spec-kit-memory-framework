@@ -70,7 +70,7 @@ $ node .skilled/bin/compiled-route.cjs --hub sk-design --prompt "Repaint diagram
 $ node .skilled/bin/compiled-route.cjs --hub system-deep-loop --prompt "audit the diff before merge"
 {"action":"defer","targets":[]}
 $ advisor_recommend "Extract DESIGN.md from the marketing site"   -> mcp-tooling 0.717833, sk-design 0.552737
-$ advisor_recommend "full ownership handoff"                      -> cli-external-orchestration 0.220542 only
+$ advisor_recommend "full ownership handoff"                      -> system-cli-orchestration 0.220542 only
 $ advisor_recommend "gitlens start review"                        -> sk-code 0.723881, system-deep-loop 0.676041, sk-git 0.606418
 $ capture-scorer-eval-baseline.mjs   full corpus 155/195, holdout 49/66, ambiguity 19/24
 $ leaf-route-replay.cjs              total gold=64 scored=56 tied=3 mean_f1=0.9161 exact=49

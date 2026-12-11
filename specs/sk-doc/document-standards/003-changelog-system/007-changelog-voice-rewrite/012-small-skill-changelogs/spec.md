@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 12: small-skill-changelogs"
-description: "The 98 changelogs of five small skills had long sentences, and 139 ran past 22 words. This phase rewrites them with the phase 001 driver, keeping every fact."
+description: "The 69 changelogs of four small skills had long sentences. This phase rewrites them with the phase 001 driver, keeping every fact."
 trigger_phrases:
   - "small skill changelogs"
   - "phase 12 small skill changelogs"
@@ -28,7 +28,7 @@ contextType: "general"
 | **Phase** | 12 of 12 |
 | **Predecessor** | 011-sk-git-changelogs |
 | **Successor** | None |
-| **Handoff Criteria** | Each of the 98 files is kept with every gate passed, or restored with its last finding recorded |
+| **Handoff Criteria** | Each of the 69 files is kept with every gate passed, or restored with its last finding recorded |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -38,14 +38,14 @@ contextType: "general"
 
 This is **Phase 12** of the Rewrite every skill and release changelog to the Human Voice Rules with shorter sentences specification.
 
-**Scope Boundary**: the 98 changelogs of sk-prompt, cli-classifier, mcp-code-mode, cli-orca and system-skilled-doctor, listed in `../scratch/lists/012.txt`. Only the files on that list change in this phase.
+**Scope Boundary**: the 69 changelogs of sk-prompt, mcp-code-mode, cli-orca and system-skilled-doctor, listed in `../scratch/lists/012.txt`. Only the files on that list change in this phase.
 
 **Dependencies**:
 - Phase 001: the amended voice rule, the briefs and the driver in `../scratch/`.
 - The previous phase passing `validate.sh --strict`.
 
 **Deliverables**:
-- Rewrite the 98 changelogs of the five small skills.
+- Rewrite the 69 changelogs of the four small skills.
 - One `state.jsonl` row per file, kept or restored, and `measure-voice.py` numbers before and after.
 <!-- /ANCHOR:phase-context -->
 
@@ -56,7 +56,7 @@ This is **Phase 12** of the Rewrite every skill and release changelog to the Hum
 <!-- FILL: State the problem in two sentences: what breaks, and for whom. GOOD: The rotate-logs script never deletes old archives, so a host that copies `logs/archive` fills its disk. WEAK: The script has issues with output. -->
 
 ### Problem Statement
-The changelogs of the five small skills hold long sentences. Across the 95 changelogs this phase queues, 139 sentences run past 22 words and 57 files have at least one. Two files also hold a hard blocker under the voice rules.
+The changelogs of the four small skills hold long sentences. The measurement below records 139 sentences past 22 words, and 57 files hold at least one. Two files also hold a hard blocker under the voice rules.
 
 ### Purpose
 Every changelog on the list reads in short plain sentences with every fact kept.
@@ -72,7 +72,7 @@ sentences_over_15=379 sentences_over_22=139
 files_with_a_sentence_over_22=57 files_with_hvr_hard_blockers=2
 ```
 
-The list holds 98 files. The pilot already rewrote `sk-prompt/changelog/v1.4.0.0.md`, `cli-classifier/cli-jev/changelog/v0.1.1.0.md` and `cli-classifier/cli-jev/changelog/v0.1.4.0.md` and committed them in `e673c77ba93`, so the driver queued 95.
+The list holds 69 files. The pilot already rewrote `sk-prompt/changelog/v1.4.0.0.md` and committed it in `e673c77ba93`, so the driver queued 68.
 <!-- /ANCHOR:measured-behavior -->
 
 ---
@@ -82,7 +82,7 @@ The list holds 98 files. The pilot already rewrote `sk-prompt/changelog/v1.4.0.0
 <!-- FILL: List three to five things this change does, each starting with a verb. Before you list a new file, module, option, layer or dependency, name what fails today without it, or drop it. GOOD: Add a `--keep <n>` option that deletes all but the newest n archives in `logs/archive/`. WEAK: Update the script and docs. -->
 
 ### In Scope
-- Rewrite the 95 queued changelogs in `../scratch/lists/012.txt` with `../scratch/rewrite-driver.cjs`.
+- Rewrite the 68 queued changelogs in `../scratch/lists/012.txt` with `../scratch/rewrite-driver.cjs`.
 - Retry the files the first wave restored with `--retry-failed`.
 - Check the wave with `../scratch/wave-verify.cjs` and measure it with `../scratch/measure-voice.py`.
 
@@ -95,7 +95,7 @@ The list holds 98 files. The pilot already rewrote `sk-prompt/changelog/v1.4.0.0
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| Changelogs under `.skilled/skills/sk-prompt/`, `cli-classifier/`, `mcp-code-mode/`, `cli-orca/` and `system-skilled-doctor/` (69 files) | Modify | Rewritten changelogs that passed every gate |
+| Changelogs under `.skilled/skills/sk-prompt/`, `mcp-code-mode/`, `cli-orca/` and `system-skilled-doctor/` (48 files) | Modify | Rewritten changelogs that passed every gate |
 | `../scratch/state.jsonl` | Modify | One record per dispatch with its tokens and verdict |
 | `scratch/evidence.txt` | Create | Measure, wave and wave-verify results |
 <!-- /ANCHOR:scope -->
@@ -111,14 +111,14 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Requirement |
 |----|-------------|
-| REQ-001 | Each of the 98 files on the list ends with a `pass` or `unchanged` record in `../scratch/state.jsonl`, or is restored to HEAD with its last finding recorded. |
+| REQ-001 | Each of the 69 files on the list ends with a `pass` or `unchanged` record in `../scratch/state.jsonl`, or is restored to HEAD with its last finding recorded. |
 | REQ-002 | `wave-verify.cjs` reports no problem for a file this phase rewrote, and no missing file. |
 
 ### P1 - Required (complete OR user-approved deferral)
 
 | ID | Requirement |
 |----|-------------|
-| REQ-003 | `measure-voice.py` on the 95 queued files after the waves prints `files_with_hvr_hard_blockers=0`, and every sentence over 22 words it still counts sits in a file restored to HEAD. |
+| REQ-003 | `measure-voice.py` on the 68 queued files after the waves prints `files_with_hvr_hard_blockers=0`, and every sentence over 22 words it still counts sits in a file restored to HEAD. |
 | REQ-004 | A file the first wave restores is retried with `--retry-failed`, and its result is recorded. |
 | REQ-005 | The run state records tokens for every dispatch, so the phase total can be reported. |
 
@@ -132,7 +132,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 ## 5. SUCCESS CRITERIA
 <!-- FILL: Write one measurable outcome per line. A command can prove it. GOOD: With 10 archives in `logs/archive`, `bash scripts/rotate-logs.sh --keep 3` leaves 3. WEAK: The feature is successful. -->
 
-- **SC-001**: `measure-voice.py` prints `avg_words` of 10 or less on the 95 queued files, with no sentence over 22 words in a kept file.
+- **SC-001**: `measure-voice.py` prints `avg_words` of 10 or less on the 68 queued files, with no sentence over 22 words in a kept file.
 - **SC-002**: `wave-verify.cjs` keeps every rewritten file and finds no missing file.
 <!-- /ANCHOR:success-criteria -->
 
@@ -177,7 +177,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- FILL: Name the empty input, the maximum input and the failure path. One line each. Write `N/A` with one reason, or delete the whole section. GOOD: Empty input: an empty `logs/archive/` deletes nothing and exits 0. Maximum: `--keep 3` over 10,000 archives keeps the newest 3. Failure path: a missing `--keep` value exits 2 with usage. WEAK: Handle edge cases. -->
 
 - Empty input: a changelog that already passes both sentence rules is recorded `unchanged` and not dispatched. 25 were.
-- Maximum input: a file already rewritten in the pilot is skipped, so the list's 98 files queue 95.
+- Maximum input: a file already rewritten in the pilot is skipped, so the list's 69 files queue 68.
 - Failure path: a file that fails three attempts is restored to HEAD with its last finding. The first wave restored 2. One passed on retry, and `.skilled/skills/mcp-code-mode/changelog/v1.0.10.0.md` was restored again on the retry and on a second retry.
 <!-- /ANCHOR:edge-cases -->
 
@@ -189,7 +189,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | Dimension | Score | Notes |
 |-----------|-------|-------|
-| Scope | 9/25 | 95 changelogs across five skills and no tool change |
+| Scope | 9/25 | 68 changelogs across four skills and no tool change |
 | Risk | 9/25 | A rewrite can change a fact |
 | Research | 3/20 | Phase 001 settled the method and the cost |
 | **Total** | **21/70** | **Level 2** |

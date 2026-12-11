@@ -44,13 +44,6 @@
       "goal.md",
       "implementation-summary.md",
       "scratch/findings.md",
-      ".skilled/skills/mcp-tooling/mcp-chrome-devtools/README.md",
-      ".skilled/skills/mcp-tooling/mcp-chrome-devtools/ROUTER.md",
-      ".skilled/skills/mcp-tooling/mcp-chrome-devtools/SKILL.md",
-      ".skilled/skills/mcp-tooling/mcp-chrome-devtools/assets/utcp-chrome-devtools-manuals.md",
-      ".skilled/skills/mcp-tooling/mcp-chrome-devtools/references/cdp-patterns.md",
-      ".skilled/skills/mcp-tooling/mcp-chrome-devtools/references/session-management.md",
-      ".skilled/skills/mcp-tooling/mcp-chrome-devtools/references/troubleshooting.md",
       "scratch/scope.txt",
       "scratch/gate-after.txt",
       "scratch/inbound-anchors.txt",
@@ -91,48 +84,6 @@
         "name": "findings.md",
         "kind": "doc",
         "path": "scratch/findings.md",
-        "source": "derived"
-      },
-      {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-chrome-devtools/README.md",
-        "source": "derived"
-      },
-      {
-        "name": "ROUTER.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-chrome-devtools/ROUTER.md",
-        "source": "derived"
-      },
-      {
-        "name": "SKILL.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-chrome-devtools/SKILL.md",
-        "source": "derived"
-      },
-      {
-        "name": "utcp-chrome-devtools-manuals.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-chrome-devtools/assets/utcp-chrome-devtools-manuals.md",
-        "source": "derived"
-      },
-      {
-        "name": "cdp-patterns.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-chrome-devtools/references/cdp-patterns.md",
-        "source": "derived"
-      },
-      {
-        "name": "session-management.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-chrome-devtools/references/session-management.md",
-        "source": "derived"
-      },
-      {
-        "name": "troubleshooting.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-chrome-devtools/references/troubleshooting.md",
         "source": "derived"
       },
       {
@@ -200,11 +151,53 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Pattern Read",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The docs of the `.skilled/skills/mcp-tooling/mcp-chrome-devtools` mode were never read as a whole for readability, layout and structure",
     "created_at": "2026-11-04T07:16:27Z",
-    "last_save_at": "2026-11-10T05:26:11.178Z",
+    "last_save_at": "2026-12-11T15:11:19.173Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

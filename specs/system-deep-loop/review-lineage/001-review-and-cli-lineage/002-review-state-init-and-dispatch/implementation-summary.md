@@ -65,7 +65,7 @@ Dispatched CLI children get one more line in their preamble: a failed edit match
 | `.skilled/skills/system-deep-loop/runtime/lib/deep-review-ledger-schema/deep-review-ledger-types.ts` | Modified | `run_initialized` declared spoken |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/deep-review-run-open.vitest.ts` | Created | End-to-end test of the shipped init step |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/stop-policy-yaml-parity.vitest.ts`, `render-command-contract.vitest.ts`, `check-ledger-stem-producers.vitest.ts` | Modified | Follow the new init step and the spoken census row |
-| `.skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md` | Modified | Retry line and its reason |
+| `.skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md` | Modified | Retry line and its reason |
 <!-- /ANCHOR:what-built -->
 
 ---

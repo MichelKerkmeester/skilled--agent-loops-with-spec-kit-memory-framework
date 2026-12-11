@@ -88,7 +88,7 @@ compares `ROUTER.md` against itself.
 ### Phase 2: the four recorded deltas
 
 **`/doc:quality`, nulled.** Confirmed dead in all six runtime trees by listing them.
-`"command": null` follows nine `mcp-tooling` modes and six `cli-external-orchestration`
+`"command": null` follows nine `mcp-tooling` modes and six `system-cli-orchestration`
 modes. Building it was rejected on measured grounds, not preference: the command-bridge
 drift guard is already red at `HEAD` for two other commands, and the regeneration that
 would fix it rewrites `skill_advisor.py` and `projection.ts`, the two files this packet

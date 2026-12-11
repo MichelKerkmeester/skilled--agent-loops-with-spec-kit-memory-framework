@@ -56,10 +56,10 @@ A temporary trace in `fusion.ts`, since removed, recorded each anchor clause per
 |------|-------------------|------|
 | local-webflow, "fix the code in the parser" | Direct-score lift, expanded lexical 0.67 | The branch above 0.65 has no anchor test at all |
 | sk-code, "rewrite this prompt so it is shorter" | Direct-score lift, expanded lexical 0.67, no prompt word in its vocabulary | Same branch |
-| cli-external-orchestration, container prompt | Id noun "orchestration" plus `token:patch` | The companion word was a synonym of "fix" |
+| system-cli-orchestration, container prompt | Id noun "orchestration" plus `token:patch` | The companion word was a synonym of "fix" |
 | mcp-code-mode, container prompt | Lexical anchor 0.50 on "orchestration" and "config" | Both prompt words |
-| cli-classifier and sk-doc, doctor prompt | Lexical anchor 0.50 on "run" and "check" | 13 and 22 of 61 skills list them |
-| cli-external-orchestration, plan prompt | Lexical anchor 0.50 on "plan" and "mode" | Shared words |
+| sk-doc, doctor prompt | Lexical anchor 0.50 on "run" and "check" | 22 of 61 skills list them |
+| system-cli-orchestration, plan prompt | Lexical anchor 0.50 on "plan" and "mode" | Shared words |
 
 ### Candidates
 
@@ -115,7 +115,7 @@ Each candidate ran first against the in-process ratchet metrics and the five pro
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Three probe lifts remain:** mcp-code-mode and the browser hub on the container prompt, sk-doc on the rewrite prompt, cli-external-orchestration on the plan prompt. Each shares a word few skills list.
+1. **Three probe lifts remain:** mcp-code-mode and the browser hub on the container prompt, sk-doc on the rewrite prompt, system-cli-orchestration on the plan prompt. Each shares a word few skills list.
 2. **No pinned slice row was added** for the probes, because new rows change the pinned baselines.
 <!-- /ANCHOR:limitations -->
 

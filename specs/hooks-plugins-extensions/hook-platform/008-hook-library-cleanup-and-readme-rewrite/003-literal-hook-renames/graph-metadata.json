@@ -205,7 +205,7 @@
     ],
     "causal_summary": "A reader of `.skilled/hooks/` cannot tell `dispatch/` from `task-dispatch/` by name",
     "created_at": "2026-11-15T14:58:51Z",
-    "last_save_at": "2026-11-16T07:03:33.569Z",
+    "last_save_at": "2026-12-11T15:08:50.336Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,12 +216,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4456017a716c954ce367ad4ada0fe1bdd0d73b1222b4a38d475c60d46511e35a",
+    "source_fingerprint": "sha256:2b1fa79a6213c6538d738842b59664b85543be363ec66e65de459a16fa007fb1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "62bcfaf3317e40ce70d74a642c1a573164b93b64d7a87398d276fdf092989303",
       "plan.md": "5da4e103077ba026894cff5f3a60ddabaabbc1687d89cf47526e2e098c65a9e0",
-      "tasks.md": "bf7a1b9d4629cccef60323a06c02ffb12f397ca47b867ca8b4d5f20fcdc70b2c",
+      "tasks.md": "730c9de910b56cbfcfd95040b718e9e1a3228d315053236699402ad5b4bd9216",
       "implementation-summary.md": "8b02e373e28b0debcca45c7d31980e14ba76ffa5736b6ec847007dd2f28ce1a2"
     },
     "last_active_at": null

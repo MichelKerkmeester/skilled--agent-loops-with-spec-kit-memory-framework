@@ -32,7 +32,7 @@ const NO_COMPACTION_FIXTURE = join(
   REPO_ROOT,
   '.skilled/hooks/shared/tests/session-readers/fixtures/vibe/scratch-cwd',
 );
-const PACKET = 'specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/018-vibe-compaction-context';
+const PACKET = 'specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/018-vibe-compaction-context';
 
 const SESSION_ID = '99e62469-699f-4aac-eb50-4c187ff1fdc5';
 const COMPACTION_ID = 'd95bb2db-5e4c-5126-9a1d-002ba102d8c4';

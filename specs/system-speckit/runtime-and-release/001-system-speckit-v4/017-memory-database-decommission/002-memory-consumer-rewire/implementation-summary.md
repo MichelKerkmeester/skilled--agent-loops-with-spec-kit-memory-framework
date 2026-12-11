@@ -84,7 +84,7 @@ The save workflow keeps the graph-metadata refresh through the package's top-lev
 | `.opencode/skills/system-spec-kit/shared/embeddings/providers/hf-local.ts`, `shared/ipc/socket-server.ts` | Modified | Socket defaults independent of the memory database directory |
 | `.opencode/skills/system-spec-kit/scripts/retrieval/sweep-memory-residue.mjs`, `fixtures/residue-allowlist.json` | Created | The residue gate and its reasoned exemptions |
 | `.opencode/skills/system-spec-kit/{SKILL,README,ARCHITECTURE}.md`, `references/**` | Modified | Retrieval and continuity described without the retired tools |
-| `.opencode/skills/{sk-code,sk-doc,cli-external-orchestration,sk-git,mcp-code-mode,sk-vision,system-skill-advisor}/**` | Modified | Live instructions and templates on the successors, advisor references only |
+| `.opencode/skills/{sk-code,sk-doc,system-cli-orchestration,sk-git,mcp-code-mode,sk-vision,system-skill-advisor}/**` | Modified | Live instructions and templates on the successors, advisor references only |
 | `.opencode/install-guides/**`, `.env.example` | Modified | Producers name no memory server; env rows carry ownership markers |
 | `owner-reconciliation.json` | Created | Ledger for the 588 consumer files |
 <!-- /ANCHOR:what-built -->

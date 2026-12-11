@@ -204,7 +204,7 @@
     ],
     "causal_summary": "A track root is a folder directly under `specs/`, such as `specs/sk-doc/`, that holds numbered packets and lists them in the `childrenids` of its `graph-metadata.json`",
     "created_at": "2026-09-24T09:53:58Z",
-    "last_save_at": "2026-11-10T05:48:40.018Z",
+    "last_save_at": "2026-12-11T10:22:05.366Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,13 +214,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:49801dab5a83666a97756e584298d60c876aaf8fcc35624097753bcbbc6a224b",
+    "source_fingerprint": "sha256:697d0b790e99e9878613a70d051de649d67caad9ce26fa96a5f832e06e3c6485",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "b88b78498918faa3ff1cd1eb0321a00ca5a87ec6429741e92dcda867dfea6a57",
       "plan.md": "a529bf9191fe0265ac50359ec5ce51171e5a29955541c53405f9bb45c442ca90",
       "tasks.md": "5e151c3901b738dd275b35e360fad7df9f74811523025bb8ddba800a67b61d00",
-      "implementation-summary.md": "af0da390212f6fe6e36fb0cae63c237c34ab3465dd9a97f12b7e678696ce830b"
+      "implementation-summary.md": "e1fe2386658c674b8aa64cc7c3750dff8ee4f16c4d0f0b0cb186393907599a9e"
     },
     "last_active_at": null
   }

@@ -44,7 +44,6 @@
       "research/research.md",
       "research/deep-research-state.jsonl",
       "research/deep-research-strategy.md",
-      ".skilled/commands/deep/assets/deep-research-auto.yaml",
       "research/deep-research-config.json"
     ],
     "entities": [
@@ -94,12 +93,6 @@
         "name": "deep-research-strategy.md",
         "kind": "doc",
         "path": "research/deep-research-strategy.md",
-        "source": "derived"
-      },
-      {
-        "name": "deep-research-auto.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/deep/assets/deep-research-auto.yaml",
         "source": "derived"
       },
       {
@@ -191,11 +184,17 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Every v4 release from v4.0.0.0 to v4.0.2.0 changed the authoring hubs: `.skilled/skills/sk-doc/`, `sk-code/`, `sk-design/`, `sk-prompt/` and the `/create:`, `/design:` and `/prompt:` commands, and no pass has read the release notes, the code and the docs against each other",
     "created_at": "2026-11-08T19:49:05Z",
-    "last_save_at": "2026-11-10T05:48:31.269Z",
+    "last_save_at": "2026-12-11T15:11:23.651Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,7 +205,7 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:534f897df96ef6da87c8c49b8b9c6e730675ba13ad0d870c726a262e248a318b",
+    "source_fingerprint": "sha256:8a0bd941456f13e4d84875563731fe22094b5eb04a305533288bf4a23d56bf19",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "5d38319d23efc81170b9a80ec1881c5f0a9a19d466ad34d91de749844b780eaf",
@@ -214,7 +213,7 @@
       "tasks.md": "4367e0ec33208f12cd8581449afa3a68a5d104b15c5ab1307330809a2543d49b",
       "decision-record.md": "a461449c79c2bf15bd2c9bf181b0a10e7757cfe70059a957991a35c5428009fd",
       "implementation-summary.md": "6d4488f33fcae85fb576d29320f44953bd273ca77914276a34834010385dc4a3",
-      "research/research.md": "470c9b47dcc0ca0fe05882494995eebb9b821234c6214ac2a5aa889f3314fb03"
+      "research/research.md": "02b931ace59427a91fb578c4c5b43e89e80807034e6a0290d428caf85ffaa211"
     },
     "last_active_at": null
   }

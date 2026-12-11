@@ -3225,7 +3225,7 @@ specs/hooks-plugins-extensions/hook-injection-pipeline/007-env-secret-guard/revi
 .skilled/skills/sk-doc/sk-create-feature-catalog/manual-testing-playbook/source-traceability/anchor-feature-in-source-and-tests.md
 .skilled/skills/sk-doc/sk-create-feature-catalog/scripts/fixtures/volatile-value/positive/leaf.md
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/sk-prompt.md
-.skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/cli-external-orchestration.md
+.skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.md
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/sk-code.json
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/sk-doc.md
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/sk-design.json
@@ -3235,7 +3235,7 @@ specs/hooks-plugins-extensions/hook-injection-pipeline/007-env-secret-guard/revi
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/sk-design.md
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/sk-prompt.json
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-deep-loop.json
-.skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/cli-external-orchestration.json
+.skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.json
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/sk-code.md
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/compiled-route-status-all.json
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/mcp-tooling.md
@@ -3385,7 +3385,6 @@ specs/hooks-plugins-extensions/hook-injection-pipeline/007-env-secret-guard/revi
 .skilled/skills/sk-doc/shared/scripts/validate_document.py
 .skilled/skills/sk-doc/shared/scripts/skill_contract.py
 .skilled/skills/sk-doc/shared/scripts/check_no_numbered_snippet_files.py
-.skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs
 .skilled/skills/sk-doc/shared/scripts/render_exempt.py
 .skilled/skills/sk-doc/shared/scripts/naming_root_resolver.py
 .skilled/skills/sk-doc/scripts/tests/exclusions/fixture-owned-readme/README.md

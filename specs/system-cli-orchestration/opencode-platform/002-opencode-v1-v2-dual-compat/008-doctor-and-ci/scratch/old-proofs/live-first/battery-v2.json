@@ -1,0 +1,23 @@
+{
+  "root": "/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/143-opencode-dual-compat-build",
+  "family": "v2",
+  "results": [
+    {
+      "leg": "family-present",
+      "family": "v2",
+      "status": "PASS",
+      "reason": "a v2 binary is installed",
+      "details": [
+        "/Users/michelkerkmeester/.local/bin/opencode2"
+      ]
+    },
+    {
+      "leg": "skill-visible",
+      "family": "v2",
+      "status": "FAIL",
+      "reason": "the skill listing did not parse",
+      "details": []
+    }
+  ],
+  "exit": 1
+}

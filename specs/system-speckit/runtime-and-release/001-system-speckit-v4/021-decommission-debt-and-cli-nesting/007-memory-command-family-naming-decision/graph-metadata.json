@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The surviving continuity writer and retrieval commands still carry the word \"memory\" throughout their names, paths, and package metadata: the `/memory:save` and `/memory:search` commands (`.opencode/commands/memory/save.md`, `.opencode/commands/memory/search.md`); the writer itself, `scripts/memory/generate-context.ts`, compiled to `scripts/dist/memory/generate-context.js`; the `@spec-kit/scripts` package description, `\"CLI tools for spec-kit context generation and memory management\"` (`scripts/package.json:4`); the `/doctor memory` route (`.opencode/commands/doctor/routes.yaml:33-38`, target",
     "created_at": "2026-09-05T06:13:08Z",
-    "last_save_at": "2026-11-10T05:48:08.896Z",
+    "last_save_at": "2026-12-11T15:09:22.070Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,14 +221,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f481e27a4b4d2781bcf3259f59013fe331b102b1bee66b54ffd4754ac9eed2a8",
+    "source_fingerprint": "sha256:8c19045888eda13674cfe76ffc27a6952fcfcf1ecaafde561c9060137ef58904",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "c87a958ed9584b22e18b0706d7a55917ba20b0343feba353338a21de7b02ba46",
       "plan.md": "27c2e1318170728eab2cf658cf896f7f231059e0d7582f0dc27c606f0683853c",
-      "tasks.md": "21538d5b442212169fb56041f62be9c9273bb5e13b555773cc59668f6f0c66e1",
-      "decision-record.md": "2268da0364d50c22db390bc3c49896c4121fa1af9b748d84994e7a8e539d4571",
-      "implementation-summary.md": "1bb84b124a9ad5ec2358b2687e44b4d73da6242d862b0ca454807d9be12f917b"
+      "tasks.md": "ffc688b26c837ae9573b4d19b5f977b5fdaad5686a9e49bf34085915032aab5a",
+      "decision-record.md": "e9a7d828784714d19ca21515a5b3bb659c90174a12431cb5bb8deb38fbdcb8d9",
+      "implementation-summary.md": "c9f91cbc2f45abf2a27e4cb4053fe0e554d40a25f859c8000ecf7b1960fd1649"
     },
     "last_active_child_id": null,
     "last_active_at": null

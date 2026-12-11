@@ -186,7 +186,7 @@
     ],
     "causal_summary": "Only sk-design's two commands had machine-checked contracts: argument grammar, routing signals, and load choreography as validated data",
     "created_at": "2026-07-28T13:01:58.044Z",
-    "last_save_at": "2026-11-10T05:27:09.234Z",
+    "last_save_at": "2026-12-11T15:09:00.247Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -195,13 +195,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4594ada13ee16cc338adfd60dcdc5f76603cd241430245e13ebab798f12a9710",
+    "source_fingerprint": "sha256:5ad480a725f791508eab644abf793be03a9580f61a6e9cb552f312561fc6e5cb",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "ce357e2729d32a363666224cdbb510209b6585b2894ddd08c95575e4205d2d8b",
+      "spec.md": "cc84377e9d3d4bbdb7ccf2c54d9a92b629e86c789a8a70f8aea04b0270745a09",
       "plan.md": "62d2164d038099c37da4d4e570e3e3eae22cb72ffdbfccb0f2890f24e11c1d5c",
-      "tasks.md": "a2b96deaa317fde88576ebf0417c00b4f021e9e6c4dfb637389d7f43ad5a3a22",
-      "implementation-summary.md": "614bcb562c4e1b0aa4652d40bd0dfadf90cae9b6707cf8c9dcb4d93391ea2f2f"
+      "tasks.md": "55ef6f91c75ee57961b7c983628995a239c14aa8e2b4f192f211eb29948f3304",
+      "implementation-summary.md": "ccfe619b28afd10934bf75601c7236894570801dc1ea77d1d518d6179fe03f49"
     },
     "last_active_child_id": null,
     "last_active_at": null

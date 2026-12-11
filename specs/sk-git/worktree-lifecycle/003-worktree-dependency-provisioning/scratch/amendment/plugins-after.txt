@@ -352,7 +352,6 @@ system-speckit-completion.test.cjs: all assertions passed
 ✔ opencode-goal queues its continuation through session.prompt (154.956333ms)
 ✔ opencode-goal records v2 assistant evidence and token usage from session events (165.497042ms)
 ✔ system-skill-advisor clears session transform dedup after compaction (8.479ms)
-✔ classifier-injection-screen registers v2 hooks (52.138292ms)
 ✔ cli-dispatch-audit registers v2 hooks (4.668792ms)
 ✔ codex-hooks-watchdog registers v2 hooks (2.088292ms)
 ✔ mcp-route-guard registers v2 hooks (1.476625ms)

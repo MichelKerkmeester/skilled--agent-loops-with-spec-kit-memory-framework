@@ -15,7 +15,7 @@ Iterations 5–6's registered/unwired tables stand; this pass adds rows and corr
 
 **Same file, two transports.** Claude's Stop registrations are `"async": true` (`.claude/settings.json:146`, `:152`); the PostToolUse registrations are synchronous (`:176`, `:186` — timeout keys only). Any completion-lane injection inherits a fire-and-forget transport; the edit lane does not.
 
-**Cursor's unused set gains two names.** `beforeShellExecution` / `afterShellExecution` are documented (`.opencode/skills/cli-external-orchestration/cli-cursor/references/hook-contract.md:71`) and unregistered (`.cursor/hooks.json` contains none). Nothing candidate-shaped rides a shell-execution event that the dispatch/audit blocks do not already cover elsewhere; parity, not injection.
+**Cursor's unused set gains two names.** `beforeShellExecution` / `afterShellExecution` are documented (`.opencode/skills/system-cli-orchestration/cli-cursor/references/hook-contract.md:71`) and unregistered (`.cursor/hooks.json` contains none). Nothing candidate-shaped rides a shell-execution event that the dispatch/audit blocks do not already cover elsewhere; parity, not injection.
 
 **Gate ↔ event cross-map (new).** The primary pre-commit's seven blocking sub-gates (`git-hooks/README.md:102`): comment hygiene (edit-time detector + prompt directive), agent-mirror sync (`pre-commit:86-105`, no bypass), mirror parity (`:107-168`), prompt-card sync (`:171-189`) are commit-only; route/spec remint self-heal (`:526`, README `:102`); tool ownership is deliberately CI-only (`:532-535`). The post-edit router's table covers only artifact-property classes (`post-edit-quality/README.md:44-53`); dist staleness is the one shipped condition notice kept out of the table (`:54`).
 

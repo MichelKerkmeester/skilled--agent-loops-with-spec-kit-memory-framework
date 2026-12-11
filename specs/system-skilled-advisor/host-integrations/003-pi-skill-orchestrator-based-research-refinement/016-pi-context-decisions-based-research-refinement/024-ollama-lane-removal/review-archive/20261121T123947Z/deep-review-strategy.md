@@ -262,7 +262,6 @@ resource-map.md not present; skipping coverage gate
 | .skilled/manual-testing-playbook/doctor-commands/doctor-update-apply.md | - | - | - | pending |
 | .skilled/scripts/git-hooks/pre-commit | - | - | - | pending |
 | .skilled/scripts/orphan-mcp-sweeper.sh | - | - | - | pending |
-| .skilled/skills/cli-classifier/benchmark/pi-transport/replay-helpers.mjs | - | - | - | pending |
 | .skilled/skills/mcp-code-mode/INSTALL-GUIDE.md | - | - | - | pending |
 | .skilled/skills/mcp-code-mode/scripts/install.sh | - | - | - | pending |
 | .skilled/skills/sk-code/sk-code-skilled/references/typescript/quick-reference/template-naming-and-types.md | - | - | - | pending |

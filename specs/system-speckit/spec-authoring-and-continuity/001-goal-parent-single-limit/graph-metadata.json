@@ -198,7 +198,7 @@
     ],
     "causal_summary": "A phase parent or top-level `goal.md` had two thresholds: the validator warned past 3000 durable characters and failed past 4000, and `goal.cjs packet` reported `packetbudget=warn` above 3000",
     "created_at": "2026-09-25T15:29:15Z",
-    "last_save_at": "2026-11-10T05:48:29.972Z",
+    "last_save_at": "2026-12-11T10:22:01.351Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +207,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:51e546945b5183877ac1912aea772d7d5975b3a10aa48dcf4e78a4d4847ee900",
+    "source_fingerprint": "sha256:e65b994832a1734a1e4669ba85a96190096feff13f45772cfd6745f87e218ac4",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "057085ff5bd73539838b475aaff9b7a2eb2d11979f689d56b63bb1079017c3f5",
       "plan.md": "458521f1bc269c9ca77a90a47c25b97ccc25bfe3918ae09689b2cec0217f4f6b",
       "tasks.md": "0fcf5f856a5e14d27563a692464ca93e253a33646ed343343962972ad6f97180",
-      "implementation-summary.md": "8cf88f5944e19f720e5d076ce7a904656438060c8bcc98e3bda78db3571fb23f"
+      "implementation-summary.md": "21850c89a97aee87e8f75815e76985533b52e3f0abe97334e8a68bd0f4583d3a"
     },
     "last_active_at": null
   }

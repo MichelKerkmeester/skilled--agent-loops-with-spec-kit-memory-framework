@@ -14,7 +14,7 @@
       },
       "timeoutSeconds": 3600,
       "persona": ".claude/agents/review.md",
-      "preamble": ".skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md"
+      "preamble": ".skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md"
     },
     "codex": {
       "kind": "cli-codex",
@@ -31,7 +31,7 @@
       },
       "timeoutSeconds": 1800,
       "persona": ".claude/agents/review.md",
-      "preamble": ".skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md"
+      "preamble": ".skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md"
     },
     "deepseek": {
       "kind": "cli-pi",
@@ -62,7 +62,7 @@
         "run-script-tests\\.sh"
       ],
       "persona": ".claude/agents/review.md",
-      "preamble": ".skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md"
+      "preamble": ".skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md"
     },
     "terra": {
       "kind": "cli-pi",
@@ -93,7 +93,7 @@
         "run-script-tests\\.sh"
       ],
       "persona": ".claude/agents/review.md",
-      "preamble": ".skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md"
+      "preamble": ".skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md"
     },
     "opus-high": {
       "kind": "native",
@@ -151,7 +151,7 @@
       "run-script-tests\\.sh"
     ],
     "persona": ".claude/agents/review.md",
-    "preamble": ".skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md"
+    "preamble": ".skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md"
   },
   "critic": {
     "kind": "native",

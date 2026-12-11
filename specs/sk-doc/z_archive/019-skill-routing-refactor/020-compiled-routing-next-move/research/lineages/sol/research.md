@@ -15,7 +15,7 @@ The recommended architecture is a derived dual-location contract:
 - non-excused authored/runtime divergence is a defect;
 - a temporary exception may excuse only a named hub and failure class, never the whole guard.
 
-The current checkout also changes the premise behind Q2. Both authored and promoted resolvers presently fail for `cli-external-orchestration` and `sk-design`; promoted resolution does not succeed. Both resolver graphs re-enter mutable live `.opencode/skills` inputs, so a copied runtime engine is not a sealed closure. [SOURCE: .opencode/bin/lib/compiled-routing/014-runtime-engine/lib/compiled-route.cjs:62] [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/020-compiled-routing-next-move/research/lineages/sol/iterations/iteration-002.md:7]
+The current checkout also changes the premise behind Q2. Both authored and promoted resolvers presently fail for `system-cli-orchestration` and `sk-design`; promoted resolution does not succeed. Both resolver graphs re-enter mutable live `.opencode/skills` inputs, so a copied runtime engine is not a sealed closure. [SOURCE: .opencode/bin/lib/compiled-routing/014-runtime-engine/lib/compiled-route.cjs:62] [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/020-compiled-routing-next-move/research/lineages/sol/iterations/iteration-002.md:7]
 
 ## 2. Research Scope and Method
 
@@ -38,9 +38,9 @@ Adopt this contract:
 
 The operator baseline says authored/runtime manifests and code are byte-identical and runtime resolution succeeds. That claim is not true for the current checkout:
 
-- `compiled-route-sync.cjs --check` reports unresolved authored hubs including `cli-external-orchestration`, `sk-design`, and `sk-doc`. [SOURCE: .opencode/bin/compiled-route-sync.cjs:724] [SOURCE: .opencode/bin/compiled-route-sync.cjs:741]
-- `compiled-route-sync.cjs --verify` reports promoted closure failure for `cli-external-orchestration` and `sk-design`. [SOURCE: .opencode/bin/compiled-route-sync.cjs:663] [SOURCE: .opencode/bin/compiled-route-sync.cjs:692]
-- Authored and promoted resolver/engine hashes match in key places, but the `cli-external-orchestration` harness differs and the `sk-design` activation manifests differ. [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/020-compiled-routing-next-move/research/lineages/sol/iterations/iteration-002.md:12]
+- `compiled-route-sync.cjs --check` reports unresolved authored hubs including `system-cli-orchestration`, `sk-design`, and `sk-doc`. [SOURCE: .opencode/bin/compiled-route-sync.cjs:724] [SOURCE: .opencode/bin/compiled-route-sync.cjs:741]
+- `compiled-route-sync.cjs --verify` reports promoted closure failure for `system-cli-orchestration` and `sk-design`. [SOURCE: .opencode/bin/compiled-route-sync.cjs:663] [SOURCE: .opencode/bin/compiled-route-sync.cjs:692]
+- Authored and promoted resolver/engine hashes match in key places, but the `system-cli-orchestration` harness differs and the `sk-design` activation manifests differ. [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/020-compiled-routing-next-move/research/lineages/sol/iterations/iteration-002.md:12]
 
 **UNVERIFIED:** runtime success may describe an earlier live skill tree. Confirming that historical state requires the exact pre-restructure checkout; this lineage did not have it.
 
@@ -59,11 +59,11 @@ The shared mechanism is live-input re-entry:
 1. The authored or promoted `compiled-route.cjs` loads a hub engine from its respective `009-parent-hub-rollout` tree.
 2. The hub's `build-artifacts.cjs` walks back to the repository root.
 3. It sets `SKILL_ROOT` to live `.opencode/skills/<hub>`.
-4. Snapshot compilation therefore depends on mutable live registry and skill files, not solely on the copied compiled closure. [SOURCE: .opencode/bin/lib/compiled-routing/014-runtime-engine/lib/compiled-route.cjs:21] [SOURCE: .opencode/bin/lib/compiled-routing/014-runtime-engine/lib/compiled-route.cjs:62] [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs:48] [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/006-sk-design/harness/build-artifacts.cjs:42]
+4. Snapshot compilation therefore depends on mutable live registry and skill files, not solely on the copied compiled closure. [SOURCE: .opencode/bin/lib/compiled-routing/014-runtime-engine/lib/compiled-route.cjs:21] [SOURCE: .opencode/bin/lib/compiled-routing/014-runtime-engine/lib/compiled-route.cjs:62] [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs:48] [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/006-sk-design/harness/build-artifacts.cjs:42]
 
 The hub-specific failures are concrete:
 
-- `cli-external-orchestration`: the authored child enumerates three packets, but the live registry also declares `cli-cursor`; `loadSnapshot()` dereferences the missing source. The promoted harness separately references absent `cli-devin`. [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs:64] [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs:105] [SOURCE: .opencode/bin/lib/compiled-routing/009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs:77] [SOURCE: .opencode/skills/cli-external-orchestration/mode-registry.json:78]
+- `system-cli-orchestration`: the authored child enumerates three packets, but the live registry also declares `cli-cursor`; `loadSnapshot()` dereferences the missing source. The promoted harness separately references absent `cli-devin`. [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs:64] [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs:105] [SOURCE: .opencode/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs:77] [SOURCE: .opencode/skills/system-cli-orchestration/mode-registry.json:78]
 - `sk-design`: the live registry now has four top-level modes while the compiled registry compiler still requires exactly six and throws `AUTHORED_INPUT_INVALID`. [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/006-sk-design/lib/registry-compiler.cjs:296] [SOURCE: .opencode/skills/sk-design/mode-registry.json:5]
 
 ## 7. Q3 — Freshness Enforcement
@@ -102,7 +102,7 @@ Prune only the oversized nested failure-injection surface after green closure an
 ### Safe before `sk-design` settles
 
 1. **Fix manifest authority.** Make mint/refresh update authored authority and promote a byte-equivalent runtime mirror. Verify zero unexcused authored drift.
-2. **Fix `cli-external-orchestration`.** Source every live registry packet, including `cli-cursor`, and reconcile the promoted `cli-devin` drift. Verify `--check` no longer names this hub.
+2. **Fix `system-cli-orchestration`.** Source every live registry packet, including `cli-cursor`, and reconcile the promoted `cli-devin` drift. Verify `--check` no longer names this hub.
 3. **Make the guard exception-aware.** Add a checked-in exception manifest and explicit `excused`, `exceptionId`, and `expiresAt` output. Default to non-excusing.
 4. **Add CI blocking.** Trigger on routing inputs, authored activation manifests, compiled-runtime artifacts, and guard/sync tool changes. Keep session/pre-commit evaluation advisory.
 
@@ -117,7 +117,7 @@ Prune only the oversized nested failure-injection surface after green closure an
 | Work | Safe now? | Dependency | Verification / escape |
 |---|---:|---|---|
 | Source-authoritative/runtime-mirror writer contract | Yes | None | Byte equality for non-excused hubs; revert failed publication |
-| `cli-external-orchestration` closure repair | Yes | Current live registry | Hub disappears from `--check` failures |
+| `system-cli-orchestration` closure repair | Yes | Current live registry | Hub disappears from `--check` failures |
 | Exception-aware guard output | Yes | Failure taxonomy already exists | Unknown/expired exceptions fail closed |
 | CI freshness gate | Yes | Exception evaluator | Artificial unexcused drift fails; local hooks irrelevant |
 | `sk-design` compiler contract | No | Registry restructure contract settles | `--check` and `--verify` pass without exception |
@@ -128,7 +128,7 @@ Prune only the oversized nested failure-injection surface after green closure an
 
 Treat reproducibility as the first dependency, not as a follow-up to CI. Blocking a known-unreproducible contract would only normalize exceptions.
 
-Then repair the independent `cli-external-orchestration` closure and add the exception-aware guard plus CI. This creates unattended safety while allowing the legitimate `sk-design` restructure to continue visibly.
+Then repair the independent `system-cli-orchestration` closure and add the exception-aware guard plus CI. This creates unattended safety while allowing the legitimate `sk-design` restructure to continue visibly.
 
 Keep publication safety unchanged until the system can run its lifecycle suite again. Complexity reduction comes last.
 
@@ -200,8 +200,8 @@ Primary source families:
 - `.opencode/bin/compiled-route-guard.cjs`
 - `.opencode/bin/lib/compiled-route-manifest.cjs`
 - `.opencode/bin/lib/compiled-routing/014-runtime-engine/lib/`
-- authored and promoted `009-parent-hub-rollout` children for `cli-external-orchestration` and `sk-design`
-- `.opencode/skills/cli-external-orchestration/mode-registry.json`
+- authored and promoted `009-parent-hub-rollout` children for `system-cli-orchestration` and `sk-design`
+- `.opencode/skills/system-cli-orchestration/mode-registry.json`
 - `.opencode/skills/sk-design/mode-registry.json`
 - `.opencode/bin/tests/compiled-route-manifest.test.cjs`
 - `.opencode/scripts/git-hooks/`, `.codex/hooks.json`, and `.github/workflows/`

@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: v4 changelog in the root README voice"
-description: "Rewrite `../CHANGELOG-v4.0.0.0.md` into the root README's presentation style, correct the four counts the tree contradicts, and surface the two late-cycle arrivals in the glance list without changing any other fact."
+description: "Rewrite `../CHANGELOG-v4.0.0.0.md` into the root README's presentation style, correct the four counts the tree contradicts, and surface the late-cycle arrival in the glance list without changing any other fact."
 trigger_phrases:
   - "v4 changelog voice rewrite"
   - "changelog readability"
@@ -48,7 +48,7 @@ _memory:
 | **Phase** | 45 of 45 |
 | **Predecessor** | 044-v4-changelog-late-cycle-entries |
 | **Successor** | None |
-| **Handoff Criteria** | The changelog reads in the README voice, the census returns zero walls, the HVR scan returns zero hard blockers, and the fact extraction differs from the pre-rewrite copy only in the four corrected counts and the two new glance bullets |
+| **Handoff Criteria** | The changelog reads in the README voice, the census returns zero walls, the HVR scan returns zero hard blockers, and the fact extraction differs from the pre-rewrite copy only in the four corrected counts and the new glance bullet |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -62,7 +62,7 @@ This is **Phase 45** of the v4 packet set, the last child under `033-system-spec
 
 **Dependencies**:
 - The tree facts the four corrections rest on: the hub inventory, `mcp-tooling/mode-registry.json` and the compiled-routing activation cohort.
-- The late-cycle facts 044 recorded, which are the only source for the two new glance bullets.
+- The late-cycle facts 044 recorded, which are the only source for the new glance bullet.
 
 **Deliverables**:
 - The changelog rewritten into benefit-led bullets and short paragraphs, with every fact preserved.
@@ -79,7 +79,7 @@ This is **Phase 45** of the v4 packet set, the last child under `033-system-spec
 
 ### Problem Statement
 
-`../CHANGELOG-v4.0.0.0.md` tells the v4 story in the shape of the draft it grew from, and that shape costs the reader. Forty-two body paragraphs run past four sentences or 500 characters, the worst at 1,437 characters (line 553) and 1,143 (line 352), where the root README spends one benefit-led bullet per idea. Four counts in the document contradict the tree it describes: "Six hubs" where seven carry both router files (line 21), "ten modes" for `mcp-tooling` twice (lines 41 and 511) where the live registry holds nine, and "the other five hubs" in the `sk-design` caveat (line 392) where six hubs resolve the compiled router contract first. The two late-cycle arrivals 044 recorded, the `cli-jev` judgment transport and the `cli-orca` promotion, appear only in "After This Draft" and never reach the summary list a reader skims first.
+`../CHANGELOG-v4.0.0.0.md` tells the v4 story in the shape of the draft it grew from, and that shape costs the reader. Forty-two body paragraphs run past four sentences or 500 characters, the worst at 1,437 characters (line 553) and 1,143 (line 352), where the root README spends one benefit-led bullet per idea. Four counts in the document contradict the tree it describes: "Six hubs" where seven carry both router files (line 21), "ten modes" for `mcp-tooling` twice (lines 41 and 511) where the live registry holds nine, and "the other five hubs" in the `sk-design` caveat (line 392) where six hubs resolve the compiled router contract first. The late-cycle arrival 044 recorded, the `cli-orca` promotion, appears only in "After This Draft" and never reaches the summary list a reader skims first.
 
 ### Purpose
 
@@ -94,7 +94,7 @@ The changelog presents each change the way the root README does, one idea per bu
 ### In Scope
 - Rewrite the 42 census paragraphs into benefit-led bullets with bold labels or 2-3 sentence paragraphs, keeping the section order and the heading skeleton
 - Correct the four stale counts, each re-verified against the tree before the edit
-- Add two "What's New at a Glance" bullets for the jev transport hub and the orca promotion, sourced only from the facts 044 recorded
+- Add a "What's New at a Glance" bullet for the orca promotion, sourced only from the facts 044 recorded
 - Record the work in this packet
 
 ### Out of Scope
@@ -106,7 +106,7 @@ The changelog presents each change the way the root README does, one idea per bu
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `../CHANGELOG-v4.0.0.0.md` | Modify | Voice rewrite, four count corrections, two glance bullets |
+| `../CHANGELOG-v4.0.0.0.md` | Modify | Voice rewrite, four count corrections, one glance bullet |
 | `spec.md`, `plan.md`, `tasks.md`, `implementation-summary.md` | Create | The packet and its evidence |
 | `../spec.md`, `../timeline.md` | Modify | Phase map row 45 and the timeline milestone |
 <!-- /ANCHOR:scope -->

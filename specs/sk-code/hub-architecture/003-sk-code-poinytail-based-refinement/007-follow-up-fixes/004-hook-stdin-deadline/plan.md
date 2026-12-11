@@ -153,7 +153,7 @@ Spawn `post-edit-quality/devin/post-edit-quality.cjs` with a pipe that stays ope
 - No dependency outside `.skilled/hooks/`. The helper imports nothing (REQ-005).
 - Follow-ups, not in this phase:
   - The ESM sibling `.skilled/skills/system-spec-kit/runtime/hooks/lib/hook-adapter-shared.mjs`. It stays unchanged. The `system-spec-kit/runtime/hooks/lib/README.md` describes it, and it needs the same deadline in its own change.
-  - Fourteen files under `.skilled/hooks/` still hold an unbounded stdin reader. They are `classifier-injection-screen/{claude,devin}/classifier-injection-screen-posttooluse.mjs`, `dispatch/{claude,codex,cursor,devin}/dispatch-preflight-lint.mjs`, `dispatch/{claude,codex,devin}/dispatch-audit-posttooluse.mjs`, `goal/{cursor,devin}/goal-inject.mjs`, `mcp-route-guard/cursor/mcp-route-guard.mjs`, `task-dispatch/cursor/task-dispatch-guard.mjs`, and `task-dispatch/claude/fable-subagent-guard.mjs`. The last one reads synchronously, so a deadline needs a different approach there.
+  - Twelve files under `.skilled/hooks/` still hold an unbounded stdin reader. They are `dispatch/{claude,codex,cursor,devin}/dispatch-preflight-lint.mjs`, `dispatch/{claude,codex,devin}/dispatch-audit-posttooluse.mjs`, `goal/{cursor,devin}/goal-inject.mjs`, `mcp-route-guard/cursor/mcp-route-guard.mjs`, `task-dispatch/cursor/task-dispatch-guard.mjs`, and `task-dispatch/claude/fable-subagent-guard.mjs`. The last one reads synchronously, so a deadline needs a different approach there.
   - The `system-spec-kit/runtime/hooks/` readers. Grep `process.stdin\|function readStdin` in that folder to list them. The grep matches 14 files, including the ESM sibling.
 
 <!-- /ANCHOR:dependencies -->

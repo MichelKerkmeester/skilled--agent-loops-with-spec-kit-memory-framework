@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/005-version-aware-guards",
+  "spec_folder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/005-version-aware-guards",
+  "parent_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "version aware guards",
+      "phase 5 version aware guards",
+      "version aware guards plan",
+      "version aware guards tasks",
+      "version aware guards acceptance criteria",
+      "version aware guards goal",
+      "version aware guards implementation summary"
+    ],
+    "key_topics": [
+      "version",
+      "aware",
+      "guards",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "implementation",
+      "summary",
+      "dispatch"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/hard-rules.json",
+      "scratch/inventories.txt",
+      ".opencode/plugins/cli-dispatch-audit.js",
+      ".opencode/plugins/tests/source-root-consumers.test.cjs",
+      "scratch/base-vitest.txt",
+      "scratch/base-rule-checks.txt",
+      "scratch/base-shared.txt",
+      "scratch/base-source-root.txt",
+      "scratch/red-audit.txt",
+      "scratch/red-rule-checks.txt",
+      "scratch/replay-review-inputs.txt",
+      "scratch/fix-vitest.txt",
+      "scratch/fix-rulechecks.txt",
+      "scratch/fix-shared.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "hard-rules.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/hard-rules.json",
+        "source": "derived"
+      },
+      {
+        "name": "inventories.txt",
+        "kind": "file",
+        "path": "scratch/inventories.txt",
+        "source": "derived"
+      },
+      {
+        "name": "cli-dispatch-audit.js",
+        "kind": "code",
+        "path": ".opencode/plugins/cli-dispatch-audit.js",
+        "source": "derived"
+      },
+      {
+        "name": "source-root-consumers.test.cjs",
+        "kind": "file",
+        "path": ".opencode/plugins/tests/source-root-consumers.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "base-vitest.txt",
+        "kind": "file",
+        "path": "scratch/base-vitest.txt",
+        "source": "derived"
+      },
+      {
+        "name": "base-rule-checks.txt",
+        "kind": "file",
+        "path": "scratch/base-rule-checks.txt",
+        "source": "derived"
+      },
+      {
+        "name": "base-shared.txt",
+        "kind": "file",
+        "path": "scratch/base-shared.txt",
+        "source": "derived"
+      },
+      {
+        "name": "base-source-root.txt",
+        "kind": "file",
+        "path": "scratch/base-source-root.txt",
+        "source": "derived"
+      },
+      {
+        "name": "red-audit.txt",
+        "kind": "file",
+        "path": "scratch/red-audit.txt",
+        "source": "derived"
+      },
+      {
+        "name": "red-rule-checks.txt",
+        "kind": "file",
+        "path": "scratch/red-rule-checks.txt",
+        "source": "derived"
+      },
+      {
+        "name": "replay-review-inputs.txt",
+        "kind": "file",
+        "path": "scratch/replay-review-inputs.txt",
+        "source": "derived"
+      },
+      {
+        "name": "fix-vitest.txt",
+        "kind": "file",
+        "path": "scratch/fix-vitest.txt",
+        "source": "derived"
+      },
+      {
+        "name": "fix-rulechecks.txt",
+        "kind": "file",
+        "path": "scratch/fix-rulechecks.txt",
+        "source": "derived"
+      },
+      {
+        "name": "fix-shared.txt",
+        "kind": "file",
+        "path": "scratch/fix-shared.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The dispatch classifier admits only the exact binary name `opencode`, and every evidence regex matches `opencode run` with a word boundary",
+    "created_at": "2026-10-18T12:45:04Z",
+    "last_save_at": "2026-12-11T15:09:04.527Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:6bf382d74b5cfb70260a953b45e4283cb3d50e07414eff124eb76a0a0cebeb77",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5f51d0a6a593f1a314b8b64628fee546c37c4b597199d12e4e984ea73723ca99",
+      "plan.md": "5a0c1627d5471e30818730ecc76c250b096b468fb72a36fa689497cbd0177f23",
+      "tasks.md": "bf9d8b3516206d0180e1cc33cd5f597238d9988f8fd503777af7e17c0d687bd9",
+      "implementation-summary.md": "44d9200ffbd3275e9709ffeeb2b636c8d370edc37842bfae8f1b663c2ff76962"
+    },
+    "last_active_at": null
+  }
+}

@@ -32,9 +32,7 @@ CORRECTIONS = {
 # Bullets appended after a corrected line: line number -> [text]
 INSERT_AFTER = {
     41: [
-        "- **A judgment transport of its own.** `cli-jev` became its own hub, leaving "
-        "`cli-external-orchestration` with seven workflow modes. Its one mode, `cli-usage`, asks the "
-        "`jev` CLI for a typed verdict and writes nothing into your workspace.",
+        "`system-cli-orchestration` with seven workflow modes. Its one mode, `cli-usage`, asks the "
         "- **The Orca bridge graduated.** The Orca CLI left `mcp-tooling` as a mode and now ships as "
         "the standalone `cli-orca` class-S skill, with one authored reference and one verbatim "
         "snapshot for each of its eight official skills.",
@@ -143,7 +141,7 @@ The repo-root `.hermes/` folder carries:
 
 That plugin bridges eighteen of the twenty-two hook packages into a Hermes session: the skill advisor and spec gate at prompt time, the dispatch, task-dispatch, MCP-route, git and vision guards before a tool call, post-edit quality on a write result, the shared goal core at session start, the session-start advisories, and session cleanup. The four that stay out are runtime-specific by nature.
 
-Every bridge has a live playbook scenario. The packet is `cli-external-orchestration/071-cli-hermes-creation`.""",
+Every bridge has a live playbook scenario. The packet is `system-cli-orchestration/071-cli-hermes-creation`.""",
     284: """Adding a seventh runtime meant reading the preflight that is supposed to stop a bad dispatch, and it was approving things it declared forbidden. Six conditions were silently passing. The worst was Codex: the dispatch shape that recognises a `codex exec` command was wrong in two places, so no `cli-codex` rule ever loaded and every Codex dispatch went out unchecked.
 
 Hermes fan-out lineages were unguarded for a different reason, because the runner never set the project-plugin opt-in, so the packet and read-only markers the guards read were never visible. The seven `cli-*` packets moved their stdin rule from advice to blocking, a reader-toolset requirement was added, and a preload exemption that excused too much was removed.""",

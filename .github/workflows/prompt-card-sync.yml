@@ -27,7 +27,7 @@ jobs:
             /.opencode/skills
             /.skilled/skills/system-skilled-advisor/runtime/scripts/
             /.skilled/skills/sk-prompt/
-            /.skilled/skills/cli-external-orchestration/
+            /.skilled/skills/system-cli-orchestration/
           sparse-checkout-cone-mode: false
       - name: Run prompt-quality card-sync guard
         run: |

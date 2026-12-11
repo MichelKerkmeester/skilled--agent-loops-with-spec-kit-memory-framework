@@ -7,7 +7,7 @@ All evidence confirmed. Here is the audit report.
 ---
 
 # Dead-Code & Architecture Audit — Pass 016
-## Focus: `cli-external-orchestration/` and `mcp-tooling/` hubs
+## Focus: `system-cli-orchestration/` and `mcp-tooling/` hubs
 
 Read-only audit. Every finding below was verified against files on disk. Categories with no confirmed findings are listed explicitly at the end. `.opencode/specs/` content is excluded.
 
@@ -15,24 +15,24 @@ A note on scope: both `.opencode/skills/` and `.claude/skills/` host identical t
 
 ---
 
-### F1 — CAT-5: cli-external-orchestration prose says "three"/"four" modes while the authoritative registry ships five
+### F1 — CAT-5: system-cli-orchestration prose says "three"/"four" modes while the authoritative registry ships five
 
-**Path:** `.opencode/skills/cli-external-orchestration/SKILL.md`, `.opencode/skills/cli-external-orchestration/mode-registry.json`
+**Path:** `.opencode/skills/system-cli-orchestration/SKILL.md`, `.opencode/skills/system-cli-orchestration/mode-registry.json`
 
 **Evidence:**
 - `SKILL.md:41` — "`mode-registry.json` lists all **three** modes in one `modes[]` array"
 - `SKILL.md:161` — "all **three** current modes are; a future mode may not be"
 - `mode-registry.json:5` — "All **four** modes route by hub membership"
-- `mode-registry.json:14` — "All **four** cli-external-orchestration modes use folder == packetSkillName"
+- `mode-registry.json:14` — "All **four** system-cli-orchestration modes use folder == packetSkillName"
 - `mode-registry.json:15` — "None of the **four** executor modes has a dedicated command"
 - Contradicted by the authoritative `modes[]` array (`mode-registry.json:17-173`) which lists **five**: `cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`
 - Also contradicted by the same files' own correct statements: `SKILL.md:3` "five workflow modes" and `SKILL.md:51` "All five modes are primary"
 
 **Verify:**
 ```bash
-rg -n 'three modes|all three current' .opencode/skills/cli-external-orchestration/SKILL.md
-rg -n 'All four|None of the four' .opencode/skills/cli-external-orchestration/mode-registry.json
-rg -c '"workflowMode"' .opencode/skills/cli-external-orchestration/mode-registry.json   # 5
+rg -n 'three modes|all three current' .opencode/skills/system-cli-orchestration/SKILL.md
+rg -n 'All four|None of the four' .opencode/skills/system-cli-orchestration/mode-registry.json
+rg -c '"workflowMode"' .opencode/skills/system-cli-orchestration/mode-registry.json   # 5
 ```
 
 **Blast radius:** low — prose only; routing reads `modes[]`, not the description text. A human auditor reading §2/§4 or the registry description is misled about mode count. The two newest modes (`cli-cursor`, `cli-devin`) are the ones the stale prose silently drops.
@@ -61,7 +61,7 @@ ls .opencode/skills/mcp-tooling/changelog/
 
 ### F3 — CAT-5: cli-opencode/scripts/hooks/README.md documents the codex/ sibling but omits the live devin/ hook subdir
 
-**Path:** `.opencode/skills/cli-external-orchestration/cli-opencode/scripts/hooks/README.md` (vs. `scripts/hooks/devin/` on disk)
+**Path:** `.opencode/skills/system-cli-orchestration/cli-opencode/scripts/hooks/README.md` (vs. `scripts/hooks/devin/` on disk)
 
 **Evidence:**
 - `hooks/README.md:53-60` §3 DIRECTORY TREE lists only `dispatch-preflight-lint.mjs`, `dispatch-audit-posttooluse.mjs`, and `codex/` — no `devin/`
@@ -72,9 +72,9 @@ ls .opencode/skills/mcp-tooling/changelog/
 
 **Verify:**
 ```bash
-ls .opencode/skills/cli-external-orchestration/cli-opencode/scripts/hooks/devin/
-rg -n 'devin/' .opencode/skills/cli-external-orchestration/cli-opencode/scripts/hooks/README.md   # 0 matches
-rg -n 'codex/' .opencode/skills/cli-external-orchestration/cli-opencode/scripts/hooks/README.md   # documented
+ls .opencode/skills/system-cli-orchestration/cli-opencode/scripts/hooks/devin/
+rg -n 'devin/' .opencode/skills/system-cli-orchestration/cli-opencode/scripts/hooks/README.md   # 0 matches
+rg -n 'codex/' .opencode/skills/system-cli-orchestration/cli-opencode/scripts/hooks/README.md   # documented
 ```
 
 **Blast radius:** low — `devin/` carries its own README, so the adapters are documented; the *parent* README's tree/entrypoints are simply incomplete. A reader relying on the parent README for the hook inventory misses the Devin runtime adapters.
@@ -83,7 +83,7 @@ rg -n 'codex/' .opencode/skills/cli-external-orchestration/cli-opencode/scripts/
 
 ### F4 — CAT-5: cli-devin/manual-testing-playbook/ is advertised in the hub layout but ships only a .gitkeep and is unreferenced by cli-devin/SKILL.md
 
-**Path:** `.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/`
+**Path:** `.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/`
 
 **Evidence:**
 - Hub `SKILL.md:119-125` §3 Layout lists `manual-testing-playbook/` under `cli-devin/`
@@ -93,9 +93,9 @@ rg -n 'codex/' .opencode/skills/cli-external-orchestration/cli-opencode/scripts/
 
 **Verify:**
 ```bash
-ls -la .opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/
-rg -n 'manual-testing-playbook' .opencode/skills/cli-external-orchestration/cli-devin/SKILL.md   # 0 matches
-ls .opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/*.md            # sibling has content
+ls -la .opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/
+rg -n 'manual-testing-playbook' .opencode/skills/system-cli-orchestration/cli-devin/SKILL.md   # 0 matches
+ls .opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/*.md            # sibling has content
 ```
 
 **Blast radius:** low — empty stub, no routing depends on it. The drift is between the hub layout (which implies a populated playbook) and the shipped state (an empty placeholder). The cli-devin playbook was scoped under spec `029-cli-devin-revival/006-devin-manual-testing-playbook` but no content shipped.
@@ -117,13 +117,13 @@ ls -la .opencode/skills/mcp-tooling/benchmark/
 find .opencode/skills/mcp-tooling/benchmark -type f | head -20
 ```
 
-**Blast radius:** negligible — a stray keepfile. (Note: the cli-external-orchestration counterpart `.gitkeep` was already removed in the working tree — `D .../cli-external-orchestration/benchmark/.gitkeep` in git status — so this is the remaining instance.)
+**Blast radius:** negligible — a stray keepfile. (Note: the system-cli-orchestration counterpart `.gitkeep` was already removed in the working tree — `D .../system-cli-orchestration/benchmark/.gitkeep` in git status — so this is the remaining instance.)
 
 ---
 
 ### F6 — CAT-5: both hub SKILL.md §3 Layout diagrams omit live contract files that exist on disk and are referenced elsewhere
 
-**Path:** `.opencode/skills/cli-external-orchestration/SKILL.md`, `.opencode/skills/mcp-tooling/SKILL.md`
+**Path:** `.opencode/skills/system-cli-orchestration/SKILL.md`, `.opencode/skills/mcp-tooling/SKILL.md`
 
 **Evidence:**
 - cli `SKILL.md:80-126` layout tree omits `shared/`, `feature-catalog/`, `leaf-manifest.json`
@@ -135,9 +135,9 @@ find .opencode/skills/mcp-tooling/benchmark -type f | head -20
 
 **Verify:**
 ```bash
-ls -d .opencode/skills/cli-external-orchestration/{shared,feature-catalog,leaf-manifest.json}
+ls -d .opencode/skills/system-cli-orchestration/{shared,feature-catalog,leaf-manifest.json}
 ls -d .opencode/skills/mcp-tooling/{shared,feature-catalog,leaf-manifest.json}
-rg -n 'shared/references/smart-routing.md' .opencode/skills/cli-external-orchestration/hub-router.json .opencode/skills/mcp-tooling/hub-router.json
+rg -n 'shared/references/smart-routing.md' .opencode/skills/system-cli-orchestration/hub-router.json .opencode/skills/mcp-tooling/hub-router.json
 rg -n 'leaf-manifest' .opencode/commands/doctor/scripts/parent-skill-check.cjs | head
 ```
 

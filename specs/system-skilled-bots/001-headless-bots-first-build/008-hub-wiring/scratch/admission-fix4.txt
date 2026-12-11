@@ -1,5 +1,4 @@
-  cli-classifier              pass                    4 pass, 0 drift, 0 stale, 0 n/a
-  cli-external-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold
+  system-cli-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold
   mcp-browser-use             pass                    7 pass, 0 drift, 0 stale, 0 n/a
   mcp-tooling                 pass                    12 pass, 0 drift, 0 stale, 0 n/a
   sk-code                     pass                    9 pass, 0 drift, 0 stale, 0 n/a

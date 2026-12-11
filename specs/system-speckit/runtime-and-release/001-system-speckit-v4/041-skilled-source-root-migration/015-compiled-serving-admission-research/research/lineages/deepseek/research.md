@@ -96,7 +96,7 @@ defer/holdout/negative scoring.
 
 **2.1 The corpus exists.** 74 playbook scenarios across the five admitted hubs carry
 `expected_workflow_mode` + `expected_leaf_resources`: sk-code 1, system-deep-loop 21, mcp-tooling 16,
-cli-external-orchestration 10, sk-doc 26 — split as 64 concrete modes, 2 `defer`, 8 `UNKNOWN`.
+system-cli-orchestration 10, sk-doc 26 — split as 64 concrete modes, 2 `defer`, 8 `UNKNOWN`.
 sk-code's single scenario is material: "zero drift" on that hub rests on one assertion.
 [SOURCE: `grep -rh "^expected_workflow_mode:"` over `.skilled/skills/*/manual-testing-playbook/`; `.skilled/skills/sk-code/manual-testing-playbook/compiled-routing/surface-bundle-compiled-routing.md:1-16`]
 
@@ -124,7 +124,7 @@ scenarios defeat.
 [SOURCE: `.skilled/skills/mcp-tooling/manual-testing-playbook/hub-routing/ambiguous-defer.md:1-12,29-34`; `score-skill-benchmark.cjs:980-1040` at `b45ea54cea3^`]
 
 **2.5 How holdout and negative should count.** Holdout: 19 scenarios (mcp-tooling 7,
-cli-external-orchestration 2, sk-doc 10) with `blindToRouterKeywords`; the retired scorer excluded
+system-cli-orchestration 2, sk-doc 10) with `blindToRouterKeywords`; the retired scorer excluded
 holdout from the fitted aggregate and reported `generalizationGap = fitted − holdout` — admission
 should require zero drift on all stages and report the gap. Negative: 2 suppression scenarios; pass =
 no route, no forbidden mode. `UNKNOWN` maps to the empty expected-intent set, never to "no gold".

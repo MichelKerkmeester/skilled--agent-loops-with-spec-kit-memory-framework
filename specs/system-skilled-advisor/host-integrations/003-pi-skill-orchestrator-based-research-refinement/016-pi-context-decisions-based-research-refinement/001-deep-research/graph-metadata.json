@@ -196,7 +196,7 @@
     ],
     "causal_summary": "The skill advisor scores every prompt with a local five-lane scorer and injects a brief through runtime hooks",
     "created_at": "2026-11-18T06:49:25Z",
-    "last_save_at": "2026-11-29T20:03:26.492Z",
+    "last_save_at": "2026-12-11T10:20:54.175Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,14 +207,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:508cd029471b5dfced36cb6cd354e5a3ecb2f3c2898ec0e2acc7ee1d19fc7892",
+    "source_fingerprint": "sha256:b4a1b6d01d7ef9e33a222a0ce2f63db4d0fa064eafc5681e918ee6aabec1f745",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "f3744dbcc325b1ce9e15378845827ec6aa3960455f9a33d950dcac18ec20e097",
+      "spec.md": "e6d36b664741ddcde60b416031dfa300847a913d323b5d6b65e48efe9ff1a137",
       "plan.md": "d92dbc41b49df52a159bfd434600aefb5486a3b2912c6b63785fac4a81033fc5",
       "tasks.md": "d5446bd4e8053cb3bb39306cfbcc3d2a70bdd1babb6969bba6f6bb9e8ba4ed77",
       "implementation-summary.md": "ae60cbcf3d55cdf6e93b79c016361aa291c916af942b8a13d8cc293cceb4609d",
-      "research/research.md": "24d4aa4bd095701fb405256460183d260c8f3df8c83376077cdc03b2832505c4"
+      "research/research.md": "b9b792531a466dbdc0fe8929ec1c7bd3982354ec32ce80569d62cb302a1fa148"
     },
     "last_active_at": null
   }

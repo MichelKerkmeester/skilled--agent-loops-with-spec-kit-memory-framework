@@ -140,7 +140,6 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Dependency | The four agent generators | Medium | Each runs with `--check` after the write; a failure blocks the commit |
-| Risk | `websearch` output on OpenCode is not screened, since the injection screen covers `webfetch` only | Medium | Same as Claude today, where the screen covers `WebFetch` only; recorded as a limitation |
 <!-- /ANCHOR:risks -->
 
 ---

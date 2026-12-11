@@ -25,7 +25,6 @@ Tests are CJS (`*.test.cjs`) so they can `require()` Node builtins and the share
 
 | File | Plugin under test | Pins |
 |---|---|---|
-| `classifier-injection-screen.test.cjs` | `classifier-injection-screen.js` | Screens webfetch results only, buffers each advisory per session and drains it once on the next transform, a disabled plugin is a full no-op, and a screen failure fails open. |
 | `claude-fable-subagent-guard.test.cjs` | Claude PreToolUse guard for Task and Agent | A Fable main loop cannot put a subagent on Fable through a fork, a call with no model or a model outside the allowlist; explicit Opus or Sonnet passes, and unreadable input fails open. |
 | `claude-task-dispatch-guard.test.cjs` | Claude adapter over the shared dispatch-guard core | Adapter behavior over the shared core. |
 | `goal-doc-contract.test.cjs` | Goal documentation | Every path a goal document cites exists, a stated suite count matches its suite, and every goal environment variable and kill-switch name in the docs is one the code reads. |
@@ -64,7 +63,6 @@ Tests are CJS (`*.test.cjs`) so they can `require()` Node builtins and the share
 ```text
 tests/
 +-- README.md                                   # this index
-+-- classifier-injection-screen.test.cjs
 +-- claude-fable-subagent-guard.test.cjs
 +-- claude-task-dispatch-guard.test.cjs
 +-- goal-doc-contract.test.cjs

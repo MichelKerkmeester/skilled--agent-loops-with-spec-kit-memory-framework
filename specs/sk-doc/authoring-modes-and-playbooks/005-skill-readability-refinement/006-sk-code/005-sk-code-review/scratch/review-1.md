@@ -10,7 +10,7 @@ All 16 findings are applied; none skipped.
 - `review-core.md` resolver paragraph → lead plus three bullets preserve all four returned items and the `config.hygiene.disabled` sentence.
 
 **Checks:**
-- `validate_document.py --json` with `JEV_FEATURES=0`: 0 issues and 0 `render_*` warnings on the reference, asset, skill and skill_router files. `README.md` is typed `readme`, whose ruleset does not enable render checks; a manual scan found no setext headings, bare URLs, joined bold labels or misplaced related section.
+- `validate_document.py --json`: 0 issues and 0 `render_*` warnings on the reference, asset, skill and skill_router files. `README.md` is typed `readme`, whose ruleset does not enable render checks; a manual scan found no setext headings, bare URLs, joined bold labels or misplaced related section.
 - `package_skill.py --check`: PASS. `check-rule-copies.js`: exit 0.
 - Frontmatter, code blocks and citations unchanged (`frontmatter_changed=0`, `code_blocks_changed=0`, `block_count_mismatch=0`, `citations_missing=0`).
 - No H2 was added, renumbered or reordered in any inbound-referenced file. `SKILL.md`'s citations to `ROUTER.md` §3 remain at the shifted lines 282, 395 and 396 the finding anticipated. The hub `README.md:143`/`:153` and hub `ROUTER.md` anchors are bare-filename false positives, not references to this packet's files.

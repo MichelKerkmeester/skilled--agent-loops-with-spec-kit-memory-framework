@@ -18,7 +18,7 @@ contextType: "research"
 
 ## EXECUTIVE SUMMARY
 
-A parent hub is a pure router: its `SKILL.md` never handles a request itself, it only dispatches to a child mode (or defers). `routerPolicy.defaultMode` is the hub's documented fallback when the request scores weakly. Today five hubs point `defaultMode` at a specific child (`sk-prompt`→`prompt-improve`, `cli-external-orchestration`→`cli-opencode`, `system-deep-loop`→`research`, `mcp-tooling`→`mcp-chrome-devtools`, `sk-design`→`interface`) while two use `null` (`sk-doc` defers to disambiguation; `sk-code` resolves its mode by surface detection). The open question: is "default to a child" a sound default, or a presumption that silently commits to a possibly-wrong mode — and should some or all of the five flip to `null`?
+A parent hub is a pure router: its `SKILL.md` never handles a request itself, it only dispatches to a child mode (or defers). `routerPolicy.defaultMode` is the hub's documented fallback when the request scores weakly. Today five hubs point `defaultMode` at a specific child (`sk-prompt`→`prompt-improve`, `system-cli-orchestration`→`cli-opencode`, `system-deep-loop`→`research`, `mcp-tooling`→`mcp-chrome-devtools`, `sk-design`→`interface`) while two use `null` (`sk-doc` defers to disambiguation; `sk-code` resolves its mode by surface detection). The open question: is "default to a child" a sound default, or a presumption that silently commits to a possibly-wrong mode — and should some or all of the five flip to `null`?
 
 ---
 
@@ -63,7 +63,7 @@ Should a parent hub's `routerPolicy.defaultMode` point at a child mode, or shoul
 1. **Semantics.** Is "default to a child" coherent given the parent is a pure router with no mode of its own? What does the deterministic router-replay actually do when nothing scores and `defaultMode` is set vs `null` (route to the default child, emit nothing, or defer)? Confirm against `router-replay.cjs` behaviour, not assumption.
 2. **Per-hub verdict.** For each of the five auto-defaulting hubs, is the named default the genuine dominant (~80%) case for a request that already routed to that skill, or a presumption? Evidence: the hub's own modes, its playbook scenarios, and what a mis-default would cost.
    - `sk-prompt` → `prompt-improve` (vs the niche `prompt-models`)
-   - `cli-external-orchestration` → `cli-opencode` (vs `cli-claude-code`, `cli-codex`)
+   - `system-cli-orchestration` → `cli-opencode` (vs `cli-claude-code`, `cli-codex`)
    - `system-deep-loop` → `research` (vs review, ai-council, improvement lanes)
    - `mcp-tooling` → `mcp-chrome-devtools` (vs 5 other unrelated transports)
    - `sk-design` → `interface` (vs foundations, motion, audit, md-generator)

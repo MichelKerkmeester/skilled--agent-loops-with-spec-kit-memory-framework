@@ -10,8 +10,7 @@ specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/
 specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/003-spec-data-quality/005-shared-engine-and-research | Summary: Errors: 0  Warnings: 0
 specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/003-spec-data-quality/006-generated-metadata-build | Summary: Errors: 0  Warnings: 0
 specs/sk-design/020-chart-and-diagram-review | Summary: Errors: 0  Warnings: 0
-specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/001-cli-classifier | Summary: Errors: 0  Warnings: 2
-specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-cli-external-orchestration | Summary: Errors: 0  Warnings: 2
+specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration | Summary: Errors: 0  Warnings: 2
 specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/005-mcp-tooling | Summary: Errors: 0  Warnings: 2
 specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/006-sk-code | Summary: Errors: 0  Warnings: 2
 specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/007-sk-design | Summary: Errors: 0  Warnings: 2

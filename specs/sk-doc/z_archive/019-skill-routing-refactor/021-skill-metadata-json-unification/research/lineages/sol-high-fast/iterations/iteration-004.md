@@ -25,7 +25,7 @@ Mapping is from behavior; presence is only a cross-check. [INFERENCE: Findings 1
 
 | Root | Class | Mandatory current root set | Status / overlay |
 |---|---|---|---|
-| `cli-external-orchestration` | H | SKILL, graph, description, registry, router, manifest | Conforming |
+| `system-cli-orchestration` | H | SKILL, graph, description, registry, router, manifest | Conforming |
 | `mcp-code-mode` | S | SKILL, graph, config, manifest, aliases | Conforming; no description needed |
 | `mcp-tooling` | H | SKILL, graph, description, registry, router, manifest | Conforming |
 | `sk-code` | H | SKILL, graph, description, registry, router, manifest | Conforming |

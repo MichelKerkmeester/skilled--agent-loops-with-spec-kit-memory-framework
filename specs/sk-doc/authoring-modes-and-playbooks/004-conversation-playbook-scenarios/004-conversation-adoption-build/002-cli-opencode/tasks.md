@@ -32,7 +32,7 @@ contextType: "general"
 ## Phase 1: Setup
 
 - [x] T001 Confirm the conversation snippet template exists (`.skilled/skills/sk-doc/sk-create-manual-testing-playbook/assets/manual-testing-playbook-conversation-snippet-template.md`). Verify: `ls` prints the path. Evidence: template file is present.
-- [x] T002 Confirm no other session has the target scenario files open. Verify: `git status --porcelain -- .skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook` shows no change this phase did not make. Evidence: git status lists only the paths this phase wrote, which is the check this task names.
+- [x] T002 Confirm no other session has the target scenario files open. Verify: `git status --porcelain -- .skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook` shows no change this phase did not make. Evidence: git status lists only the paths this phase wrote, which is the check this task names.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -40,11 +40,11 @@ contextType: "general"
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [x] T003 Convert CO-046 (`.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-relaunch.md`). Verify: `grep -c '```json conversation' .../session-relaunch.md` prints 1. Evidence: grep count 1.
-- [x] T004 Write the companion for CO-019 (`.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id-conversation.md`). Verify: grep count 1. Evidence: grep count 1.
-- [x] T005 Write the companion for CO-018 (`.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session-conversation.md`). Verify: grep count 1. Evidence: grep count 1.
-- [x] T006 Write the companion for OpenCode goal hook (`.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook-conversation.md`). Verify: grep count 1. Evidence: grep count 1.
-- [x] T007 Index the scenarios in `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md`. Verify: the validator's root-index bijection check passes. Evidence: package validator reports 0 violations.
+- [x] T003 Convert CO-046 (`.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-relaunch.md`). Verify: `grep -c '```json conversation' .../session-relaunch.md` prints 1. Evidence: grep count 1.
+- [x] T004 Write the companion for CO-019 (`.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id-conversation.md`). Verify: grep count 1. Evidence: grep count 1.
+- [x] T005 Write the companion for CO-018 (`.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session-conversation.md`). Verify: grep count 1. Evidence: grep count 1.
+- [x] T006 Write the companion for OpenCode goal hook (`.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook-conversation.md`). Verify: grep count 1. Evidence: grep count 1.
+- [x] T007 Index the scenarios in `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md`. Verify: the validator's root-index bijection check passes. Evidence: package validator reports 0 violations.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -52,11 +52,11 @@ contextType: "general"
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [x] T008 Validate the package. Verify: package validator prints PASS with 0 violations. Evidence: `PASS package=cli-external-orchestration/cli-opencode ... violations=0 warnings=0`.
-- [x] T009 Run CO-046 live on opencode (`.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-relaunch.md`). Verify: all turns PASS, `repo.changed` false, and cleanup succeeds. Evidence: `scratch/live-runs/plugin-utilization__session-relaunch/opencode/result.json` PASS, unchanged, cleanup true.
-- [x] T010 Run CO-019 live on opencode (`.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id-conversation.md`). Verify: all turns PASS, `repo.changed` false, and cleanup succeeds. Evidence: `scratch/live-runs/session-continuity__resume-by-session-id-conversation/opencode/result.json` PASS, unchanged, cleanup true.
-- [x] T011 Run CO-018 live on opencode (`.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session-conversation.md`). Verify: all turns PASS, `repo.changed` false, and cleanup succeeds. Evidence: `scratch/live-runs/session-continuity__continue-last-session-conversation/opencode/result.json` PASS, unchanged, cleanup true.
-- [x] T012 Run OpenCode goal hook live on opencode (`.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook-conversation.md`). Verify: all turns PASS, `repo.changed` false, and cleanup succeeds. Evidence: `scratch/live-runs/goal-hook__goal-hook-conversation/opencode/result.json` PASS, unchanged, cleanup true.
+- [x] T008 Validate the package. Verify: package validator prints PASS with 0 violations. Evidence: `PASS package=system-cli-orchestration/cli-opencode ... violations=0 warnings=0`.
+- [x] T009 Run CO-046 live on opencode (`.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-relaunch.md`). Verify: all turns PASS, `repo.changed` false, and cleanup succeeds. Evidence: `scratch/live-runs/plugin-utilization__session-relaunch/opencode/result.json` PASS, unchanged, cleanup true.
+- [x] T010 Run CO-019 live on opencode (`.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id-conversation.md`). Verify: all turns PASS, `repo.changed` false, and cleanup succeeds. Evidence: `scratch/live-runs/session-continuity__resume-by-session-id-conversation/opencode/result.json` PASS, unchanged, cleanup true.
+- [x] T011 Run CO-018 live on opencode (`.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session-conversation.md`). Verify: all turns PASS, `repo.changed` false, and cleanup succeeds. Evidence: `scratch/live-runs/session-continuity__continue-last-session-conversation/opencode/result.json` PASS, unchanged, cleanup true.
+- [x] T012 Run OpenCode goal hook live on opencode (`.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook-conversation.md`). Verify: all turns PASS, `repo.changed` false, and cleanup succeeds. Evidence: `scratch/live-runs/goal-hook__goal-hook-conversation/opencode/result.json` PASS, unchanged, cleanup true.
 - [x] T013 Validate this phase. Verify: `validate.sh --strict` prints `RESULT: PASSED`. Evidence: `validate.sh ... --strict` printed `RESULT: PASSED` (exit 0).
 <!-- /ANCHOR:phase-3 -->
 

@@ -197,7 +197,7 @@
     ],
     "causal_summary": "The operator finds the sk-code mode skills hard to read, and suspects they carry too many kinds of routing",
     "created_at": "2026-10-28T06:21:54Z",
-    "last_save_at": "2026-11-10T05:26:33.981Z",
+    "last_save_at": "2026-12-11T15:08:58.350Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -208,14 +208,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:a163b74f4b0e87db17f7cd3f04159882e4c024356d650a5ec012ab0ceb4046df",
+    "source_fingerprint": "sha256:bd8ad0df09881d5321d76c3cb4199ad3575d03c84a56ecc87ae203ea6ebf3dd5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "91890844f42073da47a667caf4b0cb98136e970665bd649455a96c2df609ebaa",
+      "spec.md": "a9cbcbd68fcf87500e6b51e73eb39d28bf8af24e32accb4aefa908d5ea62ce82",
       "plan.md": "b253c38d6dc47c9d6a1b972b1264b6dc4cb2ffacf76e382d14c58196cf1b2b16",
       "tasks.md": "e668b21d9050d293f7c0783df5155cc364b55e95f03f82904d5dc5b8d96a2b92",
       "implementation-summary.md": "4afe57c3d75251d9a4db4783c579349935d282b3f15f7f7cb3c12fd6c6f954ee",
-      "research/research.md": "3e69fc471128aa24c01903f1a471a7897dc3eed98f90ed99876392cfe67f9841"
+      "research/research.md": "e0639c5972c62a01f60ab3295e885a9892df8aa7b786af6577274571a6c980f5"
     },
     "last_active_at": null
   }

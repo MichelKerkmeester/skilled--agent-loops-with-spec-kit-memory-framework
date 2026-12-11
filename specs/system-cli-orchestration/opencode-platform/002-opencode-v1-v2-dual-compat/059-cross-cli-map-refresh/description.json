@@ -1,0 +1,29 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/059-cross-cli-map-refresh",
+  "description": "`.skilled/CROSS-CLI.md` exists so a reader can tell, for any surface, whether a runtime links it, generates it or authors it, and that answer decides",
+  "keywords": [
+    "skilled",
+    "cross-cli",
+    "exists",
+    "reader",
+    "tell",
+    "surface",
+    "whether",
+    "runtime",
+    "links",
+    "authors",
+    "answer",
+    "decides"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.683Z",
+  "specId": "059",
+  "folderSlug": "cross-cli-map-refresh",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

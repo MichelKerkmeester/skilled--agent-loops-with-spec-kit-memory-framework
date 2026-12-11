@@ -53,7 +53,7 @@ Each of the seven parent hubs now keeps its routing prose in one place. SMART RO
 
 ### Phase 4: hub-router-merge
 
-The section that moved deleted 42 to 114 lines from each SKILL.md and added 41 to 113 lines to each ROUTER.md. Each ROUTER.md also deletes its old version line as it appends the moved prose. Self-references inside the moved prose were rebased to the new file, so `cli-classifier` and `cli-external-orchestration` now say stage two lives in section 3 of this file, the two lines of `sk-design`'s SKILL.md that named section 6 now name section 5 of `ROUTER.md`, and the contributor checklist in `system-deep-loop/README.md` points at the MACHINE ROUTER section of ROUTER.md.
+The section that moved deleted 42 to 114 lines from each SKILL.md and added 41 to 113 lines to each ROUTER.md. Each ROUTER.md also deletes its old version line as it appends the moved prose. Self-references inside the moved prose were rebased to the new file, so `system-cli-orchestration` now says stage two lives in section 3 of this file, the two lines of `sk-design`'s SKILL.md that named section 6 now name section 5 of `ROUTER.md`, and the contributor checklist in `system-deep-loop/README.md` points at the MACHINE ROUTER section of ROUTER.md.
 
 Two hubs needed a compiler change before they would build again. `sk-code` and `sk-design` read the fallback checklist from SKILL.md alone, so the move left them failing with `FALLBACK_CHECKLIST_MISSING`; both now read it from the ROUTER.md machine section when it is present. Two compiled-route tests built their `sk-code` fixture from SKILL.md alone for the same reason and now include ROUTER.md.
 
@@ -61,8 +61,8 @@ Two hubs needed a compiler change before they would build again. `sk-code` and `
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/cli-classifier/SKILL.md` and the six other hub SKILL.md files | Modified | SMART ROUTING ends with the pointer line, the MACHINE ROUTER section is gone, the edition is raised |
-| `.skilled/skills/cli-classifier/ROUTER.md` and the six other hub ROUTER.md files | Modified | The moved prose is appended under `## 5. MACHINE ROUTER`, or `## 11. MACHINE ROUTER` in `sk-code`, with 1 deleted version line on every file |
+| The seven hub `SKILL.md` files | Modified | SMART ROUTING ends with the pointer line, the MACHINE ROUTER section is gone, the edition is raised |
+| The seven hub `ROUTER.md` files | Modified | The moved prose is appended under `## 5. MACHINE ROUTER`, or `## 11. MACHINE ROUTER` in `sk-code`, with 1 deleted version line on every file |
 | `description.json`, `hub-router.json` and `mode-registry.json` in the seven hub roots | Modified | Edition parity: `0.8.6.0`, `1.7.12.0`, `1.9.3.0`, `3.9.24.0`, `2.0.10.0`, `2.3.32.0` and `1.6.20.0` |
 | `changelog/v<edition>.md` under the seven hub roots | Created | One release note per hub |
 | `.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/001-sk-code/harness/build-artifacts.cjs` and `.../009-sk-design/lib/registry-compiler.cjs`, with their authored mirrors under `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/` | Modified | Read the fallback checklist from the ROUTER.md machine section and hash ROUTER.md |
@@ -70,7 +70,7 @@ Two hubs needed a compiler change before they would build again. `sk-code` and `
 | `.skilled/bin/tests/quality-declaration.test.cjs`, `.skilled/skills/sk-code/sk-code-quality/scripts/tests/quality-gate-runner-units.test.cjs` | Modified | Compile `sk-code` with the ROUTER.md machine section, and assert the heading exists before slicing |
 | `.skilled/skills/system-spec-kit/runtime/cli/hermes/sync-skills-hermes.cjs` | Modified | Rewrite relative prose links in the ROUTER.md copy, keeping fences and inline code byte-identical |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/sync-skills-hermes-router.vitest.ts` | Created | Fixture proof that router prose links resolve from the copy and the maps stay identical |
-| `manual-testing-playbook/manual-testing-playbook.md` in `sk-doc` and `cli-external-orchestration`, `feature-catalog/compiled-routing-and-legacy-fallback/` in four hubs | Modified | Name `ROUTER.md` as the home of the machine router and the directive |
+| `manual-testing-playbook/manual-testing-playbook.md` in `sk-doc` and `system-cli-orchestration`, `feature-catalog/compiled-routing-and-legacy-fallback/` in four hubs | Modified | Name `ROUTER.md` as the home of the machine router and the directive |
 | `.skilled/bin/lib/compiled-routing/013-live-activation/activation/` and its authored copy under `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/` | Modified | Refreshed manifests for the new SKILL.md bytes, fourteen files |
 | `.hermes/skills/` under the seven hub folder names | Modified | Regenerated SKILL.md and ROUTER.md copies, fourteen files |
 | `.skilled/skills/sk-doc/sk-create-skill/scripts/routing-shape-known-debt.json` and `scripts/tests/fixtures/routing-shape-known-debt-frozen.json` | Modified | The seven hub entries were stale, so both ledgers drop from 54 entries to 47 |

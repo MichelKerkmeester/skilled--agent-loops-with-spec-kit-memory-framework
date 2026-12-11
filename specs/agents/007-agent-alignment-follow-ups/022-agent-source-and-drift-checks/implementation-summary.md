@@ -118,8 +118,7 @@ Gap 3 from the earlier analysis closed outside the repo. `regen-claude-fork.sh` 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Web search output goes unscreened on OpenCode.** The injection screen covers `webfetch` only, as the Claude hook covers `WebFetch` only, so `websearch` results reach the agent unscreened on both runtimes.
-2. **Two doctor docs still describe five surfaces.** `doctor-runtime-mirrors.yaml` and the doctor scripts README are phase 23's.
+1. **Two doctor docs still describe five surfaces.** `doctor-runtime-mirrors.yaml` and the doctor scripts README are phase 23's.
 <!-- /ANCHOR:limitations -->
 
 ---

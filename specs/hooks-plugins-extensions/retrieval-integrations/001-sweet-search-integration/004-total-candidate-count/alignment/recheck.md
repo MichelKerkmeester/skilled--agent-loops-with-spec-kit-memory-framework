@@ -37,5 +37,5 @@ None.
 - E-2 (P1) specs/hooks-plugins-extensions/retrieval-integrations/001-sweet-search-integration/004-total-candidate-count/acceptance-criteria.md: judgment finding: needs a reviewer
 - E-1 (P1) .skilled/commands/speckit/assets/search-presentation.txt: file changed differently
 - E-4 (P2) specs/hooks-plugins-extensions/retrieval-integrations/001-sweet-search-integration/004-total-candidate-count/scenario-489/matrix.md: judgment finding: needs a reviewer
-- B-2 (P2) .skilled/skills/cli-external-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md: judgment finding: needs a reviewer
+- B-2 (P2) .skilled/skills/system-cli-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md: judgment finding: needs a reviewer
 - B-1 (P2) .skilled/skills/system-spec-kit/manual-testing-playbook/retrieval/trigger-lookup-total-candidates.md: judgment finding: needs a reviewer

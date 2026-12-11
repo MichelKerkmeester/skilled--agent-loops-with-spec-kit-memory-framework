@@ -209,7 +209,7 @@
     ],
     "causal_summary": "Every round-three drift cluster sits in prose that no guard reads: the routers and manifests were updated after each rename and all pass, while the docs that cite them kept dead paths, pre-rename packet names and two-surface wording (f-iter020-003)",
     "created_at": "2026-10-10T10:07:21Z",
-    "last_save_at": "2026-11-10T05:34:42.070Z",
+    "last_save_at": "2026-12-11T15:08:51.462Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,13 +219,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:74e22b72a0a098eba3f34656d14b5fe75c344b5361ae27835abde99b1661aef2",
+    "source_fingerprint": "sha256:240fc641bb13f55c90156c8d67890504d84a43fba148b64195d2c316b4a63c74",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "f724dced90487e3a69c07a893b889c13248a2746cceb1f6f87a62fa784ca29a2",
-      "plan.md": "0e6d94f804e46972cb4e813cd06a8412ed2c27a64354c822e653e500550722b4",
-      "tasks.md": "9899f68275e03645120cad07e80180d8615e72b59c3665fc3f572079fb868ee1",
-      "implementation-summary.md": "6895ba915443ee84c9ec871b873dd7aecfa735cf0e907680e27daf62009864e0"
+      "plan.md": "99b56cfe5e2c63e889fe0acb1fdca7584a3cb7647d2f7136debaa7facd3edace",
+      "tasks.md": "48dcd41b3324d4eb866be6c4c40372e0868ff964dde46f0c5f35f2c1622cb22e",
+      "implementation-summary.md": "0efb9d8274974fffc6841eaa0e68ac4cf1e8512589e31c2c0628ec67be64ee03"
     },
     "last_active_at": null
   }

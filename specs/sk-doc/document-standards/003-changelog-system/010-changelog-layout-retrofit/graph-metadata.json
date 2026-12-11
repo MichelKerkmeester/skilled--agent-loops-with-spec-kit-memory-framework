@@ -7,7 +7,7 @@
     "sk-doc/document-standards/003-changelog-system/010-changelog-layout-retrofit/001-layout-tooling-and-pilot",
     "sk-doc/document-standards/003-changelog-system/010-changelog-layout-retrofit/002-skilled-release-line",
     "sk-doc/document-standards/003-changelog-system/010-changelog-layout-retrofit/003-sk-doc-changelogs",
-    "sk-doc/document-standards/003-changelog-system/010-changelog-layout-retrofit/004-cli-external-orchestration-changelogs",
+    "sk-doc/document-standards/003-changelog-system/010-changelog-layout-retrofit/004-system-cli-orchestration-changelogs",
     "sk-doc/document-standards/003-changelog-system/010-changelog-layout-retrofit/005-sk-code-changelogs",
     "sk-doc/document-standards/003-changelog-system/010-changelog-layout-retrofit/006-mcp-tooling-changelogs",
     "sk-doc/document-standards/003-changelog-system/010-changelog-layout-retrofit/007-system-spec-kit-changelogs",
@@ -50,7 +50,7 @@
       "001-layout-tooling-and-pilot/goal.md",
       "002-skilled-release-line/goal.md",
       "003-sk-doc-changelogs/goal.md",
-      "004-cli-external-orchestration-changelogs/goal.md",
+      "004-system-cli-orchestration-changelogs/goal.md",
       "005-sk-code-changelogs/goal.md",
       "006-mcp-tooling-changelogs/goal.md",
       "007-system-spec-kit-changelogs/goal.md",
@@ -143,17 +143,17 @@
     ],
     "causal_summary": "Phase 009 made the v4.1.0.0 layout the default for new changelogs: short bullets under short paragraphs, a linked glance table, alert boxes, folded detail and one source line per paragraph",
     "created_at": "2026-11-17T18:12:58Z",
-    "last_save_at": "2026-11-18T08:46:19.750Z",
+    "last_save_at": "2026-12-11T15:08:57.288Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:96c9b043f0dd7568dbfdf6a61aa109d4423d32ddfeda955bed0a7e2ecc6b7dde",
+    "source_fingerprint": "sha256:1e7e4190c7f147a8c944fb1317d3d5e05a28140e43be4a43487f084a463b6693",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "59d1dbd477dca94b37ea607e280f022bfb1b22203db42f6bfe7a885a1dbaff9d"
+      "spec.md": "4236822f0c90d8f5b5532978edf7d65cb9730af01834a600da6fcb8f5bdd62fc"
     },
     "last_active_child_id": "sk-doc/document-standards/003-changelog-system/010-changelog-layout-retrofit/013-github-release-notes-sync",
     "last_active_at": "2026-11-18T08:46:19.750Z"

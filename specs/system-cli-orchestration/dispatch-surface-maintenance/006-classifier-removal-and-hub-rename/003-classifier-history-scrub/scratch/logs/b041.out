@@ -1,0 +1,22 @@
+Every trace of the retired Jev classifier is gone from the 20 assigned files and the verify command prints `LEFT: none`.
+
+**What changed, by kind**
+
+1. Two documents were only about the removed skill, so their bodies collapsed to one neutral sentence each: `iteration-005.md` (210 lines to 8) and `iteration-021.md` (208 lines to 5).
+2. Rows, bullets and sections that existed only for it were deleted whole: the `f-iter009-003` and `f-iter009-005` evidence rows, the classifier row in `resource-map.md` and the matrix row in `implementation-summary.md`, findings F6 (iteration 2), F6 (iteration 6), f-iter015-008, the iteration-5 steering-log row, the iteration-21 steering-log row, dashboard progress rows 5 and 21, and one eliminated-alternative row.
+3. Sentences that mentioned it beside other content were rewritten to keep the other content: hub path lists, carried-forward question lists, `ROUTER.md` version-skew tables, the `package_skill.py` strict-packaging findings, archive counts in `decision-record.md` D-08 and iteration 14.
+4. Counts that my deletions made stale were corrected: findings 48 to 47 in `research.md` (and its type breakdown), ticked questions 9/11 to 8/10 in the dashboard, `decision-record.md` D-18 and `implementation-summary.md`, hub packets 9 of 9 to 8 of 8, and iteration-011's attribution tally 5 to 4.
+5. One substitution needed verification rather than assertion: iteration 14's F1 verify command cited the removed path, so I ran `git diff --name-only v4.0.1.0^..v4.0.1.0 -- .skilled/skills/cli-external-orchestration` (0 files) and `git log --oneline v4.0.0.16..v4.0.1.0` (non-empty) and wrote the surviving path in.
+
+**Decisions you may want to check**
+
+- I kept iteration 15's P1 table row numbered 9 with an 8-shaped gap rather than renumbering it, because eleven files outside my scope carry an "Item 9 above" pointer that a renumber would break.
+- `keyFindings: 217` in the dashboard is reducer telemetry, so I left it alone while correcting the question counts beside it.
+- `deep-research-strategy.md`'s cluster-diff-size line now reads "path-limited to the cluster paths" instead of naming four paths, keeping the original numbers. Recomputing over the three remaining paths gave different values (e.g. `.2->.3` 532 against the recorded 657 and `->4.0.2.0` 293 against 258), so I did not substitute new figures for a historical measurement.
+- Files outside my list still contain classifier references (e.g. `prompts/iteration-16.md` through `iteration-26.md`, `findings-registry.json`). They were not mine to edit.
+
+FILES: specs/system-speckit/runtime-and-release/004-v4-release-line-research/002-authoring-hubs/research/iterations/iteration-010.md, 002-authoring-hubs/research/iterations/iteration-011.md, 002-authoring-hubs/research/research.md, 002-authoring-hubs/research/resource-map.md, 003-cli-and-deep-loop/decision-record.md, 003-cli-and-deep-loop/implementation-summary.md, 003-cli-and-deep-loop/research/deep-research-dashboard.md, 003-cli-and-deep-loop/research/deep-research-strategy.md, 003-cli-and-deep-loop/research/iterations/iteration-001.md, iteration-002.md, iteration-003.md, iteration-004.md, iteration-005.md, iteration-006.md, iteration-012.md, iteration-013.md, iteration-014.md, iteration-015.md, iteration-021.md, 003-cli-and-deep-loop/research/prompts/iteration-1.md (all under specs/system-speckit/runtime-and-release/004-v4-release-line-research/)
+
+LEFT: none
+
+Nothing is yours to do unless you want the out-of-scope classifier references handled, and that needs a fresh dispatch naming those files.

@@ -18,9 +18,9 @@ EVIDENCE: <command proving the docs now match the tree>
 RISK: <what this could break and how you checked>
 
 FINDING cliC-hubs
-FILES YOU OWN: .opencode/skills/cli-external-orchestration/SKILL.md and .opencode/skills/mcp-tooling/SKILL.md (ONLY)
+FILES YOU OWN: .opencode/skills/system-cli-orchestration/SKILL.md and .opencode/skills/mcp-tooling/SKILL.md (ONLY)
 TASK: Two drift defects across the two hub SKILL.md files:
-(1) devin-02:F1 — cli-external-orchestration/SKILL.md contains BOTH the phrases "five workflow modes" and "four workflow modes". The authoritative mode-registry.json has 5 modes. Make every prose count say five and remove the contradiction.
+(1) devin-02:F1 — system-cli-orchestration/SKILL.md contains BOTH the phrases "five workflow modes" and "four workflow modes". The authoritative mode-registry.json has 5 modes. Make every prose count say five and remove the contradiction.
 (2) devin-02:F6 — both hub SKILL.md Layout sections omit live contract files that exist on disk and are referenced elsewhere. Compare each Layout block against the real directory listing and add the missing entries.
 Verify by re-reading each registry mode count and diffing each Layout block against `ls` of that hub root.
 

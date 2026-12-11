@@ -55,7 +55,7 @@ interface PythonRow {
 // 0.04 in the pinned regime. It is vocabulary bleed between the two hubs and
 // stays here until that is resolved, not hidden by a local graph.
 const ACCEPTED_PARITY_REGRESSION_IDS: string[] = [
-  // rr-hub6-204 and rr-hub6-207 left this list: the corpus growth (orchestration/jev
+  // rr-hub6-204 and rr-hub6-207 left this list: the corpus growth (orchestration
   // skills) let the TS scorer recover both prompts to the Python-correct
   // answer, so they no longer diverge. Conscious removal, reviewed against
   // gold.

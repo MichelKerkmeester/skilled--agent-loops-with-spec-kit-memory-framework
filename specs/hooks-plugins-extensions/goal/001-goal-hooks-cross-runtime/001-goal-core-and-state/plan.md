@@ -43,7 +43,7 @@ _memory:
 | Aspect | Value |
 |--------|-------|
 | **Workflow** | Direct implementation on `skilled/v4.0.0.0` (operator choice, no worktree) |
-| **Authority** | `cli-external-orchestration`; new concern `.opencode/hooks/goal/` |
+| **Authority** | `system-cli-orchestration`; new concern `.opencode/hooks/goal/` |
 | **Reference Implementation** | `.opencode/plugins/mk-goal.js` (block render, hardening, verifier logic) |
 | **Contract Target** | `.opencode/commands/goal/goal-opencode.md` (manage CLI router-contract parity) |
 | **Verification** | Co-located `node --test` suite; byte-diff test against a captured mk-goal.js reference render |

@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities",
+  "spec_folder": "system-cli-orchestration/z_archive/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities",
+  "parent_id": "system-cli-orchestration/z_archive/045-cli-pi-bridge-cursor-devin",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "research cli pi bridge cursor devin",
+      "pi models oauth cursor devin feasibility",
+      "native pi model bridge research",
+      "expose cursor devin models in pi research",
+      "research bridge possibilities plan",
+      "research bridge possibilities tasks",
+      "research bridge possibilities implementation summary"
+    ],
+    "key_topics": [
+      "research",
+      "cli",
+      "bridge",
+      "cursor",
+      "devin",
+      "models",
+      "oauth",
+      "feasibility",
+      "native",
+      "model",
+      "expose",
+      "possibilities"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "research/lineages/grok-cursor/research.md",
+      "research/lineages/glm-devin/research.md",
+      ".pi/models.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "models.json",
+        "kind": "config",
+        "path": ".pi/models.json",
+        "source": "derived"
+      },
+      {
+        "name": "Research Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Native Bridge Paths",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Devin Models",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Resolve",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Research Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Run",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Fan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Research Tasks",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Research Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Was Built",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Files Changed",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "How It Was Delivered Two",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`cli pi` lists models in its own `/model` picker from pi's provider roster",
+    "created_at": "2026-08-17T09:56:22.263Z",
+    "last_save_at": "2026-12-11T15:09:14.849Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:cca5a40f94fb1042cad873a1e2544be6aee2bc72418958d3a49433e52a7db2ca",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "fa47968cd36366f10df091cafb02f0fff60fe7a93c05bda7010063c58e304a53",
+      "plan.md": "4bfb4a92fc1355153524aa70113df4da715ad6717e0c33c10cf7782df1aec5ce",
+      "tasks.md": "ad5779cd0b4dc8d67330fc9febb72667cea431a0517d4692c8ea887373d6e65b",
+      "implementation-summary.md": "168136374617aa2973fe641b516cbc8b45289a9aa0660c7c9982bc56a8c74d6e",
+      "research/research.md": "09f7c68187f8e19268def6997c3a405e7cf4854d2233a6d24e28d81541d2a4fc"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

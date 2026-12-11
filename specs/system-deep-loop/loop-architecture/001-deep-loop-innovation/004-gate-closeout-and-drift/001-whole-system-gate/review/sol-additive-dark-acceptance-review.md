@@ -111,7 +111,7 @@ The cells exercise real dispatch/scheduler code with hermetic transport shims, r
 
 ### 6. Scope hygiene — PASS
 
-The merge-base-to-candidate diff contains 505 files and is confined to the 036 deep-loop specs, system-deep-loop implementation/tests (including the CLI stress tree), CLI external-orchestration playbooks, and the owned deep model-benchmark command asset. There are no deletions and no `.opencode/package.json` or lockfile changes. The command asset is program-related, although its live behavioral change is the blocker under claim 1.
+The merge-base-to-candidate diff contains 505 files and is confined to the 036 deep-loop specs, system-deep-loop implementation/tests (including the CLI stress tree), System CLI orchestration playbooks, and the owned deep model-benchmark command asset. There are no deletions and no `.opencode/package.json` or lockfile changes. The command asset is program-related, although its live behavioral change is the blocker under claim 1.
 
 ## Blocking findings
 

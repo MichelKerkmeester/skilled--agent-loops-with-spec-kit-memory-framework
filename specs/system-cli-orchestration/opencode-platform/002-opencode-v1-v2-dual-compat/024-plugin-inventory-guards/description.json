@@ -1,0 +1,29 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/024-plugin-inventory-guards",
+  "description": "`tests/v2-registration.test.cjs` checks 12 plugins named in `PLUGINNAMES` and `tests/v2-hard-plugins.test.cjs` checks five named in `PLUGINS`",
+  "keywords": [
+    "tests",
+    "v2-registration",
+    "test",
+    "cjs",
+    "checks",
+    "plugins",
+    "named",
+    "pluginnames",
+    "v2-hard-plugins",
+    "five"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.464Z",
+  "specId": "024",
+  "folderSlug": "plugin-inventory-guards",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "20-10-26_10-00__plugin-v2-tests-read-the-plugin-list-from-the.md"
+  ]
+}

@@ -87,7 +87,7 @@ Surfaces this child owns, from the inventory of 451 files saved to `../scratch/c
 | Surface | Current Role | Action | Verification |
 |---------|--------------|--------|--------------|
 | Hub `benchmark/` (6) and `changelog/` (10) | Dated reports and release history | unchanged, allowlisted | Listed in `scratch/exceptions.md` |
-| `cli-external-orchestration/` (41) | CLI skill docs, playbooks and benchmarks that name the council command or mode | update live docs. Keep dated benchmarks. | Sweep check REQ-015 |
+| `system-cli-orchestration/` (41) | CLI skill docs, playbooks and benchmarks that name the council command or mode | update live docs. Keep dated benchmarks. | Sweep check REQ-015 |
 | `system-spec-kit/` (34) | Council tests of packet scripts, `test-council-matrix.sh`, `gate-3-classifier.ts`, references, trigger index and retrieval fixtures | delete tests of removed scripts, keep `multi-ai-council-validator.vitest.ts`, update the rest, regenerate the trigger index | `npm test` for spec-kit tests touched, `generate-trigger-index.mjs` |
 | `sk-doc/` (18) | Agent template, command contract, benchmark templates, allowlists, fixtures, sweep reports | update live templates. Keep dated reports and `cite-drift-redirects.json`. | Sweep check REQ-015 |
 | `sk-prompt/` (2), `sk-code/` (2), `mcp-tooling/` (2) | A prompt card, one changelog and dated benchmark reports | update the card, keep history | Sweep check REQ-015 |

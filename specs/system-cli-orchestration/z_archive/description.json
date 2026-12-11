@@ -1,0 +1,23 @@
+{
+  "specFolder": "system-cli-orchestration/z_archive",
+  "description": "Cold-tier archive container under system-cli-orchestration for 22 migrated CLI-dispatch specification packets.",
+  "keywords": [
+    "cold-tier",
+    "archive",
+    "container",
+    "system-cli-orchestration",
+    "migrated",
+    "cli-dispatch",
+    "specification",
+    "packets"
+  ],
+  "lastUpdated": "2026-07-17T14:46:00.657Z",
+  "specId": "",
+  "folderSlug": "z-archive",
+  "parentChain": [
+    "system-cli-orchestration"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "archive"
+}

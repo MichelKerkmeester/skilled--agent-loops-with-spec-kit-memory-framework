@@ -13,7 +13,7 @@ Surface 2 (runtime resolution contracts for Claude Code, Codex, Cursor, Devin, P
 
 | Runtime | Skills | Commands | Agents | Hooks / plugins | Deciding evidence |
 |---|---|---|---|---|---|
-| **opencode** | `.opencode/skills/` | `.opencode/commands/` | `.opencode/agents/<slug>.md` | plugins: flat glob over `.opencode/plugins/` | [SOURCE: .opencode/skills/cli-external-orchestration/cli-opencode/README.md:47,105,135] [SOURCE: .opencode/plugins/README.md:16] [SOURCE: .opencode/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-runtime-mirrors.cjs:41] |
+| **opencode** | `.opencode/skills/` | `.opencode/commands/` | `.opencode/agents/<slug>.md` | plugins: flat glob over `.opencode/plugins/` | [SOURCE: .opencode/skills/system-cli-orchestration/cli-opencode/README.md:47,105,135] [SOURCE: .opencode/plugins/README.md:16] [SOURCE: .opencode/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-runtime-mirrors.cjs:41] |
 | **Claude Code** | `.claude/skills` (whole-dir link) | `.claude/commands/**` (filtered per-file links) | `.claude/agents/*.md` (real fork) | `.claude/settings.json` hook commands | [SOURCE: .claude/SYNC.md:14,27,32] |
 | **Codex** | none (no `.codex/skills/`) | `.codex/prompts/*.md` (generated stubs) | `.codex/agents/*.toml` (generated) | outbound `~/.codex/hooks.json` | [SOURCE: .codex/SYNC.md:18,28,29,36] |
 | **Cursor** | none in-repo (`~/.cursor/skills-cursor/`) | `.cursor/commands/*.md` (flattened links) | `.cursor/agents/*.md` → `.claude/agents/` | `.cursor/hooks.json`; `.cursor/rules/` | [SOURCE: .cursor/SYNC.md:10-14,22-29] |
@@ -45,7 +45,7 @@ The launcher then computes `REPOSITORY_ROOT = path.resolve(__dirname, '..', '..'
 
 ### F2.3 — opencode's five reads are all inside `.opencode/`; nothing about them is relocatable by config
 
-opencode loads "every plugin in `opencode.json`, every skill under `.opencode/skills/` and every MCP server registered there" [SOURCE: .opencode/skills/cli-external-orchestration/cli-opencode/README.md:47,105]; agents resolve from `.opencode/agents/<slug>.md` [SOURCE: cli-opencode/README.md:135]; plugins are a flat, non-recursive glob over `.opencode/plugins/` [SOURCE: .opencode/plugins/README.md:16]; commands live at `.opencode/commands` per the mirror generator's own constant [SOURCE: .opencode/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-runtime-mirrors.cjs:41]. The root `opencode.json` is the project config the runtime reads — but the *directory* `.opencode/` is the runtime's convention, and no repo-visible key moves it.
+opencode loads "every plugin in `opencode.json`, every skill under `.opencode/skills/` and every MCP server registered there" [SOURCE: .opencode/skills/system-cli-orchestration/cli-opencode/README.md:47,105]; agents resolve from `.opencode/agents/<slug>.md` [SOURCE: cli-opencode/README.md:135]; plugins are a flat, non-recursive glob over `.opencode/plugins/` [SOURCE: .opencode/plugins/README.md:16]; commands live at `.opencode/commands` per the mirror generator's own constant [SOURCE: .opencode/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-runtime-mirrors.cjs:41]. The root `opencode.json` is the project config the runtime reads — but the *directory* `.opencode/` is the runtime's convention, and no repo-visible key moves it.
 
 - **Classification**: manual
 - **Consequence for the cutover**: a symlink at `.opencode/` must satisfy a flat glob (`.opencode/plugins/`) and a set of file reads (skills/agents/commands). Path resolution through a symlinked directory is standard filesystem behavior, but whether opencode's plugin glob follows a symlinked directory is **UNKNOWN** and would be settled by a probe (open a scratch project whose `.opencode` is a symlink and confirm plugins load). The repo cannot answer it from text.
@@ -99,7 +99,7 @@ Codex "reads hooks from the user-global `~/.codex/hooks.json`, not from this rep
 - **Consequence for the cutover**: priority ordering within Pi — extensions and prompts first (live), agents last (dormant).
 
 ## Sources Consulted
-- `.opencode/skills/cli-external-orchestration/cli-opencode/README.md`, `cli-codex/README.md`, `cli-pi/SKILL.md`
+- `.opencode/skills/system-cli-orchestration/cli-opencode/README.md`, `cli-codex/README.md`, `cli-pi/SKILL.md`
 - `.opencode/plugins/README.md`; `.opencode/bin/mcp-code-mode-launcher.cjs`; `.opencode/scripts/git-hooks/README.md`; `.opencode/scripts/install-git-hooks.sh`
 - Runtime configs: `opencode.json`, `.codex/config.toml`, `.pi/mcp.json`, `.pi/settings.json`, `.devin/mcp_config.json`, `.cursor/mcp.json`, `.claude/mcp.json`, `.codex/prompts/create-agent.md`, `.pi/prompts/create-agent.md`, `.codex/agents/context.toml`
 - Home configs (read-only): `~/.hermes/config.yaml`, `~/.codex/config.toml`, `~/.codex/hooks.json`, `~/.config/devin/config.json`, `~/.config/opencode/opencode.jsonc`, `~/.config/git/hooks/`, `~/.pi/agent/`

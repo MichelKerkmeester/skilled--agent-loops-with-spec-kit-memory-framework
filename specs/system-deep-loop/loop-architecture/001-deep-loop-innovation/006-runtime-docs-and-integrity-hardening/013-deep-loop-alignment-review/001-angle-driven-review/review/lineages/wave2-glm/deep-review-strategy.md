@@ -31,7 +31,7 @@ Angle-driven alignment review of the deep-loop system, its neighbours and its hu
 
 - Fixing anything inside the review; every confirmed finding becomes a phase of the parent, bound by the orchestrator after the waves merge (goal decision D3; the packet's Out of Scope clause).
 - Wave-one angles (1 to 10) and the sister lane's angles 11 to 15: owned by the three precedent lineages. This lane cites their published artifacts (`review/lineages/wave1-deepseek/`, `review/lineages/wave1-glm/`, `review/lineages/wave2-deepseek/`) only as control evidence.
-- Surfaces outside the `system-deep-loop`, `sk-code`, `cli-external-orchestration` and `sk-doc` trees, unless the angle under review crosses into them (the phase spec's Out of Scope clause).
+- Surfaces outside the `system-deep-loop`, `sk-code`, `system-cli-orchestration` and `sk-doc` trees, unless the angle under review crosses into them (the phase spec's Out of Scope clause).
 - Running the merged-registry attribution (SC-001) or the wave-two merge: those belong to the parent's synthesis, not to a lane.
 
 ---

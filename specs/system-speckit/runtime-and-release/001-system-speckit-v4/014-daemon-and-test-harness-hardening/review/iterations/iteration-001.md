@@ -17,7 +17,7 @@ trigger_phrases: []
 - Dispatched by `/deep:review` loop for one iteration.
 - Spec folder: `specs/system-speckit/033-system-speckit-v4/014-daemon-and-test-harness-hardening`
 - Artifact directory: `specs/system-speckit/033-system-speckit-v4/014-daemon-and-test-harness-hardening/review`
-- Adjacent in scope: `specs/cli-external-orchestration/058-flag-enum-authority` and the cli-devin surface (deferred — not the riskiest per operator brief).
+- Adjacent in scope: `specs/system-cli-orchestration/058-flag-enum-authority` and the cli-devin surface (deferred — not the riskiest per operator brief).
 
 ---
 
@@ -33,7 +33,7 @@ trigger_phrases: []
 | `orphan-daemon-reaping.vitest.ts` | `.opencode/skills/system-spec-kit/mcp-server/tests/orphan-daemon-reaping.vitest.ts` | 1–370 | D3 (negative-control provenance) |
 | `process-memory-harness.ts` | `.opencode/skills/system-spec-kit/scripts/ops/process-memory-harness.ts` | (grep only, 573 lines) | D2 (classification surface) |
 
-Not yet touched this iteration (deferred to iter 2/3 per operator brief — predicate-bearing files have priority): `system-spec-memory-launcher.cjs`, `model-server-supervision.cjs`, `session-cleanup.js`, both `vitest.config.ts` files, and the cli-external-orchestration surface. None of those carry the kill-switch / predicate / fail-closed risk; the operator brief explicitly named the four files reviewed here.
+Not yet touched this iteration (deferred to iter 2/3 per operator brief — predicate-bearing files have priority): `system-spec-memory-launcher.cjs`, `model-server-supervision.cjs`, `session-cleanup.js`, both `vitest.config.ts` files, and the system-cli-orchestration surface. None of those carry the kill-switch / predicate / fail-closed risk; the operator brief explicitly named the four files reviewed here.
 
 ---
 
@@ -182,7 +182,7 @@ External surfaces NOT yet checked (deferred per operator brief):
 - `.opencode/plugins/session-cleanup.js` (full read)
 - `.opencode/skills/system-spec-kit/vitest.config.ts`
 - `.opencode/skills/system-spec-kit/mcp-server/vitest.config.ts`
-- `specs/cli-external-orchestration/058-flag-enum-authority` and the cli-external-orchestration/cli-devin surface
+- `specs/system-cli-orchestration/058-flag-enum-authority` and the system-cli-orchestration/cli-devin surface
 
 ---
 
@@ -234,10 +234,10 @@ External surfaces NOT yet checked (deferred per operator brief):
 
 - **Dimension:** D3 Traceability + D2 Security (residual surface).
 - **Focus area:** (a) Phase 3 (`run-tests.mjs`) bounded-vitest test coverage gap (EC-2); (b) Phase 4 (`git-live-follow.sh`) log-hygiene test coverage gap (EC-3); (c) adjacent packet 058 (Flag Enumeration Authority) and the cli-devin surface — look for flag-array drift introduced by the consolidation; (d) `session-cleanup.js` full read (referenced by the orphan-reaping test but not directly reviewed).
-- **Reason:** Iteration 1 surfaced two P1s on the predicate-bearing files; iterations 2 should (i) confirm whether the gaps at EC-2/EC-3 have fixtures in unreviewed test files, and (ii) cross-reference the cli-external-orchestration surface that the operator flagged as adjacent.
+- **Reason:** Iteration 1 surfaced two P1s on the predicate-bearing files; iterations 2 should (i) confirm whether the gaps at EC-2/EC-3 have fixtures in unreviewed test files, and (ii) cross-reference the system-cli-orchestration surface that the operator flagged as adjacent.
 - **Rotation status:** not stuck; the P1s are clear and the P2s are scoped.
 - **Blocked/productive carry-forward:** none blocked; the parent-pid-gate finding (P1-002) and the kill-switch bypass (P1-001) are independent and can each be addressed in isolation by `/speckit:plan`.
-- **Required evidence for iter 2:** direct read of `session-cleanup.js`, both `vitest.config.ts` files, `system-spec-memory-launcher.cjs`, `model-server-supervision.cjs`; grep for flag-enum arrays across `cli-external-orchestration/**/SKILL.md`.
+- **Required evidence for iter 2:** direct read of `session-cleanup.js`, both `vitest.config.ts` files, `system-spec-memory-launcher.cjs`, `model-server-supervision.cjs`; grep for flag-enum arrays across `system-cli-orchestration/**/SKILL.md`.
 - **Recovery note:** none — first iteration completed cleanly within budget.
 
 ---

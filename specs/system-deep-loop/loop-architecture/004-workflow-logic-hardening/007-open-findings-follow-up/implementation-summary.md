@@ -71,7 +71,7 @@ The six findings phase 006 left open are all fixed. A runner can now hand the de
 | `.skilled/skills/system-spec-kit/package.json` | Modified | `build` runs the runtime prepare and finalize steps around the compile |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/test-dist-freshness.sh` | Modified | Backs up and restores the real freshness records it used to delete |
 | `.skilled/skills/sk-doc/sk-create-command/assets/command-contract.json` | Modified | The coverage sentence |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/` docs and `changelog/v1.5.12.0.md` | Modified, Created | `opencode auth` and `opencode debug agents` on 2.3.0, version 1.5.12.0. Main already verified 2.3.0 and moved the install pin in its own 1.5.11.0 |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/` docs and `changelog/v1.5.12.0.md` | Modified, Created | `opencode auth` and `opencode debug agents` on 2.3.0, version 1.5.12.0. Main already verified 2.3.0 and moved the install pin in its own 1.5.11.0 |
 | `.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts` | Modified | Two phrase boosts |
 | `.skilled/skills/system-skill-advisor/runtime/scripts/fixtures/gate2-golden-prompts.jsonl` | Modified | The two prompts pinned as golden cases |
 <!-- /ANCHOR:what-built -->

@@ -2,7 +2,7 @@
 
 STEP 0 — Advisor line from runtime context:
 
-`Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
+`Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
 
 Now reading the scenario file.
 Scenario read. Running TEST EXECUTION step 1 (vitest) and step 2 (advisor_recommend) as written.
@@ -12,7 +12,7 @@ REVIEWED — scenario NC-004 executed. Evidence record follows.
 
 ```
 RESULT: PASS | scenario=NC-004 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

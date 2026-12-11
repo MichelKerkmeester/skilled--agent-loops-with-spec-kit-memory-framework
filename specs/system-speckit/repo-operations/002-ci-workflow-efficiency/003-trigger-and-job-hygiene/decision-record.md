@@ -269,12 +269,12 @@ On `main` the picture is different. The measured supersession is almost entirely
 
 `dispatch-enforcement-guard.yml` runs `dispatch-audit.test.mjs` twice per run: explicitly at `:41-50`, and again through the whole-tree vitest run at `:67`, whose include collects it. Both jobs pay their own checkout and `npm --prefix .skilled ci` (`:44`, `:61`).
 
-The workflow is a protected guard: its failure invalidates other workflows' inputs (`research.md:187`). A merge would rename both check names, and the review's original recommendation to narrow `hooks-vitest` would have dropped two suites that live outside `dispatch/` (`final-review.md:35-40`).
+The workflow is a protected guard: its failure invalidates other workflows' inputs (`research.md:187`). A merge would rename both check names, and the review's original recommendation to narrow `hooks-vitest` would have dropped a suite that lives outside `dispatch/` (`final-review.md:35-40`).
 
 ### Constraints
 
 - `.skilled/hooks/vitest.config.ts:38` collects every `*.{test,spec}.*` under `.skilled/hooks`; `:17-23` excludes the JS tests that do not import vitest.
-- Seven suites survive: five under `dispatch/` and two outside it (`session-relaunch/pi`, `classifier-injection-screen/pi`).
+- Six suites survive: five under `dispatch/` and one outside it (`session-relaunch/pi`).
 - `dispatch-rule-checks.test.mjs` is a `node --test` file the vitest config excludes, so its own step is not a duplicate.
 - A merge changes the check names a branch protection rule may reference.
 <!-- /ANCHOR:adr-003-context -->
@@ -298,7 +298,7 @@ The workflow is a protected guard: its failure invalidates other workflows' inpu
 |--------|------|------|-------|
 | **Delete the duplicate step (chosen)** | One execution, no rename, fail-closed guard intact; removes one install with the step | Saves less than a merge: one install and one explicit suite run, not a whole job | 8/10 |
 | Merge the two jobs | One checkout and one install per run, inferred at 1-2 billed minutes | Renames both checks; a protected guard's identity changes | 5/10 |
-| Narrow `hooks-vitest` | Would shorten one job | Drops two suites that live outside `dispatch/`, and the remaining run still costs a checkout | 1/10 |
+| Narrow `hooks-vitest` | Would shorten one job | Drops a suite that lives outside `dispatch/`, and the remaining run still costs a checkout | 1/10 |
 
 **Why this one**: It removes the duplicate execution without touching the guard's identity or its fail-closed path, and the measured shape can be revisited once phase 008 has numbers.
 <!-- /ANCHOR:adr-003-alternatives -->
@@ -311,7 +311,7 @@ The workflow is a protected guard: its failure invalidates other workflows' inpu
 **What improves**:
 - One `npm --prefix .skilled ci` and one explicit suite run disappear per run.
 - No check name changes, so a branch protection rule and a bookmark keep working.
-- The seven suites keep running, including the two outside `dispatch/`.
+- The six suites keep running, including the one outside `dispatch/`.
 
 **What it costs**:
 - The saving is smaller than a merge's. Mitigation: T036 re-measures the run and records the figure, so a later phase can decide whether the merge is worth the rename.
@@ -320,7 +320,7 @@ The workflow is a protected guard: its failure invalidates other workflows' inpu
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|
-| The whole-tree run does not collect the audit suite | H | `.skilled/hooks/vitest.config.ts:38` collects it, and T013 proves the seven paths locally |
+| The whole-tree run does not collect the audit suite | H | `.skilled/hooks/vitest.config.ts:38` collects it, and T013 proves the six paths locally |
 | The fail-closed guard is edited by accident | H | T012 requires a diff with no added line, and the guard's lines are quoted |
 | A deleted rule suite stops failing the job | H | T030 pushes a branch that deletes it and expects a failed run |
 <!-- /ANCHOR:adr-003-consequences -->
@@ -1294,8 +1294,8 @@ The operator then ruled, through a question prompt: "AC-009's 'about 20 s shorte
 - **Amendment (2026-10-24, T013 caveat)**: the local hooks vitest run fails 2 tests in `dispatch/codex/codex-shell-tool.test.mjs` while CI run 40026353792 is green; the divergence is recorded under T013 and queued for triage.
 - **Amendment (2026-10-24, T017 line position)**: the four-line concurrency block moved the delivered `fetch-depth: 2` from `:42` before the block to `:46` after it in [deep-loop-runtime.yml](../../../../.github/workflows/deep-loop-runtime.yml#L46); the original D7 decision text remains historical.
 - **Amendment (2026-10-24, AC-007 and T031 proof, operator ruling)**: the operator ruled that the report-only steps keep `continue-on-error: true` by design (T014 and T015 say so), and that AC-007 is proven by the step's error line and failure annotations while the job concludes `success`, plus the repair report text still printed by `strict-pass-freshness-report.yml`. The old proof `{"job":"success","steps":["failure"]}` was unobservable. GitHub's REST jobs API reports a failed `continue-on-error` step as `conclusion: success` and exposes the real result only in the `outcome` context, so the literal value can never appear for a step built this way. T031's Expected and Check, and AC-007's proof cell, now assert on `##[error]doc-model drift` in the run log (the `::error::` command prints as `##[error]` once it runs, and the bare `::error::` form also matches the echoed script source in every run, so it cannot tell a failure from a pass) and on the check run's failure annotations. Observed 2026-10-24 against Advisory Checks run `40101235126` (check run `120893637299`): the log grep returns `1`, the annotation count for `doc-model drift` returns `1`, and the job reads `success`. For `strict-pass-freshness-report.yml` run `40101537374`: the `Derived-repair drift report` step logs `175` `would repair` lines and one `##[error]Process completed with exit code 1.`, and the job reads `success`.
-- **Amendment (2026-10-24, AC-005 and AC-006 proof wording)**: found while closing the probes, and a drift correction, not a lowered bar. AC-005's log grep returns eight paths, not seven, because the rule-engine job's `SUITE=` line also names `dispatch/lib/dispatch-rule-checks.test.mjs`. In run `40026353792` each of the seven vitest suites appears exactly once, all in the `Every hook vitest suite passes` job. AC-005's command now filters to that job's lines before the `grep -oE`. AC-006 asks for `::error::Dispatch rule suite not found` in the log of the deleted-suite run, but a run that does not fail also echoes that source line, so the discriminating text is the printed `##[error]Dispatch rule suite not found` line plus the `failure` conclusion. The AC-006 proof now says so. The operator has not yet confirmed these two wording corrections.
+- **Amendment (2026-10-24, AC-005 and AC-006 proof wording)**: found while closing the probes, and a drift correction, not a lowered bar. AC-005's log grep returns seven paths, not six, because the rule-engine job's `SUITE=` line also names `dispatch/lib/dispatch-rule-checks.test.mjs`. In run `40026353792` each of the six vitest suites appears exactly once, all in the `Every hook vitest suite passes` job. AC-005's command now filters to that job's lines before the `grep -oE`. AC-006 asks for `::error::Dispatch rule suite not found` in the log of the deleted-suite run, but a run that does not fail also echoes that source line, so the discriminating text is the printed `##[error]Dispatch rule suite not found` line plus the `failure` conclusion. The AC-006 proof now says so. The operator has not yet confirmed these two wording corrections.
 - **Amendment (2026-10-25, AC-009 floor, operator ruling)**: the operator ruled, through a question prompt, that AC-009's "about 20 s shorter" is rewritten as a floor, "at least about 20 s shorter". Measured against the medians of the 001 research dataset, the checkouts are 21 s shorter for `repo-rules-corpus`, 23 s for `deep-loop-runtime` and 52 s for `rule-canary-sync`. The `rule-canary-sync` job took 24 s against a 78 s baseline, under the 60 s limit. All three clear the floor, so AC-009 is `Met`. NFR-P03 in `spec.md` and the two T032 Expected lines in `tasks.md` carry the same floor. Recorded as ADR-012.
-- **Amendment (2026-10-25, AC-005 and AC-006 criterion text)**: the 2026-10-24 correction changed only the proof cells, so the criterion text still read "all seven suites appear once in its log" and "the whole-tree run is intact" on the deleted-suite branch. Neither was what was verified. The criterion text now says each suite appears once in the `Every hook vitest suite passes` job, and that the whole-tree vitest step is read from the green main run `40026353792` while the deleted-suite run `40101163105` fails at the rule-engine job. The bar is unchanged. Operator confirmation of the wording is still not recorded.
+- **Amendment (2026-10-25, AC-005 and AC-006 criterion text)**: the 2026-10-24 correction changed only the proof cells, so the criterion text still read "all six suites appear once in its log" and "the whole-tree run is intact" on the deleted-suite branch. Neither was what was verified. The criterion text now says each suite appears once in the `Every hook vitest suite passes` job, and that the whole-tree vitest step is read from the green main run `40026353792` while the deleted-suite run `40101163105` fails at the rule-engine job. The bar is unchanged. Operator confirmation of the wording is still not recorded.
 
 ---

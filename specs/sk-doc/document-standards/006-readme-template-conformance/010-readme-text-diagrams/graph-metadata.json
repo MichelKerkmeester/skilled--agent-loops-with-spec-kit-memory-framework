@@ -197,7 +197,7 @@
     ],
     "causal_summary": "The skill README template created on 2026-11-16 asks every multi-step skill for \"a small Mermaid diagram\", and 55 READMEs now carry one",
     "created_at": "2026-11-18T10:21:37Z",
-    "last_save_at": "2026-11-18T11:27:10.513Z",
+    "last_save_at": "2026-12-11T10:19:58.204Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -208,12 +208,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:6199ceb32f5fcee90753d0402d88402447c7e88d5c1cfe1708bb7b75ca523226",
+    "source_fingerprint": "sha256:4fc9834bfb21fb6e4e267b424020d9cb52034e0fb43f98a66e23967c8286d8be",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "e613d0e3e7543caad63caa0c54f8e055caf82fb83d4d516f2452506fba866861",
       "plan.md": "ba903241eeb4e98c8f6d9086a065225afab323e7f50c635a01469aee4f1a0cae",
-      "tasks.md": "735d6c75fb4a13daa213f682c65738f91b9416fa1b702cfd97bfe6d1a85a7fa2",
+      "tasks.md": "fb8559fd983d07e6d4a05aec5a07c4f432dba618ad6e14dfe1a4b7320e4c0248",
       "implementation-summary.md": "9797685dac700b5e5375abf4db1648152f789e8c881171257fbbadb7a1e53fa3"
     },
     "last_active_at": null

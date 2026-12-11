@@ -131,7 +131,7 @@
         "kind": "skill"
       },
       {
-        "skillId": "cli-external-orchestration",
+        "skillId": "system-cli-orchestration",
         "confidence": 0.82,
         "score": 0.402911,
         "lane": "lexical",

@@ -23,7 +23,7 @@ Probe prompt: `scaffold a new parent skill hub with mode-registry`.
 | 1 | sk-prompt | 0.691 | explicit_author | Wrong primary for skill scaffolding |
 | 2 | sk-code | 0.687 | explicit_author | |
 | 3 | sk-doc | 0.654 | explicit_author | Correct hub; compiledRoute → `create-skill-parent` when selected |
-| 4–5 | cli-external-orchestration, mcp-tooling | ~0.62 | explicit_author | |
+| 4–5 | system-cli-orchestration, mcp-tooling | ~0.62 | explicit_author | |
 
 `ambiguous: true`. For sk-doc, `graph_causal` rawScore was **0** on this prompt; `derived_generated` helped (0.81 raw) but could not overcome explicit_author/lexical winners elsewhere. Authored JSON that should uniquely identify create-skill (mode-registry domain, create-skill intent) did not win Gate-2 ranking.
 
@@ -41,7 +41,7 @@ Lane registry defaults: explicit_author 0.42, lexical 0.28, graph_causal 0.13, d
 |-------|---------------:|------------------------:|--------:|
 | sk-code | 64 | 20 | 0.04 |
 | mcp-tooling | 50 | 41 | 0.30 |
-| cli-external-orchestration | 29 | 114 | 0.25 |
+| system-cli-orchestration | 29 | 114 | 0.25 |
 | sk-doc | 18 | 16 | 0.17 |
 | system-skill-advisor | 4 | 10 | 0.27 |
 | mcp-code-mode | 3 | 12 | 0.25 |

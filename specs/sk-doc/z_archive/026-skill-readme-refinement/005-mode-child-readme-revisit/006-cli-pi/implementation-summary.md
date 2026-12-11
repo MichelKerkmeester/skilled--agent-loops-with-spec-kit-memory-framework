@@ -56,8 +56,8 @@ You can now read the README and know what it delivers within five seconds: valid
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.opencode/skills/cli-external-orchestration/cli-pi/README.md` | Modified | Purpose-first rewrite on the refined skill README template, version `1.4.0.0` |
-| `.opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.4.0.0.md` | Created | Changelog entry covering the README rewrite |
+| `.opencode/skills/system-cli-orchestration/cli-pi/README.md` | Modified | Purpose-first rewrite on the refined skill README template, version `1.4.0.0` |
+| `.opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.4.0.0.md` | Created | Changelog entry covering the README rewrite |
 <!-- /ANCHOR:what-built -->
 
 ---

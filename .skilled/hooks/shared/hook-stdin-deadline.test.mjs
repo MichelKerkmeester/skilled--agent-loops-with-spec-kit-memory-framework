@@ -5,9 +5,9 @@
 // host's own timeout kills it. Every ESM adapter below reads stdin through the
 // shared reader, so with stdin left open and never written it gives up at the
 // deadline, exits 0 and prints its fail-open output. A second group of tests
-// pins the payload path of the adapters that no other suite spawns; the classifier,
-// goal, Codex dispatch and Fable adapters already have payload suites of their
-// own (classifier-injection-screen-posttooluse.test.mjs, goal-cursor.test.mjs,
+// pins the payload path of the adapters that no other suite spawns; the goal,
+// Codex dispatch and Fable adapters already have payload suites of their
+// own (goal-cursor.test.mjs,
 // goal-devin.test.mjs, codex-shell-tool.test.mjs and the Fable subagent guard
 // test under .opencode/plugins/tests).
 // ───────────────────────────────────────────────────────────────────
@@ -34,8 +34,6 @@ const KILL_AFTER_MS = 12000;
 const ALLOW = '{"permission":"allow"}';
 
 const HOOKS = [
-  { id: 'classifier-injection-screen/claude', file: 'classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs', failOpen: '' },
-  { id: 'classifier-injection-screen/devin', file: 'classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs', failOpen: '' },
   { id: 'decision-capture/claude', file: 'decision-capture/claude/decision-capture-posttooluse.mjs', failOpen: '' },
   { id: 'decision-capture/devin', file: 'decision-capture/devin/decision-capture-posttooluse.mjs', failOpen: '' },
   { id: 'cli-dispatch/claude preflight', file: 'cli-dispatch/claude/dispatch-preflight-lint.mjs', failOpen: '' },

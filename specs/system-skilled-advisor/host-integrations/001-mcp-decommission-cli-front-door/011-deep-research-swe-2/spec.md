@@ -43,7 +43,7 @@ This is **Phase 11** of the deep review and research over the completed MCP deco
 
 **Dependencies**:
 - Phase 010 supplied the first research lineage, on DeepSeek. This phase does not read its conclusions before running, so the two stay independent and comparable
-- The SWE-2 cutover in `cli-external-orchestration/070-swe-2-model-cutover`, without which the fan-out would refuse `swe-2-max`
+- The SWE-2 cutover in `system-cli-orchestration/070-swe-2-model-cutover`, without which the fan-out would refuse `swe-2-max`
 
 **Deliverables**:
 - Five iteration records and a synthesized `research.md` under `research/lineages/swe-2-research/`
@@ -132,7 +132,7 @@ A second, independently run research lineage over the same subject, so the decom
 | Risk | Write containment reverts edits made to packet documents while the loop runs | High | This has already happened twice on this packet. Nothing outside the lineage directory is edited while the run is live, and the runner's saved patches under `containment-reverted/` are the recovery path |
 | Risk | A lineage stalls after one iteration and exits zero | Med | The orchestration summary records per-lineage status; a run is not read as complete until its iteration records are counted |
 | Risk | The second reading simply restates the first | Med | Phase 010's conclusions are not supplied to this run, so agreement is evidence rather than echo |
-| Dependency | `swe-2-max` reachable through the fan-out allowlist | Low | Added and dispatch-verified in `cli-external-orchestration/070-swe-2-model-cutover` |
+| Dependency | `swe-2-max` reachable through the fan-out allowlist | Low | Added and dispatch-verified in `system-cli-orchestration/070-swe-2-model-cutover` |
 <!-- /ANCHOR:risks -->
 
 ---

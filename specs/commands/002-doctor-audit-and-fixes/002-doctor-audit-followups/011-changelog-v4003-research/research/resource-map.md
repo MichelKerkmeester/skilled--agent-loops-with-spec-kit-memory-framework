@@ -80,7 +80,6 @@ description: "Auto-generated research resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| specs/cli-jev/003-cli-jev-workflow-integration/010-trigger-index-search-fixes/spec.md | Cited | OK | Citations=1; Iterations=1 |
 | specs/hooks-plugins-extensions/git-preflight-and-message-gate/001-template-driven-message-enforcement/001-git-hook-review-fixes/implementation-summary.md | Cited | OK | Citations=2; Iterations=2 |
 | specs/hooks-plugins-extensions/git-preflight-and-message-gate/001-template-driven-message-enforcement/003-hook-docs-and-standards-alignment/implementation-summary.md | Cited | OK | Citations=2; Iterations=2 |
 | specs/system-speckit/049-doctor-audit-followups/001-trigger-index-freshness/acceptance-criteria.md | Cited | OK | Citations=1; Iterations=1 |

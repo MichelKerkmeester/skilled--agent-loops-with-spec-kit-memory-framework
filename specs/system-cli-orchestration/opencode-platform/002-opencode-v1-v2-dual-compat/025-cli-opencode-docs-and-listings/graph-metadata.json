@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/025-cli-opencode-docs-and-listings",
+  "spec_folder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/025-cli-opencode-docs-and-listings",
+  "parent_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli opencode docs and listings",
+      "phase 25 cli opencode docs",
+      "command-listed battery leg",
+      "opencode share flag discontinued",
+      "cli opencode docs and listings plan",
+      "cli opencode docs and listings tasks",
+      "cli opencode docs and listings implementation summary"
+    ],
+    "key_topics": [
+      "cli",
+      "opencode",
+      "docs",
+      "listings",
+      "phase",
+      "command-listed",
+      "battery",
+      "leg",
+      "share",
+      "flag",
+      "discontinued",
+      "plan"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".skilled/commands/doctor/scripts/opencode-version-battery.cjs",
+      ".skilled/commands/doctor/scripts/tests/opencode-version-battery.test.cjs",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/hard-rules.json",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/scripts/tests/default-model-id.test.cjs",
+      "scratch/v2-api-probe.cjs",
+      "scratch/battery-live-after-a.txt",
+      "scratch/row11-grep-check.txt",
+      "scratch/row12-v1-share-source.txt",
+      "scratch/row12-v1-share-probe.txt",
+      "scratch/final/unit-step.txt",
+      "scratch/after/dispatch-rule-checks.txt",
+      "scratch/after/workflow-lint.txt",
+      "scratch/after/doc-gates.txt",
+      "scratch/after/playbook-fleet.txt",
+      "scratch/row10-v2-models-opencode-go.txt",
+      "scratch/row9-main-orphan.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "opencode-version-battery.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/opencode-version-battery.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "opencode-version-battery.test.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/tests/opencode-version-battery.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "hard-rules.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/hard-rules.json",
+        "source": "derived"
+      },
+      {
+        "name": "default-model-id.test.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/scripts/tests/default-model-id.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "v2-api-probe.cjs",
+        "kind": "file",
+        "path": "scratch/v2-api-probe.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "battery-live-after-a.txt",
+        "kind": "file",
+        "path": "scratch/battery-live-after-a.txt",
+        "source": "derived"
+      },
+      {
+        "name": "row11-grep-check.txt",
+        "kind": "file",
+        "path": "scratch/row11-grep-check.txt",
+        "source": "derived"
+      },
+      {
+        "name": "row12-v1-share-source.txt",
+        "kind": "file",
+        "path": "scratch/row12-v1-share-source.txt",
+        "source": "derived"
+      },
+      {
+        "name": "row12-v1-share-probe.txt",
+        "kind": "file",
+        "path": "scratch/row12-v1-share-probe.txt",
+        "source": "derived"
+      },
+      {
+        "name": "unit-step.txt",
+        "kind": "file",
+        "path": "scratch/final/unit-step.txt",
+        "source": "derived"
+      },
+      {
+        "name": "dispatch-rule-checks.txt",
+        "kind": "file",
+        "path": "scratch/after/dispatch-rule-checks.txt",
+        "source": "derived"
+      },
+      {
+        "name": "workflow-lint.txt",
+        "kind": "file",
+        "path": "scratch/after/workflow-lint.txt",
+        "source": "derived"
+      },
+      {
+        "name": "doc-gates.txt",
+        "kind": "file",
+        "path": "scratch/after/doc-gates.txt",
+        "source": "derived"
+      },
+      {
+        "name": "playbook-fleet.txt",
+        "kind": "file",
+        "path": "scratch/after/playbook-fleet.txt",
+        "source": "derived"
+      },
+      {
+        "name": "row10-v2-models-opencode-go.txt",
+        "kind": "file",
+        "path": "scratch/row10-v2-models-opencode-go.txt",
+        "source": "derived"
+      },
+      {
+        "name": "row9-main-orphan.txt",
+        "kind": "file",
+        "path": "scratch/row9-main-orphan.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The cli-opencode docs disagree with the installed binaries",
+    "created_at": "2026-10-20T08:40:05Z",
+    "last_save_at": "2026-12-11T15:09:05.421Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:3fddfa142c5a1745c76e067fed0fbad9256fec098b4fb0a8a15d73251348450a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "f58c09bbd61d9856cfe6c8ac38246d4c97cbff709005edb0d7fef98ef590b840",
+      "plan.md": "567aef4fbeb6b1d6b7964eb340953fb7c91eed08cac8f4efb0e0b8429f8869fb",
+      "tasks.md": "b1726409107748c52f18bdbfc9299dab0271f9343a2975a296412bf897431352",
+      "implementation-summary.md": "38ad06c90962b2879e45778f744c0dad395c105084b133954a0edd4703c0a3cd"
+    },
+    "last_active_at": null
+  }
+}

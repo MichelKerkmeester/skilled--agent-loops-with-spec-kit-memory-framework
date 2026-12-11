@@ -1,12 +1,11 @@
 // ───────────────────────────────────────────────────────────────────
 // MODULE: score-fanout-pairs
-//   Fixtures and stubs (tempDir, writeRun, stubDir, runMain, labeledFixture)
+//   Fixtures (tempDir, writeRun, runMain)
 //   Census walk (listTrackedFiles, walkRuns, findingsOf)
 //   Pair selection (classifyPair, pairKey)
 //   Merge oracle (mergeDecision, readBaseline)
 //   Pair sheet, labels and gate (writePairSheet, parseLabels, gateState)
-//   Jev gate and arm (jevGate, runJevArm)
-//   Keep rule and report (binomialTail, decideVerdict, main)
+//   Census run (main)
 // ───────────────────────────────────────────────────────────────────
 
 import path from 'node:path';
@@ -75,28 +74,11 @@ function writeRun(root: string, loop: string, runDir: string, lineages: LineageS
 }
 
 /**
- * Write executable backend stubs that append their arguments to a log file
- * beside themselves, so a test can see whether and how an arm called them.
- * Returns the stub directory; a caller puts it first on PATH.
- */
-function stubDir(bodies: Record<string, string>): string {
-  const dir = tempDir('fanout-pairs-stubs-');
-  for (const [name, body] of Object.entries(bodies)) {
-    const file = path.join(dir, name);
-    fs.writeFileSync(file, `#!/bin/sh\nD=$(dirname "$0")\necho "$*" >> "$D/${name}.log"\n${body}\n`, 'utf8');
-    fs.chmodSync(file, 0o755);
-  }
-  return dir;
-}
-
-/**
- * Run the script's main with captured stdout/stderr and an injected
- * environment. The short call timeout and backoff keep a stub arm fast;
- * callers pass root, listTracked and git through `deps`.
+ * Run the script's main with captured stdout and stderr; callers pass the
+ * repository root and the tracked-path seam through `deps`.
  */
 async function runMain(
   argv: string[],
-  env: NodeJS.ProcessEnv = process.env,
   deps: Record<string, unknown> = {},
 ): Promise<{ code: number; lines: string[]; errs: string[] }> {
   const lines: string[] = [];
@@ -104,46 +86,9 @@ async function runMain(
   const code = await pairs.main(argv, {
     out: (line: string) => lines.push(line),
     err: (line: string) => errs.push(line),
-    env,
-    timeoutMs: 5000,
-    backoffMs: 1,
     ...deps,
   });
   return { code, lines, errs };
-}
-
-/**
- * Build `K` classed research pairs under `root` plus a label sheet naming
- * them.
- *
- * The first `crossBody` pairs carry different bodies and no title, so the
- * text-overlap rule admits them; the rest share a body and lightly
- * overlapping titles, so the body rule admits them. Near-line pairs are
- * labelled `same` and cross-body pairs `different`, matching the merge's own
- * decision with dedup on. Each finding carries `_lineage` so the script's own
- * `pairKey` can name the pair. Returns the label sheet path.
- */
-function labeledFixture(root: string, K: number, crossBody: number): string {
-  const keys: string[] = [];
-  for (let index = 0; index < K; index += 1) {
-    const runDir = `pair-${index + 1}`;
-    const cross = index < crossBody;
-    const a = cross
-      ? { id: 'a', summary: 'shared problem alpha' }
-      : { id: 'a', summary: 'shared body', title: 'alpha beta gamma' };
-    const b = cross
-      ? { id: 'b', summary: 'shared problem beta' }
-      : { id: 'b', summary: 'shared body', title: 'alpha delta epsilon' };
-    writeRun(root, 'research', runDir, [
-      { label: 'la', findings: [a] },
-      { label: 'lb', findings: [b] },
-    ]);
-    keys.push(pairs.pairKey('research', runDir, { ...a, _lineage: 'la' }, { ...b, _lineage: 'lb' }));
-  }
-  const sheetPath = path.join(tempDir('fanout-pairs-labels-'), 'labels.jsonl');
-  const rows = keys.map((key, index) => JSON.stringify({ pair_key: key, label: index < crossBody ? 'different' : 'same' }));
-  fs.writeFileSync(sheetPath, `${rows.join('\n')}\n`, 'utf8');
-  return sheetPath;
 }
 
 describe('score-fanout-pairs walker', () => {
@@ -550,440 +495,26 @@ describe('score-fanout-pairs sheet, labels and gate', () => {
   });
 });
 
-/** One labeled pair as the Jev arm reads it: its pair key, gold label, texts and registries. */
-function armPair(index: number): Record<string, any> {
-  return {
-    key: `research:run-${index}#la@a-${index}|lb@b-${index}`,
-    label: 'same',
-    textA: `finding text a ${index}`,
-    textB: `finding text b ${index}`,
-    registries: [`run-${index}/research/lineages/la/findings-registry.json`],
-  };
-}
-
-/** A jev stub for the gate and arm: pinned version, passing auth, one same answer per call. */
-const JEV_STUB = `case "$1" in
-  --version) echo 'jev 0.6.2'; exit 0;;
-  auth)
-    if [ "$2" = test ]; then echo '{"model":"stub-model"}'; exit 0; fi
-    exit 0;;
-  noul) echo '{"answers":{"answer":{"noul":0.9}}}'; exit 0;;
-esac
-exit 0`;
-
-const JEV_SPLIT_STUB = `case "$1" in
-  --version) echo 'jev 0.6.2'; exit 0;;
-  auth)
-    if [ "$2" = test ]; then echo '{"model":"stub-model"}'; exit 0; fi
-    exit 0;;
-  noul)
-    COUNT_FILE="$D/noul-count"
-    COUNT=$(cat "$COUNT_FILE" 2>/dev/null || echo 0)
-    COUNT=$((COUNT + 1))
-    echo "$COUNT" > "$COUNT_FILE"
-    if [ "$((COUNT % 3))" -eq 2 ]; then VALUE=0.1; else VALUE=0.9; fi
-    printf '{"answers":{"answer":{"noul":%s}}}\\n' "$VALUE"
-    exit 0;;
-esac
-exit 0`;
-
-const JEV_CUT_SPLIT_STUB = `case "$1" in
-  --version) echo 'jev 0.6.2'; exit 0;;
-  auth)
-    if [ "$2" = test ]; then echo '{"model":"stub-model"}'; exit 0; fi
-    exit 0;;
-  noul)
-    COUNT_FILE="$D/noul-count"
-    COUNT=$(cat "$COUNT_FILE" 2>/dev/null || echo 0)
-    COUNT=$((COUNT + 1))
-    echo "$COUNT" > "$COUNT_FILE"
-    if [ "$COUNT" -eq 2 ]; then VALUE=0.45; else VALUE=0.44; fi
-    printf '{"answers":{"answer":{"noul":%s}}}\\n' "$VALUE"
-    exit 0;;
-esac
-exit 0`;
-
-// Archived answer percentages keep the replay independent from credentials and live services.
-const RECORDED_ORDER_PERCENTAGES = [
-  [89, 92, 88], [53, 88, 53], [45, 58, 45], [37, 55, 42], [65, 59, 68],
-  [12, 12, 11], [68, 86, 71], [86, 83, 85], [67, 73, 68], [93, 96, 94],
-  [69, 72, 70], [17, 15, 17], [13, 12, 14], [16, 16, 16], [89, 73, 89],
-  [86, 85, 83], [90, 94, 90], [84, 65, 82], [78, 90, 77], [74, 78, 73],
-  [63, 85, 60], [76, 75, 76], [75, 81, 74], [93, 91, 93], [82, 86, 83],
-  [20, 22, 19], [68, 59, 67], [18, 18, 18], [11, 9, 12], [84, 92, 82],
-  [63, 68, 61], [94, 96, 93], [73, 64, 71], [66, 69, 67], [81, 86, 82],
-  [60, 78, 66], [56, 85, 57], [71, 83, 71], [19, 18, 18], [44, 45, 44],
-  [90, 95, 89], [58, 63, 58], [74, 61, 74], [14, 13, 13], [54, 50, 57],
-  [94, 95, 93], [89, 94, 89], [93, 93, 93], [52, 74, 48], [88, 94, 89],
-  [79, 85, 81], [93, 82, 93], [94, 94, 92], [92, 89, 91], [93, 95, 94],
-  [45, 44, 48], [64, 68, 66], [93, 82, 92], [94, 94, 94], [91, 89, 91],
-] as const;
-
-/** The stub directory first on PATH, so the gate finds the stub and never a live client. */
-function stubEnv(stub: string): NodeJS.ProcessEnv {
-  return { ...process.env, PATH: `${stub}${path.delimiter}${process.env.PATH ?? ''}` };
-}
-
-describe('score-fanout-pairs jev gate and arm', () => {
-  it('jev gate passes a stub', () => {
-    const stub = stubDir({ jev: JEV_STUB });
-    const out: string[] = [];
-    const gate = pairs.jevGate({ out: (line: string) => out.push(line), env: stubEnv(stub), timeoutMs: 5000 }) as Record<string, any>;
-
-    expect(gate.passed).toBe(true);
-    expect(gate.provider).toBe('official');
-    expect(out[0]).toBe(`jev: path=${path.join(stub, 'jev')} provider=official`);
-    const logged = fs.readFileSync(path.join(stub, 'jev.log'), 'utf8').trim().split('\n');
-    expect(logged).toEqual(['--version', 'auth status --provider official']);
-  });
-
-  it('jev gate skips on exit 3', () => {
-    const stub = stubDir({ jev: 'case "$1" in\n  --version) echo "jev 0.6.2"; exit 0;;\n  auth) exit 3;;\nesac' });
-    const out: string[] = [];
-    const gate = pairs.jevGate({ out: (line: string) => out.push(line), env: stubEnv(stub), timeoutMs: 5000 }) as Record<string, any>;
-
-    expect(gate.passed).toBe(false);
-    expect(out).toEqual([
-      `jev: path=${path.join(stub, 'jev')} provider=official`,
-      'jev arm skipped: no credential',
-    ]);
-  });
-
-  it('jev arm withholds an unpublished pair', async () => {
-    const stub = stubDir({ jev: JEV_STUB });
-    const row = armPair(0);
-    const calls: Record<string, any>[] = [];
-
-    await pairs.runJevArm(
-      { rows: [row], baselineCalls: new Map() },
-      { path: path.join(stub, 'jev'), provider: 'official' },
-      {
-        out: () => {},
-        env: stubEnv(stub),
-        timeoutMs: 5000,
-        backoffMs: 1,
-        callLog: { append: (record: Record<string, any>) => calls.push(record) },
-        stored: null,
-        publishedAt: () => false,
-      },
-    );
-
-    const withheld = calls.filter((record) => record.status === 'unmeasured_unpublished');
-    expect(withheld.map((record) => record.pair_key)).toEqual([row.key]);
-    const logFile = path.join(stub, 'jev.log');
-    const logged = fs.existsSync(logFile) ? fs.readFileSync(logFile, 'utf8').split('\n') : [];
-    expect(logged.filter((line) => line.startsWith('noul'))).toEqual([]);
-  });
-
-  it('stops after two agreeing orders', async () => {
-    const stub = stubDir({ jev: JEV_STUB });
-    const row = armPair(0);
-    const calls: Record<string, any>[] = [];
-
-    await pairs.runJevArm(
-      { rows: [row], baselineCalls: new Map() },
-      { path: path.join(stub, 'jev'), provider: 'official' },
-      {
-        out: () => {},
-        env: stubEnv(stub),
-        timeoutMs: 5000,
-        backoffMs: 1,
-        callLog: { append: (record: Record<string, any>) => calls.push(record) },
-        stored: null,
-        publishedAt: () => true,
-      },
-    );
-
-    expect(calls.filter((record) => record.pair_key === row.key).map((record) => record.order)).toEqual(['AB', 'BA']);
-    const logged = fs.readFileSync(path.join(stub, 'jev.log'), 'utf8').trim().split('\n');
-    expect(logged.filter((line) => line.startsWith('noul'))).toHaveLength(2);
-  });
-
-  it('uses a pair-symmetric third order only after a split', async () => {
-    const stub = stubDir({ jev: JEV_SPLIT_STUB });
-    const candidates = Array.from({ length: 128 }, (_, index) => armPair(index));
-    const rows = ['AB', 'BA'].map((order) => candidates.find((row) => pairs.tieBreakOrder(row.key) === order));
-    expect(rows.every(Boolean)).toBe(true);
-    const splitRows = rows as Record<string, any>[];
-    const calls: Record<string, any>[] = [];
-
-    await pairs.runJevArm(
-      { rows: splitRows, baselineCalls: new Map(splitRows.map((row) => [row.key, 'different'])) },
-      { path: path.join(stub, 'jev'), provider: 'official' },
-      {
-        out: () => {},
-        env: stubEnv(stub),
-        timeoutMs: 5000,
-        backoffMs: 1,
-        callLog: { append: (record: Record<string, any>) => calls.push(record) },
-        stored: null,
-        publishedAt: () => true,
-      },
-    );
-
-    for (const row of splitRows) {
-      const orders = calls.filter((record) => record.pair_key === row.key).map((record) => record.order);
-      expect(orders).toEqual(['AB', 'BA', pairs.tieBreakOrder(row.key)]);
-    }
-    const logged = fs.readFileSync(path.join(stub, 'jev.log'), 'utf8').trim().split('\n');
-    expect(logged.filter((line) => line.startsWith('noul'))).toHaveLength(6);
-  });
-
-  it('requests a third order when the first two answers split at a displayed cut', async () => {
-    const stub = stubDir({ jev: JEV_CUT_SPLIT_STUB });
-    const row = armPair(0);
-    const calls: Record<string, any>[] = [];
-
-    expect((pairs.pairDecision([0.44, 0.45], 0.5) as Record<string, any>).needsThird).toBe(false);
-    expect((pairs.pairDecision([0.44, 0.45], 0.45) as Record<string, any>).needsThird).toBe(true);
-    const result = await pairs.runJevArm(
-      { rows: [row], baselineCalls: new Map([[row.key, 'different']]) },
-      { path: path.join(stub, 'jev'), provider: 'official' },
-      {
-        out: () => {},
-        env: stubEnv(stub),
-        timeoutMs: 5000,
-        backoffMs: 1,
-        callLog: { append: (record: Record<string, any>) => calls.push(record) },
-        stored: null,
-        publishedAt: () => true,
-      },
-    ) as Record<string, any>;
-
-    expect(calls.filter((record) => record.pair_key === row.key).map((record) => record.order)).toEqual(
-      ['AB', 'BA', pairs.tieBreakOrder(row.key)],
-    );
-    expect(result.column.cutSweep.map((column: Record<string, any>) => column.M)).toEqual([1, 1, 1]);
-    const logged = fs.readFileSync(path.join(stub, 'jev.log'), 'utf8').trim().split('\n');
-    expect(logged.filter((line) => line.startsWith('noul'))).toHaveLength(3);
-  });
-
-  it('jev arm prints keep', async () => {
-    const stub = stubDir({ jev: JEV_STUB });
-    const rows = [0, 1, 2, 3, 4].map((index) => armPair(index));
-    const baselineCalls = new Map(rows.map((row) => [row.key, 'different']));
-    const out: string[] = [];
-
-    await pairs.runJevArm(
-      { rows, baselineCalls },
-      { path: path.join(stub, 'jev'), provider: 'official' },
-      {
-        out: (line: string) => out.push(line),
-        env: stubEnv(stub),
-        timeoutMs: 5000,
-        backoffMs: 1,
-        callLog: { append: () => {} },
-        stored: null,
-        publishedAt: () => true,
-      },
-    );
-
-    const verdict = out.find((line) => line.startsWith('verdict jev: ')) as string;
-    expect(verdict).toBeDefined();
-    expect(verdict.startsWith('verdict jev: keep')).toBe(true);
-    expect(verdict).toContain('reader=none named');
-    expect(verdict).toContain('jev_version=0.6.2 provider=official model=stub-model');
-    const logged = fs.readFileSync(path.join(stub, 'jev.log'), 'utf8').trim().split('\n');
-    expect(logged.filter((line) => line.startsWith('noul'))).toHaveLength(10);
-  });
-
-  it('jev arm requalifies only when the stored model differs', async () => {
-    const stub = stubDir({ jev: JEV_STUB });
-    const rows = [0, 1, 2, 3, 4].map((index) => armPair(index));
-    const baselineCalls = new Map(rows.map((row) => [row.key, 'different']));
-    const run = async (stored: Record<string, any>) => {
-      const out: string[] = [];
-      await pairs.runJevArm(
-        { rows, baselineCalls },
-        { path: path.join(stub, 'jev'), provider: 'official' },
-        {
-          out: (line: string) => out.push(line),
-          env: stubEnv(stub),
-          timeoutMs: 5000,
-          backoffMs: 1,
-          callLog: { append: () => {} },
-          stored,
-          publishedAt: () => true,
-        },
-      );
-      return out;
-    };
-
-    const changed = await run({ columns: { jev: { provider: 'official', model: 'old-model' } } });
-    const index = changed.indexOf('requalify: model changed');
-    expect(index).toBeGreaterThanOrEqual(0);
-    expect(changed[index + 1].startsWith('verdict jev: ')).toBe(true);
-    const same = await run({ columns: { jev: { provider: 'official', model: 'stub-model' } } });
-    expect(same).not.toContain('requalify: model changed');
-  });
-});
-
-describe('score-fanout-pairs keep rule and report', () => {
-  it('replays every recorded modal pick with fewer order calls', () => {
-    expect(RECORDED_ORDER_PERCENTAGES).toHaveLength(60);
-    const cuts = [0.4, 0.45, 0.5];
-    const fullPicks: Array<Array<string | null>> = [];
-    const earlyPicks: Array<Array<string | null>> = [];
-    let agreeingFirstPairs = 0;
-    let earlyCalls = 0;
-
-    for (const percentages of RECORDED_ORDER_PERCENTAGES) {
-      const values = percentages.map((percentage) => percentage / 100);
-      const firstTwoValues = values.slice(0, 2);
-      const defaultDecision = pairs.pairDecision(firstTwoValues, 0.5) as Record<string, any>;
-      const needsThird = cuts.some((cut) => (pairs.pairDecision(firstTwoValues, cut) as Record<string, any>).needsThird);
-      const usedValues = needsThird ? values : firstTwoValues;
-      if (!defaultDecision.needsThird) agreeingFirstPairs += 1;
-      earlyCalls += usedValues.length;
-      earlyPicks.push(cuts.map((cut) => (pairs.pairDecision(usedValues, cut) as Record<string, any>).decision));
-      fullPicks.push(cuts.map((cut) => (pairs.pairDecision(values, cut) as Record<string, any>).decision));
-    }
-
-    expect(agreeingFirstPairs).toBe(58);
-    expect(earlyCalls).toBe(124);
-    expect(earlyCalls + 1).toBeLessThan(RECORDED_ORDER_PERCENTAGES.length * 3 + 1);
-    expect(earlyPicks).toEqual(fullPicks);
-  });
-
-  it('prints verdicts at the three calibration cuts', () => {
-    const row = armPair(0);
-    const answers = new Map([[row.key, [0.45, 0.46]]]);
-    const baselineCalls = new Map([[row.key, 'different']]);
-    const cuts = [0.4, 0.45, 0.5];
-    const columns = cuts.map((cut) => pairs.summarizeColumn('jev', [row], answers, baselineCalls, '', cut) as Record<string, any>);
-
-    expect(columns.map((column) => column.cut)).toEqual(cuts);
-    expect(columns.map((column) => column.A)).toEqual([1, 1, 0]);
-    expect(columns.map((column) => column.line.match(/cut=[0-9.]+/)?.[0])).toEqual(['cut=0.4', 'cut=0.45', 'cut=0.5']);
-  });
-
-  it('verdict prints keep', () => {
-    const rows = [0, 1, 2, 3, 4].map((index) => armPair(index));
-    const answers = new Map(rows.map((row) => [row.key, [0.9, 0.9, 0.9]]));
-    const baselineCalls = new Map(rows.map((row) => [row.key, 'different']));
-
-    const column = pairs.summarizeColumn('jev', rows, answers, baselineCalls, '') as Record<string, any>;
-
-    expect(column.line.startsWith('verdict jev: keep')).toBe(true);
-    expect(column.line).toContain('reader=none named');
-  });
-
-  it('verdict prints kill', () => {
-    const rows = [0, 1, 2, 3, 4].map((index) => armPair(index));
-    const answers = new Map(rows.map((row) => [row.key, [0.1, 0.1, 0.1]]));
-    const baselineCalls = new Map(rows.map((row) => [row.key, 'same']));
-
-    const column = pairs.summarizeColumn('jev', rows, answers, baselineCalls, '') as Record<string, any>;
-
-    expect(column.line.startsWith('verdict jev: kill')).toBe(true);
-  });
-
-  it('verdict prints stop (coverage)', () => {
-    const rows = Array.from({ length: 10 }, (_, index) => armPair(index));
-    const answers = new Map(rows.slice(0, 8).map((row) => [row.key, [0.9, 0.9, 0.9]]));
-    const baselineCalls = new Map(rows.map((row) => [row.key, 'different']));
-
-    const column = pairs.summarizeColumn('jev', rows, answers, baselineCalls, '') as Record<string, any>;
-
-    expect(column.line.startsWith('verdict jev: stop (coverage)')).toBe(true);
-  });
-
-  it('verdict stops on flips', () => {
-    const rows = [0, 1, 2, 3, 4].map((index) => armPair(index));
-    const answers = new Map(rows.map((row, index) => [row.key, index < 3 ? [0.9, 0.9, 0.1] : [0.9, 0.9, 0.9]]));
-    const baselineCalls = new Map(rows.map((row) => [row.key, 'different']));
-
-    const column = pairs.summarizeColumn('jev', rows, answers, baselineCalls, '') as Record<string, any>;
-
-    expect(column.line.startsWith('verdict jev: stop (flips)')).toBe(true);
-  });
-
-  it('default run makes no call', async () => {
-    const stub = stubDir({ jev: JEV_STUB });
+describe('score-fanout-pairs run', () => {
+  it('default run reports the census and stops at the label floor', async () => {
     const root = tempDir('fanout-pairs-default-');
     const tracked = writeRun(root, 'research', 'run-default', ['alpha', 'beta']);
 
-    const { code, lines } = await runMain([], stubEnv(stub), { root, listTracked: () => tracked });
+    const { code, lines } = await runMain([], { root, listTracked: () => tracked });
 
     expect(code).toBe(0);
     for (const prefix of ['runs: ', 'pairs: ', 'class near-line: ', 'class cross-body: ', 'merge decisions: ']) {
       expect(lines.some((line) => line.startsWith(prefix))).toBe(true);
     }
-    expect(fs.existsSync(path.join(stub, 'jev.log'))).toBe(false);
+    expect(lines).toContain('stop: fewer than 40 labeled pairs');
   });
 
-  it('refuses a model arm without --out', async () => {
-    const stub = stubDir({ jev: JEV_STUB });
-
-    const { code, lines, errs } = await runMain(['--jev'], stubEnv(stub));
+  it('refuses an option it does not know', async () => {
+    const { code, lines, errs } = await runMain(['--out', 'somewhere']);
 
     expect(code).toBe(2);
-    expect(errs.join('\n')).toContain('--out');
+    expect(errs.join('\n')).toContain("Unknown option '--out'");
+    expect(errs.join('\n')).toContain('usage: score-fanout-pairs.cjs');
     expect(lines).toEqual([]);
-    expect(fs.existsSync(path.join(stub, 'jev.log'))).toBe(false);
   });
-
-  it('writes one Jev report and one call record per arm request', async () => {
-    const stub = stubDir({ jev: JEV_STUB });
-    const root = tempDir('fanout-pairs-jev-report-');
-    const outDir = path.join(tempDir('fanout-pairs-jev-out-'), 'run');
-    const sheetPath = labeledFixture(root, 40, 10);
-    const labelRows = fs.readFileSync(sheetPath, 'utf8').trim().split('\n').map((line, index) => ({
-      ...JSON.parse(line) as Record<string, any>,
-      label: index < 9 || index >= 25 ? 'different' : 'same',
-    }));
-    fs.writeFileSync(sheetPath, `${labelRows.map((row) => JSON.stringify(row)).join('\n')}\n`, 'utf8');
-    const reviewLeft = { findingId: 'R-1', severity: 'P1', disposition: 'resolved', summary: 'shared problem alpha' };
-    const reviewRight = { findingId: 'R-2', severity: 'P1', disposition: 'resolved', summary: 'shared problem beta' };
-    const reviewPaths = writeRun(root, 'review', 'pair-dropout', [
-      { label: 'review-left', findings: [reviewLeft] },
-      { label: 'review-right', findings: [reviewRight] },
-    ]);
-    const dropoutKey = pairs.pairKey(
-      'review',
-      'pair-dropout',
-      { ...reviewLeft, _lineage: 'review-left' },
-      { ...reviewRight, _lineage: 'review-right' },
-    ) as string;
-    fs.appendFileSync(sheetPath, `${JSON.stringify({ pair_key: dropoutKey, label: 'same' })}\n`, 'utf8');
-    const tracked = Array.from({ length: 40 }, (_, index) => [
-      `pair-${index + 1}/research/lineages/la/findings-registry.json`,
-      `pair-${index + 1}/research/lineages/lb/findings-registry.json`,
-    ]).flat();
-    tracked.push(...reviewPaths);
-
-    const { code, lines } = await runMain(
-      ['--jev', '--out', outDir, '--labels', sheetPath],
-      stubEnv(stub),
-      { root, listTracked: () => tracked, git: () => ({ status: 0, error: null }) },
-    );
-
-    expect(code).toBe(0);
-    const report = JSON.parse(fs.readFileSync(path.join(outDir, 'report.json'), 'utf8')) as Record<string, any>;
-    expect(report.columns.jev.line.startsWith('verdict jev: ')).toBe(true);
-    expect(report.columns.jev.line).toContain('reader=none named');
-    expect(report.baseline.rows.map((row: Record<string, any>) => row.name)).toEqual(
-      expect.arrayContaining(['merge-oracle', 'constant-same', 'lexical-jaccard']),
-    );
-    expect(report.baseline.rows.every((row: Record<string, any>) => row.total === 41)).toBe(true);
-    expect(report.labelDigest).toBe(pairs.sha256Hex(fs.readFileSync(sheetPath)));
-    expect(report.rubricHash).toBe(pairs.sha256Hex(JSON.stringify(report.rubric)));
-    expect(report.scorerHash).toBe(pairs.sha256Hex(fs.readFileSync(path.join(TEST_DIR, '../../scripts/score-fanout-pairs.cjs'))));
-    expect(report.oracle.decisions).toHaveLength(41);
-    expect(report.oracle.decisions).toContainEqual(expect.objectContaining({
-      key: dropoutKey,
-      decision: 'undecidable',
-      dedupOn: 'undecidable',
-      dedupOff: 'undecidable',
-    }));
-    expect(report.oracle.dropouts.map((row: Record<string, any>) => row.key)).toEqual([dropoutKey]);
-    expect(report.columns.jev.cutSweep.map((column: Record<string, any>) => column.cut)).toEqual([0.4, 0.45, 0.5]);
-    expect(lines.filter((line) => line.startsWith('verdict jev: ')).map((line) => line.match(/cut=[0-9.]+/)?.[0]))
-      .toEqual(['cut=0.4', 'cut=0.45', 'cut=0.5']);
-    const calls = fs.readFileSync(path.join(outDir, 'calls.jsonl'), 'utf8').trim().split('\n')
-      .map((line) => JSON.parse(line) as Record<string, any>);
-    expect(calls).toHaveLength(83);
-    expect(calls.filter((call) => call.pair_key === null)).toHaveLength(1);
-    expect(calls.filter((call) => call.pair_key !== null)).toHaveLength(82);
-  }, 30000);
 });

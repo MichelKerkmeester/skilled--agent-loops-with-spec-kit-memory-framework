@@ -63,14 +63,14 @@ has_clear_matrix() {
 }
 
 cli_cards=(
-  "$ROOT/.skilled/skills/cli-external-orchestration/cli-opencode/assets/prompt-quality-card.md"
-  "$ROOT/.skilled/skills/cli-external-orchestration/cli-claude-code/assets/prompt-quality-card.md"
-  "$ROOT/.skilled/skills/cli-external-orchestration/cli-cursor/assets/prompt-quality-card.md"
-  "$ROOT/.skilled/skills/cli-external-orchestration/cli-pi/assets/prompt-quality-card.md"
-  "$ROOT/.skilled/skills/cli-external-orchestration/cli-codex/assets/prompt-quality-card.md"
-  "$ROOT/.skilled/skills/cli-external-orchestration/cli-devin/assets/prompt-quality-card.md"
-  "$ROOT/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/assets/prompt-quality-card.md"
-  "$ROOT/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/assets/prompt-quality-card.md"
+  "$ROOT/.skilled/skills/system-cli-orchestration/cli-opencode/assets/prompt-quality-card.md"
+  "$ROOT/.skilled/skills/system-cli-orchestration/cli-claude-code/assets/prompt-quality-card.md"
+  "$ROOT/.skilled/skills/system-cli-orchestration/cli-cursor/assets/prompt-quality-card.md"
+  "$ROOT/.skilled/skills/system-cli-orchestration/cli-pi/assets/prompt-quality-card.md"
+  "$ROOT/.skilled/skills/system-cli-orchestration/cli-codex/assets/prompt-quality-card.md"
+  "$ROOT/.skilled/skills/system-cli-orchestration/cli-devin/assets/prompt-quality-card.md"
+  "$ROOT/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/assets/prompt-quality-card.md"
+  "$ROOT/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/assets/prompt-quality-card.md"
 )
 
 echo "CHECK 1 — framework / CLEAR table inlining"
@@ -98,7 +98,7 @@ done
 # A cli-*/SKILL.md that re-enumerates it (signature: a line naming both
 # "stakeholder" and "ambiguous requirement") has drifted — must point.
 echo "CHECK 2 — Deep-path pointer-only (no inlined escalation triggers)"
-cli_skills=(cli-external-orchestration/cli-opencode cli-external-orchestration/cli-claude-code cli-external-orchestration/cli-cursor cli-external-orchestration/cli-pi cli-external-orchestration/cli-codex cli-external-orchestration/cli-devin cli-external-orchestration/cli-deepseek-harness cli-external-orchestration/cli-mistral-vibe)
+cli_skills=(system-cli-orchestration/cli-opencode system-cli-orchestration/cli-claude-code system-cli-orchestration/cli-cursor system-cli-orchestration/cli-pi system-cli-orchestration/cli-codex system-cli-orchestration/cli-devin system-cli-orchestration/cli-deepseek-harness system-cli-orchestration/cli-mistral-vibe)
 for skill in "${cli_skills[@]}"; do
   f="$ROOT/.skilled/skills/$skill/SKILL.md"
   if [[ ! -f "$f" ]]; then echo "  MISSING: $skill/SKILL.md"; overall_exit=1; continue; fi

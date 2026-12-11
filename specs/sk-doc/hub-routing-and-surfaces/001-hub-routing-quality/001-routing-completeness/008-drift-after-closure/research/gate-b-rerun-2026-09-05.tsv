@@ -130,30 +130,30 @@ mcp-tooling	mcp-magicpath	Look up how our design system defines its component li
 mcp-tooling	mcp-magicpath	Can you pull the canvas layout for this project so I know the intended structure?			0		0	no
 mcp-tooling	mcp-magicpath	Check what components already exist in our design-system tool before I create a new one.	sk-code		0	defer	3	no
 mcp-tooling	mcp-magicpath	I don't want to duplicate a card component that might already exist somewhere in our design library.			0		0	no
-cli-external-orchestration	cli-opencode	Can you kick off this refactor as a parallel OpenCode session while I keep working here?	cli-external-orchestration	cli-opencode	1	route	3	yes
-cli-external-orchestration	cli-opencode	I want to hand this task to a separate OpenCode run and get the results back with full context.	cli-external-orchestration	cli-opencode	1	route	3	yes
-cli-external-orchestration	cli-opencode	Delegate this to a detached OpenCode session so I'm not blocked waiting on it.	cli-external-orchestration	cli-opencode	1	route	2	yes
-cli-external-orchestration	cli-opencode	I need three variations of this explored at once in OpenCode, each isolated, then reported back together.	sk-code	sk-code-skilled	1	route	1	no
-cli-external-orchestration	cli-claude-code	Get a second opinion from Claude Code on whether this refactor is sound.	cli-external-orchestration	cli-claude-code	1	route	3	yes
-cli-external-orchestration	cli-claude-code	Can you hand this off to Claude Code and bring the structured findings back here?	cli-external-orchestration	cli-claude-code	1	route	2	yes
-cli-external-orchestration	cli-claude-code	Dispatch this edit to Claude Code so it applies the change directly.	cli-external-orchestration	cli-claude-code	1	route	3	yes
-cli-external-orchestration	cli-claude-code	I want a completely independent Claude Code pass on this before I trust my own read of it.	cli-external-orchestration	cli-claude-code	1	route	2	yes
-cli-external-orchestration	cli-codex	Have Codex take a pass at reviewing this PR for anything I might have missed.	sk-git		0		1	no
-cli-external-orchestration	cli-codex	Can you delegate a repo-wide analysis to Codex and cross-check its findings against mine?	sk-code	sk-code-review	1	route	1	no
-cli-external-orchestration	cli-codex	Ask Codex to do some quick web research and report back before I decide.	cli-external-orchestration		0	defer	1	no
-cli-external-orchestration	cli-codex	I want a Codex second opinion on this PR before I approve it.	cli-external-orchestration		0	defer	2	no
-cli-external-orchestration	cli-cursor	Spin up Cursor in ask mode so it can look at the code without touching anything.	cli-external-orchestration	cli-cursor	1	route	2	yes
-cli-external-orchestration	cli-cursor	Can you isolate this experiment in its own native git worktree using Cursor's agent?	cli-external-orchestration	cli-cursor	1	route	2	yes
-cli-external-orchestration	cli-cursor	Hand this task off to a cloud worker running Cursor's agent.	cli-external-orchestration	cli-cursor	1	route	1	yes
-cli-external-orchestration	cli-cursor	I want Cursor's agent to just answer questions about this file, not edit it.	cli-external-orchestration	cli-cursor	1	route	3	yes
-cli-external-orchestration	cli-devin	Hand this task off to Devin and have it delegate pieces to its own subagents.			0		0	no
-cli-external-orchestration	cli-devin	Can you get a cross-model validation pass on this from Devin?	system-spec-kit		0		1	no
-cli-external-orchestration	cli-devin	Kick off a cloud handoff so Devin can work on this while I'm away from my machine.			0		0	no
-cli-external-orchestration	cli-devin	I want Devin to spin up its own helpers to split this work up.			0		0	no
-cli-external-orchestration	cli-pi	Delegate this to Pi in guarded mode so it can only touch files inside this folder.			0		0	no
-cli-external-orchestration	cli-pi	Can you have Pi pull in one of its community packages for this task?			0		0	no
-cli-external-orchestration	cli-pi	Run this through Pi's JSON and RPC integration so I can wire it into our own tooling.	cli-external-orchestration		0	defer	3	no
-cli-external-orchestration	cli-pi	I need Pi running headless, callable from a script, not one that needs a terminal session open.			0		0	no
+system-cli-orchestration	cli-opencode	Can you kick off this refactor as a parallel OpenCode session while I keep working here?	system-cli-orchestration	cli-opencode	1	route	3	yes
+system-cli-orchestration	cli-opencode	I want to hand this task to a separate OpenCode run and get the results back with full context.	system-cli-orchestration	cli-opencode	1	route	3	yes
+system-cli-orchestration	cli-opencode	Delegate this to a detached OpenCode session so I'm not blocked waiting on it.	system-cli-orchestration	cli-opencode	1	route	2	yes
+system-cli-orchestration	cli-opencode	I need three variations of this explored at once in OpenCode, each isolated, then reported back together.	sk-code	sk-code-skilled	1	route	1	no
+system-cli-orchestration	cli-claude-code	Get a second opinion from Claude Code on whether this refactor is sound.	system-cli-orchestration	cli-claude-code	1	route	3	yes
+system-cli-orchestration	cli-claude-code	Can you hand this off to Claude Code and bring the structured findings back here?	system-cli-orchestration	cli-claude-code	1	route	2	yes
+system-cli-orchestration	cli-claude-code	Dispatch this edit to Claude Code so it applies the change directly.	system-cli-orchestration	cli-claude-code	1	route	3	yes
+system-cli-orchestration	cli-claude-code	I want a completely independent Claude Code pass on this before I trust my own read of it.	system-cli-orchestration	cli-claude-code	1	route	2	yes
+system-cli-orchestration	cli-codex	Have Codex take a pass at reviewing this PR for anything I might have missed.	sk-git		0		1	no
+system-cli-orchestration	cli-codex	Can you delegate a repo-wide analysis to Codex and cross-check its findings against mine?	sk-code	sk-code-review	1	route	1	no
+system-cli-orchestration	cli-codex	Ask Codex to do some quick web research and report back before I decide.	system-cli-orchestration		0	defer	1	no
+system-cli-orchestration	cli-codex	I want a Codex second opinion on this PR before I approve it.	system-cli-orchestration		0	defer	2	no
+system-cli-orchestration	cli-cursor	Spin up Cursor in ask mode so it can look at the code without touching anything.	system-cli-orchestration	cli-cursor	1	route	2	yes
+system-cli-orchestration	cli-cursor	Can you isolate this experiment in its own native git worktree using Cursor's agent?	system-cli-orchestration	cli-cursor	1	route	2	yes
+system-cli-orchestration	cli-cursor	Hand this task off to a cloud worker running Cursor's agent.	system-cli-orchestration	cli-cursor	1	route	1	yes
+system-cli-orchestration	cli-cursor	I want Cursor's agent to just answer questions about this file, not edit it.	system-cli-orchestration	cli-cursor	1	route	3	yes
+system-cli-orchestration	cli-devin	Hand this task off to Devin and have it delegate pieces to its own subagents.			0		0	no
+system-cli-orchestration	cli-devin	Can you get a cross-model validation pass on this from Devin?	system-spec-kit		0		1	no
+system-cli-orchestration	cli-devin	Kick off a cloud handoff so Devin can work on this while I'm away from my machine.			0		0	no
+system-cli-orchestration	cli-devin	I want Devin to spin up its own helpers to split this work up.			0		0	no
+system-cli-orchestration	cli-pi	Delegate this to Pi in guarded mode so it can only touch files inside this folder.			0		0	no
+system-cli-orchestration	cli-pi	Can you have Pi pull in one of its community packages for this task?			0		0	no
+system-cli-orchestration	cli-pi	Run this through Pi's JSON and RPC integration so I can wire it into our own tooling.	system-cli-orchestration		0	defer	3	no
+system-cli-orchestration	cli-pi	I need Pi running headless, callable from a script, not one that needs a terminal session open.			0		0	no
 system-deep-loop	research	I don't actually know which of these three caching strategies is right. Can you dig into this over several passes until you're confident?			0		0	no
 system-deep-loop	research	Investigate why our onboarding conversion dropped last month, and keep digging until you hit diminishing returns.			0		0	no
 system-deep-loop	research	Run an open-ended investigation into whether we should migrate off this library, checking in each pass with what's new.	sk-design		0		2	no
@@ -172,7 +172,7 @@ system-deep-loop	agent-improvement	I changed the reviewer persona's instructions
 system-deep-loop	agent-improvement	Evaluate whether this candidate configuration is actually an improvement before I make it the default.			0		0	no
 system-deep-loop	agent-improvement	We tweaked the debugging persona's prompt last week and I have no idea if it's actually working better or just different.	sk-prompt		0		1	no
 system-deep-loop	model-benchmark	Can you have three different models take a crack at the same task and tell me which one came out ahead?			0		0	no
-system-deep-loop	model-benchmark	I want a deterministic run across a few models to see which one handles this task best.	cli-external-orchestration		0	defer	1	no
+system-deep-loop	model-benchmark	I want a deterministic run across a few models to see which one handles this task best.	system-cli-orchestration		0	defer	1	no
 system-deep-loop	model-benchmark	Run a graded comparison of these two prompt structures against a fixed set of test cases.	sk-prompt		0		3	no
 system-deep-loop	model-benchmark	We're choosing between two model providers for this workload and need real numbers, not vibes.			0		0	no
 system-deep-loop	skill-benchmark	How well does this package actually get discovered and routed to in real-world use? Can you measure it?			0		0	no

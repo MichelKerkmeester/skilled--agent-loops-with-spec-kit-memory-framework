@@ -12,8 +12,6 @@
 -- advisor processes before
   pid=18680 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/barter/ai-speckit/coder/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=18683 ppid=18680 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/barter/ai-speckit/coder/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
-  pid=30503 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/069-cli-jev-workflow-integration/.skilled/bin/system-skill-advisor-launcher.cjs
-  pid=30504 ppid=30503 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/069-cli-jev-workflow-integration/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
   pid=34667 ppid=34659 pass.
   pid=97186 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=97187 ppid=97186 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
@@ -25,8 +23,6 @@ block exit=0 sandbox=/tmp/cp003.aBn765, ended 16:23:37Z
 -- advisor processes right after the block
   pid=18680 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/barter/ai-speckit/coder/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=18683 ppid=18680 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/barter/ai-speckit/coder/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
-  pid=30503 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/069-cli-jev-workflow-integration/.skilled/bin/system-skill-advisor-launcher.cjs
-  pid=30504 ppid=30503 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/069-cli-jev-workflow-integration/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
   pid=34667 ppid=34659 pass.
   pid=35518 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=35583 ppid=35518 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
@@ -37,8 +33,6 @@ RESULT committed: /tmp/cp003.aBn765 reappeared about 30s after the block ended
 -- advisor processes after the watch
   pid=18680 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/barter/ai-speckit/coder/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=18683 ppid=18680 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/barter/ai-speckit/coder/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
-  pid=30503 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/069-cli-jev-workflow-integration/.skilled/bin/system-skill-advisor-launcher.cjs
-  pid=30504 ppid=30503 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/069-cli-jev-workflow-integration/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
   pid=34667 ppid=34659 pass.
   pid=97186 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=97187 ppid=97186 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
@@ -61,8 +55,6 @@ removed the recreated /tmp/cp003.aBn765
 -- advisor processes before
   pid=18680 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/barter/ai-speckit/coder/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=18683 ppid=18680 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/barter/ai-speckit/coder/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
-  pid=30503 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/069-cli-jev-workflow-integration/.skilled/bin/system-skill-advisor-launcher.cjs
-  pid=30504 ppid=30503 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/069-cli-jev-workflow-integration/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
   pid=34667 ppid=34659 pass.
   pid=97186 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=97187 ppid=97186 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
@@ -74,8 +66,6 @@ block exit=0 sandbox=/tmp/cp003.0FLMxd, ended 16:27:24Z
 -- advisor processes right after the block
   pid=18680 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/barter/ai-speckit/coder/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=18683 ppid=18680 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/barter/ai-speckit/coder/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
-  pid=30503 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/069-cli-jev-workflow-integration/.skilled/bin/system-skill-advisor-launcher.cjs
-  pid=30504 ppid=30503 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/069-cli-jev-workflow-integration/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
   pid=34667 ppid=34659 pass.
   pid=97186 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=97187 ppid=97186 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
@@ -83,8 +73,6 @@ RESULT new: /tmp/cp003.0FLMxd did not reappear within 200s
 -- advisor processes after the watch
   pid=18680 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/barter/ai-speckit/coder/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=18683 ppid=18680 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/barter/ai-speckit/coder/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
-  pid=30503 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/069-cli-jev-workflow-integration/.skilled/bin/system-skill-advisor-launcher.cjs
-  pid=30504 ppid=30503 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/069-cli-jev-workflow-integration/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
   pid=97186 ppid=1 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=97187 ppid=97186 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
 

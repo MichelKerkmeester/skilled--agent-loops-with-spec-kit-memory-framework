@@ -20,13 +20,13 @@ FAIL README.md: references=276 unresolved=16 examples=0
   line 108: inline 'runtime/dist/runtime/skill-advisor-cli.js': path does not exist
 FAIL .skilled/bin/README.md: references=123 unresolved=3 examples=0
   line 97: inline 'references/providers-and-models.md': path does not exist
-FAIL .skilled/skills/cli-external-orchestration/README.md: references=55 unresolved=1 examples=0
+FAIL .skilled/skills/system-cli-orchestration/README.md: references=55 unresolved=1 examples=0
   line 160: inline 'generate-context.js': path does not exist
   line 239: inline 'file.txt': path does not exist
-FAIL .skilled/skills/cli-external-orchestration/cli-codex/README.md: references=57 unresolved=2 examples=0
+FAIL .skilled/skills/system-cli-orchestration/cli-codex/README.md: references=57 unresolved=2 examples=0
   line 114: inline 'storage/': path does not exist
-FAIL .skilled/skills/cli-external-orchestration/cli-opencode/README.md: references=103 unresolved=1 examples=0
-PASS .skilled/skills/cli-external-orchestration/cli-pi/README.md: references=42 unresolved=0 examples=0
+FAIL .skilled/skills/system-cli-orchestration/cli-opencode/README.md: references=103 unresolved=1 examples=0
+PASS .skilled/skills/system-cli-orchestration/cli-pi/README.md: references=42 unresolved=0 examples=0
   line 163: inline '.sk-code/quality.json': path does not exist
 FAIL .skilled/skills/sk-code/README.md: references=117 unresolved=1 examples=0
 PASS .skilled/skills/sk-code/sk-code-skilled/README.md: references=34 unresolved=0 examples=0

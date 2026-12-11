@@ -48,10 +48,10 @@ Command examples and pointers that told a reader to use the legacy path. Straigh
 | F010 | `README.md:1303` (repo root) | link href `.opencode/specs/system-speckit/026-.../implementation-summary.md` | link href `specs/system-speckit/026-.../implementation-summary.md` |
 | F011 | `deep-alignment/assets/conformance-benchmark/README.md:34,66` | `--spec-folder .opencode/specs/system-deep-loop/035-command-surface-benchmark/...` | `--spec-folder specs/system-deep-loop/035-command-surface-benchmark/...` |
 | F011 | `sk-design/styles/scripts/README.md:112` | `` `.opencode/specs/sk-design/010-sk-design-styles-from-refero/` `` | `` `specs/sk-design/010-sk-design-styles-from-refero/` `` |
-| F011 | `mcp-server/hooks/cursor/README.md:71` | link + href both `.opencode/specs/cli-external-orchestration/030-.../decision-record.md` | both canonicalized to `specs/cli-external-orchestration/030-.../decision-record.md` |
-| F011 | `mcp-server/hooks/devin/README.md:62-63` | 2 links + hrefs, `.opencode/specs/cli-external-orchestration/029-.../hook-testing-results.md` + `.../decision-record.md` | both canonicalized |
+| F011 | `mcp-server/hooks/cursor/README.md:71` | link + href both `.opencode/specs/system-cli-orchestration/030-.../decision-record.md` | both canonicalized to `specs/system-cli-orchestration/030-.../decision-record.md` |
+| F011 | `mcp-server/hooks/devin/README.md:62-63` | 2 links + hrefs, `.opencode/specs/system-cli-orchestration/029-.../hook-testing-results.md` + `.../decision-record.md` | both canonicalized |
 | F011 | `mcp-server/database/migrations/README.md:139` | "umbrella under `.opencode/specs/system-speckit/026-...`" | "umbrella under `specs/system-speckit/026-...`" |
-| — (discovery) | `.devin/hooks/README.md:52` | link href `../../.opencode/specs/cli-external-orchestration/029-cli-devin-revival/hook-testing-results.md` | link href `../../specs/cli-external-orchestration/...` — found in a follow-up census re-run, same class as F010/F011, not in the review's original 20 |
+| — (discovery) | `.devin/hooks/README.md:52` | link href `../../.opencode/specs/system-cli-orchestration/029-cli-devin-revival/hook-testing-results.md` | link href `../../specs/system-cli-orchestration/...` — found in a follow-up census re-run, same class as F010/F011, not in the review's original 20 |
 | F012 | `commands/create/README.txt:160` | `/create:changelog .opencode/specs/01--system-spec-kit/042-memory-upgrade :auto` | `/create:changelog specs/01--system-spec-kit/042-memory-upgrade :auto` |
 | F012 | `commands/memory/README.txt:323` | "Check canonical spec docs under `.opencode/specs/`..." | "...under `specs/`..." |
 

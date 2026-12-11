@@ -55,12 +55,12 @@
       ".github/workflows/opencode-plugin-tests.yml",
       ".skilled/skills/sk-code/sk-code-ci/references/ci-workflow-standards.md",
       ".skilled/skills/system-spec-kit/runtime/cli/tests/test-dist-freshness.sh",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
       ".skilled/skills/sk-git/SKILL.md",
       ".skilled/skills/sk-code/ROUTER.md",
       ".skilled/skills/sk-code/hub-router.json",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs",
-      ".skilled/commands/doctor/_routes.yaml"
+      ".skilled/commands/doctor/_routes.yaml",
+      ".skilled/skills/sk-doc/shared/scripts/validate_document.py"
     ],
     "entities": [
       {
@@ -144,7 +144,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
         "source": "derived"
       },
       {
@@ -160,15 +160,15 @@
         "source": "derived"
       },
       {
-        "name": "derive-command-bridges.cjs",
-        "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs",
-        "source": "derived"
-      },
-      {
         "name": "_routes.yaml",
         "kind": "config",
         "path": ".skilled/commands/doctor/_routes.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "validate_document.py",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/shared/scripts/validate_document.py",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Nine phases changed hundreds of files across code, skills, playbooks, READMEs, workflows, commands and agents, and nobody had checked the whole set against the contracts that govern each file type",
     "created_at": "2026-10-26T19:15:18Z",
-    "last_save_at": "2026-11-10T06:05:57.485Z",
+    "last_save_at": "2026-12-11T15:08:52.595Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,13 +222,13 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b95cf2f75fb16f841f505bcb7b71d076a09fcd8df929d1c2d272c97e7a3e262e",
+    "source_fingerprint": "sha256:445e85ab2f760f61ae819380a04351148eb7a4417b95e016e4e4e50b94b0eb2b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "751406c4f45035b398f7bec49144352411d10c3d06387711813f7d28e4480bcd",
-      "plan.md": "579cabf641facd03c35a9cedb41e76be69e82d3ea91557805a7f38fc409b54d4",
-      "tasks.md": "2014e570d22e7bcabd924a76233761ac64fa780c46a45dce29e1e52c164c3a2e",
-      "decision-record.md": "b1c2eca61d65c1c18c509ad45ad153d5946093cea0cd61e504463020eea8e7da",
+      "spec.md": "5f571a55327862b5a2a9899e86131b8c7d495f15f5317702cfa862956d02fda4",
+      "plan.md": "6631a0d85137bcd4e77867d9ab4080f7b64344ab76f2b0fe391a8e9e916d4131",
+      "tasks.md": "63011552ced48d10d7d60b54175939e875468ed9ddf7d03cfe88b442e66faa17",
+      "decision-record.md": "4b0f27c0b10517134c62bcda1d07d27206d2c1f4e536fea5bc7a41c36380d192",
       "implementation-summary.md": "fd387f13962fdda13c4a52dd858201ebf3e957e33163462e6c133f307eeb8e66"
     },
     "last_active_at": null

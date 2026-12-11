@@ -57,7 +57,7 @@
       "scratch/review/T009.err",
       "scratch/status-start.txt",
       "scratch/suite-end.txt",
-      ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
       "scratch/briefs/T009.txt",
       "scratch/suite-start.txt"
     ],
@@ -167,7 +167,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
         "source": "derived"
       },
       {
@@ -209,7 +209,7 @@
     ],
     "causal_summary": "Step 2 of `.skilled/skills/system-spec-kit/references/workflows/spec-folder-write-recipe.md` moves the scaffold into the selected track",
     "created_at": "2026-10-23T11:48:59Z",
-    "last_save_at": "2026-11-10T05:48:45.542Z",
+    "last_save_at": "2026-12-11T15:09:27.041Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,12 +220,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5c3097521b85c3c27f314714180b923454e34ff251a4cca92a69aba95a9c2a90",
+    "source_fingerprint": "sha256:915dacf249eeaecf041410d78a046bac1054590ea55e975cd7da33fe7eb57a0e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "60c94fa200d81a76b2ab4beae491b7bac86a0fec22338ad45ef8e12dc4c191cf",
-      "plan.md": "cda2fbb2095675a37ca57268c172d65730ce3352c1048912a853fc7f386afd20",
-      "tasks.md": "82bc915475eebb5e62cde14db9b435e0b4e6a062d845eabcf9dbb34e38c6436f",
+      "plan.md": "951028f4fe1ebddf8bafbdc01e394f6eee46ebe7e8074186c3740a577c0736cd",
+      "tasks.md": "8461f50c8e5a5f97c0dd697b4f65d02807465bdb4ff94d3c5fc39ce0c0b74a9a",
       "implementation-summary.md": "230ca2f57dd910d27c199d774caf6b1fd4cfd31f49beacea2a41d4297eeeae2f"
     },
     "last_active_at": null

@@ -8,8 +8,7 @@ All 33 gates exit 0.
 
 | Gate | Exit |
 |------|------|
-| psc-cli-classifier | 0 |
-| psc-cli-external-orchestration | 0 |
+| psc-system-cli-orchestration | 0 |
 | psc-mcp-tooling | 0 |
 | psc-sk-code | 0 |
 | psc-sk-design | 0 |
@@ -18,8 +17,7 @@ All 33 gates exit 0.
 | route-guard | 0 |
 | route-sync-check | 0 |
 | verify-router-sync | 0 |
-| pkg-cli-classifier | 0 |
-| pkg-cli-external-orchestration | 0 |
+| pkg-system-cli-orchestration | 0 |
 | pkg-cli-orca | 0 |
 | pkg-mcp-code-mode | 0 |
 | pkg-mcp-tooling | 0 |
@@ -45,7 +43,7 @@ All 33 gates exit 0.
 Key numbers:
 - Routing accuracy (`capture-scorer-eval-baseline.mjs`): full 155/195 (0.7949), holdout 49/66 (0.7424), ambiguity 19/24 (0.7917), unknown_count 13.
 - `compiled-route-guard.cjs --json`: 7 of 7 hubs `fresh`, failures 0.
-- Router reach: wrong-hub 0, outranked 0, no-reach 0, allowed 3, across 7 hubs (declared: cli-classifier 27, cli-external-orchestration 58, mcp-tooling 75, sk-code 70, sk-design 76, sk-doc 184, system-deep-loop 20).
+- Router reach: wrong-hub 0, outranked 0, no-reach 0, allowed 3, across 7 hubs (declared: system-cli-orchestration 58, mcp-tooling 75, sk-code 70, sk-design 76, sk-doc 184, system-deep-loop 20).
 - router-tests: pass 40, fail 0.
 - parent-skill-check: every hub `all hard invariants passed, 0 warnings`.
 
@@ -62,8 +60,7 @@ Method: stage one is `hub-router.json` `routerSignals[mode].classes` → `vocabu
 
 | Hub | Stage-one terms with no stage-two intent | Registry aliases outside the vocabulary | `Keyword triggers:` terms outside the packet's vocabulary |
 |-----|----|----|----|
-| cli-classifier | 13 | 0 | 0 |
-| cli-external-orchestration | 36 | 0 | 0 |
+| system-cli-orchestration | 36 | 0 | 0 |
 | mcp-tooling | 62 | 0 | 0 |
 | sk-code | 90 | 0 | 10 |
 | sk-design | 44 | 0 | 15 |

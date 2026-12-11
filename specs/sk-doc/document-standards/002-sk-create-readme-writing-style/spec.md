@@ -56,7 +56,7 @@ Update `sk-create-readme` guidance and its fillable template so new and revised 
 - Rewriting existing READMEs - the additions are opt-in or advisory, existing valid READMEs stay valid.
 - `readme-code-template.md` - code-folder READMEs already live on the technical register.
 - Scanner changes - the rules are guidance-level, `hvr_scan.py` and the audit scripts need no edits.
-- The in-flight cli-jev/orca migration work - owned by a parallel session.
+- The in-flight cli-orca migration work - owned by a parallel session.
 
 ### Files to Change
 
@@ -160,7 +160,7 @@ Update `sk-create-readme` guidance and its fillable template so new and revised 
 ### Failure Scenarios
 - External service failure: not applicable, local file edits only.
 - Network timeout: not applicable.
-- Concurrent access: the parallel cli-jev session touches no file in scope.
+- Concurrent access: the parallel cli-orca session touches no file in scope.
 
 ### State Transitions
 - Partial completion: each file edit is independent, a partial set still validates.

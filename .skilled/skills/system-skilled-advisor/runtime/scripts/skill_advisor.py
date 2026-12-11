@@ -2283,7 +2283,7 @@ PHRASE_INTENT_BOOSTERS = {
     "detect project stack automatically": [("sk-code", 1.6)],
     "opencode review": [("sk-code", 0.4)],
     "claude code review": [("sk-code", 0.4)],
-    "openscale api key": [("cli-external-orchestration", 2.5)],
+    "openscale api key": [("system-cli-orchestration", 2.5)],
     # --- Copilot CLI cross-AI orchestration ---
     # --- Prompt Improver: prompt engineering and enhancement ---
     "improve my prompt": [("sk-prompt", 2.5)],
@@ -4394,13 +4394,13 @@ def _cli_metadata_phrases(meta: Dict[str, Any]) -> List[str]:
 
 
 def _load_cli_hub_executors() -> List[Dict[str, Any]]:
-    """Read cli-external-orchestration's mode-registry.json workflow-mode packets as the
+    """Read system-cli-orchestration's mode-registry.json workflow-mode packets as the
     executor-delegation source of truth (mirror of the TS loadCliHubExecutors).
 
     A missing or malformed registry degrades to zero hub executors, never a
     hard failure: an unreadable registry must not take the whole scorer down.
     """
-    registry_path = os.path.join(SKILLS_DIR, "cli-external-orchestration", "mode-registry.json")
+    registry_path = os.path.join(SKILLS_DIR, "system-cli-orchestration", "mode-registry.json")
     executors: List[Dict[str, Any]] = []
     if not os.path.exists(registry_path):
         return executors
@@ -4425,13 +4425,13 @@ def _load_cli_hub_executors() -> List[Dict[str, Any]]:
 def _build_executor_alias_table() -> Dict[str, Any]:
     """Build the executor alias tables from metadata (mirror of the TS builder).
 
-    Executors are enumerated from cli-external-orchestration's mode-registry.json
+    Executors are enumerated from system-cli-orchestration's mode-registry.json
     workflow-mode packets (keyed by packetSkillName), NOT a top-level
     family === "cli" graph-metadata scan: after the cli-opencode /
-    cli-claude-code fold-in, cli-external-orchestration is the only top-level family="cli"
+    cli-claude-code fold-in, system-cli-orchestration is the only top-level family="cli"
     skill left, so scanning graph-metadata directly would select the HUB
     instead of the two leaf executors — mapping every alias to the
-    non-executor id "cli-external-orchestration" and deriving the orchestrator noun
+    non-executor id "system-cli-orchestration" and deriving the orchestrator noun
     "external" from the hub id. Sourcing from the registry's per-mode
     aliases[] instead avoids both failure modes; no noun is ever derived from
     the hub id itself, only from each mode's packetSkillName.
@@ -4584,7 +4584,7 @@ def _executor_lift_id(executor_id: str) -> str:
     instead; the mode still reaches the caller, through the compiled target.
     """
     if executor_id in _build_executor_alias_table()["active_executor_ids"]:
-        return "cli-external-orchestration"
+        return "system-cli-orchestration"
     return executor_id
 
 
@@ -4817,9 +4817,9 @@ def _apply_executor_delegation_disambiguation(
         table = _build_executor_alias_table()
         suppressed_ids = set(table["active_executor_ids"])
         suppressed_ids.add("sk-code")
-        # The cli-external-orchestration hub identity itself must never survive an abstain
+        # The system-cli-orchestration hub identity itself must never survive an abstain
         # suppression pass, same invariant as the route path never routing to it.
-        suppressed_ids.add("cli-external-orchestration")
+        suppressed_ids.add("system-cli-orchestration")
         for rec in recommendations:
             if rec.get("skill") in suppressed_ids:
                 rec["confidence"] = min(float(rec.get("confidence", 0.0)), 0.5)
@@ -5103,7 +5103,12 @@ def _apply_iteration_loop_tiebreaker(
     has_command = any(
         r.get("skill") in ITERATION_LOOP_COMMAND_BRIDGES for r in recommendations
     )
-    cli_recs = [r for r in recommendations if r.get("skill", "").startswith("cli-")]
+    # The CLI hub's id does not carry the cli- prefix, so it is named here;
+    # it is the only top-level CLI skill the advisor ever recommends.
+    cli_recs = [
+        r for r in recommendations
+        if r.get("skill", "").startswith("cli-") or r.get("skill") == "system-cli-orchestration"
+    ]
     if not has_command or not cli_recs:
         return
 

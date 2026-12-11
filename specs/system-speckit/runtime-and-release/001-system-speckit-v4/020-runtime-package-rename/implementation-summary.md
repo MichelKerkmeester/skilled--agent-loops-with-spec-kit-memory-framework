@@ -174,7 +174,7 @@ Verification ran from the repository root against the new paths only.
 | 19 registered hook adapters, one empty payload each | PASS - every exit 0, zero missing-module errors |
 | `sweep-memory-residue.mjs --json` | PASS - `counts.live` 0 |
 | doctor route-validate, command references, skill-root audit, derived freshness | PASS - exit 0 each |
-| `compiled-route-guard.cjs` | PASS - exit 0 after re-minting `cli-external-orchestration` |
+| `compiled-route-guard.cjs` | PASS - exit 0 after re-minting `system-cli-orchestration` |
 | scripts lanes: trigger-index, parity-check, workflow-invariance, daemon-detect, retrofit-convention-pipeline | PASS - 111 tests, exit 0 each |
 | `cd runtime && npm test` | INCONCLUSIVE - the runner terminated itself at its own 600000ms bound; no failure appeared before it did |
 | `cd runtime && npx vitest run tests` | INCONCLUSIVE - stopped past the 20-minute cap at 98 files, 669 passing and 24 failing; every failure attributed below |

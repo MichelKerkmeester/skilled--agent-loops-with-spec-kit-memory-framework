@@ -2,7 +2,7 @@ RETURN: BLOCKED | escalation=LOW_CONFIDENCE | confidence=MEDIUM
 
 ## Diff check
 
-The three target lines match the claims: [hook-install/README.md:41](/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/hooks/hook-install/README.md:41), [hook-install/README.md:122](/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/hooks/hook-install/README.md:122) and [codex-hook-parity.md:96](/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md:96).
+The three target lines match the claims: [hook-install/README.md:41](/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/hooks/hook-install/README.md:41), [hook-install/README.md:122](/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/hooks/hook-install/README.md:122) and [codex-hook-parity.md:96](/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md:96).
 
 The diff against `44dcdc2f82` includes other edits too: 16 additions and 17 deletions in the README, and 16 additions and 15 deletions in the parity playbook. Without a snapshot from the earlier review, I can’t determine whether those edits predate it. So I can’t certify that only the three claimed fixes changed since that run.
 

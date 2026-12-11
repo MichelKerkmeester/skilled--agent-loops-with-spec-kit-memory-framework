@@ -43,7 +43,7 @@
     "key_files": [
       "spec.md",
       ".opencode/skills/README.txt",
-      ".opencode/skills/cli-external-orchestration/cli-devin/SKILL.md",
+      ".opencode/skills/system-cli-orchestration/cli-devin/SKILL.md",
       ".opencode/skills/sk-doc/sk-create-skill/references/shared/skill-root-metadata-contract.md"
     ],
     "entities": [
@@ -62,7 +62,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-devin/SKILL.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-devin/SKILL.md",
         "source": "derived"
       },
       {
@@ -110,16 +110,16 @@
     ],
     "causal_summary": "The `sk-design` parent hub currently routes exactly two workflow modes through `mode-registry.json`: `sk-design-interface` (invents new visual direction — palette, type, layout, motion, anti-slop critique; the design taste authority) and `sk-design-md-generator` (extracts a live website's real CSS into a v3 Style Reference `DESIGN.md`; the extraction fidelity engine)",
     "created_at": "2026-08-19T04:18:51.559Z",
-    "last_save_at": "2026-10-07T18:12:06.411Z",
+    "last_save_at": "2026-12-11T15:08:53.030Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md"
     ],
-    "source_fingerprint": "sha256:696fe45c54b9b2631d46ee3daf05a264fd1d9f36b0c9d6f7f9ea2d81d31710fa",
+    "source_fingerprint": "sha256:90bdae7d0a7a0ccd9de9e4bfa03b45b5eafd769c4d19c0aaa6032ae9c9e6b314",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9884a9d23d9fd5153919acc98de1baaf3a76a62c2d44245a477ac2155a3b2633"
+      "spec.md": "3970532e7dd4f04a0c2ebc108e749c131896d50a97e3f6097de8a7f3f997fe9a"
     },
     "last_active_child_id": "sk-design/016-deprecate-sk-design-interface/006-reference-cleanup-and-reconcile",
     "last_active_at": "2026-08-19T07:14:54.600Z"

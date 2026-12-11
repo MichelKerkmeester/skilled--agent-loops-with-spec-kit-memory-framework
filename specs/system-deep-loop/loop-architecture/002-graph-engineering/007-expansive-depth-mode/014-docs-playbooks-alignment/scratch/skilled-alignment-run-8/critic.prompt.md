@@ -528,7 +528,7 @@ PROBES
    "actual": "system-deep-loop",
    "actualMode": "research",
    "confidence": 0.9204,
-   "runnerUp": "cli-external-orchestration"
+   "runnerUp": "system-cli-orchestration"
   },
   {
    "id": "P02",
@@ -570,7 +570,7 @@ PROBES
    "actual": "sk-doc",
    "actualMode": null,
    "confidence": 0.82,
-   "runnerUp": "cli-external-orchestration"
+   "runnerUp": "system-cli-orchestration"
   },
   {
    "id": "P05",
@@ -640,7 +640,7 @@ PROBES
    "actual": "system-deep-loop",
    "actualMode": "research",
    "confidence": 0.8736,
-   "runnerUp": "cli-external-orchestration"
+   "runnerUp": "system-cli-orchestration"
   },
   {
    "id": "P10",
@@ -664,8 +664,8 @@ PROBES
    "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"extend this completed run by five iterations\"}' --format json",
    "exit": 0,
    "status": "fail",
-   "reason": "top-1 was cli-external-orchestration",
-   "actual": "cli-external-orchestration",
+   "reason": "top-1 was system-cli-orchestration",
+   "actual": "system-cli-orchestration",
    "actualMode": null,
    "confidence": 0.82,
    "runnerUp": "mcp-tooling"
@@ -1193,11 +1193,11 @@ LANE D FINDINGS
   "fix_class": "judgment",
   "file": ".skilled/skills/system-deep-loop/hub-router.json",
   "line": 33,
-  "issue": "The hub's routing vocabulary names none of the new features. `hub-router.json`'s `research-aliases` and `review-aliases`, `graph-metadata.json`'s `intent_signals` (line 42) and `description.json`'s `keywords` (line 6) contain no `expansive`, `depth mode`, `frontier`, `extend` or `completed-run` phrase, so stage one cannot select the hub from a request that names the feature without also naming deep research or deep review. Reproduced with the same advisor call: 'turn on expansive depth mode for this investigation' returns no recommendation, 'use the expansive depth sub-mode on this audit' top-1s sk-code, 'extend this completed run by five iterations' top-1s cli-external-orchestration, 'reopen the finished loop for three more passes' returns none, and 'run the research pass with a follow-up question frontier' top-1s sk-doc. Requests that also name the mode route correctly (this lane's probes), so the failure is the feature vocabulary alone. Add the new feature phrases to the hub's routing vocabulary and regenerate the derived fields; the exact phrase set is a design choice, and this is the D1/D4 handoff already open in the phase goal.",
+  "issue": "The hub's routing vocabulary names none of the new features. `hub-router.json`'s `research-aliases` and `review-aliases`, `graph-metadata.json`'s `intent_signals` (line 42) and `description.json`'s `keywords` (line 6) contain no `expansive`, `depth mode`, `frontier`, `extend` or `completed-run` phrase, so stage one cannot select the hub from a request that names the feature without also naming deep research or deep review. Reproduced with the same advisor call: 'turn on expansive depth mode for this investigation' returns no recommendation, 'use the expansive depth sub-mode on this audit' top-1s sk-code, 'extend this completed run by five iterations' top-1s system-cli-orchestration, 'reopen the finished loop for three more passes' returns none, and 'run the research pass with a follow-up question frontier' top-1s sk-doc. Requests that also name the mode route correctly (this lane's probes), so the failure is the feature vocabulary alone. Add the new feature phrases to the hub's routing vocabulary and regenerate the derived fields; the exact phrase set is a design choice, and this is the D1/D4 handoff already open in the phase goal.",
   "evidence": {
    "cmd": "for p in \"turn on expansive depth mode for this investigation\" \"use the expansive depth sub-mode on this audit\" \"extend this completed run by five iterations\" \"reopen the finished loop for three more passes\" \"run the research pass with a follow-up question frontier\"; do printf '%s -> ' \"$p\"; node .skilled/bin/skill-advisor.cjs advisor_recommend --json \"{\\\"prompt\\\":\\\"$p\\\"}\" --format json --timeout-ms 8000 2>/dev/null | node -pe 'const j=JSON.parse(require(\"fs\").readFileSync(0,\"utf8\"));const t=(j.data.recommendations||[])[0];t?`${t.skillId} score=${t.score}`:\"NO_RECOMMENDATION\"'; done",
    "exit": 0,
-   "out": "turn on expansive depth mode for this investigation -> NO_RECOMMENDATION\nuse the expansive depth sub-mode on this audit -> sk-code score=0.460329\nextend this completed run by five iterations -> cli-external-orchestration score=0.106349\nreopen the finished loop for three more passes -> NO_RECOMMENDATION\nrun the research pass with a follow-up question frontier -> sk-doc score=0.150528"
+   "out": "turn on expansive depth mode for this investigation -> NO_RECOMMENDATION\nuse the expansive depth sub-mode on this audit -> sk-code score=0.460329\nextend this completed run by five iterations -> system-cli-orchestration score=0.106349\nreopen the finished loop for three more passes -> NO_RECOMMENDATION\nrun the research pass with a follow-up question frontier -> sk-doc score=0.150528"
   }
  },
  {

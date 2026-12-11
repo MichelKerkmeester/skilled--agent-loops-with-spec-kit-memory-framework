@@ -1515,8 +1515,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1524,7 +1524,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1547,8 +1547,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1556,7 +1556,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1579,8 +1579,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1588,7 +1588,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1611,8 +1611,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1620,7 +1620,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1643,8 +1643,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1652,7 +1652,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1661,7 +1661,7 @@
     },
     {
       "id": "finding-5-14-cross-skill-benchmark-reports-embed-the-mode-in-recorded-executor-transcripts-e-",
-      "text": "**Cross-skill benchmark reports embed the mode in recorded executor transcripts** — e.g. `sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29` and peers in mcp-tooling, cli-external-orchestration, sk-prompt. Disposition: KEEP-AS-HISTORY (generated benchmark evidence). [SOURCE: .skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29]",
+      "text": "**Cross-skill benchmark reports embed the mode in recorded executor transcripts** — e.g. `sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29` and peers in mcp-tooling, system-cli-orchestration, sk-prompt. Disposition: KEEP-AS-HISTORY (generated benchmark evidence). [SOURCE: .skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29]",
       "addedAtIteration": 5,
       "sources": [
         ".skilled/agents/deep-improvement.md:2-3,23,58,245,248",
@@ -1675,8 +1675,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1684,7 +1684,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1707,8 +1707,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1716,7 +1716,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1739,8 +1739,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1748,7 +1748,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1771,8 +1771,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1780,7 +1780,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1803,8 +1803,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1812,7 +1812,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1835,8 +1835,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1844,7 +1844,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1867,8 +1867,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1876,7 +1876,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1899,8 +1899,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1908,7 +1908,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1917,7 +1917,7 @@
     },
     {
       "id": "finding-5-7-cli-opencode-documents-the-command-owned-agent-four-times-skill-md-lines-30-and-",
-      "text": "**cli-opencode documents the command-owned agent four times** — `SKILL.md` lines 30 and 197 (command-owned loop executors including `deep-improvement` via `/deep:agent-improvement`), `references/agent-delegation.md` lines 80, 134, 231 (never direct `--agent`, command-only), `assets/prompt-templates.md` line 188, `references/cli-reference.md` line 294. Disposition: EDIT (shared docs). [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:231]",
+      "text": "**cli-opencode documents the command-owned agent four times** — `SKILL.md` lines 30 and 197 (command-owned loop executors including `deep-improvement` via `/deep:agent-improvement`), `references/agent-delegation.md` lines 80, 134, 231 (never direct `--agent`, command-only), `assets/prompt-templates.md` line 188, `references/cli-reference.md` line 294. Disposition: EDIT (shared docs). [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:231]",
       "addedAtIteration": 5,
       "sources": [
         ".skilled/agents/deep-improvement.md:2-3,23,58,245,248",
@@ -1931,8 +1931,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1940,7 +1940,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1949,7 +1949,7 @@
     },
     {
       "id": "finding-5-8-cli-claude-code-documents-the-same-four-surfaces-readme-md-57-references-agent-d",
-      "text": "**cli-claude-code documents the same four surfaces** — `README.md:57`, `references/agent-delegation.md:102,132` (command-owned, never dispatch directly), `references/claude-tools.md:247` (command-owned agent class). Disposition: EDIT. [SOURCE: .skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57]",
+      "text": "**cli-claude-code documents the same four surfaces** — `README.md:57`, `references/agent-delegation.md:102,132` (command-owned, never dispatch directly), `references/claude-tools.md:247` (command-owned agent class). Disposition: EDIT. [SOURCE: .skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57]",
       "addedAtIteration": 5,
       "sources": [
         ".skilled/agents/deep-improvement.md:2-3,23,58,245,248",
@@ -1963,8 +1963,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -1972,7 +1972,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -1995,8 +1995,8 @@
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32,188-192",
         ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:63-95,180",
         ".skilled/commands/README.txt:98,180,245,346",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:30,197; references/agent-delegation.md:80,134,231; assets/prompt-templates.md:188; references/cli-reference.md:294",
+        ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md:57; references/agent-delegation.md:102,132; references/claude-tools.md:247",
         ".skilled/skills/system-deep-loop/deep-ai-council/README.md:134",
         ".skilled/skills/system-deep-loop/shared/behavior-benchmark/README.md:12; framework.md:22,334",
         ".skilled/skills/system-deep-loop/shared/rollout/command-injection-rollout.json:6",
@@ -2004,7 +2004,7 @@
         ".skilled/commands/deep/assets/deep-model-benchmark-auto.yaml:99-107,196-216; deep-model-benchmark-confirm.yaml:101,104-112,151-152,182-184,206-238,250-272; deep-model-benchmark-presentation.txt:200,225,398,430",
         ".skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29",
         ".skilled/changelog/skilled/v3+/v3.5.0.0.md:37; v4.0.0.0.md:111",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md:53",
         ".skilled/skills/system-deep-loop/runtime/tests/helpers/legacy-real-log.ts"
       ],
       "_lineages": [
@@ -2656,7 +2656,7 @@
         ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json:6142,6910-6911; generation-diagnostics.json:31498,32693,32969-32983",
         ".skilled/skills/system-spec-kit/runtime/cli/dist (negative)",
         ".skilled/skills/system-deep-loop/package.json:4; .skilled/skills/system-deep-loop/runtime/package.json:6",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
         ".skilled/hooks/task-dispatch/ (negative)"
       ],
       "_lineages": [
@@ -2674,7 +2674,7 @@
         ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json:6142,6910-6911; generation-diagnostics.json:31498,32693,32969-32983",
         ".skilled/skills/system-spec-kit/runtime/cli/dist (negative)",
         ".skilled/skills/system-deep-loop/package.json:4; .skilled/skills/system-deep-loop/runtime/package.json:6",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
         ".skilled/hooks/task-dispatch/ (negative)"
       ],
       "_lineages": [
@@ -2692,7 +2692,7 @@
         ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json:6142,6910-6911; generation-diagnostics.json:31498,32693,32969-32983",
         ".skilled/skills/system-spec-kit/runtime/cli/dist (negative)",
         ".skilled/skills/system-deep-loop/package.json:4; .skilled/skills/system-deep-loop/runtime/package.json:6",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
         ".skilled/hooks/task-dispatch/ (negative)"
       ],
       "_lineages": [
@@ -2710,7 +2710,7 @@
         ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json:6142,6910-6911; generation-diagnostics.json:31498,32693,32969-32983",
         ".skilled/skills/system-spec-kit/runtime/cli/dist (negative)",
         ".skilled/skills/system-deep-loop/package.json:4; .skilled/skills/system-deep-loop/runtime/package.json:6",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
         ".skilled/hooks/task-dispatch/ (negative)"
       ],
       "_lineages": [
@@ -2728,7 +2728,7 @@
         ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json:6142,6910-6911; generation-diagnostics.json:31498,32693,32969-32983",
         ".skilled/skills/system-spec-kit/runtime/cli/dist (negative)",
         ".skilled/skills/system-deep-loop/package.json:4; .skilled/skills/system-deep-loop/runtime/package.json:6",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
         ".skilled/hooks/task-dispatch/ (negative)"
       ],
       "_lineages": [
@@ -2746,7 +2746,7 @@
         ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json:6142,6910-6911; generation-diagnostics.json:31498,32693,32969-32983",
         ".skilled/skills/system-spec-kit/runtime/cli/dist (negative)",
         ".skilled/skills/system-deep-loop/package.json:4; .skilled/skills/system-deep-loop/runtime/package.json:6",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
         ".skilled/hooks/task-dispatch/ (negative)"
       ],
       "_lineages": [
@@ -2755,7 +2755,7 @@
     },
     {
       "id": "finding-9-7-the-cli-opencode-multi-agent-playbook-scenario-names-the-lane-among-the-roster-s",
-      "text": "**The cli-opencode multi-agent playbook scenario names the lane among the roster slugs** — `manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md` lines 31 and 50 (the multi-agent decomposition scenario text). Disposition: EDIT. [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31]",
+      "text": "**The cli-opencode multi-agent playbook scenario names the lane among the roster slugs** — `manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md` lines 31 and 50 (the multi-agent decomposition scenario text). Disposition: EDIT. [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31]",
       "addedAtIteration": 9,
       "sources": [
         "19-script sweep across .skilled (caller lists)",
@@ -2764,7 +2764,7 @@
         ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json:6142,6910-6911; generation-diagnostics.json:31498,32693,32969-32983",
         ".skilled/skills/system-spec-kit/runtime/cli/dist (negative)",
         ".skilled/skills/system-deep-loop/package.json:4; .skilled/skills/system-deep-loop/runtime/package.json:6",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
         ".skilled/hooks/task-dispatch/ (negative)"
       ],
       "_lineages": [
@@ -2782,7 +2782,7 @@
         ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json:6142,6910-6911; generation-diagnostics.json:31498,32693,32969-32983",
         ".skilled/skills/system-spec-kit/runtime/cli/dist (negative)",
         ".skilled/skills/system-deep-loop/package.json:4; .skilled/skills/system-deep-loop/runtime/package.json:6",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
         ".skilled/hooks/task-dispatch/ (negative)"
       ],
       "_lineages": [
@@ -2800,7 +2800,7 @@
         ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json:6142,6910-6911; generation-diagnostics.json:31498,32693,32969-32983",
         ".skilled/skills/system-spec-kit/runtime/cli/dist (negative)",
         ".skilled/skills/system-deep-loop/package.json:4; .skilled/skills/system-deep-loop/runtime/package.json:6",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md:31,50",
         ".skilled/hooks/task-dispatch/ (negative)"
       ],
       "_lineages": [

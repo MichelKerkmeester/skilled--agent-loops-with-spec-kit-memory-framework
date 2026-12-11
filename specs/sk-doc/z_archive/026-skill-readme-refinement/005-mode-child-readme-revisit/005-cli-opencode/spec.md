@@ -1,10 +1,10 @@
 ---
 title: "Feature Specification: Phase [sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/005-cli-opencode/spec]"
-description: "Rewrite the cli-opencode mode skill README at cli-external-orchestration/cli-opencode/README.md against the refined README template from phase 001 and the mcp-obsidian exemplar."
+description: "Rewrite the cli-opencode mode skill README at system-cli-orchestration/cli-opencode/README.md against the refined README template from phase 001 and the mcp-obsidian exemplar."
 trigger_phrases:
   - "cli opencode readme"
   - "opencode mode readme rewrite"
-  - "cli-external-orchestration opencode"
+  - "system-cli-orchestration opencode"
   - "opencode readme revisit"
   - "mode readme rewrite cli-opencode"
 importance_tier: "normal"
@@ -18,7 +18,7 @@ _memory:
     next_safe_action: "Execute phase 005 work: rewrite the cli-opencode README per tasks.md"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration/cli-opencode/README.md"
+      - ".opencode/skills/system-cli-orchestration/cli-opencode/README.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-scaffold/005-cli-opencode"
@@ -56,7 +56,7 @@ _memory:
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-The cli-opencode mode README at `.opencode/skills/cli-external-orchestration/cli-opencode/README.md` still carries the older tabular reference-card style with an aspect table and feature-list sections. It predates the mcp-obsidian pilot standard. The skill is the mode skill for orchestrating the OpenCode CLI as an executor: dispatching a task into the project's full plugin, skill, MCP and Spec Kit Memory runtime in one shot, spawning parallel detached sessions and bridging cross-AI handback. The README does not open with the outcome the skill delivers. Its version field (1.3.0.29) has also drifted from the changelog, which already records v1.4.0.0.
+The cli-opencode mode README at `.opencode/skills/system-cli-orchestration/cli-opencode/README.md` still carries the older tabular reference-card style with an aspect table and feature-list sections. It predates the mcp-obsidian pilot standard. The skill is the mode skill for orchestrating the OpenCode CLI as an executor: dispatching a task into the project's full plugin, skill, MCP and Spec Kit Memory runtime in one shot, spawning parallel detached sessions and bridging cross-AI handback. The README does not open with the outcome the skill delivers. Its version field (1.3.0.29) has also drifted from the changelog, which already records v1.4.0.0.
 
 ### Purpose
 Rewrite the README purpose-first against the refined template from phase 001 (`.opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md`) and the mcp-obsidian exemplar (`.opencode/skills/mcp-tooling/mcp-obsidian/README.md`): one-line pitch, problem-first OVERVIEW, capability sections, HVR-clean prose, version bump and a changelog entry.
@@ -70,7 +70,7 @@ Rewrite the README purpose-first against the refined template from phase 001 (`.
 ## 3. SCOPE
 
 ### In Scope
-- Rewrite `.opencode/skills/cli-external-orchestration/cli-opencode/README.md` purpose-first against the refined template and the mcp-obsidian exemplar.
+- Rewrite `.opencode/skills/system-cli-orchestration/cli-opencode/README.md` purpose-first against the refined template and the mcp-obsidian exemplar.
 - Bump the README version field and add a changelog entry under the skill changelog folder.
 - Record the baseline (version field, `validate_document.py --type readme` output, link state) before the rewrite.
 - Write this phase's own documentation set (spec, plan, tasks, checklist).
@@ -85,8 +85,8 @@ Rewrite the README purpose-first against the refined template from phase 001 (`.
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.opencode/skills/cli-external-orchestration/cli-opencode/README.md` | Rewrite | Purpose-first README on the refined template: one-line pitch, problem-first OVERVIEW, capability sections, HVR-clean prose, version field bumped |
-| `.opencode/skills/cli-external-orchestration/cli-opencode/changelog/<version>.md` | Add | Changelog entry for the README rewrite release |
+| `.opencode/skills/system-cli-orchestration/cli-opencode/README.md` | Rewrite | Purpose-first README on the refined template: one-line pitch, problem-first OVERVIEW, capability sections, HVR-clean prose, version field bumped |
+| `.opencode/skills/system-cli-orchestration/cli-opencode/changelog/<version>.md` | Add | Changelog entry for the README rewrite release |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/005-cli-opencode/spec.md` | Create | Phase specification (this file) |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/005-cli-opencode/plan.md` | Create | Phase implementation plan |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/005-cli-opencode/tasks.md` | Create | Phase task list |

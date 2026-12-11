@@ -3,17 +3,7 @@
   "valid": 1682,
   "invalid": 2633,
   "render_hits": {
-    ".skilled/skills/cli-classifier/SKILL.md": [
-      {
-        "type": "render_h2_numbering",
-        "severity": "warning",
-        "message": "Unnumbered H2 \"RELATED RESOURCES\" among numbered peers; number every section.",
-        "line": 158,
-        "line_number": 158,
-        "auto_fixable": false
-      }
-    ],
-    ".skilled/skills/cli-external-orchestration/cli-claude-code/SKILL.md": [
+    ".skilled/skills/system-cli-orchestration/cli-claude-code/SKILL.md": [
       {
         "type": "render_bare_url",
         "severity": "warning",
@@ -23,7 +13,7 @@
         "auto_fixable": false
       }
     ],
-    ".skilled/skills/cli-external-orchestration/cli-claude-code/assets/prompt-templates.md": [
+    ".skilled/skills/system-cli-orchestration/cli-claude-code/assets/prompt-templates.md": [
       {
         "type": "render_section_order",
         "severity": "warning",
@@ -33,7 +23,7 @@
         "auto_fixable": false
       }
     ],
-    ".skilled/skills/cli-external-orchestration/cli-claude-code/references/cli-reference.md": [
+    ".skilled/skills/system-cli-orchestration/cli-claude-code/references/cli-reference.md": [
       {
         "type": "render_bare_url",
         "severity": "warning",
@@ -51,7 +41,7 @@
         "auto_fixable": false
       }
     ],
-    ".skilled/skills/cli-external-orchestration/cli-codex/assets/prompt-templates.md": [
+    ".skilled/skills/system-cli-orchestration/cli-codex/assets/prompt-templates.md": [
       {
         "type": "render_section_order",
         "severity": "warning",
@@ -61,7 +51,7 @@
         "auto_fixable": false
       }
     ],
-    ".skilled/skills/cli-external-orchestration/cli-codex/references/cli-reference.md": [
+    ".skilled/skills/system-cli-orchestration/cli-codex/references/cli-reference.md": [
       {
         "type": "render_bare_url",
         "severity": "warning",
@@ -79,7 +69,7 @@
         "auto_fixable": false
       }
     ],
-    ".skilled/skills/cli-external-orchestration/cli-cursor/references/cli-reference.md": [
+    ".skilled/skills/system-cli-orchestration/cli-cursor/references/cli-reference.md": [
       {
         "type": "render_bare_url",
         "severity": "warning",
@@ -113,7 +103,7 @@
         "auto_fixable": false
       }
     ],
-    ".skilled/skills/cli-external-orchestration/cli-devin/assets/prompt-templates.md": [
+    ".skilled/skills/system-cli-orchestration/cli-devin/assets/prompt-templates.md": [
       {
         "type": "render_section_order",
         "severity": "warning",
@@ -123,7 +113,7 @@
         "auto_fixable": false
       }
     ],
-    ".skilled/skills/cli-external-orchestration/cli-devin/references/cli-reference.md": [
+    ".skilled/skills/system-cli-orchestration/cli-devin/references/cli-reference.md": [
       {
         "type": "render_bare_url",
         "severity": "warning",
@@ -149,7 +139,7 @@
         "auto_fixable": false
       }
     ],
-    ".skilled/skills/cli-external-orchestration/cli-hermes/ROUTER.md": [
+    ".skilled/skills/system-cli-orchestration/cli-hermes/ROUTER.md": [
       {
         "type": "render_bare_url",
         "severity": "warning",
@@ -159,7 +149,7 @@
         "auto_fixable": false
       }
     ],
-    ".skilled/skills/cli-external-orchestration/cli-hermes/references/agent-delegation.md": [
+    ".skilled/skills/system-cli-orchestration/cli-hermes/references/agent-delegation.md": [
       {
         "type": "render_h2_numbering",
         "severity": "warning",
@@ -169,7 +159,7 @@
         "auto_fixable": false
       }
     ],
-    ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md": [
+    ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md": [
       {
         "type": "render_section_order",
         "severity": "warning",
@@ -179,7 +169,7 @@
         "auto_fixable": false
       }
     ],
-    ".skilled/skills/cli-external-orchestration/cli-opencode/assets/prompt-templates.md": [
+    ".skilled/skills/system-cli-orchestration/cli-opencode/assets/prompt-templates.md": [
       {
         "type": "render_bold_label_join",
         "severity": "warning",
@@ -341,7 +331,7 @@
         "auto_fixable": false
       }
     ],
-    ".skilled/skills/cli-external-orchestration/cli-opencode/references/cli-reference.md": [
+    ".skilled/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md": [
       {
         "type": "render_bare_url",
         "severity": "warning",
@@ -351,7 +341,7 @@
         "auto_fixable": false
       }
     ],
-    ".skilled/skills/cli-external-orchestration/cli-opencode/references/install-and-versions.md": [
+    ".skilled/skills/system-cli-orchestration/cli-opencode/references/install-and-versions.md": [
       {
         "type": "render_bare_url",
         "severity": "warning",
@@ -431,7 +421,7 @@
       {
         "type": "render_bold_label_join",
         "severity": "warning",
-        "message": "Consecutive bold labels \"These discovery methods ONLY work for Code Mode tools in `.utcp_config.json`\" and \"They show only Code Mode manuals \u2014 never a natively registered MCP server\" join into one paragraph; separate them or use list items.",
+        "message": "Consecutive bold labels \"These discovery methods ONLY work for Code Mode tools in `.utcp_config.json`\" and \"They show only Code Mode manuals — never a natively registered MCP server\" join into one paragraph; separate them or use list items.",
         "line": 133,
         "line_number": 133,
         "auto_fixable": false
@@ -917,7 +907,7 @@
       {
         "type": "render_h2_numbering",
         "severity": "warning",
-        "message": "Unnumbered H2 \"MARKDOWN FORMATTING CONTRACT \u2014 READ BEFORE ANY CLICKUP WRITE\" among numbered peers; number every section.",
+        "message": "Unnumbered H2 \"MARKDOWN FORMATTING CONTRACT — READ BEFORE ANY CLICKUP WRITE\" among numbered peers; number every section.",
         "line": 14,
         "line_number": 14,
         "auto_fixable": false
@@ -995,7 +985,7 @@
       {
         "type": "render_h2_numbering",
         "severity": "warning",
-        "message": "Unnumbered H2 \"MARKDOWN + DATA-SOURCE CONTRACT \u2014 READ BEFORE ANY NOTION WRITE\" among numbered peers; number every section.",
+        "message": "Unnumbered H2 \"MARKDOWN + DATA-SOURCE CONTRACT — READ BEFORE ANY NOTION WRITE\" among numbered peers; number every section.",
         "line": 16,
         "line_number": 16,
         "auto_fixable": false
@@ -2463,7 +2453,7 @@
       {
         "type": "render_h2_numbering",
         "severity": "warning",
-        "message": "Unnumbered H2 \"Pattern 1: API Reference \u2192 Usage Example\" among numbered peers; number every section.",
+        "message": "Unnumbered H2 \"Pattern 1: API Reference → Usage Example\" among numbered peers; number every section.",
         "line": 28,
         "line_number": 28,
         "auto_fixable": false
@@ -3119,7 +3109,7 @@
       {
         "type": "render_h2_numbering",
         "severity": "warning",
-        "message": "Unnumbered H2 \"\u00a71. Three-Tier Flow\" among numbered peers; number every section.",
+        "message": "Unnumbered H2 \"§1. Three-Tier Flow\" among numbered peers; number every section.",
         "line": 23,
         "line_number": 23,
         "auto_fixable": false
@@ -3127,7 +3117,7 @@
       {
         "type": "render_h2_numbering",
         "severity": "warning",
-        "message": "Unnumbered H2 \"\u00a72. PRE-BOUND SETUP ANSWERS Schema\" among numbered peers; number every section.",
+        "message": "Unnumbered H2 \"§2. PRE-BOUND SETUP ANSWERS Schema\" among numbered peers; number every section.",
         "line": 58,
         "line_number": 58,
         "auto_fixable": false
@@ -3135,7 +3125,7 @@
       {
         "type": "render_h2_numbering",
         "severity": "warning",
-        "message": "Unnumbered H2 \"\u00a73. Default Resolution Table\" among numbered peers; number every section.",
+        "message": "Unnumbered H2 \"§3. Default Resolution Table\" among numbered peers; number every section.",
         "line": 86,
         "line_number": 86,
         "auto_fixable": false
@@ -3143,7 +3133,7 @@
       {
         "type": "render_h2_numbering",
         "severity": "warning",
-        "message": "Unnumbered H2 \"\u00a74. Tier 3 Fail-Fast Error Template\" among numbered peers; number every section.",
+        "message": "Unnumbered H2 \"§4. Tier 3 Fail-Fast Error Template\" among numbered peers; number every section.",
         "line": 110,
         "line_number": 110,
         "auto_fixable": false
@@ -3151,7 +3141,7 @@
       {
         "type": "render_h2_numbering",
         "severity": "warning",
-        "message": "Unnumbered H2 \"\u00a75. `:confirm` Invariance\" among numbered peers; number every section.",
+        "message": "Unnumbered H2 \"§5. `:confirm` Invariance\" among numbered peers; number every section.",
         "line": 133,
         "line_number": 133,
         "auto_fixable": false
@@ -3159,7 +3149,7 @@
       {
         "type": "render_h2_numbering",
         "severity": "warning",
-        "message": "Unnumbered H2 \"\u00a76. Verification Protocol\" among numbered peers; number every section.",
+        "message": "Unnumbered H2 \"§6. Verification Protocol\" among numbered peers; number every section.",
         "line": 141,
         "line_number": 141,
         "auto_fixable": false
@@ -3167,7 +3157,7 @@
       {
         "type": "render_h2_numbering",
         "severity": "warning",
-        "message": "Unnumbered H2 \"\u00a77. Adoption Checklist\" among numbered peers; number every section.",
+        "message": "Unnumbered H2 \"§7. Adoption Checklist\" among numbered peers; number every section.",
         "line": 169,
         "line_number": 169,
         "auto_fixable": false
@@ -3175,7 +3165,7 @@
       {
         "type": "render_h2_numbering",
         "severity": "warning",
-        "message": "Unnumbered H2 \"\u00a78. Out of Scope\" among numbered peers; number every section.",
+        "message": "Unnumbered H2 \"§8. Out of Scope\" among numbered peers; number every section.",
         "line": 188,
         "line_number": 188,
         "auto_fixable": false
@@ -3183,7 +3173,7 @@
       {
         "type": "render_h2_numbering",
         "severity": "warning",
-        "message": "Unnumbered H2 \"\u00a79. PROVENANCE\" among numbered peers; number every section.",
+        "message": "Unnumbered H2 \"§9. PROVENANCE\" among numbered peers; number every section.",
         "line": 195,
         "line_number": 195,
         "auto_fixable": false
@@ -3211,7 +3201,7 @@
       {
         "type": "render_bold_label_join",
         "severity": "warning",
-        "message": "Consecutive bold labels \"If ANY unchecked \u2192 STOP\" and \"If required template missing \u2192 Cannot claim completion\" join into one paragraph; separate them or use list items.",
+        "message": "Consecutive bold labels \"If ANY unchecked → STOP\" and \"If required template missing → Cannot claim completion\" join into one paragraph; separate them or use list items.",
         "line": 191,
         "line_number": 191,
         "auto_fixable": false
@@ -3243,7 +3233,7 @@
       {
         "type": "render_bold_label_join",
         "severity": "warning",
-        "message": "Consecutive bold labels \"If ANY unchecked \u2192 Fix before user presentation\" and \"If required template missing \u2192 Cannot claim completion\" join into one paragraph; separate them or use list items.",
+        "message": "Consecutive bold labels \"If ANY unchecked → Fix before user presentation\" and \"If required template missing → Cannot claim completion\" join into one paragraph; separate them or use list items.",
         "line": 461,
         "line_number": 461,
         "auto_fixable": false

@@ -112,7 +112,7 @@ DeepSeek V4.1 Flash built the 28 planned units one at a time, each checked again
 |-------|--------|
 | Goal 1: `node --test --test-reporter=tap .skilled/bin/tests/compiled-route-surface-hint.test.cjs` | PASS: exit 0, `# pass 6`, `# fail 0` (`# fail 3` before the code change) |
 | Goal 2: `scratch/canary-assert.cjs` and `cmp` of the two fixture copies | PASS: exit 0, `OK surface-hint-webflow-testing route orderedBundle sk-code-webflow,sk-code-skilled`, `cases 18 failures 0`, `cmp=0` |
-| Goal 3: `scratch/all-canaries.cjs`, filtered | PASS: no FAIL line outside the baseline `jev-transport-single`, filter exit 1, `001-sk-code cases 18 failures 0`. The only diff against baseline is `cases 13` to `cases 18` |
+| Goal 3: `scratch/all-canaries.cjs`, filtered | PASS: no FAIL line outside the baseline, filter exit 1, `001-sk-code cases 18 failures 0`. The only diff against baseline is `cases 13` to `cases 18` |
 | Goal 4: `cmp` of the four authored closure files against their runtime copies | PASS: no output, exit 0 |
 | Goal 5: `grep -c -F -- '--surface-hint'` on `SKILL.md` and `ROUTER.md` | PASS: `SKILL.md:1` and `ROUTER.md:1` |
 | Goal 6: `validate.sh <folder> --strict` | PASS: `RESULT: PASSED` |

@@ -194,7 +194,7 @@
     ],
     "causal_summary": "Readers and models follow the root README and BARTER.md to commands that will no longer exist",
     "created_at": "2026-10-10T18:23:53Z",
-    "last_save_at": "2026-11-10T05:41:02.938Z",
+    "last_save_at": "2026-12-11T10:20:35.270Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -204,13 +204,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2e69addf196f0ba3cefc5f9f47f259a925aee1572a1575691821978dc7693ac7",
+    "source_fingerprint": "sha256:374d5cbaed98867f01aea902dd0080eede17d7c4e915ca5694883dbad65f6785",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "846c1f0d3a3b9110d18b05411b73075621cb8a4ae5c43a83cc1be9e6360f0248",
       "plan.md": "8548661d1435fb4b2d27c94af838918f50ab70c3308f16857d0f7cb2ff9c5e0a",
       "tasks.md": "fc65d71553fead32993080e82d7311f7f59fb1fa4315cca63e22182f3b687210",
-      "implementation-summary.md": "3ba3fa975c01b2dadb78e12380b16440f32018298a2678f533a81e6e9bc29121"
+      "implementation-summary.md": "047225a9211cab1a60570ac5cca622cf3e5dee74df1a6eea0a1e82c9e8d1fb5a"
     },
     "last_active_at": null
   }

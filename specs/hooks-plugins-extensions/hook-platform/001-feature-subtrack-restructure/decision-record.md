@@ -55,7 +55,7 @@ Each appendix item uses the same id as its operator decision. The options are in
 
 Question:
 ```text
-I counted about 30 features. Roughly 12 of them (git-live-follow, overlay-guard, post-edit-quality, dist-freshness and others) have their packets in other tracks such as sk-git, sk-code and cli-classifier, and 6 have no packet anywhere. How should those get a sub-track?
+I counted about 30 features. Roughly 12 of them (git-live-follow, overlay-guard, post-edit-quality, dist-freshness and others) have their packets in other tracks such as sk-git and sk-code, and 6 have no packet anywhere. How should those get a sub-track?
 ```
 
 Options:

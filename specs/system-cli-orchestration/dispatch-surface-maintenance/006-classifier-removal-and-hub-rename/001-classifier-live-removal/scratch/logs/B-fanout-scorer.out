@@ -1,0 +1,17 @@
+The Jev arm is gone from the deep-loop pair scorer and both test files are green.
+
+**What was already done:** the earlier attempt had removed the Jev gate and arm from `score-fanout-pairs.cjs` cleanly. Section 7 is now "USAGE AND MAIN", section 8 exports only census/selection/oracle/sheet/label/gate helpers, and `--jev`/`--out`/`columns.jev`/`report.json`/`calls.jsonl` are all gone. No dead imports survived (`spawnSync` and `crypto` are still used).
+
+**What I finished:**
+
+1. `tests/unit/score-fanout-pairs.vitest.ts` — dropped the "jev gate and arm" suite and the "keep rule and report" suite, which covered machinery the script no longer has (`jevGate`, `runJevArm`, `pairDecision`, `tieBreakOrder`, `summarizeColumn`, `--jev`/`--out` reporting). Removed the now-unused `stubDir`, `stubEnv`, `armPair`, `labeledFixture` helpers and the three Jev shell stubs plus `RECORDED_ORDER_PERCENTAGES`. Simplified `runMain` to drop the env/timeout/backoff seams the script ignores. Kept the two non-Jev behaviors as one "run" suite: the default census run reaches the label floor and prints every census line, and an unknown option is refused with exit 2 plus the usage line.
+2. `tests/unit/fanout-merge.vitest.ts` — rewrote seven fixture strings to neutral wording: `jev-cli`→`cli-wrapper`, `jevctl`→`cliwrap`, `Exact jev 0.6.2`→`Exact client 0.6.2`, and three finding labels. The two `source` fields that pointed at the deleted `cli-classifier` skill now cite `context/measurement-digest.md`, matching the H7 claim already in the same fixture. Token shapes are unchanged, so the merge's dedup counts still hold.
+3. `scripts/score-fanout-pairs.cjs` — corrected five comments that still described a measured backend or a verdict: the merge-oracle intro, the label-floor constant, the headroom constant, the `gateState` `baseline` param, and the merge-decisions block.
+
+**Verification:** both suites pass, 124 tests. `--help` exits 2 and prints the usage line, which is the correct fail-closed refusal for an option the script does not take.
+
+Operator's remaining call: the deep-loop docs still name Jev in `SKILL.md`, `runtime/README.md`, `runtime/scripts/README.md`, the feature catalog and the manual-testing playbook. Those are outside this task's file list, so they need their own pass.
+
+FILES: `.skilled/skills/system-deep-loop/runtime/scripts/score-fanout-pairs.cjs`, `.skilled/skills/system-deep-loop/runtime/tests/unit/score-fanout-pairs.vitest.ts`, `.skilled/skills/system-deep-loop/runtime/tests/unit/fanout-merge.vitest.ts`
+VERIFY: `npx vitest run --no-coverage tests/unit/score-fanout-pairs.vitest.ts tests/unit/fanout-merge.vitest.ts` → 2 files passed, 124 tests passed; `node scripts/score-fanout-pairs.cjs --help` → exit 2 (usage refusal)
+LEFT: none

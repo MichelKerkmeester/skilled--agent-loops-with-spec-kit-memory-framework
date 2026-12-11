@@ -176,7 +176,7 @@ JSONL
   diff "$PHASE/scratch/suite-start-summary.txt" "$PHASE/scratch/suite-end-summary.txt" && echo SUITE_MATCH || echo SUITE_DIFF
   ```
 
-- [x] T009 Frontier review of the diff (`scratch/review/T009.txt`). Read `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` section 3 first. Write the brief with the first block and send it with the second block. Verify: `grep -cvE '^(P[012]) |^NO FINDINGS$' "$PHASE/scratch/review/T009.txt"` prints `0`, `test -s "$PHASE/scratch/review/T009.txt" && echo REVIEW_NONEMPTY` prints `REVIEW_NONEMPTY` and `test -f "$PHASE/scratch/review/T009.err" && echo ERR_FILE` prints `ERR_FILE`.
+- [x] T009 Frontier review of the diff (`scratch/review/T009.txt`). Read `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` section 3 first. Write the brief with the first block and send it with the second block. Verify: `grep -cvE '^(P[012]) |^NO FINDINGS$' "$PHASE/scratch/review/T009.txt"` prints `0`, `test -s "$PHASE/scratch/review/T009.txt" && echo REVIEW_NONEMPTY` prints `REVIEW_NONEMPTY` and `test -f "$PHASE/scratch/review/T009.err" && echo ERR_FILE` prints `ERR_FILE`.
 
   ```bash
   cd "$WORKTREE"

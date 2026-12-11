@@ -441,7 +441,7 @@ Entry points only. Where a Flow column is present it names an order that is not 
 
 > The posture a dispatch requires is expanded by [`delegation-and-orchestration.md`](repo-rules/delegation-and-orchestration.md); the CLI contracts stay here.
 
-- **CLI dispatch:** before composing any `cli-X` prompt, read `.opencode/skills/cli-external-orchestration/cli-X/SKILL.md` first.
+- **CLI dispatch:** before composing any `cli-X` prompt, read `.opencode/skills/system-cli-orchestration/cli-X/SKILL.md` first.
 - **Agent I/O headers** are optional and documented in `.opencode/skills/system-spec-kit/references/workflows/agent-io-contract.md`.
 
 ##### Communication

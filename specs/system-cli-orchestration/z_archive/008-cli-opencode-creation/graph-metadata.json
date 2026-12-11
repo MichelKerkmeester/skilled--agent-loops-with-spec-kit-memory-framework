@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/008-cli-opencode-creation",
+  "spec_folder": "system-cli-orchestration/z_archive/008-cli-opencode-creation",
+  "parent_id": null,
+  "children_ids": [],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli-opencode skill creation",
+      "047-cli-opencode-creation",
+      "opencode cli orchestrator skill",
+      "opencode run cli skill",
+      "cli-opencode skill plan",
+      "047-cli-opencode-creation plan",
+      "cli-opencode skill tasks",
+      "047-cli-opencode-creation tasks",
+      "cli-opencode decision record",
+      "047-cli-opencode-creation decisions",
+      "self-invocation guard opencode",
+      "cli-opencode skill implementation"
+    ],
+    "key_topics": [
+      "cli-opencode",
+      "skill",
+      "creation",
+      "047-cli-opencode-creation",
+      "opencode",
+      "cli",
+      "orchestrator",
+      "run",
+      "plan",
+      "tasks",
+      "decision",
+      "record"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".opencode/README.md",
+      ".opencode/commands/create/changelog.md",
+      ".opencode/commands/doctor/skill-advisor.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".opencode/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "changelog.md",
+        "kind": "doc",
+        "path": ".opencode/commands/create/changelog.md",
+        "source": "derived"
+      },
+      {
+        "name": "skill-advisor.md",
+        "kind": "doc",
+        "path": ".opencode/commands/doctor/skill-advisor.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Skill Creation",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Drafted Level",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Code",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Land",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Closeout Mark",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Acceptance Scenario",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "How It Was Delivered",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Memory Epilogue",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Authority Matrix",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decision Record",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The framework already ships four cli- orchestrator skills (`cli-claude-code`, `cli-codex`, `cli-copilot`, `cli-gemini`) that let any AI assistant delegate work to an external AI binary",
+    "created_at": "2026-04-26T05:00:00Z",
+    "last_save_at": "2026-12-11T15:09:09.596Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:b432fbd2977b85270c1d3979701177ca59b00130d7e981b5ea020ae8f76388ff",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "1ad86f3f084c27dcef7c13e7c8304a872c6d7821475f1d53aa70942ce07d93f0",
+      "plan.md": "27aef2af1692ea0fa48a0919ca44f2d8280c4697c1e460268cfc5f332e765a1e",
+      "tasks.md": "8a17ab43ea0159ca3088fb36f1c0e9151a0a05b772167a7374e647aad2b2cebd",
+      "decision-record.md": "1e2420544dc8b296e9755557f7c0d19f59e9d48131969c364d20f4a3275b765e",
+      "implementation-summary.md": "bf4b2bd385f3938b27b22f2f75f83eb6ef014f684e4f8a6147d0c884830c747a"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

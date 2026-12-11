@@ -44,7 +44,7 @@ parent: "sk-doc/020-hyphen-naming-convention/008-component-migration"
 | **Branch** | sk-doc/0042-017-authoring |
 | **Parent Spec** | ../spec.md |
 | **Parent Packet** | sk-doc/020-hyphen-naming-convention/008-component-migration/006-mcp-tooling |
-| **Predecessor** | 005-cli-external-orchestration |
+| **Predecessor** | 005-system-cli-orchestration |
 | **Successor** | 007-system-deep-loop |
 | **Handoff Criteria** | All eight child phase contracts pass their blocking checks and the mcp-tooling surface is ready for the whole-repo gate |
 <!-- /ANCHOR:metadata -->

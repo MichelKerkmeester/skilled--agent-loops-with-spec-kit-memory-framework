@@ -44,7 +44,6 @@
       "research/research.md",
       "research/deep-research-state.jsonl",
       "research/deep-research-strategy.md",
-      ".skilled/commands/deep/assets/deep-research-auto.yaml",
       "research/deep-research-config.json"
     ],
     "entities": [
@@ -94,12 +93,6 @@
         "name": "deep-research-strategy.md",
         "kind": "doc",
         "path": "research/deep-research-strategy.md",
-        "source": "derived"
-      },
-      {
-        "name": "deep-research-auto.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/deep/assets/deep-research-auto.yaml",
         "source": "derived"
       },
       {
@@ -191,11 +184,17 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Every v4 release from v4.0.0.0 to v4.0.2.0 changed the spec-kit core: `.skilled/skills/system-spec-kit/` and `.skilled/commands/speckit/`, and no pass has read the release notes, the code and the docs against each other",
     "created_at": "2026-11-08T19:49:04Z",
-    "last_save_at": "2026-11-10T05:48:31.326Z",
+    "last_save_at": "2026-12-11T10:21:35.381Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,13 +205,13 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:b4778445073a36b8c563e36edef3f6b8f6024902ecd652186a9020c5b17e95d6",
+    "source_fingerprint": "sha256:bc388b08466e6babdc06f7617e700605e0349f5834f1e54f9566ad6847654b3e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "b079c9bbc8c17164a62723d81e815740340d894d40b8a570ba108ba145dfefa8",
       "plan.md": "8d4108976dee2ffc103530accbdd598cce05329593ce5179c811b55978a708d8",
       "tasks.md": "5969f407243d2e9e336fde19c68ce4fe89b6f3671477f59b37339620dc7f7e2e",
-      "decision-record.md": "6947527793d8e7e3440a134e8a0d00603fd4bfa95ac3130e8336a4ca1c0c1bbd",
+      "decision-record.md": "0c7e08f6dc119bb105cfb56616b1f4eb1d62f2fd11f09174ff1033050b750d37",
       "implementation-summary.md": "0a11376441e261fc8978811a0e1a00d454f8735225fd2233c823fc86301af847",
       "research/research.md": "272afce457a938758bfb64da9f98b857ed0750ca68c485b701668211cb44ade3"
     },

@@ -13,16 +13,16 @@ The per-axis archetype taxonomy (iter 2) and the menu-vs-scorer split (iter 3) w
 
 ## Findings
 
-### F4.1 — cli-external-orchestration is NOT a pure-defer flip; it is a **detection-defaulted** hub — a distinct fourth shape Run 1 collapsed into "flip to null."
+### F4.1 — system-cli-orchestration is NOT a pure-defer flip; it is a **detection-defaulted** hub — a distinct fourth shape Run 1 collapsed into "flip to null."
 
-cli's `hub-router.json` sets a static `defaultMode: "cli-opencode"` and `defaultResource: ["cli-opencode/SKILL.md"]`, with no field expressing runtime-dependence. [SOURCE: file:.opencode/skills/cli-external-orchestration/hub-router.json:4-14] The "runtime-dependent" property Run 1 cited lives only in prose (each executor refuses self-dispatch), not in the router. Critically, **cli has an environmental signal the other three flips lack: the active runtime.** "Which CLI am I running inside" is machine-detectable (the runtime is in the process environment), whereas deep-loop's research-vs-review and sk-design's color-vs-motion are intent-only.
+cli's `hub-router.json` sets a static `defaultMode: "cli-opencode"` and `defaultResource: ["cli-opencode/SKILL.md"]`, with no field expressing runtime-dependence. [SOURCE: file:.opencode/skills/system-cli-orchestration/hub-router.json:4-14] The "runtime-dependent" property Run 1 cited lives only in prose (each executor refuses self-dispatch), not in the router. Critically, **cli has an environmental signal the other three flips lack: the active runtime.** "Which CLI am I running inside" is machine-detectable (the runtime is in the process environment), whereas deep-loop's research-vs-review and sk-design's color-vs-motion are intent-only.
 
 **The refinement:** cli should NOT become pure-defer (null + mode-map). It should become `defaultMode: null` **plus a runtime-detection block** that resolves the default from the active runtime — i.e. detection applied to the *default-resolution axis*, not surface bundling. This is a distinct shape:
 
 | Shape | Default resolution | Has env signal? | Hubs |
 |---|---|---|---|
 | keyword-with-default | static named child (catch-all anchor) | n/a | sk-prompt |
-| detection-defaulted | `null` static + runtime-detected default | yes (runtime) | **cli-external-orchestration** |
+| detection-defaulted | `null` static + runtime-detected default | yes (runtime) | **system-cli-orchestration** |
 | pure-defer | `null` + mode-map menu, ask the user | no | system-deep-loop, mcp-tooling, sk-design |
 | detection-routed (surface) | `null` on workflow + surface detected | yes (CWD/markers) | sk-code (surface axis) |
 
@@ -46,7 +46,7 @@ The generalization from F4.1: iter 2 said "detection applies where an environmen
 
 ## Sources Consulted
 
-- `file:.opencode/skills/cli-external-orchestration/hub-router.json:4-14` (static defaultMode + defaultResource; no runtime field)
+- `file:.opencode/skills/system-cli-orchestration/hub-router.json:4-14` (static defaultMode + defaultResource; no runtime field)
 - `file:.opencode/skills/system-skill-advisor/SKILL.md:87` (single-mode standalone skill; no mode-registry)
 - `file:.opencode/skills/sk-code/SKILL.md:113-115` (registry-miss → UNKNOWN_FALLBACK)
 - `file:.opencode/skills/sk-doc/create-skill/assets/parent_skill/parent_skill_hub_router_template.json:2` (bidirectional alignment checker)

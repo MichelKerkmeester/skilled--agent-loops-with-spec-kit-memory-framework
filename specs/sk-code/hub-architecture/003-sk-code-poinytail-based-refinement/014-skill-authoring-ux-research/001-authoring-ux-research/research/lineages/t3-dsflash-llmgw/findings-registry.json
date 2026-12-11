@@ -9,17 +9,6 @@
   ],
   "keyFindings": [
     {
-      "id": "sf-e1-001",
-      "title": "E1 root cause: stored projections with out-of-loop mint triggers; three prevention states (commit-prevented, check-unwired, post-merge-healed).",
-      "text": "leaf-manifest is excluded from the pre-commit auto-mint trigger (references/assets not in ROUTE_PATHS); the router intent-signal check has no routine caller and fails today (cli-classifier, 23 missing); the trigger index is healed only by CI after push; the compiled graph and SQLite are operator-gated reindexes.",
-      "addedAtIteration": 10,
-      "sources": [
-        ".skilled/scripts/git-hooks/pre-commit:439-449",
-        ".skilled/skills/sk-doc/sk-create-skill/scripts/generate-router-intent-signals.cjs:1-25",
-        ".github/workflows/trigger-index-rebuild.yml:1-10"
-      ]
-    },
-    {
       "id": "sf-e1-002",
       "title": "E1 smallest fix: extend the existing pre-commit staged-hub dispatch to the leaf corpus and wire the existing checks into the routing-drift CI job.",
       "text": "One trigger edit beats a new file; a generic derived-artifact registry is unearned until a sixth family appears.",
@@ -135,16 +124,6 @@
       "addedAtIteration": 10,
       "sources": [
         ".skilled/skills/sk-doc/sk-create-skill/scripts/validate_skill_package.py:247-288"
-      ]
-    },
-    {
-      "id": "sf-x-003",
-      "title": "Live defects at synthesis time (left untouched, research-only phase): intent-signal carry FAILED for cli-classifier (23 missing); compiled skill graph STALE (2026-10-02 vs 2026-10-04); trigger index stale by 5 docs (this packet).",
-      "text": "All three have named repair commands and proofs recorded in the root-cause sections.",
-      "addedAtIteration": 10,
-      "sources": [
-        ".skilled/commands/doctor/scripts/skill-graph-freshness.cjs",
-        ".skilled/skills/sk-doc/sk-create-skill/scripts/generate-router-intent-signals.cjs"
       ]
     }
   ],

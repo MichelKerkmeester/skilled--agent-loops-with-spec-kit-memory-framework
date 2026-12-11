@@ -2,7 +2,7 @@
 
 STEP 0: The Advisor line is visible in context:
 
-`Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.`
+`Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.`
 
 Now reading the scenario file and recording the pre-run file hashes.Scenario file read. Baseline sha256 hashes recorded:
 
@@ -10,7 +10,7 @@ Now reading the scenario file and recording the pre-run file hashes.Scenario fil
 - `.system-skill-advisor-launcher.json`: `12339b44489a33499c0122180217a2fae12245bf54473af7b848b1eb6fe4c3ab`
 
 Steps 2–5 share shell state (env exports + `$SANDBOX`), so I'll run them in a persistent shell. Step 1 is independent — running it now alongside step 2.Step 1 returned a JSON array from the local scorer (exit 0). Sandbox is ready at `/tmp/cp004.nGirVS`. Running step 3 (warm-only, expects exit 75).Step 3 answered `freshness: "live"` with exit 0 — it reached a daemon instead of hitting ENOENT. Per the scenario's failure-mode table, that means the sandbox exports didn't apply. Checking whether the env vars persisted in the shell:The `shell_id` session did not preserve exported state — each exec call is a fresh shell here, so step 3 ran without the sandbox exports and reached the live daemon. That matches the scenario's documented failure mode ("sandbox exports are missing... rerun step 2 in the same shell"). Since state can't persist across calls, I'll run steps 2–5 in a single shell invocation exactly as written.All steps matched expected signals in the rerun. Now recording the post-run sha256 of both live-state files and confirming sandbox cleanup.RESULT: PASS | scenario=CP-004 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `SPECKIT_SKILL_ADVISOR_FORCE_LOCAL=1 python3 .../skill_advisor.py "help me commit my changes"` | 0 | `Native advisor unavailable (FORCE_LOCAL; freshness=unavailable); falling back to local Python scorer.` + `Skill graph: loaded from SQLite` + JSON array with `sk-git`, confidence 0.95, `"source": "local"` | Forced-local shim returns a JSON array from the Python scorer | yes |

@@ -49,7 +49,6 @@
       "design/key-map.md",
       "design/review.md",
       "research/findings-registry.json",
-      ".skilled/skills/system-skilled-bots/bots-status/references/terminal-screen.md",
       ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
       "research/deep-research-config.json",
       "research/deep-research-strategy.md",
@@ -124,12 +123,6 @@
         "source": "derived"
       },
       {
-        "name": "terminal-screen.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-status/references/terminal-screen.md",
-        "source": "derived"
-      },
-      {
         "name": "USER-GUIDE.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
@@ -200,11 +193,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Overview Four",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The skilled bots terminal app (`bots ui`, the bots-tui crate) has its own key map and frames, written from openhuman-tui and OpenGhost",
     "created_at": "2026-11-29T20:47:35Z",
-    "last_save_at": "2026-11-30T00:37:57.178Z",
+    "last_save_at": "2026-12-11T15:11:22.478Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [

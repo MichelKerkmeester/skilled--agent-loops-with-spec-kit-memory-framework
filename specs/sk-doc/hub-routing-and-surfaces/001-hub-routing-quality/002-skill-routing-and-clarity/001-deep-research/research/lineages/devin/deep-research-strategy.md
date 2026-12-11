@@ -3,7 +3,7 @@ title: Deep Research Strategy - Skill Routing Shape and Doc Clarity (lineage dev
 description: Runtime strategy for the devin fan-out lineage covering CLI/MCP hubs, standalone skills, and the docs, mirrors and generators that teach routing.
 trigger_phrases:
   - "skill routing strategy devin"
-  - "cli-external-orchestration routing"
+  - "system-cli-orchestration routing"
   - "mcp-tooling routing"
 importance_tier: normal
 contextType: planning
@@ -32,7 +32,7 @@ Serves as the persistent brain for this lineage. Records what to investigate, wh
 
 Skill routing shape and doc clarity across every skill and hub under `.skilled/skills`, plus the command and agent docs that teach routing. The starting hypothesis to test, not assume, is the sk-code advisor report at `specs/sk-doc/072-skill-routing-and-clarity/001-deep-research/scratch/sk-code-advisor-report.md`: JSON decides stage one, one hub ROUTER.md decides leaf files, script resolvers handle the rest, each mode SKILL.md keeps a short routing section with the machine block moved to an appendix, no ROUTER.md per mode, and JSON-only is viable only as a hybrid.
 
-This lineage owns: hubs `cli-external-orchestration`, `mcp-tooling`, `cli-classifier` with every mode packet inside them; standalone skills `cli-orca`, `mcp-code-mode`, `sk-git`, `sk-prompt`, `sk-vision`, `system-skill-advisor`, `system-spec-kit`; the command docs under `.skilled/commands/` and agent docs under `.skilled/agents/` that teach routing; the runtime mirrors (`.hermes/skills`, `.claude`, `.opencode`, `.codex`, and the others) and the script that generates each; `system-skill-advisor`'s `graph-metadata.json` intent signals and trigger-phrase inputs; and the shared smart-router reference at `system-spec-kit/references/cli/shared-smart-router.md` plus every skill that defers to it.
+This lineage owns: hubs `system-cli-orchestration`, `mcp-tooling` with every mode packet inside them; standalone skills `cli-orca`, `mcp-code-mode`, `sk-git`, `sk-prompt`, `sk-vision`, `system-skill-advisor`, `system-spec-kit`; the command docs under `.skilled/commands/` and agent docs under `.skilled/agents/` that teach routing; the runtime mirrors (`.hermes/skills`, `.claude`, `.opencode`, `.codex`, and the others) and the script that generates each; `system-skill-advisor`'s `graph-metadata.json` intent signals and trigger-phrase inputs; and the shared smart-router reference at `system-spec-kit/references/cli/shared-smart-router.md` plus every skill that defers to it.
 
 ---
 

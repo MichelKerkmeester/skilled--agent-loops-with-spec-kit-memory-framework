@@ -59,7 +59,7 @@ The parent-skill doctor no longer compares a hub README's version with SKILL.md.
 | `README.md` | Modified | F1 to F11 |
 | `.skilled/skills/system-skill-advisor/README.md` | Modified | F12 |
 | `.skilled/scripts/git-hooks/README.md` | Modified | F13 |
-| `.skilled/skills/cli-external-orchestration/README.md` | Modified | F14 |
+| `.skilled/skills/system-cli-orchestration/README.md` | Modified | F14 |
 | `.skilled/bin/README.md`, `.skilled/bin/lib/README.md` | Modified | F15 to F17 |
 | `.skilled/skills/system-spec-kit/README.md`, `.skilled/skills/system-spec-kit/runtime/README.md` | Modified | F18, F19 |
 | `.skilled/skills/sk-git/README.md` | Modified | F20 |
@@ -99,7 +99,7 @@ A five-iteration `/deep:review :auto` then ran over `0725425d46..bcbf72fc4d` on 
 | F11 | Fixed | `ls -d .codex/agents .cursor/agents .devin/agents .pi/agents \| wc -l` prints 4 and `readlink .hermes/agents .opencode/agents` prints `../.skilled/agents` twice. The proposed "OpenCode and Hermes read `.opencode/agents/`" was wrong for Hermes, so the line names both directories |
 | F12 | Fixed | `node .skilled/bin/skill-advisor.cjs list-tools` lists seven `advisor_recommend` options ending in `surfaceHint`; `grep -c 'surfaceHint' .skilled/skills/system-skill-advisor/README.md` prints 2 |
 | F13 | Fixed | `grep -c '^# --- ' .skilled/scripts/git-hooks/pre-commit` prints 11, one an empty header (RM-2), so ten gates; `grep -cE 'nine blocking\|Eight carry\|8 blocking\|nine named' .skilled/scripts/git-hooks/README.md` prints 0, covering `:20`, `:24`, `:44`, `:73` and `:121` |
-| F14 | Fixed | `grep -c 'hermes config get providers.llmgateway.base_url' .skilled/skills/cli-external-orchestration/README.md` prints 1, matching `cli-hermes/SKILL.md:47` |
+| F14 | Fixed | `grep -c 'hermes config get providers.llmgateway.base_url' .skilled/skills/system-cli-orchestration/README.md` prints 1, matching `cli-hermes/SKILL.md:47` |
 | F15 | Fixed | `grep -c 'check-agent-mirror-sync.cjs' .skilled/bin/README.md` prints 2 |
 | F16 | Fixed | Every `lib/*.cjs` requires only Node core modules or a sibling; the line now says "Every module here", since "All four" would undercount the tree F17 extends |
 | F17 | Fixed | `ls .skilled/bin/lib/*.cjs \| wc -l` prints 10 and the tree now lists all 10 |

@@ -135,7 +135,7 @@ Operator decision: **001 merges first**, and wave 1 builds 001, 003, 005, 007 an
   - a leading `cd "$WT"`
   - `PWD="$WT"` exported on the same command
   - the preamble's `REPOSITORY ROOT: $WT` line
-  - `node .skilled/skills/cli-external-orchestration/cli-opencode/scripts/probe-worktree-confinement.cjs` run once against the exact dispatch shape before wave 1 (exit 1 means a tool path left the worktree)
+  - `node .skilled/skills/system-cli-orchestration/cli-opencode/scripts/probe-worktree-confinement.cjs` run once against the exact dispatch shape before wave 1 (exit 1 means a tool path left the worktree)
   - the RM-8 L1 lines (section 7)
 - **Vibe write shape:** `RUN_DIR` is a gitignored scratch folder inside the worktree, below its root. Pass `--add-dir "$WT"` with `VIBE_HOME` outside the checkout. Copy `config.toml` in and render the hooks. Whether that folder needs a `.gitignore` entry, or should live under the phase's own `scratch/` (which is tracked), is for the operator to decide at step 0.
 - **Symlinked dependencies gap.** The worktree wrapper symlinks the shared `node_modules`/`dist` (`sk-git/SKILL.md:74-76`). For each phase, the verifier confirms the suites ran against the worktree's source and not main's built output. This matters most for 001's two `system-spec-kit` suites. If a suite imports a built `dist`, rebuild it inside the worktree first.

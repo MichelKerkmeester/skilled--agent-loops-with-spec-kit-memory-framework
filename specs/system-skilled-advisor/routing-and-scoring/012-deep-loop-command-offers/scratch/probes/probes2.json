@@ -14,7 +14,7 @@
  {"id":"A8","cat":"ambiguous","prompt":"look into why the tests are flaky, in depth","expect":"system-deep-loop research + ask, or sk-code"},
  {"id":"E5","cat":"executor","prompt":"run 5 deep research iterations with cli-opencode on caching strategies","expect":"system-deep-loop research + /deep:research ask"},
  {"id":"E6","cat":"executor","prompt":"run 5 iterations of deep review with cli-codex gpt-5.5 high on skill:sk-code","expect":"system-deep-loop review + /deep:review ask"},
- {"id":"E7","cat":"executor","prompt":"use cli-opencode to run 5 iterations","expect":"system-deep-loop (needs mode) per Gate 4, or cli-external-orchestration"},
+ {"id":"E7","cat":"executor","prompt":"use cli-opencode to run 5 iterations","expect":"system-deep-loop (needs mode) per Gate 4, or system-cli-orchestration"},
  {"id":"F8","cat":"flags","prompt":"continue the deep research for 5 more iterations","expect":"system-deep-loop research + /deep:research ask"},
  {"id":"F9","cat":"flags","prompt":"deep loop convergence check","expect":"/doctor:deep-loop run"},
  {"id":"F10","cat":"flags","prompt":"is my deep-loop graph empty or stale?","expect":"/doctor:deep-loop run"},

@@ -49,16 +49,16 @@
       "references/config/hook-system.md",
       ".opencode/hooks/goal/goal-plugin.md",
       ".opencode/hooks/injection-contract.md",
-      ".opencode/skills/system-skill-advisor/hooks/skill-advisor-hook.md",
-      ".opencode/skills/system-skill-advisor/hooks/skill-advisor-hook-validation.md",
       ".claude/hooks/README.md",
       ".codex/hooks/README.md",
       ".devin/hooks/README.md",
       ".pi/extensions/README.md",
-      ".opencode/hooks/dispatch/README.md",
       ".opencode/hooks/goal/README.md",
       ".opencode/hooks/mcp-route-guard/README.md",
-      ".opencode/hooks/post-edit-quality/README.md"
+      ".opencode/hooks/post-edit-quality/README.md",
+      ".opencode/skills/sk-git/scripts/hooks/pi/README.md",
+      ".opencode/skills/sk-code/sk-code-skilled/references/shared/hooks.md",
+      ".opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md"
     ],
     "entities": [
       {
@@ -116,15 +116,15 @@
         "source": "derived"
       },
       {
-        "name": "skill-advisor-hook.md",
+        "name": "hooks.md",
         "kind": "doc",
-        "path": ".opencode/skills/system-skill-advisor/hooks/skill-advisor-hook.md",
+        "path": ".opencode/skills/sk-code/sk-code-skilled/references/shared/hooks.md",
         "source": "derived"
       },
       {
-        "name": "skill-advisor-hook-validation.md",
+        "name": "goal-hook.md",
         "kind": "doc",
-        "path": ".opencode/skills/system-skill-advisor/hooks/skill-advisor-hook-validation.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
         "source": "derived"
       },
       {
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "The folder `.opencode/skills/system-spec-kit/references/hooks/` holds four documents that describe hooks, not the spec-kit itself: the injection visibility contract, the goal plugin operator contract, and two skill-advisor hook adapter contracts",
     "created_at": "2026-08-04T05:57:43.886Z",
-    "last_save_at": "2026-11-15T07:09:30.741Z",
+    "last_save_at": "2026-12-11T15:08:50.289Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,12 +218,12 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:767473efd6e7477d44b6ad3d2bb341e9d92e3322829bd07cdedf491c8f880c35",
+    "source_fingerprint": "sha256:02c1a0805ec597fd978d61cffcf3a7a94212806475580710ed741e278b153f5a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "0ecdd2aba07d1b4213ba58325b70879be74cbc2c1021f167077cf052f86ec909",
       "plan.md": "fef0d737dd1b39ebde3e3a8c97279587bf3ff56ae7bc7d5695efb9118bb38932",
-      "tasks.md": "38f1e42c728c8f7894f0d8b84d73bb6bde93380c32ec047c55afe73e23b2e07d",
+      "tasks.md": "2efc9feec33ec72b75bacd010801c92febe022d0d4d2dd69583741832b01734c",
       "decision-record.md": "ca8cf937559e0f0ec03bca9a5f10da2d1e038a809249c6e9f13d5305cdd0c1b0",
       "implementation-summary.md": "a097ea8e77204d04ef1f0959ae254500ccea0549687b9be5510c7bf890b74314"
     },

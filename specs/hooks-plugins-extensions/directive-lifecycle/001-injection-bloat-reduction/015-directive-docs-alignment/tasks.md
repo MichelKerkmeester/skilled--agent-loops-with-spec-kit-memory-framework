@@ -21,7 +21,7 @@ _memory:
       - ".opencode/skills/system-spec-kit/mcp-server/ENV-REFERENCE.md"
       - ".opencode/skills/system-skill-advisor/README.md"
       - ".pi/extensions/README.md"
-      - ".opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md"
+      - ".opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md"
     session_dedup:
       fingerprint: "sha256:5cac0101ce84e551aae5342b611036d57f0ac03bd17c5cb8ac17da2fa45a89f4"
       session_id: "2026-08-11-directive-docs-alignment"

@@ -70,7 +70,7 @@
     ".opencode/skills/sk-prompt/SKILL.md",
     ".opencode/skills/mcp-tooling/SKILL.md",
     ".opencode/skills/system-deep-loop/SKILL.md",
-    ".opencode/skills/cli-external-orchestration/SKILL.md",
+    ".opencode/skills/system-cli-orchestration/SKILL.md",
     ".opencode/skills/sk-doc/create-skill/assets/parent-skill/parent-skill-hub-template.md",
     ".opencode/skills/sk-doc/create-skill/assets/parent-skill/scaffold/hub-skill-scaffold.md",
     ".opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/015-routing-coverage-activation-verification/013-compiled-coverage-buildout/spec.md",

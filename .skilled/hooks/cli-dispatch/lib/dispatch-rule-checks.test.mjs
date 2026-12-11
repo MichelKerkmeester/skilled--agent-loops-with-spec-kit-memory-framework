@@ -29,20 +29,13 @@ import {
 } from './opencode-version.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const CLI_ORCHESTRATION = path.resolve(HERE, '../../../skills/cli-external-orchestration');
-// The Jev transport is a mode of the classifier hub. A scan of a single root reads its
-// eight checks as implemented-but-undeclared, so that hub is scanned too, but only for the
-// packets a dispatch shape governs: the Jev client is the one a preflight reads.
-const CLI_CLASSIFIER = path.resolve(HERE, '../../../skills/cli-classifier');
-const PACKET_ROOTS = [CLI_ORCHESTRATION, CLI_CLASSIFIER];
+const CLI_ORCHESTRATION = path.resolve(HERE, '../../../skills/system-cli-orchestration');
 const GOVERNED = new Set(DISPATCH_SHAPES.map((shape) => shape.packetPath));
-const scanned = (root, name) => root === CLI_ORCHESTRATION || GOVERNED.has(`cli-classifier/${name}`);
 const packetSkillDocs = () =>
-  PACKET_ROOTS.flatMap((root) =>
-    fs.readdirSync(root, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory() && entry.name.startsWith('cli-') && scanned(root, entry.name))
-      .map((entry) => path.join(root, entry.name, 'SKILL.md'))
-      .filter((md) => fs.existsSync(md)));
+  fs.readdirSync(CLI_ORCHESTRATION, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && entry.name.startsWith('cli-'))
+    .map((entry) => path.join(CLI_ORCHESTRATION, entry.name, 'SKILL.md'))
+    .filter((md) => fs.existsSync(md));
 const CO = path.join(CLI_ORCHESTRATION, 'cli-opencode/SKILL.md');
 const CC = path.join(CLI_ORCHESTRATION, 'cli-claude-code/SKILL.md');
 const DSH = path.join(CLI_ORCHESTRATION, 'cli-deepseek-harness/SKILL.md');
@@ -1185,37 +1178,6 @@ const CHECK_FIXTURES = {
   'command-v-devin-required': { satisfied: 'npm test', violated: 'devin -p "task"', emptyPath: true },
   'command-v-pi-required': { satisfied: 'npm test', violated: 'pi -p "task"', emptyPath: true },
   'command-v-dsh-required': { satisfied: 'ls .dsh/patches', violated: 'printf x | dsh --profile headless --json -', emptyPath: true },
-  'command-v-jev-required': { satisfied: 'npm test', violated: 'jev noul -q "Is it urgent?" -s @state.txt', emptyPath: true },
-  // Jev reads stdin when the state flag carries no inline value, so the satisfied case is the one
-  // that passes its state explicitly and the violated case is the one that leaves stdin open.
-  'jev-stdin-bounded': {
-    satisfied: 'jev choice -q "Which queue?" -s @state.txt -o a=first -o b=second',
-    violated: 'jev noul -q "Is it urgent?" -s -',
-  },
-  'jev-choice-option-cardinality': {
-    satisfied: 'jev choice -q "Which queue?" -s @state.txt -o a=first -o b=second',
-    violated: 'jev choice -q "Which queue?" -s @state.txt -o only=the only option',
-  },
-  'jev-score-level-cardinality': {
-    satisfied: 'jev score -q "How severe?" -s @state.txt -l low -l high',
-    violated: 'jev score -q "How severe?" -s @state.txt -l only',
-  },
-  'jev-value-not-with-run': {
-    satisfied: 'jev run @request.json --pretty',
-    violated: 'jev run @request.json --value',
-  },
-  'jev-custom-endpoint-required': {
-    satisfied: 'jev noul -q "Is it urgent?" -s @state.txt --provider custom --endpoint https://proxy.example.com/v1/systemone',
-    violated: 'jev noul -q "Is it urgent?" -s @state.txt --provider custom',
-  },
-  'jev-no-inline-credential': {
-    satisfied: 'jev noul -q "Is it urgent?" -s @state.txt',
-    violated: 'TYPESAFE_API_KEY=sk-live-sentinel jev noul -q "Is it urgent?" -s @state.txt',
-  },
-  'jev-mcp-host-only': {
-    satisfied: 'jev noul -q "Is it urgent?" -s @state.txt',
-    violated: 'jev-mcp < request.jsonl',
-  },
   'headless-only': {
     satisfied: DSH_FULL_DISPATCH,
     violated: DSH_FULL_DISPATCH.replace('--profile headless', '--profile web'),
@@ -1380,41 +1342,6 @@ test('ENFORCEMENT GUARD: every check names a command it accepts and one it refus
     }
   } finally {
     process.env.PATH = savedPath;
-  }
-});
-
-// Jev is a transport, not an executor, and its shape has its own false-positive surface: the word
-// appears in this packet's own prose, in the vendor's README and in any command that greps for it.
-// The audit must govern the invocation and not the mention, or a documentation edit reads as a
-// dispatch and the guard refuses the edit.
-test('a jev dispatch is governed from the command, and mentions of it are not', () => {
-  const govern = [
-    ['plain judgment', 'jev noul -q "Is it urgent?" -s @state.txt </dev/null'],
-    ['choice with options', 'jev choice -q "Which queue?" -s @state.txt -o a=first -o b=second'],
-    ['score with levels', 'jev score -q "How severe?" -s @state.txt -l low -l high'],
-    ['batch request', 'jev run @request.json --pretty'],
-    ['state piped in', 'cat state.txt | jev noul -q "Is it urgent?"'],
-    ['piped through an env prefix', 'printf x | JEV_PROVIDER=official jev noul -q "Is it urgent?"'],
-    ['after a setup statement', 'cd /tmp && jev noul -q "Is it urgent?" -s @state.txt </dev/null'],
-    ['wrapped in bash -c', 'bash -c "jev noul -q \\"Is it urgent?\\" -s @state.txt </dev/null"'],
-    ['stdio server started by a shell', 'jev-mcp < request.jsonl'],
-  ];
-  for (const [label, cmd] of govern) {
-    assert.equal(resolveDispatchPacket(cmd)?.skill, 'cli-classifier', `should govern (${label}): ${cmd}`);
-  }
-
-  const doNotGovern = [
-    ['prose quoting it', 'echo "triage with jev choice before dispatch"'],
-    ['grep for the text', 'grep -rn "jev noul" .skilled/skills/cli-classifier/cli-jev'],
-    ['heredoc documenting it', 'python3 - <<\'PY\'\nshape = "jev score -l low -l high"\nPY'],
-    ['node printing it', 'node -e \'console.log("jev run @request.json")\''],
-    ['version probe', 'jev --version'],
-    ['auth management', 'jev auth status'],
-    ['skill install', 'jev install-skills --global'],
-    ['not a dispatch at all', 'git status'],
-  ];
-  for (const [label, cmd] of doNotGovern) {
-    assert.equal(resolveDispatchPacket(cmd), null, `should not govern (${label}): ${cmd}`);
   }
 });
 

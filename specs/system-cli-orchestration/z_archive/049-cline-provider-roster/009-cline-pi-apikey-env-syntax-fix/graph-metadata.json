@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/049-cline-provider-roster/009-cline-pi-apikey-env-syntax-fix",
+  "spec_folder": "system-cli-orchestration/z_archive/049-cline-provider-roster/009-cline-pi-apikey-env-syntax-fix",
+  "parent_id": "system-cli-orchestration/z_archive/049-cline-provider-roster",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "pi cline 401 unauthorized",
+      "cline-pass api key not found pi",
+      "pi env placeholder apiKey syntax",
+      "ox-alpha not available in dispatched pi session",
+      "cline apiKey syntax plan",
+      "pi env placeholder plan",
+      "cline apiKey syntax tasks",
+      "pi env placeholder tasks",
+      "cline apiKey syntax fixed",
+      "pi dispatched session 401 resolved"
+    ],
+    "key_topics": [
+      "cline",
+      "unauthorized",
+      "cline-pass",
+      "api",
+      "key",
+      "found",
+      "env",
+      "placeholder",
+      "apikey",
+      "syntax",
+      "ox-alpha",
+      "available"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".pi/models.json",
+      ".pi/custom-providers.md",
+      ".opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "models.json",
+        "kind": "config",
+        "path": ".pi/models.json",
+        "source": "derived"
+      },
+      {
+        "name": "custom-providers.md",
+        "kind": "doc",
+        "path": ".pi/custom-providers.md",
+        "source": "derived"
+      },
+      {
+        "name": "providers-and-models.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Cline Provider Roster",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Credential",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Test Type",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Dispatched and non-interactive pi sessions could not reach the cline-pass models",
+    "created_at": "2026-08-25T05:01:45.637Z",
+    "last_save_at": "2026-12-11T15:09:15.294Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:18bf8399842b568e3cac1a9c35faf01e89aae98465e9f4ea386c71d630a4db2b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "2ad1a5ab678911ef951d10744a6231f91900a2afc5e1453c9fe484877fe8181c",
+      "plan.md": "623675990737007956e49e592878145e2c5327cd9834ff093227eb8ef0f7d51b",
+      "tasks.md": "6ba685d0b7f2c39c0bc42d92255d4997216182ec2576b4572c3f220c37e6be34",
+      "implementation-summary.md": "ca7c3f1fc428582752f98575b06960684293f80b244cbb662f0161e144c034d0"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -24,10 +24,10 @@ D1 and D2: P1-001 and P1-002 remain confirmed carry-forward findings after adver
 - .opencode/skills/system-spec-kit/mcp-server/tests/test-hang-containment.vitest.ts — absent
 - .opencode/skills/system-spec-kit/mcp-server/tests/live-follow-log-hygiene.vitest.ts — absent
 - Phase 3 and Phase 4 spec, plan, tasks, goal, and implementation-summary documents
-- .opencode/skills/cli-external-orchestration/SKILL.md:169
-- .opencode/skills/cli-external-orchestration/cli-devin/SKILL.md:331-359
-- .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:106-162,604
-- .opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/ and packet 058 documents
+- .opencode/skills/system-cli-orchestration/SKILL.md:169
+- .opencode/skills/system-cli-orchestration/cli-devin/SKILL.md:331-359
+- .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:106-162,604
+- .opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/ and packet 058 documents
 
 ## Findings by Severity
 
@@ -47,7 +47,7 @@ File: .opencode/skills/system-spec-kit/scripts/ops/process-sweep.ts:201-220. Con
 
 #### P1-003 [P1] cli-devin still contains a contradictory permission-mode authority
 
-File: .opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md:42-50,91-99. The audit banner says 3000.6.7 accepts smart and DV-004 inverted, but the global precondition says smart is invalid and must not be treated as valid. cli-reference.md:604 also lists only the old four values. The main glossary/probe at 113,120-134 and the DV-004 stale banner do not remove these contradictory paths. Finding class: cross-consumer. Scope proof: the root playbook is the scenario entry point and links DV-004 at 136-141; the parent rule at SKILL.md:169 makes the installed binary authoritative. Claim: a playbook reader can still conclude smart is invalid. EvidenceRefs: manual-testing-playbook.md:42-50,91-99; smart-permission-doc-runtime-mismatch.md:11-17; cli-reference.md:113,120-134,604; parent SKILL.md:169. Counterevidence sought: 3000.2.17 version qualifier or proof of a narrower environment parser. Alternative explanation: preserving the historical baseline, but it is unqualified. FinalSeverity: P1. Confidence: high. DowngradeTrigger: version-scope old-value statements and prove the environment parser is narrower. Recommendation: reconcile the root precondition and environment table with the canonical probe.
+File: .opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md:42-50,91-99. The audit banner says 3000.6.7 accepts smart and DV-004 inverted, but the global precondition says smart is invalid and must not be treated as valid. cli-reference.md:604 also lists only the old four values. The main glossary/probe at 113,120-134 and the DV-004 stale banner do not remove these contradictory paths. Finding class: cross-consumer. Scope proof: the root playbook is the scenario entry point and links DV-004 at 136-141; the parent rule at SKILL.md:169 makes the installed binary authoritative. Claim: a playbook reader can still conclude smart is invalid. EvidenceRefs: manual-testing-playbook.md:42-50,91-99; smart-permission-doc-runtime-mismatch.md:11-17; cli-reference.md:113,120-134,604; parent SKILL.md:169. Counterevidence sought: 3000.2.17 version qualifier or proof of a narrower environment parser. Alternative explanation: preserving the historical baseline, but it is unqualified. FinalSeverity: P1. Confidence: high. DowngradeTrigger: version-scope old-value statements and prove the environment parser is narrower. Recommendation: reconcile the root precondition and environment table with the canonical probe.
 
 #### P1-004 [P1] Phase 3 completion claims lack a tracked negative-control artifact
 

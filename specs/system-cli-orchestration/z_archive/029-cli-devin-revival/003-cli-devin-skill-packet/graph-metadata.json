@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/029-cli-devin-revival/003-cli-devin-skill-packet",
+  "spec_folder": "system-cli-orchestration/z_archive/029-cli-devin-revival/003-cli-devin-skill-packet",
+  "parent_id": "system-cli-orchestration/z_archive/029-cli-devin-revival",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli-devin skill packet",
+      "cli-devin mode",
+      "system-cli-orchestration 4th mode",
+      "cli-devin skill plan",
+      "cli-devin mode wiring",
+      "4th mode implementation plan",
+      "cli-devin skill tasks",
+      "cli-devin mode task breakdown",
+      "cli-devin decision record",
+      "cli-devin adr",
+      "cli-devin architecture decisions",
+      "cli-devin skill summary"
+    ],
+    "key_topics": [
+      "cli-devin",
+      "skill",
+      "packet",
+      "mode",
+      "system-cli-orchestration",
+      "4th",
+      "plan",
+      "wiring",
+      "implementation",
+      "tasks",
+      "task",
+      "breakdown"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".devin/hooks.v1.json",
+      ".opencode/commands/doctor/scripts/parent-skill-check.cjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.v1.json",
+        "kind": "config",
+        "path": ".devin/hooks.v1.json",
+        "source": "derived"
+      },
+      {
+        "name": "parent-skill-check.cjs",
+        "kind": "file",
+        "path": ".opencode/commands/doctor/scripts/parent-skill-check.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Transition Rules",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Build",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Registry",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow Advisor",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Verification Checklist",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decision Records",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`cli-devin` never previously existed as a mode inside `system-cli-orchestration` — before its 2026-06-08 deprecation it was a standalone top-level skill (`.opencode/skills/cli-devin/`), and the hub (with `cli-opencode`/`cli-claude-code`/`cli-codex` as its 3 modes) was created after that deprecation",
+    "created_at": "2026-07-23T19:51:58.753Z",
+    "last_save_at": "2026-12-11T15:09:11.912Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:12c330e20f2615961d7bafa130c64bfbe986606b728214a23c2d331bf4fc0f0a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b60203ce264f82a656c7404f4a50383ffcf5ae3cd66e8a4b3b4972fc7bee2fb9",
+      "plan.md": "2b29185299d9213bf4c018ff52f78ee18fa481664a3b08034230909eb3c6e1e8",
+      "tasks.md": "f47060fada7a1a9dec992c4b8380f9a7a16450563ef67a8900f917fb28f99b36",
+      "decision-record.md": "5070042fd1f0a722a7450ab94e6eec257d6f3ea986ffc4b88b1588ab22bfcea1",
+      "implementation-summary.md": "aa60442edd2b79b7d30b19bba200db2fd5e32ae105048a4ecda838d0906fc3f3"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

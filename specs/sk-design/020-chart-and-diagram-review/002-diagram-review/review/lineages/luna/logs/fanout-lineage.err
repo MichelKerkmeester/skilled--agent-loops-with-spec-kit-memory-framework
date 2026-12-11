@@ -341,7 +341,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/README.md",
       "phrases": [
         "opencode cli"
       ],
@@ -349,15 +349,15 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/benchmark/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/benchmark/README.md",
       "phrases": [
-        "cli external orchestration skill benchmark artifacts"
+        "system cli orchestration skill benchmark artifacts"
       ],
       "score": 0
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/assets/prompt-templates.md",
       "phrases": [
         "claude code review prompt template"
       ],
@@ -365,7 +365,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/benchmark/README.md",
       "phrases": [
         "cli claude code skill benchmark artifacts"
       ],
@@ -373,7 +373,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md",
       "phrases": [
         "claude code vs opencode comparison"
       ],
@@ -381,7 +381,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/integration-patterns.md",
       "phrases": [
         "generate review fix cycle"
       ],
@@ -1403,7 +1403,7 @@ exec
 .opencode/commands/deep/assets/deep-review-auto.yaml:1407:                timeoutSeconds: executor.timeoutSeconds,
 .opencode/commands/deep/assets/deep-review-auto.yaml:1409:                executor,
 .opencode/commands/deep/assets/deep-review-auto.yaml:1420:          timeout_seconds: "{config.executor.timeoutSeconds}"
-.opencode/commands/deep/assets/deep-review-auto.yaml:1429:            - "cli-opencode self-invocation guard: this single-executor branch must only run from a non-OpenCode dispatch surface (Claude Code/raw shell). Explicit parallel-detached cli-opencode fan-out is handled by step_fanout_spawn_cli/fanout-run.cjs, not this branch. the `cli-external-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md`) §SELF-INVOCATION PROHIBITED contract is the authoritative gate"
+.opencode/commands/deep/assets/deep-review-auto.yaml:1429:            - "cli-opencode self-invocation guard: this single-executor branch must only run from a non-OpenCode dispatch surface (Claude Code/raw shell). Explicit parallel-detached cli-opencode fan-out is handled by step_fanout_spawn_cli/fanout-run.cjs, not this branch. the `system-cli-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md`) §SELF-INVOCATION PROHIBITED contract is the authoritative gate"
 .opencode/commands/deep/assets/deep-review-auto.yaml:1441:            } from './.opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts';
 .opencode/commands/deep/assets/deep-review-auto.yaml:1447:            // Fail closed: a requested codex executor must dispatch codex or abort,
 .opencode/commands/deep/assets/deep-review-auto.yaml:1448:            // never silently degrade to another executor. Undetected absence is what
@@ -2764,11 +2764,11 @@ exec
           notes:
             - "Routed through runAuditedExecutorCommand so opencode produces INTENT + COMPLETION dispatch receipts; recursion guard + env allowlist enforced via buildExecutorDispatchEnv"
             - "Fail closed before dispatch unless the rendered containment sections exist, --dir is an isolated linked worktree, the primary worktree is clean, and current-worktree changes are confined to artifact_dir both by name and after every path component is resolved through symlinks; append the recovery-baseline commit to state_log"
-            - "input:'' yields closed stdin (EOF), equivalent to </dev/null — opencode v1.14.39 reads stdin at startup and hangs at 0% CPU after +60s snapshot prune without it (the `cli-external-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md`) §4 ALWAYS rule)"
+            - "input:'' yields closed stdin (EOF), equivalent to </dev/null — opencode v1.14.39 reads stdin at startup and hangs at 0% CPU after +60s snapshot prune without it (the `system-cli-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md`) §4 ALWAYS rule)"
             - "opencode run takes a positional message; prompt is the route-proof preamble + iteration body"
             - "--variant maps reasoningEffort to opencode's provider-specific reasoning lever (e.g., high, medium, minimal)"
             - "--dangerously-skip-permissions enables hands-off automation; sandboxMode='read-only' is not currently honored (no opencode equivalent)"
-            - "cli-opencode self-invocation guard: this single-executor branch must only run from a non-OpenCode dispatch surface (Claude Code/raw shell). Explicit parallel-detached cli-opencode fan-out is handled by step_fanout_spawn_cli/fanout-run.cjs, not this branch. the `cli-external-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md`) §SELF-INVOCATION PROHIBITED contract is the authoritative gate"
+            - "cli-opencode self-invocation guard: this single-executor branch must only run from a non-OpenCode dispatch surface (Claude Code/raw shell). Explicit parallel-detached cli-opencode fan-out is handled by step_fanout_spawn_cli/fanout-run.cjs, not this branch. the `system-cli-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md`) §SELF-INVOCATION PROHIBITED contract is the authoritative gate"
         if_cli_codex:
           command: |
             node --experimental-strip-types --input-type=module <<'EOF'

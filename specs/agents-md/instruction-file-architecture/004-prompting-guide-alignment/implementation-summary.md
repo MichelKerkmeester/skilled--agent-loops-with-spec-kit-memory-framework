@@ -128,7 +128,7 @@ Every finding the synthesis repeats was re-opened at both its vendor line and it
 | `check-repo-rules.cjs` | PASS 9/9, exit 0, rerun at closeout |
 | sk-doc `validate_document.py`, sk-prompt files and changelog | VALID on all nine edited sk-prompt docs, rerun at closeout |
 | sk-doc `validate_document.py`, `AGENTS.md`, `REPO RULES.md`, four rules | One issue each (missing "overview", read as README type), identical at base `c70180f373`; rechecked at closeout for `AGENTS.md` and `blast-radius.md` |
-| Frontmatter-version gate, sk-prompt and cli-external-orchestration | ok=37 and ok=433, exit 0, run from the worktree with the main checkout's engine |
+| Frontmatter-version gate, sk-prompt and system-cli-orchestration | ok=37 and ok=433, exit 0, run from the worktree with the main checkout's engine |
 | Hermes skill mirrors | PASS 70/70, rerun at closeout |
 | sk-prompt playbook package | 28 scenarios, 0 errors, 3 advisory warnings that main also shows, exit 0 |
 | Runtime, Codex agent, Codex prompt, hook-registration mirrors | PASS 168, 12, 33, 4 files; exit 0 each |
@@ -145,7 +145,7 @@ Every finding the synthesis repeats was re-opened at both its vendor line and it
 
 1. **The agent emphasis labels are still in place.** Packet `014-agent-emphasis-register` plans their removal from the template and all agents.
 2. **The worktree has no shared dependencies.** Post-edit hooks and `check-agent-mirror-sync.cjs` cannot load `@spec-kit/shared` here, so those checks ran from the main checkout's copy.
-3. **Adjacent defects, reported and not fixed.** The drift-guard errors in `cli-jev` probe scripts and old containment copies; `child-dispatch-preamble.md:61`'s files-on-disk completion line; the cli-devin docs' default permission mode, default model, Gemini note and unlisted Grok; em dashes in `answer-the-actual-request.md` against `communication-prose.md`; the hub `ROUTER.md:61` roster line, which omits GPT-6 Luna and feeds compiled routing; nine `fanout-run` tests that failed in the loaded baseline run and passed on the quiet rerun, so they look load-sensitive rather than broken.
+3. **Adjacent defects, reported and not fixed.** The drift-guard errors in old containment copies; `child-dispatch-preamble.md:61`'s files-on-disk completion line; the cli-devin docs' default permission mode, default model, Gemini note and unlisted Grok; em dashes in `answer-the-actual-request.md` against `communication-prose.md`; the hub `ROUTER.md:61` roster line, which omits GPT-6 Luna and feeds compiled routing; nine `fanout-run` tests that failed in the loaded baseline run and passed on the quiet rerun, so they look load-sensitive rather than broken.
 <!-- /ANCHOR:limitations -->
 
 ---

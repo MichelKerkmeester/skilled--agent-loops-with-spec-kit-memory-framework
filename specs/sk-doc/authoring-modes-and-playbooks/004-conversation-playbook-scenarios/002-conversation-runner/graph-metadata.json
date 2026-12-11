@@ -207,7 +207,7 @@
     ],
     "causal_summary": "A conversation script is only useful if something can play it into a real session",
     "created_at": "2026-11-01T21:03:58Z",
-    "last_save_at": "2026-11-15T07:19:01.925Z",
+    "last_save_at": "2026-12-11T15:08:54.192Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,13 +218,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:74f4daf4b32dc79748210ad64789bb3de9d814887034abbe8de6f111ad2a2ca8",
+    "source_fingerprint": "sha256:f5f1759841e62b1bfe8286b09598bca0583e76e565e5bf37df47451f35f994c0",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "94f2fa4fd028bb244b178041ce811b4b666f9a704bb24d8c669ee75b69c955d5",
-      "plan.md": "6494c165a7a42ceef02ae76d16bbfef59489d5b3a9aac987a89fe7f3fa1c784e",
+      "plan.md": "ce3e75edcfcb32cbe3e5d4327698d05b5150f57399bc47e13ff50a996b5b3dac",
       "tasks.md": "85cd42166dc0f39044cadce2d1ec8b27bcd7fffde4a5078b1a7144ea4fdbf49d",
-      "implementation-summary.md": "a681ddf259d6e6c1f460c0a277b1af0e14047964a55ea308adcb334330b58e67"
+      "implementation-summary.md": "fd2ebe0c85b591ce06da383596e071fe0eb7d107d1fc705df6195c563dc1f3f5"
     },
     "last_active_at": null
   }

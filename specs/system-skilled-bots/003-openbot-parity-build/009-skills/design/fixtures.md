@@ -28,13 +28,12 @@ The checker resolves its own skilled tree, so a fixture names a real skill and t
 | `system-spec-kit` | 28,798 | no |
 | `cli-orca` | 17,505 | no |
 | `sk-prompt` | 17,093 | no |
-| `cli-external-orchestration` | 14,451 | yes |
+| `system-cli-orchestration` | 14,451 | yes |
 | `mcp-code-mode` | 14,144 | yes |
 | `sk-code` | 13,782 | yes |
 | `system-skill-advisor` | 12,864 | yes |
 | `sk-doc` | 12,401 | yes |
 | `system-deep-loop` | 11,165 | yes |
-| `cli-classifier` | 8,855 | yes |
 | `mcp-tooling` | 8,177 | yes |
 | `mcp-browser-use` | 7,969 | yes |
 | `sk-design` | 7,336 | yes |

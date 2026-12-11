@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/026-cli-external-parent/008-cutover-and-rollout",
+  "spec_folder": "system-cli-orchestration/z_archive/026-cli-external-parent/008-cutover-and-rollout",
+  "parent_id": "system-cli-orchestration/z_archive/026-cli-external-parent",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli-external cutover",
+      "parent skill strict check",
+      "recursive spec validation",
+      "fail-open hook trigger test",
+      "phase 008 rollout",
+      "cli-external cutover plan",
+      "terminal gate plan",
+      "fail-open hook trigger test plan",
+      "parent rollup plan",
+      "phase 008 plan",
+      "cli-external cutover tasks",
+      "terminal gate tasks"
+    ],
+    "key_topics": [
+      "cli-external",
+      "cutover",
+      "parent",
+      "skill",
+      "strict",
+      "check",
+      "recursive",
+      "spec",
+      "validation",
+      "fail-open",
+      "hook",
+      "trigger"
+    ],
+    "importance_tier": "normal",
+    "status": "planned",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview This",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Terminal",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "benchmark",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 2: Implementation",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The cli-external parent-hub merge is not provably done until it clears the same strict enforcement bar the canonical parent hubs clear, AND until the fail-open PreToolUse dispatch hook is proven to still fire from its new path",
+    "created_at": "2026-07-09T18:58:29Z",
+    "last_save_at": "2026-12-11T15:09:11.280Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md"
+    ],
+    "source_fingerprint": "sha256:848f4d54758a4d640fa03266c2c67ad2edcba1729d8f18d9da2611cfa6f37ae2",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "4de0c2673b9c9aa504d03ae2c212b98c5465a8b53391b8231b05e59b5118fe53",
+      "plan.md": "f7f5d8670a1d55b61558b66ea1bf4debb03745963d509cbc5de483b05be3c1fa",
+      "tasks.md": "26b4696879a5c1668481f1b7ce87ff64d633fb890d4ec71bc6e413c191effb98"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

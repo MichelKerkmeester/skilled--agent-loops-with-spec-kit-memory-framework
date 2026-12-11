@@ -15,8 +15,8 @@ _memory:
     next_safe_action: "Hand the finished cli dispatch-rule series to the operator"
     blockers: []
     key_files:
-      - ".skilled/skills/cli-external-orchestration/cli-hermes/SKILL.md"
-      - ".skilled/skills/cli-external-orchestration/cli-pi/SKILL.md"
+      - ".skilled/skills/system-cli-orchestration/cli-hermes/SKILL.md"
+      - ".skilled/skills/system-cli-orchestration/cli-pi/SKILL.md"
     session_dedup:
       fingerprint: "sha256:75f95096d2e64c413d317096f43d80a02d88fddd0acf49043fa4502ecf3055ea"
       session_id: "scaffold-065-cli-hermes-pi-dispatch-rules"
@@ -62,14 +62,14 @@ cli-pi points one-shot dispatches at the child dispatch envelope in its `referen
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/cli-external-orchestration/cli-hermes/SKILL.md` | Modified | Five rule sites, version 1.0.4.0 |
-| `.skilled/skills/cli-external-orchestration/cli-hermes/changelog/v1.0.4.0.md` | Created | Changelog entry |
-| `.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md` | Modified | Five rule sites, version 1.5.11.0 |
-| `.skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.11.0.md` | Created | Changelog entry |
+| `.skilled/skills/system-cli-orchestration/cli-hermes/SKILL.md` | Modified | Five rule sites, version 1.0.4.0 |
+| `.skilled/skills/system-cli-orchestration/cli-hermes/changelog/v1.0.4.0.md` | Created | Changelog entry |
+| `.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md` | Modified | Five rule sites, version 1.5.11.0 |
+| `.skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.11.0.md` | Created | Changelog entry |
 | `.hermes/skills/cli-hermes/SKILL.md` | Regenerated | Hermes copy of the skill |
 | `.hermes/skills/cli-pi/SKILL.md` | Regenerated | Hermes copy of the skill |
-| `.skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json` | Regenerated | Runtime routing manifest for the cli hub |
-| `specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/cli-external-orchestration/manifest.json` | Regenerated | Authored source of that manifest |
+| `.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json` | Regenerated | Runtime routing manifest for the cli hub |
+| `specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/system-cli-orchestration/manifest.json` | Regenerated | Authored source of that manifest |
 | `specs/system-speckit/runtime-and-release/001-system-speckit-v4/spec.md` | Modified | Row 65 in the phase map |
 | `specs/system-speckit/runtime-and-release/001-system-speckit-v4/064-cli-devin-cursor-dispatch-rules/spec.md` | Modified | Phase count and successor |
 <!-- /ANCHOR:what-built -->
@@ -111,7 +111,7 @@ As in phases 63 and 64, the edit made the cli hub's routing manifest stale. The 
 | Each new text in its `SKILL.md` | Exactly once, all twelve |
 | Changelogs against the brief | Byte-identical |
 | Old-wording sweep over all seven cli `SKILL.md` | No hits, exit 1 |
-| `compiled-route-guard.cjs` | Before the refresh: cli-external-orchestration needs a re-mint, exit 1. After: all hubs fresh, exit 0 |
+| `compiled-route-guard.cjs` | Before the refresh: system-cli-orchestration needs a re-mint, exit 1. After: all hubs fresh, exit 0 |
 | `sync-skills-hermes.cjs --check` | Before: 2 drifted, exit 1. After: 70 copies in sync, exit 0 |
 | The other eight mirror generators, `--check` | All PASS, exit 0, before and after |
 | Runtime against authored manifest | Byte-identical after the copy; before it only the policy hash differed |

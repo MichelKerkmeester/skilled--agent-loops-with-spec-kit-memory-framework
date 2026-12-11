@@ -77,7 +77,7 @@ Make the runtime dispatch surface a superset of the curated catalog: every catal
 ### Out of Scope
 - Pruning the curated-out aliases (`adaptive`, `opus`, `sonnet`, `claude`, `haiku`, `gpt`, `gemini`, `codex`, `swe-1-6`) — kept for now so existing deep-loop configs cannot break; pruning needs a config sweep first (future packet)
 - Any change to the PI or CURSOR allowlists — both already match their curated catalogs
-- cli-devin skill docs — already aligned under packet 033 in the cli-external-orchestration track
+- cli-devin skill docs — already aligned under packet 033 in the system-cli-orchestration track
 
 ### Files to Change
 

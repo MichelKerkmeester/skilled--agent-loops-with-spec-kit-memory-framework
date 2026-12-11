@@ -2,17 +2,14 @@
 // ───────────────────────────────────────────────────────────────────
 // MODULE: Citation Drift Scan
 // ───────────────────────────────────────────────────────────────────
-// Measures whether a sentence's citation still points at the code window it
-// claims. The default run prints the census and makes no model call, reads no
-// credential and writes no file. --advise <doc>... checks only the citations
-// in those documents, stays silent without a stored Jev credential and always
-// exits 0.
+// Counts the `path:line` citations in the prose of tracked documents and
+// resolves each one against the tracked files at HEAD. The run makes no model
+// call and reads no credential; only --rebuild-redirects writes a file.
 //
 // Usage:
-//   node cite-drift-scan.mjs [--corpus <skills|specs|all>] [--moved] [--overlap] [--draw --seed <n>] [--jev] [--out <dir>] [--labels <file>] | --advise <doc>... [--out <dir>]
+//   node cite-drift-scan.mjs [--corpus <skills|specs|all>] [--moved] [--rebuild-redirects <path>]
 //
-// Exit codes: 0 = report printed, a skipped or stopped arm included; 2 = bad
-// invocation or unreadable input, refused before any call.
+// Exit codes: 0 = report printed; 2 = bad invocation or unreadable input.
 // ───────────────────────────────────────────────────────────────────
 
 import { spawnSync } from 'node:child_process';
@@ -21,52 +18,6 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-
-import {
-  BACKOFF_MS,
-  CITATION_RE,
-  INSTRUCTION,
-  KEEP_RULE_LINE,
-  WINDOW_RADIUS_LINES,
-  flagByIdentifierOverlap,
-  jevGate,
-  labelCounts,
-  measurementIdentity,
-  runAdvise,
-  runJevArm,
-  scoreComparators,
-  sha256Hex,
-} from './classifier-cite-drift-scan.mjs';
-
-export {
-  ADVISE_BUDGET_MS,
-  ADVISE_MAX_CITATIONS,
-  ADVISE_OPT_OUT_ENV,
-  ADVISE_PREFIX,
-  BACKOFF_MS,
-  CITATION_RE,
-  FLAG_THRESHOLD,
-  INSTRUCTION,
-  JEV_RERUNS,
-  JEV_VERSION,
-  KEEP_RULE_LINE,
-  WINDOW_RADIUS_LINES,
-  binomialTail,
-  brierScore,
-  decideVerdict,
-  flagByIdentifierOverlap,
-  identifierTokens,
-  jevGate,
-  labelCounts,
-  nearestRank,
-  runAdvise,
-  runJevArm,
-  scoreComparators,
-  sha256Hex,
-  spawnCall,
-  verdictLine,
-  which,
-} from './classifier-cite-drift-scan.mjs';
 
 // ───────────────────────────────────────────────────────────────────
 // 1. CONSTANTS
@@ -77,11 +28,8 @@ const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 /** Repository root five levels above this shared script. */
 export const REPO_ROOT = path.resolve(SCRIPT_DIR, '..', '..', '..', '..', '..');
 
-/** This skill's root, two levels above the script. */
-export const SKILL_ROOT = path.resolve(SCRIPT_DIR, '..', '..');
-
-/** Default labels file beside the script; only --draw writes it. */
-export const LABELS_PATH = path.join(SCRIPT_DIR, 'cite-drift-labels.jsonl');
+/** Tracked-file citation with an optional inclusive line range. */
+export const CITATION_RE = /(?<![\w./+-])([A-Za-z0-9_./+-]+\.(?:ts|cjs|mjs|js|py|md|json|sh)):(\d+)(?:-(\d+))?/g;
 
 /** Opening or closing line of a fenced block; fenced lines carry no prose. */
 export const FENCE_RE = /^\s*(?:```|~~~)/;
@@ -96,24 +44,8 @@ function paragraphBounds(lines, lineIndex) {
   return { start, end };
 }
 
-/** The full paragraph around one line, the unit a claim is read in. */
-function paragraphClaim(lines, lineIndex) {
-  const { start, end } = paragraphBounds(lines, lineIndex);
-  return lines.slice(start, end + 1).join('\n').trim();
-}
-
-/** Evidence-only pointers have no proposition for a live draw to assess. */
-function hasClaim(claim) {
-  const text = claim
-    .replace(CITATION_RE, ' ')
-    .replace(/(?:\*\*)?(?:evidence|source|reference)(?:\*\*)?\s*[:：-]?/gi, ' ')
-    .replace(/[`*_]/g, ' ')
-    .trim();
-  return /[\p{L}\p{N}]/u.test(text);
-}
-
 /** Usage line printed when an invocation misses an input. */
-export const USAGE = 'usage: node cite-drift-scan.mjs [--corpus <skills|specs|all>] [--moved] [--overlap] [--draw --seed <n>] [--jev] [--out <dir>] [--labels <file>] | --advise <doc>... [--out <dir>]';
+export const USAGE = 'usage: node cite-drift-scan.mjs [--corpus <skills|specs|all>] [--moved] [--rebuild-redirects <path>]';
 
 /** Prefix redirect table beside the script, derived from the git rename record. */
 export const REDIRECTS_PATH = path.join(SCRIPT_DIR, 'cite-drift-redirects.json');
@@ -143,30 +75,6 @@ const GIT_MAX_BUFFER = 268435456;
 // at 0% CPU, and every caller with it, the spec validator included. Turning
 // the monitor off costs a plain index scan and returns the same output.
 const GIT_NO_FSMONITOR = ['-c', 'core.fsmonitor=false'];
-
-/** Live rows an operator labels; the rest of the draw is construction-labeled. */
-export const LIVE_ROWS = 20;
-
-/** Constructed rows, each a citation whose window moved down its own file. */
-export const CONSTRUCTED_ROWS = 20;
-
-/** Lines a constructed window moves past the cited line. */
-export const CONSTRUCT_OFFSET_LINES = 60;
-
-/** Minimum distance between a constructed window's centre and the cited line. */
-export const CONSTRUCT_MIN_GAP_LINES = 20;
-
-/** A target shorter than this cannot hold a clearly separate window. */
-export const CONSTRUCT_MIN_FILE_LINES = 80;
-
-/** Rows carrying a verdict that the label gate needs before scoring. */
-export const LABEL_GATE = 40;
-
-/** Bounds one model call; a spawn past this is unmeasured, not an answer. */
-export const CALL_TIMEOUT_MS = 90000;
-
-/** The 10-point gain over the baseline that the keep rule requires. */
-export const MARGIN_LINE = 'margin: 0.10';
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CENSUS
@@ -445,7 +353,7 @@ export function resolveCitation(citation, { tracked, repoRoot, skillRoot = null,
   return { status: 'unresolved', path: null, endLine: null };
 }
 
-/** Read one committed path once when census and draw share their cache. */
+/** Read one committed path once and serve every later lookup from the cache. */
 function readCommittedText(repoRoot, commit, filePath, readCache) {
   const cacheKey = `${commit}:${filePath}`;
   if (readCache?.has(cacheKey)) return readCache.get(cacheKey);
@@ -713,7 +621,7 @@ export function corpusDocs(tracked, corpus) {
  * @param {string} repoRoot
  * @param {Set<string>} tracked
  * @param {Map<string, string|null>} [readCache]
- * @param {{ corpus?: 'skills'|'specs'|'all', redirects?: Array<{ from: string, to: string }>, overlap?: boolean }} [options]
+ * @param {{ corpus?: 'skills'|'specs'|'all', redirects?: Array<{ from: string, to: string }> }} [options]
  * @returns {{
  *   commit: string,
  *   corpus: string,
@@ -723,7 +631,6 @@ export function corpusDocs(tracked, corpus) {
  *   total: { citations: number, dead: number },
  *   dead: Array<{ doc: string, line: number, target: string, targetLine: number }>,
  *   moved: Array<{ doc: string, family: string, line: number, target: string, targetLine: number, path: string, status: string }>,
- *   overlap: Array<{ doc: string, line: number, target: string, targetLine: number, path: string }>,
  *   refused: number
  * }}
  */
@@ -740,8 +647,6 @@ export function buildCensus(repoRoot, tracked, readCache = new Map(), options = 
   const lineCounts = new Map();
   const dead = [];
   const moved = [];
-  const overlap = [];
-  const checkOverlap = options.overlap === true;
 
   const docs = corpusDocs(tracked, corpus);
   prefetchCommitted(repoRoot, commit, docs.map((entry) => entry.doc), readCache);
@@ -760,16 +665,6 @@ export function buildCensus(repoRoot, tracked, readCache = new Map(), options = 
         dead.push({ doc, line: citation.line, target: citation.target, targetLine: citation.targetLine });
       } else if (status === 'moved_in_range' || status === 'moved_past_end') {
         moved.push({ doc, family, line: citation.line, target: citation.target, targetLine: citation.targetLine, path: resolvedPath, status });
-      }
-      // Advisory: a citation that resolves in range but whose window holds none
-      // of the identifiers the citing line names has likely drifted to another line.
-      if (checkOverlap && (status === 'in_range' || status === 'moved_in_range')) {
-        const end = citation.targetLineEnd ?? citation.targetLine;
-        const windowText = readWindow(repoRoot, commit, resolvedPath,
-          citation.targetLine - WINDOW_RADIUS_LINES, end + WINDOW_RADIUS_LINES, readCache).join('\n');
-        if (flagByIdentifierOverlap(citation.sentence, windowText, citation.target)) {
-          overlap.push({ doc, line: citation.line, target: citation.target, targetLine: citation.targetLine, path: resolvedPath });
-        }
       }
     }
     groups[family].set(group, counts);
@@ -802,7 +697,6 @@ export function buildCensus(repoRoot, tracked, readCache = new Map(), options = 
     total: project(totals),
     dead: [...dead].sort(byDocLine),
     moved: [...moved].sort(byDocLine),
-    overlap: [...overlap].sort(byDocLine),
     refused: totals.refused,
   };
 }
@@ -820,400 +714,27 @@ function countFields(counts, withRefused) {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 3. DRAW
+// 3. ENTRY POINT
 // ───────────────────────────────────────────────────────────────────
 
 /**
- * Every line of one file as the recorded commit holds it, split the way
- * extractCitations reads documents. Null when the commit does not hold it.
- * @param {string} repoRoot
- * @param {string} commit
- * @param {string} filePath Repo-relative tracked path.
- * @param {Map<string, string|null>} [readCache]
- * @returns {string[]|null}
- */
-function readCommittedLines(repoRoot, commit, filePath, readCache) {
-  const text = readCommittedText(repoRoot, commit, filePath, readCache);
-  if (text === null) return null;
-  if (text === '') return [];
-  const lines = text.split(/\r?\n/);
-  if (lines[lines.length - 1] === '') lines.pop();
-  return lines;
-}
-
-/**
- * Committed lines `start` to `end`, both inclusive and 1-based, of one file. A
- * range past the file end yields only the lines that exist.
- * @param {string} repoRoot
- * @param {string} commit
- * @param {string} filePath Repo-relative tracked path.
- * @param {number} start First line, 1-based.
- * @param {number} end Last line, inclusive.
- * @param {Map<string, string|null>} [readCache]
- * @returns {string[]}
- */
-export function readWindow(repoRoot, commit, filePath, start, end, readCache) {
-  const lines = readCommittedLines(repoRoot, commit, filePath, readCache);
-  if (lines === null) return [];
-  const first = Math.max(1, start);
-  const last = Math.min(lines.length, end);
-  return first > last ? [] : lines.slice(first - 1, last);
-}
-
-/**
- * A small seeded PRNG (mulberry32). The same seed replays the same picks, so a
- * draw can be reproduced without carrying any other state.
- * @param {number} seed
- * @returns {() => number} Successive values in [0, 1).
- */
-function mulberry32(seed) {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/**
- * In-range citations of every scanned skill document, grouped by skill, read
- * through the recorded commit so a later edit cannot move a row. Only a path
- * that resolves as written qualifies: a moved or basename-only match points at
- * a file the sentence never named, so its window would not test the claim.
- * @param {{ perSkill: Array<{ skill: string }> }} census
- * @param {string} repoRoot
- * @param {string} commit
- * @param {Map<string, string|null>} readCache
- * @returns {Map<string, Array<object>>}
- */
-function inRangePools(census, repoRoot, commit, readCache) {
-  const tracked = listTrackedFiles(repoRoot);
-  const pools = new Map(census.perSkill.map((entry) => [entry.skill, []]));
-  const docs = [...tracked]
-    .filter((entry) => entry.startsWith('.skilled/skills/') && entry.endsWith('.md'))
-    .sort();
-  for (const doc of docs) {
-    const skill = doc.split('/')[2];
-    const pool = pools.get(skill);
-    if (pool === undefined) continue;
-    const lines = readCommittedLines(repoRoot, commit, doc, readCache);
-    if (lines === null) continue;
-    const skillRoot = `.skilled/skills/${skill}`;
-    for (const citation of extractCitations(lines.join('\n'), doc)) {
-      const { status, path: resolved } = resolveCitation(citation, { tracked, repoRoot, skillRoot });
-      if (status === 'in_range' && resolved !== null) pool.push({ ...citation, path: resolved });
-    }
-  }
-  return pools;
-}
-
-/**
- * One labels row. It carries no window text, only what locates the window and
- * lets a later read check that the window still shows the same lines.
- * @param {object} entry Resolved citation.
- * @param {'live'|'constructed'} kind
- * @param {number} windowStart
- * @param {number} windowEnd
- * @param {string[]} windowLines
- * @param {number} ordinal 1-based position within the kind.
- * @param {string} commit
- * @returns {object}
- */
-function drawRow(entry, kind, windowStart, windowEnd, windowLines, ordinal, commit) {
-  return {
-    id: `${kind}-${String(ordinal).padStart(2, '0')}`,
-    doc: entry.doc,
-    doc_line: entry.line,
-    target: entry.path,
-    target_line: entry.targetLine,
-    window_start: windowStart,
-    window_end: windowEnd,
-    commit,
-    claim_unit: 'paragraph',
-    claim_sha12: sha256Hex(entry.claim).slice(0, 12),
-    window_sha12: sha256Hex(windowLines.join('\n')).slice(0, 12),
-    kind,
-    verdict: kind === 'constructed' ? 'contradicts' : null,
-    labeler: kind === 'constructed' ? 'construction' : null,
-  };
-}
-
-/**
- * The labels rows for one seed: live in-range citations plus the same number of
- * constructed rows whose window moved down the same file, so a labelled set
- * holds known-drifted windows beside citations that may still hold. One pick
- * per skill per pass keeps a large skill from crowding out a smaller one.
- * @param {{ census: object, repoRoot: string, commit: string, seed: number, readCache?: Map<string, string|null> }} input
- * @returns {Array<object>}
- */
-export function drawRows({ census, repoRoot, commit, seed, readCache = new Map() }) {
-  const pools = inRangePools(census, repoRoot, commit, readCache);
-  const random = mulberry32(seed);
-  const lineCache = new Map();
-  const linesOf = (filePath) => {
-    if (!lineCache.has(filePath)) lineCache.set(filePath, readCommittedLines(repoRoot, commit, filePath, readCache));
-    return lineCache.get(filePath);
-  };
-
-  const passes = (count, build, isEligible = () => true) => {
-    const rows = [];
-    let progressed = true;
-    while (rows.length < count && progressed) {
-      progressed = false;
-      for (const pool of pools.values()) {
-        if (rows.length >= count) break;
-        if (pool.length === 0) continue;
-        const entry = pool.splice(Math.floor(random() * pool.length), 1)[0];
-        progressed = true;
-        if (!isEligible(entry)) continue;
-        const row = build(entry, rows.length + 1);
-        if (row !== null) rows.push(row);
-      }
-    }
-    return rows;
-  };
-
-  const live = passes(LIVE_ROWS, (entry, ordinal) => {
-    const lines = linesOf(entry.path);
-    if (lines === null) return null;
-    const start = Math.max(1, entry.targetLine - WINDOW_RADIUS_LINES);
-    const end = Math.min(lines.length, entry.targetLine + WINDOW_RADIUS_LINES);
-    const windowLines = readWindow(repoRoot, commit, entry.path, start, end, readCache);
-    return drawRow(entry, 'live', start, end, windowLines, ordinal, commit);
-  }, (entry) => hasClaim(entry.claim));
-  if (live.length < LIVE_ROWS) throw new Error(`draw: ${live.length} live citations, need ${LIVE_ROWS}`);
-
-  const constructed = passes(CONSTRUCTED_ROWS, (entry, ordinal) => {
-    const lines = linesOf(entry.path);
-    if (lines === null || lines.length < CONSTRUCT_MIN_FILE_LINES) return null;
-    const centre = ((entry.targetLine + CONSTRUCT_OFFSET_LINES - 1) % lines.length) + 1;
-    const direct = Math.abs(centre - entry.targetLine);
-    if (Math.min(direct, lines.length - direct) < CONSTRUCT_MIN_GAP_LINES) return null;
-    const start = Math.max(1, centre - WINDOW_RADIUS_LINES);
-    const end = Math.min(lines.length, centre + WINDOW_RADIUS_LINES);
-    const windowLines = readWindow(repoRoot, commit, entry.path, start, end, readCache);
-    return drawRow(entry, 'constructed', start, end, windowLines, ordinal, commit);
-  });
-  if (constructed.length < CONSTRUCTED_ROWS) throw new Error(`draw: ${constructed.length} constructed citations, need ${CONSTRUCTED_ROWS}`);
-
-  return [...live, ...constructed];
-}
-
-/**
- * Rows from a JSONL labels file. Blank lines are skipped; a malformed row names
- * its 1-based line so the file can be repaired.
- * @param {string} text
- * @returns {Array<object>}
- */
-export function parseLabels(text) {
-  const rows = [];
-  const lines = text.split(/\r?\n/);
-  for (let index = 0; index < lines.length; index += 1) {
-    const line = lines[index];
-    if (line.trim() === '') continue;
-    let record;
-    try {
-      record = JSON.parse(line);
-    } catch {
-      throw new Error(`labels row ${index + 1}: not JSON`);
-    }
-    if (record === null || typeof record !== 'object' || Array.isArray(record)) {
-      throw new Error(`labels row ${index + 1}: not JSON`);
-    }
-    rows.push(record);
-  }
-  return rows;
-}
-
-// ───────────────────────────────────────────────────────────────────
-// 4. COMPARATORS AND LABEL GATE
-// ───────────────────────────────────────────────────────────────────
-
-/**
- * Sentence, row-selected claim unit and window text of every labels row, read
- * at the recorded commit so a later edit cannot move the measured text.
- * @param {string} repoRoot
- * @param {Array<object>} rows
- * @param {Map<string, string|null>} [readCache]
- * @returns {Map<string, { sentence: string, claim: string, windowText: string }>}
- */
-function buildWindows(repoRoot, rows, readCache = new Map()) {
-  const docs = new Map();
-  const windows = new Map();
-  for (const row of rows) {
-    const docKey = `${row.commit}:${row.doc}`;
-    if (!docs.has(docKey)) docs.set(docKey, readCommittedLines(repoRoot, row.commit, row.doc, readCache));
-    const lines = docs.get(docKey);
-    const sentence = lines === null ? '' : (lines[row.doc_line - 1] ?? '').trim();
-    const claimUnit = row.claim_unit === undefined ? 'line' : row.claim_unit;
-    if (claimUnit !== 'line' && claimUnit !== 'paragraph') {
-      throw new Error(`labels row ${row.id}: invalid claim unit`);
-    }
-    const claim = lines === null ? '' : claimUnit === 'paragraph'
-      ? paragraphClaim(lines, row.doc_line - 1)
-      : sentence;
-    const windowText = readWindow(repoRoot, row.commit, row.target, row.window_start, row.window_end, readCache).join('\n');
-    windows.set(row.id, { sentence, claim, windowText });
-  }
-  return windows;
-}
-
-/** Refuse stale label text before any comparator or model score is produced. */
-function validateLabelHashes(rows, windows) {
-  for (const row of rows) {
-    const entry = windows.get(row.id);
-    if (entry === undefined) throw new Error(`labels row ${row.id}: citation text unavailable`);
-    if (row.claim_sha12 !== sha256Hex(entry.claim).slice(0, 12)) {
-      throw new Error(`labels row ${row.id}: claim hash mismatch`);
-    }
-    if (row.window_sha12 !== sha256Hex(entry.windowText).slice(0, 12)) {
-      throw new Error(`labels row ${row.id}: window hash mismatch`);
-    }
-  }
-}
-
-/**
- * The label-gate lines and the gate they support. Fewer rows than the gate
- * needs stops before any scoring; otherwise both comparators score and the run
- * stops when the baseline leaves no headroom or too few winnable rows. Only the
- * planned gate prints the fixed instruction, so its text and hash sit on stdout
- * before the first call.
- * @param {{ rows: Array<object>, windows: Map<string, { sentence: string, windowText: string }> }} input
- * @returns {{ lines: string[], gate: 'stop'|'no headroom'|'underpowered'|'planned' }}
- */
-export function summaryLines({ rows, windows }) {
-  const lines = [MARGIN_LINE, KEEP_RULE_LINE];
-  const { labeled } = labelCounts(rows);
-  if (labeled < LABEL_GATE) {
-    return { lines: [...lines, `stop: fewer than ${LABEL_GATE} labeled rows`], gate: 'stop' };
-  }
-  const comparators = scoreComparators(rows, windows);
-  lines.push(
-    `comparator flag-nothing: ${comparators.flagNothing.right}/${comparators.K} = ${comparators.flagNothing.ratio.toFixed(4)}`,
-    `comparator identifier-overlap: ${comparators.identifierOverlap.right}/${comparators.K} = ${comparators.identifierOverlap.ratio.toFixed(4)}`,
-    `baseline method: ${comparators.baselineMethod}`,
-  );
-  if (!comparators.headroom) {
-    return { lines: [...lines, 'no headroom'], gate: 'no headroom' };
-  }
-  lines.push(`headroom: baseline=${comparators.baselineRatio.toFixed(4)} margin=0.10`);
-  if (comparators.winnable < 5) {
-    return { lines: [...lines, `underpowered: winnable=${comparators.winnable}`], gate: 'underpowered' };
-  }
-  lines.push(`instruction: "${INSTRUCTION}" sha256=${sha256Hex(INSTRUCTION)}`);
-  return { lines, gate: 'planned' };
-}
-
-// ───────────────────────────────────────────────────────────────────
-// 6. BACKEND PROCESS HELPERS
-// ───────────────────────────────────────────────────────────────────
-
-/**
- * One JSON-line record per model call under outDir. A missing or empty outDir
- * keeps no records, so nothing is created. The file is created empty on the
- * first append, and one line per call keeps a killed arm's earlier records
- * readable. An advisory log appends instead, so several documents validated
- * one at a time share one file.
- * @param {string|undefined} outDir Directory that holds calls.jsonl.
- * @param {{ truncate?: boolean }} [options] True writes the empty file on the
- *   first append; false appends to what the file already holds.
- * @returns {{ append: (record: object) => void }}
- */
-export function createCallLog(outDir, { truncate = true } = {}) {
-  let created = false;
-  return {
-    append(record) {
-      if (typeof outDir !== 'string' || outDir === '') return;
-      const filePath = path.join(outDir, 'calls.jsonl');
-      if (!created) {
-        fs.mkdirSync(outDir, { recursive: true });
-        if (truncate) fs.writeFileSync(filePath, '');
-        created = true;
-      }
-      fs.appendFileSync(filePath, `${JSON.stringify(record)}\n`);
-    },
-  };
-}
-
-/**
- * Parsed report.json written by an earlier run into the same out directory.
- * @param {string|undefined} outDir Directory that may hold report.json.
- * @returns {object|null} The parsed report, or null when outDir is empty, the
- *   file is missing, or the file does not parse.
- */
-export function readStoredReport(outDir) {
-  if (typeof outDir !== 'string' || outDir === '') return null;
-  try {
-    return JSON.parse(fs.readFileSync(path.join(outDir, 'report.json'), 'utf8'));
-  } catch {
-    return null;
-  }
-}
-
-/**
- * The report.json body: the census totals, the label set, the comparator
- * scores that gated the run, one entry per backend in columns, stopped and
- * skipped, and the keep rule the columns were measured against.
- * @param {{ census: object, labels: { path: string, sha256: string, rows: number, labeled: number }, comparators: object, measurement?: object, columns?: object, stopped?: object, skipped?: object }} input
- * @returns {object}
- */
-export function buildReport({ census, labels, comparators, measurement = {}, columns = {}, stopped = {}, skipped = {} }) {
-  return {
-    census: census.total,
-    commit: census.commit,
-    labels: {
-      path: labels.path,
-      sha256: labels.sha256,
-      rows: labels.rows,
-      labeled: labels.labeled,
-    },
-    comparators: {
-      K: comparators.K,
-      flagNothing: comparators.flagNothing,
-      identifierOverlap: comparators.identifierOverlap,
-    },
-    baselineMethod: comparators.baselineMethod,
-    headroom: comparators.headroom,
-    winnable: comparators.winnable,
-    keepRule: KEEP_RULE_LINE,
-    margin: MARGIN_LINE,
-    measurement,
-    columns,
-    stopped,
-    skipped,
-  };
-}
-
-// ───────────────────────────────────────────────────────────────────
-// ENTRY POINT
-// ───────────────────────────────────────────────────────────────────
-
-/**
- * Prints the census, the dead citations and the label-gate summary, then the
- * arm each switch names. The default run spawns no model binary, writes no
- * file and reads no credential beyond the labels file; --draw writes the
- * labels file instead of printing.
+ * Prints the per-skill, per-track and per-family count lines, the totals and
+ * one `cite dead:` line per dead citation, then the moved listing when
+ * --moved asks for it. Nothing here spawns a model binary or reads a
+ * credential; only --rebuild-redirects writes a file.
  * @param {string[]} argv Arguments after the script path.
  * @param {Object} [deps]
  * @param {string} [deps.repoRoot] Repository root. Default REPO_ROOT.
  * @param {(line: string) => void} [deps.out] Line writer. Default writes the line plus '\n' to stdout.
  * @param {(line: string) => void} [deps.err] Line writer. Default writes the line plus '\n' to stderr.
- * @param {Record<string, string|undefined>} [deps.env] Arm environment. Default process.env.
- * @param {number} [deps.timeoutMs] Per-call timeout. Default CALL_TIMEOUT_MS.
- * @param {number} [deps.backoffMs] Retry wait behind an exit 4. Default BACKOFF_MS.
  * @param {Array<{ from: string, to: string }>} [deps.redirects] Redirect rules. Default the table at deps.redirectsPath.
  * @param {string} [deps.redirectsPath] Redirect table. Default REDIRECTS_PATH.
- * @returns {Promise<number>} 0 = report printed, 2 = bad invocation or unreadable input; --advise returns 0 unless the invocation is bad.
+ * @returns {Promise<number>} 0 = report printed, 2 = bad invocation or unreadable input.
  */
 export async function main(argv, deps = {}) {
   const repoRoot = deps.repoRoot ?? REPO_ROOT;
   const out = deps.out ?? ((line) => process.stdout.write(`${line}\n`));
   const err = deps.err ?? ((line) => process.stderr.write(`[cite-drift-scan] ${line}\n`));
-  const env = deps.env ?? process.env;
-  const timeoutMs = deps.timeoutMs ?? CALL_TIMEOUT_MS;
-  const backoffMs = deps.backoffMs ?? BACKOFF_MS;
 
   let parsed;
   try {
@@ -1222,15 +743,8 @@ export async function main(argv, deps = {}) {
       strict: true,
       allowPositionals: true,
       options: {
-        advise: { type: 'boolean' },
-        draw: { type: 'boolean' },
-        seed: { type: 'string' },
-        jev: { type: 'boolean' },
-        out: { type: 'string' },
-        labels: { type: 'string' },
         corpus: { type: 'string' },
         moved: { type: 'boolean' },
-        overlap: { type: 'boolean' },
         'rebuild-redirects': { type: 'string' },
       },
     });
@@ -1240,67 +754,15 @@ export async function main(argv, deps = {}) {
   }
   const { values, positionals } = parsed;
 
-  if (values.advise === true) {
-    if (positionals.length === 0 || values.draw === true || values.jev === true
-      || values.labels !== undefined || values.seed !== undefined) {
-      err(USAGE);
-      return 2;
-    }
-    return runAdvise(positionals, {
-      repoRoot,
-      out,
-      env,
-      timeoutMs,
-      extractCitations,
-      resolveCitation,
-      listTrackedFiles,
-      callLog: createCallLog(values.out, { truncate: false }),
-    });
-  }
   if (positionals.length > 0) {
     err(USAGE);
     return 2;
   }
 
-  const labelsPath = values.labels ?? LABELS_PATH;
   const corpus = values.corpus ?? 'skills';
-
   if (!CORPORA.includes(corpus)) {
     err(`--corpus needs one of ${CORPORA.join(', ')}`);
     return 2;
-  }
-  // Draw pools and the Jev payload are built from skill docs only.
-  if (values.draw === true && corpus !== 'skills') {
-    err('--draw reads the skills corpus only');
-    return 2;
-  }
-
-  if (values.jev === true && (typeof values.out !== 'string' || values.out === '')) {
-    err('--jev needs --out <dir> so every call is recorded');
-    return 2;
-  }
-
-  let seed = null;
-  if (values.draw === true) {
-    const seedText = typeof values.seed === 'string' ? values.seed.trim() : '';
-    seed = seedText === '' ? Number.NaN : Number(seedText);
-    if (!Number.isInteger(seed)) {
-      err('--draw needs an integer --seed <n>');
-      return 2;
-    }
-    if (fs.existsSync(labelsPath)) {
-      let existing;
-      try {
-        existing = parseLabels(fs.readFileSync(labelsPath, 'utf8'));
-      } catch (error) {
-        err(error instanceof Error ? error.message : String(error));
-        return 2;
-      }
-      if (existing.some((row) => row.labeler !== null && row.labeler !== undefined)) {
-        err(`draw: refusing to overwrite ${labelsPath}, operator labels present`);
-        return 2;
-      }
-    }
   }
 
   // The rebuild writes the table from the rename record alone and returns
@@ -1346,36 +808,10 @@ export async function main(argv, deps = {}) {
   const readCache = new Map();
   try {
     const redirects = deps.redirects ?? loadRedirects(deps.redirectsPath ?? REDIRECTS_PATH);
-    census = buildCensus(repoRoot, listTrackedFiles(repoRoot), readCache, { corpus, redirects, overlap: values.overlap === true });
+    census = buildCensus(repoRoot, listTrackedFiles(repoRoot), readCache, { corpus, redirects });
   } catch (error) {
     err(error instanceof Error ? error.message : String(error));
     return 2;
-  }
-
-  if (values.draw === true) {
-    let rows;
-    try {
-      rows = drawRows({ census, repoRoot, commit: census.commit, seed, readCache });
-      fs.writeFileSync(labelsPath, `${rows.map((row) => JSON.stringify(row)).join('\n')}\n`);
-    } catch (error) {
-      err(error instanceof Error ? error.message : String(error));
-      return 2;
-    }
-    const counts = labelCounts(rows);
-    out(`draw: path=${labelsPath} seed=${seed} commit=${census.commit.slice(0, 12)} rows=${rows.length} live=${counts.live} constructed=${counts.constructed}`);
-    return 0;
-  }
-
-  let labelRows = [];
-  let labelsText = null;
-  if (fs.existsSync(labelsPath)) {
-    try {
-      labelsText = fs.readFileSync(labelsPath, 'utf8');
-      labelRows = parseLabels(labelsText);
-    } catch (error) {
-      err(error instanceof Error ? error.message : String(error));
-      return 2;
-    }
   }
 
   for (const entry of census.perSkill) {
@@ -1391,93 +827,11 @@ export async function main(argv, deps = {}) {
   for (const entry of census.dead) {
     out(`cite dead: ${entry.doc}:${entry.line} -> ${entry.target}:${entry.targetLine}`);
   }
-  // Opt-in, so the default census output and its recorded hash stay unchanged.
+  // Opt-in, so the default census output stays unchanged.
   if (values.moved === true) {
     for (const entry of census.moved) {
       out(`cite moved: ${entry.family} ${entry.doc}:${entry.line} -> ${entry.target}:${entry.targetLine} now ${entry.path} (${entry.status})`);
     }
-  }
-
-  // Opt-in advisory, like --moved, so the default census output stays unchanged.
-  if (values.overlap === true) {
-    for (const entry of census.overlap) {
-      out(`cite overlap: ${entry.doc}:${entry.line} -> ${entry.target}:${entry.targetLine} (advisory: no identifier the citing line names appears within ${WINDOW_RADIUS_LINES} lines of ${entry.path}:${entry.targetLine})`);
-    }
-  }
-  let windows;
-  try {
-    windows = buildWindows(repoRoot, labelRows, readCache);
-    validateLabelHashes(labelRows, windows);
-  } catch (error) {
-    err(error instanceof Error ? error.message : String(error));
-    return 2;
-  }
-  const summary = summaryLines({ rows: labelRows, windows });
-  for (const line of summary.lines) {
-    out(line);
-  }
-
-  const armsRequested = values.jev === true;
-  let callLog = null;
-  let stored = null;
-  if (armsRequested) {
-    callLog = createCallLog(values.out);
-    stored = readStoredReport(values.out);
-  }
-
-  const columns = {};
-  const stopped = {};
-  const skipped = {};
-  let outcomes = [];
-
-  // The Jev arm runs on its own gate; a failed check prints its skip line and
-  // leaves every earlier line as it was.
-  if (values.jev === true) {
-    const check = jevGate({ out, env, timeoutMs });
-    if (!check.passed) {
-      skipped.jev = check.reason;
-    } else if (summary.gate !== 'planned') {
-      const line = `jev arm skipped: ${summary.gate === 'stop' ? 'label gate' : summary.gate}`;
-      out(line);
-      skipped.jev = line;
-    } else {
-      const labelsSha = labelsText === null ? 'none' : sha256Hex(labelsText).slice(0, 12);
-      const result = await runJevArm(
-        { rows: labelRows, windows, labelsSha },
-        check,
-        { out, env, timeoutMs, backoffMs, callLog, stored },
-      );
-      if (result.stopped === undefined) {
-        columns.jev = result.column;
-        outcomes = result.outcomes;
-      } else {
-        stopped.jev = { line: result.stopped, partialRows: result.partialRows };
-      }
-    }
-  }
-
-  // The report follows the arms; a gate that stopped before them wrote nothing.
-  if (armsRequested && summary.gate === 'planned') {
-    const comparators = scoreComparators(labelRows, windows);
-    const report = buildReport({
-      census,
-      labels: {
-        path: labelsPath,
-        sha256: labelsText === null ? '' : sha256Hex(labelsText),
-        rows: labelRows.length,
-        labeled: labelCounts(labelRows).labeled,
-      },
-      comparators,
-      measurement: {
-        ...measurementIdentity(labelRows.filter((row) => row.verdict !== null && row.verdict !== undefined)),
-        outcomes,
-      },
-      columns,
-      stopped,
-      skipped,
-    });
-    fs.mkdirSync(values.out, { recursive: true });
-    fs.writeFileSync(path.join(values.out, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
   }
 
   return 0;

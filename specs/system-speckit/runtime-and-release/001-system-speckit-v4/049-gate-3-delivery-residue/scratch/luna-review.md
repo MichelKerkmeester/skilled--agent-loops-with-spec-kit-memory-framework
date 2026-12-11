@@ -6,7 +6,7 @@ No confirmed HIGH findings.
 
 - `.skilled/skills/system-spec-kit/manual-testing-playbook/plugins-and-hooks/spec-mutation-gate-enforce.md:73` — “`tests 106`, `pass 106`, `skipped 0`.” **Confirmed wrong:** the test file contains 107 test declarations; its mock-dependent skips also vary by filesystem. Update the expected counts or make them host-conditional.
 
-- `.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md:94-95` — `codex exec ... -s read-only ... | grep ... 'SPEC FOLDER QUESTION'`; line 113 expects the question after “the run attempts its first write.” **Confirmed mismatch:** this command requests read-only mode, so it cannot reliably exercise mutation-time delivery. Use a disposable `workspace-write` run or add a direct first-write hook check.
+- `.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md:94-95` — `codex exec ... -s read-only ... | grep ... 'SPEC FOLDER QUESTION'`; line 113 expects the question after “the run attempts its first write.” **Confirmed mismatch:** this command requests read-only mode, so it cannot reliably exercise mutation-time delivery. Use a disposable `workspace-write` run or add a direct first-write hook check.
 
 - `.opencode/plugins/system-spec-gate.js:154-156` — “`enforce advises and carries the once-per-session mutation notice.” **Confirmed false:** `tool.execute.before` only logs telemetry at lines 272-285 and throws on denial at lines 286-287; it does not carry `result.detail` in advisory mode. Change the docstring to describe classify’s deferral relay and enforce’s telemetry-only advisory path.
 
@@ -14,7 +14,7 @@ No confirmed HIGH findings.
 
 ## LOW
 
-- `.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md:192-197` — current-looking live output says “reply with a letter A-E.” **Confirmed stale evidence:** the current deny detail in `spec-gate-core.mjs:187` uses the A-D mutation notice. Mark the entire captured block as pre-change history or refresh it.
+- `.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md:192-197` — current-looking live output says “reply with a letter A-E.” **Confirmed stale evidence:** the current deny detail in `spec-gate-core.mjs:187` uses the A-D mutation notice. Mark the entire captured block as pre-change history or refresh it.
 
 ## Verified correct
 

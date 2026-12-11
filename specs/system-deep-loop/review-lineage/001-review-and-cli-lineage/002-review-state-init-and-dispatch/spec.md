@@ -65,7 +65,7 @@ A workflow-opened deep-review run records its iterations through the gateway wit
 | `.skilled/commands/deep/assets/deep-review-confirm.yaml` | Modify | Same change for the confirm variant |
 | `.skilled/skills/system-deep-loop/runtime/lib/deep-review-ledger-schema/deep-review-ledger-types.ts` | Modify | Census row for `run_initialized` becomes spoken |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/deep-review-run-open.vitest.ts` | Create | Runs the shipped init step end to end |
-| `.skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md` | Modify | Retry line in the block and its reason |
+| `.skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md` | Modify | Retry line in the block and its reason |
 <!-- /ANCHOR:scope -->
 
 ---

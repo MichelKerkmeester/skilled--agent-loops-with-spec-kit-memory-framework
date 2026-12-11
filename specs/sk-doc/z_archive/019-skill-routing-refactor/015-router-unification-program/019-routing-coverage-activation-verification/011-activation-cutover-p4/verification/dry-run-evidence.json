@@ -32,7 +32,7 @@
       },
       {
         "order": 2,
-        "hub": "cli-external-orchestration",
+        "hub": "system-cli-orchestration",
         "state": "BLOCKED",
         "blockingReasons": [
           "create-skill-ready-fixture: create-skill owner not implemented-and-verified (Planned); dedicated ready fixture absent",
@@ -164,7 +164,7 @@
     "hubs": 7,
     "order": [
       "sk-prompt",
-      "cli-external-orchestration",
+      "system-cli-orchestration",
       "mcp-tooling",
       "system-deep-loop",
       "sk-design",
@@ -287,7 +287,7 @@
       "action": "none (dry-run: no cohort advance, no directive/catalog/template/manifest rewrite)"
     },
     {
-      "hub": "cli-external-orchestration",
+      "hub": "system-cli-orchestration",
       "dryRun": true,
       "allGreen": true,
       "stoppedAt": null,
@@ -506,7 +506,7 @@
     "flagInProcess": "unset",
     "manifests": [
       {
-        "hub": "cli-external-orchestration",
+        "hub": "system-cli-orchestration",
         "servingAuthority": "compiled",
         "fingerprint": "3b74958fb892f092622efbfb7693cfb1f4386e3576063cc9abc813a418933f79"
       },

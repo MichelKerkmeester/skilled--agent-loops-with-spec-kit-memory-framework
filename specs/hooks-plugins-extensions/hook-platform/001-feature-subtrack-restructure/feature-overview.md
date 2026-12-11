@@ -29,39 +29,15 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
 - Kill switch: SYSTEM_ASK_SURFACE_DISABLED
 - Packets:
   - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/ask-surface-guard/001-ask-surface-enforcement | Enforce asking operator decisions through each runtime's native ask-question tool instead of prose option menus
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/007-dispatch-recognition-and-hard-rules | Phase 7: dispatch-recognition-and-hard-rules
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/008-vibe-repo-guards | Phase 8: vibe-repo-guards
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/009-deep-loop-executor-kind | Phase 9: deep-loop-executor-kind
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/007-dispatch-recognition-and-hard-rules | Phase 7: dispatch-recognition-and-hard-rules
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/008-vibe-repo-guards | Phase 8: vibe-repo-guards
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/009-deep-loop-executor-kind | Phase 9: deep-loop-executor-kind
   - MENTIONS | TOP-LEVEL | specs/sk-doc/doc-validation-tooling/004-doc-tooling-prose-and-release-amend | Doc tooling fixes found while writing the install guide and v4.0.2.0 notes
   - MENTIONS | TOP-LEVEL | specs/system-skill-advisor/routing-and-scoring/006-runtime-name-implementation-routing | Route implementation prompts that name a runtime surface to the code skill, not the CLI executor
   - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/004-v4-release-line-research/004-advisor-hooks-relaunch | Phase 4: advisor-hooks-relaunch
   - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/004-v4-release-line-research/012-hook-guards-and-audit-log | Phase 12: hook-guards-and-audit-log
 - Evidence: .skilled/hooks/ask-surface-guard/lib/ask-surface-core.cjs:4, .skilled/hooks/ask-surface-guard/lib/ask-surface-core.cjs:91, .skilled/hooks/ask-surface-guard/claude/ask-surface-stop.cjs:5, .opencode/plugins/ask-surface-guard.js:4
 - Unsure: The feature folder has no README.md; the Purpose is taken from the core and adapter comments and from .skilled/hooks/README.md:175 and .skilled/hooks/README.md:48. The OpenCode adapter lives only in .opencode/plugins, so the feature tree has no opencode/ folder.
-
----
-
-## classifier-injection-screen
-- Purpose: After a fetch, splits the fetched web text into sections and asks Jev whether each section reads as instructions aimed at an AI agent, then adds one advisory line to the agent's context when a section does. The fetch result always reaches the model unchanged.
-- Kind: hook (shared library plus per-runtime adapters, with an OpenCode plugin)
-- Code: .skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.mjs, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs, .skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs, .skilled/hooks/classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs, .skilled/hooks/classifier-injection-screen/dsh/classifier-injection-screen.mjs, .skilled/hooks/classifier-injection-screen/pi/classifier-injection-screen.ts, .opencode/plugins/classifier-injection-screen.js
-- Runtimes: claude, devin, dsh, opencode, pi (no codex/ or cursor/ folder)
-- Mirrors: .opencode/plugins/classifier-injection-screen.js (the feature's opencode/ entry is a browsability symlink to it); .pi/extensions/classifier-injection-screen.ts
-- Kill switch: SYSTEM_INJECTION_SCREEN_DISABLED (also off with JEV_FEATURE_INJECTION_SCREEN=0 or JEV_FEATURES=0)
-- Packets:
-  - OWNS | TOP-LEVEL | specs/cli-classifier/003-cli-jev-workflow-integration/035-fetched-text-injection-screen | Phase 35: fetched-text-injection-screen
-  - OWNS | CHILD | specs/cli-classifier/003-cli-jev-workflow-integration/048-jev-feature-improvement-research/004-injection-screen-research | Research: improve the Jev fetched-text injection screen (035)
-  - OWNS | CHILD | specs/cli-classifier/003-cli-jev-workflow-integration/049-jev-feature-improvement-build/004-injection-screen-improvements | Build: improve the Jev fetched-text injection screen (035)
-  - MENTIONS | TOP-LEVEL | specs/cli-classifier/003-cli-jev-workflow-integration/054-classifier-module-names | Phase 54: classifier-module-names
-  - MENTIONS | TOP-LEVEL | specs/cli-classifier/003-cli-jev-workflow-integration/055-alignment-and-hook-parity | Phase 55: alignment-and-hook-parity
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/002-pins-imports-dual-export | Phase 2: pins-imports-dual-export
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/020-plugins-purity-dual-export | Phase 20: plugins-purity-dual-export
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/008-dsh-repo-guards-safety-wave | Phase 8: dsh-repo-guards-safety-wave
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Phase 15: dsh-hook-parity
-  - MENTIONS | CHILD | specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/009-round-two-follow-ups/005-hook-stdin-deadlines | Phase 5: hook-stdin-deadlines
-  - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/069-v4-0-0-3-review-remediation | v4.0.0.3 review remediation
-- Evidence: .skilled/hooks/classifier-injection-screen/README.md:16, .skilled/hooks/classifier-injection-screen/README.md:20, .skilled/hooks/classifier-injection-screen/README.md:30, .skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.mjs:74
-- Unsure: The exact-name search returns 8 packets, none of which owns the feature; the three OWNS packets predate the folder rename and match on "injection screen" instead. Cursor and Codex carry no adapter by design (README.md:20 and README.md:84).
 
 ---
 
@@ -73,8 +49,8 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
 - Mirrors: .opencode/plugins/codex-hooks-watchdog.js (the feature's opencode/ entry is a browsability symlink to it); no .pi/extensions mirror
 - Kill switch: CODEX_WATCHDOG_DISABLED (canonical name CODEX_HOOKS_WATCHDOG_DISABLED)
 - Packets:
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Phase 1: hermes-hook-parity
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Phase 1: hermes-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Phase 15: dsh-hook-parity
   - MENTIONS | CHILD | specs/system-skill-advisor/host-integrations/003-pi-skill-orchestrator-based-research-refinement/009-test-findings-remediation | Remediating the Cross-CLI Test Findings
 - Evidence: .skilled/hooks/codex-watchdog/README.md:17, .skilled/hooks/codex-watchdog/README.md:29, .opencode/plugins/codex-hooks-watchdog.js:4
 - Unsure: No packet owns this feature; all three hits treat it as one hook among many. The installer the plugin calls, .skilled/bin/install-codex-hooks.mjs, is outside the feature folder and was not read.
@@ -89,12 +65,9 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
 - Mirrors: .opencode/plugins/system-completion-sentinel.js, .opencode/plugins/system-speckit-completion.js; .pi/extensions/completion-evidence.ts
 - Kill switch: SYSTEM_COMPLETION_DISABLED
 - Packets:
-  - OWNS | TOP-LEVEL | specs/cli-classifier/003-cli-jev-workflow-integration/026-completion-claim-audit | Phase 26: completion-claim-audit
-  - OWNS | CHILD | specs/cli-classifier/003-cli-jev-workflow-integration/049-jev-feature-improvement-build/010-completion-claims-improvements | Build: improve the Jev completion-claim audit (026)
   - OWNS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/030-spec-kit-simplification-research/016-template-seams-and-sentinel-repair | Template seams and sentinel repair
   - OWNS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/030-spec-kit-simplification-research/017-completion-gate-and-catalog-alignment | Completion gate and catalog alignment
   - OWNS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/055-advisory-false-alarms | Stop the sk-git pathspec advisory and the completion-evidence sentinel from raising false alarms
-  - MENTIONS | CHILD | specs/cli-classifier/003-cli-jev-workflow-integration/003-goal-verifier-jev-shadow | Goal Verifier Pi Census, Zero-Call Arms and Opt-In Jev Shadow Mode
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/ask-surface-guard/001-ask-surface-enforcement | Enforce asking operator decisions through each runtime's native ask-question tool instead of prose option menus
   - MENTIONS | CHILD | specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/007-spec-kit-hook-deadlines | Phase 7: spec-kit-hook-deadlines
   - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/005-skills-runtime-state-consolidation | Consolidate the seven skills-root state directories into .state
@@ -169,13 +142,12 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
   - OWNS | CHILD | specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/006-dispatch-authorization-hardening | Pi Dispatch Authorization Boundary Hardening
   - OWNS | CHILD | specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/007-dispatch-validation-evidence | Dispatch Validation, Evidence, and Corpus Baseline
   - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/cli-dispatch/001-dispatch-adapter-test-repair | Feature Specification: Document the owning runner for the dispatch adapter vitest suites
-  - OWNS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/040-dispatch-lint-held-fixes | Feature Specification: Phase 40: dispatch-lint-held-fixes
-  - OWNS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/051-dispatch-lint-nested-quote-gap | Feature Specification: Phase 51: dispatch-lint-nested-quote-gap
-  - OWNS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/007-dispatch-recognition-and-stress-adapter | Feature Specification: Phase 7: dispatch-recognition-and-stress-adapter
-  - OWNS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/007-dispatch-recognition-and-hard-rules | Feature Specification: Phase 7: dispatch-recognition-and-hard-rules
-  - OWNS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/014-extend-dispatch-coverage | Feature Specification: Phase 2: extend-dispatch-coverage
-  - MENTIONS | TOP-LEVEL | specs/cli-classifier/003-cli-jev-workflow-integration/040-hard-rules-sidecar | Feature Specification: Phase 40: hard-rules-sidecar
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/011-dispatch-preflight-parity-research | Feature Specification: Phase 1: dispatch-preflight-parity-research
+  - OWNS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/040-dispatch-lint-held-fixes | Feature Specification: Phase 40: dispatch-lint-held-fixes
+  - OWNS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/051-dispatch-lint-nested-quote-gap | Feature Specification: Phase 51: dispatch-lint-nested-quote-gap
+  - OWNS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/007-dispatch-recognition-and-stress-adapter | Feature Specification: Phase 7: dispatch-recognition-and-stress-adapter
+  - OWNS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/007-dispatch-recognition-and-hard-rules | Feature Specification: Phase 7: dispatch-recognition-and-hard-rules
+  - OWNS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/014-extend-dispatch-coverage | Feature Specification: Phase 2: extend-dispatch-coverage
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/011-dispatch-preflight-parity-research | Feature Specification: Phase 1: dispatch-preflight-parity-research
   - MENTIONS | CHILD | specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/015-closeout/004-dispatch-guard-and-vitest | Feature Specification: Phase 4: dispatch-guard-and-vitest
   - 64 more MENTIONS omitted
 - Evidence: .skilled/hooks/dispatch/lib/dispatch-audit.mjs:51 (`DISPATCH_SHAPES` registry); .skilled/hooks/dispatch/lib/dispatch-rule-checks.mjs:548 (`CHECKS`); .skilled/hooks/dispatch/lib/dispatch-audit.mjs:1227 (`recordDispatch`)
@@ -197,10 +169,10 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
   - OWNS | CHILD | specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/003-spec-data-quality/016-validate-sh-dist-freshness-and-repo-remediation/001-dist-freshness-enforcement | Feature Specification: Dist Freshness Enforcement
   - MENTIONS | TOP-LEVEL | specs/system-skill-advisor/runtime-lifecycle/005-build-freshness-record | Feature Specification: Record the advisor runtime dist build so a fresh build writes its own freshness attestation
   - MENTIONS | CHILD | specs/system-skill-advisor/codebase-conformance/004-advisor-status-truthfulness/001-freshness-and-scan-truth | Feature Specification: Phase 1: freshness-and-scan-truth
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/028-plugin-kill-switch-coverage | Feature Specification: Phase 28: plugin-kill-switch-coverage
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/028-plugin-kill-switch-coverage | Feature Specification: Phase 28: plugin-kill-switch-coverage
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/hook-platform/003-hook-library-mk-rename | Feature Specification: Hook Library mk- Prefix Rename
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/002-pins-imports-dual-export | Feature Specification: Phase 2: pins-imports-dual-export
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/002-pins-imports-dual-export | Feature Specification: Phase 2: pins-imports-dual-export
   - MENTIONS | CHILD | specs/sk-code/quality-and-review-modes/002-quality-agnostic-gate/010-alignment-audit | Feature Specification: Phase 10: alignment-audit
   - MENTIONS | CHILD | specs/sk-doc/doc-validation-tooling/002-readme-validation-debt/001-repo-doc-debt/007-alignment-fixes | Feature Specification: doc checker accuracy and README debt fixes
   - 31 more MENTIONS omitted
@@ -236,12 +208,12 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/git-preflight-and-message-gate/001-template-driven-message-enforcement/001-git-hook-review-fixes | Feature Specification: Phase 1: git-hook-review-fixes
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/git-preflight-and-message-gate/001-template-driven-message-enforcement/002-git-hook-review-residuals | Feature Specification: Phase 2: git-hook-review-residuals
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/git-preflight-and-message-gate/001-template-driven-message-enforcement/003-hook-docs-and-standards-alignment | Feature Specification: Phase 3: hook-docs-and-standards-alignment
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes | Feature Specification: Phase 42: hooks-and-plugins-held-fixes
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes | Feature Specification: Phase 42: hooks-and-plugins-held-fixes
   - MENTIONS | CHILD | specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/007-follow-up-fixes/003-codex-mirror-gate | Feature Specification: Phase 3: codex-mirror-gate
   - MENTIONS | CHILD | specs/sk-code/quality-and-review-modes/004-portable-code-modes/002-quality-hygiene-policy | Feature Specification: Phase 2: quality-hygiene-policy
   - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/041-skilled-source-root-migration/012-fix-deep-review-p1-p2-findings-for-source-root-migration | Feature Specification: Phase 12: fix-deep-review-p1-p2-findings-for-source-root-migration
   - MENTIONS | CHILD | specs/sk-git/worktree-lifecycle/004-fsmonitor-daemon-and-worktree-relocation-regression/005-reaper-hardening | Feature Specification: Phase 5: reaper-hardening
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
   - MENTIONS | CHILD | specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/008-round-two-recommendations/004-debt-report-and-hermes-gate | Feature Specification: Phase 4: debt-report-and-hermes-gate
   - MENTIONS | CHILD | specs/sk-code/quality-and-review-modes/002-quality-agnostic-gate/001-honest-checker | Feature Specification: Phase 1: honest-checker
   - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/041-skilled-source-root-migration/005-gate-and-ci-readiness | Feature Specification: Gate and CI Readiness
@@ -260,7 +232,7 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
 - Kill switch: SYSTEM_GIT_HOOKS_CHECK_DISABLED (caller-side alias `SPECKIT_GIT_HOOKS_GUARD=off`, master SYSTEM_HOOKS_DISABLED)
 - Packets:
   - OWNS | CHILD | specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/002-speckit-memory/025-git-hooks-reinstall-and-guard | Feature Specification: Git Hooks Reinstall and Presence Guard
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
 - Evidence: .skilled/bin/check-git-hooks.sh:33 (`[ "${SPECKIT_GIT_HOOKS_GUARD:-on}" = "off" ] && exit 0`), .skilled/bin/check-git-hooks.sh:120 (`INVALID+=("$name (mismatched)")` — the four-state symlink classification), .skilled/bin/check-git-hooks.sh:149-152 (self-heal runs only when `git-dir` equals `git-common-dir`, i.e. the main checkout)
 - Unsure: The feature-name search matched only the dsh parity table; the owning packet was found by searching `check-git-hooks` (the script name) instead, and `specs/hooks-plugins-extensions/git-live-follow/001-live-sync-harden-default-on` also modifies the script without using the concern name. The warning text and the README name `.opencode/scripts/install-git-hooks.sh` while the self-heal resolves `$SOURCE_ROOT/scripts/install-git-hooks.sh`; both files exist in this checkout, so which one ships is not settled by reading.
 
@@ -278,10 +250,9 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
   - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/git-live-follow/002-live-follow-disjoint-ff | Feature Specification: Live-Sync Disjoint Fast-Forward
   - OWNS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/014-daemon-and-test-harness-hardening/004-live-follow-log-hygiene | Feature Specification: Phase 4: Live-Follow Log Hygiene
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/git-primary-reconcile/002-rebase-abort-head-preservation | Feature Specification: Rebase-Abort HEAD Preservation
-  - MENTIONS | TOP-LEVEL | specs/cli-classifier/003-cli-jev-workflow-integration/055-alignment-and-hook-parity | Feature Specification: Phase 55: alignment-and-hook-parity
   - MENTIONS | TOP-LEVEL | specs/system-speckit/runtime-and-release/001-system-speckit-v4/014-daemon-and-test-harness-hardening | Feature Specification: Daemon Lifecycle and Test-Harness Hardening
   - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/014-daemon-and-test-harness-hardening/002-orphan-daemon-reaping | Feature Specification: Phase 2: Orphan Daemon Reaping
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
   - MENTIONS | TOP-LEVEL | specs/system-skill-advisor/runtime-lifecycle/003-model-server-lifecycle | Feature Specification: Model server lifecycle: default spawn and daemon memory
   - MENTIONS | CHILD | specs/system-skill-advisor/runtime-lifecycle/003-model-server-lifecycle/002-advisor-daemon-memory | Feature Specification: Advisor daemon memory footprint
   - MENTIONS | TOP-LEVEL | specs/sk-code/verification-guards/001-code-conformance-alignment | Feature Specification: Code Conformance Alignment to the sk-code / code-skilled Standard
@@ -304,8 +275,7 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
   - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/git-live-follow/002-live-follow-disjoint-ff | Feature Specification: Live-Sync Disjoint Fast-Forward
   - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/git-primary-reconcile/002-rebase-abort-head-preservation | Feature Specification: Rebase-Abort HEAD Preservation
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/git-hooks/003-prepush-naming-gate-residue | Feature Specification: Remove the deleted pre-push naming gate's residue
-  - MENTIONS | TOP-LEVEL | specs/cli-classifier/003-cli-jev-workflow-integration/055-alignment-and-hook-parity | Feature Specification: Phase 55: alignment-and-hook-parity
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
   - MENTIONS | CHILD | specs/commands/002-doctor-audit-and-fixes/002-doctor-audit-followups/030-cursor-reconcile-test-exemption | Feature Specification: Phase 30: cursor-reconcile-test-exemption
 - Evidence: .skilled/bin/git-primary-reconcile.sh:229 (`git merge --ff-only --quiet "$REMOTE_TIP"` — the behind-only advance), .skilled/bin/git-primary-reconcile.sh:267 (a pre-existing rebase is refused, never aborted), .skilled/bin/git-primary-reconcile.sh:177-178 (`hook_enabled live-sync` / `hook_enabled primary-reconcile` short-circuit to a recorded skip)
 - Unsure: The README's runtime table omits DSH although `dsh/` exists and `.skilled/hooks/README.md:355` counts it. `030-cursor-reconcile-test-exemption` is about the test that asserts the Cursor wiring rather than the script itself, so its OWNS/MENTIONS call is a judgment.
@@ -321,7 +291,7 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
 - Kill switch: SYSTEM_GIT_WORKTREE_GUARD_DISABLED (legacy alias `SYSTEM_WORKTREE_GUARD_DISABLED`, caller-side `SPECKIT_WORKTREE_GUARD=off`, master SYSTEM_HOOKS_DISABLED)
 - Packets:
   - OWNS | CHILD | specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/007-mcp-daemon-reliability/015-infra-followup-hardening/006-sessionstart-worktree-guard | Feature Specification: Wire worktree-guard into the Claude SessionStart hook chain
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
   - MENTIONS | CHILD | specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/002-speckit-memory/025-git-hooks-reinstall-and-guard | Feature Specification: Git Hooks Reinstall and Presence Guard
 - Evidence: .skilled/bin/worktree-guard.sh:43 (`[ "${AI_SESSION_CHILD:-}" = "1" ] && exit 0` — the orchestrated-child exemption), .skilled/bin/worktree-guard.sh:46 (`git rev-parse --git-common-dir` — the shared-vs-isolated test), .skilled/bin/worktree-guard.sh:81 (the one warning line naming the branch and `worktree-session.sh`)
 - Unsure: The feature-name search matched only the dsh parity table; the owning packet was found by searching `worktree-guard` (the script name). No Pi or DSH adapter folder exists, but both run the script from their session-start advisories, so the folder list understates coverage.
@@ -338,15 +308,14 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
 - Packets:
   - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/git-preflight-and-message-gate/001-template-driven-message-enforcement | Feature Specification: Template-driven, repo-agnostic enforcement of commit messages and PR descriptions
   - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/git-preflight-and-message-gate/002-advisory-cd-prefix-env-steps | Feature Specification: Teach the git preflight advisory that environment assignments between cd and git keep the cd
-  - MENTIONS | TOP-LEVEL | specs/cli-classifier/003-cli-jev-workflow-integration/040-hard-rules-sidecar | Feature Specification: Phase 40: hard-rules-sidecar
   - MENTIONS | CHILD | specs/sk-git/commit-standards/005-git-setup-customization/005-setup-check-hardening | Feature Specification: Phase 5: setup-check-hardening
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/007-opencode-plugin-symlinks | Feature Specification: OpenCode plugin browsability symlinks in the hooks tree
   - MENTIONS | CHILD | specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/012-post-merge-deep-review/001-hook-stdin-deadlines | Feature Specification: Phase 1: hook-stdin-deadlines
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/012-playbook-fails-remediation | Design Specification: Manual Testing Playbook FAIL Remediation
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/009-dsh-context-guards-and-goal-bridge | Feature Specification: Phase 9: dsh-context-guards-and-goal-bridge
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/028-plugin-kill-switch-coverage | Feature Specification: Phase 28: plugin-kill-switch-coverage
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/002-pins-imports-dual-export | Feature Specification: Phase 2: pins-imports-dual-export
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/009-dsh-context-guards-and-goal-bridge | Feature Specification: Phase 9: dsh-context-guards-and-goal-bridge
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/028-plugin-kill-switch-coverage | Feature Specification: Phase 28: plugin-kill-switch-coverage
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/002-pins-imports-dual-export | Feature Specification: Phase 2: pins-imports-dual-export
   - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/069-v4-0-0-3-review-remediation | Feature Specification: v4.0.0.3 review remediation
   - 4 more MENTIONS omitted
 - Evidence: .skilled/skills/sk-git/scripts/hooks/git-preflight-advisory.mjs:96 (`!GIT_SHAPE.test(command)` returns `approve()` — the shape gate), .skilled/skills/sk-git/scripts/lib/git-rule-checks.mjs:241 (`export const GIT_CHECKS = {` — the 17 state-based checks), .skilled/skills/sk-git/scripts/hooks/git-message-gate.mjs:306 (`export function evaluateCommand`) and :373 (`permissionDecision: 'deny'`)
@@ -388,8 +357,8 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
 - Mirrors: none
 - Kill switch: SYSTEM_HOOK_INSTALL_DISABLED
 - Packets:
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Feature Specification: Phase 1: hermes-hook-parity
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Feature Specification: Phase 1: hermes-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/012-playbook-fails-remediation | Design Specification: Manual Testing Playbook FAIL Remediation
   - MENTIONS | CHILD | specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/011-pre-existing-gate-failures | Feature Specification: Phase 11: pre-existing-gate-failures
   - MENTIONS | CHILD | specs/system-skill-advisor/host-integrations/003-pi-skill-orchestrator-based-research-refinement/009-test-findings-remediation | Feature Specification: Remediating the Cross-CLI Test Findings
@@ -406,13 +375,13 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
 - Mirrors: .opencode/plugins/mcp-route-guard.js, .pi/extensions/mcp-route-guard.ts
 - Kill switch: MCP_ROUTE_GUARD_DISABLED
 - Packets:
-  - MENTIONS | TOP-LEVEL | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat | Research Record: OpenCode v1 and v2 dual compatibility research
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/002-pins-imports-dual-export | Feature Specification: Phase 2: pins-imports-dual-export
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes | Feature Specification: Phase 42: hooks-and-plugins-held-fixes
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Feature Specification: Phase 1: hermes-hook-parity
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/008-dsh-repo-guards-safety-wave | Feature Specification: Phase 8: dsh-repo-guards-safety-wave
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/010-dsh-mcp-code-mode | Feature Specification: Phase 10: dsh-mcp-code-mode
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | TOP-LEVEL | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat | Research Record: OpenCode v1 and v2 dual compatibility research
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/002-pins-imports-dual-export | Feature Specification: Phase 2: pins-imports-dual-export
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes | Feature Specification: Phase 42: hooks-and-plugins-held-fixes
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Feature Specification: Phase 1: hermes-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/008-dsh-repo-guards-safety-wave | Feature Specification: Phase 8: dsh-repo-guards-safety-wave
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/010-dsh-mcp-code-mode | Feature Specification: Phase 10: dsh-mcp-code-mode
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/007-opencode-plugin-symlinks | Feature Specification: OpenCode plugin browsability symlinks in the hooks tree
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/hook-platform/003-hook-library-mk-rename | Feature Specification: Hook Library mk- Prefix Rename
   - MENTIONS | CHILD | specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/009-round-two-follow-ups/005-hook-stdin-deadlines | Feature Specification: Phase 5: hook-stdin-deadlines
@@ -437,7 +406,7 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
   - OWNS | CHILD | specs/system-skilled-doctor/001-skill-and-overlay-build/009-overlay-write-checks-follow-up | Feature Specification: Phase 9: overlay-write-checks-follow-up
   - MENTIONS | TOP-LEVEL | specs/system-skilled-doctor/001-skill-and-overlay-build | Feature Specification: Build system-skilled-doctor and the doctor overlay command
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/hook-platform/006-file-relative-adapter-imports | Feature Specification: Pi loads hook adapters on every version
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
 - Evidence: .skilled/hooks/overlay-guard/lib/overlay-guard.cjs:108 (`evaluateWrite` allows at once when the tree carries no overlay setting or folder, and otherwise denies only on an engine refusal), .skilled/hooks/overlay-guard/lib/overlay-guard.cjs:80 (`guardOne` spawns `<engine> --guard <path> --root <treeRoot>` with a timeout), .skilled/hooks/overlay-guard/lib/overlay-guard.cjs:61 (`couldHaveOverlays` is the two file-existence checks behind the no-manifest fast exit)
 - Unsure: The OWNS classification for `004-guard-hook` rests on its problem statement (Barter's private guard hooks with a hard-coded `barter-overlays` folder); I did not read that packet's tasks to confirm it shipped this exact `lib/overlay-guard.cjs`. The README also says the guard's registrations come from `hook-registry.json`, which I did not open.
 
@@ -451,8 +420,8 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
 - Mirrors: none
 - Kill switch: SYSTEM_PERMISSION_POLICY_DISABLED
 - Packets:
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Feature Specification: Phase 1: hermes-hook-parity
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Feature Specification: Phase 1: hermes-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
 - Evidence: .skilled/skills/system-spec-kit/runtime/hooks/devin/permission-request-policy.mjs:145 (`evaluatePermission` denies on bad identity, routes write and exec classes, and denies any unknown tool class), .skilled/skills/system-spec-kit/runtime/hooks/devin/permission-request-policy.mjs:124 (`evaluateWrite` allows only when `guardCore.isExemptTargetPath` is true), .skilled/skills/system-spec-kit/runtime/hooks/devin/permission-request-policy.mjs:133 (`evaluateExec` allows only when `readHardRules` reports no violation)
 - Unsure: Only two `spec.md` files mention this feature and neither owns it, so no packet records why the Devin-only scope was chosen beyond the README's coverage-matrix sentence. The real adapter lives outside the feature folder under `system-spec-kit`, so `Code` spans two trees and the hub entry is a relative symlink.
 
@@ -467,16 +436,16 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
 - Kill switch: SK_CODE_POST_EDIT_QUALITY_DISABLED
 - Packets:
   - MENTIONS | CHILD | specs/sk-code/quality-and-review-modes/002-quality-agnostic-gate/001-honest-checker | Feature Specification: Phase 1: honest-checker
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/002-pins-imports-dual-export | Feature Specification: Phase 2: pins-imports-dual-export
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/002-pins-imports-dual-export | Feature Specification: Phase 2: pins-imports-dual-export
   - MENTIONS | CHILD | specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/007-follow-up-fixes/004-hook-stdin-deadline | Feature Specification: Phase 4: hook-stdin-deadline
   - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/041-skilled-source-root-migration/006-dual-root-code-and-contracts | Feature Specification: Phase 6: dual-root-code-and-contracts
   - MENTIONS | CHILD | specs/sk-code/verification-guards/001-code-conformance-alignment/001-conformance-rulings-and-gate-repair | Feature Specification: Conformance Rulings and Gate Repair
   - MENTIONS | CHILD | specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/003-quality-mode | Feature Specification: Phase 3: quality-mode
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/hook-platform/003-hook-library-mk-rename | Feature Specification: Hook Library mk- Prefix Rename
-  - MENTIONS | TOP-LEVEL | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat | Research Record: OpenCode v1 and v2 dual compatibility research
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes | Feature Specification: Phase 42: hooks-and-plugins-held-fixes
+  - MENTIONS | TOP-LEVEL | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat | Research Record: OpenCode v1 and v2 dual compatibility research
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes | Feature Specification: Phase 42: hooks-and-plugins-held-fixes
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/006-deep-review-2-remediation | Feature Specification: Phase 6: deep-review-2-remediation
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/007-opencode-plugin-symlinks | Feature Specification: OpenCode plugin browsability symlinks in the hooks tree
   - 15 more MENTIONS omitted
 - Evidence: .skilled/hooks/post-edit-quality/lib/post-edit-router.cjs:246 (`resolveDispatch` maps an edited file to its applicable checker and returns the first match only), .skilled/hooks/post-edit-quality/lib/post-edit-router.cjs:444 (`runChecks` spawns the resolved checker under a shared deadline and collects findings), .skilled/hooks/post-edit-quality/claude/claude-posttooluse.cjs:157 (findings leave as a PostToolUse `hookSpecificOutput.additionalContext` envelope; a clean edit writes nothing)
@@ -499,10 +468,10 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
   - MENTIONS | CHILD | specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/002-speckit-memory/040-opencode-temp-worker-reaping | Feature Specification: OpenCode Temp Worker Reaping and Vitest Runaway Prevention
   - MENTIONS | CHILD | specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/002-speckit-memory/042-embedder-relisten-and-reaper-hardening | Feature Specification: Phase 32: Embedder Demand-Listener Relisten and Reaper Hardening
   - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/014-daemon-and-test-harness-hardening/002-orphan-daemon-reaping | Feature Specification: Phase 2: Orphan Daemon Reaping
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
   - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/021-decommission-debt-and-cli-nesting/005-hook-fallback-failure-signal | Feature Specification: Phase 5: hook-fallback-failure-signal
   - MENTIONS | CHILD | specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/006-operator-tooling/005-worktree-per-session-automation | Feature Specification: Worktree-per-AI-session automation
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes | Feature Specification: Phase 42: hooks-and-plugins-held-fixes
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes | Feature Specification: Phase 42: hooks-and-plugins-held-fixes
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/git-live-follow/001-live-sync-harden-default-on | Feature Specification: live-sync hardening and default-on for the always-current live branch
   - 10 more MENTIONS omitted
 - Evidence: .skilled/scripts/session-cleanup.sh:8 (the script kills only processes it can prove are descendants of an explicit session PID and re-proves ancestry immediately before each kill, with no PPID fallback), .skilled/scripts/session-cleanup.sh:122 (the kill-time re-proof walks the live ppid chain because the `pgrep` walk is only a snapshot), .opencode/plugins/session-cleanup.js:342 (the plugin acts only on `session.created` to run the startup guards)
@@ -518,8 +487,8 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
 - Mirrors: .pi/extensions/session-start-context.ts, .pi/extensions/session-stop-context.ts, .pi/extensions/session-compact-context.ts, .pi/extensions/session-start-advisories.ts; no .opencode/plugins mirror
 - Kill switch: SYSTEM_SESSION_LIFECYCLE_DISABLED
 - Packets:
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/011-vibe-context-and-goal-hooks | Feature Specification: Phase 11: vibe-context-and-goal-hooks
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/011-vibe-context-and-goal-hooks | Feature Specification: Phase 11: vibe-context-and-goal-hooks
   - MENTIONS | CHILD | specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/004-conversation-adoption-build/001-cli-pi | Feature Specification: Phase 1: cli-pi
   - MENTIONS | CHILD | specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/006-operator-tooling/004-runtime-agnostic-session-lifecycle-scripts | Feature Specification: Runtime-agnostic session lifecycle scripts
   - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/032-recorded-findings-closure/001-hook-adapter-thin-transports | Feature Specification: Phase 1: hook-adapter-thin-transports
@@ -546,14 +515,14 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
   - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/session-handover/002-session-handover-loop | Feature Specification: Session relaunch loop
   - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/session-handover/001-history-lookup-handover-integration | Feature Specification: Move the session history lookup out of the compaction path and into the in-session handover, so a receiving session can look up the sender's earlier turns.
   - OWNS | CHILD | specs/system-speckit/spec-authoring-and-continuity/006-purpose-retention-across-handovers/003-relaunch-goal-quote | Feature Specification: Phase 3: relaunch-goal-quote
-  - OWNS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/045-relaunch-takeover-lock-identity | Feature Specification: Phase 45: relaunch-takeover-lock-identity
-  - OWNS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/048-skilled-loop-shared-nudge-formatter | Feature Specification: Phase 48: skilled-loop-shared-nudge-formatter
+  - OWNS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/045-relaunch-takeover-lock-identity | Feature Specification: Phase 45: relaunch-takeover-lock-identity
+  - OWNS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/048-skilled-loop-shared-nudge-formatter | Feature Specification: Phase 48: skilled-loop-shared-nudge-formatter
   - OWNS | CHILD | specs/system-speckit/repo-operations/002-ci-workflow-efficiency/013-killer-test-spawn-race | Feature Specification: Phase 13: killer-test-spawn-race
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/hook-platform/006-file-relative-adapter-imports | Feature Specification: Pi loads hook adapters on every version
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/ask-surface-guard/001-ask-surface-enforcement | Feature Specification: Enforce asking operator decisions through each runtime's native ask-question tool instead of prose option menus
   - MENTIONS | CHILD | specs/system-speckit/spec-authoring-and-continuity/006-purpose-retention-across-handovers/008-hop-purpose-rule-parity | Feature Specification: Phase 8: hop-purpose-rule-parity
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/008-vibe-repo-guards | Feature Specification: Phase 8: vibe-repo-guards
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/019-plugins-compat-docs | Feature Specification: Phase 19: plugins-compat-docs
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/008-vibe-repo-guards | Feature Specification: Phase 8: vibe-repo-guards
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/019-plugins-compat-docs | Feature Specification: Phase 19: plugins-compat-docs
   - MENTIONS | CHILD | specs/system-deep-loop/review-lineage/001-review-and-cli-lineage/009-findings-summary-integrity | Feature Specification: Phase 9: findings-summary-integrity
   - 140 more MENTIONS omitted
 - Evidence: .skilled/hooks/session-handover/lib/nudge.cjs:132 (the nudge text reports the context fill as `[session-handover] Context is about N% full.`), .skilled/hooks/session-handover/lib/relaunch-core.cjs:50 (the claim seed the wrapper relaunches with is `[session-handover] claim and continue handoff `), .skilled/hooks/session-handover/bin/session-handover.cjs:29 (`prepare` validates the note, writes the pending record the runtime arms, and prints the claim command outside a loop or at the hop limit)
@@ -606,7 +575,7 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/hook-platform/004-hook-feature-flags-and-hub-index | Feature Specification: Hook Feature Flags + Full Hub Index
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/skill-advisor/001-pi-input-hook-latency | Feature Specification: PI input-hook latency (drop the synchronous spawn chain)
   - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/032-recorded-findings-closure/001-hook-adapter-thin-transports | Feature Specification: Phase 1: hook-adapter-thin-transports
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
   - 46 more hits omitted
 - Evidence: .skilled/skills/system-spec-kit/runtime/hooks/lib/spec-gate/spec-gate-core.mjs:1611 (`classifyIntent` opens the gate on a mutation-intent turn or parses an answer to an already-open gate), .skilled/skills/system-spec-kit/runtime/hooks/lib/spec-gate/spec-gate-core.mjs:1763 (`evaluateMutation` returns allow/advise/deny from the cached gate state), .skilled/hooks/spec-gate/claude/spec-gate-enforce.mjs:5 (the Claude adapter imports the shared core and only formats its answer)
 - Unsure: The `.skilled/hooks/spec-gate/` tree holds relative symlinks; the real adapter files live under `system-spec-kit/runtime/hooks/`. `SYSTEM_SPEC_GATE_ENFORCE` promotes advise to deny and is not a kill switch, so it is not listed as one. I did not open the DSH adapter beyond confirming the symlink.
@@ -621,16 +590,16 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
 - Mirrors: .opencode/plugins/system-deep-loop-guard.js, .pi/extensions/task-dispatch-guard.ts
 - Kill switch: SYSTEM_TASK_DISPATCH_DISABLED
 - Packets:
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes | Feature Specification: Phase 42: hooks-and-plugins-held-fixes
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes | Feature Specification: Phase 42: hooks-and-plugins-held-fixes
   - MENTIONS | CHILD | specs/system-deep-loop/loop-architecture/001-deep-loop-innovation/023-cross-runtime-dispatch | Feature Specification: Retire the deep/* Dispatch-Context (Phase-0) Gate
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Feature Specification: Phase 1: hermes-hook-parity
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/010-hermes-hook-parity | Feature Specification: Phase 1: hermes-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/007-opencode-plugin-symlinks | Feature Specification: OpenCode plugin browsability symlinks in the hooks tree
   - MENTIONS | CHILD | specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/007-follow-up-fixes/004-hook-stdin-deadline | Feature Specification: Phase 4: hook-stdin-deadline
   - MENTIONS | CHILD | specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/009-round-two-follow-ups/005-hook-stdin-deadlines | Feature Specification: Phase 5: hook-stdin-deadlines
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/043-v2-default-model-and-follow-ups | Feature Specification: Phase 43: v2-default-model-and-follow-ups
-  - MENTIONS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/041-goal-held-fixes | Feature Specification: Phase 41: goal-held-fixes
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/008-dsh-repo-guards-safety-wave | Feature Specification: Phase 8: dsh-repo-guards-safety-wave
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/043-v2-default-model-and-follow-ups | Feature Specification: Phase 43: v2-default-model-and-follow-ups
+  - MENTIONS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/041-goal-held-fixes | Feature Specification: Phase 41: goal-held-fixes
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/008-dsh-repo-guards-safety-wave | Feature Specification: Phase 8: dsh-repo-guards-safety-wave
   - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/005-skills-runtime-state-consolidation | Feature Specification: Consolidate the seven skills-root state directories into .state
   - MENTIONS | CHILD | specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/004-commands-and-runtime-mirrors | Feature Specification: Phase 4: commands-and-runtime-mirrors
   - 6 more hits omitted
@@ -682,7 +651,7 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
   - OWNS | CHILD | specs/hooks-plugins-extensions/pi-cache-optimizer/002-pi-extension-playbooks/001-cache-optimizer-playbook | Feature Specification: Phase 1 cache-optimizer playbook
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/pi-cache-optimizer/001-pi-caching-like-reasonix | Phase Parent: Pi Reasonix-Style Prompt Caching — Research → Build Decision
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/pi-cache-optimizer/001-pi-caching-like-reasonix/006-fork-and-improve-deep-pi | Phase Parent: Fork and Improve deep-pi
-  - MENTIONS | TOP-LEVEL | specs/cli-external-orchestration/dispatch-surface-maintenance/004-pi-extension-brace-expansion | Feature Specification: Bump brace-expansion in two Pi extension lockfiles to close four Dependabot alerts
+  - MENTIONS | TOP-LEVEL | specs/system-cli-orchestration/dispatch-surface-maintenance/004-pi-extension-brace-expansion | Feature Specification: Bump brace-expansion in two Pi extension lockfiles to close four Dependabot alerts
   - 39 more hits omitted
 - Evidence: .pi/extensions/pi-cache-optimizer/index.ts:104 ("Reorders Pi's system prompt so stable content is sent before dynamic context"), .pi/extensions/pi-cache-optimizer/index.ts:844 (`optimizeSystemPrompt` builds the stable prefix and reorders only when every marker survives), .pi/extensions/pi-cache-optimizer/index.ts:1400 (`shouldInjectOpenAIPromptCacheKey` gates the OpenAI-compatible cache-key fallback)
 - Unsure: The vendored copy carries its own `node_modules/` and `package-lock.json`; I did not run its suite. `index.ts` is about 420 KB, so the Purpose line follows the README and the module header rather than an exhaustive read of every hook.
@@ -702,13 +671,13 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
   - OWNS | CHILD | specs/hooks-plugins-extensions/pi-fast-mode/001-pi-fast-mode-w-subagent-support/002-subagent-handoff | Feature Specification: subagent-handoff workstream [hooks/011-pi-fast-mode-w-subagent-support/002-subagent-handoff/spec]
   - OWNS | CHILD | specs/hooks-plugins-extensions/pi-fast-mode/001-pi-fast-mode-w-subagent-support/003-integration-and-tests | Feature Specification: integration-and-tests [hooks/011-pi-fast-mode-w-subagent-support/003-integration-and-tests/spec]
   - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/pi-fast-mode/002-cli-pi-worktree-extension-clash | Feature Specification: Let a second copy of the Pi fast-mode extension stand down, so cli-pi runs from a git worktree
-  - OWNS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/021-pi-fast-mode-trusted-flag | Feature Specification: Phase 21: pi-fast-mode-trusted-flag
+  - OWNS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/021-pi-fast-mode-trusted-flag | Feature Specification: Phase 21: pi-fast-mode-trusted-flag
   - OWNS | CHILD | specs/hooks-plugins-extensions/pi-fast-mode/001-pi-fast-mode-w-subagent-support/001-fork-and-package/001-source-baseline | Feature Specification: Phase [hooks/011-pi-fast-mode-w-subagent-support/001-fork-and-package/001-source-baseline/spec]
   - OWNS | CHILD | specs/hooks-plugins-extensions/pi-fast-mode/001-pi-fast-mode-w-subagent-support/002-subagent-handoff/001-handoff-contract | Feature Specification: [hooks/011-pi-fast-mode-w-subagent-support/002-subagent-handoff/001-handoff-contract/spec]
   - OWNS | CHILD | specs/hooks-plugins-extensions/pi-fast-mode/001-pi-fast-mode-w-subagent-support/003-integration-and-tests/001-extension-integration-suite | Feature [hooks/011-pi-fast-mode-w-subagent-support/003-integration-and-tests/001-extension-integration-suite/spec]
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/pi-cache-optimizer/002-pi-extension-playbooks | Feature Specification: Pi extension manual-testing playbooks
-  - MENTIONS | TOP-LEVEL | specs/cli-external-orchestration/dispatch-surface-maintenance/004-pi-extension-brace-expansion | Feature Specification: Bump brace-expansion in two Pi extension lockfiles to close four Dependabot alerts
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | TOP-LEVEL | specs/system-cli-orchestration/dispatch-surface-maintenance/004-pi-extension-brace-expansion | Feature Specification: Bump brace-expansion in two Pi extension lockfiles to close four Dependabot alerts
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
   - 14 more hits omitted
 - Evidence: .pi/extensions/pi-fast-mode-w-subagent-support/src/payload.ts:72 (`applyFastModePayload` writes `service_tier` into the provider payload), .pi/extensions/pi-fast-mode-w-subagent-support/src/types.ts:60 (`HANDOFF_ENV = "PI_FAST_MODE_W_SUBAGENT_SUPPORT"`), .pi/extensions/pi-fast-mode-w-subagent-support/src/index.ts:193 (`pi.registerCommand("fast", ...)`)
 - Unsure: I did not start Pi to confirm the live toggle, and the README's target list is the shipped default rather than a reading of the active `.pi/settings.json`. The duplicate-copy claim is documented in the README and the worktree-clash packet, not re-verified here.
@@ -726,12 +695,12 @@ Packet rows read: `OWNS` means the feature is that packet's main subject, `MENTI
   - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/hook-platform/004-hook-feature-flags-and-hub-index | Feature Specification: Hook Feature Flags + Full Hub Index
   - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/hook-platform/003-hook-library-mk-rename | Feature Specification: Hook Library mk- Prefix Rename
   - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/hook-platform/006-file-relative-adapter-imports | Feature Specification: Pi loads hook adapters on every version
-  - OWNS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/028-plugin-kill-switch-coverage | Feature Specification: Phase 28: plugin-kill-switch-coverage
+  - OWNS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/028-plugin-kill-switch-coverage | Feature Specification: Phase 28: plugin-kill-switch-coverage
   - MENTIONS | TOP-LEVEL | specs/sk-doc/doc-validation-tooling/001-doc-validation-off-switches | Feature Specification: Doc validation off switches
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/034-default-off-opt-in | Feature Specification: Session relaunch hooks off by default, opt in with SYSTEM_SESSION_RELAUNCH_ENABLED
   - MENTIONS | TOP-LEVEL | specs/hooks-plugins-extensions/git-hooks/001-git-hook-gate-reduction | Feature Specification: Git Hook Gate Reduction
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
-  - MENTIONS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/008-vibe-repo-guards | Feature Specification: Phase 8: vibe-repo-guards
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity | Feature Specification: Phase 15: dsh-hook-parity
+  - MENTIONS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/008-vibe-repo-guards | Feature Specification: Phase 8: vibe-repo-guards
   - MENTIONS | CHILD | specs/system-speckit/runtime-and-release/001-system-speckit-v4/049-gate-3-delivery-residue | Feature Specification: Phase 49: Gate-3 delivery residue
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/012-ci-red-check-repairs | Feature Specification: Phase 12: ci-red-check-repairs
   - MENTIONS | CHILD | specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/038-goal-and-workflow-resume | Feature Specification: Goals and running workflows survive a session hop on every runtime

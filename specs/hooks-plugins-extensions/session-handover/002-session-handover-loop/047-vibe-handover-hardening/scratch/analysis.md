@@ -53,7 +53,7 @@ OBSERVED: no Vibe code path was found that starts a model call after `post_agent
 OBSERVED: Vibe runs actions as concurrent tasks (`VH/_local_actions.py:535-537`, `VH/_runtime.py:2916`). The nudge level is read and written without a lock and without an atomic write (`H/lib/nudge.cjs:764-803,824-826`). The two nudges in the loc3 run were the two designed levels, not a duplicate. See F6.
 
 **Limit 4. An exported `MISTRAL_API_KEY` overrides the keychain plan key. CONFIRMED.**
-OBSERVED: a truthy environment value wins and the keyring is not even read (`V/vibe/utils/api_keys.py:75-89,117-122`). The dispatch skill documents it (`.skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:97`). `skilled-loop vibe` has no check. See F9.
+OBSERVED: a truthy environment value wins and the keyring is not even read (`V/vibe/utils/api_keys.py:75-89,117-122`). The dispatch skill documents it (`.skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md:97`). `skilled-loop vibe` has no check. See F9.
 
 **Limit 5. The sender's journal held the receiver's claim output, cause unknown. REFUTED as an anomaly. The cause is known.**
 OBSERVED in `ARCHIVE`, loc3 sender journal: at sequence 815 the sender itself ran `cp <its note> …/zz-verify-claim.md` and then `claim …/zz-verify-claim.md --session verify-probe`. Sequence 817 is the result of that command. Sequence 878 removes the copy. The handle matched the receiver's because a handle is a hash of the sender's identity alone (`H/history/lib/locator-digest.ts:29-40`), so anyone claiming a copy of that note prints the same handle. Vibe did not leak output between sessions. The sender ran the probe because of F1.

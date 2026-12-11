@@ -19,7 +19,7 @@ escalate to a stronger model. See the Executor section for the reasoning fact be
 
 ## ⚠️ Read this before dispatching (non-negotiable)
 
-1. **Read `.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md` first.** (Project rule:
+1. **Read `.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md` first.** (Project rule:
    never compose a cli-X prompt without reading its SKILL.md.)
 2. **DeepSeek + `--dangerously-skip-permissions` has deleted files before.** On 2026-05-04 an
    `opencode-go/deepseek` dispatch deleted 44 files across two phase folders. The four-layer RM-8

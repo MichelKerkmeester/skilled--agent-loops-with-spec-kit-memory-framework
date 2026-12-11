@@ -56,8 +56,8 @@ You can now read the README and know what it delivers within five seconds: Anthr
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.opencode/skills/cli-external-orchestration/cli-claude-code/README.md` | Modified | Purpose-first rewrite on the refined skill README template, version `1.5.0.0` |
-| `.opencode/skills/cli-external-orchestration/cli-claude-code/changelog/v1.5.0.0.md` | Created | Changelog entry covering the README rewrite and the sibling-table correction |
+| `.opencode/skills/system-cli-orchestration/cli-claude-code/README.md` | Modified | Purpose-first rewrite on the refined skill README template, version `1.5.0.0` |
+| `.opencode/skills/system-cli-orchestration/cli-claude-code/changelog/v1.5.0.0.md` | Created | Changelog entry covering the README rewrite and the sibling-table correction |
 <!-- /ANCHOR:what-built -->
 
 ---

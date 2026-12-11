@@ -18,9 +18,9 @@
 .skilled/skills/system-deep-loop/runtime/tests/unit/lifecycle-taxonomy-yaml-parity.vitest.ts
 .skilled/skills/sk-doc/sk-create-skill/assets/parent-skill/parent-skill-registry-template.json
 .skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md
-.skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json
+.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json
 .skilled/bin/lib/compiled-routing/013-live-activation/activation/system-deep-loop/manifest.json
-specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/cli-external-orchestration/manifest.json
+specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/system-cli-orchestration/manifest.json
 specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/system-deep-loop/manifest.json
 .skilled/commands/deep/assets/compiled/deep-ai-council.contract.md
 .skilled/commands/deep/assets/compiled/deep-research.contract.md

@@ -113,13 +113,6 @@ match = "re:bash|process_start"
 timeout = 15.0
 command = "node \"$(git rev-parse --show-toplevel)/.vibe/plugins/repo-guards/dist-freshness.mjs\""
 
-# Appends an injection advisory to a fetched web page's tool result when its text reads as instructions aimed at the agent.
-[[hooks]]
-name = "classifier-injection-screen"
-type = "post_tool"
-match = "re:web_fetch|open_url"
-command = "node \"$(git rev-parse --show-toplevel)/.vibe/plugins/repo-guards/classifier-injection-screen.mjs\""
-
 # Re-injects the compaction context at the next tool call when a long headless turn
 # compacted mid-turn and no next turn start follows. Non-strict, so a detector failure
 # never blanks the tool result; the journal's size decides whether it reads at all.

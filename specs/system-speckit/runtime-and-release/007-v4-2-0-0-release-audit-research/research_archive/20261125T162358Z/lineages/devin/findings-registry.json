@@ -190,32 +190,6 @@
       ]
     },
     {
-      "id": "finding-1-7-missing-p2-compiled-hub-front-doors-now-read-the-task-from-stdin-and-the-notes-d",
-      "text": "**MISSING (P2) — compiled hub front doors now read the task from stdin, and the notes do not mention it.** `991fe6d127a` (2026-11-24, `fix(compiled-routing): pass the task to every hub front door on stdin`) changes the front-door contract across seven hubs (`cli-classifier`, `cli-external-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`, `system-deep-loop`) plus the two deep-loop compiled contracts. The notes never mention a stdin front door; `stdin` appears 0 times. [SOURCE: .skilled/skills/sk-code/ROUTER.md] [SOURCE: .skilled/changelog/skilled/v4.2.0.0.md:424]",
-      "addedAtIteration": 1,
-      "sources": [
-        "`.skilled/changelog/skilled/v4.2.0.0.md` (all 926 lines; sections at 158, 259, 363, 424, 533, 635, 686, 727, 752, 829)",
-        "`specs/system-speckit/runtime-and-release/007-v4-2-0-0-release-audit-research/scratch/window-commits.txt` (1084 commits)",
-        "`specs/system-speckit/runtime-and-release/007-v4-2-0-0-release-audit-research/scratch/recent-packets.txt` (21 packets)",
-        "`.skilled/skills/system-spec-kit/runtime/hooks/claude/session-stop.ts`",
-        "`.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py:4602-4624`",
-        "`.skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/lexical.ts`",
-        "`.skilled/skills/sk-doc/SKILL.md`",
-        "`.skilled/skills/sk-code/SKILL.md`, `.skilled/skills/sk-code/ROUTER.md`",
-        "`.skilled/skills/sk-git/scripts/worktree-naming.sh`",
-        "`.skilled/skills/system-spec-kit/runtime/cli/lib/track-roots.mjs`",
-        "`.skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs:1177,1511,1595`",
-        "`.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:37,1463,1526,1536,2021,4649,4944,6142`",
-        "`.skilled/skills/system-deep-loop/runtime/scripts/dispatch-iteration.cjs:451,472`",
-        "`.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts:42,1515`",
-        "`.skilled/commands/deep/research.md:3,109-111`, `.skilled/commands/deep/review.md:3,102-104`",
-        "`.skilled/commands/doctor/assets/doctor-setup-presentation.txt`",
-        "`.opencode/plugins/lib/v2-bridge.js:327`, `.opencode/plugins/tests/plugin-inventory.json:2`",
-        "`.skilled/skills/system-skill-advisor/runtime/package-lock.json`, `.skilled/skills/system-spec-kit/package-lock.json`",
-        "`git show --stat` for `d57563b175a`, `b0b3c8d9bf1`, `413d3268b8a`, `c06a73d348e`, `6dc1960f945`, `a5f104ca9ae`, `76f5e2dd36a`, `527fc5f9d43`, `957f47570f3`, `991fe6d127a`, `73d98332fff`"
-      ]
-    },
-    {
       "id": "finding-1-4-missing-p2-playbook-run-recording-and-its-reports-flag-are-unmentioned-c06a73d34",
       "text": "**MISSING (P2) — playbook run recording and its `--reports` flag are unmentioned.** `c06a73d348e` and `413d3268b8a` (2026-11-22, `feat(sk-doc): save playbook runs into the benchmark folder` and `... into the owning hub`) add a run recorder that writes `README.md`, `results.csv` and `source.md` under a `benchmark/reports/` folder, and `3395b32f6b1` adds a `--reports` flag accepted only for the skill or its hub. The notes mention the playbook only as the moved doctor scenarios (line 479) and the removed top-level folder (line 480); `benchmark` appears 0 times and `--reports` 0 times. [SOURCE: .skilled/skills/sk-doc/SKILL.md] [SOURCE: .skilled/changelog/skilled/v4.2.0.0.md:479]",
       "addedAtIteration": 1,
@@ -331,7 +305,7 @@
         "`.skilled/commands/doctor/` (17 `*.md`), `.skilled/commands/doctor/assets/doctor-setup.yaml`, `doctor-setup-presentation.txt`, `doctor-install-presentation.txt`",
         "`.skilled/skills/system-skilled-doctor/manual-testing-playbook/doctor-commands/` (67 `*.md` including README)",
         "`.skilled/commands/doctor/scripts/overlay-engine.cjs`, `.skilled/skills/system-skilled-doctor/references/overlays.md`",
-        "`.skilled/skills/cli-external-orchestration/cli-opencode/scripts/opencode-setup.sh:28,300-340`",
+        "`.skilled/skills/system-cli-orchestration/cli-opencode/scripts/opencode-setup.sh:28,300-340`",
         "`.github/workflows/opencode-v2-battery.yml:79`",
         "`.skilled/bin/skilled-loop-shell.sh:136-139`",
         "`.skilled/skills/system-deep-loop/runtime/scripts/opencode-version.cjs:162-164,185-206`",

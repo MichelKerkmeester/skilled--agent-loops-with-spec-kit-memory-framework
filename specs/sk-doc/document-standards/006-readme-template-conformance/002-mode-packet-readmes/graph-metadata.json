@@ -47,9 +47,8 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
-      ".skilled/skills/cli-external-orchestration/cli-deepseek-harness/README.md",
+      ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/README.md",
       ".skilled/skills/sk-doc/sk-create-readme/assets/skill-readme-template.md",
-      ".skilled/skills/cli-classifier/cli-jev/README.md",
       ".skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json",
       ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
       ".skilled/commands/doctor/scripts/parent-skill-check.cjs",
@@ -96,7 +95,7 @@
       {
         "name": "README.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-deepseek-harness/README.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/README.md",
         "source": "derived"
       },
       {
@@ -204,7 +203,7 @@
     ],
     "causal_summary": "A mode packet README is what a reader opens after the hub routes them to one mode, such as `cli-codex` or `sk-create-readme`",
     "created_at": "2026-11-16T15:20:13Z",
-    "last_save_at": "2026-11-17T21:58:13.277Z",
+    "last_save_at": "2026-12-11T15:08:57.526Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,13 +214,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:fdd7fdb5883fc497be3397df86ddeec272611af47965230fe7cbfcc835cbac07",
+    "source_fingerprint": "sha256:73690e92d78042e2a09ee29147aee332dcc326b93648488108c782a2e59a47d4",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "3a84ec935e1abe49931db2324ca9fe5102853a38e8c048946e78c4c646fc3b73",
+      "spec.md": "fd99e17a805974e849f8768bbd643bf0ac2f69c1eb65d0254c2ff3b0085a5b98",
       "plan.md": "e065e48da7283358311208a14a6e99979d35aa5097633fc2a9a2deadfd442c95",
       "tasks.md": "f9468db53c2d0ae5eee8e436189476b55e68b3d8038e444499bae1adc44e5360",
-      "implementation-summary.md": "09c4408fa25b05131e28c5c4a1ab9f5802149db997992b40fecde7b79a6c34e2"
+      "implementation-summary.md": "61fa020d7a423a4a1127f12787ee9a9e16580d7f2753a92eaba121565aa65066"
     },
     "last_active_at": null
   }

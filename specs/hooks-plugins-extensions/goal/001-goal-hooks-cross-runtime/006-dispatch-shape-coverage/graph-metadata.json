@@ -42,13 +42,8 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".opencode/hooks/dispatch/lib/dispatch-audit.mjs",
-      ".opencode/hooks/dispatch/lib/dispatch-rule-checks.mjs",
-      ".opencode/hooks/dispatch/codex/dispatch-preflight-lint.mjs",
-      ".opencode/hooks/dispatch/codex/dispatch-audit-posttooluse.mjs",
-      ".opencode/hooks/dispatch/lib/dispatch-audit.test.mjs",
       ".codex/hooks.json",
-      ".opencode/skills/cli-external-orchestration/cli-devin/SKILL.md"
+      ".opencode/skills/system-cli-orchestration/cli-devin/SKILL.md"
     ],
     "entities": [
       {
@@ -76,36 +71,6 @@
         "source": "derived"
       },
       {
-        "name": "dispatch-audit.mjs",
-        "kind": "file",
-        "path": ".opencode/hooks/dispatch/lib/dispatch-audit.mjs",
-        "source": "derived"
-      },
-      {
-        "name": "dispatch-rule-checks.mjs",
-        "kind": "file",
-        "path": ".opencode/hooks/dispatch/lib/dispatch-rule-checks.mjs",
-        "source": "derived"
-      },
-      {
-        "name": "dispatch-preflight-lint.mjs",
-        "kind": "file",
-        "path": ".opencode/hooks/dispatch/codex/dispatch-preflight-lint.mjs",
-        "source": "derived"
-      },
-      {
-        "name": "dispatch-audit-posttooluse.mjs",
-        "kind": "file",
-        "path": ".opencode/hooks/dispatch/codex/dispatch-audit-posttooluse.mjs",
-        "source": "derived"
-      },
-      {
-        "name": "dispatch-audit.test.mjs",
-        "kind": "file",
-        "path": ".opencode/hooks/dispatch/lib/dispatch-audit.test.mjs",
-        "source": "derived"
-      },
-      {
         "name": "hooks.json",
         "kind": "config",
         "path": ".codex/hooks.json",
@@ -114,7 +79,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-devin/SKILL.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-devin/SKILL.md",
         "source": "derived"
       },
       {
@@ -194,11 +159,41 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "each",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "`cli-devin`, `cli-cursor`, and `cli-pi` already declare `hardrules:` in their SKILL.md frontmatter (availability check, self-invocation guard, deep-loop-runtime delegation — all `severity: error`), but the shared dispatch-shape registry (`DISPATCHSHAPES` in `.opencode/hooks/dispatch/lib/dispatch-audit.mjs`) only recognizes `opencode run` and `claude -p` command shapes",
     "created_at": "2026-07-28T17:27:32.298Z",
-    "last_save_at": "2026-11-15T07:08:31.786Z",
+    "last_save_at": "2026-12-11T15:08:50.139Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,12 +202,12 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ebe013a8dffb3e3fdffead6466abe4d7aab8e7d64fbfe53d1a44debb05b42110",
+    "source_fingerprint": "sha256:fce50782797fe6247e42e7227387f3d91f41c3d7eb0f6851f2f1e06c8dbdc520",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2e0959735f2f18a7319a2480b5c103544dad89b71168886c37e792be69ca0083",
-      "plan.md": "8b1d97c895a93f12d2c466b9732de055d2f8d437fa2899bf775979ee5da1b69a",
-      "tasks.md": "a3e420a1173a93084c277939da858135da80e1f06f065d3c70424690a55f1120",
+      "spec.md": "93c5c815694a5f452e2a038be281beacd2d53f5169ec7b77db31931e0eeb0e67",
+      "plan.md": "a89686a39f3713e817ca873adaa4f4b63fd30379cb6ed4437d50d480184df929",
+      "tasks.md": "238336eadffba3786b7192125a8553755572128d67eff78550bc28531029a3a6",
       "implementation-summary.md": "34f84bdeb8a597222c1c429a799637768ce146b2282e37593369a1fc20f7f0c5"
     },
     "last_active_child_id": null,

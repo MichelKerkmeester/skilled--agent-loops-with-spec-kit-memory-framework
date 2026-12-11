@@ -116,7 +116,7 @@ Give every skill one source per routing decision, a routing shape that fits its 
 | 5 | 005-sk-code-hub/ | sk-code hub and its four packets to the canon shape, review last | Complete |
 | 6 | 006-sk-doc-hub/ | sk-doc hub and the five packets that still carry machine blocks | Complete |
 | 7 | 007-sk-design-and-deep-loop-hubs/ | sk-design and system-deep-loop hubs and packets | Complete |
-| 8 | 008-cli-and-mcp-hubs/ | cli-external-orchestration, cli-classifier and mcp-tooling hubs and packets | Complete |
+| 8 | 008-cli-and-mcp-hubs/ | system-cli-orchestration and mcp-tooling hubs and packets | Complete |
 | 9 | 009-standalone-skills/ | The seven standalone skills: short inline router, machine block last, generated leaf manifest | Complete |
 | 10 | 010-prose-clarity-pass/ | Prose clarity over every skill doc and the command and agent docs that teach routing, and in sk-create-skill so new skills start clear | Complete |
 | 11 | 011-regeneration-and-verification/ | Regenerate every mirror and generated file; rerun the phase 002 baseline and report the delta | Complete |

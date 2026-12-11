@@ -486,7 +486,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/README.md",
       "phrases": [
         "deep reasoning"
       ],
@@ -494,7 +494,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/assets/prompt-templates.md",
       "phrases": [
         "claude code review prompt template"
       ],
@@ -502,7 +502,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/integration-patterns.md",
       "phrases": [
         "claude code deep reasoning delegation",
         "generate review fix cycle"
@@ -511,7 +511,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/README.md",
       "phrases": [
         "code review"
       ],
@@ -519,7 +519,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/assets/prompt-templates.md",
       "phrases": [
         "codex review prompt template"
       ],
@@ -527,7 +527,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/codex-tools.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/codex-tools.md",
       "phrases": [
         "codex review command"
       ],
@@ -535,7 +535,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/integration-patterns.md",
       "phrases": [
         "codex generate review fix cycle"
       ],
@@ -543,7 +543,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-cursor/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-cursor/references/integration-patterns.md",
       "phrases": [
         "cursor generate review fix cycle"
       ],
@@ -551,7 +551,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/assets/prompt-templates.md",
       "phrases": [
         "devin review prompt template"
       ],
@@ -559,7 +559,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/cloud-handoff.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/cloud-handoff.md",
       "phrases": [
         "devin browser workflow"
       ],
@@ -567,7 +567,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/integration-patterns.md",
       "phrases": [
         "devin generate review fix cycle",
         "devin subagent fan out"
@@ -576,7 +576,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/providers-and-models.md",
       "phrases": [
         "devin glm swe grok deepseek dispatch"
       ],
@@ -584,7 +584,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/README.md",
       "phrases": [
         "parallel detached"
       ],
@@ -592,7 +592,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md",
       "phrases": [
         "opencode multi agent workflow"
       ],
@@ -600,7 +600,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/destructive-scope-violations.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md",
       "phrases": [
         "opencode deep loop dispatch safety"
       ],
@@ -608,7 +608,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/integration-patterns.md",
       "phrases": [
         "opencode parallel detached session"
       ],
@@ -1207,7 +1207,7 @@ exec
 987:          append_jsonl: '{"type":"event","event":"userPaused","mode":"review","stopReason":"userPaused","reason":"{pending_stop_detail}","timestamp":"{ISO_8601_NOW}","sessionId":"{session_id}","generation":{generation}}'
 995:          append_jsonl: '{"type":"event","event":"stuckRecovery","mode":"review","stopReason":"stuckRecovery","fromIteration":{current_iteration},"strategy":"{recovery_strategy}","targetDimension":"{least_explored}","outcome":"pending","reason":"{pending_stop_detail}","timestamp":"{ISO_8601_NOW}","sessionId":"{session_id}","generation":{generation}}'
 1424:            - "Fail closed before dispatch unless the rendered containment sections exist, --dir is an isolated linked worktree, the primary worktree is clean, and current-worktree changes are confined to artifact_dir both by name and after every path component is resolved through symlinks; append the recovery-baseline commit to state_log"
-1429:            - "cli-opencode self-invocation guard: this single-executor branch must only run from a non-OpenCode dispatch surface (Claude Code/raw shell). Explicit parallel-detached cli-opencode fan-out is handled by step_fanout_spawn_cli/fanout-run.cjs, not this branch. the `cli-external-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md`) §SELF-INVOCATION PROHIBITED contract is the authoritative gate"
+1429:            - "cli-opencode self-invocation guard: this single-executor branch must only run from a non-OpenCode dispatch surface (Claude Code/raw shell). Explicit parallel-detached cli-opencode fan-out is handled by step_fanout_spawn_cli/fanout-run.cjs, not this branch. the `system-cli-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md`) §SELF-INVOCATION PROHIBITED contract is the authoritative gate"
 1502:            const artifactDir = '{artifact_dir}';
 1542:            - "PRE-DISPATCH RULE (read before running the script): when this run is ITSELF a fan-out CLI lineage — config.fanout_lineage_artifact_dir is bound, or SPECKIT_FANOUT_LINEAGE_ID / SPECKIT_CLI_DISPATCH_STACK / CODEX_SESSION_ID is present in the environment — the lineage IS the executor. Do NOT run this dispatch script. Perform the iteration in-process instead: read the rendered prompt at {state_paths.prompt_dir}/iteration-{current_iteration}.md, do the review pass yourself, and write the iteration file, the delta and the state record exactly as the leaf contract requires, then continue to post_dispatch_validate."
 1545:            - "Fails closed when the codex binary is absent (exit 1) — parity with the fan-out cli-codex lineage guard in fanout-run.cjs; codex routing never degrades to native"
@@ -3076,11 +3076,11 @@ exec
           notes:
             - "Routed through runAuditedExecutorCommand so opencode produces INTENT + COMPLETION dispatch receipts; recursion guard + env allowlist enforced via buildExecutorDispatchEnv"
             - "Fail closed before dispatch unless the rendered containment sections exist, --dir is an isolated linked worktree, the primary worktree is clean, and current-worktree changes are confined to artifact_dir both by name and after every path component is resolved through symlinks; append the recovery-baseline commit to state_log"
-            - "input:'' yields closed stdin (EOF), equivalent to </dev/null — opencode v1.14.39 reads stdin at startup and hangs at 0% CPU after +60s snapshot prune without it (the `cli-external-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md`) §4 ALWAYS rule)"
+            - "input:'' yields closed stdin (EOF), equivalent to </dev/null — opencode v1.14.39 reads stdin at startup and hangs at 0% CPU after +60s snapshot prune without it (the `system-cli-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md`) §4 ALWAYS rule)"
             - "opencode run takes a positional message; prompt is the route-proof preamble + iteration body"
             - "--variant maps reasoningEffort to opencode's provider-specific reasoning lever (e.g., high, medium, minimal)"
             - "--dangerously-skip-permissions enables hands-off automation; sandboxMode='read-only' is not currently honored (no opencode equivalent)"
-            - "cli-opencode self-invocation guard: this single-executor branch must only run from a non-OpenCode dispatch surface (Claude Code/raw shell). Explicit parallel-detached cli-opencode fan-out is handled by step_fanout_spawn_cli/fanout-run.cjs, not this branch. the `cli-external-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md`) §SELF-INVOCATION PROHIBITED contract is the authoritative gate"
+            - "cli-opencode self-invocation guard: this single-executor branch must only run from a non-OpenCode dispatch surface (Claude Code/raw shell). Explicit parallel-detached cli-opencode fan-out is handled by step_fanout_spawn_cli/fanout-run.cjs, not this branch. the `system-cli-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md`) §SELF-INVOCATION PROHIBITED contract is the authoritative gate"
         if_cli_codex:
           command: |
             node --import "$(node -p "require.resolve('tsx', { paths: ['.opencode/skills/system-deep-loop/runtime'] })")" --input-type=module <<'EOF'

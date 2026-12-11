@@ -55,7 +55,7 @@ contextType: "implementation"
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [x] T008 Confirm all five hubs are `compiled-serving`: cli-external-orchestration, mcp-tooling, sk-code, sk-doc, system-deep-loop, and that `move-simulation OK: all 5 hubs resolve; 0 reads under .opencode/specs` (REQ-001, SC-001)
+- [x] T008 Confirm all five hubs are `compiled-serving`: system-cli-orchestration, mcp-tooling, sk-code, sk-doc, system-deep-loop, and that `move-simulation OK: all 5 hubs resolve; 0 reads under .opencode/specs` (REQ-001, SC-001)
 - [x] T009 Run the five parent-hub canaries: all exit 0 (REQ-001, SC-001)
 - [x] T010 Run the five `parent-skill-check` gates: each reports `OK: parent-skill-check — all hard invariants passed, 0 warnings` at exit 0 (REQ-001, SC-001)
 - [x] T011 [P] Run the skill-root metadata CI: `checked=14 passed=14 failed=0 fixed=0` (REQ-001)

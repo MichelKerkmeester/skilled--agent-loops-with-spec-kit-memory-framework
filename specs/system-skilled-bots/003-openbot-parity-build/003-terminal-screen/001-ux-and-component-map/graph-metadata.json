@@ -204,7 +204,7 @@
     ],
     "causal_summary": "The screen has no agreed shape",
     "created_at": "2026-11-25T20:22:31Z",
-    "last_save_at": "2026-12-03T16:04:25.966Z",
+    "last_save_at": "2026-12-11T15:09:19.191Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,12 +216,12 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2020b26bdf3a37f6ff05283fa76796344d0ea89f314bc7a2396da97c4a550d92",
+    "source_fingerprint": "sha256:17d325a2b0154945202394e2a7ef8bc50ff98e99e936acdb68adb6b0c316c8e2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "8e44e96ee17de31f273afa0d95e8c6bdcfa1492cb9c9d681126420b057a3b139",
-      "plan.md": "8e0d959c337ac7cc0f63e90f8231b41e683bfd4dcdb6210b11eb35b4363c8fbe",
-      "tasks.md": "aff9910030ca74dd4d39491eee790691a03fb9660917ee6fa82ec4b93c7563da",
+      "plan.md": "24d93d46e52c500b72b450164571b08db749a40eb2ea01527e572a1fafddeb8c",
+      "tasks.md": "5fd5b7ddbc15d402158407d0a6159295e634299eb1a6cc1d549f90bb761a2058",
       "decision-record.md": "479dd1baedf822e8ad7dbf6df7b72f1befb5e78e7a72ba27c6c7623a885dda33",
       "implementation-summary.md": "f0d7089acdd3401c4ed749767807ff4bceb3f9f2a4d324b2481b31aa9daaba13"
     },

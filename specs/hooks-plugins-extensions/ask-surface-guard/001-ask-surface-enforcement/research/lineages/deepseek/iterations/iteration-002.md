@@ -28,7 +28,7 @@ turn-end event can block.
 5. **Pi cannot block a turn end.** The published extension types give `agent_end` no result type, so a handler's return value is discarded; `message_end` may only replace the finalized message; only `tool_call` has a blocking result, which the overlay guard uses as `{ block: true, reason }`. A Pi ask-surface guard therefore has no turn-end enforcement point. [SOURCE: .pi/types/pi-coding-agent.d.ts:136] [SOURCE: .pi/types/pi-coding-agent.d.ts:129] [SOURCE: .skilled/hooks/overlay-guard/pi/overlay-guard.ts:24]
 6. **Codex's ask tool is `request_user_input`, and it is gated.** The sweep names the constant, `.codex/config.toml` sets `default_mode_request_user_input = true` and `hooks = true`, and the handoff rule records the narrower truth: Plan mode has it, Default mode only behind that feature, and `codex exec` never. [SOURCE: .skilled/hooks/decision-capture/bin/sweep-codex.mjs:38] [SOURCE: .codex/config.toml:1] [SOURCE: .skilled/repo-rules/communication-handoff.md:152]
 7. **Codex `request_user_input` is auto-allowed and reaches `PreToolUse` while the operator is deciding.** That makes `PreToolUse` a reliable *positive* signal that an ask happened, and useless as a negative one: a turn that never asks produces no tool event. [SOURCE: specs/cli-orca/002-consolidate-official-orca-skills/context/orca-main/src/shared/agent-hook-listener/providers/codex-events.ts:114]
-8. **Codex's `Stop` hook exists and is wired, but this repository documents no block contract for it.** The hook contract says only `UserPromptSubmit` exit 2 blocks a turn, every other non-zero exit fails open, and a Stop hook's stdout is parsed as a response envelope — which is why the existing Stop sentinel is labelled advisory. Treat Codex Stop as observe-only until a Codex release documents a block decision. [SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/references/hook-contract.md:119] [SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/references/hook-contract.md:204]
+8. **Codex's `Stop` hook exists and is wired, but this repository documents no block contract for it.** The hook contract says only `UserPromptSubmit` exit 2 blocks a turn, every other non-zero exit fails open, and a Stop hook's stdout is parsed as a response envelope — which is why the existing Stop sentinel is labelled advisory. Treat Codex Stop as observe-only until a Codex release documents a block decision. [SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/references/hook-contract.md:119] [SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/references/hook-contract.md:204]
 
 ## Ruled Out
 
@@ -68,7 +68,7 @@ turn-end event can block.
 - .skilled/hooks/overlay-guard/pi/overlay-guard.ts
 - .codex/config.toml
 - .skilled/repo-rules/communication-handoff.md
-- .skilled/skills/cli-external-orchestration/cli-codex/references/hook-contract.md
+- .skilled/skills/system-cli-orchestration/cli-codex/references/hook-contract.md
 - specs/cli-orca/002-consolidate-official-orca-skills/context/orca-main/src/shared/agent-hook-listener/providers/codex-events.ts
 
 ## Assessment

@@ -224,7 +224,7 @@ staleness.
 | `sync-runtime-mirrors.cjs --check` | PASS — "169 mirrors across 8 trees are in sync" |
 | `codex/sync-agents.cjs`, `sync-prompts.cjs`, `pi/sync-agents-pi.cjs`, `sync-prompts-pi.cjs` | PASS — 0 files needed writing (already in sync from the direct text edits) |
 | `codex/generate-command-routers.cjs --write` | PASS — "routers=30 clean=30 path-drift=0 shape-drift=0", "0 file(s) rewritten" |
-| `compiled-route-guard.cjs` | PASS — every tracked hub (cli-external-orchestration, mcp-tooling, sk-code, sk-doc, system-deep-loop) fresh; no re-mint needed |
+| `compiled-route-guard.cjs` | PASS — every tracked hub (system-cli-orchestration, mcp-tooling, sk-code, sk-doc, system-deep-loop) fresh; no re-mint needed |
 | `ci-skill-root-metadata.cjs` | PASS — checked=14 passed=14 failed=0 |
 | `ci-skill-derived-freshness.cjs` | PASS — checked=14 fresh=14 stale=0 |
 | `route-validate.sh` (doctor) | PASS — 9 routes validated, 2 pre-existing informational warnings unrelated to this move |

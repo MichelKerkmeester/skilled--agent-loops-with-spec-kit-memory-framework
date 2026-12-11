@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A bot is a `BOT.md` file, but nothing can run one",
     "created_at": "2026-11-22T10:48:28Z",
-    "last_save_at": "2026-11-24T16:09:55.403Z",
+    "last_save_at": "2026-12-11T15:09:19.062Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4f2f1ce2ba282f2e29e191f1678cdd4bf91b49000d55f2146759e8f8b80ca41f",
+    "source_fingerprint": "sha256:d09abc8e83ab30086207b610ab845062595f5ed86b97caa87103dd42f45a1441",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e06e29fc8a7d0e174db88fdb4f7a0d2d7cece058b17fd88e072681adac7978ab",
-      "plan.md": "d81bbc297ecbd0a046aa38be0be1b23249b6e1cef8548fa634c9ba677d2681a6",
-      "tasks.md": "73f4b6495f4bf7047cca056785819102fe7d4fb878502177727a728468d300ee",
-      "decision-record.md": "2bd3ec01d7ec51b0b04802c60254e8c02475c1ee1579946ba5095df3b42259f4",
-      "implementation-summary.md": "2d774823b813f1b8791c8ade707110e70ef0751bd3898b0bdbf23b78342291fa"
+      "spec.md": "93eacc14fbd580a929b81c252fc2796aaafc0cb812c7497f3d9e50176a492bd9",
+      "plan.md": "8afa7642288c72c0a491990b3e99a3835d89d089fd2f4c9b58f46feb407e1b4a",
+      "tasks.md": "c2189bb5347dd29e2a6dc77564d594f7887c9c065331bf0b13c7995bf2f06633",
+      "decision-record.md": "0e7abc070415737cd469f99680cc5ba80997f9f6b3dd6d70efa11eab01bb08e6",
+      "implementation-summary.md": "2f82f531474e1930489a9a4a3915223f947aa8d117a0a3580088fbdda5db6c0a"
     },
     "last_active_at": null
   }

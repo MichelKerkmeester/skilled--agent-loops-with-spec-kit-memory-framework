@@ -1,0 +1,33 @@
+TASK A: remove the Jev arm and advisory from the sk-doc citation drift scan.
+
+FILES (only these):
+1. .skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs  -> delete the file.
+2. .skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs  -> it imports and re-exports from file 1.
+   Keep the census (citation extraction, resolution, redirects, per-skill count lines, totals,
+   `cite dead:` lines, --corpus, --moved). Remove the --jev flag, the --advise mode and every
+   piece that only existed to measure or call Jev: the import/re-export block from file 1, and the
+   --draw/--labels/--overlap/--out measurement path if it only feeds the Jev comparison (it does:
+   comparators, margin, keep rule, labels sheet). Anything the census still needs that lived in
+   file 1 (for example CITATION_RE, sha256Hex, WINDOW_RADIUS_LINES) moves into cite-drift-scan.mjs.
+   Update the header comment, USAGE string and exit-code comment to the smaller CLI.
+3. .skilled/skills/sk-doc/shared/scripts/validate_document.py  -> remove the cite-drift advisory
+   that runs `cite-drift-scan.mjs --advise` at the end of the human report, its CITE_DRIFT_SWITCHES
+   constant, its helper function(s) and the JEV_* / SKDOC_CITE_DRIFT_* lines in the module docstring.
+4. .skilled/skills/sk-doc/scripts/tests/test-cite-drift-scan.mjs  -> drop every test of the removed
+   Jev gate/arm/advise/draw/labels/comparator code; keep and adapt the census tests.
+5. .skilled/skills/sk-doc/scripts/tests/test_cite_drift_advisory.py  -> delete the file.
+6. .skilled/skills/sk-doc/scripts/tests/test-cite-drift-gate.mjs  -> remove the JEV_* and
+   SKDOC_CITE_DRIFT_* names from its env list; if the whole test only guards the advisory, delete it.
+7. .skilled/skills/sk-doc/scripts/tests/test_render_checks.py and test_validate_exempt.py
+   -> drop the `JEV_FEATURES="0"` env override (use os.environ copy as-is).
+8. .skilled/skills/sk-doc/scripts/tests/test_validation_switch.py  -> reword the line-81 comment
+   so it no longer names JEV_FEATURES.
+
+VERIFY (run from the repository root, all must pass):
+  node --test .skilled/skills/sk-doc/scripts/tests/test-cite-drift-scan.mjs
+  node .skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs | tail -3
+  python3 -m pytest -q .skilled/skills/sk-doc/scripts/tests/test_render_checks.py .skilled/skills/sk-doc/scripts/tests/test_validate_exempt.py .skilled/skills/sk-doc/scripts/tests/test_validation_switch.py
+  python3 .skilled/skills/sk-doc/shared/scripts/validate_document.py .skilled/skills/sk-doc/SKILL.md ; echo exit=$?
+  (if test-cite-drift-gate.mjs still exists) node --test .skilled/skills/sk-doc/scripts/tests/test-cite-drift-gate.mjs
+
+RESUME NOTE: an earlier attempt at this task was interrupted mid-edit. Some files above may already be partly or fully done (deleted files stay deleted). Read the current state of each file first and finish the job from there.

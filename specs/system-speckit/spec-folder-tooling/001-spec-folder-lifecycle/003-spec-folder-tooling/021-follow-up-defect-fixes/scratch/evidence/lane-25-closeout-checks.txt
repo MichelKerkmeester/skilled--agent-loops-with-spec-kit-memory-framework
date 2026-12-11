@@ -290,12 +290,10 @@ All commands exit status 0 unless stated.
 Setup listing, command: git ls-tree --name-only ba56b03412
   .claude .codex .cursor .devin .env.example .github .gitignore .hermes .mcp.json .npmrc .opencode .pi .skilled .utcp_config.json AGENTS.md CONTRIBUTING.md LICENSE PUBLIC-RELEASE.md README.md REPO RULES.md SECURITY.md opencode.json repo-rules specs tsconfig.pi.json tui.json
 Setup listing, command: git ls-tree -d --name-only ba56b03412:specs
-  agents cli-external-orchestration cli-jev cli-orca hooks mcp-tooling sk-code sk-communication sk-design sk-doc sk-git sk-prompt sk-vision system-deep-loop system-skill-advisor system-speckit
 
 Final listing, command: ls -1A at the repository root
   .claude .codex .cursor .devin .env.example .git .github .gitignore .hermes .mcp.json .npmrc .opencode .pi .pytest_cache .skilled .utcp_config.json AGENTS.md CONTRIBUTING.md LICENSE node_modules opencode.json PUBLIC-RELEASE.md README.md REPO RULES.md repo-rules scratch SECURITY.md specs tsconfig.pi.json tui.json
 Final listing, command: ls -d specs/*/
-  specs/agents specs/cli-external-orchestration specs/cli-jev specs/cli-orca specs/hooks specs/mcp-tooling specs/sk-code specs/sk-design specs/sk-doc specs/sk-git specs/sk-prompt specs/sk-vision specs/system-deep-loop specs/system-skill-advisor specs/system-speckit
 Final status, command: git status --porcelain --untracked-files=all
   1223 lines. 117 entries modified, 1072 entries deleted and staged, 34 entries untracked. The 34 untracked entries are 24 pre-existing lane evidence files and 8 packet documents or state files of this folder (spec.md, tasks.md, plan.md, acceptance-criteria.md, description.json, graph-metadata.json, implementation-summary.md, scratch/.gitkeep), the new heal-arguments.vitest.ts, and this file. The 1072 staged deletions are the whole specs/sk-communication track.
 

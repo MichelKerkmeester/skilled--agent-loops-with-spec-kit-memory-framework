@@ -22,8 +22,6 @@
 ✔ every reader trims only a value's edges and lets any set environment value answer (1211.766417ms)
 ✔ an example line uncommented as-is, trailing comment and all, disables its hook (62.284833ms)
 ▶ every ESM hook exits 0 at the stdin deadline when its host never closes stdin
-  ✔ classifier-injection-screen/claude (0.660875ms)
-  ✔ classifier-injection-screen/devin (0.148416ms)
   ✔ dispatch/claude preflight (0.067459ms)
   ✔ dispatch/codex preflight (0.055ms)
   ✔ dispatch/cursor preflight (0.068708ms)

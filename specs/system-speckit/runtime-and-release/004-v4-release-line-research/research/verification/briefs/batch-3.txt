@@ -53,20 +53,16 @@ FINDINGS
   CITES / CHECKS: system-deep-loop runtime gateway/append path; any child deep-research-state.jsonl and observability-events.jsonl (look for iteration_start)
 
 - V18 [P1] (introduced: v4.0.0.x)
-  CLAIM: The Pi classifier route pins PI_PACKAGE_VERSION = '0.99.2' and compares exactly; installed Pi is newer, so the documented Pi-first route never runs and fallback to the jev CLI is silent.
-  CITES / CHECKS: .skilled/skills/cli-classifier/**/jev-transport.mjs:36, :374; `pi --version`
 
 - V19 [P1] (introduced: v4.0.0.x)
-  CLAIM: Three advertised Jev phrases appear in both ROUTER.md files and zero times in cli-classifier/hub-router.json, so stage-one routing cannot reach them.
-  CITES / CHECKS: .skilled/skills/cli-classifier/ROUTER.md; hub-router.json
 
 - V20 [P1] (introduced: v4.0.0.x)
-  CLAIM: Hub intent vocabulary exists as three unjoined copies (ROUTER.md INTENT_SIGNALS, hub-router.json vocabularyClasses, mode-registry.json aliases), and advisor_recommend on 'opencode go route this task' ranks sk-code above cli-external-orchestration.
-  CITES / CHECKS: .skilled/skills/cli-external-orchestration/{ROUTER.md,hub-router.json,mode-registry.json}; `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"opencode go route this task"}' --format json`
+  CLAIM: Hub intent vocabulary exists as three unjoined copies (ROUTER.md INTENT_SIGNALS, hub-router.json vocabularyClasses, mode-registry.json aliases), and advisor_recommend on 'opencode go route this task' ranks sk-code above system-cli-orchestration.
+  CITES / CHECKS: .skilled/skills/system-cli-orchestration/{ROUTER.md,hub-router.json,mode-registry.json}; `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"opencode go route this task"}' --format json`
 
 - V21 [P1] (introduced: v4.0.0.x)
-  CLAIM: cli-external-orchestration/SKILL.md requires the resolved persona on every dispatch, but the deep-loop prompt-pack template carries only a route line, no persona.
-  CITES / CHECKS: .skilled/skills/cli-external-orchestration/SKILL.md:189, :217; system-deep-loop prompt-pack-iteration.md.tmpl
+  CLAIM: system-cli-orchestration/SKILL.md requires the resolved persona on every dispatch, but the deep-loop prompt-pack template carries only a route line, no persona.
+  CITES / CHECKS: .skilled/skills/system-cli-orchestration/SKILL.md:189, :217; system-deep-loop prompt-pack-iteration.md.tmpl
 
 - V22 [P1] (introduced: v4.0.0.x)
   CLAIM: The leaf tool-call budget is a static line in the prompt-pack template while config.maxToolCallsPerIteration exists and is never rendered.

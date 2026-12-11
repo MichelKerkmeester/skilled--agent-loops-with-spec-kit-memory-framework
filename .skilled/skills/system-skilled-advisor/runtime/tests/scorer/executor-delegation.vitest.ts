@@ -318,7 +318,7 @@ describe('executor delegation never overrides a workflow-owned route', () => {
     const result = scoreAdvisorPrompt(prompt, options);
     const [first, second] = result.recommendations;
     expect(first?.skill).toBe(owner);
-    expect(second?.skill).toBe('cli-external-orchestration');
+    expect(second?.skill).toBe('system-cli-orchestration');
     expect(second?.passes_threshold).toBe(true);
     expect(second!.confidence).toBeLessThan(first!.confidence);
     expect(second!.reason).toContain('[delegation:');
@@ -332,13 +332,13 @@ describe('executor delegation never overrides a workflow-owned route', () => {
 
   it.each(pureDelegation)('still routes a plain delegation to the CLI hub first: %s', (prompt) => {
     const result = scoreAdvisorPrompt(prompt, options);
-    expect(result.recommendations[0]?.skill).toBe('cli-external-orchestration');
+    expect(result.recommendations[0]?.skill).toBe('system-cli-orchestration');
   });
 
   it('lifts a split codex delegation to the route confidence', () => {
     const result = scoreAdvisorPrompt('delegate this refactor to codex using gpt-6.1 terra', options);
     const [first] = result.recommendations;
-    expect(first?.skill).toBe('cli-external-orchestration');
+    expect(first?.skill).toBe('system-cli-orchestration');
     expect(first?.confidence).toBe(0.95);
     expect(first?.reason).toContain('[delegation: executor-orchestrator:codex]');
   });
@@ -346,7 +346,7 @@ describe('executor delegation never overrides a workflow-owned route', () => {
   it('lifts the hub for a vibe delegation and names the resolved executor', () => {
     const result = scoreAdvisorPrompt('delegate to vibe', options);
     const [first] = result.recommendations;
-    expect(first?.skill).toBe('cli-external-orchestration');
+    expect(first?.skill).toBe('system-cli-orchestration');
     expect(first?.reason).toContain('[delegation: executor-alias:delegate to vibe]');
   });
 
@@ -356,7 +356,7 @@ describe('executor delegation never overrides a workflow-owned route', () => {
       options,
     );
     const [first] = result.recommendations;
-    expect(first?.skill).toBe('cli-external-orchestration');
+    expect(first?.skill).toBe('system-cli-orchestration');
     expect(first?.reason).toContain('[delegation:');
     expect(first?.reason).toContain('cli-opencode');
   });
@@ -365,7 +365,7 @@ describe('executor delegation never overrides a workflow-owned route', () => {
     'leaves the CLI hub out of an ordinary prose handoff: %s',
     (prompt) => {
       const result = scoreAdvisorPrompt(prompt, options);
-      expect(result.recommendations.map((rec) => rec.skill)).not.toContain('cli-external-orchestration');
+      expect(result.recommendations.map((rec) => rec.skill)).not.toContain('system-cli-orchestration');
     },
   );
 
@@ -381,11 +381,11 @@ describe('executor delegation never overrides a workflow-owned route', () => {
     const byPrompt = new Map(rows.map((row) => [row.prompt, row.ranked]));
     for (const [prompt, owner] of workflowOwned) {
       const ranked = byPrompt.get(prompt) ?? [];
-      expect(ranked.map(([skill]) => skill), prompt).toEqual([owner, 'cli-external-orchestration']);
+      expect(ranked.map(([skill]) => skill), prompt).toEqual([owner, 'system-cli-orchestration']);
       expect(ranked[1][1], prompt).toBeLessThan(ranked[0][1]);
     }
     for (const prompt of pureDelegation) {
-      expect(byPrompt.get(prompt)?.[0]?.[0], prompt).toBe('cli-external-orchestration');
+      expect(byPrompt.get(prompt)?.[0]?.[0], prompt).toBe('system-cli-orchestration');
     }
   }, 60_000);
 });

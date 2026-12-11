@@ -57,7 +57,6 @@ Frozen choices. Changing one is an amendment.
 - [x] `node .skilled/bin/compiled-route-sync.cjs --check >/dev/null 2>&1; echo $?`, run from the repository root, prints 0.
 - [x] `node --test .skilled/bin/tests/compiled-route-manifest.test.cjs 2>&1 | grep -E '^ℹ (pass|fail)'`, run from the repository root, prints `ℹ pass 42` and `ℹ fail 0`.
 - [x] `node .skilled/bin/compiled-route-guard.cjs >/dev/null 2>&1; echo $?`, run from the repository root, prints 0.
-- [x] `diff specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/harness/build-artifacts.cjs .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/008-cli-classifier/harness/build-artifacts.cjs; echo $?`, run from the repository root, prints 0.
 - [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/001-compiled-route-manifest-suite --strict`, run from the repository root, prints RESULT: PASSED.
 <!-- /ANCHOR:completion -->
 

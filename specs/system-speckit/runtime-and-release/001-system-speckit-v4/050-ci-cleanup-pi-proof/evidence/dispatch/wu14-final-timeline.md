@@ -32,7 +32,7 @@ EDIT 1 (INSERT one paragraph directly after this ANCHOR line, with one blank lin
 ANCHOR: **The Gate-3 residue closed: Hermes delivers at the first write, the stale surfaces state what the code does, and the Pi spec-gate extensions type check:** 2026-09-22, `049`. Status: Done. Evidence: `049-gate-3-delivery-residue/implementation-summary.md`, with the Hermes suite at 43 tests, three live sessions proving first-write delivery, second-write silence and an enforced denial, the cli-devin sweep and cli-codex review reconciled in the packet, and both strict validations passing.
 NEW:
 
-**The Pi Gate-3 dialog proven live, and every red CI surface made green without weakening a gate:** 2026-09-23, `050`. Status: Done. Evidence: `050-ci-cleanup-pi-proof/implementation-summary.md`, with a headless probe and a TUI run proving the dialog, the scorer drop traced to one cli-jev keyword, two further CI failures fixed after the first push, all 21 CI runs passing on both branches and the strict validation passing.
+**The Pi Gate-3 dialog proven live, and every red CI surface made green without weakening a gate:** 2026-09-23, `050`. Status: Done. Evidence: `050-ci-cleanup-pi-proof/implementation-summary.md`, with a headless probe and a TUI run proving the dialog, the scorer drop traced to one skill-manifest keyword, two further CI failures fixed after the first push, all 21 CI runs passing on both branches and the strict validation passing.
 
 VERIFY - run these, paste each command with its result line
   grep -c '`050`' specs/system-speckit/031-system-speckit-v4/timeline.md   # expect 1

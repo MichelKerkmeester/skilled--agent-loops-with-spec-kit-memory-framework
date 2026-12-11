@@ -314,8 +314,8 @@ Written for the executing swarm. Follow each rule as written. Where a rule and y
 ### Pre-Task Checklist
 - [ ] Read this phase's `spec.md`, this plan and `tasks.md` before the first command
 - [ ] Confirm the working directory is the build worktree recorded in `../goal.md` section 4, never the main checkout
-- [ ] Read `.skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md` sections 3 and 4 before composing the first worker brief, only when T009 left a `NEEDS-WORKER` row
-- [ ] Read `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` before the review command
+- [ ] Read `.skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md` sections 3 and 4 before composing the first worker brief, only when T009 left a `NEEDS-WORKER` row
+- [ ] Read `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` before the review command
 - [ ] Save every brief to `scratch/briefs/` before dispatching it
 
 ### Execution Rules

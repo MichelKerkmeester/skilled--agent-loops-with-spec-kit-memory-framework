@@ -49,7 +49,7 @@
       "research/lineages/codex/research.md",
       ".opencode/skills/system-deep-loop/deep-research/SKILL.md",
       ".opencode/commands/deep/research.md",
-      ".opencode/skills/cli-external-orchestration/cli-codex/SKILL.md"
+      ".opencode/skills/system-cli-orchestration/cli-codex/SKILL.md"
     ],
     "entities": [
       {
@@ -199,7 +199,7 @@
     ],
     "causal_summary": "Phase 11 put health-md in every vault, but the `mcp-obsidian` mode knows nothing about it",
     "created_at": "2026-08-03T08:46:10.530Z",
-    "last_save_at": "2026-11-21T07:55:10.042Z",
+    "last_save_at": "2026-12-11T15:08:51.028Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -208,12 +208,12 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:7d843d3fa270ccc7fdadbc3b4839f9f8fd55bb1f48a58100800ae064c8758800",
+    "source_fingerprint": "sha256:26cc53e34b214a78eda1c286e74bc5c07a13eb2aaa070be2ec5e864a285961c9",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "7fae7b2e13984086e78b9090432392b5b194aa77e7910d91770f4eecc7c1cadb",
       "plan.md": "8427a4a55754e958611e73ee297878c72b971298075456d840fb3aa4db0114bc",
-      "tasks.md": "43f6b1feba70fd45a26443a2124c8d697ebe0128f6ca1a54327737fda46fbf41",
+      "tasks.md": "dbecc9e7a10d027fa8a4db96134db5ad6e206b9fee7f41f474c2f73e9e393124",
       "implementation-summary.md": "7d5b1047a7888d222731ed8b9c746add792a5a54d7f800596772ef6c91e3d6df"
     },
     "last_active_child_id": null,

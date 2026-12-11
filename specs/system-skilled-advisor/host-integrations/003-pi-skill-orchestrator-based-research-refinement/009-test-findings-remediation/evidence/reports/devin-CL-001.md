@@ -1,7 +1,7 @@
 <!-- dispatch: devin CL-001; ledger: 2026-09-26T22:07:13Z 2026-09-26T22:09:08Z 0 115 -->
 
 I'm a dispatched manual-test executor for scenario CL-001. Let me start by reading the scenario file.Scenario read. Now checking preconditions: `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED` unset, both hook scripts and the metrics module exist.RESULT: PASS | scenario=CL-001 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `npm --prefix .../runtime run build` | — | skipped: prebuilt by orchestrator | build current | — |

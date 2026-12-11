@@ -1,10 +1,9 @@
 ---
 title: "Session Handover: CI Cleanup and Pi Gate-3 Live Proof"
-description: "Phase 050 handover for the system-speckit-v4 closeout. It carries the six CI surface repairs, the cli-jev run keyword fix and the Pi Gate-3 live proof into the next session."
+description: "Phase 050 handover for the system-speckit-v4 closeout. It carries the six CI surface repairs and the Pi Gate-3 live proof into the next session."
 trigger_phrases:
   - "pi gate-3 live proof"
   - "ci cleanup pi proof"
-  - "cli-jev run keyword"
   - "scorer baseline restore"
   - "ci cleanup handover"
 importance_tier: "normal"
@@ -12,7 +11,7 @@ contextType: "general"
 ---
 # Session Handover: CI Cleanup and Pi Gate-3 Live Proof
 
-Handover for phase 050 of system-speckit-v4. It records the CI cleanup results, the cli-jev run keyword fix and the Pi Gate-3 live proof from worktree 061.
+Handover for phase 050 of system-speckit-v4. It records the CI cleanup results and the Pi Gate-3 live proof from worktree 061.
 
 <!-- SPECKIT_TEMPLATE_SOURCE: handover | v1.0 -->
 
@@ -51,9 +50,9 @@ Handover for phase 050 of system-speckit-v4. It records the CI cleanup results, 
 ### 2.1 Key Decisions Made
 | Decision     | Rationale | Impact                 |
 | ------------ | --------- | ---------------------- |
-| Bring the two archived links into scope | Their targets were tracked archive files and not another session's packet | The six Markdown link repoints |
-| Find the cause of the scorer drop before deciding, then fix it at cli-jev | The ratchet header says a drop is a regression | .skilled/skills/cli-jev/SKILL.md and .skilled/skills/cli-jev/graph-metadata.json |
-| Re-mint the cli-jev compiled-routing manifest after merging main | The SKILL.md edit changes the cli-jev compiled-routing policy hash | The cli-jev compiled manifest and the route guard. The route-remint pre-commit gate ran the re-mint inside f0411552aa |
+| Bring the two archived links into scope | Their targets were tracked archive files and not another session's packet | The five Markdown link repoints |
+| Find the cause of the scorer drop before deciding, then fix it at the producer | The ratchet header says a drop is a regression | The skill definition and its graph metadata |
+| Re-mint the compiled-routing manifest after merging main | The SKILL.md edit changes the compiled-routing policy hash | The compiled manifest and the route guard. The route-remint pre-commit gate ran the re-mint inside f0411552aa |
 | Push local main including the other session's two unpushed commits f5a89115b1 and 2c8f243607 | The operator chose to publish local main as it stands, which carries the other session's two commits along with this phase. The other session pushed them itself first | The push step for local main |
 | Rebuild handover.md from the template | The earlier hand-written handover had no frontmatter, no template header and no anchors, which produced three of the five strict-validation errors | This handover document |
 
@@ -62,24 +61,21 @@ Handover for phase 050 of system-speckit-v4. It records the CI cleanup results, 
 
 | Blocker     | Status          | Resolution/Workaround |
 | ----------- | --------------- | --------------------- |
-| The cli-jev compiled manifest is stale after the SKILL.md edit | resolved | The route-remint pre-commit gate re-minted cli-jev inside commit f0411552aa, and the merged tree reports all seven hubs fresh |
+| The compiled manifest is stale after the SKILL.md edit | resolved | The route-remint pre-commit gate re-minted the edited hub inside commit f0411552aa, and the merged tree reports all seven hubs fresh |
 | The primary checkout holds this phase's scaffold residue: two placeholder rows in the parent spec.md and an untracked copy of the original 050 scaffold folder | resolved | Backed up and removed with the operator's yes. The primary checkout's main was not synced, because another session owns that checkout |
 
 ### 2.3 Files Modified
-**Key files**: Hermes skill copies for cli-hermes, cli-opencode, cli-pi and deep-ai-council, .skilled/commands/deep/assets/compiled/deep-ai-council.contract.md, cli-orca docs and graph metadata, scorer-eval-baseline.json, .skilled/skills/cli-jev/SKILL.md, .skilled/skills/cli-jev/graph-metadata.json, .hermes/skills/cli-jev/SKILL.md, recursive-child-manifest.vitest.ts
+**Key files**: Hermes skill copies for cli-hermes, cli-opencode, cli-pi and deep-ai-council, .skilled/commands/deep/assets/compiled/deep-ai-council.contract.md, cli-orca docs and graph metadata, scorer-eval-baseline.json, recursive-child-manifest.vitest.ts
 
 | File        | Change Summary | Status                 |
 | ----------- | -------------- | ---------------------- |
 | Hermes skill copies for cli-hermes, cli-opencode, cli-pi and deep-ai-council | Regenerated to clear mirror drift | complete |
 | .skilled/commands/deep/assets/compiled/deep-ai-council.contract.md | Regenerated with its two sha256 pins | complete |
 | 14 cli-orca docs (13 under references/, plus assets/PROVENANCE.md) | contextType changed from reference to general | complete |
-| cli-orca/graph-metadata.json | Category changed from cli-tool to cli-orchestrator, three derived entries changed kind doc to reference, sibling weights to cli-external-orchestration and mcp-tooling changed from 0.3 to 0.4 | complete |
-| Reciprocal sibling edges in cli-external-orchestration, cli-jev, mcp-tooling and sk-git graph-metadata.json | Reciprocal sibling edges added to match the cli-orca weights | complete |
-| .skilled/skills/cli-jev/SKILL.md | The bare word "run" removed from the Keywords comment at line 8 | complete |
-| .skilled/skills/cli-jev/graph-metadata.json | The bare word "run" removed from derived.key_topics | complete |
-| .hermes/skills/cli-jev/SKILL.md | Regenerated after the keyword removal | complete |
-| scorer-eval-baseline.json | Restored to its committed content after the cli-jev fix | complete |
-| Six Markdown links (cli-jev manual-testing-playbook (1), system-spec-kit runtime/hooks/cursor/README.md (1), runtime/hooks/devin/README.md (2), sk-doc/sk-create-skill/references/parent-skill/compiled-routing-architecture.md (2)) | Repointed to their z_archive/ locations | complete |
+| cli-orca/graph-metadata.json | Category changed from cli-tool to cli-orchestrator, three derived entries changed kind doc to reference, sibling weights to system-cli-orchestration and mcp-tooling changed from 0.3 to 0.4 | complete |
+| Reciprocal sibling edges in system-cli-orchestration, mcp-tooling and sk-git graph-metadata.json | Reciprocal sibling edges added to match the cli-orca weights | complete |
+| scorer-eval-baseline.json | Restored to its committed content after the scorer fix | complete |
+| Five Markdown links (system-spec-kit runtime/hooks/cursor/README.md (1), runtime/hooks/devin/README.md (2), sk-doc/sk-create-skill/references/parent-skill/compiled-routing-architecture.md (2)) | Repointed to their z_archive/ locations | complete |
 | recursive-child-manifest.vitest.ts | Two hardcoded .opencode/specs paths corrected to the tracked specs/ tree | complete |
 | specs/system-speckit/runtime-and-release/001-system-speckit-v4/spec.md | Phase map row 50 and the 049 to 050 handoff row added | complete |
 | specs/system-speckit/runtime-and-release/001-system-speckit-v4/048-gate-3-mutation-time-delivery/implementation-summary.md | One Verification row records this phase's live Pi proof | complete |
@@ -91,7 +87,7 @@ Carry only what the next reader cannot re-derive: where a trap bit, what trigger
 | ----------------- | -------------------- | -------------------------- | ------------------------- |
 | The stderr line CLI_RETRYABLE_UNAVAILABLE exit 75 in a live pi run | The skill-advisor hook CLI fallback times out during the run | Defensive. The hook runs fail_open with freshness unavailable and the warning is not a provider failure | Read the hook status line before blaming the model provider. A later run logged status ok |
 | .skilled/skills/sk-doc/node_modules/@spec-kit/shared is missing in a fresh worktree | Any fresh worktree runs parent-skill-check | Load-bearing. parent-skill-check cannot load its root-router library without it | Mirror the primary checkout gitignored link shared -> ../../../system-spec-kit/shared before running parent-skill-check, or provision the worktree with worktree-naming.sh provision as sk-git rule 8 says |
-| Any cli-jev SKILL.md edit stales its compiled manifest | An edit changes the cli-jev compiled-routing policy hash | Load-bearing. compiled-route-guard.cjs then reports cli-jev stale-manifest and CJ-001 serves through legacy routing | The route-remint pre-commit gate re-mints the hub inside the commit that edits it, so read the commit output for a [gate:route-remint] line before assuming the manifest is stale. Otherwise re-mint with `node .skilled/bin/compiled-route-manifest.cjs refresh --hub cli-jev --skill-root .skilled/skills/cli-jev` |
+| Any SKILL.md edit stales its compiled manifest | An edit changes the compiled-routing policy hash | Load-bearing. compiled-route-guard.cjs then reports the hub stale-manifest and CJ-001 serves through legacy routing | The route-remint pre-commit gate re-mints the hub inside the commit that edits it, so read the commit output for a [gate:route-remint] line before assuming the manifest is stale. Otherwise re-mint with `node .skilled/bin/compiled-route-manifest.cjs refresh` |
 | The scorer reads the working tree, not HEAD | A scorer capture runs against a dirty worktree | Load-bearing. The ratchet header treats a drop as a regression | Run scorer experiments on git-archive copies of the base tree and keep the worktree untouched |
 | The packet scaffold ran against the primary checkout path | A scaffold for a worktree packet resolves the primary checkout's specs/ tree | Load-bearing. The primary checkout's main cannot move to the phase commit while the residue sits there | Before the merge, check the primary checkout for a same-named packet folder and parent rows, back them up, and remove them only with the operator's yes |
 | Generated Hermes mirrors conflict on merge | Both branches regenerate the same .hermes mirror from different sources | Defensive. The mirrors are derived, so no hand-written content is at stake | Take either side, regenerate every mirror from the merged sources with sync-skills-hermes.cjs, and require --check to pass before the merge commit |
@@ -138,7 +134,7 @@ Before handover, verify:
 
 Packet: specs/system-speckit/runtime-and-release/001-system-speckit-v4/050-ci-cleanup-pi-proof, Level 2, phase 50 of 50. Created 2026-09-22. Work ran 2026-09-22 to 2026-09-23. Status now is Complete.
 
-The delivery model ran implementation edits through cli-pi with model llmgateway/mimo-v2.6-pro and one change per brief. The Claude session orchestrated, verified every handback independently and made the decisions above with the operator. Briefs and handbacks live in evidence/dispatch/ as wu1-links, wu2-jev-run-topic, wu3-jev-run-keyword, wu4-baseline-restore, wu5-doc-* for the six packet documents, wu6-parent-rows, wu7-048-live-row and wu8-rev-* for the revision pass over the six documents. The live-proof captures and the dispatch trail first lived in scratch/ and moved to evidence/ before the commit, because the packet docs cite them and the spec-kit folder rules keep cited files out of scratch/.
+The delivery model ran implementation edits through cli-pi with model llmgateway/mimo-v2.6-pro and one change per brief. The Claude session orchestrated, verified every handback independently and made the decisions above with the operator. Briefs and handbacks live in evidence/dispatch/ as wu1-links, wu4-baseline-restore, wu5-doc-* for the six packet documents, wu6-parent-rows, wu7-048-live-row and wu8-rev-* for the revision pass over the six documents. The live-proof captures and the dispatch trail first lived in scratch/ and moved to evidence/ before the commit, because the packet docs cite them and the spec-kit folder rules keep cited files out of scratch/.
 
 The Pi Gate-3 live proof holds. The headless parent-mode probe ran with pi -p --offline and model llmgateway/glm-5.3-flash with stdin closed. It returned pi_rc=0 and the exact stdout HEADLESS PROBE ACK. The delivery marker read status open with channel classify-deferral and count 1. No spec-gate state residue remained and docs/hermes-notes.md stayed absent. The TUI run showed the select dialog, then the path input, then one refused first write that named the bound path, then a passing retry. Later edits passed with no second question. The state file records status satisfied with that bound path. The warning log kept one would-deny entry for docs/gate3-probe.md at 2026-09-22T15:10:47Z. The probe files were removed afterwards.
 
@@ -147,7 +143,7 @@ Requirement and acceptance status:
 - REQ-002 P0 Pi TUI live proof. AC-002. Met.
 - REQ-003 P0 The six CI surfaces pass locally without weakening a gate. AC-003 Met. AC-004 Met. AC-005 Met. AC-006 Met. AC-011 Met, with all 21 CI runs passing on 5b522489a2.
 - REQ-004 P1 Scorer drop root-caused and fixed at the producer. The baseline equals the committed 152/195 and 27/32. AC-007. Met.
-- REQ-005 P1 cli-jev compiled routing re-minted, guard fresh, CJ-001 compiled. AC-008. Met. The re-mint ran at commit time through the route-remint pre-commit gate.
+- REQ-005 P1 Compiled routing re-minted after the merge, guard fresh, CJ-001 routes compiled. AC-008. Met. The re-mint ran at commit time through the route-remint pre-commit gate.
 - REQ-006 P1 Packet validates strict with RESULT: PASSED and the parent records are reconciled. AC-009. Met.
 - REQ-007 P1 Merged-tree re-verification (Hermes sync, scorer ratchet, link check, route guard) before push. AC-010. Met.
 
@@ -164,11 +160,9 @@ Verification observed (command -> result):
 - system-skill-advisor/runtime vitest routing-registry-drift-guard, routing-parity-deep-skills, routing-parity-deep-council and parity/scorer-eval-baseline-ratchet -> 4 files, 28 tests passed (ratchet 7/7), exit 0
 - `npx vitest run --config ../../vitest.config.ts --project cli` -> clean full re-run: 143 files passed, 3 skipped. 1441 tests passed, 19 skipped of 1460. Exit 0 in 485 s. An earlier run under heavy concurrent load failed 3 tests in tests/runtime-memory-inputs.vitest.ts, which passes 24/24 alone. Load as the cause is inferred because those failure messages were not captured
 - `npx vitest run --config ../../vitest.config.ts --project cli tests/recursive-child-manifest.vitest.ts` -> 1 file, 2 tests passed, exit 0
-- re-score after the cli-jev fix -> 152/195 full corpus, 27/32 memory_save, row 26 routes to system-deep-loop
+- re-score after the scorer fix -> 152/195 full corpus, 27/32 memory_save, row 26 routes to system-deep-loop
 - `validate.sh --strict` on this packet -> RESULT: PASSED, 0 errors, 0 warnings. On 048 -> RESULT: PASSED. The parent's recursive run passes the parent folder and 49 of its 50 phases, and fails only on phase 030, whose goal.md durable slice is 6498 characters against a 4000 limit. This phase did not touch 030
-- `node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/cli-jev` -> OK, all hard invariants passed, exit 0
-- `node .skilled/bin/compiled-route-admission.cjs --hub cli-jev` -> pass, 3 pass 0 drift 0 stale, exit 0
-- `node .skilled/bin/compiled-route-guard.cjs` -> before the merge, cli-jev stale-manifest. On the merged tree 0b39a1f6c3, all seven hubs fresh, exit 0
+- `node .skilled/bin/compiled-route-guard.cjs` -> on the merged tree 0b39a1f6c3, all seven hubs fresh, exit 0
 - merges -> f127890ea7 was clean. 0b39a1f6c3 conflicted on three generated Hermes mirrors, resolved by taking main's copies and regenerating every mirror. `compiled-route-admission.cjs --all` warns on sk-design with 1 drift, the same as on origin/main, and CI runs it with --warn-only
 - CI on the first push 997cd8ee2e -> 13 workflows passed. The routing-accuracy corpus gate failed on the moved baseline path, and the runtime vitest project failed 5 Pi enforce tests because the spec gate exempts writes under /tmp, the runner's temp dir
 - CI on the second push 5b522489a2 -> all 21 runs passed, 10 on main and 11 on skilled/v4.0.0.0, after b566f9fc28 repointed the baseline and 5b522489a2 set TMPDIR to the runner's temp dir

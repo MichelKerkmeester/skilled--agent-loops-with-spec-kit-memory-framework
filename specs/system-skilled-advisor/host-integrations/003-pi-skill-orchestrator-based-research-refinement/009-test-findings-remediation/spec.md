@@ -133,7 +133,7 @@ Scenario and doc defects:
 | Scenario files CL-001, CP-003, CL-006, CP-004, NC-004 and CL-005 | Modify | Commands and expected signals that can be observed. The catalog leaf `scorer-fusion/ambiguity.md` already states the either-margin rule and stays unchanged |
 | `.skilled/skills/.state/advisor/README.md` and the advisor docs that state where its state files live | Modify | Current locations, and the sandbox override for each state file |
 | `runtime/tests/parity/fixtures/local-native-approved-divergences.json` | Modify | One ledger entry for the new divergence, with its reason |
-| cli-external-orchestration `manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md` | Modify | Current Codex hook loading, adapter count and packet path; the live step runs from the checkout and the installer step checks removal |
+| system-cli-orchestration `manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md` | Modify | Current Codex hook loading, adapter count and packet path; the live step runs from the checkout and the installer step checks removal |
 | cli-cursor `SKILL.md`, `references/integration-patterns.md`, `references/cli-reference.md` | Modify | Gemini id and the sandbox limit |
 | `evidence/` | Create | Rerun reports per CLI |
 

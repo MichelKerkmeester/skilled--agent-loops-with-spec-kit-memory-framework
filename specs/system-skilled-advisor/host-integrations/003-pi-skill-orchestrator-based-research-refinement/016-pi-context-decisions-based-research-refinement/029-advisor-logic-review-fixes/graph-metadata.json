@@ -196,7 +196,7 @@
     ],
     "causal_summary": "Twelve deep-review passes over the advisor's runtime and hooks code (five DeepSeek passes in generation 4, seven Opus passes in generation 5) ended with verdict FAIL, 3 active P1 and 16 active P2 findings",
     "created_at": "2026-11-24T06:07:08Z",
-    "last_save_at": "2026-11-29T20:03:22.493Z",
+    "last_save_at": "2026-12-11T15:09:18.464Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,10 +207,10 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:1e2c14d9ee5e745cc590916a39fe4027861ecec967e6403603fa8eb4d8b26728",
+    "source_fingerprint": "sha256:b564e2f9fd1f688559e7d28de2c7e9f68d6db0a911d309e3a945afafd385251d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9dddd7127ecf088862db7f30d4fa7a818c2bcd170c98e19da61508f2727b12a5",
+      "spec.md": "0f670a7fa690ea08637ed2638e5820e76066d2e1478443f181513f23c80b92fa",
       "plan.md": "4750bae71718d168b5bb50044bbd266b05d8222d24a5228048b22451211bf520",
       "tasks.md": "50db9d9782d06a67dfce4340a859a4ba8b7e1894a9cb7b06a2d73f97e602ef37",
       "decision-record.md": "f3f4fef0407cd6be3f9cdb3d06cf7d37bd2705fbfc2855b32c8607804bdabfaf",

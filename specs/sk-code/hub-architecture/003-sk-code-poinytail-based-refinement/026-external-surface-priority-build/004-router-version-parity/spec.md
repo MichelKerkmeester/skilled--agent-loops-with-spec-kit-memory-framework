@@ -109,7 +109,7 @@ This is **Phase 4** of the external surface priority build. It is the operator-a
 | ID | Requirement |
 |----|-------------|
 | REQ-004 | `frontmatter-versioning.md` describes the doctor's check as JSON-only |
-| REQ-005 | The six hubs with a `ROUTER.md` (sk-code, sk-doc, sk-design, mcp-tooling, system-deep-loop, cli-external-orchestration) pass the doctor |
+| REQ-005 | The six hubs with a `ROUTER.md` (sk-code, sk-doc, sk-design, mcp-tooling, system-deep-loop, system-cli-orchestration) pass the doctor |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.

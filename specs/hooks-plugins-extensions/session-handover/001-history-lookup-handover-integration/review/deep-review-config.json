@@ -147,7 +147,7 @@
     ".skilled/hooks/session-handover/tests/session-handover-cli.test.cjs",
     ".skilled/hooks/shared/session-readers/README.md",
     ".skilled/hooks/shared/tests/session-readers/project.test.mjs",
-    ".skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/compaction-post-tool.md",
+    ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/compaction-post-tool.md",
     ".skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json",
     ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
     ".skilled/skills/sk-git/scripts/worktree-provision-paths.txt",

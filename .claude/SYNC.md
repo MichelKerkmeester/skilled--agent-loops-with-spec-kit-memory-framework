@@ -31,7 +31,7 @@ One row for each surface this folder exposes, with the mechanism that keeps it i
 |---|---|---|---|
 | `skills` | relative symlink | `../.skilled/skills` | No. The link holds no content of its own |
 | `repo-rules` | relative symlink | `../.skilled/repo-rules` | No. The link holds no content of its own |
-| `manual-testing-playbook` | relative symlink | `../.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook` | No. The link holds no content of its own |
+| `manual-testing-playbook` | relative symlink | `../.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook` | No. The link holds no content of its own |
 | `.utcp_config.json` | relative symlink | `../.utcp_config.json` | No. The link holds no content of its own |
 | `commands/` | real directory of per-file links | `.skilled/commands/**/*.md` | Yes. `sync-runtime-mirrors.cjs --check` reports a link that is absent or points at the wrong source, and a file no source expects. A Git-ignored `local-*` link is still checked and written when its source exists in `.skilled/commands/`. Only the prune pass skips it |
 | `hooks/` | per-file links | the `.skilled/` adapter paths in `settings.json` | Yes. The same check reports a link that is absent or points at the wrong source |

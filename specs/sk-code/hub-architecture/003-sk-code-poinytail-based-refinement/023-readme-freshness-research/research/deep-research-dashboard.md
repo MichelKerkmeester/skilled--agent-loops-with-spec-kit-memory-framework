@@ -39,7 +39,7 @@ Reducer-generated observability surface for the active research packet.
 | 5 | Q3 part 3: root README statements on the Spec Kit (validation rules, create.sh options, Gate 3 option C, /doctor:update and upgrades), scripts refusing unknown options, per-doc versions and changelog numbering, playbook and catalog path checks and their counts, and code review output | readme-freshness | 0.74 | 19 | complete |
 | 6 | Q4 part 1: setup-facing related READMEs — the .skilled/README.md premise check, the two INSTALL-GUIDE.md files the changelog names, and .skilled/bin/README.md against v4.0.0.4 and the repository | readme-freshness | 0.69 | 8 | complete |
 | 7 | Q4 part 2: hub READMEs for system-spec-kit, system-skill-advisor and sk-git (and their mode READMEs where the root README links them), against v4.0.0.4 and the repository | - | 0.77 | 6 | complete |
-| 8 | Q4 part 3: hub READMEs for sk-doc, sk-code, system-deep-loop and cli-external-orchestration/cli-pi (plus cli-devin if in the inventory), against v4.0.0.4 and the repository | - | 0.70 | 4 | complete |
+| 8 | Q4 part 3: hub READMEs for sk-doc, sk-code, system-deep-loop and system-cli-orchestration/cli-pi (plus cli-devin if in the inventory), against v4.0.0.4 and the repository | - | 0.70 | 4 | complete |
 | 9 | Q4 part 4 (the six remaining inventory READMEs) plus the Q5 MISSING pass over them | q4-q5-readmes | 0.71 | 5 | complete |
 | 10 | Adversarial re-verification: re-open every STALE, WRONG and MISSING finding recorded in iterations 1 to 9, re-read the README line and the evidence, drop or correct any that do not hold, and list the README statements checked and found accurate (OK-VERIFIED) with path:line. | - | 0.25 | 30 | insight |
 

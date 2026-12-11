@@ -31,7 +31,7 @@ DOC RULES (all must hold in the target file)
   <!-- ANCHOR:x --> / <!-- /ANCHOR:x --> line exactly, in the same order. Fill the content between them.
 - Replace every bracketed template placeholder. No Table of Contents.
 - Frontmatter: title and description specific to this packet; 3 to 6 lower-case trigger_phrases that name this
-  work (for example "spec gate tmp exemption", "ci cleanup follow-ups", "cli-jev pipefail").
+  work (for example "spec gate tmp exemption", "ci cleanup follow-ups").
 - Prose: plain words, one idea per sentence, no em dash, no semicolon, no marketing words.
 - Use the REQ, AC and T ids exactly as listed in evidence.md.
 

@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/011-two-version-proof-and-closeout",
+  "spec_folder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/011-two-version-proof-and-closeout",
+  "parent_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "two version proof and closeout",
+      "phase 11 two version proof and closeout",
+      "two version proof and closeout plan",
+      "two version proof and closeout tasks",
+      "two version proof and closeout acceptance criteria",
+      "two version proof and closeout goal",
+      "two version proof and closeout implementation summary"
+    ],
+    "key_topics": [
+      "two",
+      "version",
+      "proof",
+      "closeout",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "scratch/proof/battery-exits.txt",
+      "scratch/remediation/suites-before.txt",
+      "scratch/remediation/adapter-suites-owning-runner.txt",
+      "scratch/validate-recursive.txt",
+      "scratch/ci-fix/repro.txt",
+      "scratch/ci-fix/provision.txt",
+      "scratch/ci-fix/green-run.txt",
+      "scratch/ci-fix/gate-inputs.txt",
+      ".skilled/commands/doctor/scripts/opencode-version-battery.cjs",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/README.md",
+      "scratch/decisions.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "battery-exits.txt",
+        "kind": "file",
+        "path": "scratch/proof/battery-exits.txt",
+        "source": "derived"
+      },
+      {
+        "name": "suites-before.txt",
+        "kind": "file",
+        "path": "scratch/remediation/suites-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "adapter-suites-owning-runner.txt",
+        "kind": "file",
+        "path": "scratch/remediation/adapter-suites-owning-runner.txt",
+        "source": "derived"
+      },
+      {
+        "name": "validate-recursive.txt",
+        "kind": "file",
+        "path": "scratch/validate-recursive.txt",
+        "source": "derived"
+      },
+      {
+        "name": "repro.txt",
+        "kind": "file",
+        "path": "scratch/ci-fix/repro.txt",
+        "source": "derived"
+      },
+      {
+        "name": "provision.txt",
+        "kind": "file",
+        "path": "scratch/ci-fix/provision.txt",
+        "source": "derived"
+      },
+      {
+        "name": "green-run.txt",
+        "kind": "file",
+        "path": "scratch/ci-fix/green-run.txt",
+        "source": "derived"
+      },
+      {
+        "name": "gate-inputs.txt",
+        "kind": "file",
+        "path": "scratch/ci-fix/gate-inputs.txt",
+        "source": "derived"
+      },
+      {
+        "name": "opencode-version-battery.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/opencode-version-battery.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "decisions.txt",
+        "kind": "file",
+        "path": "scratch/decisions.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The build spans eleven phase children",
+    "created_at": "2026-10-18T12:45:10Z",
+    "last_save_at": "2026-12-11T15:09:04.791Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:d18b34e0d855c87405042e8ca34de8f694008eeabaeab1042403533cdf1142c6",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a0082aa6600ee073dd6a21f7ec33ae3eaac6290d25264534a33f4bdcaa546f6a",
+      "plan.md": "3b3520898f8b1402419fdb16bcd26894f3cf05cd21bd4c88d14bc4b2512f3976",
+      "tasks.md": "d9c4920953a5111dab4be90b9adbdc9c335579fd20a2c48a2d5bc92bb69848ee",
+      "implementation-summary.md": "d91ca366935817bf116142ad59aa1fcd7ec46c45bd1dab8c5bf1d63b082dd77b"
+    },
+    "last_active_at": null
+  }
+}

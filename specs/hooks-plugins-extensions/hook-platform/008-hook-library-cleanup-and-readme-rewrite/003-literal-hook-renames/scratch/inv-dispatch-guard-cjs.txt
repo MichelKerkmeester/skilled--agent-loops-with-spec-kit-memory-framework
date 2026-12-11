@@ -17,9 +17,9 @@
 .skilled/hooks/task-dispatch/tests/dsh-task-dispatch-guard.test.mjs:1
 .skilled/hooks/task-dispatch/tests/README.md:2
 .skilled/skills/.state/loop-guard/README.md:2
-.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/task-dispatch-guard-live-fire.md:2
-.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/deep-loop-guard-conversation.md:1
-.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-deep-loop-guard.md:2
+.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/task-dispatch-guard-live-fire.md:2
+.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/deep-loop-guard-conversation.md:1
+.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-deep-loop-guard.md:2
 .skilled/skills/system-deep-loop/ARCHITECTURE.md:1
 .skilled/skills/system-deep-loop/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:1
 .vibe/plugins/repo-guards/deep-loop-guard.mjs:1

@@ -76,7 +76,7 @@ routing file was touched to produce it.
 | sk-doc | 97 | 87 | 1 | 6 | 3 | 0 |
 | sk-code | 93 | 42 | 1 | 3 | 41 | 6 |
 | mcp-tooling | 109 | 84 | 7 | 4 | 14 | 0 |
-| cli-external-orchestration | 115 | 7 | 47 | 55 | 6 | 0 |
+| system-cli-orchestration | 115 | 7 | 47 | 55 | 6 | 0 |
 | system-deep-loop | 30 | 14 | 3 | 4 | 9 | 0 |
 | **All hubs** | **444** | **234** | **59** | **72** | **73** | **6** |
 
@@ -191,16 +191,16 @@ reports five hubs fresh, and all five canaries were rebuilt and re-pinned green.
 | `research/declared-signals-2026-09-03.tsv` | Created (390 lines) | The denominator behind that sweep, so 389 is re-derivable rather than asserted |
 | `research/unresolved-signal-decisions.md` | Created | A decision for each of the 50 unresolved signals, grouped by mechanism, with the fix and its file where one exists |
 | `spec.md` | Modified (`12aa10504a`) | Scope narrowed to what the measurement showed |
-| `.opencode/skills/cli-external-orchestration/hub-router.json` | Modified (`aa11c2b622`) | Stage-two classes for signals that reached the hub and dropped |
-| `.opencode/skills/cli-external-orchestration/mode-registry.json` | Modified (`aa11c2b622`) | Mode declarations aligned with the router |
-| `.opencode/skills/cli-external-orchestration/graph-metadata.json` | Modified (`aa11c2b622`, 68 lines touched) | Retired vocabulary removed from the advisor projection |
+| `.opencode/skills/system-cli-orchestration/hub-router.json` | Modified (`aa11c2b622`) | Stage-two classes for signals that reached the hub and dropped |
+| `.opencode/skills/system-cli-orchestration/mode-registry.json` | Modified (`aa11c2b622`) | Mode declarations aligned with the router |
+| `.opencode/skills/system-cli-orchestration/graph-metadata.json` | Modified (`aa11c2b622`, 68 lines touched) | Retired vocabulary removed from the advisor projection |
 | `.../mcp-server/lib/scorer/executor-delegation.ts` | Modified (`aa11c2b622`) | The run-time override now lifts the hub instead of inserting a routeless entry |
 | `.../scripts/routing-accuracy/scorer-eval-baseline.json` and the holdout corpus | Modified (`aa11c2b622`) | Gold labels re-captured after the override change |
 | `.opencode/skills/sk-code/hub-router.json` | Modified (2026-09-04) | `sk-code hub` and `language-specific verification commands` named in the `hub-identity` class |
 | `.opencode/skills/sk-doc/graph-metadata.json` | Modified (2026-09-04) | `dqi score` declared in the hub's top-level `intent_signals` |
 | `.opencode/skills/sk-code/graph-metadata.json` | Modified (2026-09-04) | `ink-on-parchment retint` declared in the hub's top-level `intent_signals` |
 | `.opencode/skills/mcp-tooling/graph-metadata.json` | Modified (2026-09-04) | `magicpath`, `magicpath ai` and `magicpath canvas` declared in the hub's top-level `intent_signals` |
-| `.opencode/skills/cli-external-orchestration/graph-metadata.json` | Modified (2026-09-04) | `swe-1.7 dispatch` declared in the hub's top-level `intent_signals` |
+| `.opencode/skills/system-cli-orchestration/graph-metadata.json` | Modified (2026-09-04) | `swe-1.7 dispatch` declared in the hub's top-level `intent_signals` |
 | `.opencode/skills/system-deep-loop/graph-metadata.json` | Modified (2026-09-04) | `evaluate agent` declared in `intent_signals`, `benchmark a model or prompt framework` retired |
 | `.opencode/bin/lib/compiled-routing/013-live-activation/activation/sk-code/manifest.json` and its authored copy | Modified (2026-09-04) | Re-pinned to the policy hash the `hub-router.json` edit produced |
 | `009-parent-hub-rollout/001-sk-code/compiled/` and `activation/` | Modified (2026-09-04) | sk-code canary rebuilt and re-pinned through its own build and validate scripts |
@@ -267,7 +267,7 @@ Every command below was run and its output read.
 | Unresolved set compared against the 2026-09-02 capture as `hub` plus `signal` plus `bucket` triples | Identical, with `comm` reporting nothing on either side |
 | `node .opencode/bin/compiled-route-status.cjs --all --pretty` | Four hubs `compiled-serving` and `fresh`, with sk-doc `legacy` on `causeCode: stale-manifest` |
 | Before-and-after sweep of every declared signal, one reply and one `.exit` file each | 389 rows before and 388 after, all calls exit 0, RESOLVED 338 to 345, NO_RECOMMENDATION 13 to 6 |
-| Per-hub RESOLVED delta | sk-code 58 to 59, sk-doc 96 to 97, mcp-tooling 96 to 99, system-deep-loop 19 to 20, cli-external-orchestration 69 to 70. No hub falls |
+| Per-hub RESOLVED delta | sk-code 58 to 59, sk-doc 96 to 97, mcp-tooling 96 to 99, system-deep-loop 19 to 20, system-cli-orchestration 69 to 70. No hub falls |
 | Bucket-change audit across the whole sweep | Every change is one of the seven target signals. Nothing else moved |
 | `python3 .../routing-accuracy/score-routing-corpus.py` before and after | `overall_pass: true` both times, advisor 112 of 195 at 0.5744, Gate 3 F1 0.9843, no threshold failure, numbers identical |
 | `npx vitest run tests/parity/scorer-eval-baseline-ratchet.vitest.ts` before and after | 7 of 7 passed both times |
@@ -275,7 +275,7 @@ Every command below was run and its output read.
 | `node .opencode/bin/compiled-route-manifest.cjs refresh` for all five hubs, runtime and authored | Exit 0 and `fresh: true` on all ten calls |
 | `node .opencode/bin/compiled-route-sync.cjs --check` and `--verify` | Exit 0, all 5 hubs resolve, move-simulation clean with 0 reads under `.opencode/specs` |
 | `node .opencode/bin/compiled-route-guard.cjs` | Exit 0, all five hubs fresh |
-| All five canary harnesses rebuilt and validated | sk-code, mcp-tooling and cli-external-orchestration `GREEN`, system-deep-loop `real-green`, sk-doc `REAL-GREEN`. The four hubs whose byte sources did not move rebuilt byte-identically |
+| All five canary harnesses rebuilt and validated | sk-code, mcp-tooling and system-cli-orchestration `GREEN`, system-deep-loop `real-green`, sk-doc `REAL-GREEN`. The four hubs whose byte sources did not move rebuilt byte-identically |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -304,7 +304,7 @@ bonuses the reply does not expose. Any later probe against `gate-a-raw.tsv` has 
 `recommendations[0]` as the only source of truth for rank.
 
 **A few declared signals are single tokens rather than full prompts.** Short executor names
-under `cli-external-orchestration` are the main case, and the advisor's low-information
+under `system-cli-orchestration` are the main case, and the advisor's low-information
 abstention path can treat them differently from a sentence. They were measured as-is, with
 nothing excluded or rephrased.
 <!-- /ANCHOR:limitations -->

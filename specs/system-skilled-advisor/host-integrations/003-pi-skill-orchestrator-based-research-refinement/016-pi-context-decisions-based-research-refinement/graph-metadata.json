@@ -220,7 +220,7 @@
     ],
     "causal_summary": "The skill advisor picks skills with a local five-lane scorer and pushes a brief into every prompt",
     "created_at": "2026-11-18T06:49:25Z",
-    "last_save_at": "2026-11-29T20:03:25.736Z",
+    "last_save_at": "2026-12-11T10:20:51.454Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -228,10 +228,10 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:d5064f801bdfce71455ecc6571a5c37d70095ce156282994e7afac81b4fc5194",
+    "source_fingerprint": "sha256:fdd6b91b18cdf6618b6ad5272c795cd3de85f67eec66f07af8946e7689f5da9b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "98558d84bc85e8516966c564a6afaaf3b900b24f6d4016c715e4d72d57c663f0",
+      "spec.md": "1d7a2b3f0363e83d4540297b7e63586e4607043e7cc7121036e2ae95e3642ea1",
       "decision-record.md": "8bf9b3e48c324ddcba3c94145faa2c775a2e21d46d1e20a7c42f505c6b0c16f1"
     },
     "last_active_child_id": "system-skilled-advisor/host-integrations/003-pi-skill-orchestrator-based-research-refinement/016-pi-context-decisions-based-research-refinement/030-advisor-ci-filter-dead-helpers",

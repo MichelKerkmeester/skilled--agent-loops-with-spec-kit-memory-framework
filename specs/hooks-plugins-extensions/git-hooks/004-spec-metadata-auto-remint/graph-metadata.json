@@ -196,7 +196,7 @@
     ],
     "causal_summary": "Every spec packet carries a `graph-metadata.json` holding a fingerprint of the documents it was derived from, plus fields summarised out of them",
     "created_at": "2026-09-10T20:45:38Z",
-    "last_save_at": "2026-11-15T07:08:33.766Z",
+    "last_save_at": "2026-12-11T15:08:49.993Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,13 +206,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:401798a6bfce6c97bda1af4bd5984dadb18545a1f0dbf6079cfe92cf1e84412e",
+    "source_fingerprint": "sha256:64fe6cbdb0488efc0409824fc3d0069f9dc7098d919e6efc2dcf9cdd0fda942b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "7db587441d0285b8b21afef5c8d2c1da123fc0fc138e27ef3218d61088e8138a",
       "plan.md": "65a176ac6d61a430785aac2939412343f50e50a7bddfc2fb4503215fd9c14781",
       "tasks.md": "80ece0c056783041d3a142ae96a4dcacbb84a45d24cdaef8d1d0b8db83085000",
-      "implementation-summary.md": "c3e2cae4c3c1a98ec21de3bd3a75a179c568eda5e3a5db9254f632c08bf2d1ce"
+      "implementation-summary.md": "cf2c5c10084751db3c3be333ef953613dae01fd200d01062ad3d8356f096ab1f"
     },
     "last_active_at": null
   }

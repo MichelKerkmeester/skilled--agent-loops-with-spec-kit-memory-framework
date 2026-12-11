@@ -4,7 +4,7 @@ I'll start with STEP 0 — the Advisor line is visible in my context — then re
 
 ```
 RESULT: PASS | scenario=NC-001 | runtime=Devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened)                          | Exit | Observed (key output)                                                        | Expected (from the scenario file)                                          | Match |
 | 1 | mkdir -p /tmp/skill-advisor-playbook          | 0    | directory created                                                            | evidence dir exists outside repo                                          | yes   |
@@ -12,5 +12,5 @@ STEPS:
 | 3 | tee JSON to /tmp/skill-advisor-playbook/sad-001.json | 0 | full envelope saved; laneBreakdown entries carry only lane/rawScore/weightedScore/weight/shadowOnly | JSON captured; laneBreakdown numeric contribution metadata only             | yes   |
 | 4 | grep prompt literal + warnings/abstainReasons keys in saved JSON | grep=1, keys=1 | prompt literal absent from entire JSON; warnings and abstainReasons keys absent | raw prompt text absent from laneBreakdown, trustState, cache, warnings, abstainReasons | yes |
 DEVIATIONS: none
-NOTES: Cache reported hit:true; trustState live (generation 528). Evidence file retained at /tmp/skill-advisor-playbook/sad-001.json per the scenario's Evidence column. Unused advice from the runtime header (cli-external-orchestration vs sk-code ambiguity) was recorded verbatim, not acted on.
+NOTES: Cache reported hit:true; trustState live (generation 528). Evidence file retained at /tmp/skill-advisor-playbook/sad-001.json per the scenario's Evidence column. Unused advice from the runtime header (system-cli-orchestration vs sk-code ambiguity) was recorded verbatim, not acted on.
 ```

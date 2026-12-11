@@ -114,7 +114,7 @@ Four fresh Sonnet-5 leaf agents ran in parallel, each owning one file-disjoint s
 ## Known Limitations
 
 1. **`BLOCKED-BY-REGISTRY` currently unreachable via `run()`.** `scanHubRegistry()` (the only producer of that verdict) is not wired into `run()`'s `aggregate()` path, so today only `BLOCKED-BY-STRUCTURE` is reachable in practice. The exit-code check is correct for the full D5-owned verdict set; the wiring gap is pre-existing and out of the approved scope. Recorded here as a real, separate finding rather than fixed.
-2. **8 pre-existing skill-benchmark test failures.** A separate, concurrent workstream is relocating `cli-opencode` / `cli-claude-code` under `cli-external-orchestration/`; 8 tests in `skill-benchmark.vitest.ts` reference the old paths and fail on that migration, unrelated to this packet. They were red before this change and remain red at the same count.
+2. **8 pre-existing skill-benchmark test failures.** A separate, concurrent workstream is relocating `cli-opencode` / `cli-claude-code` under `system-cli-orchestration/`; 8 tests in `skill-benchmark.vitest.ts` reference the old paths and fail on that migration, unrelated to this packet. They were red before this change and remain red at the same count.
 3. **SKILL.md word count.** create-benchmark's SKILL.md is 4998 words — under the 5000 hard gate but over the 3000 soft recommendation; it remains a documented word-cap exception.
 
 <!-- /ANCHOR:limitations -->

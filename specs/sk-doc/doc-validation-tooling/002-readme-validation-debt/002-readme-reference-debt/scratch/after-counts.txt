@@ -2,10 +2,10 @@
 FAIL README.md: claims=3 failures=1
   line 244: numeric count for 'scripts': Expected result: each `.cjs` module loads without throwing. each CLI shim lists tool names offline and exits 0. both daemon-free smokes pass (offline tool counts + the failure-contract exit taxonomy). the three shell scripts pass `bash -n`. the child dry-run reports it would exec in place without creating a worktree.
 FAIL .skilled/bin/README.md: claims=1 failures=1
-PASS .skilled/skills/cli-external-orchestration/README.md: claims=0 failures=0
-PASS .skilled/skills/cli-external-orchestration/cli-codex/README.md: claims=0 failures=0
-PASS .skilled/skills/cli-external-orchestration/cli-opencode/README.md: claims=0 failures=0
-PASS .skilled/skills/cli-external-orchestration/cli-pi/README.md: claims=0 failures=0
+PASS .skilled/skills/system-cli-orchestration/README.md: claims=0 failures=0
+PASS .skilled/skills/system-cli-orchestration/cli-codex/README.md: claims=0 failures=0
+PASS .skilled/skills/system-cli-orchestration/cli-opencode/README.md: claims=0 failures=0
+PASS .skilled/skills/system-cli-orchestration/cli-pi/README.md: claims=0 failures=0
 PASS .skilled/skills/sk-code/README.md: claims=0 failures=0
   line 64: numeric count for 'guards': A clean exit means all four guards pass: the alignment verifier, the stack-folder verifier, the router-sync guard and the documentation claim guard. A non-zero exit reports a drift.
 FAIL .skilled/skills/sk-code/sk-code-skilled/README.md: claims=1 failures=1

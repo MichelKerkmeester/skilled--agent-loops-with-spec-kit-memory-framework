@@ -1,0 +1,24 @@
+The classifier scrub was already done by the interrupted attempt. I verified all 20 files and repaired five places where that attempt left the documents self-contradictory.
+
+**What I found and fixed**
+
+1. `iteration-005.md` kept a bullet that read a line "for `R1-P1-001`", a finding that no longer exists. Deleted it, and deleted the `## Edge Cases` section it left empty. Changed "All three repro probes" to "Both repro probes", since only two probes remain.
+2. Counts that counted the removed P1 were stale in four places: `deep-review-dashboard.md` (P1 3 to 2, correctness open findings 4 to 3, `openFindings: 4` to 3, "3 active P1" to 2), the lineage `review-report.md` state-integrity line (4 open / 3 P1 to 3 open / 2 P1), `deep-review-strategy.md` ("P1 (Required): 3" to 2 and three "the three P1s unchanged" to "the two P1s unchanged") and the packet `review/review-report.md` ("reported 3 P1" to 2).
+
+The counts now match the registry's own open-findings list, which holds `R1-P1-002`, `R2-P1-001` and `R3-P2-001`.
+
+**Verification**
+
+The mandated command prints `LEFT: none` across all 20 files. Anchors, frontmatter, tables and grep convention pass on every packet.
+
+`validate.sh --strict` prints `RESULT: FAILED` for every packet in this tree, on two gates, neither structural. `GENERATED_METADATA_INTEGRITY` reports a stale `source_fingerprint` in `graph-metadata.json`, a generated artifact a doc editor does not re-mint. `SOURCE_TAGS` reports the helper cannot read the repository or redirect table, and it fails identically on packets nobody in this campaign touched, such as `specs/sk-prompt/010-sk-prompt-improvements`.
+
+**Left alone, outside my file list or not a classifier mention**
+
+1. `review/lineages/dsflash-llmgw/deep-review-findings-registry.json` still carries `openFindingsCount: 4` and `findingsBySeverity: {P1: 3}` while its list holds three findings. Its owner needs to re-derive it.
+2. The parent `013-root-cause-and-ux-research/spec.md` still names the classifier at lines 71, 157 and 164 and still lists a row for `008-authored-classifier-fixture`. It is not in my list.
+3. `007-remediation-deep-review/spec.md` prose says "six fix phases" while its review-target table now lists five rows. I left the number because the reviewed range really holds six fix phases, and the brief forbids a note explaining the gap.
+
+FILES: specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/007-remediation-deep-review/review/lineages/dsflash-llmgw/iterations/iteration-005.md, specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/007-remediation-deep-review/review/lineages/dsflash-llmgw/deep-review-strategy.md, specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/007-remediation-deep-review/review/lineages/dsflash-llmgw/deep-review-dashboard.md, specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/007-remediation-deep-review/review/lineages/dsflash-llmgw/review-report.md, specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/007-remediation-deep-review/review/review-report.md (the other 15 in-scope files were verified clean and left byte-identical to the earlier scrub)
+
+LEFT: none

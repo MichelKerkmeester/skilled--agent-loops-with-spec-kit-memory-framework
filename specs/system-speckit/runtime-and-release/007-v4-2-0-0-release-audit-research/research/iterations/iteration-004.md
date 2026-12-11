@@ -2,7 +2,7 @@
 
 ## Focus
 
-Inspect the changed `mcp-browser-use`, `mcp-tooling`, `cli-external-orchestration` and former `cli-orca` surfaces for broken paths, registry or hub-router drift, and executor-builder issues. The state read also showed that iteration 3 recorded Q2 as answered while the strategy and registry still show it open; I traced that mismatch because it affects question coverage.
+Inspect the changed `mcp-browser-use`, `mcp-tooling`, `system-cli-orchestration` and former `cli-orca` surfaces for broken paths, registry or hub-router drift, and executor-builder issues. The state read also showed that iteration 3 recorded Q2 as answered while the strategy and registry still show it open; I traced that mismatch because it affects question coverage.
 
 ## Actions Taken
 
@@ -18,8 +18,8 @@ Inspect the changed `mcp-browser-use`, `mcp-tooling`, `cli-external-orchestratio
 
 ## Ruled Out
 
-- No version or mode-key mismatch was found between the current registry and hub-router manifests for `mcp-browser-use`, `mcp-tooling` and `cli-external-orchestration`. The moved Chrome DevTools and Aside modes are listed under `mcp-browser-use`, and absent from `mcp-tooling`'s current registry/router. [SOURCE: .skilled/skills/mcp-browser-use/mode-registry.json:3] [SOURCE: .skilled/skills/mcp-browser-use/hub-router.json:3] [SOURCE: .skilled/skills/mcp-tooling/mode-registry.json:3] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:3]
-- The current CLI registry/router manifests list eight CLI modes and do not retain `cli-orca`. The changed OpenCode setup helper is an installer/checker, not a dispatch-command builder. Static review found no executor-builder defect; runtime reachability remains unchecked. [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:3] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:19] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:241] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:3] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:34] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:104] [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/scripts/opencode-setup.sh:8] [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/scripts/opencode-setup.sh:28]
+- No version or mode-key mismatch was found between the current registry and hub-router manifests for `mcp-browser-use`, `mcp-tooling` and `system-cli-orchestration`. The moved Chrome DevTools and Aside modes are listed under `mcp-browser-use`, and absent from `mcp-tooling`'s current registry/router. [SOURCE: .skilled/skills/mcp-browser-use/mode-registry.json:3] [SOURCE: .skilled/skills/mcp-browser-use/hub-router.json:3] [SOURCE: .skilled/skills/mcp-tooling/mode-registry.json:3] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:3]
+- The current CLI registry/router manifests list eight CLI modes and do not retain `cli-orca`. The changed OpenCode setup helper is an installer/checker, not a dispatch-command builder. Static review found no executor-builder defect; runtime reachability remains unchecked. [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:3] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:19] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:241] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:3] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:34] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:104] [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/scripts/opencode-setup.sh:8] [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/scripts/opencode-setup.sh:28]
 
 ## Dead Ends
 
@@ -44,10 +44,10 @@ Inspect the changed `mcp-browser-use`, `mcp-tooling`, `cli-external-orchestratio
 - `.skilled/skills/mcp-browser-use/hub-router.json:3, 29`
 - `.skilled/skills/mcp-tooling/mode-registry.json:3, 30`
 - `.skilled/skills/mcp-tooling/hub-router.json:3, 32`
-- `.skilled/skills/cli-external-orchestration/mode-registry.json:3, 19`
-- `.skilled/skills/cli-external-orchestration/hub-router.json:3, 34`
-- `.skilled/skills/cli-external-orchestration/cli-opencode/scripts/opencode-setup.sh:8, 28`
-- `git diff --name-only v4.1.0.0..HEAD -- .skilled/skills/mcp-browser-use .skilled/skills/mcp-tooling .skilled/skills/cli-external-orchestration .skilled/skills/cli-orca`
+- `.skilled/skills/system-cli-orchestration/mode-registry.json:3, 19`
+- `.skilled/skills/system-cli-orchestration/hub-router.json:3, 34`
+- `.skilled/skills/system-cli-orchestration/cli-opencode/scripts/opencode-setup.sh:8, 28`
+- `git diff --name-only v4.1.0.0..HEAD -- .skilled/skills/mcp-browser-use .skilled/skills/mcp-tooling .skilled/skills/system-cli-orchestration .skilled/skills/cli-orca`
 
 ## Assessment
 
@@ -68,7 +68,7 @@ Inspect the changed `mcp-browser-use`, `mcp-tooling`, `cli-external-orchestratio
 
 ## Questions Remaining
 
-- Q3: Do the changed mcp-browser-use, mcp-tooling, cli-external-orchestration and cli-orca modes hold broken paths, registry or hub-router drift, or executor builder bugs? Static manifest review found no drift; runtime route and executor-consumer checks remain.
+- Q3: Do the changed mcp-browser-use, mcp-tooling, system-cli-orchestration and cli-orca modes hold broken paths, registry or hub-router drift, or executor builder bugs? Static manifest review found no drift; runtime route and executor-consumer checks remain.
 - Q4: Do the changed system-spec-kit runtime and hooks (decision-capture, session-handover, cli-dispatch, overlay-guard, git hooks) hold logic bugs or doc drift against what v4.2.0.0 claims?
 - Q5: Do the doctor commands and skill, sk-doc, sk-code, sk-git, runtime mirrors, CI workflows and the v4.2.0.0 changelog agree with the code they describe?
 

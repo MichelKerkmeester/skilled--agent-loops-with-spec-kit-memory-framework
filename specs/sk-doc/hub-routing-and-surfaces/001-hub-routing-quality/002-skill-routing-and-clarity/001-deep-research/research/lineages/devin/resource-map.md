@@ -29,19 +29,15 @@ description: "Sources cited by this lineage's finding records, with on-disk stat
 | `.skilled/agents/code.md` | OK | f-iter004-006 |
 | `.skilled/agents/orchestrate.md` | OK | f-iter004-006 |
 | `.skilled/commands/doctor/assets/doctor-router-reach.yaml` | OK | f-iter004-002, f-iter005-001, f-iter005-006 |
-| `.skilled/skills/cli-classifier/cli-jev/SKILL.md` | OK | f-iter001-004, f-iter005-005 |
-| `.skilled/skills/cli-classifier/graph-metadata.json` | OK | f-iter001-005 |
-| `.skilled/skills/cli-classifier/hub-router.json` | OK | f-iter001-004 |
-| `.skilled/skills/cli-classifier/ROUTER.md` | OK | f-iter001-004 |
-| `.skilled/skills/cli-external-orchestration/benchmark/README.md` | OK | f-iter001-006, f-iter005-004 |
-| `.skilled/skills/cli-external-orchestration/cli-devin/SKILL.md` | OK | f-iter001-002, f-iter001-007, f-iter005-002 |
-| `.skilled/skills/cli-external-orchestration/cli-hermes/SKILL.md` | OK | f-iter001-002, f-iter001-003 |
-| `.skilled/skills/cli-external-orchestration/graph-metadata.json` | OK | f-iter001-005 |
-| `.skilled/skills/cli-external-orchestration/hub-router.json` | OK | f-iter001-001, f-iter005-006 |
-| `.skilled/skills/cli-external-orchestration/leaf-manifest.json` | OK | f-iter001-006 |
-| `.skilled/skills/cli-external-orchestration/mode-registry.json` | OK | f-iter001-001, f-iter005-006 |
-| `.skilled/skills/cli-external-orchestration/ROUTER.md` | OK | f-iter001-001, f-iter001-002, f-iter001-006, f-iter005-002 |
-| `.skilled/skills/cli-external-orchestration/SKILL.md` | OK | f-iter001-007, f-iter005-004, f-iter005-007 |
+| `.skilled/skills/system-cli-orchestration/benchmark/README.md` | OK | f-iter001-006, f-iter005-004 |
+| `.skilled/skills/system-cli-orchestration/cli-devin/SKILL.md` | OK | f-iter001-002, f-iter001-007, f-iter005-002 |
+| `.skilled/skills/system-cli-orchestration/cli-hermes/SKILL.md` | OK | f-iter001-002, f-iter001-003 |
+| `.skilled/skills/system-cli-orchestration/graph-metadata.json` | OK | f-iter001-005 |
+| `.skilled/skills/system-cli-orchestration/hub-router.json` | OK | f-iter001-001, f-iter005-006 |
+| `.skilled/skills/system-cli-orchestration/leaf-manifest.json` | OK | f-iter001-006 |
+| `.skilled/skills/system-cli-orchestration/mode-registry.json` | OK | f-iter001-001, f-iter005-006 |
+| `.skilled/skills/system-cli-orchestration/ROUTER.md` | OK | f-iter001-001, f-iter001-002, f-iter001-006, f-iter005-002 |
+| `.skilled/skills/system-cli-orchestration/SKILL.md` | OK | f-iter001-007, f-iter005-004, f-iter005-007 |
 | `.skilled/skills/cli-orca/graph-metadata.json` | OK | f-iter003-006 |
 | `.skilled/skills/cli-orca/SKILL.md` | OK | f-iter003-003, f-iter003-007, f-iter005-003 |
 | `.skilled/skills/mcp-code-mode/leaf-manifest.config.json` | OK | f-iter002-004 |

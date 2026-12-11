@@ -81,7 +81,7 @@ The single parity divergence the delete introduced (`rr-iter3-146`) was handled 
 <!-- ANCHOR:verification -->
 ## Verification
 
-- **Live-surface sweep, re-run:** README.md, AGENTS.md, opencode.json, `.opencode/skills/README.txt` = 0 live hub refs; agent defs across all six runtimes (`.opencode`/`.claude`/`.codex`/`.cursor`/`.pi`/`.devin`) = 0; every `cli-external-orchestration` hit is under frozen `benchmark/reports/**`. Live-contract reconcile is complete.
+- **Live-surface sweep, re-run:** README.md, AGENTS.md, opencode.json, `.opencode/skills/README.txt` = 0 live hub refs; agent defs across all six runtimes (`.opencode`/`.claude`/`.codex`/`.cursor`/`.pi`/`.devin`) = 0; every `system-cli-orchestration` hit is under frozen `benchmark/reports/**`. Live-contract reconcile is complete.
 - **Command bridges:** `command-bridges.generated.json` greps zero `sk-design`; the survivor is family `sk-util`.
 - **Tests:** the reconciled advisor tests (parity ×2 at 104, drift-guard `[6, 28]`, metadata-e2e `20`, command-binding-existence, skill-root-metadata-contract) are aligned on disk; a full HEAD-baseline run confirmed the other 7 failing tests (advisor-validate ×2, graph-health, cli exit-128 ×3, cli-parity) are **pre-existing** at clean HEAD, not introduced here.
 - **Residual enumerated:** compiled-routing cohort + `skill-graph.json` (main-side regen); frozen fixtures + model-benchmark records + benchmark reports; illustrative template/playbook examples.

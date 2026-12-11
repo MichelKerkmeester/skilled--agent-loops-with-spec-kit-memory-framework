@@ -25,7 +25,7 @@ DON'T
 STEP 1 - register phase 50 in the parent (1 file, 2 lines inserted, 0 changed)
 File: specs/system-speckit/031-system-speckit-v4/spec.md
 a. Directly after the line that begins "| 49 | 049-gate-3-delivery-residue/" (line 158), insert this line:
-| 50 | 050-ci-cleanup-pi-proof/ | The Pi Gate-3 dialog proven in a live headless run and a live TUI run, and the six CI surfaces left red after 049 made green without weakening a gate: the Hermes mirror, the cli-orca frontmatter and graph metadata, six archived Markdown links, a spec-kit test path and a scorer drop traced to the bare "run" keyword cli-jev declared | in progress |
+| 50 | 050-ci-cleanup-pi-proof/ | The Pi Gate-3 dialog proven in a live headless run and a live TUI run, and the six CI surfaces left red after 049 made green without weakening a gate: the Hermes mirror, the cli-orca frontmatter and graph metadata, five archived Markdown links and a spec-kit test path | in progress |
 b. Directly after the line that begins "| 048-gate-3-mutation-time-delivery | 049-gate-3-delivery-residue |" (line 180, before the insert in a), now line 181, insert this line:
 | 049-gate-3-delivery-residue | 050-ci-cleanup-pi-proof | 049 is Complete and leaves two loose ends, a live Pi proof and six red CI surfaces, which close together in one final phase | 050 validates strict, the Pi headless marker and TUI state prove the live contract, and the six surface checks pass on the worktree and again on the merged tree |
 Accept when: 1 file changed, 2 insertions, 0 deletions.

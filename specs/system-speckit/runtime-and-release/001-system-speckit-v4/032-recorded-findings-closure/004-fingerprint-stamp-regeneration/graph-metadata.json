@@ -210,7 +210,7 @@
     ],
     "causal_summary": "27 closed packets' `implementation-summary.md` carry a human-mnemonic value in the slot `memory.continuity.sessiondedup.fingerprint` reserves for a real sha256 digest, for example `sha256:phase-017-remediation-complete-25-commits` (`specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/.../022-local-llm-legacy-remediation/implementation-summary.md`, one of 27 confirmed by direct grep against the exact `^[a-f0-9]{64}$` shape)",
     "created_at": "2026-09-07T15:05:44Z",
-    "last_save_at": "2026-11-10T05:48:14.192Z",
+    "last_save_at": "2026-12-11T15:09:22.243Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +221,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:69f83447bed6e909fb5aae19b489020b49a1b901633052cdd99bd3504df9a28d",
+    "source_fingerprint": "sha256:36729e6f0fb9d658ec2b79c987e0e27b433fb025b292d3fb80912e56d1eb8093",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "c151274144aeeffb8ffe39953f50fb6fabd4f1cd897731b3ed49f1a85e6137cc",
       "plan.md": "59d568604587b32d58971a5401ab071eb2b9ed33b8148657b9ccdad896e442e6",
-      "tasks.md": "2d1366843a976f57596888f56d23870ca7dd7eb5788dd6159503df177b12e39d",
+      "tasks.md": "cd7644c27d85a4bc0be3ae18c0917bd2cbfa2c5d3e2d01bd58bcce3dfad41b0d",
       "implementation-summary.md": "26eec85036625072396e6b7242c231b3ff982ae6f69ee2233e57b2d5fe60b6a6"
     },
     "last_active_at": null

@@ -33,7 +33,7 @@ _memory:
 <!-- ANCHOR:summary -->
 ## 1. SUMMARY
 
-Rewrite `.opencode/skills/cli-external-orchestration/cli-pi/README.md` against the refined README template from phase 001 with the mcp-obsidian README as the exemplar. The README becomes purpose-first with a one-line pitch and a problem-first OVERVIEW, keeps every verifiable fact, passes the HVR greps, bumps the version field and gains a changelog entry. No SKILL.md, template, other skill README or vault file is touched. Rollback is a git revert of the rewrite commit.
+Rewrite `.opencode/skills/system-cli-orchestration/cli-pi/README.md` against the refined README template from phase 001 with the mcp-obsidian README as the exemplar. The README becomes purpose-first with a one-line pitch and a problem-first OVERVIEW, keeps every verifiable fact, passes the HVR greps, bumps the version field and gains a changelog entry. No SKILL.md, template, other skill README or vault file is touched. Rollback is a git revert of the rewrite commit.
 <!-- /ANCHOR:summary -->
 
 ---

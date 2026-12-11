@@ -78,7 +78,7 @@ specs/descriptions.json | derived-json-regen | :35472 | live
 .../prompts/prompt-w1a.md | other-exception | :484 | live
 .../prompts/prompt-w1b.md | other-exception | :500 | live
 ```
-No other external track (agents, sk-doc, system-speckit, sk-communication, cli-external-orchestration) references 042.
+No other external track (agents, sk-doc, system-speckit, sk-communication, system-cli-orchestration) references 042.
 
 ### 043-review-leaf-protocol
 
@@ -233,14 +233,14 @@ CONTAINMENT SNAPSHOT FAMILIES (ledger-artifact-leave; grouped, see Exception lis
   specs/sk-communication/006-.../001-.../research/luna-fanout/lineages/luna/containment/{baseline,quarantine}/…/045-.../ (incl. copy-of-copy) — sample .../containment/baseline/specs/system-deep-loop/045-.../007-worktree-removal/goal.md
   specs/sk-communication/006-.../004-.../research/containment/quarantine/content/…/045-.../research/worktree-symlinks/synthesis.md (copy)
   specs/sk-communication/006-.../review/program-review/lineages/sonnet5-xhigh/containment/baseline/…/045-.../007-worktree-removal/goal.md (copy)
-  specs/cli-external-orchestration/071-.../001-deep-research/research/lineages/{swe2,deepseek}/containment/{baseline, quarantine/content, quarantine/patch-head}/…/045-.../ — 37 slug-named dir entries incl. recursion; deepest chain unreadable (E[NAMETOOLONG])
+  specs/system-cli-orchestration/071-.../001-deep-research/research/lineages/{swe2,deepseek}/containment/{baseline, quarantine/content, quarantine/patch-head}/…/045-.../ — 37 slug-named dir entries incl. recursion; deepest chain unreadable (E[NAMETOOLONG])
 ```
 
 ---
 
 ## 3. Exception list
 
-- `specs/cli-external-orchestration/071-.../research/lineages/swe2/containment/quarantine/content/…/sonnet5-xhigh/…/1789357391666-zngraa-staleness/locks-and-fencing-v1/*/{coordinator-state.json, grant-journal.jsonl}` (and sibling chains) — **unsearchable**: OS reports `File name too long (os error 63)`; ~10 path chains observed. Classed `ledger-artifact-leave`; bytes not inspected.
+- `specs/system-cli-orchestration/071-.../research/lineages/swe2/containment/quarantine/content/…/sonnet5-xhigh/…/1789357391666-zngraa-staleness/locks-and-fencing-v1/*/{coordinator-state.json, grant-journal.jsonl}` (and sibling chains) — **unsearchable**: OS reports `File name too long (os error 63)`; ~10 path chains observed. Classed `ledger-artifact-leave`; bytes not inspected.
 - **Deliberate deviation**: containment snapshots are grouped by family, not listed file-by-file, because the copies are recursive copies of the already-counted 045 artifacts and the family is excluded from rewriting by the merge worklist. Same rationale for grouping 045's in-tree `research/`/`review/` ledgers (explicitly permitted for self-scope ledger artifacts).
 - `specs/system-deep-loop/045-.../{008..020}/goal.md` use `_memory.continuity.packet_pointer: "scaffold/<child>"` (no full path). Not a variant of the five slugs, so not counted — but these pointers will remain relative to nothing after the move; flag for the rewrite wave. Sample: `045-.../009-baseline-deletion-detection/goal.md:11`.
 - `specs/system-deep-loop/graph-metadata.json` (track-level, stale since 2026-08-08 per worklist): **verified 0 hits** — recorded here only as an explicit negative.
@@ -251,6 +251,6 @@ CONTAINMENT SNAPSHOT FAMILIES (ledger-artifact-leave; grouped, see Exception lis
 
 ## 4. Method line
 
-Searches run via the read toolset (no shell): per-slug exact-string Grep across `specs/system-deep-loop`, `specs` per track (`agents`, `sk-communication`, `sk-doc`, `system-speckit`, `cli-external-orchestration/073`, remainder tracks), `.skilled`, `.opencode`, `.pi`, `.claude`, `.codex`, `.cursor`, `.devin`, `.hermes`, `.github`, `repo-rules`, root docs (`README/CLAUDE/AGENTS/CONTRIBUTING/PUBLIC-RELEASE/BARTER`), `frontmatter-version-manifest.{json,csv}`, `specs/descriptions.json`, track-level JSON; glob-segmented Grep by filename (`goal.md`, `acceptance-criteria.md`, `implementation-summary.md`, `spec.md`, `plan.md`, `tasks.md`, `description.json`, `graph-metadata.json`, `*.frame`, `*.patch`, `*.jsonl`) for per-file enumeration; find sweeps for `**/<slug>` copy-roots across every specs track; cross-checked against the merge receipts (`baseline-file-counts.txt`, `baseline-census-external.txt`, `worklist.md`). Caps (100-match/50 KB) and the `File name too long` chains are the source of all `≥`/`obs` qualifiers.
+Searches run via the read toolset (no shell): per-slug exact-string Grep across `specs/system-deep-loop`, `specs` per track (`agents`, `sk-communication`, `sk-doc`, `system-speckit`, `system-cli-orchestration/073`, remainder tracks), `.skilled`, `.opencode`, `.pi`, `.claude`, `.codex`, `.cursor`, `.devin`, `.hermes`, `.github`, `repo-rules`, root docs (`README/CLAUDE/AGENTS/CONTRIBUTING/PUBLIC-RELEASE/BARTER`), `frontmatter-version-manifest.{json,csv}`, `specs/descriptions.json`, track-level JSON; glob-segmented Grep by filename (`goal.md`, `acceptance-criteria.md`, `implementation-summary.md`, `spec.md`, `plan.md`, `tasks.md`, `description.json`, `graph-metadata.json`, `*.frame`, `*.patch`, `*.jsonl`) for per-file enumeration; find sweeps for `**/<slug>` copy-roots across every specs track; cross-checked against the merge receipts (`baseline-file-counts.txt`, `baseline-census-external.txt`, `worklist.md`). Caps (100-match/50 KB) and the `File name too long` chains are the source of all `≥`/`obs` qualifiers.
 
 CENSUS RETURN COMPLETE

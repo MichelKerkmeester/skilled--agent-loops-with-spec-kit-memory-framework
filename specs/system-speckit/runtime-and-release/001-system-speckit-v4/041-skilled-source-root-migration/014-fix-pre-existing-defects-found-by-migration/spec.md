@@ -96,7 +96,7 @@ Every check runs where it should and passes for a real reason, and the source-tr
 |-----------|-------------|-------------|
 | `.skilled/skills/sk-doc/sk-create-skill/scripts/init_skill.py` | Modify | New skills start at their first version; the reports index drops the retired-harness claim and gains separators |
 | `.skilled/skills/sk-doc/scripts/tests/**` | Modify | Manifest, verdict baseline, directive anchor, validator fixtures, a refresh mode and a runner script |
-| `.skilled/skills/cli-external-orchestration/cli-cursor/benchmark/README.md` | Modify | Paragraph moved out of the frontmatter |
+| `.skilled/skills/system-cli-orchestration/cli-cursor/benchmark/README.md` | Modify | Paragraph moved out of the frontmatter |
 | `.skilled/skills/system-deep-loop/runtime/lib/council/council-graph-db.ts`, its script helper and council script test | Modify | Database directory override and a guard |
 | 22 spec-kit and advisor hooks, four session scripts, `hook-flags.sh`, `check-dist-staleness.sh` | Modify | Hook flags found under either root name |
 | `.skilled/skills/system-spec-kit/runtime/cli/retrieval/rg-wrapper.mjs` and its test | Modify | Search roots named as the checkout names them |

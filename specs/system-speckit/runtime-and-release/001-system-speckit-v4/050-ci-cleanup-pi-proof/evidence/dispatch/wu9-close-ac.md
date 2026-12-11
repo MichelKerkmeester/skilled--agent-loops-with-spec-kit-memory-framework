@@ -32,12 +32,12 @@ STEP 0 (the cited captures moved from scratch/ to evidence/; rewrite their paths
   sed -i '' -e 's#scratch/dispatch/#evidence/dispatch/#g' -e 's#scratch/pi-#evidence/pi-#g' specs/system-speckit/031-system-speckit-v4/050-ci-cleanup-pi-proof/acceptance-criteria.md
 
 EDIT 1
-OLD:     recent_action: "Six CI surfaces green, scorer drop fixed at cli-jev, CLI suite passed"
+OLD:     recent_action: "Six CI surfaces green, CLI suite passed"
 NEW:     recent_action: "Packet docs revised, strict validation passed, evidence moved out of scratch"
 
 EDIT 2
-OLD:     next_safe_action: "Strict-validate, commit, merge main, re-mint cli-jev, re-verify"
-NEW:     next_safe_action: "Commit on the worktree branch, merge main, re-mint cli-jev, re-verify"
+OLD:     next_safe_action: "Strict-validate, commit, merge main, re-verify"
+NEW:     next_safe_action: "Commit on the worktree branch, merge main, re-verify"
 
 EDIT 3
 OLD:     completion_pct: 70

@@ -89,7 +89,7 @@
    "kind": "skill"
   },
   "second": {
-   "skill": "cli-external-orchestration",
+   "skill": "system-cli-orchestration",
    "conf": 0.82,
    "unc": 0.26,
    "lane": "lexical",
@@ -195,7 +195,7 @@
    "kind": "skill"
   },
   "second": {
-   "skill": "cli-external-orchestration",
+   "skill": "system-cli-orchestration",
    "conf": 0.82,
    "unc": 0.22,
    "lane": "lexical",
@@ -284,7 +284,7 @@
    "kind": "skill"
   },
   "second": {
-   "skill": "cli-external-orchestration",
+   "skill": "system-cli-orchestration",
    "conf": 0.82,
    "unc": 0.22,
    "lane": "lexical",
@@ -475,7 +475,7 @@
    "kind": "skill"
   },
   "second": {
-   "skill": "cli-external-orchestration",
+   "skill": "system-cli-orchestration",
    "conf": 0.82,
    "unc": 0.26,
    "lane": "lexical",
@@ -969,7 +969,7 @@
    "kind": "skill"
   },
   "second": {
-   "skill": "cli-external-orchestration",
+   "skill": "system-cli-orchestration",
    "conf": 0.82,
    "unc": 0.22,
    "lane": "lexical",
@@ -1297,7 +1297,7 @@
    "kind": "skill"
   },
   "second": {
-   "skill": "cli-external-orchestration",
+   "skill": "system-cli-orchestration",
    "conf": 0.82,
    "unc": 0.26,
    "lane": "lexical",
@@ -1605,7 +1605,7 @@
    "kind": "skill"
   },
   "second": {
-   "skill": "cli-external-orchestration",
+   "skill": "system-cli-orchestration",
    "conf": 0.82,
    "unc": 0.22,
    "lane": "lexical",
@@ -1696,7 +1696,7 @@
    "kind": "skill"
   },
   "second": {
-   "skill": "cli-external-orchestration",
+   "skill": "system-cli-orchestration",
    "conf": 0.82,
    "unc": 0.22,
    "lane": "lexical",

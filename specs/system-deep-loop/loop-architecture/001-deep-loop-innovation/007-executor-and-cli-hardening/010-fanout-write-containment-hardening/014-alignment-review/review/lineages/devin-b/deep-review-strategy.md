@@ -14,7 +14,7 @@ Six alignment lanes from spec.md §3 (each iteration maps onto one or two lanes 
 
 - [x] Lane A: sk-code and OpenCode alignment (`.opencode/skills/sk-code/` vs deep-loop runtime, command YAMLs, OpenCode surfaces) -- PASS (iter 1, 3x P2)
 - [x] Lane B: Feature catalog and playbook alignment (`feature-catalog/`, `manual-testing-playbook/` vs runtime as shipped) -- CONDITIONAL (iter 2, F006 P1)
-- [x] Lane C: SKILL.md against references and assets (system-deep-loop, its modes, cli-external-orchestration, sk-code) -- PASS (iter 3, 2x P2)
+- [x] Lane C: SKILL.md against references and assets (system-deep-loop, its modes, system-cli-orchestration, sk-code) -- PASS (iter 3, 2x P2)
 - [x] Lane D: Deep-loop command alignment (four command YAMLs, compiled contracts vs runtime scripts) -- PASS (iter 4, 2x P2)
 - [x] Lane E: Deep-loop agent alignment (.opencode/.claude/.codex/.pi agent definitions vs command contracts) -- PASS (iter 5, parity confirmed)
 - [x] Lane F: General architecture (shared-checkout containment, fan-out runner, merge/reducers, dispatch adapters) -- PASS (iter 5, F011 P2)
@@ -29,7 +29,7 @@ Severity-coverage dimensions (contract model):
 ## 4. NON-GOALS
 
 - Re-reviewing the seven original fixes and six remediations line by line (the first review did that; this pass reads alignment across surfaces).
-- Surfaces outside deep-loop, cli-external-orchestration, sk-code and the repo rules.
+- Surfaces outside deep-loop, system-cli-orchestration, sk-code and the repo rules.
 - Implementing fixes; findings are reported only.
 - Modifying any file outside `review/lineages/devin-b/`.
 
@@ -96,7 +96,7 @@ Synthesis phase: compile review-report.md (9 sections), finalize registry + dash
 
 ### Bounded Context Snapshot
 
-- Target pointers: `.opencode/skills/sk-code/` (SKILL.md, mode-registry.json, references, surface evidence packets), `.opencode/skills/system-deep-loop/` (hub SKILL.md, runtime/, deep-research/, deep-review/, cli-external-orchestration modes), `.opencode/commands/deep/assets/*.yaml` + `assets/compiled/`, `.opencode/agents/` + `.claude/agents/` + `.codex/agents/` + `.pi/agents/` (deep-research, deep-review, deep-improvement, orchestrate), repo rules (AGENTS.md, repo-rules/), parent packet `045-fanout-write-containment-hardening`.
+- Target pointers: `.opencode/skills/sk-code/` (SKILL.md, mode-registry.json, references, surface evidence packets), `.opencode/skills/system-deep-loop/` (hub SKILL.md, runtime/, deep-research/, deep-review/, system-cli-orchestration modes), `.opencode/commands/deep/assets/*.yaml` + `assets/compiled/`, `.opencode/agents/` + `.claude/agents/` + `.codex/agents/` + `.pi/agents/` (deep-research, deep-review, deep-improvement, orchestrate), repo rules (AGENTS.md, repo-rules/), parent packet `045-fanout-write-containment-hardening`.
 - Behavior claims: parent spec REQ-001..REQ-008 (preserve-by-default quarantine, baseline-content restore, outcome separation `completed_with_containment_advisory`, churn sampler, worktree removal per ADR-007); review spec REQ-001 (15 iterations, state records carrying `target_agent`/`resolved_route`/`agent_definition_loaded`/`mode`), REQ-002 (executor fallback order), REQ-003 (findings verified against the repo, bound to a phase or recorded as reviewed).
 - Reuse and conventions: review-mode-contract.yaml taxonomy (4 dimensions, P0/P1/P2, verdicts, 6 cross-reference protocols); deep-review state format (config immutable, JSONL append-only, strategy mutable, iteration write-once, registry/dashboard auto-generated); the repo AGENTS.md gate discipline (this lineage writes only inside `review/lineages/devin-b/`).
 - Risk areas and context gaps: this is a fan-out lane; sibling lanes devin-a/devin-c are writing in parallel into their own lineage dirs (no shared state to corrupt). The `review/` root holds only the parent config and orchestration logs. `resource-map.md` is NOT present in the review target, so the Resource Map Coverage Gate is skipped. No prior lineage state exists (fresh init).
@@ -141,8 +141,8 @@ Synthesis phase: compile review-report.md (9 sections), finalize registry + dash
 | .opencode/skills/system-deep-loop/mode-registry.json | maintainability | 3 | none | complete (clean; 5 modes authority) |
 | .opencode/skills/system-deep-loop/leaf-manifest.json | traceability | 3 | none | complete (clean; matches registry) |
 | .opencode/skills/system-deep-loop/ROUTER.md | maintainability | 3 | none | complete (clean; two lanes) |
-| .opencode/skills/cli-external-orchestration/SKILL.md | maintainability | 3 | 0 P0, 0 P1, 1 P2 | complete (F008) |
-| .opencode/skills/cli-external-orchestration/leaf-manifest.json | traceability | 3 | none | complete (clean; 7 modes) |
+| .opencode/skills/system-cli-orchestration/SKILL.md | maintainability | 3 | 0 P0, 0 P1, 1 P2 | complete (F008) |
+| .opencode/skills/system-cli-orchestration/leaf-manifest.json | traceability | 3 | none | complete (clean; 7 modes) |
 | .opencode/commands/deep/assets/deep-review-auto.yaml | correctness, security, traceability | 4 | 0 P0, 0 P1, 1 P2 | complete (F009 evidence) |
 | .opencode/commands/deep/assets/deep-research-auto.yaml | correctness, security, traceability | 4 | 0 P0, 0 P1, 1 P2 | complete (F009 evidence) |
 | .opencode/commands/deep/assets/deep-review-confirm.yaml | correctness, security, traceability | 4 | none | complete (clean) |

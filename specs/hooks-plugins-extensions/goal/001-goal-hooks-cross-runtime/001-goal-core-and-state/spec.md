@@ -50,7 +50,7 @@ _memory:
 | **Status** | Complete |
 | **Created** | 2026-07-28 |
 | **Branch** | `skilled/v4.0.0.0` (direct, per operator choice) |
-| **Authority** | `cli-external-orchestration`; new concern `.opencode/hooks/goal/` |
+| **Authority** | `system-cli-orchestration`; new concern `.opencode/hooks/goal/` |
 | **Parent Spec** | ../spec.md |
 | **Predecessor** | None (first phase) |
 | **Successor** | `002-capability-probes` |

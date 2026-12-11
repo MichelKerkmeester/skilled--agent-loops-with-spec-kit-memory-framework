@@ -82,51 +82,51 @@
   {
     "task": "T020",
     "files": [
-      ".skilled/skills/cli-external-orchestration/cli-pi/SKILL.md"
+      ".skilled/skills/system-cli-orchestration/cli-pi/SKILL.md"
     ],
     "kind": "edit",
-    "instruction": "In .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md, replace the exact text <<<OLD\nSet `PI_BLACKHOLE_PASSIVE=true` in the child's environment, which the package documents as switching off its background workers and its auto-compaction.OLD>>> with <<<NEW\nSet `PI_BLACKHOLE_PASSIVE=true` in the child's environment, which the package documents as switching off its background workers and its auto-compaction. The deep-loop fan-out's cli-pi environment filter passes this one variable through, so a value exported in the shell that runs the fan-out reaches every Pi child, and any variable outside the filter's list is still stripped.NEW>>>",
-    "check": "grep -cF 'cli-pi environment filter passes this one variable through' .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md",
+    "instruction": "In .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md, replace the exact text <<<OLD\nSet `PI_BLACKHOLE_PASSIVE=true` in the child's environment, which the package documents as switching off its background workers and its auto-compaction.OLD>>> with <<<NEW\nSet `PI_BLACKHOLE_PASSIVE=true` in the child's environment, which the package documents as switching off its background workers and its auto-compaction. The deep-loop fan-out's cli-pi environment filter passes this one variable through, so a value exported in the shell that runs the fan-out reaches every Pi child, and any variable outside the filter's list is still stripped.NEW>>>",
+    "check": "grep -cF 'cli-pi environment filter passes this one variable through' .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md",
     "expect": "1"
   },
   {
     "task": "T021",
     "files": [
-      ".skilled/skills/cli-external-orchestration/cli-pi/SKILL.md"
+      ".skilled/skills/system-cli-orchestration/cli-pi/SKILL.md"
     ],
     "kind": "edit",
-    "instruction": "In .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md, replace the exact text <<<OLD\nversion: 1.5.13.0\nOLD>>> with <<<NEW\nversion: 1.5.14.0\nNEW>>>",
-    "check": "grep -c '^version: 1.5.14.0$' .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md",
+    "instruction": "In .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md, replace the exact text <<<OLD\nversion: 1.5.13.0\nOLD>>> with <<<NEW\nversion: 1.5.14.0\nNEW>>>",
+    "check": "grep -c '^version: 1.5.14.0$' .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md",
     "expect": "1"
   },
   {
     "task": "T022",
     "files": [
-      ".skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md"
+      ".skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md"
     ],
     "kind": "edit",
-    "instruction": "In .skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md, replace the exact text <<<OLD\nSYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 pi -p \"<prompt>\" \\\nOLD>>> with <<<NEW\nSYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 PI_BLACKHOLE_PASSIVE=true pi -p \"<prompt>\" \\\nNEW>>>",
-    "check": "grep -cF 'AI_SESSION_CHILD=1 PI_BLACKHOLE_PASSIVE=true pi -p' .skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md",
+    "instruction": "In .skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md, replace the exact text <<<OLD\nSYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 pi -p \"<prompt>\" \\\nOLD>>> with <<<NEW\nSYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 PI_BLACKHOLE_PASSIVE=true pi -p \"<prompt>\" \\\nNEW>>>",
+    "check": "grep -cF 'AI_SESSION_CHILD=1 PI_BLACKHOLE_PASSIVE=true pi -p' .skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
     "expect": "1"
   },
   {
     "task": "T023",
     "files": [
-      ".skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md"
+      ".skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md"
     ],
     "kind": "edit",
-    "instruction": "In .skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md, replace the exact text <<<OLD\n- **`--model` carries its provider, and the enforcement guard rejects any dispatch where it does not.**OLD>>> with <<<NEW\n- `PI_BLACKHOLE_PASSIVE=true` switches the operator's global pi-blackhole package to passive, so it does not compact the child mid-run and send it back to reading. The deep-loop fan-out passes this variable through to its Pi children.\n- **`--model` carries its provider, and the enforcement guard rejects any dispatch where it does not.**NEW>>>",
-    "check": "grep -cF \"switches the operator's global pi-blackhole package to passive\" .skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md",
+    "instruction": "In .skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md, replace the exact text <<<OLD\n- **`--model` carries its provider, and the enforcement guard rejects any dispatch where it does not.**OLD>>> with <<<NEW\n- `PI_BLACKHOLE_PASSIVE=true` switches the operator's global pi-blackhole package to passive, so it does not compact the child mid-run and send it back to reading. The deep-loop fan-out passes this variable through to its Pi children.\n- **`--model` carries its provider, and the enforcement guard rejects any dispatch where it does not.**NEW>>>",
+    "check": "grep -cF \"switches the operator's global pi-blackhole package to passive\" .skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
     "expect": "1"
   },
   {
     "task": "T024",
     "files": [
-      ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.14.0.md"
+      ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.14.0.md"
     ],
     "kind": "create",
-    "instruction": "Create .skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.14.0.md with exactly the content of specs/sk-code/011-sk-code-poinytail-based-refinement/010-round-three-remediation/006-deep-loop-follow-ups/scratch/units/T024.cli-pi-v1.5.14.0.md",
-    "check": "cmp specs/sk-code/011-sk-code-poinytail-based-refinement/010-round-three-remediation/006-deep-loop-follow-ups/scratch/units/T024.cli-pi-v1.5.14.0.md .skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.14.0.md && echo identical",
+    "instruction": "Create .skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.14.0.md with exactly the content of specs/sk-code/011-sk-code-poinytail-based-refinement/010-round-three-remediation/006-deep-loop-follow-ups/scratch/units/T024.cli-pi-v1.5.14.0.md",
+    "check": "cmp specs/sk-code/011-sk-code-poinytail-based-refinement/010-round-three-remediation/006-deep-loop-follow-ups/scratch/units/T024.cli-pi-v1.5.14.0.md .skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.14.0.md && echo identical",
     "expect": "identical"
   },
   {

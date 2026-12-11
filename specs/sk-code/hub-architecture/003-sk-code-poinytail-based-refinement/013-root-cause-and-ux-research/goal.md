@@ -63,7 +63,6 @@ phase and binds as if written here.
 |-------|---------------|
 | 001-compiled-route-manifest-suite | `001-compiled-route-manifest-suite/goal.md` |
 | 002-admission-corpus-pin | `002-admission-corpus-pin/goal.md` |
-| 003-stale-jev-canary | `003-stale-jev-canary/goal.md` |
 | 004-pi-ambiguous-denial | `004-pi-ambiguous-denial/goal.md` |
 | 005-readme-node-floor | `005-readme-node-floor/goal.md` |
 | 006-hook-late-write-test | `006-hook-late-write-test/goal.md` |

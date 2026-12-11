@@ -1,0 +1,24 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/dispatch-surface-maintenance/002-cli-runtime-readme-refresh",
+  "description": "Every runtime packet under `.skilled/skills/system-cli-orchestration/` ships a `README.md`, and they",
+  "keywords": [
+    "every",
+    "runtime",
+    "packet",
+    "skilled",
+    "skills",
+    "system-cli-orchestration",
+    "ships",
+    "readme"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.021Z",
+  "specId": "002",
+  "folderSlug": "cli-runtime-readme-refresh",
+  "parentChain": [
+    "system-cli-orchestration",
+    "dispatch-surface-maintenance"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

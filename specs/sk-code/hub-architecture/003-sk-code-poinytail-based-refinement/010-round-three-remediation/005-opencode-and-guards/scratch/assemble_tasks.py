@@ -28,7 +28,6 @@ MD = " ".join([
     OC + "/manual-testing-playbook/language-standards/shell-standards.md",
     OC + "/manual-testing-playbook/language-standards/typescript-standards.md",
 ])
-HUBS = "cli-classifier cli-external-orchestration mcp-tooling sk-design sk-doc system-deep-loop sk-code"
 VALIDATE_LOOP = "for f in %s; do echo \"$f $(python3 -I .skilled/skills/sk-doc/scripts/validate_document.py \"$f\" | grep 'Total issues')\"; done" % MD
 HVR_LOOP = "for f in %s; do echo \"$f $(python3 -I .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py \"$f\" | grep 'hard blockers')\"; done" % MD
 DOCTOR_LOOP = "for h in %s; do echo \"$h $(node %s .skilled/skills/$h 2>&1 | grep -E '^(OK|FAIL): parent-skill-check')\"; done" % (HUBS, DOCTOR)

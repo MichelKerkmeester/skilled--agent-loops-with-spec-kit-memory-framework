@@ -61,7 +61,7 @@ The six stale references 002 left as found are fixed. The DAC-002 scorer command
 | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/tests/validate-playbook-package.test.cjs` | Modified | Root-file case |
 | `.skilled/skills/sk-doc/` SKILL.md, ROUTER.md, description.json, hub-router.json, mode-registry.json, `changelog/v2.3.9.0.md` | Modified, Created | sk-doc 2.3.9.0 |
 | `.hermes/skills/sk-doc/SKILL.md` and both sk-doc activation `manifest.json` copies | Regenerated | Mirror and compiled route in sync with the bump |
-| 13 root `manual-testing-playbook.md` files | Modified | RR-2.01 to RR-2.13 |
+| 12 root `manual-testing-playbook.md` files | Modified | RR-2.02 to RR-2.13 |
 | `cli-codex/references/codex-tools.md`, 14 sk-vision catalog files, 2 cli-cursor scenarios, the DAC-002 scenario, sk-design-diagram `references/import-export/export.md`, the doctor update test environment scenario | Modified | SR-1 to SR-6 |
 <!-- /ANCHOR:what-built -->
 
@@ -81,11 +81,10 @@ A five-iteration `/deep:review :auto` then ran over the phase commits with cli-p
 | ID | Outcome | Proof or reason |
 |----|---------|-----------------|
 | RR-1 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/tests/validate-playbook-package.test.cjs` exits 0; with the validator line reverted to HEAD it exits 1 on the new `backtick-root-file` assertion |
-| RR-2.01 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package cli-classifier` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (root was 1): the served manifest path under `.skilled/bin/lib/compiled-routing/` |
-| RR-2.02 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package cli-external-orchestration` exits 0 and prints 0 (root was 3): full advisor runtime paths |
-| RR-2.03 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package cli-external-orchestration/cli-codex` exits 0 and prints 0 (root was 1): link text now equals its working href |
-| RR-2.04 | Closed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package cli-external-orchestration/cli-cursor` exits 0 and prints 1 root line (was 3) plus 002's scenario RM-1; the two hook paths now use `../../../` from the root. The line left is RM-1 below, kept because rewriting a path the scenario checks for absence is churn prevent-overengineering rules out |
-| RR-2.05 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package cli-external-orchestration/cli-opencode` exits 0 and prints 0 (root was 3): CO-013 now describes the unflagged default-agent route its scenario tests, CO-033 names the attached `SKILL.md` by its repo path, CO-037 uses `../../../sk-design/...` |
+| RR-2.02 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package system-cli-orchestration` exits 0 and prints 0 (root was 3): full advisor runtime paths |
+| RR-2.03 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package system-cli-orchestration/cli-codex` exits 0 and prints 0 (root was 1): link text now equals its working href |
+| RR-2.04 | Closed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package system-cli-orchestration/cli-cursor` exits 0 and prints 1 root line (was 3) plus 002's scenario RM-1; the two hook paths now use `../../../` from the root. The line left is RM-1 below, kept because rewriting a path the scenario checks for absence is churn prevent-overengineering rules out |
+| RR-2.05 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package system-cli-orchestration/cli-opencode` exits 0 and prints 0 (root was 3): CO-013 now describes the unflagged default-agent route its scenario tests, CO-033 names the attached `SKILL.md` by its repo path, CO-037 uses `../../../sk-design/...` |
 | RR-2.06 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package mcp-code-mode` exits 0 and prints 0 (root was 1): the "(if present)" row for a test that never existed in git history is removed |
 | RR-2.07 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package mcp-tooling/mcp-click-up` exits 0 and prints 0 (root was 44): 7 cupt test modules named as files of the upstream cupt repository, 38 catalog rows given their `../feature-catalog/` prefix |
 | RR-2.08 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package mcp-tooling/mcp-obsidian` exits 0 and prints 0 (root was 4): link text matches the href, as the root's other catalog links do |
@@ -94,9 +93,9 @@ A five-iteration `/deep:review :auto` then ran over the phase commits with cli-p
 | RR-2.11 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package sk-design/sk-design-diagram` exits 0 and prints 0 (root was 1): full sk-doc path |
 | RR-2.12 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package sk-doc` exits 0 and prints 0 (root was 2): mode packet prefixes `sk-create-with-human-voice/` and `sk-create-agent/` |
 | RR-2.13 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package system-skill-advisor` exits 0 and prints 0 (root was 3): `advisor-rebuild.vitest.ts` under the advisor runtime, the deleted parity test replaced by `hooks/runtime-parity.vitest.ts`, the deleted memory-engine schema test removed |
-| SR-1 | Fixed | `grep -c 'codex/settings.json' .skilled/skills/cli-external-orchestration/cli-codex/references/codex-tools.md` prints 0 (was 4 lines); the example is now a `[mcp_servers.my-server]` table in `.codex/config.toml`, matching the scenario CX-025 and SKILL.md's `~/.codex/config.toml` |
+| SR-1 | Fixed | `grep -c 'codex/settings.json' .skilled/skills/system-cli-orchestration/cli-codex/references/codex-tools.md` prints 0 (was 4 lines); the example is now a `[mcp_servers.my-server]` table in `.codex/config.toml`, matching the scenario CX-025 and SKILL.md's `~/.codex/config.toml` |
 | SR-2 | Fixed | `grep -rlE '^.{3}pi/sk-vision' .skilled/skills/sk-vision/feature-catalog \| wc -l` prints 0 (was 14 files); rows now read `hooks/pi/sk-vision.ts`, the skill-relative form the other rows use |
-| SR-3 | Fixed | `grep -rE "Phase [0-9]{3}'s" .skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook \| wc -l` prints 0 (was 3 lines: the named "Phase 011's" and the same label class in two siblings) |
+| SR-3 | Fixed | `grep -rE "Phase [0-9]{3}'s" .skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook \| wc -l` prints 0 (was 3 lines: the named "Phase 011's" and the same label class in two siblings) |
 | SR-4 | Fixed | `cd .skilled/skills/system-skill-advisor/runtime && node_modules/.bin/vitest run tests/scorer/native-scorer.vitest.ts -t "council deliberation"` exits 0 with 1 passed, 21 skipped; the old command's binary is absent under `system-spec-kit/runtime`, and its filter selects 0 of 22 tests from the advisor runtime |
 | SR-5 | Fixed | `grep -c 'assets/index.html' .skilled/skills/sk-design/sk-design-diagram/references/import-export/export.md` prints 0 (was 1); the gallery came from the upstream source the skill was built from and never shipped, so the edge case now names a multi-diagram file |
 | SR-6 | Fixed | `ls .skilled/commands/doctor/assets/doctor-update-*.yaml \| wc -l` prints 6, and the DOC-379 test environment scenario now says six |
@@ -105,7 +104,7 @@ A five-iteration `/deep:review :auto` then ran over the phase commits with cli-p
 
 | ID | Path and citing line | Why it stays |
 |----|----------------------|--------------|
-| RM-1 | `.cursor/worktrees.json` at `.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:361` | The CU worktree scenario checks whether that file is present, and the repo ships none on purpose. It is the same path as 002's scenario RM-1 and stays for the same reason |
+| RM-1 | `.cursor/worktrees.json` at `.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:361` | The CU worktree scenario checks whether that file is present, and the repo ships none on purpose. It is the same path as 002's scenario RM-1 and stays for the same reason |
 <!-- /ANCHOR:how-delivered -->
 
 ---

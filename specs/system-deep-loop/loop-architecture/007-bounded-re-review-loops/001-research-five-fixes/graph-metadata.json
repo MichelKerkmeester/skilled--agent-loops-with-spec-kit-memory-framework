@@ -199,7 +199,7 @@
     ],
     "causal_summary": "A goal criterion of the form \"review again after each fix until a round reports 0 P0 and 0 P1\" ran 25 deep-review rounds on one packet without converging, because nothing in the goal skill, the spec kit or the deep-loop system caps such a loop or detects a stall across rounds",
     "created_at": "2026-12-09T07:13:22Z",
-    "last_save_at": "2026-12-09T13:40:41.088Z",
+    "last_save_at": "2026-12-11T15:09:17.403Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,7 +211,7 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:e992a3c4760a458c98496b558ba7a9bc5ae0e167e8611ddcf2d280afd2068c4d",
+    "source_fingerprint": "sha256:1a3c2a57bf7d4a23b8fdfb8d393bbfe2539242fa3d1c4017713a61c8900add1e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "5c1a219f5014efdafb71b3598a8e4bf134650cd7f856ffb43b177b7c7f8644b4",

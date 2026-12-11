@@ -30,7 +30,7 @@ trigger_phrases: []
 ## Workflow and runtime truth
 
 - `.opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` — detached lineage prompt construction and hard timeout maximum.
-- `.opencode/skills/cli-external-orchestration/cli-codex/SKILL.md` — Codex self-invocation restriction.
+- `.opencode/skills/system-cli-orchestration/cli-codex/SKILL.md` — Codex self-invocation restriction.
 - `.opencode/commands/create/assets/create_readme_auto.yaml` — comment misclassified as a route edge.
 - `.opencode/commands/create/assets/create_readme_confirm.yaml` — second comment-derived route-cycle input.
 - `.opencode/commands/doctor/_routes.yaml` — “Read by” comment misclassified as an executable edge.

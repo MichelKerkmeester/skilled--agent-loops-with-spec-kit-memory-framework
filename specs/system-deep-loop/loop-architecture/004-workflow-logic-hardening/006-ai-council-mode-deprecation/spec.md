@@ -85,7 +85,7 @@ $ rg -l --hidden -i 'ai[-_ ]council|aiCouncil|deep-council' -g '!specs/**' -g '!
      451
  139 hub/deep-ai-council
   73 hub/runtime
-  41 skill/cli-external-orchestration
+  41 skill/system-cli-orchestration
   34 skill/system-spec-kit
   22 skill/system-skill-advisor
   18 skill/sk-doc

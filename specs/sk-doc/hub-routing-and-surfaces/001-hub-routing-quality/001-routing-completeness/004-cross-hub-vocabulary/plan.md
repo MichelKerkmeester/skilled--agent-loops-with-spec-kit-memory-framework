@@ -16,7 +16,7 @@ _memory:
     next_safe_action: "None; the phase is closed"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration/hub-router.json"
+      - ".opencode/skills/system-cli-orchestration/hub-router.json"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "2026-09-02-052-004-cross-hub-vocabulary"
@@ -107,7 +107,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `sk-code/graph-metadata.json` | Declares the code hub's stage-one vocabulary | Updated: three bare tokens qualified | Code-hub own prompts unchanged across the corpus run |
 | `sk-doc/graph-metadata.json` | Declares the documentation hub's vocabulary | Updated: phrasings people use rather than internal labels | `parent skill hub` moved from 0.48 to 0.77 |
 | `sk-doc/hub-router.json` | Resolves a reached hub to a mode | Updated: stage-two classes for four dropping phrases | The declared-signal sweep found no signal left dropping |
-| `cli-external-orchestration/hub-router.json` | Resolves executor modes | Updated: rebuilt around the compiled route | Bare executor names return the hub with a compiled route |
+| `system-cli-orchestration/hub-router.json` | Resolves executor modes | Updated: rebuilt around the compiled route | Bare executor names return the hub with a compiled route |
 | `executor-delegation.ts` | Synthesizes executor candidates at run time | Updated: lifts the hub rather than inserting a routeless entry | Accuracy metrics byte-identical to the committed baseline |
 | `holdout-prompts.jsonl`, `scorer-eval-baseline.json` | Gold labels and accuracy baseline | Updated: labels re-captured | Metrics compared against the previous baseline |
 | Five hub canaries | Tripwire on any routing edit | Unchanged in behavior, digests re-pinned | All five exit 0, and a stale digest still fails |

@@ -107,7 +107,7 @@ V/009-deep-loop-executor-kind/research/keyed-lineage-run/lineages/vibe-1/vibe-ou
   59 file_system.bash {command,timeout_seconds}
   3 vibe.todo {action,todos}
   6 file_system.write_file {content,path}
-# V is specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation.
+# V is specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation.
 
 $ grep -o '"builtin:[a-z_.]*"' V/011-vibe-context-and-goal-hooks/scratch/first-turn/session/generations/0000000000000001/runtime-state.json | sort -u
 "builtin:agents_md" "builtin:file_system.bash" "builtin:file_system.edit" "builtin:file_system.read_file"

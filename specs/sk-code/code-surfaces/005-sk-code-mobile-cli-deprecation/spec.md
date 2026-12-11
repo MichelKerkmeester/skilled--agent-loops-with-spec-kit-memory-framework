@@ -89,7 +89,7 @@ removed packet is gone, replaced, or enumerated as intentional residue.
   historical record of how the surface was built.
 - Completed packet bodies that mention the surface (007, 033, 034, 037, 052) — record, not
   live surface.
-- The `specs/cli-external-orchestration/041-pi-remote-*` and `042-*` product track — the
+- The `specs/system-cli-orchestration/041-pi-remote-*` and `042-*` product track — the
   Pi Remote product work never named the skill, so nothing there is a consumer.
 - `specs/sk-code/001-…` through `007-…` and `z_archive/` — untouched.
 - Git history rewriting, commits and pushes. The removal is a working-tree change.

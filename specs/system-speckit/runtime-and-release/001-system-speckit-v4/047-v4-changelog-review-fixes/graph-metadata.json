@@ -188,7 +188,7 @@
     ],
     "causal_summary": "The 046 remediation shipped Complete, and the LUNA 5.6 MAX FAST review of its output (13 findings, verdict: mostly reads like the README author but would not ship unchanged) recorded one high and twelve medium-or-low findings",
     "created_at": "2026-09-21T15:57:35Z",
-    "last_save_at": "2026-11-10T05:48:23.648Z",
+    "last_save_at": "2026-12-11T10:21:22.378Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -197,13 +197,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:afceac15221fa26ef3f4719338a7b37e7d428a9cd6e7f4e0edc7e536dbd0e922",
+    "source_fingerprint": "sha256:058cd99be4ef424d820b6b9a377d0bd5fe359e9059cbab08b43f021a0ddbfc7d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "81fcbffcce8370c0b63de793ebbf2ad3b668777c7774ca5211f5cd19493908cf",
+      "spec.md": "5e41a45dcb106008af6312492d50d823da9b8f193d1630fbc9d1d61955c9a54c",
       "plan.md": "3d0316190bb1f46e419c51aacfd1b8d10c7fa734d3bf67b1b657e8b3378bc09c",
       "tasks.md": "19b7ebd7ce8e7c63a2527b109221b181836ba49654181a3326679ac8e62ae1db",
-      "implementation-summary.md": "fee8a4c56fae26a47454d09b36cb65f91f39f5b67f9745de675a4aec02d5590b"
+      "implementation-summary.md": "190636049ce4c678146b701cd07434ab5d96b65105678178b87cae425348461a"
     },
     "last_active_at": null
   }

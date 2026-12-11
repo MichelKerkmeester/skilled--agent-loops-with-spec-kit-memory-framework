@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A fresh Opus 5.5 review of phase 12 returned REQUESTEDCHANGES with one P1 and nine P2 findings, and the orchestrator confirmed the P1 and eight of the P2s against the files",
     "created_at": "2026-09-28T06:46:58Z",
-    "last_save_at": "2026-11-29T20:03:14.124Z",
+    "last_save_at": "2026-12-11T15:09:18.048Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,10 +220,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:bc41304ea2f2d8d3945cae451ddb6a943103c0fbc0a7ad8c98aec4e7ab7c7b68",
+    "source_fingerprint": "sha256:285b12472027ed8894dbfbad7308f5d350cc76e38f502760c32b01fbdafe7e9c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "6060b0ec47828f974f55a28de699f59affd58b063c26b17800dea56cc88f91ce",
+      "spec.md": "b42afd7cca67fd462b63f16da1bb3640aaa85de73d78ce29c94d4d3b859b6e50",
       "plan.md": "8e5ad3bd6c37648a2f68298b0e6a6c97af77383af8af8270b72832dc133f70ea",
       "tasks.md": "a70048041581494e840d5b9fe70091166997b5890418ea910509f4fae1856cb4",
       "implementation-summary.md": "7cf32ad39d2d74e97f5ff9a5cea8c289f92271014491939441f1952bc9a27c9a"

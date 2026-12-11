@@ -11,7 +11,6 @@ git-preflight-advisory
 git-message-gate
 git-primary-reconcile
 goal-inject
-injection-screen
 install-codex-hooks
 mcp-route-guard
 overlay-guard

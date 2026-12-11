@@ -30,8 +30,8 @@ one of its hook-delivery docs.
 
 | File | Result |
 |------|--------|
-| `.opencode/skills/cli-external-orchestration/hub-router.json` | PASS — no hook/directive refs; defaultResource + routerSignals targets exist |
-| `.opencode/skills/cli-external-orchestration/mode-registry.json` | PASS — all mode packet folders + SKILL.md exist |
+| `.opencode/skills/system-cli-orchestration/hub-router.json` | PASS — no hook/directive refs; defaultResource + routerSignals targets exist |
+| `.opencode/skills/system-cli-orchestration/mode-registry.json` | PASS — all mode packet folders + SKILL.md exist |
 | `.opencode/skills/mcp-tooling/hub-router.json` | PASS |
 | `.opencode/skills/mcp-tooling/mode-registry.json` | PASS |
 | `.opencode/skills/sk-code/hub-router.json` | PASS |

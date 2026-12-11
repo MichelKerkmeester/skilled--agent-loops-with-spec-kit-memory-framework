@@ -14,11 +14,11 @@ Evidence verified: cadence + envelopes recorded, all 6 source hashes match. Chec
 Only my named evidence dir is new; other dirty files need timestamp check to confirm they predate this run (my commands ran 16:08–16:11).
 Pre-existing dirt predates this run (15:27–15:54 vs my 16:08–16:11). Cleaning up the temp workspace, then reporting.
 RESULT: PASS | scenario=457/ux-hooks-directive-lifecycle-dedup | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|
-| 0 | runtime model-visible context read | — | `Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.` visible on first line | real CLI event + model-visible context → native-host-delivered; else SKIP | Yes |
+| 0 | runtime model-visible context read | — | `Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.` visible on first line | real CLI event + model-visible context → native-host-delivered; else SKIP | Yes |
 | 1 | npm run build (both runtimes) | — | not executed | skip per orchestrator (prebuilt) | Yes (deviation listed) |
 | 2 | vitest run directive-lifecycle + boundary + claude-user-prompt-submit-hook + system-skill-advisor-plugin (seed 18018, advisor runtime) | 0 | Test Files 4 passed (4); Tests 129 passed (129) | exit 0 with nonzero test counts | Yes |
 | 3 | vitest run boundary-bridge + adapter-parity + user-prompt-submit-shim (seed 18018, spec-kit runtime) | 0 | Test Files 3 passed (3); Tests 30 passed (30); claude/codex/cursor/devin fail-open cases passed | exit 0 with nonzero test counts | Yes |

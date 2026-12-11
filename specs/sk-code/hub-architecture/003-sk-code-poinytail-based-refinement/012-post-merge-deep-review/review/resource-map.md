@@ -94,6 +94,6 @@ description: "Auto-generated review resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-cli-external-orchestration/fixtures/canary-cases.v1.json | Analyzed | OK | Findings P0=0 P1=0 P2=1; Iterations=1 |
+| .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/fixtures/canary-cases.v1.json | Analyzed | OK | Findings P0=0 P1=0 P2=1; Iterations=1 |
 
 ---

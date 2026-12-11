@@ -8,8 +8,7 @@ Captured 2026-10-28 in worktree `257-single-vocabulary-source`, from the phase c
 
 | Gate | Before (exit) | First after-run (exit) | Final (exit) |
 |------|---------------|------------------------|--------------|
-| psc-cli-classifier | 0 | 0 | 0 |
-| psc-cli-external-orchestration | 0 | 0 | 0 |
+| psc-system-cli-orchestration | 0 | 0 | 0 |
 | psc-mcp-tooling | 0 | 0 | 0 |
 | psc-sk-code | 0 | 0 | 0 |
 | psc-sk-design | 0 | 0 | 0 |
@@ -18,8 +17,7 @@ Captured 2026-10-28 in worktree `257-single-vocabulary-source`, from the phase c
 | route-guard | 0 | 0 | 0 |
 | route-sync-check | 0 | 0 | 0 |
 | verify-router-sync | 0 | 0 | 0 |
-| pkg-cli-classifier | 0 | 0 | 0 |
-| pkg-cli-external-orchestration | 0 | 0 | 0 |
+| pkg-system-cli-orchestration | 0 | 0 | 0 |
 | pkg-cli-orca | 0 | 0 | 0 |
 | pkg-mcp-code-mode | 0 | 0 | 0 |
 | pkg-mcp-tooling | 0 | 0 | 0 |
@@ -170,7 +168,7 @@ One counter note: the ledger records the hub at 816 words, and a recount of the 
 | Hub | Line |
 |-----|------|
 | `sk-doc/SKILL.md` | 142 |
-| `cli-external-orchestration/SKILL.md` | 77 |
+| `system-cli-orchestration/SKILL.md` | 77 |
 | `system-deep-loop/SKILL.md` | 50 |
 | `sk-design/SKILL.md` | 73 |
 

@@ -200,7 +200,7 @@
     ],
     "causal_summary": "The track files its packets under broad sub-tracks named after a bundle of work (`goal-and-directive-hooks`, `hook-injection-pipeline`, `pi-extensions`, `repo-commit-gates`, `session-turn-boundaries`), not after the feature a reader is looking for",
     "created_at": "2026-11-15T06:21:47Z",
-    "last_save_at": "2026-11-19T17:47:06.238Z",
+    "last_save_at": "2026-12-11T10:13:50.352Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,13 +212,13 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:66ea3ce40bb5720bb8cc63ff8f7146e29edec781a2d963ea12cc7433ec4c974a",
+    "source_fingerprint": "sha256:bc0d9fcb125314e3baabd15053fe42a518343810a1f37d9707b51e36c86eec5e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2a7b4e4cd0d42117c6777d31757a98ab3aab7a712ec8c42dd98c64389cfa2aca",
+      "spec.md": "c850cf1c91c83bea9621787b9d7f2db7694576c7f854e9bf227e46459d1f6a75",
       "plan.md": "a34d4adb2ce337f1c1cee6dde582ef5868ea1f429065c30c76ec9f72dfa2a1cc",
       "tasks.md": "e3027dd9a54a45d67f1edb678373afe78af02bd23809e69424d77205d62a2d86",
-      "decision-record.md": "1f194ee2f968946f6f00d10edbf5bb901e89d1c6bd7dd0f331fd08371727ce75",
+      "decision-record.md": "3136e750efe150ac7d2d91466bc1e9d73855465534d0acef566a5ec8792b1f2c",
       "implementation-summary.md": "792741567f1eb719ea1dfcd5f5f2f6a3462193a862073e8064e7b13d42df9c8b"
     },
     "last_active_at": null

@@ -10,13 +10,13 @@
     {
       "id": "P01",
       "prompt": "dispatch a one-shot prompt into OpenCode from a shell that exports OPENCODE_API_KEY and confirm the self-invocation guard lets the dispatch through",
-      "expect": "cli-external-orchestration",
+      "expect": "system-cli-orchestration",
       "expectMode": "cli-opencode",
       "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"dispatch a one-shot prompt into OpenCode from a shell that exports OPENCODE_API_KEY and confirm the self-invocation guard lets the dispatch through\"}' --format json",
       "exit": 0,
       "status": "pass",
       "reason": null,
-      "actual": "cli-external-orchestration",
+      "actual": "system-cli-orchestration",
       "actualMode": "cli-opencode",
       "confidence": 0.95,
       "runnerUp": "sk-code"
@@ -24,13 +24,13 @@
     {
       "id": "P02",
       "prompt": "refuse a nested opencode dispatch from inside an OpenCode session that carries no parallel-session keywords",
-      "expect": "cli-external-orchestration",
+      "expect": "system-cli-orchestration",
       "expectMode": "cli-opencode",
       "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"refuse a nested opencode dispatch from inside an OpenCode session that carries no parallel-session keywords\"}' --format json",
       "exit": 0,
       "status": "pass",
       "reason": null,
-      "actual": "cli-external-orchestration",
+      "actual": "system-cli-orchestration",
       "actualMode": "cli-opencode",
       "confidence": 0.95,
       "runnerUp": "sk-code"
@@ -38,13 +38,13 @@
     {
       "id": "P03",
       "prompt": "run an external Claude Code dispatch into a fresh OpenCode session and check the JSON event stream",
-      "expect": "cli-external-orchestration",
+      "expect": "system-cli-orchestration",
       "expectMode": "cli-opencode",
       "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"run an external Claude Code dispatch into a fresh OpenCode session and check the JSON event stream\"}' --format json",
       "exit": 0,
       "status": "pass",
       "reason": null,
-      "actual": "cli-external-orchestration",
+      "actual": "system-cli-orchestration",
       "actualMode": "cli-opencode",
       "confidence": 0.95,
       "runnerUp": "sk-code"

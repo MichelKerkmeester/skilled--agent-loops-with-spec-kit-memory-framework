@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/003-dsh-mistral-route",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/003-dsh-mistral-route",
+  "parent_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "dsh mistral route",
+      "phase 3 dsh mistral route",
+      "deepseek harness mistral deepseek",
+      "dsh mistral route plan",
+      "dsh mistral route tasks",
+      "dsh mistral route goal",
+      "003-dsh-mistral-route operator decisions",
+      "dsh mistral route implementation summary"
+    ],
+    "key_topics": [
+      "dsh",
+      "mistral",
+      "route",
+      "phase",
+      "deepseek",
+      "harness",
+      "plan",
+      "tasks",
+      "goal",
+      "003-dsh-mistral-route",
+      "operator",
+      "decisions"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json",
+      ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/providers-and-models.md",
+      ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/SKILL.md",
+      ".skilled/skills/sk-prompt/SKILL.md",
+      "scratch/draft-route-mistral-deepseek.patch.yml",
+      "scratch/keyed-runs/raw-stream-reasoning-high.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "hard-rules.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json",
+        "source": "derived"
+      },
+      {
+        "name": "providers-and-models.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/providers-and-models.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "draft-route-mistral-deepseek.patch.yml",
+        "kind": "config",
+        "path": "scratch/draft-route-mistral-deepseek.patch.yml",
+        "source": "derived"
+      },
+      {
+        "name": "raw-stream-reasoning-high.txt",
+        "kind": "file",
+        "path": "scratch/keyed-runs/raw-stream-reasoning-high.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Mistral Vibe",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Promote",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Route",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "dsh has no model option, so its route patch is the model choice, and the `closed-roster` rule allows only the LLM Gateway and OpenCode Go patches",
+    "created_at": "2026-11-14T12:01:23Z",
+    "last_save_at": "2026-12-11T15:09:08.870Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:b33ce6068af46695388959900242ebd6bafa98b08167d3cd8f71a6a6808fb437",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "9f1adc53a2a5e00024fd7578eb591717c079d3b19b0360b23159ff4341ba848a",
+      "plan.md": "8919e826cc33f22a3f325493ecb6be5f1c98f9975a97f166b97a27c7d0d0b2f7",
+      "tasks.md": "74fcd140286a20e00fb32acda9f36523b8afdc6672555d24a238fe6467e10512",
+      "decision-record.md": "ca28afee4416ec4f375f19c5165487c515571a71b8c0cb4f527fb03db412dea9",
+      "implementation-summary.md": "6bf2b0f31e0602e7d3395bbbaa03eb403be62f0699d9bf190256d5ef847121b8"
+    },
+    "last_active_at": null
+  }
+}

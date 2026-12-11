@@ -79,7 +79,7 @@ The packet's twelve-root ship-time fleet conformed to one of two documented clas
 
 ### The two classes
 
-**H — packet hub** (7 roots): `cli-external-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`, `sk-prompt`, `system-deep-loop`. Requires `graph-metadata.json`, `description.json`, `mode-registry.json`, `hub-router.json`, generated `leaf-manifest.json`.
+**H — packet hub** (7 roots): `system-cli-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`, `sk-prompt`, `system-deep-loop`. Requires `graph-metadata.json`, `description.json`, `mode-registry.json`, `hub-router.json`, generated `leaf-manifest.json`.
 
 **S — standalone routed-resource skill** (4 active roots): `mcp-code-mode`, `sk-git`, `system-skill-advisor`, `system-spec-kit`. Requires `graph-metadata.json`, authored `leaf-manifest.config.json`, generated `leaf-manifest.json` and `leaf-aliases.json`. `system-code-graph` was an S root in the ship-time 12-root fleet and was removed afterward; its historical measurements remain below.
 

@@ -31,8 +31,8 @@ drwxr-xr-x@ 10 michelkerkmeester  staff   320 Jul 20 19:45 ..
 [0m✗ [0mRead .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/lib/activate-hub.cjs failed
 [91m[1mError: [0mFile not found: /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/0089-sk-doc-default-routing-cutover/.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/lib/activate-hub.cjs
 [0m
-[0m$ [0mls .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/ && echo "---LIB---" && ls .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/lib/ && echo "---FENCE/FLIP per hub---" && for h in sk-code system-deep-loop mcp-tooling cli-external-orchestration sk-prompt sk-design sk-doc; do echo "=== $h ==="; ls .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/$h/ 2>/dev/null; done
-cli-external-orchestration
+[0m$ [0mls .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/ && echo "---LIB---" && ls .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/lib/ && echo "---FENCE/FLIP per hub---" && for h in sk-code system-deep-loop mcp-tooling system-cli-orchestration sk-prompt sk-design sk-doc; do echo "=== $h ==="; ls .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/$h/ 2>/dev/null; done
+system-cli-orchestration
 mcp-tooling
 sk-code
 sk-design
@@ -43,13 +43,13 @@ system-deep-loop
 ls: .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/lib/: No such file or directory
 [0m
 [0m$ [0mfind .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation -type f | sort && echo "---" && find .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation -name "activate-hub.cjs" && echo "---SPEC TREE lib---" && ls .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/cli-external-orchestration/activation-record.json
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/cli-external-orchestration/fence-state.json
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/cli-external-orchestration/manifest.candidate.json
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/cli-external-orchestration/manifest.json
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/cli-external-orchestration/manifest.prior.json
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/cli-external-orchestration/manifest.serving-prior.json
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/cli-external-orchestration/serving-flip-record.json
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/system-cli-orchestration/activation-record.json
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/system-cli-orchestration/fence-state.json
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/system-cli-orchestration/manifest.candidate.json
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/system-cli-orchestration/manifest.json
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/system-cli-orchestration/manifest.prior.json
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/system-cli-orchestration/manifest.serving-prior.json
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/system-cli-orchestration/serving-flip-record.json
 .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/mcp-tooling/activation-record.json
 .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/mcp-tooling/fence-state.json
 .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/mcp-tooling/manifest.candidate.json
@@ -97,19 +97,19 @@ ls: .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-pro
 .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/implementation-summary.md
 .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/lib/activate-hub.cjs
 .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/plan.md
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/cli-external-orchestration/raw/luna-1-1.txt
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/cli-external-orchestration/raw/luna-1-2.txt
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/cli-external-orchestration/raw/luna-2-1.txt
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/cli-external-orchestration/raw/luna-2-2.txt
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/cli-external-orchestration/raw/minimax-1-1.txt
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/cli-external-orchestration/raw/minimax-1-2.txt
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/cli-external-orchestration/raw/minimax-2-1.txt
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/cli-external-orchestration/raw/minimax-2-2.txt
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/cli-external-orchestration/raw/sol-1-1.txt
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/cli-external-orchestration/raw/sol-1-2.txt
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/cli-external-orchestration/raw/sol-2-1.txt
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/cli-external-orchestration/raw/sol-2-2.txt
-.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/cli-external-orchestration/verdict.json
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/system-cli-orchestration/raw/luna-1-1.txt
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/system-cli-orchestration/raw/luna-1-2.txt
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/system-cli-orchestration/raw/luna-2-1.txt
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/system-cli-orchestration/raw/luna-2-2.txt
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/system-cli-orchestration/raw/minimax-1-1.txt
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/system-cli-orchestration/raw/minimax-1-2.txt
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/system-cli-orchestration/raw/minimax-2-1.txt
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/system-cli-orchestration/raw/minimax-2-2.txt
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/system-cli-orchestration/raw/sol-1-1.txt
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/system-cli-orchestration/raw/sol-1-2.txt
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/system-cli-orchestration/raw/sol-2-1.txt
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/system-cli-orchestration/raw/sol-2-2.txt
+.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/system-cli-orchestration/verdict.json
 .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/mcp-tooling/raw/luna-1-1.txt
 .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/mcp-tooling/raw/luna-1-2.txt
 .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/real-model/mcp-tooling/raw/luna-2-1.txt
@@ -221,7 +221,7 @@ spec.md
 [0m→ [0mRead .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/sk-code/manifest.json
 [0m✱ [0mGrep "SPECKIT_COMPILED_ROUTING"[90m in .opencode/skills/system-spec-kit/mcp-server/ENV-REFERENCE.md · 0 matches[0m
 [0m
-[0m$ [0mfor h in sk-code system-deep-loop mcp-tooling cli-external-orchestration sk-prompt sk-design sk-doc; do echo "=== $h ==="; dir=".opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/$h"; echo "[manifest.json]"; cat "$dir/manifest.json" 2>/dev/null; echo; echo "[manifest.serving-prior.json]"; cat "$dir/manifest.serving-prior.json" 2>/dev/null; echo; echo "[manifest.prior.json]"; cat "$dir/manifest.prior.json" 2>/dev/null; echo; echo "[fence-state.json]"; cat "$dir/fence-state.json" 2>/dev/null; echo; echo "[manifest.candidate.json]"; cat "$dir/manifest.candidate.json" 2>/dev/null; echo; done
+[0m$ [0mfor h in sk-code system-deep-loop mcp-tooling system-cli-orchestration sk-prompt sk-design sk-doc; do echo "=== $h ==="; dir=".opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/$h"; echo "[manifest.json]"; cat "$dir/manifest.json" 2>/dev/null; echo; echo "[manifest.serving-prior.json]"; cat "$dir/manifest.serving-prior.json" 2>/dev/null; echo; echo "[manifest.prior.json]"; cat "$dir/manifest.prior.json" 2>/dev/null; echo; echo "[fence-state.json]"; cat "$dir/fence-state.json" 2>/dev/null; echo; echo "[manifest.candidate.json]"; cat "$dir/manifest.candidate.json" 2>/dev/null; echo; done
 === sk-code ===
 [manifest.json]
 {"schemaVersion":"V1","selectedPolicy":{"effectivePolicyHash":"1a42e542b2e3d2c544b456b7026de69af8f79b57c92b22945e92aef5aa3dd29c","generation":2},"servingAuthority":"compiled","shadowOnly":false}
@@ -270,7 +270,7 @@ spec.md
 [manifest.candidate.json]
 {"schemaVersion":"V1","selectedPolicy":{"effectivePolicyHash":"afe102ea655e81025a471e6b33479b3d84fa2bb990a533da21467294e38a9ff0","generation":4},"servingAuthority":"legacy","shadowOnly":true}
 
-=== cli-external-orchestration ===
+=== system-cli-orchestration ===
 [manifest.json]
 {"schemaVersion":"V1","selectedPolicy":{"effectivePolicyHash":"8421624a5e7550ff0471728ea9ec6c116c083a21a3880169e5a1b57fa1b5cd7f","generation":5},"servingAuthority":"compiled","shadowOnly":false}
 
@@ -346,7 +346,7 @@ exit=0
 
 === All SPECKIT_COMPILED_ROUTING reads in repo (where flag is observed) ===
 .opencode/bin/compiled-route.cjs:// the hub is compiled-serving and n=1; otherwise a legacy
-.opencode/skills/cli-external-orchestration/SKILL.md:> **Compiled routing (opt-in, flag-gated, additive).** When `n=1`, resolve the mode via the compiled router contract first:
+.opencode/skills/system-cli-orchestration/SKILL.md:> **Compiled routing (opt-in, flag-gated, additive).** When `n=1`, resolve the mode via the compiled router contract first:
 .opencode/skills/mcp-tooling/SKILL.md:> **Compiled routing (opt-in, flag-gated, additive).** When `n=1`, resolve the mode via the compiled router contract first:
 .opencode/skills/sk-code/SKILL.md:> **Compiled routing (opt-in, flag-gated, additive).** When `n=1`, resolve the mode via the compiled router contract first:
 .opencode/skills/sk-design/SKILL.md:> **Compiled routing (opt-in, flag-gated, additive).** When `n=1`, resolve the mode via the compiled router contract first:

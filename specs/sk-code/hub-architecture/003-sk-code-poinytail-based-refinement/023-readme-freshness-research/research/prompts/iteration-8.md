@@ -641,11 +641,11 @@ Questions: 3/5 answered | Last focus: none yet
 Last 2 ratios: 0.69 -> 0.77 | Stuck count: 0
 Resource map: resource-map.md not present; skipping coverage gate.
 Lineage context refresh: 7 iterations recorded; read specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/023-readme-freshness-research/research/deep-research-dashboard.md, specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/023-readme-freshness-research/research/findings-registry.json and the prior iteration files under specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/023-readme-freshness-research/research/iterations/ before choosing what to check, and do not repeat a finding already recorded.
-Next focus: Q4 part 3: hub READMEs for sk-doc, sk-code, system-deep-loop and cli-external-orchestration/cli-pi (plus cli-devin if in the inventory), against v4.0.0.4 and the repository.
+Next focus: Q4 part 3: hub READMEs for sk-doc, sk-code, system-deep-loop and system-cli-orchestration/cli-pi (plus cli-devin if in the inventory), against v4.0.0.4 and the repository.
 
 Research Topic: Is the root README.md still accurate after every change described in .skilled/changelog/skilled/v4.0.0.4.md (per-doc version model, install steps and Node 24, unknown-option refusal, playbook and catalog path checks, advisor CI agreement, retired deep-loop modes, hooks, routing, code review output and the rest of the note), and are the related READMEs accurate: every README the root README links to or that documents the same setup or features (for example .skilled/README.md, install guides, and the hub READMEs for sk-doc, sk-code, sk-git, system-spec-kit, system-skill-advisor and cli-pi, plus any README the v4.0.0.4 changes touch). For each finding give README path:line, the claim, repository evidence (path:line or a command and its output), a class (STALE, MISSING, WRONG or OK-VERIFIED) and a severity, and propose the smallest correct wording fix with no restructure.
 Iteration: 8 of 10
-Focus Area: Q4 part 3: hub READMEs for sk-doc, sk-code, system-deep-loop and cli-external-orchestration/cli-pi (plus cli-devin if in the inventory), against v4.0.0.4 and the repository.
+Focus Area: Q4 part 3: hub READMEs for sk-doc, sk-code, system-deep-loop and system-cli-orchestration/cli-pi (plus cli-devin if in the inventory), against v4.0.0.4 and the repository.
 Remaining Key Questions: - Q4: Which statements in the related READMEs are stale, missing or wrong against v4.0.0.4 and the repository?
 - Q5: Which v4.0.0.4 user-facing changes do the READMEs leave out where a reader would need them, and which README statements were checked and found accurate?
 Carried-Forward Open Questions:

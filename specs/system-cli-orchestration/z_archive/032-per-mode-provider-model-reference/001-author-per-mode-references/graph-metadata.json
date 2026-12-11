@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/032-per-mode-provider-model-reference/001-author-per-mode-references",
+  "spec_folder": "system-cli-orchestration/z_archive/032-per-mode-provider-model-reference/001-author-per-mode-references",
+  "parent_id": "system-cli-orchestration/z_archive/032-per-mode-provider-model-reference",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli providers and models reference",
+      "per-mode provider model catalog",
+      "cli dispatch model reference file",
+      "providers-and-models.md authoring",
+      "cli mode model roster reference",
+      "author per-mode provider model references plan",
+      "providers-and-models.md authoring plan",
+      "cli reference catalog plan",
+      "per-mode model catalog approach",
+      "author per-mode provider model references tasks",
+      "providers-and-models.md task list",
+      "cli catalog authoring tasks"
+    ],
+    "key_topics": [
+      "cli",
+      "providers",
+      "models",
+      "reference",
+      "per-mode",
+      "provider",
+      "model",
+      "catalog",
+      "dispatch",
+      "file",
+      "providers-and-models",
+      "authoring"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Each",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Give",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Documentation",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Quick Invocation",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Thinking Lever",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 2: Implementation",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 3: Verification",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Each cli mode scatters its provider/model/invocation facts across its `SKILL.md` roster, its `references/cli-reference.md` model section, and model pins in `integration-patterns.md` / `assets/prompt-templates.md`",
+    "created_at": "2026-07-29T08:35:28Z",
+    "last_save_at": "2026-12-11T15:09:13.759Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:4452ac8be3b8e73068c2a2abf3c079470fecc9449c93c33f743907a2d03efe06",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c81d18aaa9dac392eb7729682424edc70dbc7f159693a8dd6564d3ca2195fb2b",
+      "plan.md": "1f46b73125a209f042e046c7a3ec1bba65861502023ce6e9c805c2ad598023aa",
+      "tasks.md": "f3cbbe9ba2e425e6a77c4777bb842c4a479b9b76bb92cb201a4a2cb8dba820d1",
+      "implementation-summary.md": "a847d4785bc4ba44733dd50e7d45f31b0a103cc886a3716635e35705ae6ec6dd"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

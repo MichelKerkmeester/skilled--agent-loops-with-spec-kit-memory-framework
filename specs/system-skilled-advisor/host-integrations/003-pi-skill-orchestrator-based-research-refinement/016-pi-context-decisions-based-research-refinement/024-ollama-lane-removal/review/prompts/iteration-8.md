@@ -152,7 +152,6 @@ specs/system-skill-advisor/host-integrations/003-pi-skill-orchestrator-based-res
 .skilled/manual-testing-playbook/doctor-commands/doctor-update-apply.md
 .skilled/scripts/git-hooks/pre-commit
 .skilled/scripts/orphan-mcp-sweeper.sh
-.skilled/skills/cli-classifier/benchmark/pi-transport/replay-helpers.mjs
 .skilled/skills/mcp-code-mode/INSTALL-GUIDE.md
 .skilled/skills/mcp-code-mode/scripts/install.sh
 .skilled/skills/sk-code/sk-code-skilled/references/typescript/quick-reference/template-naming-and-types.md

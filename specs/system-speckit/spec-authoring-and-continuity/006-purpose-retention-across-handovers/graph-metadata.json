@@ -71,10 +71,10 @@
       "006-purpose-carry-follow-ups/scratch/phase-parents-without-purpose-text.txt",
       "runtime/hooks/claude/compact-inject.ts",
       "007-purpose-reader-coverage/spec.md",
-      ".opencode/plugins/session-history-lookup.js",
       "runtime/lib/spec/packet-purpose.ts",
       "006-purpose-carry-follow-ups/plan.md",
-      "013-purpose-docs-and-backfill/scratch/sentences.md"
+      "013-purpose-docs-and-backfill/scratch/sentences.md",
+      "001-parent-purpose-scaffold/goal.md"
     ],
     "entities": [
       {
@@ -162,12 +162,6 @@
         "source": "derived"
       },
       {
-        "name": "session-history-lookup.js",
-        "kind": "code",
-        "path": ".opencode/plugins/session-history-lookup.js",
-        "source": "derived"
-      },
-      {
         "name": "packet-purpose.ts",
         "kind": "code",
         "path": "runtime/lib/spec/packet-purpose.ts",
@@ -220,11 +214,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The operator reported on 2026-11-13 that the core reason, problem, purpose or user need behind a piece of work gets lost after several in-session handovers (relaunch hops) or context compactions",
     "created_at": "2026-11-13T20:59:19Z",
-    "last_save_at": "2026-11-14T22:31:13.062Z",
+    "last_save_at": "2026-12-11T15:11:23.965Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [

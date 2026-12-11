@@ -61,12 +61,12 @@ Each item from the router-move alignment check was probed live before anything c
 - **system-deep-loop D-10.** All six deep-loop probes deferred before and route to their mode after.
 - **sk-prompt F-2.** "raw passthrough" selected RAW and still loaded DEPTH. Now the `$raw` token loads nothing wherever it sits, and the prose phrase no longer selects RAW.
 - **sk-prompt D-03, design-generation half.** The probe went to sk-design before and reaches sk-prompt after, at 0.544444 against 0.461893.
-- **cli-orca A-05.** "full ownership handoff" reached only cli-external-orchestration before and reaches cli-orca at 0.768801 after.
+- **cli-orca A-05.** "full ownership handoff" reached only system-cli-orchestration before and reaches cli-orca at 0.768801 after.
 - **sk-git D-1.** "gitlens start review" went to sk-code before and reaches sk-git after, at 0.783751 against 0.727216.
 - **system-spec-kit D-04 and D-05, in part.** The Hermes copy probe and the temp-path sweep probe reach system-spec-kit after, and so does a request that names `check-card-sync`.
 - **sk-design probe gap.** The eleven probes that could not run now run with skill ids, and all eleven pass at stage one.
 
-**Refuted** (ADR-001): cli-classifier D-05, mcp-tooling D-09 as a routing change, the sk-git router-reach allowlist entry, the YAML half of sk-prompt D-03, and the `memory:save` result for cli-classifier P14 and sk-doc P18.
+**Refuted** (ADR-001): mcp-tooling D-09 as a routing change, the sk-git router-reach allowlist entry, the YAML half of sk-prompt D-03, and the `memory:save` result for sk-doc P18.
 
 **Left** with the cause named: mcp-tooling N-03, mcp-code-mode D-06 and system-skill-advisor P05 abstain under the advisor's read-only explainer floor (ADR-001). system-skill-advisor P01 to P04 and system-spec-kit P05 and P09 have no signal that passes its out-of-domain control (ADR-003). Widening the intent-signal check past hub roots was not cheap, at 118 phrases (ADR-003).
 

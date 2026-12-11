@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle",
+  "parent_id": "system-cli-orchestration",
+  "children_ids": [
+    "system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation",
+    "system-cli-orchestration/runtime-lifecycle/003-cli-hermes-deprecation",
+    "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [],
+    "key_topics": [
+      "system-cli-orchestration/runtime-lifecycle"
+    ],
+    "causal_summary": "Container folder for system-cli-orchestration/runtime-lifecycle."
+  }
+}

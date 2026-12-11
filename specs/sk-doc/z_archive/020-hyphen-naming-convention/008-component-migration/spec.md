@@ -95,7 +95,7 @@ Summary of aggregate file scope. Per-component detail lives in each child plan.
 | 2 | `002-sk-design/` | Rename the sk-design subtree (largest component) as dependency-closed sub-closures; ends in a gate rollup. | Planned |
 | 3 | `003-sk-doc/` | Rename the sk-doc hub subtree, with the shared backbone preceding the nested `create-*` packets at depth 4; ends in a gate rollup. | Planned |
 | 4 | `004-sk-prompt/` | Rename the sk-prompt subtree (prompt-improve + prompt-models) as a dependency-closed closure; ends in a gate rollup. | Planned |
-| 5 | `005-cli-external-orchestration/` | Rename the cli-external-orchestration hub and per-CLI subtrees as closures; ends in a gate rollup. | Planned |
+| 5 | `005-system-cli-orchestration/` | Rename the system-cli-orchestration hub and per-CLI subtrees as closures; ends in a gate rollup. | Planned |
 | 6 | `006-mcp-tooling/` | Rename the mcp-tooling subtrees, each `mcp_server` dir/manifest closure included; ends in a gate rollup. | Planned |
 | 7 | `007-system-deep-loop/` | Rename the system-deep-loop subtree, including the nested deep-improvement mode dirs; ends in a gate rollup. | Planned |
 | 8 | `008-system-spec-kit/` | Rename the system-spec-kit subtree (scripts, references, templates, mcp_server) as closures; ends in a gate rollup. | Planned |

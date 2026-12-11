@@ -22,7 +22,7 @@ Coverage Age: 4
 Last 2 ratios: 1.00 -> 1.00
 Stuck count: 0
 Provisional Verdict: PASS hasAdvisories=true
-Focus: (1) re-read each of the five P2 findings at its file:line and confirm, downgrade or mark it a false positive; (2) run spec_code over phases 1 to 5 (dead-file removal, codex check merge, literal renames, README fold, close-out fixes) against their spec.md requirements, and checklist_evidence over every child tasks.md and acceptance-criteria.md; (3) read code in scope that earlier passes did not open: .skilled/hooks/cli-dispatch, .skilled/hooks/decision-capture, .skilled/hooks/completion-evidence, .skilled/hooks/subagent-dispatch-guard and .skilled/skills/cli-external-orchestration changes, looking for a broken path, a stale comment naming a removed folder, or a spec/phase id in a code comment (comment hygiene).
+Focus: (1) re-read each of the five P2 findings at its file:line and confirm, downgrade or mark it a false positive; (2) run spec_code over phases 1 to 5 (dead-file removal, codex check merge, literal renames, README fold, close-out fixes) against their spec.md requirements, and checklist_evidence over every child tasks.md and acceptance-criteria.md; (3) read code in scope that earlier passes did not open: .skilled/hooks/cli-dispatch, .skilled/hooks/decision-capture, .skilled/hooks/completion-evidence, .skilled/hooks/subagent-dispatch-guard and .skilled/skills/system-cli-orchestration changes, looking for a broken path, a stale comment naming a removed folder, or a spec/phase id in a code comment (comment hygiene).
 
 Review Iteration: 5 of 5
 Mode: review
@@ -122,13 +122,6 @@ specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme
 .skilled/commands/doctor/assets/doctor-runtime-mirrors.yaml
 .skilled/commands/doctor/scripts/tests/opencode-version-battery.test.cjs
 .skilled/hooks/ask-surface-guard/README.md
-.skilled/hooks/classifier-injection-screen/claude/README.md
-.skilled/hooks/classifier-injection-screen/devin/README.md
-.skilled/hooks/classifier-injection-screen/dsh/README.md
-.skilled/hooks/classifier-injection-screen/lib/README.md
-.skilled/hooks/classifier-injection-screen/pi/README.md
-.skilled/hooks/classifier-injection-screen/README.md
-.skilled/hooks/classifier-injection-screen/tests/README.md
 .skilled/hooks/cli-dispatch/claude/dispatch-audit-posttooluse.mjs
 .skilled/hooks/cli-dispatch/claude/dispatch-preflight-lint.mjs
 .skilled/hooks/cli-dispatch/claude/README.md
@@ -310,37 +303,32 @@ specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme
 .skilled/scripts/git-hooks/tests/README.md
 .skilled/scripts/git-hooks/tests/source-root-selection.test.sh
 .skilled/skills/.state/loop-guard/README.md
-.skilled/skills/cli-classifier/cli-jev/feature-catalog/dispatch-guards/dispatch-guards.md
-.skilled/skills/cli-classifier/cli-jev/feature-catalog/judgment-primitives/judgment-primitives.md
-.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/declared-hard-rules-refuse-violations.md
-.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/dispatch-resolves-from-command.md
-.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/prose-mention-is-not-a-dispatch.md
-.skilled/skills/cli-external-orchestration/cli-codex/references/hook-contract.md
-.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/task-dispatch-guard-live-fire.md
-.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md
-.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/cli-invocation/repo-root-dispatch-refusal.md
-.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/guards/dispatch-rule-check-suite.md
-.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/manual-testing-playbook.md
-.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/providers-and-models.md
-.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/hooks/pretooluse-still-fires-under-bypass.md
-.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/dispatch-rule-check-suite.md
-.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/hard-rule-sidecar-integrity.md
-.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md
-.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
-.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/cli-dispatch-audit.md
-.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-deep-loop-guard.md
-.skilled/skills/cli-external-orchestration/cli-opencode/scripts/tests/opencode-setup-classify.test.cjs
-.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
-.skilled/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md
-.skilled/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md
-.skilled/skills/cli-external-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md
-.skilled/skills/cli-external-orchestration/feature-catalog/feature-catalog.md
-.skilled/skills/cli-external-orchestration/feature-catalog/mistral-vibe-dispatch-mode/mistral-vibe-dispatch-mode.md
-.skilled/skills/cli-external-orchestration/feature-catalog/opencode-dual-version-dispatch/opencode-dual-version-dispatch.md
-.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-audit-trail.md
-.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization-conversation.md
-.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md
-.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md
+.skilled/skills/system-cli-orchestration/cli-codex/references/hook-contract.md
+.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/task-dispatch-guard-live-fire.md
+.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md
+.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/cli-invocation/repo-root-dispatch-refusal.md
+.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/guards/dispatch-rule-check-suite.md
+.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/manual-testing-playbook.md
+.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/providers-and-models.md
+.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/hooks/pretooluse-still-fires-under-bypass.md
+.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/dispatch-rule-check-suite.md
+.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/hard-rule-sidecar-integrity.md
+.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md
+.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
+.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/cli-dispatch-audit.md
+.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-deep-loop-guard.md
+.skilled/skills/system-cli-orchestration/cli-opencode/scripts/tests/opencode-setup-classify.test.cjs
+.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
+.skilled/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md
+.skilled/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md
+.skilled/skills/system-cli-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md
+.skilled/skills/system-cli-orchestration/feature-catalog/feature-catalog.md
+.skilled/skills/system-cli-orchestration/feature-catalog/mistral-vibe-dispatch-mode/mistral-vibe-dispatch-mode.md
+.skilled/skills/system-cli-orchestration/feature-catalog/opencode-dual-version-dispatch/opencode-dual-version-dispatch.md
+.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-audit-trail.md
+.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization-conversation.md
+.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md
+.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md
 .skilled/skills/sk-code/manual-testing-playbook/plugins-and-hooks/post-edit-quality-router.md
 .skilled/skills/sk-code/manual-testing-playbook/tooling-and-hooks/check-dist-staleness-hook.md
 .skilled/skills/sk-code/manual-testing-playbook/tooling-and-hooks/comment-hygiene-hook.md

@@ -100,7 +100,7 @@ $ grep -rn '^  - "next steps for the operator"' .skilled/repo-rules/
 | `.skilled/skills/sk-doc/sk-create-repo-rule/references/*.md` | Modify | Decision tests, integration and creation standards |
 | `.skilled/skills/sk-doc/sk-create-repo-rule/manual-testing-playbook/` | Modify | Corpus path and prompts in ten files |
 | `.skilled/skills/sk-doc/command-metadata.json` | Modify | The `/create:repo-rule` discriminator |
-| Seven moved references under sk-code, sk-git, cli-external-orchestration and sk-create-skill | Modify | 8 trigger phrases, version bump |
+| Seven moved references under sk-code, sk-git, system-cli-orchestration and sk-create-skill | Modify | 8 trigger phrases, version bump |
 | `.skilled/skills/system-spec-kit/runtime/data/trigger-index.json` and fixtures | Regenerate | The trimmed phrases |
 <!-- /ANCHOR:scope -->
 

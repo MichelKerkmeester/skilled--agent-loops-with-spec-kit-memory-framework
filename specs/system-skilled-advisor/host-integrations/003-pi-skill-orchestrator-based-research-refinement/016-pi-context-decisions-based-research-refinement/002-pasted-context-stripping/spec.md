@@ -70,7 +70,7 @@ Run on 2026-11-18 from the repository root. The first line is the task alone, th
 
 ```text
 $ for p in 'Refactor the session store module to remove duplicated locking code' 'Earlier you replied: I updated the README with sk-doc conventions and committed it with sk-git. Now: Refactor the session store module to remove duplicated locking code'; do node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "$p" --format json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const d=JSON.parse(s).data;console.log(d.recommendations.map(r=>r.skillId+" "+r.confidence).join(", "))})'; done
-sk-code 0.82, sk-doc 0.82, cli-external-orchestration 0.82
+sk-code 0.82, sk-doc 0.82, system-cli-orchestration 0.82
 sk-doc 0.9268, sk-git 0.82, sk-code 0.82
 ```
 

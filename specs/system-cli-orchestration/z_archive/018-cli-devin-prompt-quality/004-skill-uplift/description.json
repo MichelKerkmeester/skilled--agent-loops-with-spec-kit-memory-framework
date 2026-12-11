@@ -1,0 +1,32 @@
+{
+  "level": "3",
+  "specFolder": "system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/004-skill-uplift",
+  "description": "The synthesis.md from 003 lists winning prompt patterns, but they live in eval-loop packet artifacts — invisible to future cli-devin dispatches",
+  "keywords": [
+    "synthesis",
+    "lists",
+    "winning",
+    "prompt",
+    "patterns",
+    "live",
+    "eval-loop",
+    "packet",
+    "artifacts",
+    "invisible",
+    "future",
+    "cli-devin",
+    "dispatches"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.331Z",
+  "specId": "004",
+  "folderSlug": "skill-uplift",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "018-cli-devin-prompt-quality"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "skilled-agent-orchestration/114-cli-devin-swe16-prompt-optimization/004-skill-uplift"
+  ]
+}

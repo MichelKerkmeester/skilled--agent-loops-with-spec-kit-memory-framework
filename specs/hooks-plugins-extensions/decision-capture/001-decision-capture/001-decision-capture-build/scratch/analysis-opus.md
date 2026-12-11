@@ -31,7 +31,7 @@ Paths are relative to the Skilled root. SSK = `.skilled/skills/system-spec-kit`.
 | Runtime | Question tool | Post-tool surface | Sees the answer? |
 |---|---|---|---|
 | Codex | `request_user_input`, Plan mode only | `.codex/hooks.json` has PostToolUse [C] | UNKNOWN |
-| OpenCode | Built-in, name not recorded | `tool.execute.after` (`.opencode/plugins/classifier-injection-screen.js:58`) [C] | UNKNOWN |
+| OpenCode | Built-in, name not recorded | `tool.execute.after` (`.opencode/plugins/cli-dispatch-audit.js:101`) [C] | UNKNOWN |
 | Pi | `rpiv-ask-user-question` extension (`.pi/PLUGINS.md:16`) | `pi.on('tool_result')` (`.pi/extensions/dispatch-audit.ts:25`) [C] | UNKNOWN |
 | Devin | `ask_user_question` (`cli-devin/references/devin-tools.md:212`) | Devin PostToolUse bindings exist in the registry [C] | UNKNOWN |
 | Cursor | None recorded | `postToolUse` [C] | n/a |
@@ -64,7 +64,7 @@ Paths are relative to the Skilled root. SSK = `.skilled/skills/system-spec-kit`.
 - **Failure modes.** No save means no record (mitigation: a Stop-hook "N uncaptured decisions" nudge), an unconfirmed payload shape (probe plus transcript fallback), UNKNOWN runtimes, and the level flip.
 
 ### Option B: rewrite at capture time
-- The hook calls a model (for example the hosted `cli-classifier` transport) and writes the polished row at once.
+- The hook calls a model and writes the polished row at once.
 - Pros: the record is always current, with no save dependency.
 - Cons:
   - Hooks are synchronous and short-timeout (registry bindings use about 5 s).

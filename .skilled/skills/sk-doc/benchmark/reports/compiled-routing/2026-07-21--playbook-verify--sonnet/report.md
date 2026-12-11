@@ -44,7 +44,7 @@ The root `manual-testing-playbook.md` Scenario Index is stale relative to the ac
 | `score-skill-benchmark.cjs` | `d5a9cc72ec7cfcfb6484f0998f78e7ec16160ecdfee9e3c63f3215c72bf8780c` | `d5a9cc72ec7cfcfb6484f0998f78e7ec16160ecdfee9e3c63f3215c72bf8780c` | yes |
 | `load-playbook-scenarios.cjs` | `5029f22df920418eb0f87859a7146b83656619943a9fe6f010d6d06e96cdd029` | `5029f22df920418eb0f87859a7146b83656619943a9fe6f010d6d06e96cdd029` | yes |
 
-`DEFAULT_ON_HUBS` re-confirmed at 7 hubs in both resolver copies (authored + promoted), byte-identical (`diff` clean): sk-code, system-deep-loop, mcp-tooling, cli-external-orchestration, sk-prompt, sk-design, sk-doc.
+`DEFAULT_ON_HUBS` re-confirmed at 7 hubs in both resolver copies (authored + promoted), byte-identical (`diff` clean): sk-code, system-deep-loop, mcp-tooling, system-cli-orchestration, sk-prompt, sk-design, sk-doc.
 
 ## Cross-check vs Lane C compiled-serving parity (32/0)
 

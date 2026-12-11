@@ -1,7 +1,7 @@
 ---
 title: "474 -- Template phrase lint bypass"
 description: "This scenario validates the template phrase lint bypass for `474` in a throwaway git repository. It focuses on the SPECKIT_SKIP_PHRASE_LINT variable letting one commit through the phrase gate, the linter reporting the skip and the guarantee that the bypass is limited to that one command."
-version: 1.0.0.0
+version: 1.0.1.0
 id: tooling-and-scripts-template-phrase-lint-bypass
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -57,7 +57,7 @@ mkdir -p "$FIXTURE" && cd "$FIXTURE"
 export GIT_CONFIG_GLOBAL="$FIXTURE.gitconfig" && : > "$GIT_CONFIG_GLOBAL"
 git init -q && git config user.name Fixture && git config user.email fixture@test.invalid
 mkdir -p .skilled/skills .skilled/scripts .opencode specs
-rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/cli-classifier" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
+rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
 ln -s "$CHECKOUT/.skilled/skills/system-spec-kit/node_modules" .skilled/skills/system-spec-kit/node_modules
 rsync -a "$CHECKOUT/.skilled/hooks" .skilled/
 rsync -a "$CHECKOUT/.skilled/scripts/git-hooks" .skilled/scripts/

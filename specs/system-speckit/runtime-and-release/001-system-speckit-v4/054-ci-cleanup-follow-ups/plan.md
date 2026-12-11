@@ -1,10 +1,9 @@
 ---
 title: "Implementation Plan: CI Cleanup Follow-ups"
-description: "Level 2 implementation plan for phase 054. It removes the spec gate /tmp location exemption so a repository under /tmp is gated like any other and drops the CI TMPDIR workaround that existed only because of the old rule. It also moves six recorded cli-jev probe scripts to pipefail and corrects the two playbooks that described the old rule and the old count."
+description: "Level 2 implementation plan for phase 054. It removes the spec gate /tmp location exemption so a repository under /tmp is gated like any other and drops the CI TMPDIR workaround that existed only because of the old rule. It also moves six recorded probe scripts to pipefail and corrects the two playbooks that described the old rule and the old count."
 trigger_phrases:
   - "ci cleanup follow-ups"
   - "spec gate tmp exemption"
-  - "cli-jev pipefail"
   - "tmpdir ci workaround"
   - "spec gate under tmp"
 importance_tier: "normal"
@@ -30,7 +29,7 @@ contextType: "general"
 | **Testing** | node --test for the spec-gate suites and vitest for the runtime root project |
 
 ### Overview
-Phase 050 left two loose ends. The spec gate exempted every write under /tmp and /private/tmp by location, and six recorded cli-jev probe scripts carried only `set -u`. This plan removes the location rule so a repository under /tmp is gated like any other, drops the CI TMPDIR workaround that existed only because of the old rule, moves the six scripts to `set -uo pipefail`, and corrects the docs that described the old rule and the old count.
+Phase 050 left two loose ends. The spec gate exempted every write under /tmp and /private/tmp by location, and six recorded probe scripts carried only `set -u`. This plan removes the location rule so a repository under /tmp is gated like any other, drops the CI TMPDIR workaround that existed only because of the old rule, moves the six scripts to `set -uo pipefail`, and corrects the docs that described the old rule and the old count.
 <!-- /ANCHOR:summary -->
 
 ---
@@ -63,7 +62,7 @@ Other: targeted fix at the producer with a red to green regression test
 - **core spec-gate suite**: `spec-gate-core.test.mjs` builds workspaces through `makeWorkspace` and holds the new /tmp regression test.
 - **CI workflow step**: the "Runtime vitest project" step of `.github/workflows/spec-kit-check.yml`, which carried the TMPDIR workaround.
 - **playbook docs**: the spec-mutation gate playbook and the codex hook parity playbook, which described the old rule and the old count.
-- **cli-jev probe scripts**: six recorded scripts that now run under pipefail.
+- **probe scripts**: six recorded scripts that now run under pipefail.
 
 ### Data Flow
 The gate helper reads the target path and the repo root and then allows or denies the write. The test suite builds each workspace under a chosen base dir and feeds it to the gate. Every suite runs twice, once with TMPDIR=/tmp and once with the default temp dir. The drift guard scans the six probe scripts last.
@@ -82,8 +81,8 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | Consumer: `spec-gate-core.test.mjs` | Exercises the gate through `makeWorkspace` | Update. `makeWorkspace` takes a base directory with default `os.tmpdir()` and the new test "a repository rooted under /tmp is gated like any other" expects deny under enforcement | The new test failed against the old gate and passes after the change |
 | Consumer: `.github/workflows/spec-kit-check.yml` "Runtime vitest project" step | Worked around the old rule by pointing TMPDIR at the runner temp dir | Update. Remove the 4-line TMPDIR workaround | `grep -c TMPDIR spec-kit-check.yml` returns 0 |
 | Docs: `.skilled/skills/system-spec-kit/manual-testing-playbook/plugins-and-hooks/spec-mutation-gate-enforce.md` | Describes the fixture location and the expected test count | Update. Step 3 accepts any fixture location, /tmp included, and step 2 expects 108 tests | Repo-wide search finds no other text with the old rule or the old 107 count |
-| Docs: `.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md` | Says the core exempts /tmp | Update. Step 1 drops that sentence | Repo-wide search as above |
-| Producer: the six cli-jev probe scripts under `benchmark/reports/2026-09-20-hub-routing-baseline/raw/` and `cli-usage/benchmark/reports/2026-09-20-post-migration-reverification/raw/` | Record probe runs scanned by the sk-code drift guard | Update. `set -u` becomes `set -uo pipefail` | `bash -n` on all six is ok and the drift guards report Errors 0 |
+| Docs: `.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md` | Says the core exempts /tmp | Update. Step 1 drops that sentence | Repo-wide search as above |
+| Producer: the six probe scripts under `benchmark/reports/2026-09-20-hub-routing-baseline/raw/` and `cli-usage/benchmark/reports/2026-09-20-post-migration-reverification/raw/` | Record probe runs scanned by the sk-code drift guard | Update. `set -u` becomes `set -uo pipefail` | `bash -n` on all six is ok and the drift guards report Errors 0 |
 
 Required inventories:
 - Same-class producers: `rg -n 'isUnderAnyRoot|isExemptTargetPath' .skilled/skills/system-spec-kit/runtime/hooks/lib/spec-gate/` to list the exemption helper and clause at the gate.
@@ -112,7 +111,7 @@ T001 through T012 are done. The packet is complete.
 | Unit | Core spec-gate suite `spec-gate-core.test.mjs` (108 tests) | `node --experimental-test-module-mocks --test spec-gate-core.test.mjs` with TMPDIR=/tmp and with the default temp dir |
 | Unit | devin (15), cursor (17) and Pi (9) spec-gate suites | the node test runner for each suite with TMPDIR=/tmp and with the default temp dir |
 | Integration | Runtime root vitest project (1,292 passed, 0 failed, 13 skipped) | the root vitest project with TMPDIR=/tmp, after building the gitignored dists the suites import |
-| Integration | The six cli-jev probe scripts parse and the drift guards pass | `bash -n` on the six scripts and `run-all-drift-guards.sh` (2 guards passed, Errors 0) |
+| Integration | The six probe scripts parse and the drift guards pass | `bash -n` on the six scripts and `run-all-drift-guards.sh` (2 guards passed, Errors 0) |
 | Manual | CI and docs carry no trace of the old rule or the old count | `grep -c TMPDIR spec-kit-check.yml` returns 0 and a repo-wide search finds no other text with the /tmp exemption or the old 107 count |
 <!-- /ANCHOR:testing -->
 

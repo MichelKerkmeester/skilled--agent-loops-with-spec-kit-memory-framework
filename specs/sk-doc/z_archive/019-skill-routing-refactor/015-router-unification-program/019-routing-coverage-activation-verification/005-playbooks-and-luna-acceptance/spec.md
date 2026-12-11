@@ -75,7 +75,7 @@ Ship the minimal 7-hub compiled-routing scenario matrix with a complete evidence
 
 ### In Scope
 
-- 7-hub compiled-routing scenario matrix, one scenario file per eligible hub (`sk-code`, `mcp-tooling`, `system-deep-loop`, `cli-external-orchestration`, `sk-prompt`, `sk-design`, `sk-doc`), each selected by a distinct route shape — `sk-code` `surfaceBundle`; three hubs on generic ordered bundles; `sk-prompt` default; `sk-design` and `sk-doc` bundle rules [CF-PB-2]
+- 7-hub compiled-routing scenario matrix, one scenario file per eligible hub (`sk-code`, `mcp-tooling`, `system-deep-loop`, `system-cli-orchestration`, `sk-prompt`, `sk-design`, `sk-doc`), each selected by a distinct route shape — `sk-code` `surfaceBundle`; three hubs on generic ordered bundles; `sk-prompt` default; `sk-design` and `sk-doc` bundle rules [CF-PB-2]
 - Full evidence contract fields on every scenario: `compiledRoute`, serving-status, flag, fallback-cause, manifest-digest, model, reasoning-effort [CF-PB-3]
 - Non-frozen scenario content validator requiring `id`, `expected_intent`, `expected_resources`, `expected_workflow_mode`, typed `expected_leaf_resources`, `stage`, and a parseable exact prompt on every compiled-routing scenario [CF-PB-1]
 - Non-frozen topology validator that recurses into per-feature files (today's `validate-playbook-topology.cjs` does not) and a single unified verdict enum across the surface, reconciling PASS/FAIL/SKIP against the template's PARTIAL/READY [CF-PB-5]
@@ -119,7 +119,7 @@ Ship the minimal 7-hub compiled-routing scenario matrix with a complete evidence
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-001 | 7-hub compiled-routing scenario matrix, one scenario file per eligible hub, each selected by a distinct route shape. | All 7 hubs (`sk-code`, `mcp-tooling`, `system-deep-loop`, `cli-external-orchestration`, `sk-prompt`, `sk-design`, `sk-doc`) have exactly one compiled-routing scenario file; no two hubs share an identical route-shape rationale. |
+| REQ-001 | 7-hub compiled-routing scenario matrix, one scenario file per eligible hub, each selected by a distinct route shape. | All 7 hubs (`sk-code`, `mcp-tooling`, `system-deep-loop`, `system-cli-orchestration`, `sk-prompt`, `sk-design`, `sk-doc`) have exactly one compiled-routing scenario file; no two hubs share an identical route-shape rationale. |
 | REQ-002 | Full evidence contract on every scenario: `compiledRoute`, serving-status, flag, fallback-cause, manifest-digest, model, reasoning-effort. | A scan of all 7 scenario files shows every field present and non-null on every scenario; a scenario missing any field fails the content validator. |
 | REQ-003 | Non-frozen scenario content validator requiring `id`, `expected_intent`, `expected_resources`, `expected_workflow_mode`, typed `expected_leaf_resources`, `stage`, and a parseable exact prompt. | The validator rejects an id-only scenario (the current frozen-loader-permitted minimum) and rejects a scenario with null pass-criteria; it never edits the frozen `load-playbook-scenarios.cjs`. |
 | REQ-004 | Non-frozen topology validator recurses into per-feature files and enforces a single unified verdict enum. | Run against a hub with nested per-feature files, the validator inspects every leaf, not just the root; PASS/FAIL/SKIP is the one enum used everywhere the template previously allowed PARTIAL/READY. |

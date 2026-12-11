@@ -206,7 +206,7 @@
     ],
     "causal_summary": "The v4.0.0.3 entry was last edited on 2026-10-02",
     "created_at": "2026-10-04T08:12:36Z",
-    "last_save_at": "2026-11-15T07:18:59.077Z",
+    "last_save_at": "2026-12-11T15:11:16.424Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,14 +216,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:9c287d5e6dd5df6b4e3263293493bb81867a694ba5ff311de63aa53a8918bfe1",
+    "source_fingerprint": "sha256:7e02f1adb4e8595c310f6ac3c8248ca7af06ad0cba0ed5565dd774a77bc44bea",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "b6ecc0abe2fba222a6d0002c7ec513089cc01bc3b8006ba3480dae3d86fa805f",
       "plan.md": "883ae7817f715e7c52594bc7d165e1536bcb51ac1a98266da44513ed96bf29ee",
       "tasks.md": "d3523bd596e16a4400986a75ad19955a91f9bccf43165ff085a6931823a50d1a",
       "implementation-summary.md": "a8ded3e941b6b9d3557d4c2924f855fac4325613e48c16a49606b0a8e75b13f3",
-      "research/research.md": "21d507963dd9091d0e13fd066e7ee2bca29b89ac3a5fee4dee6ce01004745f50"
+      "research/research.md": "fc62e44482aeda509f904402b9e50f820e592d08dd54fca4ffde13c63a821583"
     },
     "last_active_at": null
   }

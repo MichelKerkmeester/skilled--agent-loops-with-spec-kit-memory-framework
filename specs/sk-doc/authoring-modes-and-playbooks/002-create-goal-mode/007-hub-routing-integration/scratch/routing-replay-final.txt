@@ -14,8 +14,8 @@ PROBE 1 | system-spec-kit@0.82 x0 | defer [] x0 | Set the goal for this session.
 PROBE 2 | system-spec-kit@0.82 x0 | defer [] x0 | Bind the goal to this session.
 PROBE 3 | system-spec-kit@0.82 x0 | defer [] x0 | Update the goal for the current session.
 PROBE 4 | ?@? x0 | defer [] x0 | Resend the goal.
-PROBE 5 | cli-external-orchestration@0.95 x0 | defer [] x0 | How do I use /goal-opencode?
-PROBE 6 | cli-external-orchestration@0.95 x0 | defer [] x0 | Read a packet with /goal-cursor.
+PROBE 5 | system-cli-orchestration@0.95 x0 | defer [] x0 | How do I use /goal-opencode?
+PROBE 6 | system-cli-orchestration@0.95 x0 | defer [] x0 | Read a packet with /goal-cursor.
 EXTRA 1 | sk-doc@0.9474 x0 | route [sk-create-goal] x0 | Write a goal.md for this spec packet.
 EXTRA 2 | sk-doc@0.95 x0 | route [sk-create-goal] x0 | Author the phase parent goal and its binding table.
 EXTRA 3 | sk-doc@0.9456 x0 | route [sk-create-goal] x0 | Add a goal file to a packet that has none.

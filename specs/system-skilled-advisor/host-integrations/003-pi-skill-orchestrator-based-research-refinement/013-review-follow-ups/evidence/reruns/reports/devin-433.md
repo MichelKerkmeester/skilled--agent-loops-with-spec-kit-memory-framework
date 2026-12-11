@@ -1,10 +1,10 @@
 <!-- dispatch: devin 433; ledger: 2026-09-28T07:38:45Z 2026-09-28T07:40:29Z 0 104 -->
 
 STEP 0: The `Advisor:` line in my context is:
-`Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
+`Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
 
 Now I'll read the scenario file.I've read the scenario. It drives the compiled Claude hook script three times (300 ms budget, default budget, casual prompt) against a sandbox socket/db dir, then tears down without signaling. Per the dispatch, I'll drop `gtimeout 20` from the three hook calls and run the whole block in one shell from the repo root. The teardown wait loop can take up to ~60 s, so I'll allow a generous timeout.The three hook runs completed with matching signals; the teardown wait loop is still running. I'll wait for it to finish.The teardown printed `live generation file CHANGED`, which the scenario marks as a Fail condition. Let me quickly verify the sandbox is gone and check what changed in the repo.RESULT: FAIL | scenario=433 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

@@ -1,7 +1,7 @@
 ---
 title: "475 -- ANCHORS_VALID nested anchor"
 description: "This scenario validates the ANCHORS_VALID nesting check for `475` on a scaffolded Level 1 packet. It focuses on strict validation passing the un-nested packet, failing it once an anchor opens inside another anchor and the finding text that names the nested anchors."
-version: 1.0.0.0
+version: 1.0.1.0
 id: tooling-and-scripts-anchors-valid-nested-anchor
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -27,7 +27,7 @@ Operators validate a scaffolded packet, nest one anchor on purpose, validate aga
 - Playbook ID: 475.
 - Real user request: `Check that no anchor in this spec document opens inside another anchor, and show me the lines if one does.`
 - Prompt: `Check that no anchor in this spec document opens inside another anchor, and show me the lines if one does.`
-- Preconditions: A checkout that holds `.skilled/skills/system-spec-kit`, `.skilled/skills/sk-doc`, `.skilled/skills/cli-classifier`, `.skilled/skills/sk-code`, `.skilled/hooks` and `.skilled/scripts/git-hooks`, with Node, git, rsync and bash available. The fixture needs no network.
+- Preconditions: A checkout that holds `.skilled/skills/system-spec-kit`, `.skilled/skills/sk-doc`, `.skilled/skills/sk-code`, `.skilled/hooks` and `.skilled/scripts/git-hooks`, with Node, git, rsync and bash available. The fixture needs no network.
 - Expected execution process: Build the fixture, scaffold the packet, validate it, nest one anchor, validate it again and read the ANCHORS_VALID block.
 - Expected signals: The first validation exits 0 with `RESULT: PASSED` and no `opened inside` line. The second exits 2 with `RESULT: FAILED`, and its ANCHORS_VALID block reports four issues, starting with `spec.md: anchor 'risks' is opened inside 'scope'`.
 - Desired user-visible outcome: The operator sees the nested lines named by anchor id, and the packet passes again once the nesting is removed.
@@ -57,7 +57,7 @@ mkdir -p "$FIXTURE" && cd "$FIXTURE"
 export GIT_CONFIG_GLOBAL="$FIXTURE.gitconfig" && : > "$GIT_CONFIG_GLOBAL"
 git init -q && git config user.name Fixture && git config user.email fixture@test.invalid
 mkdir -p .skilled/skills .skilled/scripts .opencode specs
-rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/cli-classifier" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
+rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
 ln -s "$CHECKOUT/.skilled/skills/system-spec-kit/node_modules" .skilled/skills/system-spec-kit/node_modules
 rsync -a "$CHECKOUT/.skilled/hooks" .skilled/
 rsync -a "$CHECKOUT/.skilled/scripts/git-hooks" .skilled/scripts/

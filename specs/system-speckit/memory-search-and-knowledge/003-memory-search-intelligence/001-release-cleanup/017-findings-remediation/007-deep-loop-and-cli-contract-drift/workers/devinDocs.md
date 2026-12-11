@@ -4,29 +4,29 @@ trigger_phrases: []
 [0m
 > build · gpt-5.6-luna-fast
 [0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/SKILL.md[90m [offset=170, limit=45][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md[90m [offset=180, limit=35][0m
-[0m✱ [0mGrep "devin\s+-p|--prompt|glm"[90m in .opencode/skills/cli-external-orchestration/cli-devin · 100 matches[0m
-[0m✱ [0mGrep "devin\s+-p"[90m in .opencode/skills/cli-external-orchestration/cli-devin/SKILL.md · 10 matches[0m
-[0m✱ [0mGrep "devin\s+-p"[90m in .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md · 19 matches[0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md[90m [offset=60, limit=125][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md[90m [offset=240, limit=35][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/SKILL.md[90m [offset=320, limit=40][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md[90m [offset=375, limit=30][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md[90m [offset=470, limit=35][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/SKILL.md[90m [offset=170, limit=45][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md[90m [offset=180, limit=35][0m
+[0m✱ [0mGrep "devin\s+-p|--prompt|glm"[90m in .opencode/skills/system-cli-orchestration/cli-devin · 100 matches[0m
+[0m✱ [0mGrep "devin\s+-p"[90m in .opencode/skills/system-cli-orchestration/cli-devin/SKILL.md · 10 matches[0m
+[0m✱ [0mGrep "devin\s+-p"[90m in .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md · 19 matches[0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md[90m [offset=60, limit=125][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md[90m [offset=240, limit=35][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/SKILL.md[90m [offset=320, limit=40][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md[90m [offset=375, limit=30][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md[90m [offset=470, limit=35][0m
 [0m% [0mPatch 1 file
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/SKILL.md[90m [offset=324, limit=33][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/SKILL.md[90m [offset=185, limit=28][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md[90m [offset=60, limit=112][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md[90m [offset=245, limit=22][0m
-[0m✱ [0mGrep "devin\s+-p"[90m in .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md · 19 matches[0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md[90m [offset=385, limit=12][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md[90m [offset=480, limit=18][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/SKILL.md[90m [offset=324, limit=33][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/SKILL.md[90m [offset=185, limit=28][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md[90m [offset=60, limit=112][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md[90m [offset=245, limit=22][0m
+[0m✱ [0mGrep "devin\s+-p"[90m in .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md · 19 matches[0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md[90m [offset=385, limit=12][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md[90m [offset=480, limit=18][0m
 [0m% [0mPatch 1 file
-[0m✱ [0mGrep "devin\s+-p"[90m in .opencode/skills/cli-external-orchestration/cli-devin/SKILL.md · 10 matches[0m
-[0m✱ [0mGrep "devin\s+-p"[90m in .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md · 19 matches[0m
+[0m✱ [0mGrep "devin\s+-p"[90m in .opencode/skills/system-cli-orchestration/cli-devin/SKILL.md · 10 matches[0m
+[0m✱ [0mGrep "devin\s+-p"[90m in .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md · 19 matches[0m
 [0m✱ [0mGrep "devin\s+-p\s+("|\$|--model|--permission-mode|\.\.\.)"[90m in .opencode/skills/cli-devin · 12 matches[0m
-[0m✱ [0mGrep "\| \*\*GLM\*\*|`glm`"[90m in .opencode/skills/cli-external-orchestration/cli-devin · 1 match[0m
+[0m✱ [0mGrep "\| \*\*GLM\*\*|`glm`"[90m in .opencode/skills/system-cli-orchestration/cli-devin · 1 match[0m
 [0m
 [0m$ [0mdevin --help
 A fast and minimal agent that lives both in your terminal and in the cloud.
@@ -370,40 +370,40 @@ DeepSeek V4 Pro (deepseek-v4-pro)
 Pass a family slug, alias, or model UID to `--model` (e.g. `--model opus`)
 or switch models in a session with `/model <name>`.
 [0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/SKILL.md[90m [offset=185, limit=28][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/SKILL.md[90m [offset=327, limit=31][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md[90m [offset=124, limit=88][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md[90m [offset=245, limit=25][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md[90m [offset=385, limit=12][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md[90m [offset=482, limit=18][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/SKILL.md[90m [offset=185, limit=28][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/SKILL.md[90m [offset=327, limit=31][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md[90m [offset=124, limit=88][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md[90m [offset=245, limit=25][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md[90m [offset=385, limit=12][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md[90m [offset=482, limit=18][0m
 [0m
-[0m$ [0mrg -n 'devin -p "' "/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md" "/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md"
+[0m$ [0mrg -n 'devin -p "' "/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md" "/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md"
 (no output)
 [0m
-[0m$ [0mrg -n 'devin -p --|devin --sandbox -p --|\*\*GLM\*\*' "/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md" "/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md"
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:68:After installation, run `devin` for the interactive REPL or `devin -p -- "prompt"` for non-interactive use.
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:134:devin -p -- "prompt"
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:135:devin -p -- "prompt words here"    # Same, using -- separator
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:155:devin -p --model opus -- "Refactor utils.ts to use async/await"
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:158:devin -p --permission-mode accept-edits -- "Add error handling to auth.ts"
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:167:devin --sandbox -p -- "Run the test suite and fix failures"
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:170:devin -p --prompt-file ./prompt.txt
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:199:| **GLM** | `glm-5-2`, `glm-5-2-max`, `glm-5-2-1m`, `glm-5-2-max-1m`, `glm-5-2-none`, `glm-5-2-none-1m` | Open-source model tasks |
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:207:devin -p --model swe -- "list all TODO comments"
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:259:RESULT=$(devin -p --model adaptive -- "List all exported functions in src/")
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:263:devin -p --model adaptive -- "Generate SQL schema for users table" | psql -d mydb -f -
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:266:devin -p --model adaptive -- "Analyze auth flow" > /tmp/analysis.txt 2>/tmp/errors.txt
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:391:git diff HEAD~1 | devin -p --model adaptive -- "Summarize these changes"
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:394:cat src/auth.ts | devin -p --model adaptive -- "Add input validation to all functions"
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:488:devin -p --permission-mode auto --model adaptive -- "Map the authentication flow"
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:491:devin -p --permission-mode accept-edits --model adaptive -- "Add error handling to all API routes"
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:494:devin -p --permission-mode dangerous --model opus -- "Migrate database schema"
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:497:devin --sandbox -p --model adaptive -- "Run the test suite and fix failures"
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md:189:| OAuth ready | 1 | Proceed with `devin -p --model <model> --permission-mode <mode> -- "<prompt>"` |
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md:330:- **Use `--` before every print-mode prompt** — `devin -p -- "list all TODO comments"` prevents the prompt from being parsed as CLI flags. The prompt must follow the separator, or load it with `--prompt-file`.
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md:343:6. **Redirect devin stdin from `/dev/null`** when dispatching in a `while read` loop. Pattern: `devin -p -- "$PROMPT" > "$LOG" 2>&1 </dev/null &`. Without `</dev/null`, the backgrounded devin process inherits the loop's stdin and silently consumes the remaining lines. See `references/integration-patterns.md#background-execution` → "Silent Stdin Consumption".
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md:355:15. **Single-dispatch discipline (operator-gated, session-scoped)** — Default: launch ONE cli-* dispatch at a time across the cli-* family (cli-devin, cli-codex, cli-claude-code, cli-opencode, cli-cursor). Wait for the dispatched agent's work to return, verify outputs exist, then SIGKILL only the dispatch THIS skill started: capture its PID at launch (`devin -p -- ... & DEVIN_PID=$!`) and kill that captured PID directly plus its own orphan children (`kill -9 "$DEVIN_PID" 2>/dev/null; pkill -9 -P "$DEVIN_PID" 2>/dev/null`), then apply the same PID-scoped `gtimeout` cleanup. **Never use a blanket `pkill -9 -f "devin -p"` pattern** — that matches and kills EVERY running `devin` process on the machine, including the operator's unrelated devin sessions. Only launch the next dispatch (this skill OR a sibling) after the prior one is dead and RSS has dropped. **Within a deep-flow session** (deep-review / deep-research): the operator authorizes the whole multi-iteration session at start — iterations chain back-to-back with kill-between as the safety mechanism, NOT a per-iteration confirmation prompt. **Exception (cross-skill parallel)**: when the operator explicitly authorizes N parallel dispatches, run N concurrently — but still SIGKILL each by its own captured PID as its work returns.
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md:356:16. **Set `AI_SESSION_CHILD=1` in the dispatched child's env** when sessions may be launched through the per-session worktree wrapper (`.opencode/bin/worktree-session.sh`). A dispatched `devin -p` is an orchestrated sub-session, not a new top-level session, so it must SHARE the parent's worktree rather than allocate its own. The wrapper checks `AI_SESSION_CHILD` (plus a `git --git-common-dir` structural backstop) and exec's in place when set. Pattern: `AI_SESSION_CHILD=1 devin -p -- ... </dev/null`. Harmless when the wrapper is not in use. See `.opencode/bin/README.md` → "Worktree session isolation".
+[0m$ [0mrg -n 'devin -p --|devin --sandbox -p --|\*\*GLM\*\*' "/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md" "/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md"
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:68:After installation, run `devin` for the interactive REPL or `devin -p -- "prompt"` for non-interactive use.
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:134:devin -p -- "prompt"
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:135:devin -p -- "prompt words here"    # Same, using -- separator
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:155:devin -p --model opus -- "Refactor utils.ts to use async/await"
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:158:devin -p --permission-mode accept-edits -- "Add error handling to auth.ts"
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:167:devin --sandbox -p -- "Run the test suite and fix failures"
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:170:devin -p --prompt-file ./prompt.txt
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:199:| **GLM** | `glm-5-2`, `glm-5-2-max`, `glm-5-2-1m`, `glm-5-2-max-1m`, `glm-5-2-none`, `glm-5-2-none-1m` | Open-source model tasks |
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:207:devin -p --model swe -- "list all TODO comments"
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:259:RESULT=$(devin -p --model adaptive -- "List all exported functions in src/")
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:263:devin -p --model adaptive -- "Generate SQL schema for users table" | psql -d mydb -f -
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:266:devin -p --model adaptive -- "Analyze auth flow" > /tmp/analysis.txt 2>/tmp/errors.txt
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:391:git diff HEAD~1 | devin -p --model adaptive -- "Summarize these changes"
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:394:cat src/auth.ts | devin -p --model adaptive -- "Add input validation to all functions"
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:488:devin -p --permission-mode auto --model adaptive -- "Map the authentication flow"
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:491:devin -p --permission-mode accept-edits --model adaptive -- "Add error handling to all API routes"
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:494:devin -p --permission-mode dangerous --model opus -- "Migrate database schema"
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:497:devin --sandbox -p --model adaptive -- "Run the test suite and fix failures"
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md:189:| OAuth ready | 1 | Proceed with `devin -p --model <model> --permission-mode <mode> -- "<prompt>"` |
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md:330:- **Use `--` before every print-mode prompt** — `devin -p -- "list all TODO comments"` prevents the prompt from being parsed as CLI flags. The prompt must follow the separator, or load it with `--prompt-file`.
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md:343:6. **Redirect devin stdin from `/dev/null`** when dispatching in a `while read` loop. Pattern: `devin -p -- "$PROMPT" > "$LOG" 2>&1 </dev/null &`. Without `</dev/null`, the backgrounded devin process inherits the loop's stdin and silently consumes the remaining lines. See `references/integration-patterns.md#background-execution` → "Silent Stdin Consumption".
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md:355:15. **Single-dispatch discipline (operator-gated, session-scoped)** — Default: launch ONE cli-* dispatch at a time across the cli-* family (cli-devin, cli-codex, cli-claude-code, cli-opencode, cli-cursor). Wait for the dispatched agent's work to return, verify outputs exist, then SIGKILL only the dispatch THIS skill started: capture its PID at launch (`devin -p -- ... & DEVIN_PID=$!`) and kill that captured PID directly plus its own orphan children (`kill -9 "$DEVIN_PID" 2>/dev/null; pkill -9 -P "$DEVIN_PID" 2>/dev/null`), then apply the same PID-scoped `gtimeout` cleanup. **Never use a blanket `pkill -9 -f "devin -p"` pattern** — that matches and kills EVERY running `devin` process on the machine, including the operator's unrelated devin sessions. Only launch the next dispatch (this skill OR a sibling) after the prior one is dead and RSS has dropped. **Within a deep-flow session** (deep-review / deep-research): the operator authorizes the whole multi-iteration session at start — iterations chain back-to-back with kill-between as the safety mechanism, NOT a per-iteration confirmation prompt. **Exception (cross-skill parallel)**: when the operator explicitly authorizes N parallel dispatches, run N concurrently — but still SIGKILL each by its own captured PID as its work returns.
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md:356:16. **Set `AI_SESSION_CHILD=1` in the dispatched child's env** when sessions may be launched through the per-session worktree wrapper (`.opencode/bin/worktree-session.sh`). A dispatched `devin -p` is an orchestrated sub-session, not a new top-level session, so it must SHARE the parent's worktree rather than allocate its own. The wrapper checks `AI_SESSION_CHILD` (plus a `git --git-common-dir` structural backstop) and exec's in place when set. Pattern: `AI_SESSION_CHILD=1 devin -p -- ... </dev/null`. Harmless when the wrapper is not in use. See `.opencode/bin/README.md` → "Worktree session isolation".
 [0m
 FINDING: devinDocs
 REVERIFIED: `devin --help` -> `Usage: devin [OPTIONS] [-- <PROMPT>...] [COMMAND]`; `devin models list` -> six GLM IDs confirmed.

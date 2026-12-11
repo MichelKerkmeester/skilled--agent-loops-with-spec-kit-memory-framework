@@ -111,7 +111,7 @@ together with this packet.
 
 | Decision | Why |
 |----------|-----|
-| Point at the hub instead of restating it | Rule 7 names one rule and links `cli-external-orchestration/SKILL.md`. A second copy of hub guidance drifts the first time the hub changes, and then two documents disagree with no owner. |
+| Point at the hub instead of restating it | Rule 7 names one rule and links `system-cli-orchestration/SKILL.md`. A second copy of hub guidance drifts the first time the hub changes, and then two documents disagree with no owner. |
 | Author the packet with `create.sh --skip-branch` | The scaffolder renders the Level 2 template conditionals correctly, which hand-authoring gets wrong. `--skip-branch` because branch creation belongs to sk-git and was never authorized here. |
 | Re-sync the stale `debug.toml` rather than revert it | Reverting it was tried first: codex `--check` then exited 1 with `STALE .codex/agents/debug.toml`, proving the drift predates this change and that the gate was already red at HEAD. Handing back a green gate beat handing back a clean diff. |
 | Went to Level 2 against a Level 0 score | `recommend-level.sh` scored 24/100. The verification burden, not the edit size, is what this packet actually is, and sibling 007 sets Level 2 for the same file. |

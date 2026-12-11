@@ -57,7 +57,7 @@ Source-first removal: edit or delete the source, then regenerate what derives fr
 - **WU1**: Advisor aliases, anchors, projections, Python router, fixtures and tests
 - **WU2**: sk-create-benchmark families, docs, playbook, test and changelog
 - **WU3**: sk-doc hub, shared tooling and code-folder fixtures; regenerate its leaf manifest
-- **WU4**: CLI skills, cli-classifier and sk-code docs and drift-guard script
+- **WU4**: CLI skills and sk-code docs and drift-guard script
 - **WU5**: system-spec-kit references, ENV reference and two tests
 
 ### Data Flow

@@ -1,7 +1,7 @@
 ### V09
 VERDICT: CONFIRMED
 SEVERITY: agree P1
-EVIDENCE: `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/write-containment.ts:546-550` runs repository-wide `git status`; `:1136-1143` filters paths by the child artifact directory; `:1888-1898` describes the post-dispatch guard and preserved paths. The manifests at `001-spec-kit-core/.../quarantine/13/manifest.json:5`, `003-cli-and-deep-loop/.../quarantine/14/manifest.json:5`, and `005-doctor-git-ci-runtime/.../quarantine/15/manifest.json:5` each record `cli-classifier.zip`.
+EVIDENCE: `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/write-containment.ts:546-550` runs repository-wide `git status`; `:1136-1143` filters paths by the child artifact directory; `:1888-1898` describes the post-dispatch guard and preserved paths. The manifests at `001-spec-kit-core/.../quarantine/13/manifest.json:5`, `003-cli-and-deep-loop/.../quarantine/14/manifest.json:5`, and `005-doctor-git-ci-runtime/.../quarantine/15/manifest.json:5` each record a sibling packet archive.
 COMMAND: read only -> exit 0
 CORRECTED CLAIM: -
 

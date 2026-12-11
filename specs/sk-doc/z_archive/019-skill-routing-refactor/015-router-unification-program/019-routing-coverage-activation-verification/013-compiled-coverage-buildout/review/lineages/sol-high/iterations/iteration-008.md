@@ -13,7 +13,7 @@ trigger_phrases: []
 - `.opencode/bin/compiled-route-sync.cjs`
 - `.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/014-runtime-engine/lib/compiled-route.cjs`
 - `.opencode/bin/lib/compiled-routing/011-runtime-engine/lib/compiled-route.cjs`
-- Authored and promoted router pairs for sk-code, system-deep-loop, mcp-tooling, cli-external-orchestration, sk-design, and sk-doc
+- Authored and promoted router pairs for sk-code, system-deep-loop, mcp-tooling, system-cli-orchestration, sk-design, and sk-doc
 - Authored and promoted activation manifests for sk-code, sk-design, and sk-doc
 
 ## Findings - New
@@ -22,7 +22,7 @@ trigger_phrases: []
 None.
 
 ### P1 Findings
-- **F007 (refined)**: Current manifest suite fails because source and promoted hub closures diverge — `.opencode/bin/compiled-route-sync.cjs:276-296` — The sync contract says the spec-tree closure is authored source and the runtime closure is generated from it. However, hash comparison shows different authored/promoted router bytes for sk-code, system-deep-loop, mcp-tooling, sk-design, and sk-doc; cli-external-orchestration remains identical. The `--check` trace cannot resolve sk-code, system-deep-loop, mcp-tooling, and sk-doc, while `--verify` on the promoted tree succeeds. Activation manifests checked in both trees are byte-identical, isolating the drift to implementation closure rather than activation metadata. The build path fails before copying when authored hubs are unresolved, so the promoted fixes cannot currently be regenerated from the declared source. [SOURCE: .opencode/bin/compiled-route-sync.cjs:4-17] [SOURCE: .opencode/bin/compiled-route-sync.cjs:276-296] [SOURCE: .opencode/bin/compiled-route-sync.cjs:330-357]
+- **F007 (refined)**: Current manifest suite fails because source and promoted hub closures diverge — `.opencode/bin/compiled-route-sync.cjs:276-296` — The sync contract says the spec-tree closure is authored source and the runtime closure is generated from it. However, hash comparison shows different authored/promoted router bytes for sk-code, system-deep-loop, mcp-tooling, sk-design, and sk-doc; system-cli-orchestration remains identical. The `--check` trace cannot resolve sk-code, system-deep-loop, mcp-tooling, and sk-doc, while `--verify` on the promoted tree succeeds. Activation manifests checked in both trees are byte-identical, isolating the drift to implementation closure rather than activation metadata. The build path fails before copying when authored hubs are unresolved, so the promoted fixes cannot currently be regenerated from the declared source. [SOURCE: .opencode/bin/compiled-route-sync.cjs:4-17] [SOURCE: .opencode/bin/compiled-route-sync.cjs:276-296] [SOURCE: .opencode/bin/compiled-route-sync.cjs:330-357]
   - Finding class: cross-consumer
   - Scope proof: Resolver and manifest copies were checked equal; router-pair hashes and both sync modes isolate the mismatch to authored versus promoted implementation files.
   - Affected surface hints: authored spec closure, promoted runtime mirror, sync build, manifest suite, future regeneration

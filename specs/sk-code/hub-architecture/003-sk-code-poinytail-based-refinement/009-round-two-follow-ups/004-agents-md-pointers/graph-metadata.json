@@ -44,7 +44,6 @@
       "goal.md",
       "implementation-summary.md",
       ".skilled/repo-rules/communication-handoff.md",
-      ".skilled/repo-rules/evidence-and-proof.md",
       "scratch/rule-copies-before.txt",
       "scratch/validate-after.txt",
       ".devin/SYNC.md",
@@ -52,7 +51,6 @@
       "scratch/apply-dryrun.py",
       ".skilled/skills/sk-doc/SKILL.md",
       ".skilled/skills/sk-doc/sk-create-repo-rule/SKILL.md",
-      ".skilled/repo-rules/communication-prose.md",
       ".skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md",
       ".skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-gate1-pointers.cjs"
     ],
@@ -94,12 +92,6 @@
         "source": "derived"
       },
       {
-        "name": "evidence-and-proof.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/evidence-and-proof.md",
-        "source": "derived"
-      },
-      {
         "name": "rule-copies-before.txt",
         "kind": "file",
         "path": "scratch/rule-copies-before.txt",
@@ -133,12 +125,6 @@
         "name": "SKILL.md",
         "kind": "doc",
         "path": ".skilled/skills/sk-doc/SKILL.md",
-        "source": "derived"
-      },
-      {
-        "name": "communication-prose.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/communication-prose.md",
         "source": "derived"
       },
       {
@@ -200,11 +186,23 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "The Blast",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Radius Management",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "AGENTS.md section 10 (line 296) lists four close-out items",
     "created_at": "2026-10-10T08:16:21Z",
-    "last_save_at": "2026-11-10T05:20:16.994Z",
+    "last_save_at": "2026-12-11T15:11:18.003Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

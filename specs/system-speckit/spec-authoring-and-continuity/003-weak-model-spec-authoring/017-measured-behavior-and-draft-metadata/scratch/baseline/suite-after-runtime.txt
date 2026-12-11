@@ -768,7 +768,6 @@ stdout | ../system-deep-loop/runtime/tests/integration/deep-research-postflip-fa
      ✓ replays an unavailable event without inventing a direction  329ms
      ✓ rejects candidate-set fingerprint drift during replay  321ms
  ✓ ../system-deep-loop/runtime/tests/unit/score-fanout-pairs.vitest.ts (42 tests) 1317ms
-     ✓ writes one Jev report and one call record per arm request  491ms
  ✓ ../system-deep-loop/runtime/tests/integration/divergent-pivot.vitest.ts (14 tests) 1275ms
  ✓ ../system-deep-loop/runtime/tests/integration/council-graph-value-scenarios.vitest.ts (6 tests) 1195ms
  ✓ ../system-deep-loop/runtime/tests/unit/deep-review-recovery-baseline-drain.vitest.ts (2 tests) 1058ms

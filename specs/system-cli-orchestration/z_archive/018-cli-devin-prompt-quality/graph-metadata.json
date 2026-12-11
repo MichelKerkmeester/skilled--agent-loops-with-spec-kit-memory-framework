@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/018-cli-devin-prompt-quality",
+  "spec_folder": "system-cli-orchestration/z_archive/018-cli-devin-prompt-quality",
+  "parent_id": null,
+  "children_ids": [
+    "system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/001-council-design",
+    "system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig",
+    "system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/003-eval-loop",
+    "system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/004-skill-uplift",
+    "system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun",
+    "system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/006-cross-cli-rcaf-propagation",
+    "system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/007-cross-model-validation"
+  ],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli-devin prompt quality arc",
+      "cli-devin optimization phases",
+      "swe 1.6 cross-model validation",
+      "cli-devin RCAF default",
+      "bundle-gate-aversion cross-CLI"
+    ],
+    "key_topics": [
+      "cli-devin",
+      "prompt",
+      "quality",
+      "arc",
+      "optimization",
+      "phases",
+      "swe",
+      "cross-model",
+      "validation",
+      "rcaf",
+      "default",
+      "bundle-gate-aversion"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "001-council-design/spec.md",
+      "002-eval-rig/spec.md",
+      "004-skill-uplift/implementation-summary.md",
+      "005-extraction-rerun/implementation-summary.md",
+      "006-cross-cli-rcaf-propagation/implementation-summary.md",
+      "007-cross-model-validation/analysis.md",
+      ".opencode/skills/sk-prompt/changelog/v1.3.1.0.md",
+      "001-council-design/ai-council/council-report.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "analysis.md",
+        "kind": "doc",
+        "path": "007-cross-model-validation/analysis.md",
+        "source": "derived"
+      },
+      {
+        "name": "v1.3.1.0.md",
+        "kind": "doc",
+        "path": ".opencode/skills/sk-prompt/changelog/v1.3.1.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "council-report.md",
+        "kind": "doc",
+        "path": "001-council-design/ai-council/council-report.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Last Updated",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "cli-devin shipped with 7 prompt templates, 5 model presets, 6 framework choices, and 3 detail levels for the pre-planning block — but no systematic evaluation of which combinations maximize output quality on real coding tasks",
+    "created_at": "2026-05-18T07:49:26.948Z",
+    "last_save_at": "2026-12-11T15:09:09.832Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md"
+    ],
+    "source_fingerprint": "sha256:c3269075a1e707aeb611d6ac82e6227204942ee8dc57f842fd5deb07014c5e45",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "422c4eb1f4bda9d2f4496f8ffba598259ed211f7adb38fef49b765ac17dbfc37"
+    },
+    "last_active_child_id": "system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig",
+    "last_active_at": null
+  }
+}

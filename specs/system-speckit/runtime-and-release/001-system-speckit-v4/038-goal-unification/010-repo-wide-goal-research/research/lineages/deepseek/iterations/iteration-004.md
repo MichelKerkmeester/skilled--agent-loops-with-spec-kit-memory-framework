@@ -3,7 +3,7 @@
 **Focus:** the root instruction surfaces (`AGENTS.md`, `README.md`, `REPO RULES.md`,
 `repo-rules/*`), the hook hub and its shared flag layer, the env rosters, the
 feature catalogues and manual-testing playbooks across `system-spec-kit`,
-`system-skill-advisor` and `cli-external-orchestration`, the per-CLI goal-hook
+`system-skill-advisor` and `system-cli-orchestration`, the per-CLI goal-hook
 playbooks, template/scaffold metadata, retrieval conventions, and the
 dist-vs-src question left by ring 3.
 
@@ -62,7 +62,7 @@ Actually about the goal system, newly read in this ring:
 | spec-kit code | `create.sh:54`, `:153`, `:283`, `:461`, `:1808`; `utils/template-structure.js:64`, `:202`; `lib/graph/graph-metadata-parser.ts:58`, `:745`; `spec/check-template-staleness.sh:177` | goal.md as scaffold doc |
 | spec-kit tests | `scaffold-golden-snapshots.vitest.ts:82`, `:122-141`; `template-version-parity.vitest.ts:78-80`; `spec-doc-structure.vitest.ts:315-365` | goal template + budget coverage |
 | Catalogues | `system-spec-kit/feature-catalog/ux-hooks/goal-opencode-plugin.md`, `.../feature-catalog.md:780-792`; `system-skill-advisor/feature-catalog/hooks-and-plugin/goal-opencode-plugin.md` | feature cards |
-| Playbooks | `system-spec-kit/manual-testing-playbook/ux-hooks/goal-opencode-plugin.md` (454); `system-skill-advisor/manual-testing-playbook/cli-hooks-and-plugin/goal-opencode-plugin.md` (CL-007); `cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md` (CE-P03); `cli-external-orchestration/cli-{claude-code,codex,cursor,devin,opencode,pi}/manual-testing-playbook/goal-hook/goal-hook.md` (CC-029, CU-027, DV-022, CO-039, PI-021) | operator scenarios |
+| Playbooks | `system-spec-kit/manual-testing-playbook/ux-hooks/goal-opencode-plugin.md` (454); `system-skill-advisor/manual-testing-playbook/cli-hooks-and-plugin/goal-opencode-plugin.md` (CL-007); `system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md` (CE-P03); `system-cli-orchestration/cli-{claude-code,codex,cursor,devin,opencode,pi}/manual-testing-playbook/goal-hook/goal-hook.md` (CC-029, CU-027, DV-022, CO-039, PI-021) | operator scenarios |
 | Advisor metadata | `system-skill-advisor/leaf-aliases.json:129`, `:269`; `leaf-manifest.json:30`, `:58`; `system-spec-kit/leaf-manifest.json:42` | hub-leaf registrations |
 | Deep-loop | `system-deep-loop/deep-research/SKILL.md` + playbooks (this lineage's own contract) | harness |
 
@@ -330,7 +330,7 @@ one-line note in the deep-review reference).
 
 ### R4-F11 — CE-P03's reason for "injection-only" is wrong about the hooks
 
-`cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md`
+`system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md`
 §1 says Cursor and Devin "are injection-only because their prompt surfaces do
 not receive the hook's native session id". The hooks **do** receive native
 identity — `cursor/goal-inject.mjs` uses `payload.session_id` or
@@ -492,7 +492,7 @@ step, rules silent by design) are what keep the ratio below ring 4's breadth.
 | PI-021 filename expectation | `cli-pi/manual-testing-playbook/goal-hook/goal-hook.md` expected signals |
 | Fresh state path is the composite digest | `.opencode/hooks/goal/lib/goal-core.cjs:198-210` |
 | Legacy scoped path | `.opencode/hooks/goal/lib/goal-core.cjs:197`, `:212` |
-| CE-P03 injection-only reason | `cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md` §1 |
+| CE-P03 injection-only reason | `system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md` §1 |
 | CU-027 accurate reason | `cli-cursor/manual-testing-playbook/goal-hook/goal-hook.md` §1 |
 | DV-022 rollback alias | `cli-devin/manual-testing-playbook/goal-hook/goal-hook.md` §3 Rollback |
 | README "every turn" | `README.md:861` |
@@ -514,6 +514,6 @@ step, rules silent by design) are what keep the ratio below ring 4's breadth.
 | goal template tests | `scaffold-golden-snapshots.vitest.ts:82`, `:122-141`; `template-version-parity.vitest.ts:78-80` |
 | Budget tests in spec-kit | `spec-doc-structure.vitest.ts:315-365` |
 | Goal transport summary | `references/config/hook-system.md:97-99` |
-| Playbook index row | `cli-external-orchestration/manual-testing-playbook/manual-testing-playbook.md:66` |
+| Playbook index row | `system-cli-orchestration/manual-testing-playbook/manual-testing-playbook.md:66` |
 | Advisor leaf registrations | `leaf-aliases.json:129`, `:269`; `leaf-manifest.json:30`, `:58` |
 | spec-kit leaf playbook reference | `system-spec-kit/leaf-manifest.json:42` |

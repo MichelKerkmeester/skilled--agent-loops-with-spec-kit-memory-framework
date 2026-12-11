@@ -72,7 +72,7 @@ Every command ran from the repository root on 2026-11-12 at commit `fe20ca1c36`,
 
 ```text
 $ node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"save context"}' --format json | jq -c '[.data.recommendations[] | {skillId, command}]'
-[{"skillId":"command-speckit-save","command":null},{"skillId":"system-spec-kit","command":null},{"skillId":"cli-external-orchestration","command":null}]
+[{"skillId":"command-speckit-save","command":null},{"skillId":"system-spec-kit","command":null},{"skillId":"system-cli-orchestration","command":null}]
 $ node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"save context"}' --format json | jq '[.data.recommendations[] | select(.command == "/speckit:save")] | length'
 0
 $ node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"/speckit:plan add a login page"}' --format json | jq -c '.data.ambiguous, .data.recommendations[0]'

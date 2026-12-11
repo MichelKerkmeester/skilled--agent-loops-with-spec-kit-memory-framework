@@ -199,7 +199,7 @@
     ],
     "causal_summary": "The mode's vocabulary was the contract's vocabulary",
     "created_at": "2026-09-06T06:39:02.253Z",
-    "last_save_at": "2026-11-10T05:26:22.506Z",
+    "last_save_at": "2026-12-11T15:08:56.432Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,14 +211,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:540c62caadcf6bc1f48576fc78f3c4416245140b9ada5b76f5e568af4f0fd95c",
+    "source_fingerprint": "sha256:1258d40f82e47adcec2fe8d3e5d4aa887bb709f217cced3e8d237617a12de268",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "6f3ae3a154055168dc55d80b911a76dbe5d07339b09b536e7b29be00aa939c75",
       "plan.md": "51f06e1d2673a7450945951f156d877c883d985f1ebdc15bb36b465b5bc55bb3",
       "tasks.md": "f15097e1f9a0082320c4d249b9ed899a7cedbe6925aa80429f178fbe1cc99477",
       "decision-record.md": "a64df87fefe18c215a9eb8674847f5bb94534a10d630f15b2c96a5d3198e5b79",
-      "implementation-summary.md": "f1e910a9581b3075136272aff1085ca3dc4089ddbc32571efe27c1f6fdea421b"
+      "implementation-summary.md": "b7e941fffee9f29f87bba4fcba48267ad26a01f94906ca19a0a8243f8e514642"
     },
     "last_active_child_id": null,
     "last_active_at": null

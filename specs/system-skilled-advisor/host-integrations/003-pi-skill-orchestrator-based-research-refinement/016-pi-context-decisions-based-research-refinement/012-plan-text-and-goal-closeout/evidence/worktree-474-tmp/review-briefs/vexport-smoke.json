@@ -506,10 +506,6 @@
       "source": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/vibe-review-smoke-G1hmDL/.vibe-home/hooks.toml"
     },
     {
-      "message": "Duplicate hook name: 'classifier-injection-screen'",
-      "source": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/vibe-review-smoke-G1hmDL/.vibe-home/hooks.toml"
-    },
-    {
       "message": "Duplicate hook name: 'compaction-post-tool'",
       "source": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/vibe-review-smoke-G1hmDL/.vibe-home/hooks.toml"
     },

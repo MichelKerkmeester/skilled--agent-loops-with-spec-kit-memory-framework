@@ -251,7 +251,7 @@ Do not inline full source bodies. Do not dispatch the retired standalone context
 | File | Dimensions Reviewed | Last Iteration | Findings | Status |
 |------|-------------------|----------------|----------|--------|
 | validate-playbook-package.cjs + test | - | - | - | pending |
-| cli-external-orchestration playbooks (127 files) | - | - | - | pending |
+| system-cli-orchestration playbooks (127 files) | - | - | - | pending |
 | skill playbook families (85 files) | - | - | - | pending |
 | sk-doc bump, changelog, manifest, Hermes mirror (9 files) | - | - | - | pending |
 <!-- MACHINE-OWNED: END -->

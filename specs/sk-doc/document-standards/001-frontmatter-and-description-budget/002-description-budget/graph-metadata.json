@@ -44,8 +44,7 @@
       ".skilled/skills/sk-code/SKILL.md",
       ".skilled/agents/design.md",
       ".claude/agents/design.md",
-      ".skilled/skills/cli-classifier/SKILL.md",
-      ".skilled/skills/cli-external-orchestration/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/SKILL.md",
       ".skilled/skills/system-spec-kit/SKILL.md",
       ".skilled/skills/sk-doc/SKILL.md",
       ".skilled/skills/sk-design/SKILL.md",
@@ -56,7 +55,8 @@
       ".skilled/skills/sk-doc/sk-create-skill/references/shared/common-pitfalls.md",
       ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-md-template.md",
       ".skilled/skills/sk-doc/shared/assets/skill-contract.json",
-      ".pi/agents/design.md"
+      ".pi/agents/design.md",
+      ".codex/agents/design.toml"
     ],
     "entities": [
       {
@@ -138,6 +138,12 @@
         "source": "derived"
       },
       {
+        "name": "design.toml",
+        "kind": "file",
+        "path": ".codex/agents/design.toml",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -196,17 +202,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Seven authored descriptions sit over their soft target and the project total runs 1,251 characters over its 5,600 ceiling",
     "created_at": "2026-10-03T05:27:42Z",
-    "last_save_at": "2026-11-10T05:36:49.903Z",
+    "last_save_at": "2026-12-11T15:08:56.732Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,13 +215,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:d1feef6c09b4a70e66e4b41c41954b2f3a5638a1aa8be6ad5e33f5f8e2b46198",
+    "source_fingerprint": "sha256:a2a495747997c51c6178b786b36911233bea538fa1f2f50d8051cdf8a83b0f78",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d9a8fa100fd45691bb921fe72148d2d901860ef7207993bee0435f537c24cca4",
-      "plan.md": "fc151a6fdd3b0a8d6fc0fc508f7ac932d71035bd8d53464802d3323c9a17ecf5",
-      "tasks.md": "aeda7464d59b13c112e8358bed2b2231c9d31a4438452df5cf2f3d0dfacc7279",
-      "implementation-summary.md": "aa907ffb113527bad41909b7d64202e2ed52de8679bee4ef40a57e5f3ed735bd"
+      "spec.md": "1277ad3752b09aeb72d36051ed2f5a05f7d0d165d89434f89b6a80bba75401f8",
+      "plan.md": "9f50f98fa004e24355ae7d00b159093a96d20655667f5857632ccd4048157115",
+      "tasks.md": "2b4b7daccd7494889041c669cba6fccda480e3a58550a702af7d7d5333af3f3f",
+      "implementation-summary.md": "42843c832b3868735428d9692935ae96152f7bd9fb8ba885ec162795346bbdc9"
     },
     "last_active_at": null
   }

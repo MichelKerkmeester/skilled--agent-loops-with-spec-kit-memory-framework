@@ -1,0 +1,29 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/opencode-platform/003-opencode-worktree-confinement",
+  "description": "An OpenCode 2 worker started inside a linked git worktree read and wrote files in the main checkout instead",
+  "keywords": [
+    "opencode",
+    "worker",
+    "started",
+    "inside",
+    "linked",
+    "git",
+    "worktree",
+    "read",
+    "wrote",
+    "files",
+    "main",
+    "checkout",
+    "instead"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.761Z",
+  "specId": "003",
+  "folderSlug": "opencode-worktree-confinement",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

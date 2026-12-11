@@ -23,7 +23,7 @@ _memory:
       - ".opencode/skills/system-skill-advisor/mcp-server/scripts/skill_advisor.py"
       - ".opencode/skills/system-skill-advisor/mcp-server/tests/parity/python-ts-parity.vitest.ts"
       - ".opencode/skills/system-spec-kit/SKILL.md"
-      - ".opencode/skills/cli-external-orchestration/graph-metadata.json"
+      - ".opencode/skills/system-cli-orchestration/graph-metadata.json"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "2026-09-05-052-008-drift-after-closure"
@@ -148,7 +148,7 @@ prompts, the seventh spelling fixed, and the validator gap given its own decisio
 | `.opencode/skills/system-spec-kit/runtime/cli/spec/validate.sh` | Modified, landed in `ccbff09cfb` | Same root for the TypeScript orchestrator lane |
 | `.opencode/skills/system-spec-kit/runtime/cli/tests/inline-gate-renderer.vitest.ts` | Modified | The fourth one-level-short loader spelling, found by the review |
 | `.opencode/skills/system-spec-kit/SKILL.md` | Modified | `trigger-phrases` removed from the keyword line, ending the collision |
-| `.opencode/skills/cli-external-orchestration/graph-metadata.json` | Modified | `spec kit runtime` removed from both intent-signal lists |
+| `.opencode/skills/system-cli-orchestration/graph-metadata.json` | Modified | `spec kit runtime` removed from both intent-signal lists |
 | `.opencode/skills/system-skill-advisor/mcp-server/scripts/skill_advisor.py` | Modified | Database resolved through the same directory override the native resolver honours |
 | `.opencode/skills/system-skill-advisor/mcp-server/tests/parity/python-ts-parity.vitest.ts` | Modified | Regime pinned before a dynamic import, pins 109 and 102, seven accepted rows with reasons |
 | `research/gate-a-rerun-2026-09-05.tsv` | Created | 388 rows before the fixes, recorded bucket beside the re-run bucket |

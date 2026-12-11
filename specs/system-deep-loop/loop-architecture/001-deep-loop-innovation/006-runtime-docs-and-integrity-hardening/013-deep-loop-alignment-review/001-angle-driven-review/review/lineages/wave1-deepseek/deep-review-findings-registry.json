@@ -147,8 +147,8 @@
       "category": "traceability",
       "status": "active",
       "dimension": "traceability",
-      "title": "cli-external-orchestration ROUTER.md omits the seventh registered mode cli-hermes in all three roster statements",
-      "file": ".opencode/skills/cli-external-orchestration/ROUTER.md",
+      "title": "system-cli-orchestration ROUTER.md omits the seventh registered mode cli-hermes in all three roster statements",
+      "file": ".opencode/skills/system-cli-orchestration/ROUTER.md",
       "line": 24,
       "firstSeen": 2,
       "lastSeen": 2,
@@ -168,8 +168,8 @@
       "category": "traceability",
       "status": "active",
       "dimension": "traceability",
-      "title": "cli-external-orchestration SKILL.md:74 says all six modes against seven in the same file and five other statements",
-      "file": ".opencode/skills/cli-external-orchestration/SKILL.md",
+      "title": "system-cli-orchestration SKILL.md:74 says all six modes against seven in the same file and five other statements",
+      "file": ".opencode/skills/system-cli-orchestration/SKILL.md",
       "line": 74,
       "firstSeen": 2,
       "lastSeen": 2,
@@ -189,8 +189,8 @@
       "category": "traceability",
       "status": "active",
       "dimension": "traceability",
-      "title": "cli-external-orchestration splits the mode-registry/hub-router version pair that sk-code keeps in parity",
-      "file": ".opencode/skills/cli-external-orchestration/mode-registry.json",
+      "title": "system-cli-orchestration splits the mode-registry/hub-router version pair that sk-code keeps in parity",
+      "file": ".opencode/skills/system-cli-orchestration/mode-registry.json",
       "line": 3,
       "firstSeen": 2,
       "lastSeen": 2,
@@ -211,7 +211,7 @@
       "status": "active",
       "dimension": "traceability",
       "title": "cli-hermes leaf set carries a lane-unique reference no ROUTER.md sentence describes",
-      "file": ".opencode/skills/cli-external-orchestration/leaf-manifest.json",
+      "file": ".opencode/skills/system-cli-orchestration/leaf-manifest.json",
       "line": 1,
       "firstSeen": 2,
       "lastSeen": 2,
@@ -465,7 +465,7 @@
       "severityIfFiled": "P2",
       "title": "cli README conformance table claims a validator pass the hub does not earn",
       "withdrawnReason": "Executed the cited validator: exit 0, all hard invariants passed, 0 warnings. The claim is true. The adjacent gate-coverage observation was carried to angle 15 as a hand-off note instead of filed here.",
-      "evidenceRef": ".opencode/skills/cli-external-orchestration/README.md:124"
+      "evidenceRef": ".opencode/skills/system-cli-orchestration/README.md:124"
     }
   ]
 }

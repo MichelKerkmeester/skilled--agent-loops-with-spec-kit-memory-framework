@@ -20,9 +20,8 @@ OK           128  skill     sk-doc
 OK           128  skill     sk-prompt
 OK           127  skill     sk-code
 OK           127  agent     design  (mirrored: 2 surfaces)
-OK           126  skill     cli-classifier
 OK           125  skill     mcp-code-mode
-OK           124  skill     cli-external-orchestration
+OK           124  skill     system-cli-orchestration
 OK           122  skill     sk-git
 OK           122  skill     sk-vision
 OK           121  skill     cli-orca
@@ -34,10 +33,9 @@ audit exit=0
 == quick_validate sk-code
 ✅ Skill is valid!
 exit=0
-== quick_validate cli-classifier
 ✅ Skill is valid!
 exit=0
-== quick_validate cli-external-orchestration
+== quick_validate system-cli-orchestration
 ✅ Skill is valid!
 exit=0
 == quick_validate system-spec-kit

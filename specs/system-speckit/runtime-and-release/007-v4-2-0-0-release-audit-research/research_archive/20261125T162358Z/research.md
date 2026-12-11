@@ -55,7 +55,7 @@ No P0 was found. The audit is not exhaustive: both lineages stopped on the itera
 
 **D4 | P2 | The overlay guard count is stale.** Notes line 817: "20 of 20". `node --test .skilled/hooks/overlay-guard/lib/overlay-guard.test.cjs` at HEAD prints `tests 21`, `pass 21`, `fail 0`. The newest test commit, `3bfd5e111fc` (2026-11-21), predates the notes' last edit.
 
-**D5 | P2 | The delegation list at line 823 omits twelve components that gained entries in the window.** Line 823 names 14 components that "have their own entries for this release". `git diff --name-only --diff-filter=A v4.1.0.0 HEAD` also adds entries for `sk-code` (v3.12.2.0 to v3.12.5.0), `sk-doc` (v2.10.1.0), `sk-create-skill` (v1.16.1.0), `sk-git` (v1.11.13.0 to v1.11.15.0), `sk-design` (v3.0.3.0), `cli-classifier` (v0.8.10.0), `cli-external-orchestration` (v2.1.1.0), `mcp-code-mode` (v1.0.19.0), `mcp-click-up`, `mcp-figma`, `mcp-mobbin` and `mcp-refero`. Devin found two of these, and the orchestrator's listing found the rest. M4, M5 and M9 sit in components this list skips.
+**D5 | P2 | The delegation list at line 823 omits eleven components that gained entries in the window.** Line 823 names 14 components that "have their own entries for this release". `git diff --name-only --diff-filter=A v4.1.0.0 HEAD` also adds entries for `sk-code` (v3.12.2.0 to v3.12.5.0), `sk-doc` (v2.10.1.0), `sk-create-skill` (v1.16.1.0), `sk-git` (v1.11.13.0 to v1.11.15.0), `sk-design` (v3.0.3.0), `system-cli-orchestration` (v2.1.1.0), `mcp-code-mode` (v1.0.19.0), `mcp-click-up`, `mcp-figma`, `mcp-mobbin` and `mcp-refero`. Devin found two of these, and the orchestrator's listing found the rest. M4, M5 and M9 sit in components this list skips.
 
 ## 5. BUG: defects in window code
 

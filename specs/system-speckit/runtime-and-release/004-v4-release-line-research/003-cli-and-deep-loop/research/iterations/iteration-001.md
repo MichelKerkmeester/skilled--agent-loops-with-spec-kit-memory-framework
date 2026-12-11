@@ -61,7 +61,7 @@ Registry side, for the "it is a real kind" half:
 [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:11] and
 [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:106].
 Adapter side: [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:3099].
-Hub mode side: [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:8].
+Hub mode side: [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:8].
 
 This is the exact class of defect v4.0.0.0 claimed to have closed ("the executor you name is the
 one that runs", [SOURCE: .skilled/changelog/skilled/v4.0.0.0.md:127]) and v4.0.0.16 claimed to
@@ -86,14 +86,14 @@ kinds — Codex, Claude Code, OpenCode, Cursor, Devin, Pi — and omits `DSH_DEF
 The omission is load-bearing because the same test asserts that each covered packet publishes a
 `Fan-out fallback:` line. Six of the seven packets do; `cli-deepseek-harness` does not. So the
 guard has a hole exactly where the newest executor kind was added, and nothing fails to say so.
-The other six lines are present, e.g. [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/ROUTER.md:59]
-and [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:146].
+The other six lines are present, e.g. [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/ROUTER.md:59]
+and [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md:146].
 
 **Verify**
 
 ```bash
-grep -rn 'Fan-out fallback:' .skilled/skills/cli-external-orchestration/*/SKILL.md \
-  .skilled/skills/cli-external-orchestration/*/ROUTER.md   # 6 hits, no cli-deepseek-harness
+grep -rn 'Fan-out fallback:' .skilled/skills/system-cli-orchestration/*/SKILL.md \
+  .skilled/skills/system-cli-orchestration/*/ROUTER.md   # 6 hits, no cli-deepseek-harness
 ```
 
 ### f-iter001-003 — `if_cli_copilot` is unreachable, and its presence makes the branch count look correct
@@ -122,7 +122,7 @@ would need to move onto a live branch or be retired with it.
 
 ```bash
 grep -rn 'cli-copilot' .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts \
-  .skilled/skills/cli-external-orchestration/mode-registry.json   # exit 1, no matches
+  .skilled/skills/system-cli-orchestration/mode-registry.json   # exit 1, no matches
 grep -c 'if_cli_' .skilled/commands/deep/assets/deep-review-auto.yaml  # 7 branches, 7 kinds, different sets
 ```
 
@@ -180,11 +180,11 @@ grep -n 'record_executor_audit\|if_cli_' .skilled/commands/deep/assets/deep-rese
 **Type** UX · **Severity** P2 · **Release** v4.0.0.16 · **Confidence** high
 
 `cli-devin` states a default of `swe` for hand-written dispatch at
-[SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:100], and a fan-out fallback
-of **SWE 2 Max** at [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:146].
+[SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md:100], and a fan-out fallback
+of **SWE 2 Max** at [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md:146].
 `cli-claude-code` does the same with `claude-sonnet-5-5` at
-[SOURCE: .skilled/skills/cli-external-orchestration/cli-claude-code/SKILL.md:106] against an Opus
-fallback at [SOURCE: .skilled/skills/cli-external-orchestration/cli-claude-code/SKILL.md:108].
+[SOURCE: .skilled/skills/system-cli-orchestration/cli-claude-code/SKILL.md:106] against an Opus
+fallback at [SOURCE: .skilled/skills/system-cli-orchestration/cli-claude-code/SKILL.md:108].
 
 Both lines are correct in their own context, and the split is deliberate (see Ruled Out). The
 defect is that neither line says which context it governs, so an operator reading §"Default model"
@@ -195,7 +195,7 @@ will not look.
 **Verify**
 
 ```bash
-sed -n '100p;146p' .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md
+sed -n '100p;146p' .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md
 ```
 
 ### f-iter001-007 — v4.0.0.0 roster counts are stale and are the only roster summary in the notes
@@ -224,14 +224,14 @@ v4.0.0.0 lists the seven as "Cursor and Hermes join OpenCode, Claude Code, Codex
 ([SOURCE: .skilled/changelog/skilled/v4.0.0.0.md:48]). v4.0.2.0 removes Hermes and adds DeepSeek
 Harness ([SOURCE: .skilled/changelog/skilled/v4.0.2.0.md:160]). The count survived at seven, so
 every check that validates "seven bridges" — including the registry prose "All seven modes route
-by hub membership" at [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:8] —
+by hub membership" at [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:8] —
 passes while the set it names is different. Membership, not cardinality, is the thing to assert.
 
 **Verify**
 
 ```bash
-ls .skilled/skills/cli-external-orchestration/ | grep '^cli-'   # 7, none of them hermes
-grep -c 'workflowMode' .skilled/skills/cli-external-orchestration/mode-registry.json
+ls .skilled/skills/system-cli-orchestration/ | grep '^cli-'   # 7, none of them hermes
+grep -c 'workflowMode' .skilled/skills/system-cli-orchestration/mode-registry.json
 ```
 
 ### f-iter001-009 — the canonical state-log row drops the identity and answer fields the contract makes mandatory
@@ -303,7 +303,7 @@ That is a deliberate asymmetry, not a drift: an unenforced kind has nothing to k
   `'{config.executor.*}'` substitutions were not audited one by one, and the two confirm YAMLs were
   only spot-checked for branch presence.
 - Mode retirement (v4.0.0.7): not started.
-- Convergence, write containment, cli-classifier/cli-jev, hub canon, over-engineering beyond the
+- Convergence, write containment, hub canon, over-engineering beyond the
   copilot branch, UX beyond the packet-default split, extension, executor failure handling: not started.
 
 ## RULED OUT

@@ -68,8 +68,7 @@ while unset, without stopping work.
 | Phase | Goal document |
 |-------|---------------|
 | 001 | `001-tooling-and-pilot/goal.md` |
-| 002 | `002-cli-external-orchestration/goal.md` |
-| 003 | `003-cli-jev/goal.md` |
+| 002 | `002-system-cli-orchestration/goal.md` |
 | 005 | `005-mcp-code-mode/goal.md` |
 | 006 | `006-mcp-tooling/goal.md` |
 | 007 | `007-sk-code/goal.md` |
@@ -118,7 +117,7 @@ and findings belong here.
 | Scope correction | Done | Two design-bundle files removed from the sk-design list (547 targets); driver accepts only version-named files |
 | Pilot style approval | Done | Operator approved with fixes on 2026-09-24, recorded in 001-tooling-and-pilot/implementation-summary.md |
 | D3 amendment | Done | Operator added cli-devin as a third Luna lane on 2026-09-25 after codex 0.157.0 broke and was reinstalled |
-| Fact-check strengthened | In Progress | Review found first-try passes that dropped facts (cli-jev v0.1.0.0, cli-cursor v1.4.1.0). brief-verify.md now lists lost identifiers and counts, corrections and unchanged statements as drops, verify runs at xhigh per D3, and a --reverify pass rechecks every kept file before its commit |
+| Fact-check strengthened | In Progress | Review found first-try passes that dropped facts (cli-cursor v1.4.1.0). brief-verify.md now lists lost identifiers and counts, corrections and unchanged statements as drops, verify runs at xhigh per D3, and a --reverify pass rechecks every kept file before its commit |
 | D3 amendment 2 | Done | Operator approved on 2026-09-25 two dispatches per CLI and cli-opencode (openai/gpt-6-luna, OpenAI oauth, so the GPT plan) as a fourth lane, after measuring zero usage-limit errors in 674 dispatch logs |
 | Lean workers | Done | Operator approved on 2026-09-25. Applied per dispatch inside this packet's driver, not as an AGENTS.md change: cli-pi skips context files, cli-codex skips the project doc if a probe confirms it. cli-devin and cli-opencode have no such switch and stay governed |
 | Speed changes | In Progress | Operator approved on 2026-09-25: resume the executor session on retries, a coverage self-check in the rewrite brief, Devin's fast tier, and trigger-index builds from a clean export so commits need no parking |

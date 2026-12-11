@@ -1,0 +1,14 @@
+Scrub complete: all 20 prompt-pack files are clean and the verification prints `LEFT: none`.
+
+What changed:
+1. Every `Research Topic:` line lost `.skilled/skills/cli-classifier/**` from the cluster path list.
+2. `Next focus:` and `Focus Area:` diff/path lists in iterations 11-14 dropped the classifier path.
+3. Iteration 15 lost the classifier phrasing from its P1 re-verify list, and its write-containment evidence now says "a package archive written by a sibling research folder" instead of naming the archive.
+4. `Hub canon` bullets now name only the `cli-external-orchestration` hub, and `Hub canon beyond the classifier` became `Hub canon` in iterations 10-26.
+5. `package_skill.py --strict` bullet in iterations 16-26 now covers the hub and the deep-loop modes.
+6. Deleted whole: the classifier/Jev key-question bullets in iterations 2, 3 and 4, the two iteration-3/4-era carried-forward bullets in iterations 4-26, and iteration 21's `Next focus:` and `Focus Area:` lines, which existed only for the removed transport.
+
+Verified on disk: per-file code-fence parity is 6 everywhere, no anchor comments exist in these files, every file still ends with a newline, no `injection`, `jev`, `typesafe` or `advisory` mentions remain, and only these 20 files in the `prompts/` folder carry my edits (the pre-existing `iteration-1.md` change was already there and I left it alone). The repo worktree has many other pre-existing modifications from earlier sessions; I did not touch them.
+
+FILES: specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/research/prompts/iteration-2.md, iteration-3.md, iteration-4.md, iteration-10.md, iteration-11.md, iteration-12.md, iteration-13.md, iteration-14.md, iteration-15.md, iteration-16.md, iteration-17.md, iteration-18.md, iteration-19.md, iteration-20.md, iteration-21.md, iteration-22.md, iteration-23.md, iteration-24.md, iteration-25.md, iteration-26.md
+LEFT: none

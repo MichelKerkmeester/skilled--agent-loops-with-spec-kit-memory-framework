@@ -143,7 +143,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | S15 | Verify the whole change | Me | Scratch only | Section 5, then `validate.sh --strict` |
 
 ### Lane Rules
-- Every brief opens with the child-dispatch preamble from `.skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md`, names this folder as the pre-approved spec folder and inlines the right persona: `markdown` for prose, `code` for TypeScript and Python.
+- Every brief opens with the child-dispatch preamble from `.skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md`, names this folder as the pre-approved spec folder and inlines the right persona: `markdown` for prose, `code` for TypeScript and Python.
 - Every brief uses the RCAF skeleton, carries one change and names its forbidden tools: no git write, no `generate-context.js`, no `validate.sh` and no sync, repair, route or index script.
 - Judgment lanes run `SYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 devin -p --model deepseek-v4-1-flash-max --permission-mode auto --prompt-file <brief> </dev/null`. They write nothing and return JSON lines on stdout.
 - Edit lanes run `pi -p --offline --model opencode-go/deepseek-v4.1-flash --thinking max --tools read,edit,write </dev/null` with `PI_BLACKHOLE_PASSIVE=true`. The operator did not approve `--permission-mode dangerous`, so no lane used it.

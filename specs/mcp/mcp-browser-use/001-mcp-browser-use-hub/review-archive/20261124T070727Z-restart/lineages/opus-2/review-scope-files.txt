@@ -7,7 +7,7 @@
 .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/010-mcp-browser-use/lib/policy-card.cjs
 .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/010-mcp-browser-use/lib/registry-compiler.cjs
 .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/010-mcp-browser-use/lib/router.cjs
-.skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json
+.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json
 .skilled/bin/lib/compiled-routing/013-live-activation/activation/mcp-browser-use/fence-state.json
 .skilled/bin/lib/compiled-routing/013-live-activation/activation/mcp-browser-use/manifest.json
 .skilled/bin/lib/compiled-routing/013-live-activation/activation/mcp-tooling/manifest.json
@@ -23,8 +23,8 @@
 .skilled/commands/doctor/scripts/skill-graph-freshness.cjs
 .skilled/commands/doctor/scripts/tests/check-mcp-mutation-class.test.sh
 .skilled/scripts/git-hooks/pre-commit
-.skilled/skills/cli-external-orchestration/cli-devin/references/providers-and-models.md
-.skilled/skills/cli-external-orchestration/cli-devin/SKILL.md
+.skilled/skills/system-cli-orchestration/cli-devin/references/providers-and-models.md
+.skilled/skills/system-cli-orchestration/cli-devin/SKILL.md
 .skilled/skills/mcp-browser-use/benchmark/README.md
 .skilled/skills/mcp-browser-use/benchmark/reports/2026-11-21--manual-testing-playbook--hub-routing/README.md
 .skilled/skills/mcp-browser-use/benchmark/reports/2026-11-21--manual-testing-playbook--hub-routing/source.md

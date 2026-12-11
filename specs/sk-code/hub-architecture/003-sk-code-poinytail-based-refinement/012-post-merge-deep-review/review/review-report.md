@@ -69,9 +69,8 @@ Ranked. Every row was rerun or read by the orchestrator. Each recommendation nam
 
 | Known item | Status | Evidence |
 |------------|--------|----------|
-| Canary `jev-transport-single` defers | CONFIRMED, pre-existing (R6-COR-001) | `all-canaries.cjs` prints `FAIL 004-cli-external-orchestration jev-transport-single defer`, `all hubs failures 1`. Fixture last changed `01829ed9e4` (2026-09-20), before the epic; cli-jev now lives in the cli-classifier hub. Fix: update the fixture case to the hub's current answer |
 | Admission test pins 80 against 86 | CONFIRMED, pre-existing (R3-COR-001) | `86 !== 80` at `compiled-route-admission.test.cjs:241`. The same loader counts 86 at merge base `2a1554bc4a` and at upstream `ba56b03412`, so the epic did not cause it. Fix: change the constant at line 32 to 86 |
-| Manifest test 26 pass 16 fail | CONFIRMED, pre-existing | `node --test .skilled/bin/tests/compiled-route-manifest.test.cjs` prints `# pass 26 # fail 16`: "authored closure failed to resolve hubs: cli-classifier" and `7 !== 6` at line 1127. Iteration 7 "refuted" this by running the leaf-manifest suites, which are the wrong files. The test and `compiled-route-sync.cjs` are untouched in the range |
+| Manifest test 26 pass 16 fail | CONFIRMED, pre-existing | `node --test .skilled/bin/tests/compiled-route-manifest.test.cjs` prints `# pass 26 # fail 16`: `7 !== 6` at line 1127. Iteration 7 "refuted" this by running the leaf-manifest suites, which are the wrong files. The test and `compiled-route-sync.cjs` are untouched in the range |
 | Advisor battery 13/17, 2/5 | CONFIRMED | `advisor-battery.cjs` prints `positives 13/17 negatives-false-positive 2/5`; below SA-001's own pass bar, held to "no worse" by the epic |
 | 36 HVR hard blockers in sk-code `SKILL.md` | CONFIRMED, not epic-caused | `hvr_scan.py` prints 36 (27 semicolons, 9 em dashes); the merge base copy prints 37 |
 | 500 ms stdin deadline on 3 s hosts | CONFIRMED as designed | `SHORT_HOST_STDIN_TIMEOUT_MS = 500` at `shared-stdin.ts:23` and `hook-adapter-shared.mjs:17`; no test writes after the deadline (R2-COR-002), and a probe showed the late write is ignored. Recommendation: build nothing |
@@ -88,7 +87,7 @@ Ranked. Every row was rerun or read by the orchestrator. Each recommendation nam
 1. Hook stdin coverage gap: item 1.
 2. Stale docs and claims: items 2, 6, 7, 8, 9, 10.
 3. Checker observability: items 3 and 5.
-4. Pre-existing test pins: the admission constant, the jev canary fixture and the manifest test's cli-classifier closure.
+4. Pre-existing test pins: the admission constant and the manifest test's hub-count pin.
 5. Parent goal criterion 3: item 4, the operator's call.
 
 ## 6. Spec Seed

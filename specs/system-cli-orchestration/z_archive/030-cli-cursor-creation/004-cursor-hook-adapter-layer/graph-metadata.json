@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/030-cli-cursor-creation/004-cursor-hook-adapter-layer",
+  "spec_folder": "system-cli-orchestration/z_archive/030-cli-cursor-creation/004-cursor-hook-adapter-layer",
+  "parent_id": "system-cli-orchestration/z_archive/030-cli-cursor-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cursor hook adapters",
+      "cursor hooks.json",
+      "cursor guard hooks",
+      "cursor lifecycle hooks",
+      "cursor hook adapter plan",
+      "cursor hook adapter tasks",
+      "cursor hook adapter decision record",
+      "cursor hooks.json scope decision",
+      "cursor hook adapter summary",
+      "cursor hook delivery findings"
+    ],
+    "key_topics": [
+      "cursor",
+      "hook",
+      "adapters",
+      "hooks",
+      "json",
+      "guard",
+      "lifecycle",
+      "adapter",
+      "plan",
+      "tasks",
+      "decision",
+      "record"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "dist/hooks/cursor/session-start.js",
+      ".cursor/hooks.json",
+      ".opencode/skills/system-spec-kit/runtime/hooks/cursor/README.md",
+      ".codex/hooks.json",
+      ".devin/hooks.v1.json",
+      ".opencode/skills/system-spec-kit/runtime/hooks/codex/README.md",
+      "runtime/hooks/cursor/spec-gate-classify.mjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "session-start.js",
+        "kind": "code",
+        "path": "dist/hooks/cursor/session-start.js",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.json",
+        "kind": "config",
+        "path": ".cursor/hooks.json",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-spec-kit/runtime/hooks/cursor/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.v1.json",
+        "kind": "config",
+        "path": ".devin/hooks.v1.json",
+        "source": "derived"
+      },
+      {
+        "name": "spec-gate-classify.mjs",
+        "kind": "file",
+        "path": "runtime/hooks/cursor/spec-gate-classify.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Current Role",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Core Implementation",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Estimated Effort",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Depends On",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parallel Opportunities",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "This repo enforces its scope-lock, spec-folder, quality, and completion-evidence discipline through 7 guard hooks",
+    "created_at": "2026-07-24T04:46:37.220Z",
+    "last_save_at": "2026-12-11T15:09:12.861Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:2e69cba068d0f3abd7ad11f64143cbd829c8fb7476a3f177b145dac743b62177",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ba5c5323561870cbfa32c51f47d4c5907ec931336c806705c176381ab9618ce7",
+      "plan.md": "ef70bd679e87f2a6334940f18b8f5dc20e98f8478b3b4c9996f7192723e581cc",
+      "tasks.md": "a1f88cbf49c025511b24db2f538d4e496b801308691c2f05a95ff3bb11bee63f",
+      "decision-record.md": "5c9d1d9e5c26ac322f3dcc282c47a2767064f5a99eb23a8d38a855c396441814",
+      "implementation-summary.md": "2ef3b6dce8fc2cd21d9ccab1f2ec85e04cc2991ef22ed124948a3e5d90a76109"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

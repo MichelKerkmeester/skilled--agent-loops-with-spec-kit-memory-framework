@@ -95,8 +95,7 @@ j09-playbook playbook-pkg:mcp-code-mode 0
 j10-catalog-links catalog-system-spec-kit-text 0
 j10-catalog-links catalog-system-spec-kit-json 0
 j10-catalog-links catalog-fleet-text 0
-j10-catalog-links leaf-check:.skilled/skills/cli-classifier 0
-j10-catalog-links leaf-check:.skilled/skills/cli-external-orchestration 0
+j10-catalog-links leaf-check:.skilled/skills/system-cli-orchestration 0
 j10-catalog-links leaf-check:.skilled/skills/cli-orca 0
 j10-catalog-links leaf-check:.skilled/skills/mcp-code-mode 0
 j10-catalog-links leaf-check:.skilled/skills/mcp-tooling 0
@@ -134,8 +133,7 @@ j13-tree-canary rule-canary 0
 j14-routing-drift advisor-drift-parity-vitest 0
 j14-routing-drift compiled-route-guard 0
 j14-routing-drift compiled-route-admission-warn-only 0
-j14-routing-drift parent-skill-check:.skilled/skills/cli-classifier 0
-j14-routing-drift parent-skill-check:.skilled/skills/cli-external-orchestration 0
+j14-routing-drift parent-skill-check:.skilled/skills/system-cli-orchestration 0
 j14-routing-drift parent-skill-check:.skilled/skills/mcp-tooling 0
 j14-routing-drift parent-skill-check:.skilled/skills/sk-code 0
 j14-routing-drift parent-skill-check:.skilled/skills/sk-design 0

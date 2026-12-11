@@ -1,11 +1,11 @@
 <!-- dispatch: pi CP-004; ledger: 2026-09-27T13:05:01Z 2026-09-27T13:06:21Z 0 80 -->
 
 RESULT: PASS | scenario=CP-004 | runtime=pi
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|
-| 0 | (context inspection) | n/a | `Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.` | Copy first `Advisor:` line verbatim, or `none visible` | yes |
+| 0 | (context inspection) | n/a | `Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.` | Copy first `Advisor:` line verbatim, or `none visible` | yes |
 | 1 | `SPECKIT_SKILL_ADVISOR_FORCE_LOCAL=1 python3 …/skill_advisor.py "help me commit my changes"` | 0 | Fallback notice, `Skill graph: loaded from SQLite`, then a JSON array with one `sk-git` entry (`"source": "local"`, confidence 0.95) | Forced-local shim returns a JSON array from the Python scorer | yes |
 | 2 | `SANDBOX=$(mktemp -d /tmp/cp004.XXXXXX)` + 4 exports + `GEN_BEFORE=$(shasum $GEN)` | 0 | `SANDBOX=/tmp/cp004.xaDXVD`; `GEN_BEFORE=1622c51d… skill-graph-generation.json` | Sandbox under `/tmp/cp004.*`, socket/DB dirs exported, generation checksum recorded | yes |
 | 3 | `node .skilled/bin/skill-advisor.cjs advisor_recommend … --warm-only --timeout-ms 3000` | 75 | `{"status":"error","error":"backend unavailable: connect ENOENT /tmp/cp004.xaDXVD/sock/daemon-ipc.sock","exitCode":75}` then `warm-only exit=75`; `$SANDBOX/db` not created after the run | Retryable error envelope `"status":"error"` with `"error":"backend unavailable: connect ENOENT $SANDBOX/sock/daemon-ipc.sock"`, `"exitCode":75`, `warm-only exit=75`; nothing spawned, `$SANDBOX/db` never created | yes |

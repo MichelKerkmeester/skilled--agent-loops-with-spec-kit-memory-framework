@@ -47,7 +47,7 @@
       ".opencode/skills/sk-prompt/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json",
       ".opencode/skills/mcp-tooling/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json",
       ".opencode/skills/system-deep-loop/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json",
-      ".opencode/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json",
+      ".opencode/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json",
       ".opencode/skills/sk-doc/manual-testing-playbook/manual-testing-playbook.md",
       ".opencode/skills/mcp-tooling/manual-testing-playbook/manual-testing-playbook.md",
       ".opencode/skills/sk-prompt/manual-testing-playbook/manual-testing-playbook.md"
@@ -182,7 +182,7 @@
     ],
     "causal_summary": "The frozen scenario loader accepts id-only scenarios; today's `sk-doc` scenarios already load with null pass-criteria and noncritical status, and the standard authoring template omits typed manifest gold (CF-PB-1)",
     "created_at": "2026-07-20T21:51:32.363Z",
-    "last_save_at": "2026-10-07T18:13:11.946Z",
+    "last_save_at": "2026-12-11T15:08:59.477Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -191,13 +191,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:85415bc40d32b47a9f7f8cfe34ec5dd30a3c39e6b54aa705b8371f1ae8697dee",
+    "source_fingerprint": "sha256:510b6304eb2c164d6a15b75a53d482772872ba69498cfef35b226f9390ae8500",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "f6ce9141eb9f69f75c4c76340d3ff445371cd0a480fe0b34c257be7106c43107",
+      "spec.md": "2be8cb90703f70e016e9e09b4ea84a1662fc3b6e778bb08d9619643481d03a1d",
       "plan.md": "a9b54aab9051b83136971d3638bf8720651706468234faaf5c689f1d03647178",
-      "tasks.md": "9e4235081266f364501a52ad2e722ac3c30209105b9c2775de29250b574afb5b",
-      "implementation-summary.md": "eb8d59b84d11632676784dc223879fdaf6360dd722f0b4dc76b0f3e448433979"
+      "tasks.md": "595ad98e270c5e1d461c1c3844fea4b110a71793a6b552ae560c38634c860d7a",
+      "implementation-summary.md": "33b995a95cb824e5f95fcef3b3bb55b72ea30c6d977f5f30336299218b0e7343"
     },
     "last_active_child_id": null,
     "last_active_at": null

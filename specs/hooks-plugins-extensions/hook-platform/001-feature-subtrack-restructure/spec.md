@@ -90,7 +90,7 @@ The listing holds the feature sub-tracks this packet keeps, the broad sub-tracks
 The approved pairs live in `scratch/move-map/map.txt`; this is the roll-up by destination. Each count is the expected output of `ls -d specs/hooks-plugins-extensions/<sub-track>/[0-9]*/ | wc -l` once the map is applied, and the two held packets are not counted.
 
 - Packets each sub-track holds once the map is applied: `ask-surface-guard` 1, `decision-capture` 1, `directive-lifecycle` 3, `dispatch` 1, `dist-freshness` 2, `env-secret-guard` 1, `git-hooks` 4, `git-live-follow` 2, `git-preflight-and-message-gate` 2, `git-primary-reconcile` 2, `goal` 3, `hook-platform` 5, `pi-cache-optimizer` 9, `pi-fast-mode` 2, `retrieval-integrations` 1, `session-handover` 1, `skill-advisor` 2, `spec-gate` 1.
-- Sub-tracks that hold no packet yet: `classifier-injection-screen`, `codex-watchdog`, `completion`, `git-hooks-check`, `git-worktree-guard`, `hook-install`, `mcp-route-guard`, `overlay-guard`, `permission-policy`, `post-edit-quality`, `session-cleanup`, `session-lifecycle`, `task-dispatch`.
+- Sub-tracks that hold no packet yet: `codex-watchdog`, `completion`, `git-hooks-check`, `git-worktree-guard`, `hook-install`, `mcp-route-guard`, `overlay-guard`, `permission-policy`, `post-edit-quality`, `session-cleanup`, `session-lifecycle`, `task-dispatch`.
 <!-- /ANCHOR:scope -->
 
 ---

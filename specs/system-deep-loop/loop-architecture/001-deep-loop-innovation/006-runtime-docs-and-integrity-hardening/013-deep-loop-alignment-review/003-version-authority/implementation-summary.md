@@ -45,7 +45,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## 2. WHAT WAS BUILT
 
-Each hub now declares its SKILL.md as the release authority and its five routing artifacts carry that one version: system-deep-loop at 3.0.0.0, sk-code at 4.2.2.0, cli-external-orchestration at 1.5.0.0, where before they spanned six disagreeing values. SKILL.md earns the role because its version already matches the newest changelog entry in every skill root, and each file now says so. The hub-router schema doc, which defined version as either the router schema version or the artifact version in one sentence, gives it one meaning. Six compiled activation manifests are re-minted in the same change, because three of the edited files are raw-byte inputs to the compiled policy hash, and the three compiled command contracts are regenerated for the same reason.
+Each hub now declares its SKILL.md as the release authority and its five routing artifacts carry that one version: system-deep-loop at 3.0.0.0, sk-code at 4.2.2.0, system-cli-orchestration at 1.5.0.0, where before they spanned six disagreeing values. SKILL.md earns the role because its version already matches the newest changelog entry in every skill root, and each file now says so. The hub-router schema doc, which defined version as either the router schema version or the artifact version in one sentence, gives it one meaning. Six compiled activation manifests are re-minted in the same change, because three of the edited files are raw-byte inputs to the compiled policy hash, and the three compiled command contracts are regenerated for the same reason.
 <!-- /ANCHOR:what-built -->
 
 ---

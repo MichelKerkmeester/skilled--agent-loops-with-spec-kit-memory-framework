@@ -29,7 +29,7 @@ _Worktree `.worktrees/0089-sk-doc-default-routing-cutover` (branch `sk-doc/0089-
 |---|---|---|
 | sk-code | **compiled-serving** (23/0) | routing fixed (recipe below); `b903b8af9a` |
 | sk-prompt | **compiled-serving** (5/0) | harness fix alone unblocked it; re-run live 2026-07-21, exact match |
-| cli-external-orchestration | **compiled-serving** (8/0) | harness fix alone; `b903b8af9a` |
+| system-cli-orchestration | **compiled-serving** (8/0) | harness fix alone; `b903b8af9a` |
 | sk-design | **compiled-serving** (38/0) | TV-003 over-detection fixed; `a381edc1f8` |
 | sk-doc | **compiled-serving** (32/0) | under-routing fixed (`66d179b023`) then SD-015 closed the rest (`7c323e90a9`); re-run live 2026-07-21, exact match |
 | system-deep-loop | **compiled-serving** (21/0) | `a381edc1f8` |

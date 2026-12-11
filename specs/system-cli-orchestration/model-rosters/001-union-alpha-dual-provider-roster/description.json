@@ -1,0 +1,26 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/model-rosters/001-union-alpha-dual-provider-roster",
+  "description": "Union Alpha is a free stealth model that both CLIs already see, on two providers at once",
+  "keywords": [
+    "union",
+    "alpha",
+    "free",
+    "stealth",
+    "model",
+    "clis",
+    "already",
+    "see",
+    "two",
+    "providers"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.041Z",
+  "specId": "001",
+  "folderSlug": "union-alpha-dual-provider-roster",
+  "parentChain": [
+    "system-cli-orchestration",
+    "model-rosters"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

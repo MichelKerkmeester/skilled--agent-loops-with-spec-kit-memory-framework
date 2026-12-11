@@ -78,8 +78,8 @@ def test_the_file_parser_matches_the_hooks_resolver(tmp_path):
 
 # The docs say to copy the example and uncomment the lines you want, so every
 # switch line must take effect as written, trailing comment and all. Most lines
-# turn a switch on, while a kill switch such as JEV_FEATURES=0 sets the value
-# that turns its feature off, so each line is held to the value it shows.
+# turn a switch on, while a kill switch such as SESSION_HANDOVER_GOAL=0 sets the
+# value that turns its feature off, so each line is held to the value it shows.
 def test_every_example_line_works_once_uncommented(tmp_path):
     example = REPO_ROOT / ".skilled" / "hooks" / "hook-flags.env.example"
     switch_line = re.compile(r"^# ([A-Z][A-Z0-9_]*)=(\S+)")

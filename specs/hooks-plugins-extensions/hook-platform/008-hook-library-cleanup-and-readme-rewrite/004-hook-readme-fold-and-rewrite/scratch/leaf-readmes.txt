@@ -1,9 +1,3 @@
-hooks/classifier-injection-screen/claude/README.md
-hooks/classifier-injection-screen/devin/README.md
-hooks/classifier-injection-screen/dsh/README.md
-hooks/classifier-injection-screen/lib/README.md
-hooks/classifier-injection-screen/pi/README.md
-hooks/classifier-injection-screen/tests/README.md
 hooks/cli-dispatch/claude/README.md
 hooks/cli-dispatch/codex/README.md
 hooks/cli-dispatch/cursor/README.md

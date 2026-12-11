@@ -473,7 +473,7 @@
     },
     {
       "id": "finding-2-9-the-early-range-is-dominated-by-spec-archive-churn-not-framework-change-v4-0-0-0",
-      "text": "**The early range is dominated by spec-archive churn, not framework change.** `v4.0.0.0..v4.0.1.0` is 142,262 files changed with 6,451,293 insertions and 16,124,638 deletions, but the mass sits in deleted historical spec trees: `specs/cli-orca` 28,860 files with 5,757,589 deletions against 49 insertions, `specs/cli-external-orchestration` 20,520 files with 5,122,019 deletions, `specs/sk-communication` 8,612 files with 2,894,517 deletions and zero insertions. The actual framework surface, `.skilled/skills`, is 8,122 files (566,711 insertions, 439,732 deletions). File counts must never be used as a measure of user-visible change in README prose. [INFERENCE: `git diff --shortstat --no-renames v4.0.0.0..v4.0.1.0` plus `git diff --numstat` aggregation, Actions Taken 4-6]",
+      "text": "**The early range is dominated by spec-archive churn, not framework change.** `v4.0.0.0..v4.0.1.0` is 142,262 files changed with 6,451,293 insertions and 16,124,638 deletions, but the mass sits in deleted historical spec trees: `specs/cli-orca` 28,860 files with 5,757,589 deletions against 49 insertions, `specs/system-cli-orchestration` 20,520 files with 5,122,019 deletions, `specs/sk-communication` 8,612 files with 2,894,517 deletions and zero insertions. The actual framework surface, `.skilled/skills`, is 8,122 files (566,711 insertions, 439,732 deletions). File counts must never be used as a measure of user-visible change in README prose. [INFERENCE: `git diff --shortstat --no-renames v4.0.0.0..v4.0.1.0` plus `git diff --numstat` aggregation, Actions Taken 4-6]",
       "addedAtIteration": 2,
       "sources": [
         "`.skilled/changelog/skilled/v4.0.1.0.md:1-196` (full)",
@@ -501,7 +501,7 @@
     },
     {
       "id": "finding-2-7-the-v4-0-2-0-release-notes-253-lines-title-the-release-skilled-in-your-own-proje",
-      "text": "**The v4.0.2.0 release notes (253 lines) title the release \"Skilled in Your Own Project\" and add the root `INSTALL-SKILLED.md` plus `system-skilled-doctor`, which takes ownership of ten setup commands and adds `/doctor:overlay` (`status`, `apply`, `repin`, `--rollback <run-id>`) for a vendored copy's local edits.** Its closure list names ten packets: `system-skilled-doctor/001-skill-and-overlay-build`, `other/004-context-paging`, `cli-external-orchestration/085-cli-deepseek-harness-creation`, `cli-external-orchestration/086-cli-hermes-deprecation`, `system-speckit/037-symlinked-runtime-root`, `mcp-tooling/026-clickup-doc-divider-spacing`, `hooks-plugins-extensions/027-ask-surface-enforcement`, `sk-doc/055-changelog-system/005-concise-release-format`, `sk-code/019-surface-consistency-research`, `system-speckit/047-v4-release-line-research`. [SOURCE: .skilled/changelog/skilled/v4.0.2.0.md:2] [SOURCE: .skilled/changelog/skilled/v4.0.2.0.md:22] [SOURCE: .skilled/changelog/skilled/v4.0.2.0.md:66] [SOURCE: .skilled/changelog/skilled/v4.0.2.0.md:32]",
+      "text": "**The v4.0.2.0 release notes (253 lines) title the release \"Skilled in Your Own Project\" and add the root `INSTALL-SKILLED.md` plus `system-skilled-doctor`, which takes ownership of ten setup commands and adds `/doctor:overlay` (`status`, `apply`, `repin`, `--rollback <run-id>`) for a vendored copy's local edits.** Its closure list names ten packets: `system-skilled-doctor/001-skill-and-overlay-build`, `other/004-context-paging`, `system-cli-orchestration/085-cli-deepseek-harness-creation`, `system-cli-orchestration/086-cli-hermes-deprecation`, `system-speckit/037-symlinked-runtime-root`, `mcp-tooling/026-clickup-doc-divider-spacing`, `hooks-plugins-extensions/027-ask-surface-enforcement`, `sk-doc/055-changelog-system/005-concise-release-format`, `sk-code/019-surface-consistency-research`, `system-speckit/047-v4-release-line-research`. [SOURCE: .skilled/changelog/skilled/v4.0.2.0.md:2] [SOURCE: .skilled/changelog/skilled/v4.0.2.0.md:22] [SOURCE: .skilled/changelog/skilled/v4.0.2.0.md:66] [SOURCE: .skilled/changelog/skilled/v4.0.2.0.md:32]",
       "addedAtIteration": 2,
       "sources": [
         "`.skilled/changelog/skilled/v4.0.1.0.md:1-196` (full)",
@@ -652,24 +652,6 @@
       ]
     },
     {
-      "id": "finding-3-7-seven-skills-are-hubs-with-a-mode-registry-json-and-together-they-route-42-modes",
-      "text": "**Seven skills are hubs with a `mode-registry.json`, and together they route 42 modes.** `sk-doc` carries 15, `cli-external-orchestration` and `mcp-tooling` 8 each, `sk-code` 5, `sk-design` 3, `system-deep-loop` 2 and `cli-classifier` 1. The registry shape is a `modes` object keyed by numeric index (`\"0\"`, `\"1\"`, …), not a `workflowModes` array, so a count taken from a field name alone returns zero. [SOURCE: .skilled/skills/sk-code/mode-registry.json:1] [INFERENCE: `node -e` mode count over each registry, Actions Taken 7]",
-      "addedAtIteration": 3,
-      "sources": [
-        "`README.md:1`, `:537`, `:1080`, `:1163`",
-        "`.skilled/changelog/skilled/v4.0.2.1.md:80`, `:104`",
-        "`.skilled/skills/local-webflow/SKILL.md:1`",
-        "`.skilled/skills/sk-code/mode-registry.json:1`",
-        "`git log --oneline v4.0.2.1..HEAD | wc -l`",
-        "`git diff --shortstat --no-renames v4.0.2.1..HEAD`",
-        "`git diff --numstat --no-renames v4.0.2.1..HEAD` (aggregated per top-level path)",
-        "`git diff --numstat --no-renames v4.0.2.1..HEAD -- specs/hooks-plugins-extensions` (ranked)",
-        "`git diff --no-renames v4.0.2.1..HEAD -- README.md`",
-        "`git diff --numstat --no-renames v4.0.2.1..HEAD -- .skilled/scripts`",
-        "Directory sweeps: `.skilled/skills/*/`, `.skilled/commands/`, `.skilled/agents/`, `.skilled/hooks/`, repository root"
-      ]
-    },
-    {
       "id": "finding-3-9-the-agent-surface-is-11-markdown-files-under-skilled-agents-at-depth-1-that-is-t",
       "text": "**The agent surface is 11 markdown files under `.skilled/agents/`, at depth 1.** That is the runtime path the repo's own path convention names as canonical, so a README agent table should be built from `.skilled/agents/` and not from `.claude/agents/`. [INFERENCE: `fd -t f '\\.md$' .skilled/agents --max-depth 1 | wc -l`, Actions Taken 8]",
       "addedAtIteration": 3,
@@ -725,7 +707,7 @@
     },
     {
       "id": "finding-3-2-the-post-tag-change-set-is-dominated-by-spec-packets-not-framework-code-specs-ho",
-      "text": "**The post-tag change set is dominated by spec packets, not framework code: `specs/hooks-plugins-extensions` is 1,075 files with 480,845 insertions, `specs/cli-external-orchestration` 429 files, and `specs/agents` 15 files.** Only three framework surfaces moved at all: `.skilled/hooks` (378 files, 19,945 insertions, 18,836 deletions), `.skilled/skills` (118 files, 57,589 insertions, 54,865 deletions) and `.skilled/commands` (6 files). Every runtime adapter folder moved 18 files or fewer. [INFERENCE: `--numstat` aggregation per top-level path, Actions Taken 2]",
+      "text": "**The post-tag change set is dominated by spec packets, not framework code: `specs/hooks-plugins-extensions` is 1,075 files with 480,845 insertions, `specs/system-cli-orchestration` 429 files, and `specs/agents` 15 files.** Only three framework surfaces moved at all: `.skilled/hooks` (378 files, 19,945 insertions, 18,836 deletions), `.skilled/skills` (118 files, 57,589 insertions, 54,865 deletions) and `.skilled/commands` (6 files). Every runtime adapter folder moved 18 files or fewer. [INFERENCE: `--numstat` aggregation per top-level path, Actions Taken 2]",
       "addedAtIteration": 3,
       "sources": [
         "`README.md:1`, `:537`, `:1080`, `:1163`",
@@ -744,24 +726,6 @@
     {
       "id": "finding-3-1-the-post-tag-window-is-38-commits-2-111-files-changed-576-916-insertions-and-81-",
       "text": "**The post-tag window is 38 commits, 2,111 files changed, 576,916 insertions and 81,318 deletions — and roughly 83% of those insertions are two scratch patch dumps, not shipped change.** `specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme-rewrite/004-hook-readme-fold-and-rewrite/scratch/pre-phase4.patch` alone is 202,831 added lines and `.../003-literal-hook-renames/scratch/pre-phase3.patch` is 196,912, together 399,743 of the 576,916. A README that quotes a post-tag diffstat is quoting research scaffolding. [INFERENCE: `git diff --shortstat --no-renames v4.0.2.1..HEAD` plus the per-file `--numstat` ranking, Actions Taken 1-3]",
-      "addedAtIteration": 3,
-      "sources": [
-        "`README.md:1`, `:537`, `:1080`, `:1163`",
-        "`.skilled/changelog/skilled/v4.0.2.1.md:80`, `:104`",
-        "`.skilled/skills/local-webflow/SKILL.md:1`",
-        "`.skilled/skills/sk-code/mode-registry.json:1`",
-        "`git log --oneline v4.0.2.1..HEAD | wc -l`",
-        "`git diff --shortstat --no-renames v4.0.2.1..HEAD`",
-        "`git diff --numstat --no-renames v4.0.2.1..HEAD` (aggregated per top-level path)",
-        "`git diff --numstat --no-renames v4.0.2.1..HEAD -- specs/hooks-plugins-extensions` (ranked)",
-        "`git diff --no-renames v4.0.2.1..HEAD -- README.md`",
-        "`git diff --numstat --no-renames v4.0.2.1..HEAD -- .skilled/scripts`",
-        "Directory sweeps: `.skilled/skills/*/`, `.skilled/commands/`, `.skilled/agents/`, `.skilled/hooks/`, repository root"
-      ]
-    },
-    {
-      "id": "finding-3-4-the-readme-s-rewritten-hook-core-list-now-matches-the-tree-exactly-27-names-for-",
-      "text": "**The README's rewritten hook-core list now matches the tree exactly: 27 names for 27 directories.** The listed cores are `goal`, `cli-dispatch`, `decision-capture`, `spec-gate`, `completion-evidence`, `mcp-route-guard`, `overlay-guard`, `env-secret-guard`, `permission-policy`, `post-edit-quality`, `classifier-injection-screen`, `ask-surface-guard`, the six git cores `git-hooks-check`, `git-preflight`, `git-message-gate`, `git-live-follow`, `git-primary-reconcile`, `git-worktree-guard`, and `session-cleanup`, `session-lifecycle`, `session-handover`, `skill-advisor`, `subagent-dispatch-guard`, `directive-lifecycle`, `dist-freshness`, `codex-global-hooks-check`, plus `shared`. The pre-cleanup names (`dispatch`, `completion`, `ask-surface`, `task-dispatch`, `codex-watchdog`, and a `git` core plus `hook-install`) are gone from both the README and the disk. This section is a negative result for Q4: it is current, and a rewrite should not \"fix\" it. [SOURCE: README.md:1163] [INFERENCE: `ls -d .skilled/hooks/*/` returning 27 entries matching the 27 listed names, Actions Taken 10]",
       "addedAtIteration": 3,
       "sources": [
         "`README.md:1`, `:537`, `:1080`, `:1163`",
@@ -800,7 +764,7 @@
       "text": "**Code Mode is four tools, mandatory for all MCP tool calls, and the \"~98% context reduction\" figure is a self-claim in its own frontmatter, not a measurement.** The skill exposes `call_tool_chain`, `list_tools`, `search_tools` and `tool_info`; it states \"MANDATORY for ALL MCP tool calls\" and describes \"200+ MCP tools through progressive disclosure\". The 200+ and 98% numbers are the skill describing itself, so a README may attribute them (\"Code Mode advertises ~98%...\") but should not present them as independently verified. [SOURCE: .skilled/skills/mcp-code-mode/SKILL.md:3] [SOURCE: .skilled/skills/mcp-code-mode/SKILL.md:4] [SOURCE: .skilled/skills/mcp-code-mode/SKILL.md:12] [SOURCE: .skilled/skills/mcp-code-mode/SKILL.md:18]",
       "addedAtIteration": 4,
       "sources": [
-        "`.skilled/skills/cli-external-orchestration/mode-registry.json:8`, `:15`, `:17`",
+        "`.skilled/skills/system-cli-orchestration/mode-registry.json:8`, `:15`, `:17`",
         "`.skilled/skills/mcp-tooling/mode-registry.json:8`, `:9`, `:15`, `:19`",
         "`.skilled/skills/mcp-code-mode/SKILL.md:3`, `:4`, `:12`, `:18`",
         "`.skilled/skills/sk-code/mode-registry.json:1`",
@@ -817,7 +781,7 @@
       "text": "**Correction to the prior shape claim: `modes` is a JSON array in all seven registries, not an object keyed by numeric index.** `jq '.modes|type'` returns `array` for every one of the seven files, with lengths 1, 8, 8, 5, 3, 15 and 2 — the 42 total stands. Iteration 3 and the synthesis both recorded the shape as an object keyed `\"0\"`, `\"1\"`, …; that reading comes from `jq keys` on an array, which returns indices and looks like object keys. The practical warning survives unchanged (there is no `workflowModes` field, and a count probing one returns zero), but any script written against the \"object\" description would be wrong. [INFERENCE: `jq -r '.modes|type'` over all seven `mode-registry.json` files returning `array`, and `.modes|length` returning 1,8,8,5,3,15,2, Action 2] [SOURCE: .skilled/skills/sk-code/mode-registry.json:1]",
       "addedAtIteration": 4,
       "sources": [
-        "`.skilled/skills/cli-external-orchestration/mode-registry.json:8`, `:15`, `:17`",
+        "`.skilled/skills/system-cli-orchestration/mode-registry.json:8`, `:15`, `:17`",
         "`.skilled/skills/mcp-tooling/mode-registry.json:8`, `:9`, `:15`, `:19`",
         "`.skilled/skills/mcp-code-mode/SKILL.md:3`, `:4`, `:12`, `:18`",
         "`.skilled/skills/sk-code/mode-registry.json:1`",
@@ -834,41 +798,7 @@
       "text": "**No MCP mode has a dedicated command either; `/doctor:mcp` is the separate install/debug router that covers every `mcp-*` skill.** The registry says so explicitly (`command:null on all, per ADR-006`). A README should present `/doctor:mcp` as the operational entry point and the eight modes as advisor-routed capabilities. [SOURCE: .skilled/skills/mcp-tooling/mode-registry.json:15]",
       "addedAtIteration": 4,
       "sources": [
-        "`.skilled/skills/cli-external-orchestration/mode-registry.json:8`, `:15`, `:17`",
-        "`.skilled/skills/mcp-tooling/mode-registry.json:8`, `:9`, `:15`, `:19`",
-        "`.skilled/skills/mcp-code-mode/SKILL.md:3`, `:4`, `:12`, `:18`",
-        "`.skilled/skills/sk-code/mode-registry.json:1`",
-        "`.skilled/commands/doctor/` (17 command documents)",
-        "`.skilled/commands/*/` per-group markdown counts",
-        "`.skilled/skills/*/` directory listing (15 skills)",
-        "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/iterations/iteration-002.md` (closure-list verification)",
-        "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/iterations/iteration-003.md:38` (contradicted shape claim)",
-        "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/research.md:103` (contradicted shape claim)"
-      ]
-    },
-    {
-      "id": "finding-4-2-the-cli-prefix-spans-three-different-homes-so-a-readme-cannot-describe-it-as-one",
-      "text": "**The `cli-` prefix spans three different homes, so a README cannot describe it as one family.** The `cli-jev` transport left this hub and is now the single mode of the `cli-classifier` hub, and `cli-orca` exists on disk as a standalone skill with no mode registry at all. The eight dispatch executors live in `cli-external-orchestration`; `cli-classifier` carries one transport mode; `cli-orca` is its own skill. [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:8] [INFERENCE: `ls -d .skilled/skills/*/` returning `cli-classifier`, `cli-external-orchestration` and `cli-orca`, combined with the seven registries counted in Action 2]",
-      "addedAtIteration": 4,
-      "sources": [
-        "`.skilled/skills/cli-external-orchestration/mode-registry.json:8`, `:15`, `:17`",
-        "`.skilled/skills/mcp-tooling/mode-registry.json:8`, `:9`, `:15`, `:19`",
-        "`.skilled/skills/mcp-code-mode/SKILL.md:3`, `:4`, `:12`, `:18`",
-        "`.skilled/skills/sk-code/mode-registry.json:1`",
-        "`.skilled/commands/doctor/` (17 command documents)",
-        "`.skilled/commands/*/` per-group markdown counts",
-        "`.skilled/skills/*/` directory listing (15 skills)",
-        "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/iterations/iteration-002.md` (closure-list verification)",
-        "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/iterations/iteration-003.md:38` (contradicted shape claim)",
-        "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/research.md:103` (contradicted shape claim)"
-      ]
-    },
-    {
-      "id": "finding-4-10-the-15-skills-split-7-hubs-with-a-mode-registry-and-8-standalone-skills-hubs-sk-",
-      "text": "**The 15 skills split 7 hubs with a mode registry and 8 standalone skills.** Hubs: `sk-doc`, `cli-external-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `system-deep-loop`, `cli-classifier`. Standalone: `cli-orca`, `local-webflow`, `mcp-code-mode`, `sk-git`, `sk-prompt`, `system-skill-advisor`, `system-skilled-doctor`, `system-spec-kit`. A README skill table should carry that split, because \"hub\" is a routing concept and the eight standalone skills are not reachable through a mode registry. [INFERENCE: 15 skill directories minus the 7 carrying `mode-registry.json`, Actions Taken 2 and 8]",
-      "addedAtIteration": 4,
-      "sources": [
-        "`.skilled/skills/cli-external-orchestration/mode-registry.json:8`, `:15`, `:17`",
+        "`.skilled/skills/system-cli-orchestration/mode-registry.json:8`, `:15`, `:17`",
         "`.skilled/skills/mcp-tooling/mode-registry.json:8`, `:9`, `:15`, `:19`",
         "`.skilled/skills/mcp-code-mode/SKILL.md:3`, `:4`, `:12`, `:18`",
         "`.skilled/skills/sk-code/mode-registry.json:1`",
@@ -885,7 +815,7 @@
       "text": "**The 44 commands break down as doctor 17, create 13, speckit 8, design 3, deep 2, prompt 1.** The `assets/` and `scripts/` folders under `.skilled/commands/` hold no markdown, so the 44 figure counts command documents only. This turns a bare total into a table a README can print and a reader can verify. [INFERENCE: per-group `fd -t md -d 1 | wc -l` over `.skilled/commands/*/`, Actions Taken 7]",
       "addedAtIteration": 4,
       "sources": [
-        "`.skilled/skills/cli-external-orchestration/mode-registry.json:8`, `:15`, `:17`",
+        "`.skilled/skills/system-cli-orchestration/mode-registry.json:8`, `:15`, `:17`",
         "`.skilled/skills/mcp-tooling/mode-registry.json:8`, `:9`, `:15`, `:19`",
         "`.skilled/skills/mcp-code-mode/SKILL.md:3`, `:4`, `:12`, `:18`",
         "`.skilled/skills/sk-code/mode-registry.json:1`",
@@ -899,10 +829,10 @@
     },
     {
       "id": "finding-4-1-the-cli-executor-surface-is-eight-named-workflow-executors-and-none-of-them-is-a",
-      "text": "**The CLI executor surface is eight named workflow executors, and none of them is a slash command.** `.skilled/skills/cli-external-orchestration/mode-registry.json` declares `cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-deepseek-harness` and `cli-mistral-vibe`, every one `packetKind: workflow` and `backendKind: cli-dispatch`, with `command: null` throughout because \"None of the eight modes has a dedicated command\". A README that lists these as `/cli-opencode`-style commands would invent a surface that does not exist; they are advisor-routed by hub membership. [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:8] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:15]",
+      "text": "**The CLI executor surface is eight named workflow executors, and none of them is a slash command.** `.skilled/skills/system-cli-orchestration/mode-registry.json` declares `cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-deepseek-harness` and `cli-mistral-vibe`, every one `packetKind: workflow` and `backendKind: cli-dispatch`, with `command: null` throughout because \"None of the eight modes has a dedicated command\". A README that lists these as `/cli-opencode`-style commands would invent a surface that does not exist; they are advisor-routed by hub membership. [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:8] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:15]",
       "addedAtIteration": 4,
       "sources": [
-        "`.skilled/skills/cli-external-orchestration/mode-registry.json:8`, `:15`, `:17`",
+        "`.skilled/skills/system-cli-orchestration/mode-registry.json:8`, `:15`, `:17`",
         "`.skilled/skills/mcp-tooling/mode-registry.json:8`, `:9`, `:15`, `:19`",
         "`.skilled/skills/mcp-code-mode/SKILL.md:3`, `:4`, `:12`, `:18`",
         "`.skilled/skills/sk-code/mode-registry.json:1`",
@@ -919,7 +849,7 @@
       "text": "**The doctor family is 17 commands, not the \"ten setup commands\" the v4.0.2.0 notes describe.** On disk `.skilled/commands/doctor/` holds `agents-md`, `ci`, `deep-loop`, `env`, `git`, `helper`, `install`, `mcp`, `overlay`, `runtime-mirrors`, `setup`, `sk-code`, `sk-skill`, `skill-advisor`, `speckit`, `symlink` and `update`. The release note's \"ten\" counts the setup commands `system-skilled-doctor` took ownership of; the family has since grown. A README should say 17 and cite the directory, not repeat the release-note count. [INFERENCE: `ls .skilled/commands/doctor/*.md` returning 17 files, Actions Taken 6]",
       "addedAtIteration": 4,
       "sources": [
-        "`.skilled/skills/cli-external-orchestration/mode-registry.json:8`, `:15`, `:17`",
+        "`.skilled/skills/system-cli-orchestration/mode-registry.json:8`, `:15`, `:17`",
         "`.skilled/skills/mcp-tooling/mode-registry.json:8`, `:9`, `:15`, `:19`",
         "`.skilled/skills/mcp-code-mode/SKILL.md:3`, `:4`, `:12`, `:18`",
         "`.skilled/skills/sk-code/mode-registry.json:1`",
@@ -936,7 +866,7 @@
       "text": "**The eight CLI executors correspond by name to the eight runtime adapter folders — a clean one-to-one story the README can tell, with one caveat.** `cli-claude-code`↔`.claude`, `cli-codex`↔`.codex`, `cli-cursor`↔`.cursor`, `cli-devin`↔`.devin`, `cli-deepseek-harness`↔`.dsh`, `cli-opencode`↔`.opencode`, `cli-pi`↔`.pi`, `cli-mistral-vibe`↔`.vibe`. The caveat: no registry field declares this mapping, so it is a name correspondence, not a configured link. [INFERENCE: the eight `workflowMode` names in the CLI registry compared against the eight runtime folders verified in iteration 3]",
       "addedAtIteration": 4,
       "sources": [
-        "`.skilled/skills/cli-external-orchestration/mode-registry.json:8`, `:15`, `:17`",
+        "`.skilled/skills/system-cli-orchestration/mode-registry.json:8`, `:15`, `:17`",
         "`.skilled/skills/mcp-tooling/mode-registry.json:8`, `:9`, `:15`, `:19`",
         "`.skilled/skills/mcp-code-mode/SKILL.md:3`, `:4`, `:12`, `:18`",
         "`.skilled/skills/sk-code/mode-registry.json:1`",
@@ -953,7 +883,7 @@
       "text": "**The MCP surface is eight modes split five workflow / three read-only transport, across three backend kinds.** Workflow modes (`mcp-chrome-devtools`, `mcp-click-up`, `mcp-aside-devtools`, `mcp-obsidian`, `mcp-notion`) can mutate workflow state; transports (`mcp-figma`, `mcp-refero`, `mcp-mobbin`) are read-only in this workspace and hand their output to `sk-design-md-generator` for design-reference extraction. Backends are `cli-plus-mcp`, `code-mode-remote-mcp` and `figma-desktop-transport`. This is the shape a README's MCP section needs: it is not a flat list of eight tools, it is two kinds of mode with different mutation postures. [SOURCE: .skilled/skills/mcp-tooling/mode-registry.json:8] [SOURCE: .skilled/skills/mcp-tooling/mode-registry.json:9] [SOURCE: .skilled/skills/mcp-tooling/mode-registry.json:19]",
       "addedAtIteration": 4,
       "sources": [
-        "`.skilled/skills/cli-external-orchestration/mode-registry.json:8`, `:15`, `:17`",
+        "`.skilled/skills/system-cli-orchestration/mode-registry.json:8`, `:15`, `:17`",
         "`.skilled/skills/mcp-tooling/mode-registry.json:8`, `:9`, `:15`, `:19`",
         "`.skilled/skills/mcp-code-mode/SKILL.md:3`, `:4`, `:12`, `:18`",
         "`.skilled/skills/sk-code/mode-registry.json:1`",
@@ -970,7 +900,7 @@
       "text": "**The two agent directories do not agree, and the canonical one undercounts the Claude Code surface by one.** `.skilled/agents/` holds 11 agent documents plus `agent-registry.json` and `README.txt`; `.claude/agents/` holds 12 plus `README.txt`, the extra being `Explore`. A README that states \"11 agents\" from the canonical path is describing `.skilled/agents/` only, and any agent table should name the directory it counted. Appended during output verification, after the state record was committed; the committed record therefore carries `findingsCount: 10` and `newInfoRatio: 0.88`, and including this finding the ratio is 0.87. [INFERENCE: name-by-name comparison of `ls -1 .claude/agents` and `ls -1 .skilled/agents`]",
       "addedAtIteration": 4,
       "sources": [
-        "`.skilled/skills/cli-external-orchestration/mode-registry.json:8`, `:15`, `:17`",
+        "`.skilled/skills/system-cli-orchestration/mode-registry.json:8`, `:15`, `:17`",
         "`.skilled/skills/mcp-tooling/mode-registry.json:8`, `:9`, `:15`, `:19`",
         "`.skilled/skills/mcp-code-mode/SKILL.md:3`, `:4`, `:12`, `:18`",
         "`.skilled/skills/sk-code/mode-registry.json:1`",
@@ -1095,22 +1025,6 @@
       ]
     },
     {
-      "id": "finding-5-5-nine-of-fourteen-skill-readmes-are-not-linked-from-the-root-readme-at-all-link-c",
-      "text": "Nine of fourteen skill READMEs are not linked from the root README at all. Link counts: `sk-code` 3, `system-spec-kit` 2, `system-skill-advisor` 2, `system-deep-loop` 1, `system-skilled-doctor` 1; `cli-classifier`, `cli-external-orchestration`, `cli-orca`, `local-webflow`, `mcp-code-mode`, `mcp-tooling`, `sk-doc`, `sk-git`, `sk-prompt` all 0. The \"link instead of repeat\" premise is already half-built — and half-broken. [SOURCE: README.md:1751]",
-      "addedAtIteration": 5,
-      "sources": [
-        "`README.md:1` (front matter), `README.md:11`, `README.md:15`, `README.md:90`, `README.md:160`, `README.md:184`, `README.md:249`, `README.md:260`, `README.md:799`, `README.md:1023`, `README.md:1168`, `README.md:1172`, `README.md:1314`, `README.md:1751`",
-        "`.skilled/skills/system-spec-kit/README.md:1`",
-        "`.skilled/skills/sk-code/README.md:1`",
-        "`.skilled/skills/system-skilled-doctor/README.md:1`",
-        "`.skilled/hooks/README.md:1`",
-        "`INSTALL-SKILLED.md:1`",
-        "`.skilled/scripts/git-hooks/README.md:1`",
-        "`wc -l` over `.skilled/skills/*/README.md` (14 files, 3,179 lines)",
-        "`grep -c \"skills/<name>/README.md\" README.md` over all 14 skill names"
-      ]
-    },
-    {
       "id": "finding-5-9-runtime-support-is-stated-twice-with-two-different-answers-and-never-as-a-table-",
       "text": "Runtime support is stated twice with two different answers and never as a table. §1 SUMMARY names six (\"Claude Code, Codex, OpenCode, Pi Agent, Devin and Cursor CLI\"); §4 names eight, adding DeepSeek Harness and Mistral Vibe. There is no runtime matrix section anywhere in the root README, so a reader choosing a runtime has to reconcile two lists. [SOURCE: README.md:15] [SOURCE: README.md:184]",
       "addedAtIteration": 5,
@@ -1182,9 +1096,9 @@
         "`README.md:16`, `:25`, `:69`, `:73`, `:86`, `:131`, `:164`, `:184`, `:226`, `:234`, `:236`, `:310`, `:403`, `:452`, `:642`, `:678`, `:801`, `:817`, `:871`, `:873`, `:899`, `:913`, `:929`, `:1166`, `:1174`, `:1316`, `:1487`, `:1556`, `:1562`, `:1588`, `:1618`",
         "`.skilled/skills/system-spec-kit/package.json` (`engines.node`)",
         "`.skilled/skills/system-skill-advisor/runtime/package.json` (`engines.node`)",
-        "`.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:11`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md:75`",
+        "`.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:11`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md:75`",
         "`.skilled/skills/sk-doc/mode-registry.json`, `.skilled/skills/mcp-tooling/mode-registry.json`",
         "`.skilled/commands/prompt/improve.md`, `.opencode/commands/goal-opencode.md`",
         "`git ls-files` over `.skilled/skills/local-webflow`, `.skilled/commands/local-*.md`",
@@ -1199,9 +1113,9 @@
         "`README.md:16`, `:25`, `:69`, `:73`, `:86`, `:131`, `:164`, `:184`, `:226`, `:234`, `:236`, `:310`, `:403`, `:452`, `:642`, `:678`, `:801`, `:817`, `:871`, `:873`, `:899`, `:913`, `:929`, `:1166`, `:1174`, `:1316`, `:1487`, `:1556`, `:1562`, `:1588`, `:1618`",
         "`.skilled/skills/system-spec-kit/package.json` (`engines.node`)",
         "`.skilled/skills/system-skill-advisor/runtime/package.json` (`engines.node`)",
-        "`.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:11`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md:75`",
+        "`.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:11`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md:75`",
         "`.skilled/skills/sk-doc/mode-registry.json`, `.skilled/skills/mcp-tooling/mode-registry.json`",
         "`.skilled/commands/prompt/improve.md`, `.opencode/commands/goal-opencode.md`",
         "`git ls-files` over `.skilled/skills/local-webflow`, `.skilled/commands/local-*.md`",
@@ -1216,9 +1130,9 @@
         "`README.md:16`, `:25`, `:69`, `:73`, `:86`, `:131`, `:164`, `:184`, `:226`, `:234`, `:236`, `:310`, `:403`, `:452`, `:642`, `:678`, `:801`, `:817`, `:871`, `:873`, `:899`, `:913`, `:929`, `:1166`, `:1174`, `:1316`, `:1487`, `:1556`, `:1562`, `:1588`, `:1618`",
         "`.skilled/skills/system-spec-kit/package.json` (`engines.node`)",
         "`.skilled/skills/system-skill-advisor/runtime/package.json` (`engines.node`)",
-        "`.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:11`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md:75`",
+        "`.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:11`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md:75`",
         "`.skilled/skills/sk-doc/mode-registry.json`, `.skilled/skills/mcp-tooling/mode-registry.json`",
         "`.skilled/commands/prompt/improve.md`, `.opencode/commands/goal-opencode.md`",
         "`git ls-files` over `.skilled/skills/local-webflow`, `.skilled/commands/local-*.md`",
@@ -1233,9 +1147,9 @@
         "`README.md:16`, `:25`, `:69`, `:73`, `:86`, `:131`, `:164`, `:184`, `:226`, `:234`, `:236`, `:310`, `:403`, `:452`, `:642`, `:678`, `:801`, `:817`, `:871`, `:873`, `:899`, `:913`, `:929`, `:1166`, `:1174`, `:1316`, `:1487`, `:1556`, `:1562`, `:1588`, `:1618`",
         "`.skilled/skills/system-spec-kit/package.json` (`engines.node`)",
         "`.skilled/skills/system-skill-advisor/runtime/package.json` (`engines.node`)",
-        "`.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:11`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md:75`",
+        "`.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:11`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md:75`",
         "`.skilled/skills/sk-doc/mode-registry.json`, `.skilled/skills/mcp-tooling/mode-registry.json`",
         "`.skilled/commands/prompt/improve.md`, `.opencode/commands/goal-opencode.md`",
         "`git ls-files` over `.skilled/skills/local-webflow`, `.skilled/commands/local-*.md`",
@@ -1250,9 +1164,9 @@
         "`README.md:16`, `:25`, `:69`, `:73`, `:86`, `:131`, `:164`, `:184`, `:226`, `:234`, `:236`, `:310`, `:403`, `:452`, `:642`, `:678`, `:801`, `:817`, `:871`, `:873`, `:899`, `:913`, `:929`, `:1166`, `:1174`, `:1316`, `:1487`, `:1556`, `:1562`, `:1588`, `:1618`",
         "`.skilled/skills/system-spec-kit/package.json` (`engines.node`)",
         "`.skilled/skills/system-skill-advisor/runtime/package.json` (`engines.node`)",
-        "`.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:11`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md:75`",
+        "`.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:11`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md:75`",
         "`.skilled/skills/sk-doc/mode-registry.json`, `.skilled/skills/mcp-tooling/mode-registry.json`",
         "`.skilled/commands/prompt/improve.md`, `.opencode/commands/goal-opencode.md`",
         "`git ls-files` over `.skilled/skills/local-webflow`, `.skilled/commands/local-*.md`",
@@ -1267,9 +1181,9 @@
         "`README.md:16`, `:25`, `:69`, `:73`, `:86`, `:131`, `:164`, `:184`, `:226`, `:234`, `:236`, `:310`, `:403`, `:452`, `:642`, `:678`, `:801`, `:817`, `:871`, `:873`, `:899`, `:913`, `:929`, `:1166`, `:1174`, `:1316`, `:1487`, `:1556`, `:1562`, `:1588`, `:1618`",
         "`.skilled/skills/system-spec-kit/package.json` (`engines.node`)",
         "`.skilled/skills/system-skill-advisor/runtime/package.json` (`engines.node`)",
-        "`.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:11`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md:75`",
+        "`.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:11`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md:75`",
         "`.skilled/skills/sk-doc/mode-registry.json`, `.skilled/skills/mcp-tooling/mode-registry.json`",
         "`.skilled/commands/prompt/improve.md`, `.opencode/commands/goal-opencode.md`",
         "`git ls-files` over `.skilled/skills/local-webflow`, `.skilled/commands/local-*.md`",
@@ -1284,9 +1198,9 @@
         "`README.md:16`, `:25`, `:69`, `:73`, `:86`, `:131`, `:164`, `:184`, `:226`, `:234`, `:236`, `:310`, `:403`, `:452`, `:642`, `:678`, `:801`, `:817`, `:871`, `:873`, `:899`, `:913`, `:929`, `:1166`, `:1174`, `:1316`, `:1487`, `:1556`, `:1562`, `:1588`, `:1618`",
         "`.skilled/skills/system-spec-kit/package.json` (`engines.node`)",
         "`.skilled/skills/system-skill-advisor/runtime/package.json` (`engines.node`)",
-        "`.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:11`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md:75`",
+        "`.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:11`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md:75`",
         "`.skilled/skills/sk-doc/mode-registry.json`, `.skilled/skills/mcp-tooling/mode-registry.json`",
         "`.skilled/commands/prompt/improve.md`, `.opencode/commands/goal-opencode.md`",
         "`git ls-files` over `.skilled/skills/local-webflow`, `.skilled/commands/local-*.md`",
@@ -1295,15 +1209,15 @@
     },
     {
       "id": "finding-6-2-the-bridge-self-dispatch-rule-is-stated-two-incompatible-ways-and-the-later-stat",
-      "text": "**The bridge self-dispatch rule is stated two incompatible ways, and the later statement is the wrong one.** `README.md:73` says \"Six bridges refuse to dispatch the runtime they run in. `cli-pi` and `cli-deepseek-harness` do not.\" `README.md:873` says \"Every bridge but `cli-pi` refuses to dispatch the runtime it runs in\". `cli-pi`'s own skill states the exemption explicitly — \"being inside Pi is not a reason to refuse\" — which both lines agree on. For dsh, the bridge's 13 `hard-rules.json` entries contain no self-dispatch refusal (they cover headless profile, stdin, route patch, closed roster and approval policy), and the only \"refuse\" in its `SKILL.md` is a version-pin check. So two independent sources put dsh in the exempt set: `README.md:73` is correct and `README.md:873` overstates by one bridge. [SOURCE: README.md:73] [SOURCE: README.md:873] [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:11] [SOURCE: .skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json]",
+      "text": "**The bridge self-dispatch rule is stated two incompatible ways, and the later statement is the wrong one.** `README.md:73` says \"Six bridges refuse to dispatch the runtime they run in. `cli-pi` and `cli-deepseek-harness` do not.\" `README.md:873` says \"Every bridge but `cli-pi` refuses to dispatch the runtime it runs in\". `cli-pi`'s own skill states the exemption explicitly — \"being inside Pi is not a reason to refuse\" — which both lines agree on. For dsh, the bridge's 13 `hard-rules.json` entries contain no self-dispatch refusal (they cover headless profile, stdin, route patch, closed roster and approval policy), and the only \"refuse\" in its `SKILL.md` is a version-pin check. So two independent sources put dsh in the exempt set: `README.md:73` is correct and `README.md:873` overstates by one bridge. [SOURCE: README.md:73] [SOURCE: README.md:873] [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:11] [SOURCE: .skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json]",
       "addedAtIteration": 6,
       "sources": [
         "`README.md:16`, `:25`, `:69`, `:73`, `:86`, `:131`, `:164`, `:184`, `:226`, `:234`, `:236`, `:310`, `:403`, `:452`, `:642`, `:678`, `:801`, `:817`, `:871`, `:873`, `:899`, `:913`, `:929`, `:1166`, `:1174`, `:1316`, `:1487`, `:1556`, `:1562`, `:1588`, `:1618`",
         "`.skilled/skills/system-spec-kit/package.json` (`engines.node`)",
         "`.skilled/skills/system-skill-advisor/runtime/package.json` (`engines.node`)",
-        "`.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:11`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md:75`",
+        "`.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:11`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md:75`",
         "`.skilled/skills/sk-doc/mode-registry.json`, `.skilled/skills/mcp-tooling/mode-registry.json`",
         "`.skilled/commands/prompt/improve.md`, `.opencode/commands/goal-opencode.md`",
         "`git ls-files` over `.skilled/skills/local-webflow`, `.skilled/commands/local-*.md`",
@@ -1318,9 +1232,9 @@
         "`README.md:16`, `:25`, `:69`, `:73`, `:86`, `:131`, `:164`, `:184`, `:226`, `:234`, `:236`, `:310`, `:403`, `:452`, `:642`, `:678`, `:801`, `:817`, `:871`, `:873`, `:899`, `:913`, `:929`, `:1166`, `:1174`, `:1316`, `:1487`, `:1556`, `:1562`, `:1588`, `:1618`",
         "`.skilled/skills/system-spec-kit/package.json` (`engines.node`)",
         "`.skilled/skills/system-skill-advisor/runtime/package.json` (`engines.node`)",
-        "`.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:11`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md:75`",
+        "`.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:11`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md:75`",
         "`.skilled/skills/sk-doc/mode-registry.json`, `.skilled/skills/mcp-tooling/mode-registry.json`",
         "`.skilled/commands/prompt/improve.md`, `.opencode/commands/goal-opencode.md`",
         "`git ls-files` over `.skilled/skills/local-webflow`, `.skilled/commands/local-*.md`",
@@ -1335,9 +1249,9 @@
         "`README.md:16`, `:25`, `:69`, `:73`, `:86`, `:131`, `:164`, `:184`, `:226`, `:234`, `:236`, `:310`, `:403`, `:452`, `:642`, `:678`, `:801`, `:817`, `:871`, `:873`, `:899`, `:913`, `:929`, `:1166`, `:1174`, `:1316`, `:1487`, `:1556`, `:1562`, `:1588`, `:1618`",
         "`.skilled/skills/system-spec-kit/package.json` (`engines.node`)",
         "`.skilled/skills/system-skill-advisor/runtime/package.json` (`engines.node`)",
-        "`.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:11`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json`",
-        "`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md:75`",
+        "`.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:11`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json`",
+        "`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md:75`",
         "`.skilled/skills/sk-doc/mode-registry.json`, `.skilled/skills/mcp-tooling/mode-registry.json`",
         "`.skilled/commands/prompt/improve.md`, `.opencode/commands/goal-opencode.md`",
         "`git ls-files` over `.skilled/skills/local-webflow`, `.skilled/commands/local-*.md`",
@@ -2100,120 +2014,6 @@
       ]
     },
     {
-      "id": "finding-14-5-no-session-data-code-or-context-leaves-the-machine-is-true-of-the-continuity-pat",
-      "text": "**\"No session data, code or context leaves the machine\" is true of the continuity path and false as an unscoped guarantee.** The continuity path is local in every component the FAQ names: the trigger index is a committed JSON file, retrieval is ripgrep over the working tree, and the advisor's embedding backend defaults to `http://127.0.0.1:11434` with `OLLAMA_BASE_URL` as the only override. But the shipped library also contains `cli-classifier`, whose `cli-jev` mode is a **hosted** judgment transport, and `cli-external-orchestration`, which dispatches prompts to external CLIs by design. Neither is part of continuity, so the factual claim about continuity stands; the sentence is the problem. A rewrite should either scope it (\"the continuity path keeps everything on the machine\") or drop the absolute, because a reader will read it as a repository-wide privacy guarantee that the skill inventory does not support. [SOURCE: README.md:1727] [SOURCE: .skilled/skills/system-skill-advisor/runtime/scripts/measure-embedder-cost.mjs:38] [SOURCE: .skilled/skills/cli-classifier/SKILL.md:3] [SOURCE: .skilled/skills/cli-classifier/SKILL.md:22]",
-      "addedAtIteration": 14,
-      "sources": [
-        "`README.md:1474`, `:1667-1752` (retrieval configuration and all ten FAQ answers; Q lines at `:1689`, `:1695`, `:1701`, `:1709`, `:1715`, `:1721`, `:1727`, `:1733`, `:1739`, `:1745`)",
-        "`.skilled/skills/mcp-code-mode/mcp-server/index.ts` (`registerTool` calls at `:245`, `:260`, `:276`, `:300`, `:315`, `:332`, `:352`)",
-        "`.skilled/hooks/session-handover/README.md:66`, `:195`",
-        "`.skilled/hooks/session-handover/runtime-behavior.md:105`",
-        "`.skilled/skills/system-skill-advisor/runtime/handlers/advisor-status.ts:347`",
-        "`.skilled/skills/system-skill-advisor/runtime/lib/skill-graph/skill-graph-db.ts:155`",
-        "`.skilled/skills/system-skill-advisor/runtime/scripts/measure-embedder-cost.mjs:38`",
-        "`.skilled/skills/cli-classifier/SKILL.md:3`, `:22`",
-        "`.skilled/commands/create/skill.md`, `.skilled/skills/README.txt`, `.skilled/skills/system-spec-kit/feature-catalog/feature-catalog.md`",
-        "`AGENTS.md:100`, `AGENTS.md:246`",
-        "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/iterations/iteration-006.md:42`, `iteration-011.md:31` (settled counts)",
-        "Commands: `rg -n '^```'`, `node -e` fenced-block inventory, `rg -n 'registerTool'`, `rg -n '^\\*\\*Q:'`, `ls`/`rg` path checks"
-      ]
-    },
-    {
-      "id": "finding-14-1-the-seven-tools-answer-is-exact-and-the-13-table-lists-the-same-seven-skilled-sk",
-      "text": "**The \"seven tools\" answer is exact, and the §13 table lists the same seven.** `.skilled/skills/mcp-code-mode/mcp-server/index.ts` makes exactly seven `registerTool` calls: `register_manual` (`:245`), `deregister_manual` (`:260`), `search_tools` (`:276`), `list_tools` (`:300`), `get_required_keys_for_tool` (`:315`), `tool_info` (`:332`) and `call_tool_chain` (`:352`). The FAQ's \"seven tools, listed under Code Mode MCP\" and the seven-row §13 table agree with the server source name for name, so the rewrite can keep the count and the table without re-deriving either. [SOURCE: .skilled/skills/mcp-code-mode/mcp-server/index.ts:245] [SOURCE: .skilled/skills/mcp-code-mode/mcp-server/index.ts:352] [SOURCE: README.md:1739] [SOURCE: README.md:1474]",
-      "addedAtIteration": 14,
-      "sources": [
-        "`README.md:1474`, `:1667-1752` (retrieval configuration and all ten FAQ answers; Q lines at `:1689`, `:1695`, `:1701`, `:1709`, `:1715`, `:1721`, `:1727`, `:1733`, `:1739`, `:1745`)",
-        "`.skilled/skills/mcp-code-mode/mcp-server/index.ts` (`registerTool` calls at `:245`, `:260`, `:276`, `:300`, `:315`, `:332`, `:352`)",
-        "`.skilled/hooks/session-handover/README.md:66`, `:195`",
-        "`.skilled/hooks/session-handover/runtime-behavior.md:105`",
-        "`.skilled/skills/system-skill-advisor/runtime/handlers/advisor-status.ts:347`",
-        "`.skilled/skills/system-skill-advisor/runtime/lib/skill-graph/skill-graph-db.ts:155`",
-        "`.skilled/skills/system-skill-advisor/runtime/scripts/measure-embedder-cost.mjs:38`",
-        "`.skilled/skills/cli-classifier/SKILL.md:3`, `:22`",
-        "`.skilled/commands/create/skill.md`, `.skilled/skills/README.txt`, `.skilled/skills/system-spec-kit/feature-catalog/feature-catalog.md`",
-        "`AGENTS.md:100`, `AGENTS.md:246`",
-        "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/iterations/iteration-006.md:42`, `iteration-011.md:31` (settled counts)",
-        "Commands: `rg -n '^```'`, `node -e` fenced-block inventory, `rg -n 'registerTool'`, `rg -n '^\\*\\*Q:'`, `ls`/`rg` path checks"
-      ]
-    },
-    {
-      "id": "finding-14-3-the-create-skill-answer-and-the-feature-catalog-answer-both-resolve-on-disk-and-",
-      "text": "**The `/create:skill` answer and the feature-catalog answer both resolve on disk, and discovery does read `graph-metadata.json`.** `/create:skill` exists at `.skilled/commands/create/skill.md`; `.skilled/skills/README.txt` exists and is 11,974 bytes; fifteen `graph-metadata.json` files sit under `.skilled/skills/*/` (the fourteen shipped skills plus the untracked `local-webflow` symlink); and the advisor reads them at `advisor-status.ts:347` and `skill-graph-db.ts:155`, so \"discovery reads its SKILL.md frontmatter and `graph-metadata.json`\" is a code-backed statement rather than a convention. The feature catalog resolves at `.skilled/skills/system-spec-kit/feature-catalog/feature-catalog.md` (50,469 bytes). [SOURCE: .skilled/commands/create/skill.md:1] [SOURCE: .skilled/skills/system-skill-advisor/runtime/handlers/advisor-status.ts:347] [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/skill-graph/skill-graph-db.ts:155] [SOURCE: .skilled/skills/system-spec-kit/feature-catalog/feature-catalog.md:1] [SOURCE: README.md:1721] [SOURCE: README.md:1745]",
-      "addedAtIteration": 14,
-      "sources": [
-        "`README.md:1474`, `:1667-1752` (retrieval configuration and all ten FAQ answers; Q lines at `:1689`, `:1695`, `:1701`, `:1709`, `:1715`, `:1721`, `:1727`, `:1733`, `:1739`, `:1745`)",
-        "`.skilled/skills/mcp-code-mode/mcp-server/index.ts` (`registerTool` calls at `:245`, `:260`, `:276`, `:300`, `:315`, `:332`, `:352`)",
-        "`.skilled/hooks/session-handover/README.md:66`, `:195`",
-        "`.skilled/hooks/session-handover/runtime-behavior.md:105`",
-        "`.skilled/skills/system-skill-advisor/runtime/handlers/advisor-status.ts:347`",
-        "`.skilled/skills/system-skill-advisor/runtime/lib/skill-graph/skill-graph-db.ts:155`",
-        "`.skilled/skills/system-skill-advisor/runtime/scripts/measure-embedder-cost.mjs:38`",
-        "`.skilled/skills/cli-classifier/SKILL.md:3`, `:22`",
-        "`.skilled/commands/create/skill.md`, `.skilled/skills/README.txt`, `.skilled/skills/system-spec-kit/feature-catalog/feature-catalog.md`",
-        "`AGENTS.md:100`, `AGENTS.md:246`",
-        "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/iterations/iteration-006.md:42`, `iteration-011.md:31` (settled counts)",
-        "Commands: `rg -n '^```'`, `node -e` fenced-block inventory, `rg -n 'registerTool'`, `rg -n '^\\*\\*Q:'`, `ls`/`rg` path checks"
-      ]
-    },
-    {
-      "id": "finding-14-6-the-faq-s-two-other-numeric-claims-were-already-settled-and-were-not-re-derived-",
-      "text": "**The FAQ's two other numeric claims were already settled and were not re-derived.** \"14 skills\" (FAQ Q1) is the shipped count settled in iteration 6 against the untracked `local-webflow` symlink, and \"14 entries\" in `.utcp_config.json` (FAQ Q9) was settled in iteration 11 against `manual_call_templates`. Both remain correct; this iteration only confirmed they sit in FAQ text that had not been read by Q4. [SOURCE: specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/iterations/iteration-006.md:42] [SOURCE: specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/iterations/iteration-011.md:31]",
-      "addedAtIteration": 14,
-      "sources": [
-        "`README.md:1474`, `:1667-1752` (retrieval configuration and all ten FAQ answers; Q lines at `:1689`, `:1695`, `:1701`, `:1709`, `:1715`, `:1721`, `:1727`, `:1733`, `:1739`, `:1745`)",
-        "`.skilled/skills/mcp-code-mode/mcp-server/index.ts` (`registerTool` calls at `:245`, `:260`, `:276`, `:300`, `:315`, `:332`, `:352`)",
-        "`.skilled/hooks/session-handover/README.md:66`, `:195`",
-        "`.skilled/hooks/session-handover/runtime-behavior.md:105`",
-        "`.skilled/skills/system-skill-advisor/runtime/handlers/advisor-status.ts:347`",
-        "`.skilled/skills/system-skill-advisor/runtime/lib/skill-graph/skill-graph-db.ts:155`",
-        "`.skilled/skills/system-skill-advisor/runtime/scripts/measure-embedder-cost.mjs:38`",
-        "`.skilled/skills/cli-classifier/SKILL.md:3`, `:22`",
-        "`.skilled/commands/create/skill.md`, `.skilled/skills/README.txt`, `.skilled/skills/system-spec-kit/feature-catalog/feature-catalog.md`",
-        "`AGENTS.md:100`, `AGENTS.md:246`",
-        "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/iterations/iteration-006.md:42`, `iteration-011.md:31` (settled counts)",
-        "Commands: `rg -n '^```'`, `node -e` fenced-block inventory, `rg -n 'registerTool'`, `rg -n '^\\*\\*Q:'`, `ls`/`rg` path checks"
-      ]
-    },
-    {
-      "id": "finding-14-4-the-gate-3-answer-matches-the-gate-text-including-the-trivial-fix-exemption-the-",
-      "text": "**The Gate 3 answer matches the gate text, including the trivial-fix exemption.** The FAQ's three claims are each present in `AGENTS.md`: Gate 3 fires on a turn that writes a file; option D is an explicit skip after a warning; and the only exemption is \"a trivial fix of a few characters in one file\" at `AGENTS.md:246`, which is the §6 exemption class the gate names. \"Skipped sessions are undocumented and will not be recoverable\" follows from there being no packet to resume or search, which is the definition those commands operate on. [SOURCE: AGENTS.md:100] [SOURCE: AGENTS.md:246] [SOURCE: README.md:1695]",
-      "addedAtIteration": 14,
-      "sources": [
-        "`README.md:1474`, `:1667-1752` (retrieval configuration and all ten FAQ answers; Q lines at `:1689`, `:1695`, `:1701`, `:1709`, `:1715`, `:1721`, `:1727`, `:1733`, `:1739`, `:1745`)",
-        "`.skilled/skills/mcp-code-mode/mcp-server/index.ts` (`registerTool` calls at `:245`, `:260`, `:276`, `:300`, `:315`, `:332`, `:352`)",
-        "`.skilled/hooks/session-handover/README.md:66`, `:195`",
-        "`.skilled/hooks/session-handover/runtime-behavior.md:105`",
-        "`.skilled/skills/system-skill-advisor/runtime/handlers/advisor-status.ts:347`",
-        "`.skilled/skills/system-skill-advisor/runtime/lib/skill-graph/skill-graph-db.ts:155`",
-        "`.skilled/skills/system-skill-advisor/runtime/scripts/measure-embedder-cost.mjs:38`",
-        "`.skilled/skills/cli-classifier/SKILL.md:3`, `:22`",
-        "`.skilled/commands/create/skill.md`, `.skilled/skills/README.txt`, `.skilled/skills/system-spec-kit/feature-catalog/feature-catalog.md`",
-        "`AGENTS.md:100`, `AGENTS.md:246`",
-        "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/iterations/iteration-006.md:42`, `iteration-011.md:31` (settled counts)",
-        "Commands: `rg -n '^```'`, `node -e` fenced-block inventory, `rg -n 'registerTool'`, `rg -n '^\\*\\*Q:'`, `ls`/`rg` path checks"
-      ]
-    },
-    {
-      "id": "finding-14-2-the-handover-default-answer-is-exact-claude-code-ships-on-every-other-runtime-sh",
-      "text": "**The handover-default answer is exact: Claude Code ships on, every other runtime ships off, and auto-compaction stays the fallback.** The hook's own defaults row states \"ship on for Claude Code and off for every other runtime\" and \"While off, auto-compaction stays the fallback\", which is precisely the FAQ's split between the wrapper's fresh session and the note-plus-compaction path. The wrapper detail is also supported: outside `skilled-loop`, `prepare` prints the manual claim command and exits 3, so the fresh-session hop is wrapper-owned rather than a bare-session behavior. [SOURCE: .skilled/hooks/session-handover/README.md:66] [SOURCE: .skilled/hooks/session-handover/README.md:195] [SOURCE: .skilled/hooks/session-handover/runtime-behavior.md:105] [SOURCE: README.md:1709]",
-      "addedAtIteration": 14,
-      "sources": [
-        "`README.md:1474`, `:1667-1752` (retrieval configuration and all ten FAQ answers; Q lines at `:1689`, `:1695`, `:1701`, `:1709`, `:1715`, `:1721`, `:1727`, `:1733`, `:1739`, `:1745`)",
-        "`.skilled/skills/mcp-code-mode/mcp-server/index.ts` (`registerTool` calls at `:245`, `:260`, `:276`, `:300`, `:315`, `:332`, `:352`)",
-        "`.skilled/hooks/session-handover/README.md:66`, `:195`",
-        "`.skilled/hooks/session-handover/runtime-behavior.md:105`",
-        "`.skilled/skills/system-skill-advisor/runtime/handlers/advisor-status.ts:347`",
-        "`.skilled/skills/system-skill-advisor/runtime/lib/skill-graph/skill-graph-db.ts:155`",
-        "`.skilled/skills/system-skill-advisor/runtime/scripts/measure-embedder-cost.mjs:38`",
-        "`.skilled/skills/cli-classifier/SKILL.md:3`, `:22`",
-        "`.skilled/commands/create/skill.md`, `.skilled/skills/README.txt`, `.skilled/skills/system-spec-kit/feature-catalog/feature-catalog.md`",
-        "`AGENTS.md:100`, `AGENTS.md:246`",
-        "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/iterations/iteration-006.md:42`, `iteration-011.md:31` (settled counts)",
-        "Commands: `rg -n '^```'`, `node -e` fenced-block inventory, `rg -n 'registerTool'`, `rg -n '^\\*\\*Q:'`, `ls`/`rg` path checks"
-      ]
-    },
-    {
       "id": "finding-15-4-9-s-catalog-is-a-complete-one-to-one-map-of-the-14-tracked-skills-so-its-size-pr",
       "text": "**§9's catalog is a complete one-to-one map of the 14 tracked skills, so its size problem is verbosity, not inventory.** The section names 14 skills across six groups (SYSTEM, CODE WORKFLOW, DEEP LOOP, CROSS-AI CLI, JUDGMENT TRANSPORT, MCP INTEGRATION, DESIGN, DOCUMENTATION, PROMPTING, OTHER) with no missing and no phantom entry. Two placements are non-standard and would break a naive heading count: `system-deep-loop` appears inside the DEEP LOOP prose block rather than as its own bold heading, and `cli-orca` sits under `#### OTHER`. The rewrite can shrink this section by shortening entries; it cannot shrink it by deleting skills. [SOURCE: README.md:799] [SOURCE: README.md:857] [SOURCE: README.md:951]",
       "addedAtIteration": 15,
@@ -2334,21 +2134,6 @@
       ]
     },
     {
-      "id": "finding-15-9-the-55-entries-in-each-flattened-mirror-decompose-exactly-into-14-skills-plus-41",
-      "text": "**The 55 entries in each flattened mirror decompose exactly into 14 skills plus 41 mode directories.** A set difference against the tracked skill names leaves 41 names, all of which are hub modes rather than skills: 9 `cli-*` bridges (`cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-deepseek-harness`, `cli-devin`, `cli-jev`, `cli-mistral-vibe`, `cli-opencode`, `cli-pi`), `deep-research` and `deep-review`, 8 `mcp-*` modes, 5 `sk-code-*` surfaces, 14 `sk-create-*` modes and 3 `sk-design-*` modes. The arithmetic 14 + 41 = 55 reconciles with no remainder, which is what makes the mirror readable as \"skills plus flattened modes\" rather than as an unexplained count. [SOURCE: .dsh/skills/sk-code/SKILL.md:1] [INFERENCE: based on the `comm` set difference against `git ls-tree HEAD .skilled/skills/`]",
-      "addedAtIteration": 15,
-      "sources": [
-        "`README.md:226`, `README.md:237`, `README.md:799`, `README.md:801`, `README.md:835`, `README.md:857`, `README.md:871`, `README.md:951`, `README.md:1378`, `README.md:1689`",
-        "`.skilled/commands/doctor/runtime-mirrors.md:59`",
-        "`.skilled/skills/*/SKILL.md` — frontmatter `description` for all 15 on-disk directories",
-        "`.skilled/skills/local-webflow/SKILL.md:1` (symlink target outside the repo)",
-        "`git ls-tree --name-only HEAD .skilled/skills/` and the same command against `v4.0.2.1`",
-        "`git ls-files` for `.devin/skills`, `.claude/skills`, `.opencode/skills`, `.pi/skills`, `.dsh/skills`, `.vibe/skills`, `.codex/prompts`, `.cursor/commands`",
-        "`ls -ld` on all six skill-mirror parents plus one entry inside each",
-        "`comm` set difference between `.dsh/skills` entries and tracked skill names"
-      ]
-    },
-    {
       "id": "finding-15-3-the-catalog-s-silence-on-local-webflow-is-deliberate-and-consistent-not-an-omiss",
       "text": "**The catalog's silence on `local-webflow` is deliberate and consistent, not an omission.** `README.md:835` already names the concept it belongs to — \"A declared specific surface, including an operator-private surface skill, ranks ahead of Skilled\" — and describes it inside the `sk-code` entry as the Frontend surface rather than as a 15th catalog entry. A rewrite that lists 15 skills would publish an operator-private path as shipped content. [SOURCE: README.md:835]",
       "addedAtIteration": 15,
@@ -2387,7 +2172,7 @@
         "`INSTALL-SKILLED.md:57`",
         "`.skilled/changelog/skilled/v4.0.2.1.md:80`, `:355`",
         "`.skilled/changelog/skilled/v4.0.0.0.md:189`, `:191`",
-        "`.skilled/skills/cli-external-orchestration/changelog/v2.0.0.0.md:3`",
+        "`.skilled/skills/system-cli-orchestration/changelog/v2.0.0.0.md:3`",
         "`.skilled/skills/system-skilled-doctor/references/overlays.md:182`, `:193`",
         "`.claude`, `.codex`, `.cursor`, `.devin`, `.dsh`, `.opencode`, `.pi`, `.vibe` (git-index tracked-file counts)",
         "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/deep-research-strategy.md:35`",
@@ -2404,7 +2189,7 @@
         "`INSTALL-SKILLED.md:57`",
         "`.skilled/changelog/skilled/v4.0.2.1.md:80`, `:355`",
         "`.skilled/changelog/skilled/v4.0.0.0.md:189`, `:191`",
-        "`.skilled/skills/cli-external-orchestration/changelog/v2.0.0.0.md:3`",
+        "`.skilled/skills/system-cli-orchestration/changelog/v2.0.0.0.md:3`",
         "`.skilled/skills/system-skilled-doctor/references/overlays.md:182`, `:193`",
         "`.claude`, `.codex`, `.cursor`, `.devin`, `.dsh`, `.opencode`, `.pi`, `.vibe` (git-index tracked-file counts)",
         "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/deep-research-strategy.md:35`",
@@ -2421,7 +2206,7 @@
         "`INSTALL-SKILLED.md:57`",
         "`.skilled/changelog/skilled/v4.0.2.1.md:80`, `:355`",
         "`.skilled/changelog/skilled/v4.0.0.0.md:189`, `:191`",
-        "`.skilled/skills/cli-external-orchestration/changelog/v2.0.0.0.md:3`",
+        "`.skilled/skills/system-cli-orchestration/changelog/v2.0.0.0.md:3`",
         "`.skilled/skills/system-skilled-doctor/references/overlays.md:182`, `:193`",
         "`.claude`, `.codex`, `.cursor`, `.devin`, `.dsh`, `.opencode`, `.pi`, `.vibe` (git-index tracked-file counts)",
         "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/deep-research-strategy.md:35`",
@@ -2438,7 +2223,7 @@
         "`INSTALL-SKILLED.md:57`",
         "`.skilled/changelog/skilled/v4.0.2.1.md:80`, `:355`",
         "`.skilled/changelog/skilled/v4.0.0.0.md:189`, `:191`",
-        "`.skilled/skills/cli-external-orchestration/changelog/v2.0.0.0.md:3`",
+        "`.skilled/skills/system-cli-orchestration/changelog/v2.0.0.0.md:3`",
         "`.skilled/skills/system-skilled-doctor/references/overlays.md:182`, `:193`",
         "`.claude`, `.codex`, `.cursor`, `.devin`, `.dsh`, `.opencode`, `.pi`, `.vibe` (git-index tracked-file counts)",
         "`specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/deep-research-strategy.md:35`",
@@ -2888,7 +2673,7 @@
     },
     {
       "id": "ruled-out-e104cd535574",
-      "text": "**Listing Hermes as a supported runtime.** `.hermes` is absent and the CLI mode was removed in `cli-external-orchestration` v2.0.0.0.",
+      "text": "**Listing Hermes as a supported runtime.** `.hermes` is absent and the CLI mode was removed in `system-cli-orchestration` v2.0.0.0.",
       "contentHash": "e104cd535574",
       "addedAtIteration": 20
     },

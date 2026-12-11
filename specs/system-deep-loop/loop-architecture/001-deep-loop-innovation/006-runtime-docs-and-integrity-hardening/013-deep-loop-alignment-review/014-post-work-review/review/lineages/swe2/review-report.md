@@ -13,7 +13,7 @@ The alignment program's claims are largely true — ten of thirteen phases verif
 | ID | Sev | Phase | Defect |
 |----|-----|-------|--------|
 | F004 | P1 | 005 | REQ-001's sweep-to-zero fails: ~19 `sk-code` playbook files cite `references/*` resolving to nonexistent `sk-code/references/` (real: `shared/references/`); obsidian README carries two near-miss citations; the feature catalog's VALIDATION row names absent `strict-gate-validator.ts` |
-| F007 | P1 | 002 | `cli-external-orchestration/mode-registry.json` field glossary still says "six" three times (:9/:14/:15) against its own seven-entry `modes[]` and its own "All seven modes" description |
+| F007 | P1 | 002 | `system-cli-orchestration/mode-registry.json` field glossary still says "six" three times (:9/:14/:15) against its own seven-entry `modes[]` and its own "All seven modes" description |
 | F001 | P2 | 006 | Implementation summary claims one auto-only gateway site for the research pair; the tree carries two in `deep-research-auto.yaml` + one in confirm |
 | F002 | P2 | 006 | `deep-research-confirm.yaml` census lacks the `auto_only_sites` enumeration the review confirm file carries |
 | F003 | P2 | 007 | `check-ledger-stem-producers.cjs` literal-spelling scan cannot detect computed stem emissions |

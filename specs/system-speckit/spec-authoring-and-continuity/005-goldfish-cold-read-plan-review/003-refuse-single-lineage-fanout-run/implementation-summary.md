@@ -61,7 +61,7 @@ The guard keeps a one-lineage matrix from silently running every iteration in on
 | `.skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fixtures/adapter-fixture.ts` | Modified | Passes the opt-in from the shared one-executor adapter fixture. |
 | `.skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fanout.vitest.ts` | Modified | Passes the opt-in from the three stress launch helpers, currently at lines 97, 141 and 178. |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/lineage-timestamp-window.vitest.ts` | Modified | Passes the opt-in to the one-lineage review fixture. |
-| `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md` | Modified | Adds the opt-in to the intentional direct-run command. |
+| `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md` | Modified | Adds the opt-in to the intentional direct-run command. |
 | `spec.md` | Modified | Records the completed phase and known out-of-scope limitation. |
 | `plan.md` | Modified | Records the verified readiness, implementation, caller and test evidence; corrects moved source references. |
 | `tasks.md` | Modified | Records all implementation, test and checklist results with evidence. |

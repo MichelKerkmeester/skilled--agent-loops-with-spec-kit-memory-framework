@@ -10,7 +10,7 @@ Leftover `/tmp/cp003.FiCk1j/db` from my step-1 sandbox. Checking whether anythin
 No process holds the leftover sandbox (lsof empty; my sandbox daemon already exited). Removing it per my cleanup rule:
 A new `/tmp/cp003.thIEtC` appeared that is not mine (mine was `cp003.FiCk1j`). Inspecting before touching anything:
 RESULT: PASS | scenario=CP-003 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | --- | --- | --- | --- | --- | --- |

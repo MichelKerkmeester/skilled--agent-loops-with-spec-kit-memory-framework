@@ -64,7 +64,7 @@ A single shared driver, `lib/activate-hub.cjs`, performs the design-faithful act
 ### Definition of Ready
 - [x] Each hub's shadow rollout child is present with prior/candidate manifests and a green `validate-canary.cjs`.
 - [x] The three shared scorer files are pinned to known digests.
-- [x] The activation order is fixed: `sk-code → mcp-tooling → system-deep-loop → cli-external-orchestration → sk-prompt → sk-design → sk-doc`.
+- [x] The activation order is fixed: `sk-code → mcp-tooling → system-deep-loop → system-cli-orchestration → sk-prompt → sk-design → sk-doc`.
 
 ### Definition of Done
 - [x] All seven hubs bind their compiled generation as `selectedPolicy`, fence epoch `0 → 1`, `servingAuthority: legacy`, `shadowOnly: true`.
@@ -133,7 +133,7 @@ Required inventories before activation:
 ### Phase 2: Core Implementation
 - [x] Fenced CAS ship: assert the serving `selectedPolicy` equals the expected prior generation at the expected fence epoch (compare), then write candidate bytes into `manifest.json` and advance the fence epoch (swap).
 - [x] Keep `servingAuthority: legacy` and `shadowOnly: true` across the swap — bind, do not serve.
-- [x] Run all seven hubs in activation order (`sk-code → mcp-tooling → system-deep-loop → cli-external-orchestration → sk-prompt → sk-design → sk-doc`).
+- [x] Run all seven hubs in activation order (`sk-code → mcp-tooling → system-deep-loop → system-cli-orchestration → sk-prompt → sk-design → sk-doc`).
 
 ### Phase 3: Verification
 - [x] Rollback proof: in a scope-validated temp dir, restore the prior manifest and assert the restored hash is byte-exact against `priorManifestHash`; the committed activated state is never disturbed.

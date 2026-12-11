@@ -54,9 +54,9 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 |-------|-----|---------------------|--------------|--------|--------|
 | AC-001 | REQ-001 | Given the orchestrator definition, When §4 is read, Then Rule 7 states an external executor is dispatched only on an explicit user request and never auto-selected | `grep -n "Opt-in only" .opencode/agents/orchestrate.md` -> present in Rule 7 point 1; the §9 anti-pattern row names the same failure | Met | - |
 | AC-002 | REQ-002 | Given Rule 7, When point 2 is read, Then it restates AGENTS.md GATE 4 verbatim plus the `command-spec-kit` tiebreaker | Source compared against `AGENTS.md:118` and `AGENTS.md:119`; both sentences reproduced verbatim | Met | - |
-| AC-003 | REQ-003 | Given Rule 7, When point 3 is read, Then it requires reading `cli-external-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt | Requirement sourced from `cli-external-orchestration/SKILL.md:170`, which adds that the advisor recommendation does not waive it | Met | - |
-| AC-003b | REQ-003 | Given Rule 7 point 3, When it is read, Then it also carries the hub persona-injection rule (attach the resolved agent persona per subtask, never a bare task) | Sourced from `cli-external-orchestration/SKILL.md:171`; `grep -ac "persona-injection"` = 1 on each of the six surfaces | Met | - |
-| AC-004 | REQ-004 | Given Rule 7, When point 4 is read, Then it states the external run is a LEAF at depth 1 that cannot widen scope, dispatch further, or dispatch itself | Self-invocation guard sourced from `cli-external-orchestration/SKILL.md:177` | Met | - |
+| AC-003 | REQ-003 | Given Rule 7, When point 3 is read, Then it requires reading `system-cli-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt | Requirement sourced from `system-cli-orchestration/SKILL.md:170`, which adds that the advisor recommendation does not waive it | Met | - |
+| AC-003b | REQ-003 | Given Rule 7 point 3, When it is read, Then it also carries the hub persona-injection rule (attach the resolved agent persona per subtask, never a bare task) | Sourced from `system-cli-orchestration/SKILL.md:171`; `grep -ac "persona-injection"` = 1 on each of the six surfaces | Met | - |
+| AC-004 | REQ-004 | Given Rule 7, When point 4 is read, Then it states the external run is a LEAF at depth 1 that cannot widen scope, dispatch further, or dispatch itself | Self-invocation guard sourced from `system-cli-orchestration/SKILL.md:177` | Met | - |
 | AC-005 | REQ-005 | Given Rule 7, When point 5 is read, Then it carries the codex read-only default, the `danger-full-access` approval requirement, and the Cursor `auto` ban | Facts verified at `cli-codex/SKILL.md:260`, `cli-codex/SKILL.md:294`, and `cli-cursor/SKILL.md:216` before being written | Met | - |
 | AC-006 | REQ-006 | Given Rule 7, When point 6 is read, Then it states an external run's `COMPLETE`, iteration count and exit status are claims rather than evidence | Sourced from `repo-rules/delegation-and-orchestration.md` §5; the browser-lane sentence carries the durable why without naming any packet | Met | - |
 | AC-007 | REQ-007 | Given Rule 7, When point 7 is read, Then it requires an explicit model per dispatch and forbids near-sounding substitution | Consistent with `cli-cursor/SKILL.md:244`, which bans substituting the closest-sounding allowed model without telling the user | Met | - |
@@ -95,6 +95,6 @@ AC-001 through AC-007 carried the semantics of the rule, each written only after
 against the file that owns it rather than against the brief that requested it; AC-008 through AC-010
 carried the propagation, where the real risk lived, since a one-surface edit looks identical to a
 correct one until the mirrors are checked. Consciously left out: any change to the
-`cli-external-orchestration` hub or its mode packets, and any restructuring of the agent beyond the four
+`system-cli-orchestration` hub or its mode packets, and any restructuring of the agent beyond the four
 scoped insertions.
 <!-- /ANCHOR:closure -->

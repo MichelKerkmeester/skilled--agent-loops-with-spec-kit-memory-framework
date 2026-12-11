@@ -4,7 +4,6 @@ cd $(git rev-parse --show-toplevel) || exit 2
 OUT=${1:-scratch-runs}
 mkdir -p "$OUT"
 g() { local name="$1"; shift; "$@" >"$OUT/$name.log" 2>&1; local rc=$?; printf '%s|%s|%s\n' "$name" "$rc" "$(grep -v '^\s*$' "$OUT/$name.log" | tail -1 | cut -c1-220)"; }
-for h in cli-classifier cli-external-orchestration mcp-tooling sk-code sk-design sk-doc system-deep-loop; do
   g "psc-$h" node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/$h
 done
 g route-guard node .skilled/bin/compiled-route-guard.cjs --json

@@ -92,8 +92,8 @@ This phase makes the sync tool follow the current authored topology while retain
 | `.opencode/bin/lib/compiled-route-layout.cjs` | Select one complete runtime generation and expose the fixed publication-lock path |
 | `.opencode/bin/tests/compiled-route-manifest.test.cjs` | Sync-root and check/build regression coverage |
 | `.opencode/bin/lib/compiled-routing/**` | Generated promoted closure after operator-approved build |
-| `015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs` | Include the registered `cli-cursor` workflow input |
-| `015-router-unification-program/013-live-activation/activation/{cli-external-orchestration,sk-design,sk-doc}/manifest.json` | Refresh stale authored policy identities |
+| `015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs` | Include the registered `cli-cursor` workflow input |
+| `015-router-unification-program/013-live-activation/activation/{system-cli-orchestration,sk-design,sk-doc}/manifest.json` | Refresh stale authored policy identities |
 <!-- /ANCHOR:scope -->
 
 <!-- ANCHOR:requirements -->

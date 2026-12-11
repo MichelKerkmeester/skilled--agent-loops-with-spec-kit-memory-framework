@@ -17,7 +17,7 @@ by an adopter without opening the transcripts.
 1. Read `repo-rules/delegation-and-orchestration.md` in full (164 lines) — the only
    file this run had not read at critique depth.
 2. Verified the file's external anchors first-hand: `AGENTS.md` L491 (Dispatch
-   Rules — CLI dispatch MUST Read `.opencode/skills/cli-external-orchestration/cli-X/SKILL.md`)
+   Rules — CLI dispatch MUST Read `.opencode/skills/system-cli-orchestration/cli-X/SKILL.md`)
    — citation in §2.1 is **verbatim accurate**; the `evidence-and-proof.md` §7
    chain (iter 1 F4: L219 → evidence §7 → delegation §5) and `scope-discipline.md`
    §5 refusal (iter 1 O3) both resolve.
@@ -35,7 +35,7 @@ No writes outside the bound artifact directory; research targets untouched.
 
 - §2.1's citation of `AGENTS.md` §9 Dispatch Rules L491 is verbatim accurate:
   "Before composing any `cli-X` prompt, MUST `Read`
-  `.opencode/skills/cli-external-orchestration/cli-X/SKILL.md` first."
+  `.opencode/skills/system-cli-orchestration/cli-X/SKILL.md` first."
 - §5's chain to `evidence-and-proof.md` §7 ("a finding is a hypothesis") resolves;
   `scope-discipline.md` §5's principled non-restatement of PLAN-WORKFLOW LOCK is
   consistent with this file's §2.3 referral.

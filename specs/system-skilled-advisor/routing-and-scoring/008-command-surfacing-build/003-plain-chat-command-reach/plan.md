@@ -469,7 +469,7 @@ W1 harness (neutral) ──► W2 attach ──► W3 phrases ──► W4 activ
 <!-- ANCHOR:ai-execution -->
 ## L3+: AI EXECUTION FRAMEWORK
 
-The build executor is DeepSeek V4.1 Flash at max reasoning through cli-pi, as parallel workers (operator decision, 2026-11-12). Each brief carries one change to one file, names the check and is composed after reading `.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md`. The orchestrating session runs setup and verification, reads every diff and rebuilds `ADV` before every measurement.
+The build executor is DeepSeek V4.1 Flash at max reasoning through cli-pi, as parallel workers (operator decision, 2026-11-12). Each brief carries one change to one file, names the check and is composed after reading `.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md`. The orchestrating session runs setup and verification, reads every diff and rebuilds `ADV` before every measurement.
 
 ### Tier 1: Sequential Foundation
 **Files**: `capture-command-routing-baseline.mjs`, `ADV/lib/command-attach.ts`, then every edit to `derive-command-bridges.cjs`, `projection.ts` and `skill_advisor.py`, and every deriver run, including the one after the doctor phrases

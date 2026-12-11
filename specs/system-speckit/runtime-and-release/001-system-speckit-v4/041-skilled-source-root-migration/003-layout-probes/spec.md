@@ -168,7 +168,7 @@ Q6 and Q7 decide cutover work inside a chosen layout rather than which layout, s
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Dependency | The seven runtime CLIs at their installed versions | A version change between planning and probing changes loader behavior | T001 re-reads versions, and any changed CLI gets a fresh help capture |
-| Dependency | LLM Gateway access for `llmgateway/deepseek-v4.1-flash` (`.opencode/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md:113`) | Units U1 to U10 cannot run on the lane | The orchestrator runs the unit itself and logs the deviation in `goal.md` |
+| Dependency | LLM Gateway access for `llmgateway/deepseek-v4.1-flash` (`.opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md:113`) | Units U1 to U10 cannot run on the lane | The orchestrator runs the unit itself and logs the deviation in `goal.md` |
 | Risk | A clone's default `origin` is the main repository, so a push from a clone writes real refs | High | Remove `origin` right after each clone, and run `pre-push` by feeding it stdin, never by pushing |
 | Risk | Clone commits run the main checkout's hooks through the global `core.hooksPath` (`~/.gitconfig:12`) | High | Pass `-c core.hooksPath=/tmp/skilled-probes-003/empty-hooks` on every clone write that is not itself the probe |
 | Risk | Live runtime runs write trust entries or project registries into home config | High | Verified isolation directories per runtime, a hash guard around every run and a recorded reason instead of a run when isolation breaks authentication |
@@ -186,7 +186,7 @@ Q6 and Q7 decide cutover work inside a chosen layout rather than which layout, s
 
 ### Performance
 - **NFR-P01**: A live runtime run that has not exited after 10 minutes is stopped and recorded as stalled, and is not retried silently.
-- **NFR-P02**: Every DeepSeek unit passes `--offline`, because Pi's startup network probes are not bounded by the dispatch timeout (`.opencode/skills/cli-external-orchestration/cli-pi/SKILL.md:15-17`).
+- **NFR-P02**: Every DeepSeek unit passes `--offline`, because Pi's startup network probes are not bounded by the dispatch timeout (`.opencode/skills/system-cli-orchestration/cli-pi/SKILL.md:15-17`).
 
 ### Security
 - **NFR-S01**: No record holds a credential or a config value. The home enumeration emits file paths, match counts and key paths only.

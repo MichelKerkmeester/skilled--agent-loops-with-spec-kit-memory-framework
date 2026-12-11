@@ -21,5 +21,5 @@ Focus Area: cross-hub collision arbitration
 
 ## Inline execution contract
 
-Read the supplied `specs/system-skill-advisor/024-routing-perfection-research/research/dispatch-prompt.md` and the state log first. Read all four contract files for `sk-design`, `sk-doc`, `sk-code`, `mcp-tooling`, `system-deep-loop`, and `cli-external-orchestration`. Work only on collision arbitration. Do not spawn an executor, re-derive the supplied fleet totals, add vocabulary, or lower the confidence bar. Probe representative review/audit/branch phrases, cite every finding, and rank recommendations as `[implementable today]` or `[needs a scorer change]`.
+Read the supplied `specs/system-skill-advisor/024-routing-perfection-research/research/dispatch-prompt.md` and the state log first. Read all four contract files for `sk-design`, `sk-doc`, `sk-code`, `mcp-tooling`, `system-deep-loop`, and `system-cli-orchestration`. Work only on collision arbitration. Do not spawn an executor, re-derive the supplied fleet totals, add vocabulary, or lower the confidence bar. Probe representative review/audit/branch phrases, cite every finding, and rank recommendations as `[implementable today]` or `[needs a scorer change]`.
 

@@ -41,7 +41,7 @@ This is **Phase 1** of the repo rule system slimdown.
 **Scope Boundary**: The seven action rules, their new homes and every live pointer to them. The reply rules, the router's own retirement and the doctor commands belong to phases 2 and 3.
 
 **Dependencies**:
-- The sk-code, sk-git, cli-external-orchestration and sk-doc reference folders, which receive the files.
+- The sk-code, sk-git, system-cli-orchestration and sk-doc reference folders, which receive the files.
 
 **Deliverables**:
 - Seven skill references that pass `validate_document.py` as type reference.
@@ -77,7 +77,7 @@ The 19.1% first-write miss is the rate at which the router path delivers no acti
 
 ### In Scope
 - Move `evidence-and-proof.md`, `root-cause-and-debugging.md`, `prevent-overengineering.md` and `scope-discipline.md` to `sk-code/shared/references/universal/`.
-- Move `blast-radius.md` to `sk-git/references/`, `delegation-and-orchestration.md` to `cli-external-orchestration/shared/references/` and `skill-hub-routing.md` to `sk-doc/sk-create-skill/references/parent-skill/`.
+- Move `blast-radius.md` to `sk-git/references/`, `delegation-and-orchestration.md` to `system-cli-orchestration/shared/references/` and `skill-hub-routing.md` to `sk-doc/sk-create-skill/references/parent-skill/`.
 - Convert each moved file to the skill reference shape: an intro hook, a `1. OVERVIEW` holding the rule and its firing conditions, renumbered sections.
 - Retarget every live pointer, drop the moved rows from the router, and delete the root `repo-rules/` links to the moved files.
 

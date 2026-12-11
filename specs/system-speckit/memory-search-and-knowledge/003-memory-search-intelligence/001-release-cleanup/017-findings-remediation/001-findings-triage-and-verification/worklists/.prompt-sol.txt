@@ -44,10 +44,10 @@ Re-test each claim. Record CONFIRMED, REFUTED or DEFERRED with the exact command
 | 8 | `devin-01:F17` | CAT-1 | `.opencode/skills/sk-git/scripts/worktree-naming.sh:394,411` | `skill-ids` CLI subcommand has no external caller |
 | 9 | `devin-01:F22` | CAT-5 | `.opencode/skills/sk-prompt/prompt-models/benchmarks/ (40+ .cjs/.js files)` | Executable scripts in a packet whose contract forbids Bash |
 | 10 | `devin-01:F23` | CAT-5 | `.opencode/skills/sk-prompt/prompt-models/references/models/composer-2.5.md:17,45,141` | composer-2.5.md references non-existent `cli-cursor` executor |
-| 11 | `devin-02:F1` | CAT-5 | `.opencode/skills/cli-external-orchestration/SKILL.md, .opencode/skills/cli-external-orchestration/mode-registry.json` | cli-external-orchestration prose says "three"/"four" modes while the authoritative registry ships five |
+| 11 | `devin-02:F1` | CAT-5 | `.opencode/skills/system-cli-orchestration/SKILL.md, .opencode/skills/system-cli-orchestration/mode-registry.json` | system-cli-orchestration prose says "three"/"four" modes while the authoritative registry ships five |
 | 12 | `devin-02:F2` | CAT-5 | `.opencode/skills/mcp-tooling/mode-registry.json` | mcp-tooling/mode-registry.json transport description omits mcp-refero and mcp-mobbin; version field lags SKILL.md/changelog |
-| 13 | `devin-02:F3` | CAT-5 | `.opencode/skills/cli-external-orchestration/cli-opencode/scripts/hooks/README.md (vs. scripts/hooks/devin/ on disk)` | cli-opencode/scripts/hooks/README.md documents the codex/ sibling but omits the live devin/ hook subdir |
-| 14 | `devin-02:F6` | CAT-5 | `.opencode/skills/cli-external-orchestration/SKILL.md, .opencode/skills/mcp-tooling/SKILL.md` | both hub SKILL.md §3 Layout diagrams omit live contract files that exist on disk and are referenced elsewhere |
+| 13 | `devin-02:F3` | CAT-5 | `.opencode/skills/system-cli-orchestration/cli-opencode/scripts/hooks/README.md (vs. scripts/hooks/devin/ on disk)` | cli-opencode/scripts/hooks/README.md documents the codex/ sibling but omits the live devin/ hook subdir |
+| 14 | `devin-02:F6` | CAT-5 | `.opencode/skills/system-cli-orchestration/SKILL.md, .opencode/skills/mcp-tooling/SKILL.md` | both hub SKILL.md §3 Layout diagrams omit live contract files that exist on disk and are referenced elsewhere |
 | 15 | `devin-03:F2` | CAT-5 | `` | Canonical `commands/README.txt` omits the entire live `interface/` command group |
 | 16 | `devin-03:F3` | CAT-5 | `` | `commands/README.txt` documents `agent_router` (underscore) but the file is `agent-router.md` (hyphen) |
 | 17 | `devin-03:F4` | CAT-5 | `` | `create/diff.md` is a live, working command omitted from both the canonical index and `create/README.txt` |

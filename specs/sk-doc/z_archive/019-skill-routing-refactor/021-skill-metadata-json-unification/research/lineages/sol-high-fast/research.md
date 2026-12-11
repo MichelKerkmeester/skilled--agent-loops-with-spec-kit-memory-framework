@@ -27,7 +27,7 @@ Five focused iterations established: exact presence and producers; schemas and c
 
 | Skill root | description | graph | manifest | manifest config | aliases | registry | router | command metadata |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| `cli-external-orchestration` | Y | Y | Y | - | - | Y | Y | - |
+| `system-cli-orchestration` | Y | Y | Y | - | - | Y | Y | - |
 | `mcp-code-mode` | - | Y | Y | Y | Y | - | - | - |
 | `mcp-tooling` | Y | Y | Y | - | - | Y | Y | - |
 | `sk-code` | Y | Y | Y | - | - | Y | Y | - |
@@ -46,7 +46,7 @@ Fleet totals are description 7/12, graph 12/12, manifest 11/12, manifest config 
 
 | Root | Class | Required file set | Classification |
 |---|---|---|---|
-| `cli-external-orchestration` | H | SKILL, graph, description, registry, router, manifest | conforming |
+| `system-cli-orchestration` | H | SKILL, graph, description, registry, router, manifest | conforming |
 | `mcp-code-mode` | S | SKILL, graph, config, manifest, aliases | conforming |
 | `mcp-tooling` | H | SKILL, graph, description, registry, router, manifest | conforming |
 | `sk-code` | H | SKILL, graph, description, registry, router, manifest | conforming |

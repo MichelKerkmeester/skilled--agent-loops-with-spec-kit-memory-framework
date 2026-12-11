@@ -1,0 +1,31 @@
+{
+  "level": "2",
+  "specFolder": "sk-doc/z_archive/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/002-cli-opencode",
+  "description": "The cli-opencode component has snake_case reference and asset filenames, including permissions-matrix examples/schema and prompt assets, with active",
+  "keywords": [
+    "cli-opencode",
+    "component",
+    "reference",
+    "asset",
+    "filenames",
+    "including",
+    "permissions-matrix",
+    "examples",
+    "schema",
+    "prompt",
+    "assets",
+    "active"
+  ],
+  "lastUpdated": "2026-11-13T10:04:53.717Z",
+  "specId": "002",
+  "folderSlug": "cli-opencode",
+  "parentChain": [
+    "sk-doc",
+    "z_archive",
+    "020-hyphen-naming-convention",
+    "008-component-migration",
+    "005-system-cli-orchestration"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

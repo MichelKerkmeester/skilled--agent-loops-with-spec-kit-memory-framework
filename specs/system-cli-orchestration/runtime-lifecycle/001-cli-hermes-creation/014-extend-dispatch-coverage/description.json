@@ -1,0 +1,27 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/014-extend-dispatch-coverage",
+  "description": "Phase 1 made the preflight enforce, but two runtimes could not reach it and several predicates could be walked past",
+  "keywords": [
+    "phase",
+    "preflight",
+    "enforce",
+    "two",
+    "runtimes",
+    "reach",
+    "several",
+    "predicates",
+    "walked",
+    "past"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.008Z",
+  "specId": "014",
+  "folderSlug": "extend-dispatch-coverage",
+  "parentChain": [
+    "system-cli-orchestration",
+    "runtime-lifecycle",
+    "001-cli-hermes-creation"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

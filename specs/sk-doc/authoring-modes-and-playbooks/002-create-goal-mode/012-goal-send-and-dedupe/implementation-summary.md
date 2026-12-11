@@ -112,14 +112,14 @@ The operator then asked for the missing changelog links. A sweep found 13 skill 
 | `.skilled/skills/sk-doc/shared/scripts/validate_document.py`, `sk-doc/scripts/tests/test_instruction_file_exclusion.py` | Modified, Created | A file named `AGENTS.md` is skipped as an instruction file |
 | `.skilled/skills/sk-doc/shared/scripts/validate_document.py`, `shared/assets/template-rules.json`, `sk-doc/scripts/tests/test_surface_packet_sections.py` | Modified, Created | A surface packet is held to its evidence core |
 | `.skilled/skills/mcp-tooling/SKILL.md` and its serving and authored route manifests | Modified, Re-minted | A divider before each section, route `fresh` |
-| `.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/manual-testing-playbook.md` | Modified | States 36 scenarios, the count its files hold |
+| `.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/manual-testing-playbook.md` | Modified | States 36 scenarios, the count its files hold |
 | `.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json` | Regenerated | Lists the directories committed since its last refresh |
 | `review/review-report.md` | Modified | Three semicolons reworded |
 | `.skilled/skills/sk-doc/sk-create-goal/changelog/v1.0.0.0.md`, `v1.1.0.0.md`, `v1.2.0.0.md` | Modified | Aligned with sk-create-changelog |
 | `.skilled/skills/sk-doc/changelog/v2.2.0.0.md` and the sk-doc version carriers | Created, Modified | Hub release for the create-goal mode and the validator changes |
 | `.skilled/skills/mcp-tooling/changelog/v1.8.0.1.md` and the mcp-tooling version carriers | Created, Modified | Build entry for the section dividers |
-| `.skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.11.1.md`, `cli-pi/SKILL.md` | Created, Modified | Build entry for the scenario count |
-| Route manifests for sk-doc, mcp-tooling and cli-external-orchestration, and their Hermes copies | Re-minted, Regenerated | Rebuilt after the version bumps |
+| `.skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.11.1.md`, `cli-pi/SKILL.md` | Created, Modified | Build entry for the scenario count |
+| Route manifests for sk-doc, mcp-tooling and system-cli-orchestration, and their Hermes copies | Re-minted, Regenerated | Rebuilt after the version bumps |
 | `.skilled/changelog/` links for 13 skill changelog folders, and sk-design's link turned into a folder | Created, Modified | Every skill changelog reachable from the global tree |
 <!-- /ANCHOR:what-built -->
 
@@ -158,7 +158,7 @@ A fresh Opus 5.5 analyst at xhigh effort scoped the work read-only, and the orch
 | Rewrite create-goal v1.2.0.0 in the expanded shape | It carries ten changes, and sk-create-changelog requires the expanded shape at ten |
 | Bump sk-doc to v2.2.0.0, a minor release | The hub gained a mode with no hub entry, and a new mode is a significant addition, the contract's minor case. The two validator changes ride along |
 | Use build bumps for mcp-tooling and cli-pi | Each fix is a formatting or count correction, the contract's build case |
-| Write the cli-pi entry in the skill's own changelog folder | `.skilled/changelog/cli-external-orchestration/` had no cli-pi link, and the changelog workflow never creates a missing component folder. The operator chose this with "All three", then asked for the missing links, so the entry is reachable from the tree too |
+| Write the cli-pi entry in the skill's own changelog folder | `.skilled/changelog/system-cli-orchestration/` had no cli-pi link, and the changelog workflow never creates a missing component folder. The operator chose this with "All three", then asked for the missing links, so the entry is reachable from the tree too |
 | Add all 13 missing links, not only the four cli ones | A sweep found nine more folders of the same kind, and "add missing links" covers them |
 | Turn sk-design's single link into a folder | Every other hub keeps a folder with a `parent` link and one link per mode, the modes had no way in otherwise, and no live file cites a path under the old link |
 <!-- /ANCHOR:decisions -->

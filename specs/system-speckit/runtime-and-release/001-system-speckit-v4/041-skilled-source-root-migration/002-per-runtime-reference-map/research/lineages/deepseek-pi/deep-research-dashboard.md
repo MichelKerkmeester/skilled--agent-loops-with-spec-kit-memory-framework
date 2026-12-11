@@ -17,7 +17,7 @@
 | 3 | Map A: internal `.opencode`, `specs/`, root-level | 0.80 | 8 | complete |
 | 4 | Map B: runtime files + home-level configuration | 0.85 | 9 | complete |
 | 5 | Map C: `system-spec-kit`, `system-deep-loop` | 0.75 | 8 | complete |
-| 6 | Map C: `cli-external-orchestration`, `system-skill-advisor`, `sk-code`, `sk-doc` | 0.70 | 8 | complete |
+| 6 | Map C: `system-cli-orchestration`, `system-skill-advisor`, `sk-code`, `sk-doc` | 0.70 | 8 | complete |
 | 7 | Map C: seven smaller skills + skills root | 0.65 | 8 | complete |
 | 8 | Map C: `.opencode` runtime areas, root, CI | 0.60 | 10 | complete |
 | 9 | Verification sweep: live re-measurement, citations | 0.15 | 8 | complete |

@@ -57,7 +57,7 @@ Archived packets no longer carry template default phrases, so a prompt about the
 |------|--------|---------|
 | `specs/**` packets | Modified | Trigger phrases, recorded paths, derived metadata, anchors, frontmatter fields, links and status cells |
 | `specs/**` packets missing required documents | Created | 157 reconstructed plans, task lists and implementation summaries |
-| `specs/cli-external-orchestration/z_archive/036-grok-4-6-support/` | Renamed | The dot in `036-grok-4.6-support` failed the folder naming rule |
+| `specs/system-cli-orchestration/z_archive/036-grok-4-6-support/` | Renamed | The dot in `036-grok-4.6-support` failed the folder naming rule |
 | `.skilled/skills/system-spec-kit/runtime/data/trigger-index.json` and its three fixture files | Regenerated | Rebuilt from the final corpus |
 <!-- /ANCHOR:what-built -->
 

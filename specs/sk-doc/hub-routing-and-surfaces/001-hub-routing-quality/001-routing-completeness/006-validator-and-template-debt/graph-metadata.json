@@ -201,7 +201,7 @@
     ],
     "causal_summary": "A template is the one document where the fenced block is the deliverable rather than a",
     "created_at": "2026-09-02T16:34:08Z",
-    "last_save_at": "2026-11-10T05:26:29.129Z",
+    "last_save_at": "2026-12-11T15:08:58.267Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,13 +212,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:22ed8c0a6d4855b79c7519ac586ff588e84d461b19cb0e65111d1fca25da652b",
+    "source_fingerprint": "sha256:bc3f6082620854cb0f7e2386ba42719d1f9b080d22a928ebc241634e6f40f13b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "0efaff7da856f2e943f34d809fa9c6f2b20ecbb8fa6eeab2ad8f5b0714d10105",
       "plan.md": "487d8d439bf6b9998cee8a79b608c0d13fdaf2be95773314f0d256aa1b22858a",
       "tasks.md": "2b9ba4942f9e7ce92ad1ddab3c74a0bf4e10b136837ae5c8d39ebea83e725f88",
-      "implementation-summary.md": "fbef1e4fff44360d49cf848982700c921038cdc2ad9b09a6490e0e5426093e76"
+      "implementation-summary.md": "ddf8e98696a1becfc061bcb49ce5f5449a622b415825cf72fe95ae79f8f582ab"
     },
     "last_active_child_id": null,
     "last_active_at": null

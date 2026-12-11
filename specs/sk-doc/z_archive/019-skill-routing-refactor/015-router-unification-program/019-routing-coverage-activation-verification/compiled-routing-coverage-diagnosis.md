@@ -15,7 +15,7 @@ Two earlier reads were wrong and are corrected here: it is NOT a harness artifac
 |---|---|---|---|---|---|---|
 | sk-design | 36 | 0 | **1** (TV-003) | 1 | – | production-grade coverage; 1 over-detect bug |
 | sk-code | 3 | 19 | 0 | 1 | – | thin coverage — defers most |
-| cli-external-orchestration | 3 | 0 | 0 | 5 | – | thin |
+| system-cli-orchestration | 3 | 0 | 0 | 5 | – | thin |
 | mcp-tooling | 1 | 8 | **1** (MT-008) | 4 | – | thin + 1 over-detect bug (fails gold) |
 | sk-prompt | 0 | 0 | 0 | 5 | – | thin |
 | sk-doc | – | – | – | – | **stale** | manifest stale → unevaluable until re-mint |

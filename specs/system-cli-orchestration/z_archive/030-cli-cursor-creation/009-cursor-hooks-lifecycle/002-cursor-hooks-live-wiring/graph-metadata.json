@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/030-cli-cursor-creation/009-cursor-hooks-lifecycle/002-cursor-hooks-live-wiring",
+  "spec_folder": "system-cli-orchestration/z_archive/030-cli-cursor-creation/009-cursor-hooks-lifecycle/002-cursor-hooks-live-wiring",
+  "parent_id": "system-cli-orchestration/z_archive/030-cli-cursor-creation/009-cursor-hooks-lifecycle",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli-cursor hooks.json registration",
+      "repo-level .cursor hooks",
+      "cursor hooks live wiring",
+      "cli-cursor hooks.json registration plan",
+      "cli-cursor hooks.json registration tasks",
+      "cli-cursor hooks.json registration implementation",
+      ".cursor/hooks.json live wiring"
+    ],
+    "key_topics": [
+      "cli-cursor",
+      "hooks",
+      "json",
+      "registration",
+      "repo-level",
+      "cursor",
+      "live",
+      "wiring",
+      "plan",
+      "tasks",
+      "implementation",
+      "phase"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".cursor/hooks.json",
+      ".opencode/skills/system-cli-orchestration/cli-cursor/references/hook-contract.md",
+      ".opencode/skills/system-cli-orchestration/feature-catalog/feature-catalog.md",
+      ".opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md",
+      ".opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-fires-smoke-test.md",
+      "feature-catalog/feature-catalog.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.json",
+        "kind": "config",
+        "path": ".cursor/hooks.json",
+        "source": "derived"
+      },
+      {
+        "name": "hook-contract.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-cursor/references/hook-contract.md",
+        "source": "derived"
+      },
+      {
+        "name": "feature-catalog.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/feature-catalog/feature-catalog.md",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "confirmed-fires-smoke-test.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-fires-smoke-test.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Phase",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Create",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Current Role",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Discovery Order",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Fetched Cursor",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Core Implementation",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Estimated Effort",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "synthetic",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Phase 004's ADR-001 explicitly decided to register the guard adapters in a committed, project-level `.cursor/hooks.json`, but the operator deferred the actual file to \"a later, separately-approved step.\" That step never happened: no `.cursor/` directory existed anywhere in this repo",
+    "created_at": "2026-07-24T13:32:31.907Z",
+    "last_save_at": "2026-12-11T15:09:13.008Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:98c1ec7464d5a87ede9bf63ff885b7e472c762951f7051612bfcb282a4d7863a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a6a71a543893cf4e47ee7e9f600b5833d0ca4e91c906d4c6ea9d302746b8a4f5",
+      "plan.md": "738f1d2f426f3a1a05883862951da89df30ecdbef146d88f80541adfeeae0bb9",
+      "tasks.md": "8cb5d7ee7276ba5c7be047c9b285b9b1f54d8397b7820b2851811b89b387c89d",
+      "implementation-summary.md": "c4f3c7faae7004d08c9244671cd81c7efcfdab9d7cdc1fa66b0ada26da8a5706"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

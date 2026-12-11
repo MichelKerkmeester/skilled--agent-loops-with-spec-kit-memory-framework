@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat",
+  "spec_folder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat",
+  "parent_id": "system-cli-orchestration/opencode-platform",
+  "children_ids": [
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/001-unknowns-and-baseline",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/002-pins-imports-dual-export",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/003-hard-plugins",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/004-agents-commands-config",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/005-version-aware-guards",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/006-cli-opencode-dual-dispatch",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/007-install-guidance-and-setup-helper",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/008-doctor-and-ci",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/009-sk-code-opencode-alignment",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/010-documentation-sweep",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/011-two-version-proof-and-closeout",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/012-sk-vision-v2-prompt-hook",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/013-sk-vision-v2-tools-and-loose-ends",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/014-post-merge-deep-research",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/015-post-merge-research-sk-vision",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/016-post-merge-research-cli-opencode-ci",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/017-post-merge-research-provisioning",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/018-post-merge-research-conformance",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/019-plugins-compat-docs",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/020-plugins-purity-dual-export",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/021-pi-fast-mode-trusted-flag",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/022-worktree-provision-completeness",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/023-sk-vision-runtime-fixes",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/024-plugin-inventory-guards",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/025-cli-opencode-docs-and-listings",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/026-ci-and-test-runners",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/027-opencode2-models-provider-check",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/028-plugin-kill-switch-coverage",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/029-unrun-tests-ci-coverage",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/030-nested-worktree-battery",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/031-plugin-scanner-ast",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/032-plugin-tests-ci-and-stale-bundles",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/033-battery-mcp-prompt-commands",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/034-live-plugin-playbook",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/035-v2-bridge-plugin-effects",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/036-cli-opencode-docs-and-vision-test-cleanup",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/037-ci-pi-and-provisioning-follow-ups",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/038-plugin-scanner-follow-ups",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/039-sk-code-opencode-alignment-audit",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/041-goal-held-fixes",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/043-v2-default-model-and-follow-ups",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/044-skill-advisor-stress-ci",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/040-dispatch-lint-held-fixes",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/045-relaunch-takeover-lock-identity",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/046-final-two-version-proof",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/047-diagram-corpus-ci",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/048-skilled-loop-shared-nudge-formatter",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/049-review-rows-reconciliation",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/050-sk-doc-ci-outside-failures",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/052-v1-default-llmgateway",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/051-dispatch-lint-nested-quote-gap",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/053-final-commit-live-proof",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/054-v4-0-0-13-changelog-opencode",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/055-command-support-into-commands",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/056-command-folder-guard-and-readme-baseline",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/057-v4-0-0-13-reliability-fixes",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/058-deepseek-v4-1-flash-1017-default",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/059-cross-cli-map-refresh",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/060-v4-0-0-13-changelog-rewrite",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/061-v4-0-0-13-changelog-trim-and-simplify",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/062-opencode-2-primary-v1-fallback",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/063-v4-0-0-13-final-changelog",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/064-append-log-concurrency-flake",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/065-drop-old-deepseek-from-pi",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/066-opencode-v2-default-name",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/067-opencode-v2-pin-2-1-4",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/068-retire-opencode2-name",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/069-opencode-v1-pin-1-19-4",
+    "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/070-opencode-v1-removal"
+  ],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "opencode v1 v2 dual compat research spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "opencode v1 v2 dual compat research",
+      "opencode v2 plugin migration",
+      "opencode side by side install",
+      "cli-opencode version detection"
+    ],
+    "key_topics": [
+      "opencode",
+      "dual",
+      "compat",
+      "research",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "research/research.md",
+      ".skilled/CROSS-CLI.md",
+      ".pi/models.json",
+      "022-worktree-provision-completeness/scratch/mutation/new-code-run.txt",
+      "022-worktree-provision-completeness/scratch/mutation/fresh-clone.txt",
+      "014-post-merge-deep-research/research/research.md",
+      "001-unknowns-and-baseline/goal.md",
+      "002-pins-imports-dual-export/goal.md",
+      "003-hard-plugins/goal.md",
+      "004-agents-commands-config/goal.md",
+      "005-version-aware-guards/goal.md",
+      "006-cli-opencode-dual-dispatch/goal.md",
+      "007-install-guidance-and-setup-helper/goal.md",
+      "008-doctor-and-ci/goal.md",
+      "009-sk-code-opencode-alignment/goal.md",
+      "010-documentation-sweep/goal.md",
+      "011-two-version-proof-and-closeout/goal.md",
+      "012-sk-vision-v2-prompt-hook/goal.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "CROSS-CLI.md",
+        "kind": "doc",
+        "path": ".skilled/CROSS-CLI.md",
+        "source": "derived"
+      },
+      {
+        "name": "models.json",
+        "kind": "config",
+        "path": ".pi/models.json",
+        "source": "derived"
+      },
+      {
+        "name": "new-code-run.txt",
+        "kind": "file",
+        "path": "022-worktree-provision-completeness/scratch/mutation/new-code-run.txt",
+        "source": "derived"
+      },
+      {
+        "name": "fresh-clone.txt",
+        "kind": "file",
+        "path": "022-worktree-provision-completeness/scratch/mutation/fresh-clone.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Research Record",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Every",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Kit Check",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Register Pi",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions Frozen",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "no",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-codex",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-devin",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "and",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "reasons",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Eliminated Alternatives",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "Answer Yes",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "Plugin Shape",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "One Set",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "Version Detection",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "OpenCode now ships two lines that load plugins, read config and parse the `run` command differently",
+    "created_at": "2026-10-18T09:21:48Z",
+    "last_save_at": "2026-12-11T15:09:04.301Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:f7949b2a016e0f0178f8dda5c83dc05ebca973e1871ce80fd43d494d09e1c8c8",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "0ff27aa460f7d465c32ada39135b7dd0574b7bcdd9b92ca2aefd1cb723efd6e2",
+      "research/research.md": "ac7e3048d69bda71575b0852d991ee1cbf4655df314d6429900d6cc9ce819f35"
+    },
+    "last_active_child_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/070-opencode-v1-removal",
+    "last_active_at": "2026-11-20T17:34:06.589Z"
+  }
+}

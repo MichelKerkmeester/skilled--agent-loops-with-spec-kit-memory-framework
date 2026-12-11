@@ -55,11 +55,11 @@ The scenarios add the missing follow-up turns to the playbook. They let maintain
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-relaunch.md` | Modified | Converts CO-046 into a two-turn context check. |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id-conversation.md` | Created | Adds the CO-019 resume companion. |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session-conversation.md` | Created | Adds the CO-018 continuity companion. |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook-conversation.md` | Created | Checks goal visibility after binding. |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md` | Modified | Indexes the four scenarios. |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-relaunch.md` | Modified | Converts CO-046 into a two-turn context check. |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id-conversation.md` | Created | Adds the CO-019 resume companion. |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session-conversation.md` | Created | Adds the CO-018 continuity companion. |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook-conversation.md` | Created | Checks goal visibility after binding. |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md` | Modified | Indexes the four scenarios. |
 | `graph-metadata.json` | Modified | Refreshes the phase graph metadata. |
 | `spec.md` | Modified | Records the phase as Complete. |
 | `plan.md` | Modified | Records checklist evidence. |
@@ -111,7 +111,7 @@ OpenCode redraws its full-screen interface. Pane capture returns only the final 
 ## Verification
 | Check | Result |
 |-------|--------|
-| Package validator for `cli-opencode` | `PASS package=cli-external-orchestration/cli-opencode tier=FAIL_CLOSED scenarios=74 categories=14 operator=74 routing_gold_excluded=0 violations=0 warnings=0`. |
+| Package validator for `cli-opencode` | `PASS package=system-cli-orchestration/cli-opencode tier=FAIL_CLOSED scenarios=74 categories=14 operator=74 routing_gold_excluded=0 violations=0 warnings=0`. |
 | Four OpenCode live runs | All turns PASS; all results show `repo.changed=false` and `cleanup.ok=true`. |
 | `validate.sh specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/004-conversation-adoption-build/002-cli-opencode --strict` | `RESULT: PASSED` (exit 0). |
 <!-- /ANCHOR:verification -->

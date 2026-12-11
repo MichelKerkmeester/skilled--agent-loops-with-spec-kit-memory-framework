@@ -37,7 +37,7 @@ _memory:
 | Q001 | sk-doc and sk-design get new domain family names instead of the catch-all sk-util, with the schema change that needs. | Not stated. | none | specs/system-skilled-doctor/001-skill-and-overlay-build/015-barter-overlay-upstream-intake/spec.md |
 | Q002 | The two router reach-check failures (ruleset context, figma mcp) are fixed in phase 015. | Not stated. | none | specs/system-skilled-doctor/001-skill-and-overlay-build/015-barter-overlay-upstream-intake/spec.md |
 | Q003 | Barter is told that 015 is on main only after the family change lands. | Not stated. | none | specs/system-skilled-doctor/001-skill-and-overlay-build/015-barter-overlay-upstream-intake/spec.md |
-| Q004 | The 21 mcp-tooling and cli-external-orchestration hub-routing playbook pages are rewritten to pass the playbook_feature rule. | Not stated. | none | specs/system-skilled-doctor/001-skill-and-overlay-build/015-barter-overlay-upstream-intake/spec.md |
+| Q004 | The 21 mcp-tooling and system-cli-orchestration hub-routing playbook pages are rewritten to pass the playbook_feature rule. | Not stated. | none | specs/system-skilled-doctor/001-skill-and-overlay-build/015-barter-overlay-upstream-intake/spec.md |
 | Q005 | Plain overlay status prints a NOTE for missing paths. | Not stated. | none | specs/system-skilled-doctor/001-skill-and-overlay-build/015-barter-overlay-upstream-intake/spec.md |
 | Q006 | Skilled builds the best fix for all 7 of Barter's checker changes. | Not stated. | none | specs/system-skilled-doctor/001-skill-and-overlay-build/015-barter-overlay-upstream-intake/spec.md |
 | Q007 | Phase 015 in worktree 441 merges main and is pushed. | Not stated. | none | specs/system-skilled-doctor/001-skill-and-overlay-build/015-barter-overlay-upstream-intake/spec.md |
@@ -115,7 +115,7 @@ After family lands
 
 Question:
 ```text
-The mcp-tooling hub-routing playbook pages (16, plus 5 in cli-external-orchestration) fail validate_document's playbook_feature rule. 222 other playbook pages pass it. Which side changes?
+The mcp-tooling hub-routing playbook pages (16, plus 5 in system-cli-orchestration) fail validate_document's playbook_feature rule. 222 other playbook pages pass it. Which side changes?
 ```
 
 Options:

@@ -1,7 +1,7 @@
 ---
 title: "469 -- Heal spec-docs anchor repair dry run"
 description: "This scenario validates the heal-spec-docs anchor repair dry run for `469`. It focuses on the duplicate-anchor rename, the questions opener move, the refusal for a questions pair inside another anchor and the guarantee that a dry run writes nothing."
-version: 1.0.0.0
+version: 1.0.1.0
 id: tooling-and-scripts-heal-spec-docs-anchor-repair-dry-run
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -27,7 +27,7 @@ Operators run the anchor repair in dry-run mode against a fixture spec document 
 - Playbook ID: 469.
 - Real user request: `Show me which anchors in this spec document the repair would change before I let it write anything.`
 - Prompt: `Show me which anchors in this spec document the repair would change before I let it write anything.`
-- Preconditions: A checkout that holds `.skilled/skills/system-spec-kit`, `.skilled/skills/sk-doc`, `.skilled/skills/cli-classifier`, `.skilled/skills/sk-code`, `.skilled/hooks` and `.skilled/scripts/git-hooks`, with Node, git, rsync and bash available. The fixture needs no network.
+- Preconditions: A checkout that holds `.skilled/skills/system-spec-kit`, `.skilled/skills/sk-doc`, `.skilled/skills/sk-code`, `.skilled/hooks` and `.skilled/scripts/git-hooks`, with Node, git, rsync and bash available. The fixture needs no network.
 - Expected execution process: Build the fixture with the defective document, run the dry run, confirm the document is unchanged and confirm that the working tree is clean.
 - Expected signals: The dry run prints `would repair` for the `problem-2` rename at line 23 and for the questions move from line 10. The summary reads `documents=1 repairable=1 findings=2`. `git status` is empty and `spec.md` is byte-identical to its copy.
 - Desired user-visible outcome: The operator reads both repairs before approving, and the document has not changed.
@@ -57,7 +57,7 @@ mkdir -p "$FIXTURE" && cd "$FIXTURE"
 export GIT_CONFIG_GLOBAL="$FIXTURE.gitconfig" && : > "$GIT_CONFIG_GLOBAL"
 git init -q && git config user.name Fixture && git config user.email fixture@test.invalid
 mkdir -p .skilled/skills .skilled/scripts .opencode specs
-rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/cli-classifier" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
+rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
 ln -s "$CHECKOUT/.skilled/skills/system-spec-kit/node_modules" .skilled/skills/system-spec-kit/node_modules
 rsync -a "$CHECKOUT/.skilled/hooks" .skilled/
 rsync -a "$CHECKOUT/.skilled/scripts/git-hooks" .skilled/scripts/

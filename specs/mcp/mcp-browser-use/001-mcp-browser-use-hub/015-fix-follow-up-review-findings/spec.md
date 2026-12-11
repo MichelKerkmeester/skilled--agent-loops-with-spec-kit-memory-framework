@@ -80,7 +80,7 @@ $ grep -rln --include=install.sh -E 'curl[^|]*\| *(ba)?sh' .skilled/skills
 In-process advisor probe, skill:confidence at 0.8 or above
 fix the infinite loop in this function => system-deep-loop:0.820
 update the build tooling for the monorepo => mcp-tooling:0.820
-update the plan for the mode rollout => system-spec-kit:0.820, cli-external-orchestration:0.820, mcp-code-mode:0.820
+update the plan for the mode rollout => system-spec-kit:0.820, system-cli-orchestration:0.820, mcp-code-mode:0.820
 fix the code in the parser => sk-code:0.826, local-webflow:0.820, mcp-browser-use:0.820
 fix the config loader that reads the wrong settings file in staging => mcp-browser-use:0.820, sk-code:0.820
 ```

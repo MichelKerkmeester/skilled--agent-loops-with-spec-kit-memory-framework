@@ -1,6 +1,5 @@
 agents
-cli-external-orchestration
-cli-jev
+system-cli-orchestration
 cli-orca
 descriptions.json
 graph-metadata.json

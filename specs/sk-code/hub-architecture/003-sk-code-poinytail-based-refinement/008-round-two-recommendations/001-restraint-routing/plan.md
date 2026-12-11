@@ -88,7 +88,7 @@ The planning probe ran the three legs against the current tree on 2026-10-10. On
 | `sk-doc` | alias | 3 | sk-create-manual-testing-playbook `release readiness`; sk-create-repo-rule `repo rule`, `add a rule` |
 | `system-deep-loop` | alias | 4 | model-benchmark `model benchmark`, `benchmark a model`, `prompt framework benchmark`, `benchmark-harness` |
 
-The table is the warn-only list: `{ 'mcp-tooling': ['alias'], 'sk-design': ['alias', 'packet'], 'sk-doc': ['alias'], 'system-deep-loop': ['alias'] }`. `sk-code`, `cli-classifier` and `cli-external-orchestration` drift nothing, so no entry is needed for them.
+The table is the warn-only list: `{ 'mcp-tooling': ['alias'], 'sk-design': ['alias', 'packet'], 'sk-doc': ['alias'], 'system-deep-loop': ['alias'] }`. `sk-code` and `system-cli-orchestration` drift nothing, so no entry is needed for them.
 
 The warn is per leg, as the brief specifies. A new alias on one of these hubs under a listed leg therefore warns too. The trade-off is that the table could list single items instead, which would fail any new drift on those hubs. Section 7 of spec.md raises that choice for the orchestrator.
 

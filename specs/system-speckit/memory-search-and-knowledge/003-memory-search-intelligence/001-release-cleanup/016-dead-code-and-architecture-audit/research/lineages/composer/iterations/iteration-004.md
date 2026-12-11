@@ -18,7 +18,7 @@ trigger_phrases: []
 - **Simpler shape:** Remove `auditFrame` and audit split prose; keep `interfaceFrame` aliases only.
 
 ### F15 — CAT-6: Seven near-identical `compiled-routing-and-legacy-fallback` feature-catalog copies (one per hub)
-- **Path:** `.opencode/skills/*/feature-catalog/compiled-routing-and-legacy-fallback/compiled-routing-and-legacy-fallback.md` (sk-code, sk-design, sk-doc, sk-prompt, cli-external-orchestration, mcp-tooling, system-deep-loop)
+- **Path:** `.opencode/skills/*/feature-catalog/compiled-routing-and-legacy-fallback/compiled-routing-and-legacy-fallback.md` (sk-code, sk-design, sk-doc, sk-prompt, system-cli-orchestration, mcp-tooling, system-deep-loop)
 - **Evidence:** Same feature-catalog slug replicated under each parent hub per sk-doc hyphen-case pilot.
 - **Proof:** `find .opencode/skills -path '*/feature-catalog/compiled-routing-and-legacy-fallback/*.md' | wc -l` → 7; files share trigger phrase "compiled routing legacy fallback".
 - **Simpler shape:** Single system-spec-kit or sk-doc canonical catalog entry; hub READMEs link to it.

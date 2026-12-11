@@ -102,7 +102,7 @@ The baselines came first. Two read-only agents then fact-checked `CONTRIBUTING.m
 ## Known Limitations
 
 1. **Two commands were not executed.** `CONTRIBUTING.md` names `npm --prefix .skilled/skills/system-spec-kit test` and the advisor `test` script. Both scripts exist in their `package.json`, and neither was run.
-2. **`SECURITY.md` still leaves surfaces uncovered.** The fact-check listed the session-start dist rebuild, the live-sync push, the classifier injection screen that sends fetched text to an external service, the Pi package defaults, the extra dispatch flags for Cursor, Claude and Codex and the git hook trust model. None was added.
+2. **`SECURITY.md` still leaves surfaces uncovered.** The fact-check listed the session-start dist rebuild, the live-sync push, the Pi package defaults, the extra dispatch flags for Cursor, Claude and Codex and the git hook trust model. None was added.
 3. **The changelog index is stale.** `.skilled/changelog/skilled/README.md` still calls v4.0.0.4 unreleased.
 <!-- /ANCHOR:limitations -->
 

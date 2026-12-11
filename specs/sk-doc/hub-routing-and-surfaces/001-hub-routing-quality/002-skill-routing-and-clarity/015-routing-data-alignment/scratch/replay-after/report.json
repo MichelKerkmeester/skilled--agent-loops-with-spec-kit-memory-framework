@@ -36,7 +36,7 @@
       "f1": 0.9333333333333332,
       "exact": 4
     },
-    "cli-external-orchestration": {
+    "system-cli-orchestration": {
       "marker": null,
       "gold": 5,
       "unscored": 19,
@@ -64,18 +64,6 @@
       "marker": "surface slice not replayed",
       "gold": 8,
       "unscored": 8
-    },
-    "cli-classifier": {
-      "marker": null,
-      "gold": 3,
-      "unscored": 4,
-      "unknown": 0,
-      "unresolvable": 0,
-      "tied": 0,
-      "precision": 1,
-      "recall": 1,
-      "f1": 1,
-      "exact": 3
     }
   },
   "totals": {

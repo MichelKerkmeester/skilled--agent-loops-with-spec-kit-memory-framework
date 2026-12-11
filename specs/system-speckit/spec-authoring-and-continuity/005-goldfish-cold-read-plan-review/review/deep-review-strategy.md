@@ -311,7 +311,7 @@ Do not inline full source bodies. Do not dispatch the retired standalone context
 | .skilled/commands/speckit/assets/speckit-complete.yaml | security | 2 | 0 | reviewed |
 | .skilled/commands/speckit/assets/speckit-implement.yaml | correctness, security | 2 | 1 | reviewed |
 | .skilled/commands/speckit/assets/speckit-plan.yaml | security | 2 | 0 | reviewed |
-| .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md | - | - | - | pending |
+| .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md | - | - | - | pending |
 | .skilled/skills/system-deep-loop/deep-research/feature-catalog/loop-lifecycle/fanout-dispatch.md | - | - | - | pending |
 | .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs | correctness, security | 2 | 3 | reviewed |
 | .skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fanout.vitest.ts | - | - | - | pending |

@@ -170,21 +170,21 @@ The one command that decides the phase is `(cd .skilled/skills/system-skilled-bo
 <!-- ANCHOR:external-orchestration -->
 ## 8. External orchestration
 
-This phase's build is dispatched, not hand-run. The roster below is the closed set of executors the build may use, and the wave table assigns every task in `tasks.md` to one of them. The hub owns the routing and each mode owns its dispatch contract, so this section names the executor, the model, the effort and the worker count and never restates a mode's flags [SOURCE: .skilled/skills/cli-external-orchestration/SKILL.md:26].
+This phase's build is dispatched, not hand-run. The roster below is the closed set of executors the build may use, and the wave table assigns every task in `tasks.md` to one of them. The hub owns the routing and each mode owns its dispatch contract, so this section names the executor, the model, the effort and the worker count and never restates a mode's flags [SOURCE: .skilled/skills/system-cli-orchestration/SKILL.md:26].
 
 ### Executor roster
 
 | Executor | Model | Effort | Source |
 |----------|-------|--------|--------|
-| `cli-mistral-vibe` | `deepseek-flash` | `thinking = "max"` on the roster row, and no flag exists to change it | [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:67] [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:89] |
-| `cli-pi` | `llmgateway/deepseek-v4.1-flash-1017` | `--thinking high` or `--thinking max` | [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md:101] [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md:157] |
-| `cli-opencode` | `opencode-go/deepseek-v4.1-flash` | `#high` or `#max` on the model id | [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md:78] [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md:146] |
-| `cli-devin` | `deepseek-v4-1-flash-max` | baked into the model uid, so no flag carries it | [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:156] [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/references/providers-and-models.md:59] |
-| `cli-codex` | `gpt-6-luna` | `-c model_reasoning_effort="xhigh"` with `-c service_tier="fast"` | [SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md:125] [SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md:165] |
+| `cli-mistral-vibe` | `deepseek-flash` | `thinking = "max"` on the roster row, and no flag exists to change it | [SOURCE: .skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md:67] [SOURCE: .skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md:89] |
+| `cli-pi` | `llmgateway/deepseek-v4.1-flash-1017` | `--thinking high` or `--thinking max` | [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md:101] [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md:157] |
+| `cli-opencode` | `opencode-go/deepseek-v4.1-flash` | `#high` or `#max` on the model id | [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md:78] [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md:146] |
+| `cli-devin` | `deepseek-v4-1-flash-max` | baked into the model uid, so no flag carries it | [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md:156] [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/references/providers-and-models.md:59] |
+| `cli-codex` | `gpt-6-luna` | `-c model_reasoning_effort="xhigh"` with `-c service_tier="fast"` | [SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md:125] [SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md:165] |
 
 Each row's own `SKILL.md` owns its flags, its stdin redirect and its outcome record, so this table names the executor, the model and the effort and stops there. A worker reads its mode's `SKILL.md` before it composes a command.
 
-`cli-pi` is the only row whose effort is a standalone flag, so it is the only row where `high` and `max` are a choice on the command line rather than a property of the model id [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md:157]. `cli-codex` sets effort through `-c model_reasoning_effort=` because no `--reasoning-effort` flag exists [SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md:138]. `cli-devin` and `cli-mistral-vibe` bake the tier into the id or the row, so a dispatch cannot raise or lower it.
+`cli-pi` is the only row whose effort is a standalone flag, so it is the only row where `high` and `max` are a choice on the command line rather than a property of the model id [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md:157]. `cli-codex` sets effort through `-c model_reasoning_effort=` because no `--reasoning-effort` flag exists [SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md:138]. `cli-devin` and `cli-mistral-vibe` bake the tier into the id or the row, so a dispatch cannot raise or lower it.
 
 ### Effort policy
 
@@ -197,11 +197,11 @@ The parent's phase row fixes this phase at `cli-mistral-vibe` on `deepseek-flash
 
 ### Dispatch rules every worker carries
 
-- Read the target mode's `SKILL.md` before composing the prompt, and attach the resolved agent persona to every dispatch [SOURCE: .skilled/skills/cli-external-orchestration/SKILL.md:198].
-- Compose every prompt as the child preamble, then the inlined persona, then the task. Set `AI_SESSION_CHILD=1` on the run [SOURCE: .skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md:60].
+- Read the target mode's `SKILL.md` before composing the prompt, and attach the resolved agent persona to every dispatch [SOURCE: .skilled/skills/system-cli-orchestration/SKILL.md:198].
+- Compose every prompt as the child preamble, then the inlined persona, then the task. Set `AI_SESSION_CHILD=1` on the run [SOURCE: .skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md:60].
 - One change per brief: the file, the edit, the `design/` section it implements and the check that proves it.
-- Read the outcome record, not stdout. A clean stdout proves nothing, and `cli-mistral-vibe` counts a run complete only when `export.json` records `exit_code` 0 and `outcome` `finished` [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:116].
-- The executor CLI is the HOW. It never overrides this phase's own workflow, so a worker that finishes its brief stops and reports rather than widening its scope [SOURCE: .skilled/skills/cli-external-orchestration/SKILL.md:206].
+- Read the outcome record, not stdout. A clean stdout proves nothing, and `cli-mistral-vibe` counts a run complete only when `export.json` records `exit_code` 0 and `outcome` `finished` [SOURCE: .skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md:116].
+- The executor CLI is the HOW. It never overrides this phase's own workflow, so a worker that finishes its brief stops and reports rather than widening its scope [SOURCE: .skilled/skills/system-cli-orchestration/SKILL.md:206].
 - A Vibe worker starts from its own scratch folder inside the worktree, passes `--add-dir` for the worktree and keeps `VIBE_HOME` outside it, as the parent's Vibe dispatch says [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/spec.md, section "BUILD ORCHESTRATION", Vibe dispatch].
 
 ### Self-invocation guards
@@ -210,11 +210,11 @@ A running CLI skill never dispatches itself, so the orchestrator removes its own
 
 | Executor | Refuses when | Source |
 |----------|--------------|--------|
-| `cli-mistral-vibe` | `VIBE_SESSION=1` is set, or `vibe-rs` or `vibe-app-server` is in the process ancestry | [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:16] |
-| `cli-opencode` | the runtime is OpenCode | [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:10] |
-| `cli-codex` | `$CODEX_SESSION_ID` or any `CODEX_*` env var is set, or `codex` is in the process ancestry | [SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md:10] |
-| `cli-devin` | `$DEVIN_PROJECT_DIR` is set, or `devin` is in the process ancestry | [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:10] |
-| `cli-pi` | never for being inside Pi, only from inside a fan-out lineage or when `cli-pi` already appears in the dispatch stack | [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:10] |
+| `cli-mistral-vibe` | `VIBE_SESSION=1` is set, or `vibe-rs` or `vibe-app-server` is in the process ancestry | [SOURCE: .skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md:16] |
+| `cli-opencode` | the runtime is OpenCode | [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:10] |
+| `cli-codex` | `$CODEX_SESSION_ID` or any `CODEX_*` env var is set, or `codex` is in the process ancestry | [SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md:10] |
+| `cli-devin` | `$DEVIN_PROJECT_DIR` is set, or `devin` is in the process ancestry | [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md:10] |
+| `cli-pi` | never for being inside Pi, only from inside a fan-out lineage or when `cli-pi` already appears in the dispatch stack | [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:10] |
 
 ### Fallback ladder
 
@@ -223,7 +223,7 @@ Every wave walks this ladder from its own entry point, and a wave names only tha
 1. `cli-mistral-vibe` at `deepseek-flash`, the entry point of every wave, skipped when `VIBE_SESSION=1` is set and left on a `429` or `402`.
 2. `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017`, `--thinking high` or `max` at the wave's fallback tier.
 3. `cli-opencode` at `opencode-go/deepseek-v4.1-flash#high` or `#max`.
-4. `cli-devin` at `deepseek-v4-1-flash-max`, probed first with a trivial read-only call, because quota exhaustion gates the paid families and the banner alone is not a refusal [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:237].
+4. `cli-devin` at `deepseek-v4-1-flash-max`, probed first with a trivial read-only call, because quota exhaustion gates the paid families and the banner alone is not a refusal [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md:237].
 5. `cli-codex` at `gpt-6-luna`, `xhigh`, `fast`, as the last fallback.
 
 A wave that reaches the end of the ladder without a working executor stops and reports the wave, its task ids and the last refusal. It does not author a file by hand outside the dispatch contract.

@@ -145,7 +145,7 @@ A search of `sk-create-changelog` (its `SKILL.md` and references), the repo rule
 
 ### F14. Matches that are not remnants (the residue check's allowlist)
 
-- cli-codex `--oss` mode, which is Codex's own Ollama support: `cli-reference.md` 105, 173, 549 and `providers-and-models.md` 64. [SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/references/cli-reference.md:105]
+- cli-codex `--oss` mode, which is Codex's own Ollama support: `cli-reference.md` 105, 173, 549 and `providers-and-models.md` 64. [SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/references/cli-reference.md:105]
 - mcp-figma `figma-cli-reference.md` 92 (the Figma CLI's own local LLM support). [SOURCE: .skilled/skills/mcp-tooling/mcp-figma/references/figma-cli-reference.md:92]
 - sk-design's own vector store, seven files that use "embedder" as a parameter name. [SOURCE: .skilled/skills/sk-design/sk-design-md-generator/styles/lib/database/vectors.mjs:135]
 - system-deep-loop's `semantic_shadow_only` field, a namesake in the semantic community projection. [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/semantic-communities/community-projection.ts:747]

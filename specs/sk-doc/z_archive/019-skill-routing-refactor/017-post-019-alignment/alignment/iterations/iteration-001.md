@@ -14,8 +14,8 @@ trigger_phrases: []
 - .opencode/bin/compiled-route-status.cjs
 - .opencode/bin/compiled-route-sync.cjs
 - .opencode/bin/lib/compiled-route-manifest.cjs
-- .opencode/bin/lib/compiled-routing/010-live-activation/activation/cli-external-orchestration/fence-state.json
-- .opencode/bin/lib/compiled-routing/010-live-activation/activation/cli-external-orchestration/manifest.json
+- .opencode/bin/lib/compiled-routing/010-live-activation/activation/system-cli-orchestration/fence-state.json
+- .opencode/bin/lib/compiled-routing/010-live-activation/activation/system-cli-orchestration/manifest.json
 
 ## Findings - P0
 

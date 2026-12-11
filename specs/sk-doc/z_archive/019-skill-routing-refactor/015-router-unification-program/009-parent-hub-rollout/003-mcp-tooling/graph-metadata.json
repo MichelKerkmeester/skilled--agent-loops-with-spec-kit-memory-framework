@@ -194,7 +194,7 @@
     ],
     "causal_summary": "The three preceding parent-hub activations (`sk-code`, `system-deep-loop`) exercise evidence composition (`surfaceBundle`) and shared-packet/backend projections, but none of them has an effect-ordered transport chain or a cross-hub judgment approval that must precede an external commit",
     "created_at": "2026-07-18T13:13:20.120Z",
-    "last_save_at": "2026-10-07T18:12:53.908Z",
+    "last_save_at": "2026-12-11T15:08:59.278Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -203,10 +203,10 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e0e6f82327d191f9ba954d17a4314707dacace7221eeec79f979795d05c266f0",
+    "source_fingerprint": "sha256:de9f3fb33f4d3e16214740e6d9dd697be4ee0c7d4fdba019021b4c22d5ecf40f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "95230e7ad7a1db1695a2263e1c4861535287ead361a69034cc65fa755cafe2eb",
+      "spec.md": "bad31bab4464187025d9fb2d4765b7b373f37b454f8c655e370cefd12b99cf3e",
       "plan.md": "e7013b38c6b38101f19eeef51a88bedbbc3651ba2a8e56b358d9169118cc909b",
       "tasks.md": "3c8a2044638e61b2d7a66f3865e8172a0b3e1521f6c96c45154d86fbe288cb37",
       "implementation-summary.md": "ab8c482528b5e03570a80769390679cee6cba7160e0965dc5aac80a03d2964cd"

@@ -86,7 +86,7 @@ Twenty-two hooks imported hook-flags by climbing to the repository root and back
 |------|--------|---------|
 | `.skilled/skills/sk-doc/sk-create-skill/scripts/init_skill.py` | Modified | First version for new skills; truthful reports index |
 | `.skilled/skills/sk-doc/scripts/tests/**` | Modified/Created | Four tests green, a refresh mode, a runner |
-| `.skilled/skills/cli-external-orchestration/cli-cursor/benchmark/README.md` | Modified | Valid frontmatter |
+| `.skilled/skills/system-cli-orchestration/cli-cursor/benchmark/README.md` | Modified | Valid frontmatter |
 | `.skilled/skills/system-deep-loop/runtime/lib/council/council-graph-db.ts` and two tests | Modified | Scratch database for test runs |
 | 22 hooks, four session scripts, `hook-flags.sh`, `check-dist-staleness.sh` | Modified | Hook flags under either root name |
 | `rg-wrapper.mjs`, three plugins, and their tests | Modified/Created | Search roots and logs under either root name |

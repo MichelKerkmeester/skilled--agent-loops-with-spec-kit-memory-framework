@@ -7,7 +7,7 @@ importance_tier: "important"
 contextType: "implementation"
 _memory:
   continuity:
-    packet_pointer: "scaffold/011-pre-existing-gate-failures"
+    packet_pointer: "system-deep-loop/loop-architecture/003-deprecate-improvement-modes/011-pre-existing-gate-failures"
     last_updated_at: "2026-10-11T04:57:16Z"
     last_updated_by: "scaffold"
     recent_action: "Authored the acceptance criteria for this packet"

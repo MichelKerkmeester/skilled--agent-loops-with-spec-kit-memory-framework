@@ -63,9 +63,9 @@ A loop is blamed only for writes no live run owns, and an out-of-folder write it
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 ```text
-$ grep -o '.\{60\}cli-classifier.zip.\{60\}' 001-spec-kit-core/scratch/orchestrator-log.json 005-doctor-git-ci-runtime/scratch/orchestrator-log.json
-001-spec-kit-core: Lead correction: the cli-classifier.zip containment quarantine entry seen after this iteration came from a sibling orchestrator executor running package_skill.
-005-doctor-git-ci-runtime: Lead correction: the cli-classifier.zip containment quarantine entry seen after this iteration came from a sibling orchestrator executor running package_skill.
+$ grep -o '.\{60\}<skill>.zip.\{60\}' 001-spec-kit-core/scratch/orchestrator-log.json 005-doctor-git-ci-runtime/scratch/orchestrator-log.json
+001-spec-kit-core: Lead correction: the <skill>.zip containment quarantine entry seen after this iteration came from a sibling orchestrator executor running package_skill.
+005-doctor-git-ci-runtime: Lead correction: the <skill>.zip containment quarantine entry seen after this iteration came from a sibling orchestrator executor running package_skill.
 $ rg -n "snapshotOutOfScopeDirtyPaths\(\{ repoRoot, artifactDir \}\)" .skilled/commands/deep/assets/deep-research-auto.yaml
 1344, 1445, 1547: no unattributableDirs passed
 ```

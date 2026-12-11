@@ -24,7 +24,7 @@ _memory:
       - ".opencode/skills/system-spec-kit/mcp-server/ENV-REFERENCE.md"
       - ".opencode/skills/system-skill-advisor/README.md"
       - ".pi/extensions/README.md"
-      - ".opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md"
+      - ".opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md"
     session_dedup:
       fingerprint: "sha256:ccf9ea2976b9bc4d7df62cc8acdeb3cf93de9ca9343322529f8f4646b2b813f9"
       session_id: "2026-08-11-directive-docs-alignment"
@@ -70,7 +70,7 @@ The purpose is a canonical, discoverable documentation contract for the lifecycl
 <!-- ANCHOR:scope -->
 ## 3. SCOPE
 
-In scope: the four audit findings — (1) a deliberate **Hook-level lifecycle flags** block in `ENV-REFERENCE.md` §1 registering `SPECKIT_DIRECTIVE_LIFECYCLE_DEDUP`, `SPECKIT_PI_DIRECTIVE_DEDUP`, and `SPECKIT_DIRECTIVE_LIFECYCLE_STATE_DIR` with defaults and kill-switch semantics; (2) a lifecycle-cadence sentence in `.opencode/skills/system-skill-advisor/README.md` (OpenCode Plugin Note / bridge-injection paragraph); (3) documentation of `SPECKIT_PI_DIRECTIVE_DEDUP` + the 013 lifecycle in `.pi/extensions/README.md` prompt-advisor rows; (4) verify-and-note of the `user-prompt-submit` reference in `.opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md`. Also in scope: recording SAD-003 as verified no-change, and the verification gates (grep gates, stale-docs re-sweep, scope diff audit).
+In scope: the four audit findings — (1) a deliberate **Hook-level lifecycle flags** block in `ENV-REFERENCE.md` §1 registering `SPECKIT_DIRECTIVE_LIFECYCLE_DEDUP`, `SPECKIT_PI_DIRECTIVE_DEDUP`, and `SPECKIT_DIRECTIVE_LIFECYCLE_STATE_DIR` with defaults and kill-switch semantics; (2) a lifecycle-cadence sentence in `.opencode/skills/system-skill-advisor/README.md` (OpenCode Plugin Note / bridge-injection paragraph); (3) documentation of `SPECKIT_PI_DIRECTIVE_DEDUP` + the 013 lifecycle in `.pi/extensions/README.md` prompt-advisor rows; (4) verify-and-note of the `user-prompt-submit` reference in `.opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md`. Also in scope: recording SAD-003 as verified no-change, and the verification gates (grep gates, stale-docs re-sweep, scope diff audit).
 
 Out of scope: any runtime code or test change (`directive-lifecycle.ts`, the shim, the OpenCode plugin, `prompt-advisor.ts`, all vitest suites), the 007 activation matrix and the shadow program, regenerating the search-flags-derived Feature Flags table, playbook/catalog authoring (that is sibling phase 016), and any doc surface not named in the four findings. This packet documents the shipped 013/014 behavior and changes nothing about what the runtimes emit.
 

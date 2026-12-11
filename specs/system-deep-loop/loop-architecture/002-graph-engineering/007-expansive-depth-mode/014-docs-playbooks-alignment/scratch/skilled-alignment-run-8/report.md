@@ -307,7 +307,7 @@ None.
 
 - **D-01** P1 judgment `.skilled/skills/system-deep-loop/hub-router.json:33`: The hub's routing vocabulary names none of the new features. `hub-router.json`'s `research-aliases` and `review-aliases`, `graph-metadata.json`'s `intent_signals` (line 42) and `description.json`'s `keywords` (line 6) contain no `expansive`, `depth mode`, `frontier`, `extend` or `completed-run` phrase, so stage one cannot select the hub from a request that names the feature without also naming dee... [handed off]
   - Disposition: Owner: system-deep-loop hub routing with system-skill-advisor. hub-router.json:33 research-aliases and review-aliases, graph-metadata.json:42 intent_signals and description.json:6 keywords carry no expansive, depth mode, frontier or extend phrase. Adding them needs a dual write and the out-of-domain replay in skill-hub-routing.md section 4; JSON routing metadata, not a doc defect.
-  - Evidence: `for p in "turn on expansive depth mode for this investigation" "use the expansive depth sub-mode on this audit" "extend this completed run by five iterations" "reopen the finished loop for three more ...` exit 0: ...nsive depth sub-mode on this audit -> sk-code score=0.460329 extend this completed run by five iterations -> cli-external-orchestration score=0.106349 reopen the finished loop for three more passes -> NO_RECOMMENDATION run the research pass with a follow-up question frontier -> sk-doc score=0.150528
+  - Evidence: `for p in "turn on expansive depth mode for this investigation" "use the expansive depth sub-mode on this audit" "extend this completed run by five iterations" "reopen the finished loop for three more ...` exit 0: ...nsive depth sub-mode on this audit -> sk-code score=0.460329 extend this completed run by five iterations -> system-cli-orchestration score=0.106349 reopen the finished loop for three more passes -> NO_RECOMMENDATION run the research pass with a follow-up question frontier -> sk-doc score=0.150528
 
 ### S9 Commands aligned
 
@@ -349,7 +349,7 @@ None.
 | P08 | system-deep-loop/review | sk-code | fail |
 | P09 | system-deep-loop/research | system-deep-loop/research | pass |
 | P10 | system-deep-loop/research | system-deep-loop/research | pass |
-| P11 | system-deep-loop | cli-external-orchestration | fail |
+| P11 | system-deep-loop | system-cli-orchestration | fail |
 | P12 | system-deep-loop | - | fail |
 | P13 | system-deep-loop/review | system-deep-loop/review | pass |
 | P14 | system-deep-loop/review | system-deep-loop/review | pass |
@@ -362,7 +362,7 @@ None.
 - P04: run the research pass with a follow-up question frontier; expected system-deep-loop; actual skill sk-doc
 - P05: turn on expansive depth mode for this investigation; expected system-deep-loop; actual skill -
 - P08: use the expansive depth sub-mode on this audit; expected system-deep-loop; actual skill sk-code
-- P11: extend this completed run by five iterations; expected system-deep-loop; actual skill cli-external-orchestration
+- P11: extend this completed run by five iterations; expected system-deep-loop; actual skill system-cli-orchestration
 - P12: reopen the finished loop for three more passes; expected system-deep-loop; actual skill -
 
 ## Files no lane reviewed

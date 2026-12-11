@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/023-kimi-k2-7-code-support/002-framework-bakeoff",
+  "spec_folder": "system-cli-orchestration/z_archive/023-kimi-k2-7-code-support/002-framework-bakeoff",
+  "parent_id": "system-cli-orchestration/z_archive/023-kimi-k2-7-code-support",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "kimi k2.7 framework bakeoff",
+      "prompt framework benchmark",
+      "model-benchmark run 006",
+      "framework-bakeoff phase",
+      "spec core",
+      "kimi bakeoff plan",
+      "model-benchmark profile clone",
+      "framework bakeoff execution",
+      "run 006 plan",
+      "plan core",
+      "kimi bakeoff tasks",
+      "model-benchmark task list"
+    ],
+    "key_topics": [
+      "kimi",
+      "framework",
+      "bakeoff",
+      "prompt",
+      "benchmark",
+      "model-benchmark",
+      "run",
+      "framework-bakeoff",
+      "phase",
+      "spec",
+      "core",
+      "plan"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Kimi For Coding",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Clone",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Config",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "evidence",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`kimi-k2.7-code` was registered in Phase 001 with a reasoned-but-unverified prompt framework: `recommendedframeworks.primary` is `rcaf` and `status` is `default-unverified`, with every evidence field null",
+    "created_at": "2026-06-15T09:21:01Z",
+    "last_save_at": "2026-12-11T15:09:10.684Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:e0e5c23254727bb0e24b6091892ab898b6a9392d34fd6c3cccb97cc6ced07860",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "8fefdd6923afbc1fe098af7e317f5949030a490ce125ca6e237dfb9e10c6fd9f",
+      "plan.md": "b87927f030c56d0a41d25589f9bb10b7eba6b36e37a6e004c1d06f8b533957fb",
+      "tasks.md": "fc3cc729c9fce623d9a569cc9d05df06a423cd920e47e8c2031ece94a3e59f74",
+      "implementation-summary.md": "4d494162e938eb9d018dbc7328b7332a3dce57f8ac0664a84f0174f7c5e044c7"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

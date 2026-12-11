@@ -1,0 +1,28 @@
+
+TASK: remove every mention of the retired classifier from these historical spec docs and changelogs.
+
+WHAT TO REMOVE: any mention of cli-classifier, cli-jev, Jev / jev / jev-mcp / JEV_* switches,
+Typesafe, the classifier injection screen (classifier-injection-screen, "injection screen",
+SYSTEM_INJECTION_SCREEN_DISABLED), and the Jev citation-drift advisory or arm. The classifier
+skill, its packets and its hooks are already deleted from the repository.
+
+HOW:
+- A table row, list item, task line, bullet, paragraph or section that exists only for a
+  removed item: delete it whole. Keep tables, lists, code fences, anchors
+  (<!-- ANCHOR:x --> ... <!-- /ANCHOR:x -->) and frontmatter well formed.
+- A sentence that mentions a removed item next to other content: rewrite it so the other
+  content stays and the mention goes. Never write "was removed", "deprecated", "retired" or
+  "no longer" notes.
+- A phase-map or child-list row that points at a folder which no longer exists: delete the row.
+- frontmatter trigger_phrases entries that name a removed item: delete the entry.
+- If a whole document is only about a removed item and nothing else would remain, empty its
+  body sections down to a single neutral sentence rather than deleting the file.
+- Do not touch anything unrelated, do not reflow text, do not change version fields.
+
+VERIFY (from the repository root):
+  python3 -c "import re,sys;P=re.compile(r'cli-classifier|cli-jev|\bjev|jev\b|JEV_|classifier-injection|classifier-cite|injection[ -_]screen|INJECTION_SCREEN|typesafe',re.I);bad=[f for f in sys.argv[1:] if P.search(open(f).read())];print('LEFT:',bad or 'none')" <each file above>
+  must print LEFT: none.
+
+HANDBACK: end with FILES: <files changed> and the LEFT: line from the verify command.
+
+RESUME NOTE: some of these files may already be partly edited by an earlier interrupted attempt. Read each file as it is now and finish the job.

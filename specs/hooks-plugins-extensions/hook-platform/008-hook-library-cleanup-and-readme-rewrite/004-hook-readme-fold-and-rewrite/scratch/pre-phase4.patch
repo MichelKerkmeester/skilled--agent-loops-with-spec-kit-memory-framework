@@ -6,8 +6,6 @@ index aae9b748b7e..45296d03afe 100644
  
  ## 1. OVERVIEW
  
--`.claude/hooks/` contains 32 symlinks to hook scripts owned under `.skilled/`. Ten target their owning skill under `.skilled/skills/`. Sixteen cores target `.skilled/hooks/`: `ask-capture-posttooluse.mjs`, `ask-surface-stop.cjs`, `classifier-injection-screen-posttooluse.mjs`, `claude-posttooluse.cjs`, `compact-pointer.mjs`, `context-nudge.mjs`, `dispatch-audit-posttooluse.mjs`, `dispatch-preflight-lint.mjs`, `env-secret-guard-after.cjs`, `env-secret-guard.cjs`, `fable-subagent-guard.mjs`, `mcp-route-guard.cjs`, `overlay-guard.cjs`, `stop-arm.mjs`, `subagent-guard.mjs`, `task-dispatch-guard.cjs`. The other six target `.skilled/bin/` or `.skilled/scripts/`. See [`hooks/README.md`](../../.skilled/hooks/README.md) for ownership details. The mirror gives maintainers one place to inspect the Claude inventory. Claude executes the real paths declared in `.claude/settings.json`, not these links.
-+`.claude/hooks/` contains 32 symlinks to hook scripts owned under `.skilled/`. Ten target their owning skill under `.skilled/skills/`. Sixteen cores target `.skilled/hooks/`: `decision-capture-posttooluse.mjs`, `ask-surface-stop.cjs`, `classifier-injection-screen-posttooluse.mjs`, `post-edit-quality.cjs`, `handover-compact-pointer.mjs`, `handover-context-nudge.mjs`, `dispatch-audit-posttooluse.mjs`, `dispatch-preflight-lint.mjs`, `env-secret-guard-after.cjs`, `env-secret-guard.cjs`, `fable-subagent-guard.mjs`, `mcp-route-guard.cjs`, `overlay-guard.cjs`, `handover-stop-arm.mjs`, `handover-subagent-guard.mjs`, `task-dispatch-guard.cjs`. The other six target `.skilled/bin/` or `.skilled/scripts/`. See [`hooks/README.md`](../../.skilled/hooks/README.md) for ownership details. The mirror gives maintainers one place to inspect the Claude inventory. Claude executes the real paths declared in `.claude/settings.json`, not these links.
  
  Two compiled ESM entrypoints do not execute correctly through their symlink because their direct-entry guards compare the invocation path with the resolved module URL. Keep all runtime commands pointed at the real files.
  
@@ -19,7 +17,6 @@ index aae9b748b7e..45296d03afe 100644
 +| Edit quality | `post-edit-quality.cjs` |
  | File guards | `overlay-guard.cjs`, `env-secret-guard.cjs`, `env-secret-guard-after.cjs` |
  | Ask surface | `ask-surface-stop.cjs` |
- | Injection screen | `classifier-injection-screen-posttooluse.mjs` |
 -| Decision capture | `ask-capture-posttooluse.mjs` |
 -| Session handover | `compact-pointer.mjs`, `context-nudge.mjs`, `stop-arm.mjs`, `subagent-guard.mjs` |
 +| Decision capture | `decision-capture-posttooluse.mjs` |
@@ -521,8 +518,6 @@ index 7c80c8160a0..b43fe959343 100644
  
  ## 1. OVERVIEW
  
--`.devin/hooks/` contains 29 relative symlinks to Devin adapters owned under `.skilled/`. Twelve target `.skilled/hooks/` (the fully-portable guard cores, see [`hooks/README.md`](../../.skilled/hooks/README.md)): `ask-capture-posttooluse.mjs`, `ask-surface-stop.cjs`, `classifier-injection-screen-posttooluse.mjs`, `dispatch-audit-posttooluse.mjs`, `dispatch-preflight-lint.mjs`, `env-secret-guard-after.cjs`, `env-secret-guard.cjs`, `goal-inject.mjs`, `mcp-route-guard.cjs`, `overlay-guard.cjs`, `post-edit-quality.cjs` and `task-dispatch-guard.cjs`. Eleven target their owning skill under `.skilled/skills/`, and six target `.skilled/bin/` or `.skilled/scripts/`. Devin executes the real paths declared in `.devin/hooks.v1.json`. The mirror exists for discovery and direct comparison across runtimes.
-+`.devin/hooks/` contains 29 relative symlinks to Devin adapters owned under `.skilled/`. Twelve target `.skilled/hooks/` (the fully-portable guard cores, see [`hooks/README.md`](../../.skilled/hooks/README.md)): `decision-capture-posttooluse.mjs`, `ask-surface-stop.cjs`, `classifier-injection-screen-posttooluse.mjs`, `dispatch-audit-posttooluse.mjs`, `dispatch-preflight-lint.mjs`, `env-secret-guard-after.cjs`, `env-secret-guard.cjs`, `goal-inject.mjs`, `mcp-route-guard.cjs`, `overlay-guard.cjs`, `post-edit-quality.cjs` and `task-dispatch-guard.cjs`. Eleven target their owning skill under `.skilled/skills/`, and six target `.skilled/bin/` or `.skilled/scripts/`. Devin executes the real paths declared in `.devin/hooks.v1.json`. The mirror exists for discovery and direct comparison across runtimes.
  
  The current registration is live under `devin -p` when events are top-level arrays with nested matcher groups. Six lifecycle events have fired in a corrected-schema session. `PermissionRequest` and `PostCompaction` remain unobserved because those events did not occur.
  
@@ -530,8 +525,6 @@ index 7c80c8160a0..b43fe959343 100644
  |-------|-------|
  | Session lifecycle | `session-start.js`, `session-stop.js`, `user-prompt-submit.js`, `post-compaction.cjs`, `completion-evidence-stop.cjs`, `session-cleanup.sh`, `goal-inject.mjs` |
  | Spec and dispatch gates | `spec-gate-classify.mjs`, `spec-gate-enforce.mjs`, `task-dispatch-guard.cjs` |
--| Tool and quality adapters | `dispatch-preflight-lint.mjs`, `dispatch-audit-posttooluse.mjs`, `post-edit-quality.cjs`, `mcp-route-guard.cjs`, `permission-request-policy.mjs`, `classifier-injection-screen-posttooluse.mjs`, `ask-capture-posttooluse.mjs` (decision capture) |
-+| Tool and quality adapters | `dispatch-preflight-lint.mjs`, `dispatch-audit-posttooluse.mjs`, `post-edit-quality.cjs`, `mcp-route-guard.cjs`, `permission-request-policy.mjs`, `classifier-injection-screen-posttooluse.mjs`, `decision-capture-posttooluse.mjs` (decision capture) |
  | Repository hygiene | `worktree-guard.sh`, `check-git-hooks.sh`, `check-dist-staleness.sh`, `install-codex-hooks.mjs`, `git-preflight-advisory.mjs`, `git-message-gate.mjs`, `git-live-follow.sh`, `git-primary-reconcile.sh` |
  
  The three `.js` links target the spec-kit runtime's compiled `runtime/dist/` output. A fresh checkout must build that package before those links resolve.
@@ -967,7 +960,6 @@ index 7acd6f0cce2..8a5be691307 100644
  | `completion-evidence.ts` | `turn_end` | `system-spec-kit/runtime/hooks/lib/completion-evidence-sentinel.cjs` `detectCompletionClaim()`/`resolveSpecFolderFromText()`/`evaluateCompletionEvidence()`; a completion claim the sentinel cannot evidence becomes a `nextTurn` advisory message, never a block |
  | `env-secret-guard.ts` | `tool_call` (read/write/edit/grep/bash/powershell), `tool_result` (a dotenv write after a shell call; a leaked value from any tool) | `.skilled/hooks/env-secret-guard/lib/env-secret-guard.cjs` `evaluateToolCall()`; returns `{ block: true, reason }` on a dotenv file, and `.skilled/hooks/env-secret-guard/lib/env-secret-watch.cjs` `snapshotDotenv()` records dotenv files before a shell call. `reviewToolResult()` then undoes a dotenv write it recorded first and redacts a dotenv value out of the result, appending the reason as a message |
 @@ -86,7 +86,7 @@ extensions/
- | `classifier-injection-screen.ts` | `tool_result` (`fetch_content`) | `.skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.mjs` `fetchedText()`/`screenAdvisory()`; appends the advisory to the tool result |
  | `decision-capture.ts` | `tool_result` (`ask_user_question`, `question`), `turn_end` | `.skilled/hooks/decision-capture/bin/sweep-pi.mjs` `recoveredRecords()` and `.skilled/hooks/decision-capture/lib/capture-core.mjs` `appendRecords()`/`takeNudge()`; never changes a tool result |
  | `ask-surface-guard.ts` | `agent_end` | `.skilled/hooks/ask-surface-guard/lib/ask-surface-core.cjs` `evaluateTurn()`/`markTurn()`/`repromptFor()`; starts one more turn that asks through the question tool in place of a prose option menu, and only when a UI is attached |
 -| `task-dispatch-guard.ts` | `tool_call` (`subagent`) | `.skilled/hooks/task-dispatch/lib/dispatch-guard.cjs` `evaluateDispatch()`; returns the guard's text as an advisory (`~ partial`: direct calls only) |
@@ -1116,8 +1108,6 @@ index bb889f101ab..03f364bae8a 100644
  
  ## 1. OVERVIEW
  
--`.skilled/hooks/` is the single home for every "hook" concept in the repo. Eleven concern folders hold AI-runtime lifecycle hooks as real code here: `ask-surface-guard/`, `dispatch/`, `env-secret-guard/`, `mcp-route-guard/`, `overlay-guard/`, `post-edit-quality/`, `task-dispatch/`, `classifier-injection-screen/`, `decision-capture/`, `goal/` and `session-handover/`, plus their shared helpers and session readers in `shared/`. Four of them (`dispatch/`, `mcp-route-guard/`, `post-edit-quality/` and `task-dispatch/`) have no real dependency on the skill they used to live inside, and each was originally nested under a domain skill's own tree (`cli-opencode/scripts/`, `mcp-code-mode/runtime/`, `sk-code/sk-code-quality/scripts/`, `system-deep-loop/runtime/lib/deep-loop/`). `overlay-guard/`, `env-secret-guard/` and `classifier-injection-screen/` were written here from the start. The classifier reaches into `cli-classifier` for its Jev gate, transport and measured question. Moving those four out means a user can adopt or remove the enforcement layer independently of the skill's own knowledge and reference content.
-+`.skilled/hooks/` is the single home for every "hook" concept in the repo. Eleven concern folders hold AI-runtime lifecycle hooks as real code here: `ask-surface-guard/`, `cli-dispatch/`, `env-secret-guard/`, `mcp-route-guard/`, `overlay-guard/`, `post-edit-quality/`, `subagent-dispatch-guard/`, `classifier-injection-screen/`, `decision-capture/`, `goal/` and `session-handover/`, plus their shared helpers and session readers in `shared/`. Four of them (`cli-dispatch/`, `mcp-route-guard/`, `post-edit-quality/` and `subagent-dispatch-guard/`) have no real dependency on the skill they used to live inside, and each was originally nested under a domain skill's own tree (`cli-opencode/scripts/`, `mcp-code-mode/runtime/`, `sk-code/sk-code-quality/scripts/`, `system-deep-loop/runtime/lib/deep-loop/`). `overlay-guard/`, `env-secret-guard/` and `classifier-injection-screen/` were written here from the start. The classifier reaches into `cli-classifier` for its Jev gate, transport and measured question. Moving those four out means a user can adopt or remove the enforcement layer independently of the skill's own knowledge and reference content.
  
  A further AI-runtime concern, [`goal/`](./goal/README.md), is a cross-runtime sibling of the OpenCode `opencode-goal` plugin. It binds a session to a spec packet whose `goal.md` is the directive, renders that file's durable slice with the frontmatter stripped, on every turn where that runtime injects at all (OpenCode, Pi, Devin and DSH per turn, Cursor at session start), and keeps only the pointer, liveness and telemetry per session. Pi, Cursor, Devin and DSH reach it through native session identity. OpenCode keeps using `opencode-goal` directly, which imports the same slice module.
  
@@ -1168,9 +1158,6 @@ index bb889f101ab..03f364bae8a 100644
  |   +-- dsh/      post-edit-quality.mjs (real file; the DSH adapters folder symlinks to it)
  |   `-- opencode/ sk-code-post-edit-quality.js (browsability symlink -> .opencode/plugins/)
 @@ -188,8 +184,8 @@ hooks/
- |   +-- opencode/ classifier-injection-screen.js (browsability symlink -> .opencode/plugins/)
- |   +-- pi/       classifier-injection-screen.ts (+ test; `.pi/extensions/` re-exports it)
- |   `-- dsh/      classifier-injection-screen.mjs (real file; the DSH adapters folder symlinks to it)
 -+-- task-dispatch/                   # Task/subagent dispatch guard + Fable-subagent policy
 -|   +-- lib/dispatch-guard.cjs
 ++-- subagent-dispatch-guard/         # Task/subagent dispatch guard + Fable-subagent policy
@@ -1196,8 +1183,6 @@ index bb889f101ab..03f364bae8a 100644
 -**Skill-owned concerns are indexed here too**: the tree above shows only the concerns whose *real code* lives in this hub. Every skill-owned concern is additionally present as per-runtime symlinks under `<concern>/<runtime>/` (real code stays in the owning skill, as "Full index + kill-switches" above describes): `skill-advisor/`, `spec-gate/`, `session-lifecycle/`, `completion/`, `directive-lifecycle/`, `git-preflight/`, `git-message-gate/`, `dist-freshness/`, `codex-watchdog/`, and `permission-policy/`. The same pattern covers the bin-backed concerns: `git-live-follow/` and `git-primary-reconcile/` hold one symlink per runtime into `.skilled/bin/` and are indexed in the additional-hooks table below. DSH's skill-owned adapters follow it too: `skill-advisor/dsh/`, `spec-gate/dsh/`, `session-lifecycle/dsh/`, `completion/dsh/`, `git-preflight/dsh/` and `git-message-gate/dsh/` hold index links to the real files in `system-skill-advisor/hooks/dsh/`, `system-spec-kit/runtime/hooks/dsh/` and `sk-git/scripts/hooks/dsh/`.
 +**Skill-owned concerns are indexed here too**: the tree above shows only the concerns whose *real code* lives in this hub. Every skill-owned concern is additionally present as per-runtime symlinks under `<concern>/<runtime>/` (real code stays in the owning skill, as "Full index + kill-switches" above describes): `skill-advisor/`, `spec-gate/`, `session-lifecycle/`, `completion-evidence/`, `directive-lifecycle/`, `git-preflight/`, `git-message-gate/`, `dist-freshness/`, and `permission-policy/`. The same pattern covers the bin-backed concerns: `git-live-follow/` and `git-primary-reconcile/` hold one symlink per runtime into `.skilled/bin/` and are indexed in the additional-hooks table below. `codex-global-hooks-check/` holds three links into `.skilled/bin/` and one into `.opencode/plugins/`. DSH's skill-owned adapters follow it too: `skill-advisor/dsh/`, `spec-gate/dsh/`, `session-lifecycle/dsh/`, `completion-evidence/dsh/`, `git-preflight/dsh/` and `git-message-gate/dsh/` hold index links to the real files in `system-skill-advisor/hooks/dsh/`, `system-spec-kit/runtime/hooks/dsh/` and `sk-git/scripts/hooks/dsh/`.
  
--Pi's portable adapters live here too, in per-concern `pi/` subfolders (`dispatch/pi/`, `env-secret-guard/pi/`, `mcp-route-guard/pi/`, `overlay-guard/pi/`, `post-edit-quality/pi/`, `task-dispatch/pi/`, `classifier-injection-screen/pi/`, `decision-capture/pi/`, `goal/pi/`, `session-handover/pi/`), Pi auto-discovers `.pi/extensions/`, whose one-line entry files re-export these adapters, so each adapter loads from its own folder and the imports Pi resolves are relative to that folder. A few adapters also carry a long specifier left from the link-based layout. It does not resolve from the adapter's folder, so under Pi it never loads. OpenCode (`.opencode/plugins/*.js`) remains the runtime whose adapter files genuinely cannot live here: its plugins are real modules in a fixed folder that its loader scans, so only their path to these cores changed. For browsability, each concern's `opencode/` subfolder holds a *relative symlink back into* `.opencode/plugins/`, the reverse of Pi's direction: nothing loads through the OpenCode symlink (verified: the loader globs only `.opencode/plugins/`, not the tree), it is a documentation mirror so the tree shows OpenCode beside the other runtimes. Cursor's multiplexed `post-tool-use.mjs` proxy is indexed under both `dispatch/cursor/` and `post-edit-quality/cursor/` because one live adapter serves both concerns.
-+Pi's portable adapters live here too, in per-concern `pi/` subfolders (`cli-dispatch/pi/`, `env-secret-guard/pi/`, `mcp-route-guard/pi/`, `overlay-guard/pi/`, `post-edit-quality/pi/`, `subagent-dispatch-guard/pi/`, `classifier-injection-screen/pi/`, `decision-capture/pi/`, `goal/pi/`, `session-handover/pi/`), Pi auto-discovers `.pi/extensions/`, whose one-line entry files re-export these adapters, so each adapter loads from its own folder and the imports Pi resolves are relative to that folder. A few adapters also carry a long specifier left from the link-based layout. It does not resolve from the adapter's folder, so under Pi it never loads. OpenCode (`.opencode/plugins/*.js`) remains the runtime whose adapter files genuinely cannot live here: its plugins are real modules in a fixed folder that its loader scans, so only their path to these cores changed. For browsability, each concern's `opencode/` subfolder holds a *relative symlink back into* `.opencode/plugins/`, the reverse of Pi's direction: nothing loads through the OpenCode symlink (verified: the loader globs only `.opencode/plugins/`, not the tree), it is a documentation mirror so the tree shows OpenCode beside the other runtimes. Cursor's multiplexed `post-tool-use.mjs` proxy is indexed under both `cli-dispatch/cursor/` and `post-edit-quality/cursor/` because one live adapter serves both concerns.
  
  DSH follows Pi's layout. Each real adapter lives in a per-concern `dsh/` subfolder, or in its owning skill's `hooks/dsh/` folder with an index link here, and `.dsh/plugins/repo-guards/adapters/` holds one relative link per adapter aimed at the real file. The bundle entry `.dsh/plugins/repo-guards/index.mjs`, which the guards patch loads, imports every adapter through those links. Node is not Pi's loader: it resolves a link to its real path before it resolves the adapter's own imports, so each DSH adapter's imports are written for its real folder, and the adapters that find the checkout from their own file (`dispatch-audit`, `dispatch-preflight-lint`, `git-preflight-advisory`, `mcp-route-guard`, `session-start-advisories`) count up from there. `sync-runtime-mirrors.cjs --check`, which `/doctor:runtime-mirrors` runs, derives one expected link per `.mjs` file in a `dsh/` folder here and reports a missing link, a stale one or a real file in its place.
  
@@ -1211,8 +1196,6 @@ index bb889f101ab..03f364bae8a 100644
 -`sk-git-preflight-advisory.js` and `cli-dispatch-audit.js` (OpenCode plugins owned by `sk-git`/`cli-opencode` respectively) both also import `dispatch/lib/dispatch-rule-checks.mjs` and `dispatch/lib/dispatch-audit.mjs` from here.
 +`sk-git-preflight-advisory.js` and `cli-dispatch-audit.js` (OpenCode plugins owned by `sk-git`/`cli-opencode` respectively) both also import `cli-dispatch/lib/dispatch-rule-checks.mjs` and `cli-dispatch/lib/dispatch-audit.mjs` from here.
  
--`shared/hook-adapter-shared.cjs` is the stdin reader for the adapters that parse a raw JSON payload. The CommonJS adapters `require` it: `mcp-route-guard/{claude,codex,devin}/mcp-route-guard.cjs`, `task-dispatch/{claude,devin}/task-dispatch-guard.cjs`, `post-edit-quality/{claude,codex,devin}` and `overlay-guard/{claude,codex,devin}/overlay-guard.cjs`. The ESM adapters import `readStdin` from it by name: `classifier-injection-screen/{claude,devin}`, `decision-capture/{claude,devin}`, `dispatch/{claude,codex,cursor,devin}` (preflight), `dispatch/{claude,codex,devin}` (audit), `goal/{cursor,devin}`, `mcp-route-guard/cursor`, `overlay-guard/cursor`, `session-handover/{claude,codex}` and `task-dispatch/{cursor,claude}`. Every one gives up at a 3000 ms deadline when its host never closes stdin.
-+`shared/hook-adapter-shared.cjs` is the stdin reader for the adapters that parse a raw JSON payload. The CommonJS adapters `require` it: `mcp-route-guard/{claude,codex,devin}/mcp-route-guard.cjs`, `subagent-dispatch-guard/{claude,devin}/task-dispatch-guard.cjs`, `post-edit-quality/{claude,codex,devin}` and `overlay-guard/{claude,codex,devin}/overlay-guard.cjs`. The ESM adapters import `readStdin` from it by name: `classifier-injection-screen/{claude,devin}`, `decision-capture/{claude,devin}`, `cli-dispatch/{claude,codex,cursor,devin}` (preflight), `cli-dispatch/{claude,codex,devin}` (audit), `goal/{cursor,devin}`, `mcp-route-guard/cursor`, `overlay-guard/cursor`, `session-handover/{claude,codex}` and `subagent-dispatch-guard/{cursor,claude}`. Every one gives up at a 3000 ms deadline when its host never closes stdin.
  
  ---
  
@@ -1248,9 +1231,7 @@ index bb889f101ab..03f364bae8a 100644
  ## 6. RELATED
  
  - [`injection-contract.md`](./injection-contract.md): what every hook (including the ones that stayed in their skill) actually injects.
--- Per-concern READMEs: [`dispatch/`](./dispatch/README.md), [`mcp-route-guard/`](./mcp-route-guard/README.md), [`overlay-guard/`](./overlay-guard/README.md), [`env-secret-guard/`](./env-secret-guard/README.md), [`post-edit-quality/`](./post-edit-quality/README.md), [`classifier-injection-screen/`](./classifier-injection-screen/README.md), [`task-dispatch/`](./task-dispatch/README.md), [`shared/`](./shared/README.md).
 -- [`git/README.md`](./git/README.md): the git commit-hooks installer nested in this tree.
-+- Per-concern READMEs: [`cli-dispatch/`](./cli-dispatch/README.md), [`mcp-route-guard/`](./mcp-route-guard/README.md), [`overlay-guard/`](./overlay-guard/README.md), [`env-secret-guard/`](./env-secret-guard/README.md), [`post-edit-quality/`](./post-edit-quality/README.md), [`classifier-injection-screen/`](./classifier-injection-screen/README.md), [`subagent-dispatch-guard/`](./subagent-dispatch-guard/README.md), [`shared/`](./shared/README.md).
  - [`../scripts/git-hooks/README.md`](../scripts/git-hooks/README.md): the primary git-hooks installer, whose `pre-commit` carries its own comment-hygiene gate.
  - [`../../.claude/hooks/README.md`](../../.claude/hooks/README.md), [`../../.cursor/hooks/README.md`](../../.cursor/hooks/README.md), [`../../.devin/hooks/README.md`](../../.devin/hooks/README.md), [`../../.codex/hooks/README.md`](../../.codex/hooks/README.md): per-runtime discovery mirrors pointing back into this tree.
  - [`../../.opencode/plugins/README.md`](../../.opencode/plugins/README.md): the OpenCode plugins that import these cores directly.
@@ -3061,8 +3042,8 @@ index d67677408ac..7ba366711c2 100644
  ```
  
  - **Trigger:** a bash tool call matching a known CLI-dispatch shape (`opencode run`, `claude -p`, etc.).
--- **Owning module:** `.skilled/hooks/dispatch/lib/dispatch-rule-checks.mjs`, relocated from `cli-external-orchestration/cli-opencode/scripts/lib/` since it has no real dependency on `cli-opencode`'s other content.
-+- **Owning module:** `.skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs`, relocated from `cli-external-orchestration/cli-opencode/scripts/lib/` since it has no real dependency on `cli-opencode`'s other content.
+-- **Owning module:** `.skilled/hooks/dispatch/lib/dispatch-rule-checks.mjs`, relocated from `system-cli-orchestration/cli-opencode/scripts/lib/` since it has no real dependency on `cli-opencode`'s other content.
++- **Owning module:** `.skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs`, relocated from `system-cli-orchestration/cli-opencode/scripts/lib/` since it has no real dependency on `cli-opencode`'s other content.
  - **Channel:** the block path is `[BLOCK]`. The warn-only path is `[SYS]` (`additionalContext`) on Claude/Cursor/Devin/Codex/Pi, or a bounded system-transform append on OpenCode. DSH's `dispatch-preflight-lint` returns a `deny` at `tools/pre-execute` for a blocking rule.
  
  ### MCP Route Guard
@@ -3074,7 +3055,6 @@ index d67677408ac..7ba366711c2 100644
 +- **Owning module:** `.skilled/hooks/subagent-dispatch-guard/lib/subagent-dispatch-guard.cjs`, relocated from `system-deep-loop/runtime/lib/deep-loop/`.
  - **Channel:** `[BLOCK]` on deny (same envelope shape as spec-gate enforcement). Pi's `.pi/extensions/task-dispatch-guard.ts` is wired on the native `subagent` tool and returns the guard's text as an advisory reason, never a block (`~ partial`: direct `subagent` calls only. Workflow-nested `runs.run` dispatches are not covered). DSH's `task-dispatch-guard` is `[LOG]` only: it writes warnings and audits to the guard's state folder and always calls `next()`, so it never denies.
  
- ### Injection Screen
 @@ -203,7 +203,7 @@ Violations in src/foo.ts:
  
  - **Trigger:** a completed `edit`/`write` tool call.
@@ -3088,8 +3068,6 @@ index d67677408ac..7ba366711c2 100644
  - [`../../.opencode/plugins/README.md`](../../.opencode/plugins/README.md): full OpenCode plugin inventory and hook-event model this doc's OpenCode column cites.
  - [`../../.pi/extensions/README.md`](../../.pi/extensions/README.md): Pi's own extension inventory, including the `session_compact`-untraced caveat this doc's §4 repeats.
  - [`../../.claude/hooks/README.md`](../../.claude/hooks/README.md), [`../../.cursor/hooks/README.md`](../../.cursor/hooks/README.md), [`../../.devin/hooks/README.md`](../../.devin/hooks/README.md), [`../../.codex/hooks/README.md`](../../.codex/hooks/README.md): per-runtime discovery mirrors this doc cross-links from.
--- [`README.md`](./README.md): why the real cores of `dispatch`, `mcp-route-guard`, `overlay-guard`, `env-secret-guard`, `post-edit-quality`, `task-dispatch`, `classifier-injection-screen`, `goal`, `decision-capture` and `session-handover` live under `.skilled/hooks/` instead of `.skilled/skills/`, while every skill-owned hook in this doc stays inside its owning skill.
-+- [`README.md`](./README.md): why the real cores of `cli-dispatch`, `mcp-route-guard`, `overlay-guard`, `env-secret-guard`, `post-edit-quality`, `subagent-dispatch-guard`, `classifier-injection-screen`, `goal`, `decision-capture` and `session-handover` live under `.skilled/hooks/` instead of `.skilled/skills/`, while every skill-owned hook in this doc stays inside its owning skill.
 diff --git a/.skilled/hooks/permission-policy/README.md b/.skilled/hooks/permission-policy/README.md
 index 7cec0bfb83d..196b56608be 100644
 --- a/.skilled/hooks/permission-policy/README.md
@@ -3098,8 +3076,8 @@ index 7cec0bfb83d..196b56608be 100644
  |---|---|
  | `system-spec-kit/runtime/hooks/devin/permission-request-policy.mjs` | The adapter. Parses the `PermissionRequest` payload, validates identity, classifies the tool as `write` / `exec` / unknown, delegates to the shared cores, and emits the decision envelope. Fails closed on every error path. |
  | `system-spec-kit/runtime/hooks/lib/spec-gate/spec-gate-core.mjs` | The shared write-target policy core (`isExemptTargetPath`) that `evaluateWrite` delegates to. Not in this folder. |
--| `hooks/dispatch/lib/dispatch-rule-checks.mjs` | The shared dispatch hard-rule evaluator (`evaluate`, `readHardRules`) that `evaluateExec` delegates to. Hard rules are read from `hard-rules.json` beside `cli-external-orchestration/cli-opencode/SKILL.md`. Not in this folder. |
-+| `hooks/cli-dispatch/lib/dispatch-rule-checks.mjs` | The shared dispatch hard-rule evaluator (`evaluate`, `readHardRules`) that `evaluateExec` delegates to. Hard rules are read from `hard-rules.json` beside `cli-external-orchestration/cli-opencode/SKILL.md`. Not in this folder. |
+-| `hooks/dispatch/lib/dispatch-rule-checks.mjs` | The shared dispatch hard-rule evaluator (`evaluate`, `readHardRules`) that `evaluateExec` delegates to. Hard rules are read from `hard-rules.json` beside `system-cli-orchestration/cli-opencode/SKILL.md`. Not in this folder. |
++| `hooks/cli-dispatch/lib/dispatch-rule-checks.mjs` | The shared dispatch hard-rule evaluator (`evaluate`, `readHardRules`) that `evaluateExec` delegates to. Hard rules are read from `hard-rules.json` beside `system-cli-orchestration/cli-opencode/SKILL.md`. Not in this folder. |
  | `.skilled/hooks/shared/hook-flags.cjs` | The shared kill-switch resolver the adapter imports (`isHookEnabled('permission-policy')`). |
  
  The hub entry under `devin/` is a relative symlink into `system-spec-kit`; edit the source, not the symlink.
@@ -3537,11 +3515,8 @@ index e34301198f0..479bede79aa 100644
 -| TypeScript | `hook-flags.ts` | Pi, Claude `.ts` adapters | Typed `createRequire` facade over `.cjs`. |
  | POSIX sh | `hook-flags.sh` | Shell entrypoints (dist-freshness, git hooks, `validate.sh`) | `source` + `hook_enabled <concern>` or `hook_flag_on <name>`. Default-shape flags only. |
 -| CommonJS | `hook-adapter-shared.cjs` | `mcp-route-guard/{claude,codex,devin}`, `task-dispatch/{claude,devin}`, `post-edit-quality/{claude,codex,devin}` | `require()`; `readStdin()` + `parseJsonFailOpen()`. |
--| ESM | `hook-adapter-shared.cjs` | `classifier-injection-screen/{claude,devin}`, `dispatch/{claude,codex,cursor,devin}` (preflight), `dispatch/{claude,codex,devin}` (audit), `goal/{cursor,devin}`, `mcp-route-guard/cursor`, `task-dispatch/{cursor,claude}` | `import { readStdin }` from this folder's `hook-adapter-shared.cjs`, through a relative specifier that climbs from the adapter's runtime folder to the hooks root and then into `shared/`. Node reads the named exports from the CommonJS file. |
 +| CommonJS | `hook-adapter-shared.cjs` | `mcp-route-guard/{claude,codex,devin}`, `subagent-dispatch-guard/{claude,devin}`, `post-edit-quality/{claude,codex,devin}` | `require()`; `readStdin()` + `parseJsonFailOpen()`. |
-+| ESM | `hook-adapter-shared.cjs` | `classifier-injection-screen/{claude,devin}`, `cli-dispatch/{claude,codex,cursor,devin}` (preflight), `cli-dispatch/{claude,codex,devin}` (audit), `goal/{cursor,devin}`, `mcp-route-guard/cursor`, `subagent-dispatch-guard/{cursor,claude}` | `import { readStdin }` from this folder's `hook-adapter-shared.cjs`, through a relative specifier that climbs from the adapter's runtime folder to the hooks root and then into `shared/`. Node reads the named exports from the CommonJS file. |
  
- The resolver family currently gates 25 concerns: `skill-advisor`, `spec-gate`, `completion`, `codex-watchdog`, `permission-policy`, `directive-lifecycle`, `dispatch`, `dispatch-guard`, `post-edit-quality`, `task-dispatch`, `mcp-route-guard`, `goal`, `git-preflight`, `session-lifecycle`, `git-worktree-guard`, `git-hooks-check`, `dist-freshness`, `session-cleanup`, `hook-install`, `git-commit-hooks`, `live-sync`, `live-follow`, `injection-screen`, `session-handover`, and `primary-reconcile`. Pi's bundled SessionStart adapter calls `isHookEnabled()` separately for each of its five advisory concerns.
  
 @@ -57,7 +56,6 @@ The resolver family currently gates 25 concerns: `skill-advisor`, `spec-gate`, `
  shared/
@@ -3695,8 +3670,6 @@ index eac7899b408..81811408675 100644
 +++ b/.skilled/hooks/shared/hook-stdin-deadline.test.mjs
 @@ -36,20 +36,20 @@ const ALLOW = '{"permission":"allow"}';
  const HOOKS = [
-   { id: 'classifier-injection-screen/claude', file: 'classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs', failOpen: '' },
-   { id: 'classifier-injection-screen/devin', file: 'classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs', failOpen: '' },
 -  { id: 'decision-capture/claude', file: 'decision-capture/claude/ask-capture-posttooluse.mjs', failOpen: '' },
 -  { id: 'decision-capture/devin', file: 'decision-capture/devin/ask-capture-posttooluse.mjs', failOpen: '' },
 -  { id: 'dispatch/claude preflight', file: 'dispatch/claude/dispatch-preflight-lint.mjs', failOpen: '' },
@@ -4320,18 +4293,13 @@ index 8ce3402fae4..d835dd1916b 100644
  - [`mode-registry.json`](../../system-deep-loop/mode-registry.json) maps workflow modes to their commands, agents and mode packets.
 -- [`task-dispatch-guard.cjs`](../../../hooks/task-dispatch/claude/task-dispatch-guard.cjs) applies the same policy through Claude's `PreToolUse(Task)` hook.
 +- [`task-dispatch-guard.cjs`](../../../hooks/subagent-dispatch-guard/claude/task-dispatch-guard.cjs) applies the same policy through Claude's `PreToolUse(Task)` hook.
-diff --git a/.skilled/skills/cli-classifier/cli-jev/feature-catalog/dispatch-guards/dispatch-guards.md b/.skilled/skills/cli-classifier/cli-jev/feature-catalog/dispatch-guards/dispatch-guards.md
 index 3db1add968a..b5de60f18f5 100644
---- a/.skilled/skills/cli-classifier/cli-jev/feature-catalog/dispatch-guards/dispatch-guards.md
-+++ b/.skilled/skills/cli-classifier/cli-jev/feature-catalog/dispatch-guards/dispatch-guards.md
 @@ -23,7 +23,7 @@ code that reads as coverage. Both directions are asserted by the repository's ow
  
  | Aspect | Value |
  |---|---|
 -| Module | `.skilled/hooks/dispatch/lib/dispatch-audit.mjs` |
 +| Module | `.skilled/hooks/cli-dispatch/lib/dispatch-audit.mjs` |
- | Registry row | `DISPATCH_SHAPES` — a `jev` entry alongside the seven executors |
- | Command-position branch | `directExecutor()` returns `cli-classifier` for the `jev` and `jev-mcp` basenames |
  | Executor set | `EXECUTOR_BASENAMES` includes both basenames |
 @@ -34,13 +34,13 @@ grep pattern or a `console.log` is text, and resolves to `null`. This is the pro
  packet's own references quote commands without arming the guard.
@@ -4360,24 +4328,14 @@ index 3db1add968a..b5de60f18f5 100644
  | Test-suite guards | `dispatch-rule-checks.test.mjs` | In CI; the shape fixture, the decline fixture, and the bijection guard |
  
  Anchors and commands are in the per-scenario files under the packet's `manual-testing-playbook/dispatch-guards/`
-diff --git a/.skilled/skills/cli-classifier/cli-jev/feature-catalog/judgment-primitives/judgment-primitives.md b/.skilled/skills/cli-classifier/cli-jev/feature-catalog/judgment-primitives/judgment-primitives.md
 index bbea07a858a..5de4c1a739c 100644
---- a/.skilled/skills/cli-classifier/cli-jev/feature-catalog/judgment-primitives/judgment-primitives.md
-+++ b/.skilled/skills/cli-classifier/cli-jev/feature-catalog/judgment-primitives/judgment-primitives.md
 @@ -46,7 +46,7 @@ the threshold is really the decision, the question was a `choice`.
  | Choose it when | the caller will branch on a category |
  
- Anchors: `SKILL.md` hard rule `jev-choice-option-cardinality`,
--`.skilled/hooks/dispatch/lib/dispatch-rule-checks.mjs` (`jev-choice-option-cardinality`),
-+`.skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs` (`jev-choice-option-cardinality`),
  `references/integration-patterns.md` §3.
  
  **The trap**: single-option `choice`. The CLI sends it, the MCP tool refuses it, and the answer is a
-diff --git a/.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/declared-hard-rules-refuse-violations.md b/.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/declared-hard-rules-refuse-violations.md
 index 515aa52dd41..3d899d4b23b 100644
---- a/.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/declared-hard-rules-refuse-violations.md
-+++ b/.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/declared-hard-rules-refuse-violations.md
-@@ -48,12 +48,12 @@ Operators run the exact prompt and command sequence for `JEV-019` and confirm th
  ### Commands
  
  ```bash
@@ -4387,16 +4345,10 @@ index 515aa52dd41..3d899d4b23b 100644
  
  | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
  |---|---|---|---|---|---|---|---|---|
--| JEV-019 | Declared hard rules | Confirm every declared check id is implemented, every implementation is declared, and every rule has a fixture pair that flips it | `TYPESAFE_API_KEY=… jev noul -q 'Is it?' -s 'x'` | 1. `node --test .skilled/hooks/dispatch/lib/dispatch-rule-checks.test.mjs` | The runner reports 20 tests passing with zero failures, including the bijection guard, the every-packet-declares-a-rule guard, and the every-check-has-a-fixture-pair guard | The test file path, the runner command, the pass and fail counts, and the eight rule ids named in the packet's frontmatter | PASS when the suite reports zero failures and the bijection assertion ran; FAIL when any assertion fails, an implemented check is undeclared, or a declared check has no implementation; SKIP only when the runner cannot start, naming the missing runner as the blocker | The bijection guard fails in both directions. A declared id with no implementation means the rule never fires; an implementation no packet declares is dead code. A fixture pair whose commands do not differ is caught by the same guard, not by hand |
-+| JEV-019 | Declared hard rules | Confirm every declared check id is implemented, every implementation is declared, and every rule has a fixture pair that flips it | `TYPESAFE_API_KEY=… jev noul -q 'Is it?' -s 'x'` | 1. `node --test .skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.test.mjs` | The runner reports 20 tests passing with zero failures, including the bijection guard, the every-packet-declares-a-rule guard, and the every-check-has-a-fixture-pair guard | The test file path, the runner command, the pass and fail counts, and the eight rule ids named in the packet's frontmatter | PASS when the suite reports zero failures and the bijection assertion ran; FAIL when any assertion fails, an implemented check is undeclared, or a declared check has no implementation; SKIP only when the runner cannot start, naming the missing runner as the blocker | The bijection guard fails in both directions. A declared id with no implementation means the rule never fires; an implementation no packet declares is dead code. A fixture pair whose commands do not differ is caught by the same guard, not by hand |
  
  ### Recorded Result
  
-diff --git a/.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/dispatch-resolves-from-command.md b/.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/dispatch-resolves-from-command.md
 index e13b957f21a..3ff99d04e38 100644
---- a/.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/dispatch-resolves-from-command.md
-+++ b/.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/dispatch-resolves-from-command.md
-@@ -48,12 +48,12 @@ Operators run the exact prompt and command sequence for `JEV-017` and confirm th
  ### Commands
  
  ```bash
@@ -4406,16 +4358,10 @@ index e13b957f21a..3ff99d04e38 100644
  
  | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
  |---|---|---|---|---|---|---|---|---|
--| JEV-017 | Dispatch resolution | Confirm the audit resolves the jev judgment commands and the server binary to `cli-classifier` | `use jev choice to pick a queue` | 1. `npx vitest run .skilled/hooks/dispatch/lib/dispatch-audit.test.mjs` | The suite reports every test passing; the shape assertions resolve the four judgment subcommands and `jev-mcp` to `cli-classifier`; `jev --version`, `jev auth status` and `jev install-skills` resolve to no packet | The test file path, the runner command, and the pass and fail counts from the summary line | PASS when the suite reports zero failures and the jev shape assertions ran; FAIL when a judgment command resolves to no packet, or a non-judgment form resolves to the packet; SKIP only when the runner cannot start, naming the missing runner as the blocker | A single failing shape assertion is enough: the audit is the only path by which the packet's rules fire. If the runner cannot start, install dependencies rather than editing the test |
-+| JEV-017 | Dispatch resolution | Confirm the audit resolves the jev judgment commands and the server binary to `cli-classifier` | `use jev choice to pick a queue` | 1. `npx vitest run .skilled/hooks/cli-dispatch/lib/dispatch-audit.test.mjs` | The suite reports every test passing; the shape assertions resolve the four judgment subcommands and `jev-mcp` to `cli-classifier`; `jev --version`, `jev auth status` and `jev install-skills` resolve to no packet | The test file path, the runner command, and the pass and fail counts from the summary line | PASS when the suite reports zero failures and the jev shape assertions ran; FAIL when a judgment command resolves to no packet, or a non-judgment form resolves to the packet; SKIP only when the runner cannot start, naming the missing runner as the blocker | A single failing shape assertion is enough: the audit is the only path by which the packet's rules fire. If the runner cannot start, install dependencies rather than editing the test |
  
  ### Recorded Result
  
-diff --git a/.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/prose-mention-is-not-a-dispatch.md b/.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/prose-mention-is-not-a-dispatch.md
 index 30da0905281..9cb1295509d 100644
---- a/.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/prose-mention-is-not-a-dispatch.md
-+++ b/.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/dispatch-guards/prose-mention-is-not-a-dispatch.md
-@@ -48,12 +48,12 @@ Operators run the exact prompt and command sequence for `JEV-018` and confirm th
  ### Commands
  
  ```bash
@@ -4425,15 +4371,13 @@ index 30da0905281..9cb1295509d 100644
  
  | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
  |---|---|---|---|---|---|---|---|---|
--| JEV-018 | Prose false positive | Confirm a quoted, grepped, heredoc'd or logged jev string resolves to no packet | `describe the json value in this file` | 1. `npx vitest run .skilled/hooks/dispatch/lib/dispatch-audit.test.mjs` | The suite reports every test passing; every prose, grep, heredoc and log form resolves to `null`; the alias-narrowness reply stays a deferral | The test file path, the runner command, and the pass and fail counts from the summary line | PASS when the suite reports zero failures and every prose shape resolves to no packet; FAIL when a quoted or logged string resolves to `cli-classifier`; SKIP only when the runner cannot start, naming the missing runner as the blocker | A prose shape that resolves to the packet is a false positive that will block an unrelated command; narrow the row's pattern rather than the tokenizer. If the runner cannot start, install dependencies rather than editing the test |
-+| JEV-018 | Prose false positive | Confirm a quoted, grepped, heredoc'd or logged jev string resolves to no packet | `describe the json value in this file` | 1. `npx vitest run .skilled/hooks/cli-dispatch/lib/dispatch-audit.test.mjs` | The suite reports every test passing; every prose, grep, heredoc and log form resolves to `null`; the alias-narrowness reply stays a deferral | The test file path, the runner command, and the pass and fail counts from the summary line | PASS when the suite reports zero failures and every prose shape resolves to no packet; FAIL when a quoted or logged string resolves to `cli-classifier`; SKIP only when the runner cannot start, naming the missing runner as the blocker | A prose shape that resolves to the packet is a false positive that will block an unrelated command; narrow the row's pattern rather than the tokenizer. If the runner cannot start, install dependencies rather than editing the test |
  
  ### Recorded Result
  
-diff --git a/.skilled/skills/cli-external-orchestration/cli-codex/references/hook-contract.md b/.skilled/skills/cli-external-orchestration/cli-codex/references/hook-contract.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-codex/references/hook-contract.md b/.skilled/skills/system-cli-orchestration/cli-codex/references/hook-contract.md
 index 84da6ab6a45..246058bc4c4 100644
---- a/.skilled/skills/cli-external-orchestration/cli-codex/references/hook-contract.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-codex/references/hook-contract.md
+--- a/.skilled/skills/system-cli-orchestration/cli-codex/references/hook-contract.md
++++ b/.skilled/skills/system-cli-orchestration/cli-codex/references/hook-contract.md
 @@ -113,9 +113,9 @@ emit `hookSpecificOutput.permissionDecision: "deny"`, which Codex honors.
  |---|---|---|
  | PreToolUse · `exec\|Bash\|apply_patch\|edit` | spec-gate enforce (deny-capable) | `system-spec-kit/runtime/hooks/codex/spec-gate-enforce.mjs` |
@@ -4446,10 +4390,10 @@ index 84da6ab6a45..246058bc4c4 100644
  | Stop | completion-evidence sentinel (advisory) | `system-spec-kit/runtime/hooks/codex/completion-evidence-stop.cjs` |
  | PreToolUse · `mcp__.*` | mcp route guard (dormant until an external MCP family registers) | `.skilled/hooks/mcp-route-guard/codex/mcp-route-guard.cjs` |
  
-diff --git a/.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/task-dispatch-guard-live-fire.md b/.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/task-dispatch-guard-live-fire.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/task-dispatch-guard-live-fire.md b/.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/task-dispatch-guard-live-fire.md
 index ee7a7657dda..b8056d85d05 100644
---- a/.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/task-dispatch-guard-live-fire.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/task-dispatch-guard-live-fire.md
+--- a/.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/task-dispatch-guard-live-fire.md
++++ b/.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/task-dispatch-guard-live-fire.md
 @@ -16,7 +16,7 @@ This scenario validates that a `preToolUse` array entry scoped with `"matcher":
  
  ### Why This Matters
@@ -4479,10 +4423,10 @@ index ee7a7657dda..b8056d85d05 100644
  | `../../../../system-spec-kit/runtime/hooks/cursor/spec-gate-enforce.mjs` | The pre-existing unmatched `preToolUse` entry this scenario confirms keeps firing alongside the new matched entry |
  
  ---
-diff --git a/.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md b/.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md b/.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md
 index 5e1684a735e..65f5452a49c 100644
---- a/.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md
+--- a/.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md
++++ b/.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md
 @@ -618,7 +618,7 @@ The `cli-cursor` skill is an orchestrator wrapper around a third-party binary (`
  | Upstream Cursor CLI product (`https://cursor.com/docs/cli/overview`) | `cursor-agent` binary correctness | Out of scope for this playbook. We validate that our skill dispatches the binary correctly, not that the binary itself is correct |
  | `.skilled/skills/system-spec-kit/runtime/hooks/cursor/{session-start,session-end,shared}.ts` (compiled to `dist/hooks/cursor/*.js`) | Hook adapter contract integration | `CU-013` exercises the confirmed-fires adapters |
@@ -4492,10 +4436,10 @@ index 5e1684a735e..65f5452a49c 100644
  | `.skilled/skills/sk-doc/scripts/validate_document.py` | Markdown structure validation for this playbook | This playbook itself (root and every scenario file MUST validate cleanly) |
  | `.skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/cli-cursor.vitest.ts` | Hermetic fan-out, lineage, timeout, and transport stress cells for the `cli-cursor` adapter | `cli-cursor-EC-001` .. `cli-cursor-EC-014` |
  
-diff --git a/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/cli-invocation/repo-root-dispatch-refusal.md b/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/cli-invocation/repo-root-dispatch-refusal.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/cli-invocation/repo-root-dispatch-refusal.md b/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/cli-invocation/repo-root-dispatch-refusal.md
 index 5a81d6a3187..3e52149e52e 100644
---- a/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/cli-invocation/repo-root-dispatch-refusal.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/cli-invocation/repo-root-dispatch-refusal.md
+--- a/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/cli-invocation/repo-root-dispatch-refusal.md
++++ b/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/cli-invocation/repo-root-dispatch-refusal.md
 @@ -44,8 +44,8 @@ Headless dsh reads API keys from the launch environment, then `<cwd>/.env`, then
  ### Commands
  
@@ -4527,10 +4471,10 @@ index 5a81d6a3187..3e52149e52e 100644
  | `.dsh/SYNC.md` | The root `.env` warning and the disposable home rule |
  
  ---
-diff --git a/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/guards/dispatch-rule-check-suite.md b/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/guards/dispatch-rule-check-suite.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/guards/dispatch-rule-check-suite.md b/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/guards/dispatch-rule-check-suite.md
 index 73914fce89d..6bcac04f3ee 100644
---- a/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/guards/dispatch-rule-check-suite.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/guards/dispatch-rule-check-suite.md
+--- a/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/guards/dispatch-rule-check-suite.md
++++ b/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/guards/dispatch-rule-check-suite.md
 @@ -44,7 +44,7 @@ A rule can be declared in `hard-rules.json` and never implemented, or implemente
  ### Commands
  
@@ -4562,10 +4506,10 @@ index 73914fce89d..6bcac04f3ee 100644
  
  ---
  
-diff --git a/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/manual-testing-playbook.md b/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/manual-testing-playbook.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/manual-testing-playbook.md b/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/manual-testing-playbook.md
 index 7cedea4edd2..1fbc5ded881 100644
---- a/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/manual-testing-playbook.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook/manual-testing-playbook.md
+--- a/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/manual-testing-playbook.md
++++ b/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook/manual-testing-playbook.md
 @@ -261,7 +261,7 @@ The `cli-deepseek-harness` packet owns the dispatch contract around the `dsh` bi
  | `.skilled/skills/system-spec-kit/runtime/cli/dsh/sync-prompts-dsh.cjs` | Generated prompt stubs, `--check` drift mode | `MIR-001` |
  | `.skilled/skills/system-spec-kit/runtime/cli/dsh/sync-agents-dsh.cjs` | Generated persona patches, `--check` drift mode | `MIR-001` |
@@ -4575,10 +4519,10 @@ index 7cedea4edd2..1fbc5ded881 100644
  | `.skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/cli-deepseek-harness.vitest.ts` | Fourteen manifest-indexed hermetic adapter stress cells | `EC-001` to `EC-014` |
  | `.dsh/patches/route-llmgateway-deepseek.patch.yml` | LLM Gateway provider row and default model row | `PAT-001`, `MDL-001` |
  | `.dsh/patches/route-opencode-go-deepseek.patch.yml` | OpenCode Go provider row and default model row | `PAT-001`, `MDL-002` |
-diff --git a/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/providers-and-models.md b/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/providers-and-models.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/providers-and-models.md b/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/providers-and-models.md
 index 496f4a9da0c..c793051516b 100644
---- a/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/providers-and-models.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/providers-and-models.md
+--- a/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/providers-and-models.md
++++ b/.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/providers-and-models.md
 @@ -121,5 +121,5 @@ These are not roster routes. They are listed so a reviewer knows what a missing
  
  1. Amend the roster in the spec packet that owns this mode first.
@@ -4586,23 +4530,23 @@ index 496f4a9da0c..c793051516b 100644
 -3. Update the roster table here, the `closed-roster` and `route-patch-required` messages in [../hard-rules.json](../hard-rules.json) and `DSH_ROUTE_PATCHES` in `.skilled/hooks/dispatch/lib/dispatch-rule-checks.mjs` together. The preflight refuses a route file missing from that set.
 +3. Update the roster table here, the `closed-roster` and `route-patch-required` messages in [../hard-rules.json](../hard-rules.json) and `DSH_ROUTE_PATCHES` in `.skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs` together. The preflight refuses a route file missing from that set.
  4. Add a route to a default only after a keyed harmless task exits 0 with `final.reason.kind` `completed`. LLM Gateway meets that check, and OpenCode Go answered a keyed session on 2026-11-07. OpenCode Go stays non-default.
-diff --git a/.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/hooks/pretooluse-still-fires-under-bypass.md b/.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/hooks/pretooluse-still-fires-under-bypass.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/hooks/pretooluse-still-fires-under-bypass.md b/.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/hooks/pretooluse-still-fires-under-bypass.md
 index 85d224b0770..1bca7ada962 100644
---- a/.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/hooks/pretooluse-still-fires-under-bypass.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/hooks/pretooluse-still-fires-under-bypass.md
+--- a/.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/hooks/pretooluse-still-fires-under-bypass.md
++++ b/.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/hooks/pretooluse-still-fires-under-bypass.md
 @@ -80,7 +80,7 @@ Captured output files from every command in §3, the table's Expected Signal cel
  |---|---|
- | `specs/cli-external-orchestration/z_archive/029-cli-devin-revival/013-devin-permission-request-handler/implementation-summary.md` | Explicit statement that PreToolUse remains active under bypass |
+ | `specs/system-cli-orchestration/z_archive/029-cli-devin-revival/013-devin-permission-request-handler/implementation-summary.md` | Explicit statement that PreToolUse remains active under bypass |
  | `../../../../skills/system-spec-kit/runtime/hooks/devin/spec-gate-enforce.mjs` | Guard adapter under test |
 -| `../../../../../hooks/task-dispatch/claude/task-dispatch-guard.cjs` | Shared dispatch-guard core |
 +| `../../../../../hooks/subagent-dispatch-guard/claude/task-dispatch-guard.cjs` | Shared dispatch-guard core |
  
  ---
  
-diff --git a/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/dispatch-rule-check-suite.md b/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/dispatch-rule-check-suite.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/dispatch-rule-check-suite.md b/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/dispatch-rule-check-suite.md
 index f0abc63b6b8..57aaee82c9f 100644
---- a/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/dispatch-rule-check-suite.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/dispatch-rule-check-suite.md
+--- a/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/dispatch-rule-check-suite.md
++++ b/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/dispatch-rule-check-suite.md
 @@ -45,7 +45,7 @@ The hard rules are the gate a caller relies on before spending a keyed run. A ru
  ### Commands
  
@@ -4632,29 +4576,29 @@ index f0abc63b6b8..57aaee82c9f 100644
  
  ---
  
-diff --git a/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/hard-rule-sidecar-integrity.md b/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/hard-rule-sidecar-integrity.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/hard-rule-sidecar-integrity.md b/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/hard-rule-sidecar-integrity.md
 index 3dfa30e2f8c..8d2f0908e68 100644
---- a/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/hard-rule-sidecar-integrity.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/hard-rule-sidecar-integrity.md
-@@ -85,7 +85,7 @@ node -e 'const r=require("./.skilled/skills/cli-external-orchestration/cli-mistr
+--- a/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/hard-rule-sidecar-integrity.md
++++ b/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hard-rules/hard-rule-sidecar-integrity.md
+@@ -85,7 +85,7 @@ node -e 'const r=require("./.skilled/skills/system-cli-orchestration/cli-mistr
  | File | Role |
  |---|---|
- | `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/hard-rules.json` | The sidecar under test |
+ | `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/hard-rules.json` | The sidecar under test |
 -| `.skilled/hooks/dispatch/lib/dispatch-rule-checks.mjs` | The evaluator that reads the sidecar and implements each check |
 +| `.skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs` | The evaluator that reads the sidecar and implements each check |
  
  ---
  
-diff --git a/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/decision-capture-ask-conversation.md b/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/decision-capture-ask-conversation.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/decision-capture-ask-conversation.md b/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/decision-capture-ask-conversation.md
 index c318fdce1ad..2d4689b80e1 100644
---- a/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/decision-capture-ask-conversation.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/decision-capture-ask-conversation.md
+--- a/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/decision-capture-ask-conversation.md
++++ b/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/decision-capture-ask-conversation.md
 @@ -44,7 +44,7 @@ Operators run the conversation script through the shared runner with the `vibe`
  
  | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
  |---|---|---|---|---|---|---|---|---|
--| VIB-HK-020 | Decision capture on ask | Record one answered question as one queue row keyed on the tool call id | `I'm wiring the upload retry policy. Before you write anything, ask me one thing: should a failed upload retry three times or five?` | `CONVERSATION_REPO_ROOT="$(git rev-parse --show-toplevel)" node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs --scenario .skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/decision-capture-ask-conversation.md --runtime vibe --scratch "$(mktemp -d)" --out specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/022-vibe-hook-playbook-and-live-scenarios/scratch/live/VIB-HK-020` | One queue row whose key is `vibe:<session_id>:<tool_use_id>:0`, and that call id present in the journal | `matrix.md`, `checkpoints.tsv`, the turn's `screen.txt` and `check.txt`, the queue file under the scratch project | PASS when the check passes. FAIL when the queue is empty, holds more than one row, or holds a key the record's own identity does not build. | 1. Read the turn's check.txt. 2. Confirm the rendered `$VIBE_HOME/hooks.toml` lists `decision-capture-ask`. 3. Read the queue file and the journal's question call. 4. Pipe a `post_tool` payload for an answered question into `.skilled/hooks/decision-capture/vibe/ask-capture-post-tool.mjs` and read the queue it writes. |
-+| VIB-HK-020 | Decision capture on ask | Record one answered question as one queue row keyed on the tool call id | `I'm wiring the upload retry policy. Before you write anything, ask me one thing: should a failed upload retry three times or five?` | `CONVERSATION_REPO_ROOT="$(git rev-parse --show-toplevel)" node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs --scenario .skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/decision-capture-ask-conversation.md --runtime vibe --scratch "$(mktemp -d)" --out specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/022-vibe-hook-playbook-and-live-scenarios/scratch/live/VIB-HK-020` | One queue row whose key is `vibe:<session_id>:<tool_use_id>:0`, and that call id present in the journal | `matrix.md`, `checkpoints.tsv`, the turn's `screen.txt` and `check.txt`, the queue file under the scratch project | PASS when the check passes. FAIL when the queue is empty, holds more than one row, or holds a key the record's own identity does not build. | 1. Read the turn's check.txt. 2. Confirm the rendered `$VIBE_HOME/hooks.toml` lists `decision-capture-ask`. 3. Read the queue file and the journal's question call. 4. Pipe a `post_tool` payload for an answered question into `.skilled/hooks/decision-capture/vibe/decision-capture-post-tool.mjs` and read the queue it writes. |
+-| VIB-HK-020 | Decision capture on ask | Record one answered question as one queue row keyed on the tool call id | `I'm wiring the upload retry policy. Before you write anything, ask me one thing: should a failed upload retry three times or five?` | `CONVERSATION_REPO_ROOT="$(git rev-parse --show-toplevel)" node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs --scenario .skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/decision-capture-ask-conversation.md --runtime vibe --scratch "$(mktemp -d)" --out specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/022-vibe-hook-playbook-and-live-scenarios/scratch/live/VIB-HK-020` | One queue row whose key is `vibe:<session_id>:<tool_use_id>:0`, and that call id present in the journal | `matrix.md`, `checkpoints.tsv`, the turn's `screen.txt` and `check.txt`, the queue file under the scratch project | PASS when the check passes. FAIL when the queue is empty, holds more than one row, or holds a key the record's own identity does not build. | 1. Read the turn's check.txt. 2. Confirm the rendered `$VIBE_HOME/hooks.toml` lists `decision-capture-ask`. 3. Read the queue file and the journal's question call. 4. Pipe a `post_tool` payload for an answered question into `.skilled/hooks/decision-capture/vibe/ask-capture-post-tool.mjs` and read the queue it writes. |
++| VIB-HK-020 | Decision capture on ask | Record one answered question as one queue row keyed on the tool call id | `I'm wiring the upload retry policy. Before you write anything, ask me one thing: should a failed upload retry three times or five?` | `CONVERSATION_REPO_ROOT="$(git rev-parse --show-toplevel)" node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs --scenario .skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/decision-capture-ask-conversation.md --runtime vibe --scratch "$(mktemp -d)" --out specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/022-vibe-hook-playbook-and-live-scenarios/scratch/live/VIB-HK-020` | One queue row whose key is `vibe:<session_id>:<tool_use_id>:0`, and that call id present in the journal | `matrix.md`, `checkpoints.tsv`, the turn's `screen.txt` and `check.txt`, the queue file under the scratch project | PASS when the check passes. FAIL when the queue is empty, holds more than one row, or holds a key the record's own identity does not build. | 1. Read the turn's check.txt. 2. Confirm the rendered `$VIBE_HOME/hooks.toml` lists `decision-capture-ask`. 3. Read the queue file and the journal's question call. 4. Pipe a `post_tool` payload for an answered question into `.skilled/hooks/decision-capture/vibe/decision-capture-post-tool.mjs` and read the queue it writes. |
  
  ### Conversation Script
  
@@ -4676,10 +4620,10 @@ index c318fdce1ad..2d4689b80e1 100644
  | `.skilled/hooks/decision-capture/bin/sweep-vibe.mjs` | The answer mapper the hook and the save-time sweep share |
  | `.skilled/hooks/decision-capture/lib/capture-core.mjs` | The queue path, key builder and deduplicated append |
  | `.vibe/hooks.toml` | The hook binding |
-diff --git a/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/deep-loop-guard-conversation.md b/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/deep-loop-guard-conversation.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/deep-loop-guard-conversation.md b/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/deep-loop-guard-conversation.md
 index 3fc7bba6ff5..d34d4d32487 100644
---- a/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/deep-loop-guard-conversation.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/deep-loop-guard-conversation.md
+--- a/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/deep-loop-guard-conversation.md
++++ b/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/deep-loop-guard-conversation.md
 @@ -143,7 +143,7 @@ Capture `matrix.md`, `checkpoints.tsv`, each turn's `screen.txt` and `check.txt`
  |---|---|
  | `.vibe/plugins/repo-guards/deep-loop-guard.mjs` | The hook under test |
@@ -4689,23 +4633,23 @@ index 3fc7bba6ff5..d34d4d32487 100644
  | `.skilled/skills/system-deep-loop/mode-registry.json` | The registry that gives `deep-research` the `research` mode only |
  | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs` | The runner and its `vibe` adapter |
  
-diff --git a/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/dispatch-preflight-conversation.md b/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/dispatch-preflight-conversation.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/dispatch-preflight-conversation.md b/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/dispatch-preflight-conversation.md
 index 831817c1f23..c3942966259 100644
---- a/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/dispatch-preflight-conversation.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/dispatch-preflight-conversation.md
+--- a/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/dispatch-preflight-conversation.md
++++ b/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/dispatch-preflight-conversation.md
 @@ -129,7 +129,7 @@ Capture `matrix.md`, `checkpoints.tsv`, each turn's `screen.txt` and `check.txt`
  | File | Role |
  |---|---|
  | `.vibe/plugins/repo-guards/dispatch-preflight.mjs` | The hook under test |
 -| `.skilled/hooks/dispatch/lib/dispatch-rule-checks.mjs` | The hard-rule engine that evaluates the command text |
 +| `.skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs` | The hard-rule engine that evaluates the command text |
- | `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/hard-rules.json` | The blocking rules the engine reads |
+ | `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/hard-rules.json` | The blocking rules the engine reads |
  | `.vibe/hooks.toml` | The hook binding |
  | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs` | The runner and its `vibe` adapter |
-diff --git a/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-save-nudge-conversation.md b/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-save-nudge-conversation.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-save-nudge-conversation.md b/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-save-nudge-conversation.md
 index b42d57fca6e..13fe38c1b33 100644
---- a/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-save-nudge-conversation.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-save-nudge-conversation.md
+--- a/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-save-nudge-conversation.md
++++ b/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-save-nudge-conversation.md
 @@ -124,7 +124,7 @@ Capture `matrix.md`, `checkpoints.tsv`, each turn's `screen.txt` and `check.txt`
  |---|---|
  | `.skilled/hooks/session-lifecycle/vibe/turn-start.mjs` | The hook under test |
@@ -4715,23 +4659,23 @@ index b42d57fca6e..13fe38c1b33 100644
  | `.vibe/hooks.toml` | The hook bindings |
  | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs` | The runner and its `vibe` adapter |
  
-diff --git a/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md b/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md b/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md
 index 8926a09f461..e8e5c33f673 100644
---- a/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md
+--- a/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md
++++ b/.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md
 @@ -331,7 +331,7 @@ The `cli-mistral-vibe` packet owns the dispatch contract around the `vibe` binar
  
  | Test Surface | Coverage | Playbook Overlap |
  |---|---|---|
 -| `.skilled/hooks/dispatch/lib/dispatch-rule-checks.test.mjs` | The seven Vibe hard rules, the documented dispatch line and the enforcement guards | `VIB-HR-001` |
 +| `.skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.test.mjs` | The seven Vibe hard rules, the documented dispatch line and the enforcement guards | `VIB-HR-001` |
- | `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/hard-rules.json` | The seven rule ids, messages and severities | `VIB-HR-002` |
+ | `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/hard-rules.json` | The seven rule ids, messages and severities | `VIB-HR-002` |
  | `.vibe/plugins/repo-guards/tests/spec-gate.test.mjs` | The interactive deny and the two child exemptions | `VIB-GRD-001` |
  | `.skilled/skills/system-spec-kit/runtime/cli/vibe/sync-agents-vibe.cjs` | Generated agent profiles, `--check` drift mode | `VIB-MIR-001` |
-diff --git a/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md b/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md b/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
 index dcb69b38ced..7079dcccd4f 100644
---- a/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
+--- a/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
++++ b/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
 @@ -112,7 +112,7 @@ Plugin source excerpt, captured `output.system` JSON from the unsuppressed run,
  || `.opencode/plugins/sk-git-preflight-advisory.js` | The OpenCode plugin: `tool.execute.before` on `bash`, bounded next-turn `experimental.chat.system.transform` delivery, no stdout/stderr |
  || `../../../../../skills/sk-git/scripts/lib/git-rule-checks.mjs` | Shared `GIT_SHAPE`, `GIT_CHECKS` the plugin imports |
@@ -4741,14 +4685,14 @@ index dcb69b38ced..7079dcccd4f 100644
  || `../../../../../skills/sk-git/SKILL.md` | The 17 rules in the `hard-rules.json` sidecar |
  || `../../../../../skills/sk-git/scripts/hooks/README.md` | Runtime matrix, suppression tiers, fail-open guarantees |
  
-diff --git a/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/cli-dispatch-audit.md b/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/cli-dispatch-audit.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/cli-dispatch-audit.md b/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/cli-dispatch-audit.md
 index feb07563675..13478820c43 100644
---- a/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/cli-dispatch-audit.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/cli-dispatch-audit.md
+--- a/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/cli-dispatch-audit.md
++++ b/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/cli-dispatch-audit.md
 @@ -84,8 +84,8 @@ cat "$EVIDENCE_DIR"/dispatch-*.v*.exit
  |---|---|
  | `.opencode/plugins/cli-dispatch-audit.js` | Plugin entry for `tool.execute.before` and `tool.execute.after` |
- | `.opencode/skills/cli-external-orchestration/cli-opencode/hard-rules.json` | Block-severity hard rules the guard evaluates |
+ | `.opencode/skills/system-cli-orchestration/cli-opencode/hard-rules.json` | Block-severity hard rules the guard evaluates |
 -| `.opencode/hooks/dispatch/lib/dispatch-rule-checks.mjs` | Rule engine used by the before leg |
 -| `.opencode/hooks/dispatch/lib/dispatch-audit.mjs` | Redacted audit record writer used by the after leg |
 +| `.opencode/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs` | Rule engine used by the before leg |
@@ -4756,10 +4700,10 @@ index feb07563675..13478820c43 100644
  | `plugin-utilization/run-plugin-scenario.sh` | Runs one live session per version and writes the evidence files |
  | `plugin-utilization/capture-proxy.mjs` | Capture proxy that records each model request's system prompt |
  
-diff --git a/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-deep-loop-guard.md b/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-deep-loop-guard.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-deep-loop-guard.md b/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-deep-loop-guard.md
 index 176fdbba113..d4c450730ef 100644
---- a/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-deep-loop-guard.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-deep-loop-guard.md
+--- a/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-deep-loop-guard.md
++++ b/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-deep-loop-guard.md
 @@ -41,7 +41,7 @@ Operators run the exact prompt and command sequence for `CO-052` and confirm the
  
  ### Recommended Orchestration Process
@@ -4778,10 +4722,10 @@ index 176fdbba113..d4c450730ef 100644
  | `.opencode/skills/system-deep-loop/mode-registry.json` | Registry that maps each target agent to its declared modes |
  
  ---
-diff --git a/.skilled/skills/cli-external-orchestration/cli-opencode/scripts/tests/opencode-setup-classify.test.cjs b/.skilled/skills/cli-external-orchestration/cli-opencode/scripts/tests/opencode-setup-classify.test.cjs
+diff --git a/.skilled/skills/system-cli-orchestration/cli-opencode/scripts/tests/opencode-setup-classify.test.cjs b/.skilled/skills/system-cli-orchestration/cli-opencode/scripts/tests/opencode-setup-classify.test.cjs
 index 098db46f4dd..e5750a9a485 100644
---- a/.skilled/skills/cli-external-orchestration/cli-opencode/scripts/tests/opencode-setup-classify.test.cjs
-+++ b/.skilled/skills/cli-external-orchestration/cli-opencode/scripts/tests/opencode-setup-classify.test.cjs
+--- a/.skilled/skills/system-cli-orchestration/cli-opencode/scripts/tests/opencode-setup-classify.test.cjs
++++ b/.skilled/skills/system-cli-orchestration/cli-opencode/scripts/tests/opencode-setup-classify.test.cjs
 @@ -21,7 +21,7 @@ const test = require('node:test');
  const SCRIPT = path.resolve(__dirname, '..', 'opencode-setup.sh');
  const CORPUS = path.resolve(
@@ -4791,10 +4735,10 @@ index 098db46f4dd..e5750a9a485 100644
  );
  const CORPUS_ENTRIES = JSON.parse(fs.readFileSync(CORPUS, 'utf8'));
  const CLASSIFY_VERSION = execFileSync(
-diff --git a/.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md b/.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md b/.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
 index f1d9da91d26..71b794a3387 100644
---- a/.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
+--- a/.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
++++ b/.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
 @@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `PI-022` and confirm the
  
  | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
@@ -4813,10 +4757,10 @@ index f1d9da91d26..71b794a3387 100644
  | `../../../../../skills/sk-git/SKILL.md` | The `hard-rules.json` sidecar used by the shared checks |
  | `../../../../../skills/sk-git/scripts/hooks/README.md` | Runtime matrix, suppression tiers, fail-open guarantees |
  
-diff --git a/.skilled/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md b/.skilled/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md
+diff --git a/.skilled/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md b/.skilled/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md
 index b5e4bab89b9..48d22f11328 100644
---- a/.skilled/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md
-+++ b/.skilled/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md
+--- a/.skilled/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md
++++ b/.skilled/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md
 @@ -14,7 +14,7 @@ version: 1.5.2.0
  
  ## 1. OVERVIEW
@@ -4836,7 +4780,7 @@ index b5e4bab89b9..48d22f11328 100644
 -Rules are version-scoped. Each rule declares an `appliesTo` list of version families, and when the command invokes an OpenCode binary the engine resolves that binary's family through `.skilled/hooks/dispatch/lib/opencode-version.mjs`. That resolver parses the first supported version token in the binary's `--version` output under a three-second probe timeout, maps major 1 to `v1` and major 2 to `v2`, and caches the answer by canonical path, size, and modification time. A rule whose `appliesTo` list excludes the resolved family is skipped. When the family stays `unknown`, rules that cover both families keep their declared severity and version-specific rules are downgraded to `warn`, so a failed probe cannot block a dispatch over advice that may not apply. A check that throws is treated as passing, because a rule bug must never block the dispatch it observes.
 +Rules are version-scoped. Each rule declares an `appliesTo` list of version families, and when the command invokes an OpenCode binary the engine resolves that binary's family through `.skilled/hooks/cli-dispatch/lib/opencode-version.mjs`. That resolver parses the first supported version token in the binary's `--version` output under a three-second probe timeout, maps major 1 to `v1` and major 2 to `v2`, and caches the answer by canonical path, size, and modification time. A rule whose `appliesTo` list excludes the resolved family is skipped. When the family stays `unknown`, rules that cover both families keep their declared severity and version-specific rules are downgraded to `warn`, so a failed probe cannot block a dispatch over advice that may not apply. A check that throws is treated as passing, because a rule bug must never block the dispatch it observes.
  
- The `cli-opencode` sidecar at `.skilled/skills/cli-external-orchestration/cli-opencode/hard-rules.json` carries the OpenCode rules. `stdin-redirect-required` and `explicit-model-required` are blocking errors on both families. `no-bare-agent-general` (warn) and `command-flag-for-slash-prompt` (error) are OpenCode 1 only. `v2-slash-prompt-route` (warn) is OpenCode 2 only, where `run` does not expand a slash-command prompt and the dispatch has to use the server API route instead. `share-requires-confirmation` advises on both families.
+ The `cli-opencode` sidecar at `.skilled/skills/system-cli-orchestration/cli-opencode/hard-rules.json` carries the OpenCode rules. `stdin-redirect-required` and `explicit-model-required` are blocking errors on both families. `no-bare-agent-general` (warn) and `command-flag-for-slash-prompt` (error) are OpenCode 1 only. `v2-slash-prompt-route` (warn) is OpenCode 2 only, where `run` does not expand a slash-command prompt and the dispatch has to use the server API route instead. `share-requires-confirmation` advises on both families.
  
 @@ -66,15 +66,15 @@ The `cli-deepseek-harness` sidecar at `.skilled/skills/cli-external-orchestratio
  
@@ -4858,8 +4802,8 @@ index b5e4bab89b9..48d22f11328 100644
  | `.dsh/plugins/repo-guards/adapters/dispatch-audit.mjs` | DeepSeek Harness | Calls the shared audit core on `tools/post-execute` with `runtime: 'dsh'`. |
 -| `.skilled/hooks/dispatch/lib/opencode-version.mjs` | Shared | Version resolver for the rule filter: parses a binary's `--version` output into `v1`, `v2`, or `unknown` under a bounded probe and caches by canonical path, size, and modification time. |
 +| `.skilled/hooks/cli-dispatch/lib/opencode-version.mjs` | Shared | Version resolver for the rule filter: parses a binary's `--version` output into `v1`, `v2`, or `unknown` under a bounded probe and caches by canonical path, size, and modification time. |
- | `.skilled/skills/cli-external-orchestration/cli-opencode/hard-rules.json` | Shared | The `cli-opencode` rule sidecar: rule id, check id, message, severity, and the `appliesTo` version list for each rule. |
- | `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json` | Shared | The `cli-deepseek-harness` rule sidecar: the thirteen blocking dsh dispatch rules the engine evaluates before a dsh run spawns. |
+ | `.skilled/skills/system-cli-orchestration/cli-opencode/hard-rules.json` | Shared | The `cli-opencode` rule sidecar: rule id, check id, message, severity, and the `appliesTo` version list for each rule. |
+ | `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json` | Shared | The `cli-deepseek-harness` rule sidecar: the thirteen blocking dsh dispatch rules the engine evaluates before a dsh run spawns. |
  
 @@ -82,9 +82,9 @@ The `cli-deepseek-harness` sidecar at `.skilled/skills/cli-external-orchestratio
  
@@ -4874,10 +4818,10 @@ index b5e4bab89b9..48d22f11328 100644
  
  ---
  
-diff --git a/.skilled/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md b/.skilled/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md
+diff --git a/.skilled/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md b/.skilled/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md
 index 4e97ab862ca..ea900b68bd9 100644
---- a/.skilled/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md
-+++ b/.skilled/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md
+--- a/.skilled/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md
++++ b/.skilled/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md
 @@ -52,7 +52,7 @@ Cursor CLI and the Cursor desktop editor consume the same `.cursor/hooks.json`.
  | `.skilled/skills/system-spec-kit/runtime/hooks/cursor/spec-gate-enforce.mjs` | Script | Enforces Gate-3 policy on confirmed `preToolUse` delivery. |
  | `.skilled/skills/system-spec-kit/runtime/hooks/cursor/spec-gate-classify.mjs` | Script | Registered classifier whose `beforeSubmitPrompt` delivery is unconfirmed under the CLI, so it does not run and opens nothing. State comes from `spec-gate-prebind.mjs` at session start instead: a valid `SYSTEM_SPEC_FOLDER` satisfies the gate, and `SYSTEM_SPEC_GATE_ENFORCE=1` opens it so the first denied write carries the question. With neither, a Cursor session is a no-op for Gate-3 delivery, because its unusable prompt event means an answer could never arrive. |
@@ -4887,14 +4831,14 @@ index 4e97ab862ca..ea900b68bd9 100644
  | `.skilled/hooks/env-secret-guard/command-hook/env-secret-guard.cjs` | Script | Refuses a dotenv read or write on every `preToolUse` call. |
  | `.skilled/skills/system-spec-kit/runtime/hooks/cursor/user-prompt-submit.ts` | Handler | Registered `beforeSubmitPrompt` proxy with unconfirmed delivery. Directive delivery is lifecycle-deduped via the shared compiled shim (full on first message + lifecycle boundaries, route-only on repeats; `SPECKIT_DIRECTIVE_LIFECYCLE_DEDUP=0` restores always-full). |
  | `.skilled/skills/system-spec-kit/runtime/hooks/cursor/precompact.ts` | Handler | Registered `preCompact` proxy with unconfirmed delivery. |
-diff --git a/.skilled/skills/cli-external-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md b/.skilled/skills/cli-external-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md
+diff --git a/.skilled/skills/system-cli-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md b/.skilled/skills/system-cli-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md
 index b15aa6c59f0..83aa91567c8 100644
---- a/.skilled/skills/cli-external-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md
-+++ b/.skilled/skills/cli-external-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md
+--- a/.skilled/skills/system-cli-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md
++++ b/.skilled/skills/system-cli-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md
 @@ -50,15 +50,15 @@ The LLM Gateway route answered a keyed run on 2026-11-06 with exit 0 and a `comp
- | `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json` | Shared | The thirteen blocking dsh dispatch rules the rule engine evaluates. |
- | `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/cli-reference.md` | Shared | The version pin, the headless option set, the launcher flags and the exit contract. |
- | `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/providers-and-models.md` | Shared | The closed two-route roster, the route patch shape and what stays unconfirmed. |
+ | `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json` | Shared | The thirteen blocking dsh dispatch rules the rule engine evaluates. |
+ | `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/cli-reference.md` | Shared | The version pin, the headless option set, the launcher flags and the exit contract. |
+ | `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/providers-and-models.md` | Shared | The closed two-route roster, the route patch shape and what stays unconfirmed. |
 -| `.skilled/hooks/dispatch/lib/dispatch-audit.mjs` | Shared | Classifies the dsh headless forms as `direct cli-deepseek-harness`. |
 -| `.skilled/hooks/dispatch/lib/dispatch-rule-checks.mjs` | Shared | Implements one check per dsh hard rule. |
 +| `.skilled/hooks/cli-dispatch/lib/dispatch-audit.mjs` | Shared | Classifies the dsh headless forms as `direct cli-deepseek-harness`. |
@@ -4911,10 +4855,10 @@ index b15aa6c59f0..83aa91567c8 100644
  
  ---
  
-diff --git a/.skilled/skills/cli-external-orchestration/feature-catalog/feature-catalog.md b/.skilled/skills/cli-external-orchestration/feature-catalog/feature-catalog.md
+diff --git a/.skilled/skills/system-cli-orchestration/feature-catalog/feature-catalog.md b/.skilled/skills/system-cli-orchestration/feature-catalog/feature-catalog.md
 index 48310cce3a1..0c0e69a4630 100644
---- a/.skilled/skills/cli-external-orchestration/feature-catalog/feature-catalog.md
-+++ b/.skilled/skills/cli-external-orchestration/feature-catalog/feature-catalog.md
+--- a/.skilled/skills/system-cli-orchestration/feature-catalog/feature-catalog.md
++++ b/.skilled/skills/system-cli-orchestration/feature-catalog/feature-catalog.md
 @@ -91,7 +91,7 @@ One runtime-neutral inspector classifies a Bash command as `direct`, `ambiguous`
  
  #### Current Reality
@@ -4924,14 +4868,14 @@ index 48310cce3a1..0c0e69a4630 100644
  
  #### Source Files
  
-diff --git a/.skilled/skills/cli-external-orchestration/feature-catalog/mistral-vibe-dispatch-mode/mistral-vibe-dispatch-mode.md b/.skilled/skills/cli-external-orchestration/feature-catalog/mistral-vibe-dispatch-mode/mistral-vibe-dispatch-mode.md
+diff --git a/.skilled/skills/system-cli-orchestration/feature-catalog/mistral-vibe-dispatch-mode/mistral-vibe-dispatch-mode.md b/.skilled/skills/system-cli-orchestration/feature-catalog/mistral-vibe-dispatch-mode/mistral-vibe-dispatch-mode.md
 index ba820d1c85a..ac8c7e5d61b 100644
---- a/.skilled/skills/cli-external-orchestration/feature-catalog/mistral-vibe-dispatch-mode/mistral-vibe-dispatch-mode.md
-+++ b/.skilled/skills/cli-external-orchestration/feature-catalog/mistral-vibe-dispatch-mode/mistral-vibe-dispatch-mode.md
+--- a/.skilled/skills/system-cli-orchestration/feature-catalog/mistral-vibe-dispatch-mode/mistral-vibe-dispatch-mode.md
++++ b/.skilled/skills/system-cli-orchestration/feature-catalog/mistral-vibe-dispatch-mode/mistral-vibe-dispatch-mode.md
 @@ -56,15 +56,15 @@ ACP (`vibe-acp`) is a stdio JSON-RPC agent that writes no `export.json` and has
- | `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/references/providers-and-models.md` | Shared | The `mistral` provider row, the two roster aliases, the `allowed_models` close, the catalog result, the default route and the billing question. |
- | `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/references/runtime-folder-and-sync.md` | Shared | The `.vibe/` folder, the trust gate, the three generators and `VIBE_HOME` isolation. |
- | `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/references/guards-and-hooks.md` | Shared | The seven hook types, the plugin port table and the captured wire format. |
+ | `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/references/providers-and-models.md` | Shared | The `mistral` provider row, the two roster aliases, the `allowed_models` close, the catalog result, the default route and the billing question. |
+ | `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/references/runtime-folder-and-sync.md` | Shared | The `.vibe/` folder, the trust gate, the three generators and `VIBE_HOME` isolation. |
+ | `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/references/guards-and-hooks.md` | Shared | The seven hook types, the plugin port table and the captured wire format. |
 -| `.skilled/hooks/dispatch/lib/dispatch-audit.mjs` | Shared | Classifies the Vibe print forms as `direct cli-mistral-vibe`. |
 -| `.skilled/hooks/dispatch/lib/dispatch-rule-checks.mjs` | Shared | Implements one check per Vibe hard rule. |
 +| `.skilled/hooks/cli-dispatch/lib/dispatch-audit.mjs` | Shared | Classifies the Vibe print forms as `direct cli-mistral-vibe`. |
@@ -4948,10 +4892,10 @@ index ba820d1c85a..ac8c7e5d61b 100644
  | `.skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/cli-mistral-vibe.vitest.ts` | Vitest | The fan-out adapter's command build, `VIBE_HOME` handling and `export.json` scoring against a shimmed binary. |
  
  ---
-diff --git a/.skilled/skills/cli-external-orchestration/feature-catalog/opencode-dual-version-dispatch/opencode-dual-version-dispatch.md b/.skilled/skills/cli-external-orchestration/feature-catalog/opencode-dual-version-dispatch/opencode-dual-version-dispatch.md
+diff --git a/.skilled/skills/system-cli-orchestration/feature-catalog/opencode-dual-version-dispatch/opencode-dual-version-dispatch.md b/.skilled/skills/system-cli-orchestration/feature-catalog/opencode-dual-version-dispatch/opencode-dual-version-dispatch.md
 index b953567c3ad..5c32c5f439c 100644
---- a/.skilled/skills/cli-external-orchestration/feature-catalog/opencode-dual-version-dispatch/opencode-dual-version-dispatch.md
-+++ b/.skilled/skills/cli-external-orchestration/feature-catalog/opencode-dual-version-dispatch/opencode-dual-version-dispatch.md
+--- a/.skilled/skills/system-cli-orchestration/feature-catalog/opencode-dual-version-dispatch/opencode-dual-version-dispatch.md
++++ b/.skilled/skills/system-cli-orchestration/feature-catalog/opencode-dual-version-dispatch/opencode-dual-version-dispatch.md
 @@ -39,7 +39,7 @@ The native lineage adapter is version-aware in the same way. It resolves the sam
  
  The family is never inferred from the executable name, and the resolver does not fall back from one candidate to the other once a binary has been chosen. A probe failure is therefore a refusal, not a silent switch to the other generation, and the refusal message names both `opencode2` and `opencode` so the operator can see which candidates were considered.
@@ -4961,10 +4905,10 @@ index b953567c3ad..5c32c5f439c 100644
  
  ---
  
-diff --git a/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-audit-trail.md b/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-audit-trail.md
+diff --git a/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-audit-trail.md b/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-audit-trail.md
 index b2140c351d6..cfd783e6864 100644
---- a/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-audit-trail.md
-+++ b/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-audit-trail.md
+--- a/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-audit-trail.md
++++ b/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-audit-trail.md
 @@ -23,8 +23,8 @@ version: 1.4.3.0
  `cli-dispatch-audit` is a purely observational, fail-open telemetry surface that records completed `opencode run` / `claude -p` CLI dispatches to a redacted, size-rotated JSONL log. It ships as two thin transport adapters over one runtime-neutral core:
  
@@ -4982,7 +4926,7 @@ index b2140c351d6..cfd783e6864 100644
  
 -- Preconditions: `.opencode/plugins/cli-dispatch-audit.js`, `.skilled/hooks/dispatch/claude/dispatch-audit-posttooluse.mjs`, and `.skilled/hooks/dispatch/lib/dispatch-audit.mjs` all exist (confirmed via Read, see Section 5). `.claude/settings.json` wires a `PostToolUse` hook with `matcher: "Bash"` to the Claude adapter. Node is on `PATH`; `npx vitest` is resolvable for the core's `.test.mjs` suite.
 +- Preconditions: `.opencode/plugins/cli-dispatch-audit.js`, `.skilled/hooks/cli-dispatch/claude/dispatch-audit-posttooluse.mjs`, and `.skilled/hooks/cli-dispatch/lib/dispatch-audit.mjs` all exist (confirmed via Read, see Section 5). `.claude/settings.json` wires a `PostToolUse` hook with `matcher: "Bash"` to the Claude adapter. Node is on `PATH`; `npx vitest` is resolvable for the core's `.test.mjs` suite.
- - Real user-facing trigger: an agent (Claude Code or OpenCode) runs a Bash tool call whose command matches an `opencode run` or `claude -p` / `claude --print` dispatch shape -- the same shape the `cli-external-orchestration` hub's `cli-opencode` / `cli-claude-code` modes compose.
+ - Real user-facing trigger: an agent (Claude Code or OpenCode) runs a Bash tool call whose command matches an `opencode run` or `claude -p` / `claude --print` dispatch shape -- the same shape the `system-cli-orchestration` hub's `cli-opencode` / `cli-claude-code` modes compose.
  - Expected signals: the isolated core unit-test run reports `Test Files 1 passed (1)` and `Tests 38 passed (38)`; a live OpenCode plugin `tool.execute.after` invocation against a scratch project directory writes exactly one redacted JSONL line with `schema_version:1`, the matched `skill`, parsed `model`/`target`, and any secret-shaped span replaced with `[REDACTED]`; a live Claude hook stdin invocation against a separate scratch project directory writes an equivalent redacted line; the kill-switch env var (`CLI_DISPATCH_AUDIT_DISABLED=1`) suppresses the write entirely (no log file created); a non-dispatch command (`git status`) is fast-exited with no log file created.
  - Desired user-visible outcome: a concise pass/fail verdict citing the exact captured command output, with no fabricated JSON.
 @@ -47,7 +47,7 @@ This scenario validates: the shared core's unit-test suite (real, isolated vites
@@ -5054,10 +4998,10 @@ index b2140c351d6..cfd783e6864 100644
  - Hook wiring: `.claude/settings.json` (`PostToolUse` matcher `"Bash"`)
  - Plugin registry note: `.opencode/plugins/README.md` (confirms the plugin's documented behavior matches source)
  - Log path (gitignored, size-rotated at 512 KiB to a `.1` backup): `.skilled/logs/cli-dispatch-audit.log`
-diff --git a/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization-conversation.md b/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization-conversation.md
+diff --git a/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization-conversation.md b/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization-conversation.md
 index 7b544c431bb..cd8dae3ac1d 100644
---- a/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization-conversation.md
-+++ b/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization-conversation.md
+--- a/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization-conversation.md
++++ b/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization-conversation.md
 @@ -51,7 +51,7 @@ Operators run the exact conversation and runner command for `CE-P05` and confirm
  {
    "runtimes": ["pi"],
@@ -5078,10 +5022,10 @@ index 7b544c431bb..cd8dae3ac1d 100644
  
  ---
  
-diff --git a/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md b/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md
+diff --git a/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md b/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md
 index 7572991603d..946a98e1d67 100644
---- a/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md
-+++ b/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md
+--- a/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md
++++ b/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md
 @@ -23,8 +23,8 @@ version: 1.4.1.0
  
  The dispatch preflight authorization surface decides, before a Bash tool call runs, whether a command is an external-CLI dispatch and — under Pi — whether that dispatch is authorized. It is built on one shared, runtime-neutral inspector consumed by every dispatch hook:
@@ -5170,10 +5114,10 @@ index 7572991603d..946a98e1d67 100644
  
 -Run the shared inspector suite (`npx vitest run --config .skilled/hooks/vitest.config.ts .skilled/hooks/dispatch/lib/dispatch-audit.test.mjs`) and the Pi preflight suite (`npx vitest run --config .skilled/hooks/vitest.config.ts .skilled/hooks/dispatch/pi/dispatch-preflight-lint.test.ts`). All cases are expected to pass. A live in-process run against the real modules classified the quote-safe executor `"devin" -p "task"` as `direct cli-devin` (audit-visible), resolved the env-wrapped quoted `pi` to `direct cli-pi`, and matched the unquoted `devin -p task` classification exactly — while a single quoted prose token and a quoted `echo` argument both correctly stayed `none`. The Pi authorization gate denied the quote-safe dispatch when the user named no executor and allowed it when the user named `cli-devin`. A `cli-pi` dispatch is allowed when the operator named `cli-pi` and denied when they did not. Every JSON line above was written by a real process invocation and read back; no fabricated output was used.
 +Run the shared inspector suite (`npx vitest run --config .skilled/hooks/vitest.config.ts .skilled/hooks/cli-dispatch/lib/dispatch-audit.test.mjs`) and the Pi preflight suite (`npx vitest run --config .skilled/hooks/vitest.config.ts .skilled/hooks/cli-dispatch/pi/dispatch-preflight-lint.test.ts`). All cases are expected to pass. A live in-process run against the real modules classified the quote-safe executor `"devin" -p "task"` as `direct cli-devin` (audit-visible), resolved the env-wrapped quoted `pi` to `direct cli-pi`, and matched the unquoted `devin -p task` classification exactly — while a single quoted prose token and a quoted `echo` argument both correctly stayed `none`. The Pi authorization gate denied the quote-safe dispatch when the user named no executor and allowed it when the user named `cli-devin`. A `cli-pi` dispatch is allowed when the operator named `cli-pi` and denied when they did not. Every JSON line above was written by a real process invocation and read back; no fabricated output was used.
-diff --git a/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md b/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md
+diff --git a/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md b/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md
 index c40659f50c3..308113203dd 100644
---- a/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md
-+++ b/.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md
+--- a/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md
++++ b/.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md
 @@ -20,7 +20,7 @@ version: 1.4.0.15
  
  ## 1. OVERVIEW
@@ -6097,7 +6041,7 @@ index 9b15312fbfb..558c9c780ec 100644
 +      "auto_fixable_count": 0,
 +      "blocking_errors": [],
 +      "document_type": "readme",
-+      "file": ".skilled/skills/cli-external-orchestration/cli-mistral-vibe/README.md",
++      "file": ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/README.md",
 +      "return_code": 0,
 +      "total_issues": 0,
 +      "valid": true,
@@ -6184,9 +6128,6 @@ index 39baf6b497b..00f52e8b872 100644
      ".",
      ".claude",
 @@ -47,17 +47,30 @@
-     ".skilled/hooks/classifier-injection-screen/opencode",
-     ".skilled/hooks/classifier-injection-screen/pi",
-     ".skilled/hooks/classifier-injection-screen/tests",
 -    ".skilled/hooks/codex-watchdog",
 -    ".skilled/hooks/codex-watchdog/opencode",
 -    ".skilled/hooks/completion",
@@ -6845,7 +6786,6 @@ index 9e455b54761..6d56d353eaa 100644
  | `SYSTEM_HOOK_INSTALL_DISABLED` | unset (enabled) | truthy disable flag | Disables Codex hook installation and check mode. No aliases. | `.skilled/bin/install-codex-hooks.mjs`, `hooks/pi/session-start-advisories.ts` |
 -| `SYSTEM_GIT_COMMIT_HOOKS_DISABLED` | unset (enabled) | truthy disable flag | Emergency-off switch for the pre-commit chain. No aliases. Unset keeps every pre-commit gate active. The mass-deletion gate belongs to pre-push and has its own switch. | `.skilled/scripts/git-hooks/pre-commit`, `.skilled/hooks/git/pre-commit` |
 +| `SYSTEM_GIT_COMMIT_HOOKS_DISABLED` | unset (enabled) | truthy disable flag | Emergency-off switch for the pre-commit chain. No aliases. Unset keeps every pre-commit gate active. The mass-deletion gate belongs to pre-push and has its own switch. | `.skilled/scripts/git-hooks/pre-commit` |
- | `SYSTEM_INJECTION_SCREEN_DISABLED` | unset (enabled when a Jev credential is stored) | truthy disable flag | Disables the injection-screen advisory on the runtimes that wire it (Claude Code, Devin, OpenCode, Pi). The Jev feature switches also turn it off: `JEV_FEATURE_INJECTION_SCREEN=0` and `JEV_FEATURES=0`. | `.skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs` |
  | `SYSTEM_LIVE_SYNC_DISABLED` | unset (enabled) | truthy disable flag | Master switch for the whole live-sync loop: post-commit autosync publish, SessionStart primary reconcile, IDE follower auto-start, and self-heal hook auto-install. No aliases. | `.skilled/scripts/git-hooks/post-commit`, `.skilled/bin/check-git-hooks.sh`, `.skilled/bin/git-primary-reconcile.sh`, `.skilled/bin/git-live-follow.sh` |
  | `SYSTEM_PRIMARY_RECONCILE_DISABLED` | unset (enabled) | truthy disable flag | Disables SessionStart reconciliation of the clean primary live checkout only. Publish, follower, and self-heal legs keep running. No aliases. | `.skilled/bin/git-primary-reconcile.sh` |
 diff --git a/.skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json b/.skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json
@@ -6869,9 +6809,6 @@ index 1b0c92d7c96..bf8d97d10b6 100644
      ".skilled/changelog/skilled/README.md",
      ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
 @@ -102,17 +102,30 @@
-     ".skilled/hooks/classifier-injection-screen/opencode/README.md",
-     ".skilled/hooks/classifier-injection-screen/pi/README.md",
-     ".skilled/hooks/classifier-injection-screen/tests/README.md",
 -    ".skilled/hooks/codex-watchdog/README.md",
 -    ".skilled/hooks/codex-watchdog/opencode/README.md",
 -    ".skilled/hooks/completion/README.md",
@@ -7905,9 +7842,6 @@ index ecbe540a433..87592c70d1f 100644
      "case": "lower",
      "maxPhraseLength": 120,
 @@ -82,17 +82,30 @@
-     ".skilled/hooks/classifier-injection-screen/opencode/README.md",
-     ".skilled/hooks/classifier-injection-screen/pi/README.md",
-     ".skilled/hooks/classifier-injection-screen/tests/README.md",
 -    ".skilled/hooks/codex-watchdog/README.md",
 -    ".skilled/hooks/codex-watchdog/opencode/README.md",
 -    ".skilled/hooks/completion/README.md",
@@ -18631,17 +18565,14 @@ index ecbe540a433..87592c70d1f 100644
 -      13258
 +      13283
      ],
-     "2026 09 20 cli jev playbook re run": [
 -      287
 +      285
      ],
-     "2026 09 20 cli jev validation": [
 -      260,
 -      286
 +      258,
 +      284
      ],
-     "2026 09 26 cli jev validation": [
 -      261
 +      259
      ],
@@ -18649,7 +18580,6 @@ index ecbe540a433..87592c70d1f 100644
 -      1565
 +      1563
      ],
-     "2026 10 03 injection screen run": [
 -      262
 +      260
      ],
@@ -20347,7 +20277,6 @@ index ecbe540a433..87592c70d1f 100644
 -      11694
 +      11719
      ],
-     "advisor ambiguity cluster jev": [
 -      3855
 +      3853
      ],
@@ -21125,23 +21054,18 @@ index ecbe540a433..87592c70d1f 100644
 -      17680
 +      17705
      ],
-     "advisor jev tie break arm": [
 -      3855
 +      3853
      ],
-     "advisor jev tie break goal": [
 -      3852
 +      3850
      ],
-     "advisor jev tie break plan": [
 -      3854
 +      3852
      ],
-     "advisor jev tie break summary": [
 -      3853
 +      3851
      ],
-     "advisor jev tie break tasks": [
 -      3856
 +      3854
      ],
@@ -23894,19 +23818,19 @@ index ecbe540a433..87592c70d1f 100644
 -      9760
 +      9785
      ],
-     "align cli external orchestration": [
+     "align system cli orchestration": [
 -      9763
 +      9788
      ],
-     "align cli external orchestration implementation summary": [
+     "align system cli orchestration implementation summary": [
 -      9761
 +      9786
      ],
-     "align cli external orchestration plan": [
+     "align system cli orchestration plan": [
 -      9762
 +      9787
      ],
-     "align cli external orchestration tasks": [
+     "align system cli orchestration tasks": [
 -      9764
 +      9789
      ],
@@ -36463,7 +36387,6 @@ index ecbe540a433..87592c70d1f 100644
 -      4013
 +      4011
      ],
-     "citation drift scan jev arm": [
 -      1789
 +      1787
      ],
@@ -36907,7 +36830,6 @@ index ecbe540a433..87592c70d1f 100644
 -      3887
 +      3885
      ],
-     "classifier injection screen": [
 -      4284
 +      4282
      ],
@@ -37391,7 +37313,6 @@ index ecbe540a433..87592c70d1f 100644
 -      15132
 +      15157
      ],
-     "claude injection screen": [
        65
      ],
      "claude live follow": [
@@ -39919,321 +39840,321 @@ index ecbe540a433..87592c70d1f 100644
 -      321
 +      319
      ],
-     "cli external orchestration": [
+     "system cli orchestration": [
 -      3650,
 -      9039
 +      3648,
 +      9064
      ],
-     "cli external orchestration 1 0 0 0": [
+     "system cli orchestration 1 0 0 0": [
 -      321
 +      319
      ],
-     "cli external orchestration 1 1 0 0": [
+     "system cli orchestration 1 1 0 0": [
 -      322
 +      320
      ],
-     "cli external orchestration 1 2 0 0": [
+     "system cli orchestration 1 2 0 0": [
 -      323
 +      321
      ],
-     "cli external orchestration 1 3 0 0": [
+     "system cli orchestration 1 3 0 0": [
 -      324
 +      322
      ],
-     "cli external orchestration 1 4 0 0": [
+     "system cli orchestration 1 4 0 0": [
 -      325
 +      323
      ],
-     "cli external orchestration 1 4 1 0": [
+     "system cli orchestration 1 4 1 0": [
 -      326
 +      324
      ],
-     "cli external orchestration 1 4 2 0": [
+     "system cli orchestration 1 4 2 0": [
 -      327
 +      325
      ],
-     "cli external orchestration 1 4 3 0": [
+     "system cli orchestration 1 4 3 0": [
 -      328
 +      326
      ],
-     "cli external orchestration 1 4 4 0": [
+     "system cli orchestration 1 4 4 0": [
 -      329
 +      327
      ],
-     "cli external orchestration 1 4 5 0": [
+     "system cli orchestration 1 4 5 0": [
 -      330
 +      328
      ],
-     "cli external orchestration 1 5 0 0": [
+     "system cli orchestration 1 5 0 0": [
 -      331
 +      329
      ],
-     "cli external orchestration 1 6 0 0": [
+     "system cli orchestration 1 6 0 0": [
 -      332
 +      330
      ],
-     "cli external orchestration 1 7 0 0": [
+     "system cli orchestration 1 7 0 0": [
 -      333
 +      331
      ],
-     "cli external orchestration 1 7 1 0": [
+     "system cli orchestration 1 7 1 0": [
 -      334
 +      332
      ],
-     "cli external orchestration 1 7 10 0": [
+     "system cli orchestration 1 7 10 0": [
 -      335
 +      333
      ],
-     "cli external orchestration 1 7 11 0": [
+     "system cli orchestration 1 7 11 0": [
 -      336
 +      334
      ],
-     "cli external orchestration 1 7 12 0": [
+     "system cli orchestration 1 7 12 0": [
 -      337
 +      335
      ],
-     "cli external orchestration 1 7 13 0": [
+     "system cli orchestration 1 7 13 0": [
 -      338
 +      336
      ],
-     "cli external orchestration 1 7 14 0": [
+     "system cli orchestration 1 7 14 0": [
 -      339
 +      337
      ],
-     "cli external orchestration 1 7 2 0": [
+     "system cli orchestration 1 7 2 0": [
 -      340
 +      338
      ],
-     "cli external orchestration 1 7 3 0": [
+     "system cli orchestration 1 7 3 0": [
 -      341
 +      339
      ],
-     "cli external orchestration 1 7 4 0": [
+     "system cli orchestration 1 7 4 0": [
 -      342
 +      340
      ],
-     "cli external orchestration 1 7 5 0": [
+     "system cli orchestration 1 7 5 0": [
 -      343
 +      341
      ],
-     "cli external orchestration 1 7 6 0": [
+     "system cli orchestration 1 7 6 0": [
 -      344
 +      342
      ],
-     "cli external orchestration 1 7 7 0": [
+     "system cli orchestration 1 7 7 0": [
 -      345
 +      343
      ],
-     "cli external orchestration 1 7 8 0": [
+     "system cli orchestration 1 7 8 0": [
 -      346
 +      344
      ],
-     "cli external orchestration 1 7 9 0": [
+     "system cli orchestration 1 7 9 0": [
 -      347
 +      345
      ],
-     "cli external orchestration 1 8 0 0": [
+     "system cli orchestration 1 8 0 0": [
 -      348
 +      346
      ],
-     "cli external orchestration 2 0 0 0": [
+     "system cli orchestration 2 0 0 0": [
 -      349
 +      347
      ],
-     "cli external orchestration 2 1 0 0": [
+     "system cli orchestration 2 1 0 0": [
 -      350
 +      348
      ],
-     "cli external orchestration benchmark": [
+     "system cli orchestration benchmark": [
 -      320
 +      318
      ],
-     "cli external orchestration changelog retrofit": [
+     "system cli orchestration changelog retrofit": [
 -      9464
 +      9489
      ],
-     "cli external orchestration changelog rewrite": [
+     "system cli orchestration changelog rewrite": [
 -      9464
 +      9489
      ],
-     "cli external orchestration changelog rewrite plan": [
+     "system cli orchestration changelog rewrite plan": [
 -      9463
 +      9488
      ],
-     "cli external orchestration changelog rewrite status": [
+     "system cli orchestration changelog rewrite status": [
 -      9462
 +      9487
      ],
-     "cli external orchestration changelog rewrite tasks": [
+     "system cli orchestration changelog rewrite tasks": [
 -      9465
 +      9490
      ],
-     "cli external orchestration compiled routing": [
+     "system cli orchestration compiled routing": [
 -      632,
 -      635
 +      630,
 +      633
      ],
-     "cli external orchestration conversation plan": [
+     "system cli orchestration conversation plan": [
 -      8958
 +      8983
      ],
-     "cli external orchestration conversation scenarios": [
+     "system cli orchestration conversation scenarios": [
 -      8959
 +      8984
      ],
-     "cli external orchestration conversation tasks": [
+     "system cli orchestration conversation tasks": [
 -      8960
 +      8985
      ],
-     "cli external orchestration eighth mode": [
+     "system cli orchestration eighth mode": [
 -      3817
 +      3815
      ],
-     "cli external orchestration feature catalog": [
+     "system cli orchestration feature catalog": [
 -      635
 +      633
      ],
-     "cli external orchestration hub capabilities": [
+     "system cli orchestration hub capabilities": [
 -      635
 +      633
      ],
-     "cli external orchestration hub router scoring": [
+     "system cli orchestration hub router scoring": [
 -      631
 +      629
      ],
-     "cli external orchestration implementation summary": [
+     "system cli orchestration implementation summary": [
 -      8957
 +      8982
      ],
-     "cli external orchestration skill benchmark artifacts": [
+     "system cli orchestration skill benchmark artifacts": [
 -      320
 +      318
      ],
-     "cli external orchestration smart routing": [
+     "system cli orchestration smart routing": [
 -      319,
 -      631
 +      317,
 +      629
      ],
-     "cli external orchestration v1 0 0 0": [
+     "system cli orchestration v1 0 0 0": [
 -      321
 +      319
      ],
-     "cli external orchestration v1 1 0 0": [
+     "system cli orchestration v1 1 0 0": [
 -      322
 +      320
      ],
-     "cli external orchestration v1 2 0 0": [
+     "system cli orchestration v1 2 0 0": [
 -      323
 +      321
      ],
-     "cli external orchestration v1 3 0 0": [
+     "system cli orchestration v1 3 0 0": [
 -      324
 +      322
      ],
-     "cli external orchestration v1 4 0 0": [
+     "system cli orchestration v1 4 0 0": [
 -      325
 +      323
      ],
-     "cli external orchestration v1 4 1 0": [
+     "system cli orchestration v1 4 1 0": [
 -      326
 +      324
      ],
-     "cli external orchestration v1 4 2 0": [
+     "system cli orchestration v1 4 2 0": [
 -      327
 +      325
      ],
-     "cli external orchestration v1 4 3 0": [
+     "system cli orchestration v1 4 3 0": [
 -      328
 +      326
      ],
-     "cli external orchestration v1 4 4 0": [
+     "system cli orchestration v1 4 4 0": [
 -      329
 +      327
      ],
-     "cli external orchestration v1 4 5 0": [
+     "system cli orchestration v1 4 5 0": [
 -      330
 +      328
      ],
-     "cli external orchestration v1 5 0 0": [
+     "system cli orchestration v1 5 0 0": [
 -      331
 +      329
      ],
-     "cli external orchestration v1 6 0 0": [
+     "system cli orchestration v1 6 0 0": [
 -      332
 +      330
      ],
-     "cli external orchestration v1 7 0 0": [
+     "system cli orchestration v1 7 0 0": [
 -      333
 +      331
      ],
-     "cli external orchestration v1 7 1 0": [
+     "system cli orchestration v1 7 1 0": [
 -      334
 +      332
      ],
-     "cli external orchestration v1 7 10 0": [
+     "system cli orchestration v1 7 10 0": [
 -      335
 +      333
      ],
-     "cli external orchestration v1 7 11 0": [
+     "system cli orchestration v1 7 11 0": [
 -      336
 +      334
      ],
-     "cli external orchestration v1 7 12 0": [
+     "system cli orchestration v1 7 12 0": [
 -      337
 +      335
      ],
-     "cli external orchestration v1 7 13 0": [
+     "system cli orchestration v1 7 13 0": [
 -      338
 +      336
      ],
-     "cli external orchestration v1 7 14 0": [
+     "system cli orchestration v1 7 14 0": [
 -      339
 +      337
      ],
-     "cli external orchestration v1 7 2 0": [
+     "system cli orchestration v1 7 2 0": [
 -      340
 +      338
      ],
-     "cli external orchestration v1 7 3 0": [
+     "system cli orchestration v1 7 3 0": [
 -      341
 +      339
      ],
-     "cli external orchestration v1 7 4 0": [
+     "system cli orchestration v1 7 4 0": [
 -      342
 +      340
      ],
-     "cli external orchestration v1 7 5 0": [
+     "system cli orchestration v1 7 5 0": [
 -      343
 +      341
      ],
-     "cli external orchestration v1 7 6 0": [
+     "system cli orchestration v1 7 6 0": [
 -      344
 +      342
      ],
-     "cli external orchestration v1 7 7 0": [
+     "system cli orchestration v1 7 7 0": [
 -      345
 +      343
      ],
-     "cli external orchestration v1 7 8 0": [
+     "system cli orchestration v1 7 8 0": [
 -      346
 +      344
      ],
-     "cli external orchestration v1 7 9 0": [
+     "system cli orchestration v1 7 9 0": [
 -      347
 +      345
      ],
-     "cli external orchestration v1 8 0 0": [
+     "system cli orchestration v1 8 0 0": [
 -      348
 +      346
      ],
-     "cli external orchestration v2 0 0 0": [
+     "system cli orchestration v2 0 0 0": [
 -      349
 +      347
      ],
-     "cli external orchestration v2 1 0 0": [
+     "system cli orchestration v2 1 0 0": [
 -      350
 +      348
      ],
@@ -40509,117 +40430,89 @@ index ecbe540a433..87592c70d1f 100644
 -      18195
 +      18220
      ],
-     "cli jev": [
 -      8994
 +      9019
      ],
-     "cli jev 0 1 0 0": [
 -      264,
 -      289
 +      262,
 +      287
      ],
-     "cli jev 0 1 1 0": [
 -      290
 +      288
      ],
-     "cli jev 0 1 10 0": [
 -      291
 +      289
      ],
-     "cli jev 0 1 11 0": [
 -      292
 +      290
      ],
-     "cli jev 0 1 2 0": [
 -      293
 +      291
      ],
-     "cli jev 0 1 3 0": [
 -      294
 +      292
      ],
-     "cli jev 0 1 4 0": [
 -      295
 +      293
      ],
-     "cli jev 0 1 5 0": [
 -      296
 +      294
      ],
-     "cli jev 0 1 6 0": [
 -      297
 +      295
      ],
-     "cli jev 0 1 7 0": [
 -      298
 +      296
      ],
-     "cli jev 0 1 8 0": [
 -      299
 +      297
      ],
-     "cli jev 0 1 9 0": [
 -      300
 +      298
      ],
-     "cli jev 0 2 0 0": [
 -      265
 +      263
      ],
-     "cli jev authenticated verification": [
 -      285
 +      283
      ],
-     "cli jev benchmark": [
 -      284
 +      282
      ],
-     "cli jev benchmark index": [
 -      288
 +      286
      ],
-     "cli jev benchmark reports": [
 -      288
 +      286
      ],
-     "cli jev canary replay baseline": [
 -      3892
 +      3890
      ],
-     "cli jev capabilities": [
 -      302
 +      300
      ],
-     "cli jev changelog entry": [
 -      17970
 +      17995
      ],
-     "cli jev changelog evidence": [
 -      17968
 +      17993
      ],
-     "cli jev changelog retrofit": [
 -      9469
 +      9494
      ],
-     "cli jev changelog rewrite": [
 -      9469
 +      9494
      ],
-     "cli jev changelog rewrite plan": [
 -      9468
 +      9493
      ],
-     "cli jev changelog rewrite status": [
 -      9467
 +      9492
      ],
-     "cli jev changelog rewrite tasks": [
 -      9470
 +      9495
      ],
-     "cli jev closeout": [
 -      3814,
 -      3838,
 -      3841
@@ -40627,35 +40520,28 @@ index ecbe540a433..87592c70d1f 100644
 +      3836,
 +      3839
      ],
-     "cli jev creation": [
 -      3817
 +      3815
      ],
-     "cli jev decoupling": [
 -      3828,
 -      3831
 +      3826,
 +      3829
      ],
-     "cli jev disposition table": [
 -      3893
 +      3891
      ],
-     "cli jev feature catalog": [
 -      302,
 -      3808
 +      300,
 +      3806
      ],
-     "cli jev git mv plan": [
 -      3891
 +      3889
      ],
-     "cli jev git mv whole hub": [
 -      3892
 +      3890
      ],
-     "cli jev hub": [
 -      3823,
 -      3824,
 -      3843
@@ -40663,87 +40549,66 @@ index ecbe540a433..87592c70d1f 100644
 +      3822,
 +      3841
      ],
-     "cli jev hub identity": [
 -      264
 +      262
      ],
-     "cli jev hub migration": [
 -      3845
 +      3843
      ],
-     "cli jev hub move": [
 -      3892
 +      3890
      ],
-     "cli jev hub move goal": [
 -      3889
 +      3887
      ],
-     "cli jev hub move plan": [
 -      3891
 +      3889
      ],
-     "cli jev hub move status": [
 -      3890
 +      3888
      ],
-     "cli jev hub move summary": [
 -      3890
 +      3888
      ],
-     "cli jev hub move tasks": [
 -      3893
 +      3891
      ],
-     "cli jev hub routing baseline": [
 -      260
 +      258
      ],
-     "cli jev hub routing phrasings": [
 -      261
 +      259
      ],
-     "cli jev implementation summary": [
 -      8992
 +      9017
      ],
-     "cli jev into cli classifier": [
 -      3892
 +      3890
      ],
-     "cli jev into cli classifier criteria": [
 -      3889
 +      3887
      ],
-     "cli jev joins the compiled serving closure": [
 -      265
 +      263
      ],
-     "cli jev manual testing playbook benchmark": [
 -      284
 +      282
      ],
-     "cli jev mode of cli classifier": [
 -      267
 +      265
      ],
-     "cli jev move kill criterion": [
 -      3889
 +      3887
      ],
-     "cli jev move results": [
 -      3890
 +      3888
      ],
-     "cli jev overview fix": [
 -      4308
 +      4306
      ],
-     "cli jev parent hub": [
 -      3845
 +      3843
      ],
-     "cli jev pipefail": [
 -      18011,
 -      18012,
 -      18013,
@@ -40755,21 +40620,17 @@ index ecbe540a433..87592c70d1f 100644
 +      18039,
 +      18040
      ],
-     "cli jev plan": [
 -      8993
 +      9018
      ],
-     "cli jev playbook": [
 -      306,
 -      3808
 +      304,
 +      3806
      ],
-     "cli jev playbook remediation": [
 -      3844
 +      3842
      ],
-     "cli jev playbook run": [
 -      260,
 -      261,
 -      286
@@ -40777,35 +40638,27 @@ index ecbe540a433..87592c70d1f 100644
 +      259,
 +      284
      ],
-     "cli jev post migration re verification": [
 -      287
 +      285
      ],
-     "cli jev replay baseline goal": [
 -      3889
 +      3887
      ],
-     "cli jev replay baseline tasks": [
 -      3893
 +      3891
      ],
-     "cli jev replay results": [
 -      3890
 +      3888
      ],
-     "cli jev route replay plan": [
 -      3891
 +      3889
      ],
-     "cli jev router": [
 -      282
 +      280
      ],
-     "cli jev routing": [
 -      282
 +      280
      ],
-     "cli jev run keyword": [
 -      17994,
 -      17995,
 -      17996,
@@ -40819,95 +40672,73 @@ index ecbe540a433..87592c70d1f 100644
 +      18023,
 +      18024
      ],
-     "cli jev skill packet": [
 -      3796
 +      3794
      ],
-     "cli jev skill packet acceptance criteria": [
 -      3792
 +      3790
      ],
-     "cli jev skill packet implementation summary": [
 -      3794
 +      3792
      ],
-     "cli jev skill packet tasks": [
 -      3797
 +      3795
      ],
-     "cli jev tasks": [
 -      8995
 +      9020
      ],
-     "cli jev track": [
 -      3818,
 -      3821
 +      3816,
 +      3819
      ],
-     "cli jev v0 1 0 0": [
 -      264,
 -      289
 +      262,
 +      287
      ],
-     "cli jev v0 1 1 0": [
 -      290
 +      288
      ],
-     "cli jev v0 1 10 0": [
 -      291
 +      289
      ],
-     "cli jev v0 1 11 0": [
 -      292
 +      290
      ],
-     "cli jev v0 1 2 0": [
 -      293
 +      291
      ],
-     "cli jev v0 1 3 0": [
 -      294
 +      292
      ],
-     "cli jev v0 1 4 0": [
 -      295
 +      293
      ],
-     "cli jev v0 1 5 0": [
 -      296
 +      294
      ],
-     "cli jev v0 1 6 0": [
 -      297
 +      295
      ],
-     "cli jev v0 1 7 0": [
 -      298
 +      296
      ],
-     "cli jev v0 1 8 0": [
 -      299
 +      297
      ],
-     "cli jev v0 1 9 0": [
 -      300
 +      298
      ],
-     "cli jev v0 2 0 0": [
 -      265
 +      263
      ],
-     "cli jev validation report": [
 -      284
 +      282
      ],
-     "cli jev workflow integration": [
 -      4301
 +      4299
      ],
-     "cli jev workflow integration goal": [
 -      4300
 +      4298
      ],
@@ -42573,11 +42404,9 @@ index ecbe540a433..87592c70d1f 100644
 +      3841,
 +      3843
      ],
-     "cli usage to cli jev rename goal": [
 -      4052
 +      4050
      ],
-     "cli usage to cli jev rename plan": [
 -      4054
 +      4052
      ],
@@ -66827,7 +66656,6 @@ index ecbe540a433..87592c70d1f 100644
 -      6307
 +      6332
      ],
-     "devin injection screen": [
        66
      ],
      "devin live follow": [
@@ -72528,7 +72356,6 @@ index ecbe540a433..87592c70d1f 100644
 -      475
 +      473
      ],
-     "dsh injection screen": [
        67
 @@ -66362,960 +66434,956 @@
        71
@@ -77556,7 +77383,6 @@ index ecbe540a433..87592c70d1f 100644
 -      10722
 +      10747
      ],
-     "every claim the cli jev packet makes about": [
 -      3790
 +      3788
      ],
@@ -81808,21 +81634,17 @@ index ecbe540a433..87592c70d1f 100644
      "fetched text injection check": [
        64
      ],
-     "fetched text injection screen": [
 -      312,
 -      4031
 +      310,
 +      4029
      ],
-     "fetched text injection screen goal": [
 -      4028
 +      4026
      ],
-     "fetched text injection screen research": [
 -      4150
 +      4148
      ],
-     "fetched text injection screen summary": [
 -      4029
 +      4027
      ],
@@ -84816,11 +84638,9 @@ index ecbe540a433..87592c70d1f 100644
 -      3867
 +      3865
      ],
-     "four lineage jev research": [
 -      3866
 +      3864
      ],
-     "four lineage jev research criteria": [
 -      3862
 +      3860
      ],
@@ -91244,19 +91064,15 @@ index ecbe540a433..87592c70d1f 100644
 -      3860
 +      3858
      ],
-     "goal verifier jev plan": [
 -      3859
 +      3857
      ],
-     "goal verifier jev shadow": [
 -      3860
 +      3858
      ],
-     "goal verifier jev summary": [
 -      3858
 +      3856
      ],
-     "goal verifier jev tasks": [
 -      3861
 +      3859
      ],
@@ -95750,7 +95566,6 @@ index ecbe540a433..87592c70d1f 100644
 -      1620
 +      1618
      ],
-     "how to phrase a jev question": [
 -      283
 +      281
      ],
@@ -98368,123 +98183,94 @@ index ecbe540a433..87592c70d1f 100644
 -      5843
 +      5841
      ],
-     "injection screen adapters plan": [
 -      4288
 +      4286
      ],
-     "injection screen benchmark report": [
 -      262
 +      260
      ],
-     "injection screen build order": [
 -      4030
 +      4028
      ],
-     "injection screen fixture tests": [
 -      258
 +      256
      ],
-     "injection screen hook": [
        64,
 -      4313
 +      4311
      ],
-     "injection screen improvements": [
 -      4209
 +      4207
      ],
-     "injection screen improvements implementation summary": [
 -      4207
 +      4205
      ],
-     "injection screen improvements plan": [
 -      4208
 +      4206
      ],
-     "injection screen improvements tasks": [
 -      4210
 +      4208
      ],
-     "injection screen keep rule": [
 -      4028,
 -      4031
 +      4026,
 +      4029
      ],
-     "injection screen keep verdict": [
 -      271
 +      269
      ],
-     "injection screen label gate": [
 -      4030
 +      4028
      ],
-     "injection screen label tasks": [
 -      4032
 +      4030
      ],
-     "injection screen library": [
        68
      ],
-     "injection screen measurement": [
 -      311,
 -      312
 +      309,
 +      310
      ],
-     "injection screen parity tests": [
        71
      ],
-     "injection screen plan": [
 -      4030
 +      4028
      ],
-     "injection screen plugin": [
        69
      ],
-     "injection screen research": [
 -      4151
 +      4149
      ],
-     "injection screen research implementation summary": [
 -      4148
 +      4146
      ],
-     "injection screen research plan": [
 -      4149
 +      4147
      ],
-     "injection screen research tasks": [
 -      4152
 +      4150
      ],
-     "injection screen runtime parity": [
 -      4289
 +      4287
      ],
-     "injection screen scorer": [
 -      268
 +      266
      ],
-     "injection screen status": [
 -      4029
 +      4027
      ],
-     "injection screen tasks": [
 -      4032
 +      4030
      ],
-     "injection screen tests": [
 -      258
 +      256
      ],
-     "injection screen verdict": [
 -      4028,
 -      4029
 +      4026,
 +      4027
      ],
-     "injection screen verification": [
 -      4032
 +      4030
      ],
@@ -99677,389 +99463,296 @@ index ecbe540a433..87592c70d1f 100644
 -      2973
 +      2971
      ],
-     "jev advisor census first slice": [
 -      3865
 +      3863
      ],
-     "jev advisor tie break arm": [
 -      3849
 +      3847
      ],
-     "jev alignment and hook parity": [
 -      4289
 +      4287
      ],
-     "jev answer shapes": [
 -      303
 +      301
      ],
-     "jev arm key gate": [
 -      3852,
 -      3854
 +      3850,
 +      3852
      ],
-     "jev arm skipped no credential": [
 -      3855
 +      3853
      ],
-     "jev arm verification tasks": [
 -      3856
 +      3854
      ],
-     "jev audit shape": [
 -      301
 +      299
      ],
-     "jev auto grader": [
 -      4313
 +      4311
      ],
-     "jev batch questions": [
 -      308
 +      306
      ],
-     "jev benefit overview": [
 -      4127
 +      4125
      ],
-     "jev census baseline column": [
 -      3854
 +      3852
      ],
-     "jev changelog accuracy": [
 -      4298
 +      4296
      ],
-     "jev choice near tie cluster": [
 -      3855
 +      3853
      ],
-     "jev citation drift improvement": [
 -      4144
 +      4142
      ],
-     "jev clarify default improvement": [
 -      4168
 +      4166
      ],
-     "jev classifier drift research": [
 -      4304
 +      4302
      ],
-     "jev cli": [
 -      281
 +      279
      ],
-     "jev cli comparison": [
 -      313
 +      311
      ],
-     "jev cli reference": [
 -      307
 +      305
      ],
-     "jev cli surface": [
 -      304
 +      302
      ],
-     "jev compaction census brief recorded": [
 -      3865
 +      3863
      ],
-     "jev compaction recall census": [
 -      3849
 +      3847
      ],
-     "jev compaction recall research": [
 -      3866
 +      3864
      ],
-     "jev completion claim audit improvement": [
 -      4186
 +      4184
      ],
-     "jev contract research and pin": [
 -      3790
 +      3788
      ],
-     "jev contract research and pin acceptance criteria": [
 -      3786
 +      3784
      ],
-     "jev contract research and pin implementation summary": [
 -      3788
 +      3786
      ],
-     "jev contract research and pin tasks": [
 -      3791
 +      3789
      ],
-     "jev council re synthesis": [
 -      3866
 +      3864
      ],
-     "jev council re synthesis goal": [
 -      3862
 +      3860
      ],
-     "jev custom provider": [
 -      310
 +      308
      ],
-     "jev deem context reduction research": [
 -      3878
 +      3876
      ],
-     "jev deep research goal": [
 -      3846
 +      3844
      ],
-     "jev deletion arm stop line": [
 -      3871
 +      3869
      ],
-     "jev dispatch guards": [
 -      301,
 -      302
 +      299,
 +      300
      ],
-     "jev exit code checks": [
 -      306
 +      304
      ],
-     "jev exit codes": [
 -      307
 +      305
      ],
-     "jev fan out merge improvement": [
 -      4132
 +      4130
      ],
-     "jev feature auto enable": [
 -      4313
 +      4311
      ],
-     "jev feature auto enable acceptance criteria": [
 -      4310
 +      4308
      ],
-     "jev feature auto enable plan": [
 -      4312
 +      4310
      ],
-     "jev feature auto enable summary": [
 -      4311
 +      4309
      ],
-     "jev feature auto enable tasks": [
 -      4314
 +      4312
      ],
-     "jev feature improvement build": [
 -      4252
 +      4250
      ],
-     "jev feature improvement research": [
 -      4190
 +      4188
      ],
-     "jev feature refinement": [
 -      4190
 +      4188
      ],
-     "jev feature remeasure": [
 -      4261
 +      4259
      ],
-     "jev feature removal sweep": [
 -      4278
 +      4276
      ],
-     "jev feature review": [
 -      4261,
 -      4264
 +      4259,
 +      4262
      ],
-     "jev features": [
 -      4313
 +      4311
      ],
-     "jev features env switches": [
 -      4313
 +      4311
      ],
-     "jev features helper": [
 -      4312
 +      4310
      ],
-     "jev features switch summary": [
 -      4311
 +      4309
      ],
-     "jev final synthesis summary": [
 -      3863
 +      3861
      ],
-     "jev flags": [
 -      307
 +      305
      ],
-     "jev folder suggestion improvement": [
 -      4174
 +      4172
      ],
-     "jev follow ups": [
 -      4269
 +      4267
      ],
-     "jev gate": [
 -      308
 +      306
      ],
-     "jev goal binding": [
 -      4300
 +      4298
      ],
-     "jev goal criteria lint": [
 -      3849
 +      3847
      ],
-     "jev goal verifier shadow": [
 -      3849
 +      3847
      ],
-     "jev hallucination grader improvement": [
 -      4156
 +      4154
      ],
-     "jev hard rules": [
 -      301
 +      299
      ],
-     "jev injection screen improvement": [
 -      4150
 +      4148
      ],
-     "jev injection screen result": [
 -      262
 +      260
      ],
-     "jev integration build phases": [
 -      4301
 +      4299
      ],
-     "jev integration completion criteria": [
 -      4300
 +      4298
      ],
-     "jev integration pattern": [
 -      308
 +      306
      ],
-     "jev joins as a transport": [
 -      332
 +      330
      ],
-     "jev judgment": [
 -      281
 +      279
      ],
-     "jev judgment contract": [
 -      293
 +      291
      ],
-     "jev judgment dispatch": [
 -      308
 +      306
      ],
-     "jev judgment hub": [
 -      255
 +      253
      ],
-     "jev judgment primitives": [
 -      302,
 -      303
 +      300,
 +      301
      ],
-     "jev key gate tasks": [
 -      3856
 +      3854
      ],
-     "jev live judgment run": [
 -      285,
 -      287
 +      283,
 +      285
      ],
-     "jev live measurement": [
 -      4127
 +      4125
      ],
-     "jev manual testing": [
 -      306
 +      304
      ],
-     "jev mcp": [
 -      281,
 -      309
 +      279,
 +      307
      ],
-     "jev mcp host": [
 -      309
 +      307
      ],
-     "jev mcp server": [
 -      309
 +      307
      ],
-     "jev mcp server contract": [
 -      289
 +      287
      ],
-     "jev mcp surface": [
 -      304
 +      302
      ],
-     "jev mcp tools": [
 -      309
 +      307
      ],
-     "jev model ids": [
 -      310
 +      308
      ],
-     "jev moves into cli classifier": [
 -      267
 +      265
      ],
-     "jev near tie cluster arm": [
 -      3852
 +      3850
      ],
-     "jev noul choice score run": [
 -      307
 +      305
      ],
-     "jev only changelog": [
 -      4116,
 -      4119
 +      4114,
 +      4117
      ],
-     "jev only changelog plan": [
 -      4118
 +      4116
      ],
-     "jev only changelog tasks": [
 -      4120
 +      4118
      ],
-     "jev only classifier": [
 -      2403,
 -      4121,
 -      4122
@@ -100067,323 +99760,245 @@ index ecbe540a433..87592c70d1f 100644
 +      4119,
 +      4120
      ],
-     "jev only classifier hub": [
 -      270
 +      268
      ],
-     "jev only classifier mode": [
 -      296
 +      294
      ],
-     "jev only scorer": [
 -      4104,
 -      4107
 +      4102,
 +      4105
      ],
-     "jev only scorer plan": [
 -      4106
 +      4104
      ],
-     "jev only scorer tasks": [
 -      4108
 +      4106
      ],
-     "jev opt in integration": [
 -      4301
 +      4299
      ],
-     "jev opt in measured integration": [
 -      3850
 +      3848
      ],
-     "jev packet folder rename": [
 -      4055
 +      4053
      ],
-     "jev packetkind": [
 -      305
 +      303
      ],
-     "jev phase reconciliation goal": [
 -      3862
 +      3860
      ],
-     "jev phase reconciliation summary": [
 -      3863
 +      3861
      ],
-     "jev phase reconciliation tasks": [
 -      3867
 +      3865
      ],
-     "jev pi transport improvement": [
 -      4180
 +      4178
      ],
-     "jev prompt card": [
 -      283
 +      281
      ],
-     "jev proof test plan": [
 -      4273
 +      4271
      ],
-     "jev provider table": [
 -      304
 +      302
      ],
-     "jev providers": [
 -      310
 +      308
      ],
-     "jev question shaping": [
 -      283
 +      281
      ],
-     "jev re synthesis plan": [
 -      3864
 +      3862
      ],
-     "jev re synthesis tasks": [
 -      3867
 +      3865
      ],
-     "jev research angles": [
 -      3848
 +      3846
      ],
-     "jev research completion criteria": [
 -      3846
 +      3844
      ],
-     "jev research packet goal": [
 -      4300
 +      4298
      ],
-     "jev research plan": [
 -      3848
 +      3846
      ],
-     "jev research progress": [
 -      3847
 +      3845
      ],
-     "jev research round 2": [
 -      3866
 +      3864
      ],
-     "jev research round 2 goal": [
 -      3862
 +      3860
      ],
-     "jev research round 2 plan": [
 -      3864
 +      3862
      ],
-     "jev research round 2 summary": [
 -      3863
 +      3861
      ],
-     "jev research round 2 tasks": [
 -      3867
 +      3865
      ],
-     "jev research round 3": [
 -      3882
 +      3880
      ],
-     "jev research round 3 plan": [
 -      3880
 +      3878
      ],
-     "jev research round 3 summary": [
 -      3879
 +      3877
      ],
-     "jev research round 3 tasks": [
 -      3883
 +      3881
      ],
-     "jev research summary": [
 -      3847
 +      3845
      ],
-     "jev research tasks": [
 -      3851
 +      3849
      ],
-     "jev research verification": [
 -      3847
 +      3845
      ],
-     "jev resource loading table": [
 -      295
 +      293
      ],
-     "jev round 2 synthesis": [
 -      3865
 +      3863
      ],
-     "jev routing control": [
 -      256
 +      254
      ],
-     "jev shadow mode plan": [
 -      3859
 +      3857
      ],
-     "jev shadow mode status": [
 -      3858
 +      3856
      ],
-     "jev shadow mode tasks": [
 -      3861
 +      3859
      ],
-     "jev shadow verifier mode": [
 -      3860
 +      3858
      ],
-     "jev skills and workflows research": [
 -      4301
 +      4299
      ],
-     "jev smart routing template": [
 -      295
 +      293
      ],
-     "jev spec track narrowing": [
 -      3940
 +      3938
      ],
-     "jev state input": [
 -      307
 +      305
      ],
-     "jev synthesis tasks": [
 -      3851
 +      3849
      ],
-     "jev tie break power line": [
 -      3855
 +      3853
      ],
-     "jev tie break results": [
 -      3853
 +      3851
      ],
-     "jev track narrowing improvement": [
 -      4138
 +      4136
      ],
-     "jev transport": [
 -      316,
 -      3845
 +      314,
 +      3843
      ],
-     "jev transport auto": [
 -      4256
 +      4254
      ],
-     "jev transport classification": [
 -      302,
 -      305
 +      300,
 +      303
      ],
-     "jev transport comparison": [
 -      4043
 +      4041
      ],
-     "jev transport comparison goal": [
 -      4040
 +      4038
      ],
-     "jev transport default on": [
 -      4180
 +      4178
      ],
-     "jev transport mjs": [
 -      314
 +      312
      ],
-     "jev transport mode": [
 -      3817
 +      3815
      ],
-     "jev transport module": [
 -      314
 +      312
      ],
-     "jev transport pi switch": [
 -      4049
 +      4047
      ],
-     "jev transport selection": [
 -      294
 +      292
      ],
-     "jev transport switch": [
 -      314
 +      312
      ],
-     "jev transport switch design": [
 -      4048
 +      4046
      ],
-     "jev transport switch goal": [
 -      4046
 +      4044
      ],
-     "jev transport switch tasks": [
 -      4050
 +      4048
      ],
-     "jev transport tests": [
 -      317
 +      315
      ],
-     "jev triage": [
 -      308
 +      306
      ],
-     "jev typed judgment integration": [
 -      4301
 +      4299
      ],
-     "jev typed judgment seams": [
 -      3850
 +      3848
      ],
-     "jev validation scenarios": [
 -      306,
 -      3808
 +      304,
 +      3806
      ],
-     "jev vercel openrouter": [
 -      310
 +      308
      ],
-     "jev verdict fallback improvement": [
 -      4162
 +      4160
      ],
-     "jev verdict lines": [
 -      4127
 +      4125
      ],
-     "jev what not to build": [
 -      3849
 +      3847
      ],
-     "jev workflow integration research": [
 -      3850
 +      3848
      ],
-     "jev workflow integration synthesis": [
 -      3849
 +      3847
      ],
@@ -102360,7 +101975,6 @@ index ecbe540a433..87592c70d1f 100644
 -      3958
 +      3956
      ],
-     "leaf route replay jev arm": [
 -      2193
 +      2191
      ],
@@ -110045,23 +109659,18 @@ index ecbe540a433..87592c70d1f 100644
 -      5846
 +      5844
      ],
-     "measure every jev feature": [
 -      4127
 +      4125
      ],
-     "measure every jev feature acceptance criteria": [
 -      4123
 +      4121
      ],
-     "measure every jev feature implementation summary": [
 -      4125
 +      4123
      ],
-     "measure every jev feature plan": [
 -      4126
 +      4124
      ],
-     "measure every jev feature tasks": [
 -      4128
 +      4126
      ],
@@ -115444,7 +115053,6 @@ index ecbe540a433..87592c70d1f 100644
 -      2700
 +      2698
      ],
-     "mode cli jev over cli usage": [
 -      3892
 +      3890
      ],
@@ -121339,7 +120947,6 @@ index ecbe540a433..87592c70d1f 100644
 -      5775
 +      5773
      ],
-     "opencode injection screen": [
        69
      ],
      "opencode install": [
@@ -128972,7 +128579,7 @@ index ecbe540a433..87592c70d1f 100644
 -      5404
 +      5402
      ],
-     "phase 11 align cli external orchestration": [
+     "phase 11 align system cli orchestration": [
 -      9763
 +      9788
      ],
@@ -129232,7 +128839,7 @@ index ecbe540a433..87592c70d1f 100644
 -      8827
 +      8852
      ],
-     "phase 13 cli external orchestration": [
+     "phase 13 system cli orchestration": [
 -      8959
 +      8984
      ],
@@ -129778,11 +129385,10 @@ index ecbe540a433..87592c70d1f 100644
 -      9006
 +      9031
      ],
-     "phase 2 cli external orchestration": [
+     "phase 2 system cli orchestration": [
 -      9039
 +      9064
      ],
-     "phase 2 cli jev": [
 -      8994
 +      9019
      ],
@@ -130620,7 +130226,6 @@ index ecbe540a433..87592c70d1f 100644
 -      18261
 +      18286
      ],
-     "phase 3 stale jev canary": [
 -      7398
 +      7423
      ],
@@ -133810,7 +133415,6 @@ index ecbe540a433..87592c70d1f 100644
      "pi fetch content screen": [
        70
      ],
-     "pi first jev transport": [
 -      271
 +      269
      ],
@@ -133986,7 +133590,6 @@ index ecbe540a433..87592c70d1f 100644
 -      6760
 +      6785
      ],
-     "pi injection screen": [
        70
      ],
      "pi input latency": [
@@ -138986,7 +138589,6 @@ index ecbe540a433..87592c70d1f 100644
 -      312
 +      310
      ],
-     "prompt injection screen measurement": [
 -      4031
 +      4029
      ],
@@ -147547,7 +147149,6 @@ index ecbe540a433..87592c70d1f 100644
 -      4056
 +      4054
      ],
-     "rename cli usage to cli jev": [
 -      4055
 +      4053
      ],
@@ -151473,7 +151074,6 @@ index ecbe540a433..87592c70d1f 100644
 -      4280
 +      4278
      ],
-     "retire unproven jev features": [
 -      4279
 +      4277
      ],
@@ -151501,7 +151101,6 @@ index ecbe540a433..87592c70d1f 100644
 -      17552
 +      17577
      ],
-     "retired jev features removed": [
 -      273
 +      271
      ],
@@ -158981,49 +158580,38 @@ index ecbe540a433..87592c70d1f 100644
 -      3877
 +      3875
      ],
-     "score injection screen": [
 -      312,
 -      4031
 +      310,
 +      4029
      ],
-     "score injection screen completion criteria": [
 -      4028
 +      4026
      ],
-     "score injection screen plan": [
 -      4030
 +      4028
      ],
-     "score injection screen planned": [
 -      4029
 +      4027
      ],
-     "score injection screen tasks": [
 -      4032
 +      4030
      ],
-     "score injection screen tests": [
 -      258
 +      256
      ],
-     "score jev tiebreak": [
 -      3855
 +      3853
      ],
-     "score jev tiebreak completion criteria": [
 -      3852
 +      3850
      ],
-     "score jev tiebreak plan": [
 -      3854
 +      3852
      ],
-     "score jev tiebreak status": [
 -      3853
 +      3851
      ],
-     "score jev tiebreak tasks": [
 -      3856
 +      3854
      ],
@@ -178009,7 +177597,6 @@ index ecbe540a433..87592c70d1f 100644
 -      2966
 +      2964
      ],
-     "spec folder alignment jev": [
 -      4174
 +      4172
      ],
@@ -181768,19 +181355,15 @@ index ecbe540a433..87592c70d1f 100644
 -      6106
 +      6131
      ],
-     "stale jev canary": [
 -      7398
 +      7423
      ],
-     "stale jev canary implementation summary": [
 -      7396
 +      7421
      ],
-     "stale jev canary plan": [
 -      7397
 +      7422
      ],
-     "stale jev canary tasks": [
 -      7399
 +      7424
      ],
@@ -184839,7 +184422,6 @@ index ecbe540a433..87592c70d1f 100644
 -      3864
 +      3862
      ],
-     "swe 2 max jev lineage": [
 -      3866
 +      3864
      ],
@@ -190939,11 +190521,10 @@ index ecbe540a433..87592c70d1f 100644
 -      4325
 +      4323
      ],
-     "the cli external orchestration hub carries 363 versioned": [
+     "the system cli orchestration hub carries 363 versioned": [
 -      9823
 +      9848
      ],
-     "the cli jev creation packet sat inside": [
 -      3821
 +      3819
      ],
@@ -191030,7 +190611,6 @@ index ecbe540a433..87592c70d1f 100644
 -      10903
 +      10928
      ],
-     "the fan out merge scorer reports jev against": [
 -      4194
 +      4192
      ],
@@ -191070,11 +190650,9 @@ index ecbe540a433..87592c70d1f 100644
 -      8587
 +      8612
      ],
-     "the injection screen scores only a corpus": [
 -      4209
 +      4207
      ],
-     "the jev transport lived as a mode id": [
 -      3826
 +      3824
      ],
@@ -191414,7 +190992,6 @@ index ecbe540a433..87592c70d1f 100644
 -      3851
 +      3849
      ],
-     "three lineage jev research": [
 -      3846,
 -      3850
 +      3844,
@@ -192851,7 +192428,6 @@ index ecbe540a433..87592c70d1f 100644
 -      293
 +      291
      ],
-     "transport axis jev": [
 -      305
 +      303
      ],
@@ -193839,7 +193415,6 @@ index ecbe540a433..87592c70d1f 100644
 -      1304
 +      1302
      ],
-     "two backend gate deem jev": [
 -      3881
 +      3879
      ],
@@ -194225,7 +193800,6 @@ index ecbe540a433..87592c70d1f 100644
 -      8612
 +      8637
      ],
-     "typed jev judgments": [
 -      289
 +      287
      ],
@@ -194295,19 +193869,15 @@ index ecbe540a433..87592c70d1f 100644
 -      2996
 +      2994
      ],
-     "typesafe api key": [
 -      310
 +      308
      ],
-     "typesafe jev": [
 -      281
 +      279
      ],
-     "typesafe jev judgment": [
 -      3817
 +      3815
      ],
-     "typesafe jev mcp": [
 -      309
 +      307
      ],
@@ -194856,7 +194426,6 @@ index ecbe540a433..87592c70d1f 100644
 -      4275
 +      4273
      ],
-     "unproven jev feature proof": [
 -      4274
 +      4272
      ],
@@ -199783,10 +199352,8 @@ index ecbe540a433..87592c70d1f 100644
 -      4031
 +      4029
      ],
-     "webfetch injection screen": [
        64
      ],
-     "webfetch injection screen default on": [
 -      4150
 +      4148
      ],
@@ -202272,8 +201839,6 @@ index 5c6a66eb31b..645852ee0a5 100644
  
  `.skilled/hooks/` carries the runtime-agnostic cores the plugin adapters call into.
  
--The cores are `goal`, `dispatch`, `decision-capture`, `spec-gate`, `completion`, `mcp-route-guard`, `overlay-guard`, `env-secret-guard`, `permission-policy`, `post-edit-quality`, `classifier-injection-screen` and `ask-surface`. The git cores are `git`, `git-hooks-check`, `git-preflight`, `git-message-gate`, `git-live-follow`, `git-primary-reconcile`, `git-worktree-guard` and `hook-install`. The rest are `session-cleanup`, `session-lifecycle`, `session-handover`, `skill-advisor`, `task-dispatch`, `directive-lifecycle`, `dist-freshness` and `codex-watchdog`, plus `shared` for the helpers they all use.
-+The cores are `goal`, `cli-dispatch`, `decision-capture`, `spec-gate`, `completion-evidence`, `mcp-route-guard`, `overlay-guard`, `env-secret-guard`, `permission-policy`, `post-edit-quality`, `classifier-injection-screen` and `ask-surface`. The git cores are `git-hooks-check`, `git-preflight`, `git-message-gate`, `git-live-follow`, `git-primary-reconcile` and `git-worktree-guard`. The rest are `session-cleanup`, `session-lifecycle`, `session-handover`, `skill-advisor`, `subagent-dispatch-guard`, `directive-lifecycle`, `dist-freshness` and `codex-global-hooks-check`, plus `shared` for the helpers they all use.
  
  The [hooks README](.skilled/hooks/README.md) holds the coverage matrix: which runtime runs each hook, and why a runtime that skips one cannot carry it. Codex runs a repository hook only after you approve that entry. Open `/hooks` after an update and approve every entry it lists as needing review. Its shell matchers name both `exec` and `Bash`, the tool's name from Codex 0.160 on.
  
@@ -202296,7 +201861,7 @@ index d9e03473411..bc5b9cfcb00 100644
  - **[Permission policy](.skilled/hooks/permission-policy/README.md)** - the fail-closed Devin permission decision
 -- **[Dispatch hooks](.skilled/hooks/dispatch/README.md)** - the preflight lint and the audit log redaction
 +- **[Dispatch hooks](.skilled/hooks/cli-dispatch/README.md)** - the preflight lint and the audit log redaction
- - **[Destructive scope violations](.skilled/skills/cli-external-orchestration/cli-opencode/references/destructive-scope-violations.md)** - the recorded deletion incident and the four-layer mitigation
+ - **[Destructive scope violations](.skilled/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md)** - the recorded deletion incident and the four-layer mitigation
  - **[Code Mode install guide](.skilled/skills/mcp-code-mode/INSTALL-GUIDE.md)** - `.env` setup and prefixed variable names
  - **[CONTRIBUTING.md](CONTRIBUTING.md)** - how to contribute a fix
 diff --git a/specs/descriptions.json b/specs/descriptions.json
@@ -202702,9 +202267,9 @@ index 80ad0c62ee0..8db76c7d507 100644
    - OWNS | CHILD | specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/007-dispatch-validation-evidence | Dispatch Validation, Evidence, and Corpus Baseline
 -  - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/dispatch/001-dispatch-adapter-test-repair | Feature Specification: Document the owning runner for the dispatch adapter vitest suites
 +  - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/cli-dispatch/001-dispatch-adapter-test-repair | Feature Specification: Document the owning runner for the dispatch adapter vitest suites
-   - OWNS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/040-dispatch-lint-held-fixes | Feature Specification: Phase 40: dispatch-lint-held-fixes
-   - OWNS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/051-dispatch-lint-nested-quote-gap | Feature Specification: Phase 51: dispatch-lint-nested-quote-gap
-   - OWNS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/007-dispatch-recognition-and-stress-adapter | Feature Specification: Phase 7: dispatch-recognition-and-stress-adapter
+   - OWNS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/040-dispatch-lint-held-fixes | Feature Specification: Phase 40: dispatch-lint-held-fixes
+   - OWNS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/051-dispatch-lint-nested-quote-gap | Feature Specification: Phase 51: dispatch-lint-nested-quote-gap
+   - OWNS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/007-dispatch-recognition-and-stress-adapter | Feature Specification: Phase 7: dispatch-recognition-and-stress-adapter
 diff --git a/specs/hooks-plugins-extensions/hook-platform/001-feature-subtrack-restructure/scratch/move-map/map-intrack.json b/specs/hooks-plugins-extensions/hook-platform/001-feature-subtrack-restructure/scratch/move-map/map-intrack.json
 index 4d1f17638a6..7db63f642ae 100644
 --- a/specs/hooks-plugins-extensions/hook-platform/001-feature-subtrack-restructure/scratch/move-map/map-intrack.json
@@ -202741,9 +202306,9 @@ index 9e1db5f59a7..9f7ace5811a 100644
    - OWNS | CHILD | specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/007-dispatch-validation-evidence | Dispatch Validation, Evidence, and Corpus Baseline
 -  - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/dispatch/001-dispatch-adapter-test-repair | Feature Specification: Document the owning runner for the dispatch adapter vitest suites
 +  - OWNS | TOP-LEVEL | specs/hooks-plugins-extensions/cli-dispatch/001-dispatch-adapter-test-repair | Feature Specification: Document the owning runner for the dispatch adapter vitest suites
-   - OWNS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/040-dispatch-lint-held-fixes | Feature Specification: Phase 40: dispatch-lint-held-fixes
-   - OWNS | CHILD | specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/051-dispatch-lint-nested-quote-gap | Feature Specification: Phase 51: dispatch-lint-nested-quote-gap
-   - OWNS | CHILD | specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/007-dispatch-recognition-and-stress-adapter | Feature Specification: Phase 7: dispatch-recognition-and-stress-adapter
+   - OWNS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/040-dispatch-lint-held-fixes | Feature Specification: Phase 40: dispatch-lint-held-fixes
+   - OWNS | CHILD | specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/051-dispatch-lint-nested-quote-gap | Feature Specification: Phase 51: dispatch-lint-nested-quote-gap
+   - OWNS | CHILD | specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/007-dispatch-recognition-and-stress-adapter | Feature Specification: Phase 7: dispatch-recognition-and-stress-adapter
 diff --git a/specs/hooks-plugins-extensions/hook-platform/graph-metadata.json b/specs/hooks-plugins-extensions/hook-platform/graph-metadata.json
 index c38d5f977db..f69bced119d 100644
 --- a/specs/hooks-plugins-extensions/hook-platform/graph-metadata.json

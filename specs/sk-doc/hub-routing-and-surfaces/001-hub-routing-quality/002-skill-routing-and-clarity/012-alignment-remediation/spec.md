@@ -70,7 +70,7 @@ Battery over ceb89382e4^..76585ec323 (18 first-parent commits, 507 files, 88 own
 pass 379, fail 9, cannot run 0, not applicable 0
 
 Failed rows, with the id the report gives each finding:
-  BAT-01  S2-skill-package:.skilled/skills/cli-external-orchestration/cli-devin                               exit 1
+  BAT-01  S2-skill-package:.skilled/skills/system-cli-orchestration/cli-devin                               exit 1
   BAT-02  S2-validate-document:.skilled/skills/sk-doc/sk-create-skill/assets/parent-skill/scaffold/hub-skill-scaffold.md     exit 1
   BAT-03  S2-validate-document:.skilled/skills/sk-doc/sk-create-skill/assets/parent-skill/scaffold/packet-skill-scaffold.md  exit 1
   BAT-04  S2-validate-document:.skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-scaffold-template.md                 exit 1
@@ -108,9 +108,9 @@ Both P0 rows fail on one line of output from one command: `[runtime-mirror-sync]
 |-----------|-------------|-------------|
 | `.skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-runtime-mirrors.cjs` | Modify | The expected OpenCode command mirror reads the tree's ignore rules, so a gitignored shared folder is not an expected link. REQ-001, A-1, BAT-08, BAT-09 |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/sync-runtime-mirrors.test.mjs` | Modify | Cover the expected-mirror set and the MISSING branch, which is the gap that let the row stay green while the check was red. REQ-001, A-4 |
-| `.skilled/skills/cli-external-orchestration/cli-claude-code/SKILL.md` | Modify | The child-preamble rule reads unconditionally, beside the wrapper sentence rather than behind it. REQ-002, B-1 |
-| `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` | Modify | The same rule carries the same gate, so it takes the same edit. REQ-002, B-1 |
-| `.skilled/skills/cli-external-orchestration/cli-devin/SKILL.md` | Modify | Back under 5000 words without dropping a rule the package check needs. REQ-002, B-2, BAT-01 |
+| `.skilled/skills/system-cli-orchestration/cli-claude-code/SKILL.md` | Modify | The child-preamble rule reads unconditionally, beside the wrapper sentence rather than behind it. REQ-002, B-1 |
+| `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` | Modify | The same rule carries the same gate, so it takes the same edit. REQ-002, B-1 |
+| `.skilled/skills/system-cli-orchestration/cli-devin/SKILL.md` | Modify | Back under 5000 words without dropping a rule the package check needs. REQ-002, B-2, BAT-01 |
 | `.skilled/skills/cli-orca/SKILL.md` | Modify | SMART ROUTING states what the advisor signal does, and both operator phrasings select the skill. REQ-003, PRB-01, D-4 |
 | `.skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts`, `tests/scorer/route-gates.vitest.ts` | Modify | Added during the work: the live scorer capped a `list` prompt at the read-only floor, so a cli skill's tool name now counts as naming the skill. REQ-003, PRB-01 |
 | `.skilled/skills/sk-doc/sk-create-skill/SKILL.md` | Modify | Name `leaf-scopes.json` and what it narrows. REQ-004, B-3 |

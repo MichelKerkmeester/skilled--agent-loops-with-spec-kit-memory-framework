@@ -138,81 +138,6 @@
   ],
   "keyFindings": [
     {
-      "id": "finding-1-1-cli-classifier-has-no-conversation-candidate-its-seven-scenarios-are-one-routing",
-      "text": "cli-classifier has no conversation candidate: its seven scenarios are one routing decision or one offline scorer run whose verdict is a single advisor, front-door or exit-status result, so Q2 finds no second exchange and Q4 keeps every scenario single prompt. [SOURCE: .skilled/skills/cli-classifier/manual-testing-playbook/manual-testing-playbook.md:83] [SOURCE: .skilled/skills/cli-classifier/manual-testing-playbook/manual-testing-playbook.md:119] [SOURCE: .skilled/skills/cli-classifier/manual-testing-playbook/manual-testing-playbook.md:32]",
-      "addedAtIteration": 1,
-      "sources": [
-        ".skilled/skills/cli-classifier/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-tooling/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-tooling/manual-testing-playbook/hub-routing/ambiguous-defer.md",
-        ".skilled/skills/mcp-code-mode/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-code-mode/manual-testing-playbook/plugins-and-hooks/mcp-route-guard.md",
-        ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/SKILL.md",
-        "specs/sk-doc/065-conversation-playbook-scenarios/003-conversation-adoption-research/research/research.md"
-      ]
-    },
-    {
-      "id": "finding-1-2-cli-jev-has-no-conversation-candidate-all-22-scenarios-drive-the-jev-binary-s-in",
-      "text": "cli-jev has no conversation candidate: all 22 scenarios drive the `jev` binary's invocation, exit-code, provider or MCP-handshake surface from one command, and the shared runner drives an interactive runtime session rather than a shell binary, so Q2 does not apply and Q4 keeps them single prompt. [SOURCE: .skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/manual-testing-playbook.md:98] [SOURCE: .skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/manual-testing-playbook.md:16]",
-      "addedAtIteration": 1,
-      "sources": [
-        ".skilled/skills/cli-classifier/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-tooling/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-tooling/manual-testing-playbook/hub-routing/ambiguous-defer.md",
-        ".skilled/skills/mcp-code-mode/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-code-mode/manual-testing-playbook/plugins-and-hooks/mcp-route-guard.md",
-        ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/SKILL.md",
-        "specs/sk-doc/065-conversation-playbook-scenarios/003-conversation-adoption-research/research/research.md"
-      ]
-    },
-    {
-      "id": "finding-1-4-mcp-code-mode-s-26-command-scenarios-stay-single-prompt-each-is-one-call-tool-ch",
-      "text": "mcp-code-mode's 26 command scenarios stay single prompt: each is one `call_tool_chain`, script or config-recovery command whose result one shell check reads in a single pass; the steps that say \"restart Code Mode\" restart an MCP server, not the runtime session the runner can restart, so Q2 does not apply and Q4 keeps them. [SOURCE: .skilled/skills/mcp-code-mode/manual-testing-playbook/manual-testing-playbook.md:99] [SOURCE: .skilled/skills/mcp-code-mode/manual-testing-playbook/manual-testing-playbook.md:395] [SOURCE: .skilled/skills/mcp-code-mode/manual-testing-playbook/manual-testing-playbook.md:434]",
-      "addedAtIteration": 1,
-      "sources": [
-        ".skilled/skills/cli-classifier/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-tooling/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-tooling/manual-testing-playbook/hub-routing/ambiguous-defer.md",
-        ".skilled/skills/mcp-code-mode/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-code-mode/manual-testing-playbook/plugins-and-hooks/mcp-route-guard.md",
-        ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/SKILL.md",
-        "specs/sk-doc/065-conversation-playbook-scenarios/003-conversation-adoption-research/research/research.md"
-      ]
-    },
-    {
-      "id": "finding-1-5-mcp-code-mode-s-mcp-route-guard-is-the-one-add-candidate-in-this-group-the-advis",
-      "text": "mcp-code-mode's mcp-route-guard is the one add candidate in this group: the advisory exists to change the model's next tool choice, and the current file records the live OpenCode adapter path as UNAUTOMATABLE, so a two-turn companion on claude-code or opencode would cover behavior no scenario checks today (Q2). Keep the existing unit and live-core commands as primary evidence. [SOURCE: .skilled/skills/mcp-code-mode/manual-testing-playbook/plugins-and-hooks/mcp-route-guard.md:24] [SOURCE: .skilled/skills/mcp-code-mode/manual-testing-playbook/plugins-and-hooks/mcp-route-guard.md:29] [SOURCE: .skilled/skills/mcp-code-mode/manual-testing-playbook/plugins-and-hooks/mcp-route-guard.md:109]",
-      "addedAtIteration": 1,
-      "sources": [
-        ".skilled/skills/cli-classifier/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-tooling/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-tooling/manual-testing-playbook/hub-routing/ambiguous-defer.md",
-        ".skilled/skills/mcp-code-mode/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-code-mode/manual-testing-playbook/plugins-and-hooks/mcp-route-guard.md",
-        ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/SKILL.md",
-        "specs/sk-doc/065-conversation-playbook-scenarios/003-conversation-adoption-research/research/research.md"
-      ]
-    },
-    {
-      "id": "finding-1-3-the-mcp-tooling-hub-has-no-conversation-candidate-its-16-scenarios-are-routing-g",
-      "text": "The mcp-tooling hub has no conversation candidate: its 16 scenarios are routing gold where one prompt must resolve one `workflowMode`, including MT-004's `defer` outcome, so there is no answer-dependent next step for Q2 to test. [SOURCE: .skilled/skills/mcp-tooling/manual-testing-playbook/manual-testing-playbook.md:31] [SOURCE: .skilled/skills/mcp-tooling/manual-testing-playbook/hub-routing/ambiguous-defer.md:16] [SOURCE: .skilled/skills/mcp-tooling/manual-testing-playbook/manual-testing-playbook.md:65]",
-      "addedAtIteration": 1,
-      "sources": [
-        ".skilled/skills/cli-classifier/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-tooling/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-tooling/manual-testing-playbook/hub-routing/ambiguous-defer.md",
-        ".skilled/skills/mcp-code-mode/manual-testing-playbook/manual-testing-playbook.md",
-        ".skilled/skills/mcp-code-mode/manual-testing-playbook/plugins-and-hooks/mcp-route-guard.md",
-        ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/SKILL.md",
-        "specs/sk-doc/065-conversation-playbook-scenarios/003-conversation-adoption-research/research/research.md"
-      ]
-    },
-    {
       "id": "finding-2-1-mcp-mobbin-has-no-conversation-candidate-its-nine-scenarios-are-read-only-wiring",
       "text": "mcp-mobbin has no conversation candidate: its nine scenarios are read-only wiring, discovery, retrieval or refusal checks, each driven by one prompt or one `doctor.sh` command; the \"fresh Code Mode session\" precondition reloads an MCP server, not a runner session, so Q2 does not apply and Q4 keeps them single prompt. [SOURCE: .skilled/skills/mcp-tooling/mcp-mobbin/manual-testing-playbook/manual-testing-playbook.md:25] [SOURCE: .skilled/skills/mcp-tooling/mcp-mobbin/manual-testing-playbook/manual-testing-playbook.md:139] [SOURCE: .skilled/skills/mcp-tooling/mcp-mobbin/manual-testing-playbook/manual-testing-playbook.md:54]",
       "addedAtIteration": 2,
@@ -572,18 +497,6 @@
     }
   ],
   "ruledOutDirections": [
-    {
-      "id": "ruled-out-234dbce9f465",
-      "text": "Converting cli-classifier's routing scenarios because they gate release. Q3's regression-gate clause still needs turns a shell check can decide; a one-send conversation would add setup cost without a new check.",
-      "contentHash": "234dbce9f465",
-      "addedAtIteration": 1
-    },
-    {
-      "id": "ruled-out-58fd00a470a3",
-      "text": "Keyword scanning for \"session\", \"restart\" or \"compact\" alone. The terms appear in cli-jev and mcp-code-mode as command or server lifecycle language, not as runtime-session behavior.",
-      "contentHash": "58fd00a470a3",
-      "addedAtIteration": 1
-    },
     {
       "id": "ruled-out-0fcac272332c",
       "text": "Treating \"restart Code Mode\" in CM-021, CM-022 and CM-024 as the runner's `restart` action. The restart is an MCP-server process restart inside the task, not a runtime session restart, so a conversation turn cannot perform it.",

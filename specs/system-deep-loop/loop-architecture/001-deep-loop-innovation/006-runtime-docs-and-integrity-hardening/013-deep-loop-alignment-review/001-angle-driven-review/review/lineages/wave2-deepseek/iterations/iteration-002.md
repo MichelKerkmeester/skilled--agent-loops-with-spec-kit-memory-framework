@@ -16,8 +16,8 @@ Method: read the generator's walker and mode-entry builder; ran `generate-leaf-m
 - `.opencode/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs:56-68,74-90,150-190,232-268,275-285`
 - `.opencode/skills/sk-doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs:191-229`
 - `.opencode/skills/sk-doc/sk-create-skill/scripts/ci-leaf-manifest-freshness.cjs:1-40`
-- `.opencode/skills/{system-deep-loop,sk-code,cli-external-orchestration}/leaf-manifest.json`
-- `.opencode/skills/{system-deep-loop,sk-code,cli-external-orchestration}/mode-registry.json`
+- `.opencode/skills/{system-deep-loop,sk-code,system-cli-orchestration}/leaf-manifest.json`
+- `.opencode/skills/{system-deep-loop,sk-code,system-cli-orchestration}/mode-registry.json`
 - `.opencode/skills/sk-code/{sk-code-webflow,sk-code-skilled,sk-code-mobile-cli,sk-code-obsidian}/references/workflow-{implement,debug,verify}.md` (12 symlinks)
 - `.opencode/skills/sk-code/shared/references/workflow-{implement,debug,verify}.md` (3 real doctrine files)
 - `.opencode/skills/sk-code/SKILL.md:39,62,172,174,192`
@@ -60,7 +60,7 @@ Observed: `node .opencode/skills/sk-doc/sk-create-skill/scripts/generate-leaf-ma
 | `sk-code-obsidian` | (same three) | (same targets) |
 
 - `system-deep-loop`: 0 invisible files across 5 modes (research 19, review 18, ai-council 20, agent-improvement 61, model-benchmark 61 leaves, all matching disk).
-- `cli-external-orchestration`: 0 invisible files across 7 modes (7-15 leaves each).
+- `system-cli-orchestration`: 0 invisible files across 7 modes (7-15 leaves each).
 - The two intended exclusions are not defects and are recorded as ruled out below: hub-level `shared/` trees (no mode packet, never walked) and non-`references`/`assets` roots (`changelog/`, `benchmark/`, `manual-testing-playbook/`, `feature-catalog/`) which the hub builder never declares as leaf roots.
 
 ## Findings
@@ -104,7 +104,7 @@ Observed: `node .opencode/skills/sk-doc/sk-create-skill/scripts/generate-leaf-ma
 ## Ruled Out
 
 - **Non-`references`/`assets` roots as invisible files**: ruled out by design. `changelog/`, `benchmark/`, `manual-testing-playbook/` and `feature-catalog/` are never declared leaf roots for hubs (`generate-leaf-manifest.cjs:179-180`), and the root contract documents `references`/`assets` as the leaf roots. No hub ships files there that any artifact claims are routable leaves.
-- **A second invisible-file class in `system-deep-loop` or `cli-external-orchestration`**: ruled out. Disk-minus-manifest is empty for all five and all seven of their modes respectively; the defect is exactly `sk-code`'s four surface packets.
+- **A second invisible-file class in `system-deep-loop` or `system-cli-orchestration`**: ruled out. Disk-minus-manifest is empty for all five and all seven of their modes respectively; the defect is exactly `sk-code`'s four surface packets.
 - **`leaf-aliases.json` as the intended escape hatch for the doctrine**: ruled out. No hub ships an alias file, so the alias path cannot be the designed carrier; the mechanism exists for relocated compatibility triples, not for shared doctrine.
 - **The gate noticing the omission if the manifest were hand-repaired**: ruled out. A hand-added leaf would make the committed bytes differ from regeneration and the gate would report STALE — the gate enforces the walker's view, so the walker must change first.
 

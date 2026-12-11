@@ -1,6 +1,6 @@
 .skilled/changelog/skilled/v4.0.1.0.md
 .skilled/skills/sk-doc/changelog/v1.5.0.0.md
-.skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.0.0.md
+.skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.0.0.md
 .skilled/skills/sk-code/sk-code-review/changelog/v1.5.0.0.md
 .skilled/skills/mcp-tooling/changelog/v1.0.0.0.md
 .skilled/skills/system-spec-kit/changelog/v0+/v0.2.16.0.md
@@ -12,7 +12,7 @@
 .skilled/changelog/skilled/v4.0.0.0.md
 .skilled/skills/sk-code/sk-code-skilled/changelog/v1.2.3.0.md
 .skilled/skills/sk-doc/sk-create-with-human-voice/changelog/v1.1.0.0.md
-.skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.2.0.md
+.skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.2.0.md
 .skilled/skills/sk-code/sk-code-frontend/changelog/v1.1.0.0.md
 .skilled/skills/system-spec-kit/changelog/v0+/v0.2.20.0.md
 .skilled/skills/system-deep-loop/changelog/v1.6.26.0.md

@@ -35,7 +35,7 @@ contextType: "general"
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [x] Each defect confirmed in the code (`classifier-cite-drift-scan.mjs:23`, `executor-config.ts:321`, `agent-mirror-sync.yml`)
+- [x] Each defect confirmed in the code (`cite-drift-scan.mjs:23`, `executor-config.ts:321`, `agent-mirror-sync.yml`)
 - [x] Brief written (`scratch/brief-wu1.md`)
 
 ### Definition of Done

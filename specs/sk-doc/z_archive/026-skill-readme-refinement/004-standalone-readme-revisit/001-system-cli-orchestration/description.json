@@ -1,0 +1,31 @@
+{
+  "level": "2",
+  "specFolder": "sk-doc/z_archive/026-skill-readme-refinement/004-standalone-readme-revisit/001-system-cli-orchestration",
+  "description": "The system-cli-orchestration README still carries the older tabular reference-card style: a dense AT A GLANCE table, a feature-heavy pitch",
+  "keywords": [
+    "system-cli-orchestration",
+    "readme",
+    "still",
+    "carries",
+    "older",
+    "tabular",
+    "reference-card",
+    "style",
+    "dense",
+    "glance",
+    "table",
+    "feature-heavy",
+    "pitch"
+  ],
+  "lastUpdated": "2026-11-13T10:04:53.845Z",
+  "specId": "001",
+  "folderSlug": "system-cli-orchestration",
+  "parentChain": [
+    "sk-doc",
+    "z_archive",
+    "026-skill-readme-refinement",
+    "004-standalone-readme-revisit"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

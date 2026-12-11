@@ -58,12 +58,12 @@ _memory:
 <!-- ANCHOR:problem -->
 ## 2. PROBLEM & PURPOSE
 
-The compiled-routing engine encodes a **7-hub topology** (`sk-code, system-deep-loop, mcp-tooling, cli-external-orchestration, sk-prompt, sk-design, sk-doc`). The `sk-design` hub was **dissolved** from the skill tree after this program shipped: `.opencode/skills/sk-design/` has zero files in git HEAD, and only 6 hubs now carry `.opencode/skills/<hub>/mode-registry.json`. The design capability now lives as the standalone `sk-design-md-generator` tool plus the mcp-figma transport; `sk-vision` is an unrelated new OCR skill, not a rename.
+The compiled-routing engine encodes a **7-hub topology** (`sk-code, system-deep-loop, mcp-tooling, system-cli-orchestration, sk-prompt, sk-design, sk-doc`). The `sk-design` hub was **dissolved** from the skill tree after this program shipped: `.opencode/skills/sk-design/` has zero files in git HEAD, and only 6 hubs now carry `.opencode/skills/<hub>/mode-registry.json`. The design capability now lives as the standalone `sk-design-md-generator` tool plus the mcp-figma transport; `sk-vision` is an unrelated new OCR skill, not a rename.
 
 Because the engine still references the removed hub, `compiled-route-manifest.test.cjs` fails 16 subtests: `sync.build` throws `authored closure failed to resolve hubs` because every hub's `resolveRoute` returns null. Two failure classes, one root cause:
 
 - **compile-error (2 hubs):** `sk-design` (its own source is gone) and `mcp-tooling` (its snapshot enumerates `.opencode/skills/sk-design/{SKILL.md,mode-registry.json}` as a cross-hub "judgment registry") throw ENOENT.
-- **stale-manifest (5 hubs):** `sk-code, system-deep-loop, cli-external-orchestration, sk-prompt, sk-doc` — `generation` matches but `effectivePolicyHash` drifted since the `013-live-activation` manifests were last pinned.
+- **stale-manifest (5 hubs):** `sk-code, system-deep-loop, system-cli-orchestration, sk-prompt, sk-doc` — `generation` matches but `effectivePolicyHash` drifted since the `013-live-activation` manifests were last pinned.
 
 The whole fleet already serves legacy (baseline: 7/7 stale, guard failures:7). Restoring green means migrating the topology 7→6 and re-running the shipped freshness ceremony for the 6 survivors so compiled serving is coherent again.
 <!-- /ANCHOR:problem -->

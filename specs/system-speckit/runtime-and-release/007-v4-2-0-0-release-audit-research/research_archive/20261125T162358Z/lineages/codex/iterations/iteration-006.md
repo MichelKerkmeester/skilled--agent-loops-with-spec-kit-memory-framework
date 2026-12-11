@@ -26,7 +26,7 @@ None.
 - `specs/system-speckit/runtime-and-release/007-v4-2-0-0-release-audit-research/scratch/window-commits.txt`
 - `specs/system-speckit/runtime-and-release/007-v4-2-0-0-release-audit-research/scratch/recent-packets.txt`
 - `.skilled/changelog/skilled/v4.2.0.0.md:635-681,727-748`
-- `.skilled/skills/cli-external-orchestration/cli-opencode/scripts/opencode-setup.sh:28,301-329`
+- `.skilled/skills/system-cli-orchestration/cli-opencode/scripts/opencode-setup.sh:28,301-329`
 - `.skilled/skills/system-deep-loop/runtime/scripts/opencode-version.cjs:119-125,184-208`
 - `.skilled/hooks/cli-dispatch/lib/opencode-version.mjs:17-23,223-251`
 - `.skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs:49-53,1101-1124`

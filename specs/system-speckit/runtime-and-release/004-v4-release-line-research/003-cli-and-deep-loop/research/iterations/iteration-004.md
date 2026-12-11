@@ -249,7 +249,6 @@ Verify: `git diff -- <run-dir>/deep-research-state.jsonl` shows the removed rows
 
 - Single-executor dispatch: which `if_cli_*` branches in `deep-research-auto.yaml` and
   `deep-review-auto.yaml` carry placeholder, field-name or ordering defects? (deferred twice)
-- `cli-classifier` / `cli-jev`: router phrases, Jev feature switches, stored-key behaviour.
 - Hub canon (v4.0.1.0): parent-hub canon and per-skill `ROUTER.md` routing.
 - Over-engineering: which runtime surfaces (divergent pivot, legacy projection, idea lifecycle,
   observability, wave planner) have no live caller or test.
@@ -266,6 +265,6 @@ Verify: `git diff -- <run-dir>/deep-research-state.jsonl` shows the removed rows
 The two clusters never yet opened: (1) single-executor dispatch branches — walk every `if_cli_*`
 in `deep-research-auto.yaml` and `deep-review-auto.yaml` for placeholders, field-name mismatch and
 ordering against `buildNativeCommandInput`'s arg contract at
-`fanout-run.cjs:1755`; (2) hub canon for `cli-external-orchestration` and `cli-classifier` —
+`fanout-run.cjs:1755`; (2) hub canon for `system-cli-orchestration` —
 `hub-router.json`, `mode-registry.json` and each `ROUTER.md`, since the fan-out parity question is
 already answered and the containment questions are now closed.

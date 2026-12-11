@@ -538,25 +538,6 @@
       ]
     },
     {
-      "id": "finding-2-11-the-hub-file-pair-the-rule-fires-on-still-exists-for-all-seven-hubs-cli-classifi",
-      "text": "**The hub file pair** the rule fires on still exists for all seven hubs — `cli-classifier`, `mcp-tooling`, `system-deep-loop`, `sk-code`, `sk-design`, `sk-doc`, `cli-external-orchestration` each carry `mode-registry.json` and `hub-router.json` [SOURCE: .skilled/repo-rules/skill-hub-routing.md:36].",
-      "addedAtIteration": 2,
-      "sources": [
-        "`REPO RULES.md:1-114`",
-        "`.skilled/repo-rules/` — all 13 files; `skill-hub-routing.md:1-127` read in full, plus `communication-handoff.md:145-172`, `communication.md`, `communication-decisions.md:59`, `evidence-and-proof.md`, `scope-discipline.md:102,117`, `delegation-and-orchestration.md:73`, `answer-the-actual-request.md:101`, `prevent-overengineering.md`, `blast-radius.md:64`, `root-cause-debugging.md`, `uncertainty-and-honesty.md`, `communication-prose.md`, `answer-the-actual-request.md`",
-        "`.skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md:21-341`",
-        "`.skilled/skills/sk-doc/sk-create-skill/references/shared/skill-root-metadata-contract.md` (exists)",
-        "`.skilled/commands/doctor/scripts/parent-skill-check.cjs:110,156,1795,1935,2116,2143,2164,2233`",
-        "`.skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py:189,212,1076,1174,1420,1442`",
-        "`.skilled/skills/sk-doc/sk-create-skill/scripts/ci-router-vocabulary-reach.cjs:1-30`",
-        "`.skilled/skills/sk-doc/SKILL.md:153`, `.skilled/skills/sk-doc/ROUTER.md:214,411,457`",
-        "`.skilled/hooks/git/README.md:1-80`",
-        "`.skilled/changelog/skilled/v4.0.1.0.md:56,60`",
-        "`.skilled/bin/compiled-route.cjs`, `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py`, `.codex/config.toml`, `.pi/PLUGINS.md`",
-        "`git log --diff-filter=A v4.0.0.16..v4.0.1.0 -- .../lib/root-router-contract.cjs`; `git log --oneline v4.0.0.16..v4.0.1.0 -- '.skilled/skills/**/ROUTER.md'`; `git grep '^#+ [0-9]*\\.\\? *MACHINE ROUTER' v4.0.0.16 -- .skilled/skills` (no output: no `ROUTER.md` existed at that tag)"
-      ]
-    },
-    {
       "id": "finding-2-17-the-pre-commit-gate-list-confirms-the-scope-of-what-a-tool-now-enforces-comment-",
       "text": "**The pre-commit gate list** confirms the scope of what a tool now enforces: comment hygiene, agent-mirror sync, mirror parity, prompt-card sync, MCP mutation-class, compiled-routing re-mint, spec derived-metadata re-mint [SOURCE: .skilled/hooks/git/README.md:18]. No rule in the 13 duplicates any of them.",
       "addedAtIteration": 2,

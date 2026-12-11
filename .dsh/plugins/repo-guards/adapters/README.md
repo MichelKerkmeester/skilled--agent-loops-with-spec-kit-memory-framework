@@ -22,7 +22,6 @@ version: 1.0.1.0
 
 | File | Event or role | What it does | On error |
 |---|---|---|---|
-| `classifier-injection-screen.mjs` | `tools/post-execute` on `web_fetch`, `web_search` and `mcp__*` | Screens fetched text with the shared classifier advisory and adds the warnings to the tool result. | Fails open. `ERROR_POLICY` is `fail-open`. |
 | `completion-evidence.mjs` | `agent/turn-stopping` | Holds a completion claim in the ending reply to its evidence with the shared sentinel. Advisory only. | Fails open. |
 | `decision-capture.mjs` | `tools/result`, `session/event`, `agent/status` | Captures `ask_user_question` answers and late replies into the record queue. | Fails open. The save-time sweep recovers missed records. |
 | `dispatch-audit.mjs` | `tools/post-execute` on `bash` | Records dispatch audit rows under the checkout's log path. | Fails open. |

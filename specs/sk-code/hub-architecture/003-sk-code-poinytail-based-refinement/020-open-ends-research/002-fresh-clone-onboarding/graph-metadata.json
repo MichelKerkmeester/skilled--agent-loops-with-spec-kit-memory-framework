@@ -47,7 +47,6 @@
       "research/research.md",
       ".claude/settings.json",
       ".skilled/bin/lib/compiled-route-layout.cjs",
-      ".skilled/repo-rules/prevent-overengineering.md",
       "research/deep-research-state.jsonl",
       ".skilled/bin/mcp-code-mode-launcher.cjs",
       ".codex/hooks.json",
@@ -104,12 +103,6 @@
         "name": "compiled-route-layout.cjs",
         "kind": "file",
         "path": ".skilled/bin/lib/compiled-route-layout.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "prevent-overengineering.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/prevent-overengineering.md",
         "source": "derived"
       },
       {
@@ -201,11 +194,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Pattern Other",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "An external user who clones this framework meets several stumbles before the first routed request and the first spec packet",
     "created_at": "2026-10-11T15:54:53Z",
-    "last_save_at": "2026-11-10T05:20:35.012Z",
+    "last_save_at": "2026-12-11T15:11:18.262Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [

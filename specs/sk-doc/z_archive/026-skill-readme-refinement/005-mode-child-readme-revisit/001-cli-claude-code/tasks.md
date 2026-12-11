@@ -42,7 +42,7 @@ _memory:
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [x] T001 [P0] Read the current README at `.opencode/skills/cli-external-orchestration/cli-claude-code/README.md` and record the baseline: version field value, section inventory and link state [evidence: `version: 1.1.0.20` + `9` H2 sections + `8/8` relative links resolve]
+- [x] T001 [P0] Read the current README at `.opencode/skills/system-cli-orchestration/cli-claude-code/README.md` and record the baseline: version field value, section inventory and link state [evidence: `version: 1.1.0.20` + `9` H2 sections + `8/8` relative links resolve]
 - [x] T002 [P0] Run the README validator on the current README and record the baseline issue count [evidence: `validate_document.py` exit `0` with `0` issues]
 - [x] T003 [P0] Confirm the template readiness gate: `.opencode/skills/sk-doc/sk-create-readme/assets/readme-template.md` exists and the mcp-obsidian exemplar at `.opencode/skills/mcp-tooling/mcp-obsidian/README.md` is reviewed [evidence: template body read (`readme-template.md` `1.8.0.30`) + exemplar pitch/OVERVIEW pattern reviewed]
 - [x] T004 [P1] Record the skill changelog convention (naming `v<version>.md` and the current top version) [evidence: `ls` shows `v1.4.0.0.md` as top + predecessor pattern `v1.3.0.0.md` -> target `v1.5.0.0.md`]
@@ -55,7 +55,7 @@ _memory:
 
 - [x] T005 [P0] Rewrite the README purpose-first per the refined template with a one-line pitch and a problem-first OVERVIEW [evidence: pitch blockquote line `21` + `## 2. OVERVIEW` `Why This Skill Exists` section + `9` numbered ALL-CAPS H2 sections]
 - [x] T006 [P0] Bump the version field in the README frontmatter to the new version [evidence: `rg -n '^version:'` -> `1.5.0.0`]
-- [x] T007 [P0] Add the changelog entry at `.opencode/skills/cli-external-orchestration/cli-claude-code/changelog/v<version>.md` describing the rewrite [evidence: `changelog/v1.5.0.0.md` exists + `validate_document.py --type changelog` exit `0`]
+- [x] T007 [P0] Add the changelog entry at `.opencode/skills/system-cli-orchestration/cli-claude-code/changelog/v<version>.md` describing the rewrite [evidence: `changelog/v1.5.0.0.md` exists + `validate_document.py --type changelog` exit `0`]
 - [x] T008 [P1] Diff the rewrite section by section against the old README and confirm no factual content was lost [evidence: `9/9` sections mapped + dispatch lifecycle, self-invocation guard (`3` layers), `13/13` agent roster, auth pre-flight and memory handback preserved + sibling table corrected `6/6` cli-X siblings]
 <!-- /ANCHOR:phase-2 -->
 
@@ -89,5 +89,5 @@ The README is purpose-first with a one-line pitch and a problem-first OVERVIEW, 
 - Parent phase spec: `../spec.md` (005-mode-child-readme-revisit)
 - Refined template: `.opencode/skills/sk-doc/sk-create-readme/assets/readme-template.md`
 - Pilot exemplar: `.opencode/skills/mcp-tooling/mcp-obsidian/README.md`
-- Target README: `.opencode/skills/cli-external-orchestration/cli-claude-code/README.md`
+- Target README: `.opencode/skills/system-cli-orchestration/cli-claude-code/README.md`
 <!-- /ANCHOR:cross-refs -->

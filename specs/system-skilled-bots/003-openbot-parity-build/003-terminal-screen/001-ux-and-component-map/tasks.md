@@ -113,19 +113,19 @@ A wave is a set of tasks that can run at once. Parallelism follows file overlap 
 
 ### Wave 1: Setup
 
-One worker, because the five checks are one shell session and none of them writes a file. `cli-pi` at `high` is the mechanical route: the work is five commands and a reading of their output. [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:61]
+One worker, because the five checks are one shell session and none of them writes a file. `cli-pi` at `high` is the mechanical route: the work is five commands and a reading of their output. [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:61]
 
 ### Wave 2: the frames
 
-One worker, because all four tasks write `design/mockups.md`. `cli-mistral-vibe` at `deepseek-flash` is the design route, and its roster row pins `thinking` to `max` with no flag to lower it, which is the effort this wave wants. [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:65] [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:89]
+One worker, because all four tasks write `design/mockups.md`. `cli-mistral-vibe` at `deepseek-flash` is the design route, and its roster row pins `thinking` to `max` with no flag to lower it, which is the effort this wave wants. [SOURCE: .skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md:65] [SOURCE: .skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md:89]
 
 ### Wave 3: the three reference documents
 
-Three workers, one per file: worker A takes T010 to T012 on `design/key-map.md`, worker B takes T013 to T015 on `design/glyph-table.md`, and worker C takes T016 to T018 on `design/component-inventory.md`. No two workers touch a file, so the three run at once. `cli-pi` at `--thinking max` is the design route when Vibe's roster is unavailable, and `--thinking` is a flag independent of the model id, so one route covers the effort. [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:61]
+Three workers, one per file: worker A takes T010 to T012 on `design/key-map.md`, worker B takes T013 to T015 on `design/glyph-table.md`, and worker C takes T016 to T018 on `design/component-inventory.md`. No two workers touch a file, so the three run at once. `cli-pi` at `--thinking max` is the design route when Vibe's roster is unavailable, and `--thinking` is a flag independent of the model id, so one route covers the effort. [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:61]
 
 ### Wave 4: the specification
 
-One worker, because the requirements and the success criteria are one document and the criteria are numbered against the requirements. `cli-opencode` carries the effort in the model id, so `#max` travels with the dispatch rather than depending on a config default. [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:125]
+One worker, because the requirements and the success criteria are one document and the criteria are numbered against the requirements. `cli-opencode` carries the effort in the model id, so `#max` travels with the dispatch rather than depending on a config default. [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:125]
 
 ### Wave 5: the packet documents
 
@@ -133,7 +133,7 @@ Four workers, one per file: `plan.md`, `tasks.md`, `acceptance-criteria.md` and 
 
 ### Wave 6: verification
 
-One worker, because the checks are one shell session and the judgment is whether a frame's content matches the state it claims, which is the hardest reading in the packet. `cli-mistral-vibe` runs it at its fixed `max`, and `cli-codex` at `gpt-6-luna` with `xhigh` on the `fast` tier stays the last rung, the only route to a GPT model. [SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md:138] [SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md:165]
+One worker, because the checks are one shell session and the judgment is whether a frame's content matches the state it claims, which is the hardest reading in the packet. `cli-mistral-vibe` runs it at its fixed `max`, and `cli-codex` at `gpt-6-luna` with `xhigh` on the `fast` tier stays the last rung, the only route to a GPT model. [SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md:138] [SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md:165]
 
 ### The fallback order
 
@@ -142,7 +142,7 @@ When an executor runs out of usage, fails its preflight or returns a run that do
 1. `cli-mistral-vibe` `deepseek-flash` at `max`
 2. `cli-pi` `llmgateway/deepseek-v4.1-flash-1017` at `high` or `max`
 3. `cli-opencode` `opencode-go/deepseek-v4.1-flash` at `#high` or `#max`
-4. `cli-devin` `deepseek-v4-1-flash-max`, probed with a trivial read-only call first because its quota is weekly [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:152] [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:237]
+4. `cli-devin` `deepseek-v4-1-flash-max`, probed with a trivial read-only call first because its quota is weekly [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md:152] [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md:237]
 5. `cli-codex` `gpt-6-luna` at `xhigh` on the `fast` tier
 
 The order is the same for every wave, so a wave that falls back twice is visible as a deviation rather than as a silent substitution. The wave's own executor is tried first and is not repeated in the order above.
@@ -151,14 +151,14 @@ The order is the same for every wave, so a wave that falls back twice is visible
 
 | Rule | Why |
 |------|-----|
-| One change per brief: the file, the edit and the check that proves it | A brief that asks a child to read a subsystem before it edits spends its context first [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:168] |
-| Redirect stdin on every non-interactive dispatch | A run that inherits the parent's stdin hangs with no output [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:78] [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:130] |
-| Pass `--offline` on every automated Pi dispatch | Without it a Pi run hung for over two minutes with no reachable network path [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:84] |
+| One change per brief: the file, the edit and the check that proves it | A brief that asks a child to read a subsystem before it edits spends its context first [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:168] |
+| Redirect stdin on every non-interactive dispatch | A run that inherits the parent's stdin hangs with no output [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:78] [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:130] |
+| Pass `--offline` on every automated Pi dispatch | Without it a Pi run hung for over two minutes with no reachable network path [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:84] |
 | Set `AI_SESSION_CHILD=1` and state the exemption in the prompt | The variable makes the waiver true. The prompt makes it observable |
-| Count a Vibe run complete only when `export.json` records `exit_code` 0 and `outcome` `finished` | A clean stdout proves nothing, because a denied tool call still exits 0 [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:116] |
-| Name the model and the effort on every dispatch | A caller's config default is not reproducible [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:235] [SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md:165] |
+| Count a Vibe run complete only when `export.json` records `exit_code` 0 and `outcome` `finished` | A clean stdout proves nothing, because a denied tool call still exits 0 [SOURCE: .skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md:116] |
+| Name the model and the effort on every dispatch | A caller's config default is not reproducible [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md:235] [SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md:165] |
 
-The roster, the effort policy and the reasoning behind each row are in `plan.md` under "External orchestration". [SOURCE: .skilled/skills/cli-external-orchestration/SKILL.md:198] [SOURCE: .skilled/skills/cli-external-orchestration/SKILL.md:199]
+The roster, the effort policy and the reasoning behind each row are in `plan.md` under "External orchestration". [SOURCE: .skilled/skills/system-cli-orchestration/SKILL.md:198] [SOURCE: .skilled/skills/system-cli-orchestration/SKILL.md:199]
 <!-- /ANCHOR:waves -->
 
 ---

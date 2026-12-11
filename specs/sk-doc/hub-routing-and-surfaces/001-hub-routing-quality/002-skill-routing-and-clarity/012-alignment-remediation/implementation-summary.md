@@ -69,7 +69,7 @@ The operator also asked for two things beyond the run's findings. First, the cod
 | Area | Action | Purpose |
 |------|--------|---------|
 | `system-spec-kit/runtime/cli/runtime-mirrors/sync-runtime-mirrors.cjs` and its test | Modify | The expected mirror set skips every path the tree ignores, and five tests cover ignored, tracked, `local-*` and missing roots |
-| `cli-external-orchestration/cli-{claude-code,codex,cursor,devin}/SKILL.md` | Modify | The child-preamble sentence is unconditional again, and cli-devin is under 5000 words |
+| `system-cli-orchestration/cli-{claude-code,codex,cursor,devin}/SKILL.md` | Modify | The child-preamble sentence is unconditional again, and cli-devin is under 5000 words |
 | `cli-orca/SKILL.md`, `graph-metadata.json`, changelog | Modify | Two routing phrases reach cli-orca, which the local scorer rates 0.95 |
 | `system-skill-advisor/runtime/lib/scorer/fusion.ts` and `tests/scorer/route-gates.vitest.ts` | Modify | For a cli skill, the tool's own name counts as naming the skill, so a `list` prompt that says Orca leaves the read-only floor. Three cases cover it |
 | `sk-doc/sk-create-skill/` docs and playbook, `system-skill-advisor/SKILL.md` | Modify | `leaf-scopes.json` is documented, and the advisor names all five leaf roots |

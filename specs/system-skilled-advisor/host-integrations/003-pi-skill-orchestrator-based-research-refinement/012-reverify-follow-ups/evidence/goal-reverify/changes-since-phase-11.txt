@@ -49,7 +49,7 @@ d73d5b161d 2026-09-27T17:19+0200 docs(specs): close the Skilled release-line pac
 The path list above left out the compiled route manifests, which the advisor reads when it recommends a hub.
 - 666abc1a22 and bec26045d0 each changed the sk-doc route manifest,
   .skilled/bin/lib/compiled-routing/013-live-activation/activation/sk-doc/manifest.json, and its authored copy.
-- Phase 12 itself re-minted the cli-external-orchestration manifest and its authored copy, uncommitted when this
+- Phase 12 itself re-minted the system-cli-orchestration manifest and its authored copy, uncommitted when this
   record was written.
 - The advisor attaches a hub's compiled route to that hub's recommendation as extra metadata
   (runtime/handlers/advisor-recommend.ts:348-378). None of the seven carried scenarios, CL-001, CL-005, CL-006,

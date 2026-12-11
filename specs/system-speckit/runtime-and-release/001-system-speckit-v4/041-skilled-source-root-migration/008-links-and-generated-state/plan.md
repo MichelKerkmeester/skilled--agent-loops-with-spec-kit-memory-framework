@@ -247,7 +247,7 @@ Parent decision D3 governs. Three executors appear in `tasks.md`:
 
 Brief rules:
 - One unit per brief, stated literally: the file, the line, the old text, the new text, the command to run and the output line that counts as success. A brief never bundles two runtime directories or two unrelated generators.
-- Every `pi-flash` brief opens with the child-dispatch preamble (`cli-external-orchestration/shared/references/child-dispatch-preamble.md`) and inlines the `code` persona from the orchestrating runtime's agent directory. Every `codex-sol` brief inlines the `review` persona (`cli-pi/SKILL.md:216` states the persona rule).
+- Every `pi-flash` brief opens with the child-dispatch preamble (`system-cli-orchestration/shared/references/child-dispatch-preamble.md`) and inlines the `code` persona from the orchestrating runtime's agent directory. Every `codex-sol` brief inlines the `review` persona (`cli-pi/SKILL.md:216` states the persona rule).
 - Outputs use kebab-case names under this folder's `scratch/`, for example `scratch/unit-returns/runtime-mirrors-review.md`. A unit that needs another pass records it as `iteration-2`, the state-record term the parent packet settled on.
 - A unit is done when the orchestrator re-runs its check and suite and reads the output and the exit status itself. The next brief waits for that, and the orchestrator commits the unit.
 - A blocking review verdict stops the unit. The orchestrator repairs the edit or the brief, and the review runs again before any write run.

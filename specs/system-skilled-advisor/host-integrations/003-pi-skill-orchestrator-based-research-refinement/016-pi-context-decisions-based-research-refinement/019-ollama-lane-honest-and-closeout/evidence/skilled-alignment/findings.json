@@ -1,55 +1,5 @@
 [
   {
-    "id": "BAT-01",
-    "source_id": "S2-skill-root-metadata",
-    "lane": "battery",
-    "surface": "S2",
-    "standard": "sk-doc/sk-create-skill",
-    "severity": "P0",
-    "fix_class": "judgment",
-    "file": null,
-    "line": null,
-    "issue": "S2-skill-root-metadata failed (exit 1).",
-    "evidence": {
-      "cmd": "node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs",
-      "exit": 1,
-      "out": "OK   [H] cli-classifier\nOK   [H] cli-external-orchestration\nOK   [S] cli-orca\nOK   [S] mcp-code-mode\nOK   [H] mcp-tooling\nOK   [H] sk-code\nOK   [H] sk-design\nOK   [H] sk-doc\nOK   [S] sk-git\nOK   [S] sk-prompt\nOK   [H] system-deep-loop\nFAIL [S] system-skill-advisor\n       STALE_GENERATED_FILE: system-skill-advisor: leaf-aliases.json does not match the projection of its leaf-manifest.json\nOK   [S] system-skilled-doctor\nOK   [S] system-spec-kit\n\nchecked=14 passed=13 failed=1 fixed=0\nRe-run with --fix to regenerate missing or stale manifests; authored files must be written by hand.",
-      "ci_gated": true,
-      "ci_workflows": [
-        "routing-registry-drift.yml > routing-drift > Skill-root metadata class contract - every root, hub or standalone"
-      ]
-    },
-    "fix": null,
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null
-  },
-  {
-    "id": "BAT-02",
-    "source_id": "S3-catalog-package",
-    "lane": "battery",
-    "surface": "S3",
-    "standard": "sk-doc/sk-create-feature-catalog",
-    "severity": "P0",
-    "fix_class": "judgment",
-    "file": null,
-    "line": null,
-    "issue": "S3-catalog-package failed (exit 1).",
-    "evidence": {
-      "cmd": "python3 .skilled/skills/sk-doc/sk-create-feature-catalog/scripts/validate_catalog_package.py",
-      "exit": 1,
-      "out": "PACKAGE cli-classifier/cli-jev: PASS tier=fail violations=0\nPACKAGE cli-classifier: PASS tier=fail violations=0\nPACKAGE cli-external-orchestration: PASS tier=fail violations=0\nPACKAGE cli-orca: PASS tier=fail violations=0\nPACKAGE mcp-tooling: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-aside-devtools: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-chrome-devtools: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-click-up: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-figma: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-mobbin: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-notion: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-obsidian: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-refero: PASS tier=fail violations=0\nPACKAGE sk-code: PASS tier=fail violations=0\nPACKAGE sk-design/sk-design-diagram: PASS tier=fail violations=0\nPACKAGE sk-design/sk-design-md-generator: PASS tier=fail violations=0\nPACKAGE sk-doc: PASS tier=fail violations=0\nPACKAGE sk-doc/sk-create-diff: PASS tier=fail violations=0\nPACKAGE sk-git: PASS tier=fail violations=0\nPACKAGE system-deep-loop/deep-research: PASS tier=fail violations=0\nPACKAGE system-deep-loop/deep-review: PASS tier=fail violations=0\nPACKAGE system-deep-loop: PASS tier=fail violations=0\nPACKAGE system-deep-loop/runtime: PASS tier=fail violations=0\nPACKAGE system-skill-advisor: FAIL tier=fail violations=2\nPACKAGE system-spec-kit: PASS tier=fail violations=0\nFAIL: 7 violation(s) (2 fail, 0 warn, 5 note):\n  - [note] [ignored_path_absent] system-deep-loop/runtime/mk-deep-loop-guard.md:43: prose path is absent and ignored by a repository .gitignore: .skilled/skills/.state/loop-guard/guard-warnings.log\n  - [fail] [packet_history_metadata] system-skill-advisor/weak-follow-up-route-receipt-guard.md:50: packet-history metadata is not allowed in a feature catalog\n  - [fail] [packet_history_metadata] system-skill-advisor/pasted-reply-stripping.md:49: packet-history metadata is not allowed in a feature catalog\n  - [note] [ignored_path_absent] system-spec-kit/feature-catalog.md:1164: prose path is absent and ignored by a repository .gitignore: .skilled/skills/.state/ask-surface/fires.jsonl\n  - [note] [ignored_path_absent] system-spec-kit/session-handover-loop.md:102: prose path is absent and ignored by a repository .gitignore: .skilled/skills/.state/session-handover/hop-history.log\n  - [note] [ignored_path_absent] system-spec-kit/spec-validation-rule-engine.md:29: prose path is absent and ignored by a repository .gitignore: .skilled/hooks/hook-flags.env\n  - [note] [ignored_path_absent] system-spec-kit/ask-surface-guard.md:38: prose path is absent and ignored by a repository .gitignore: .skilled/skills/.state/ask-surface/fires.jsonl",
-      "ci_gated": true,
-      "ci_workflows": [
-        "sk-doc-script-tests.yml > catalog-packages > Validate every feature catalog package"
-      ]
-    },
-    "fix": null,
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null
-  },
-  {
     "id": "BAT-03",
     "source_id": "S7-skill-graph-freshness",
     "lane": "battery",

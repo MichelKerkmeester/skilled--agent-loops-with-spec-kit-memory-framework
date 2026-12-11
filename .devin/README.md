@@ -112,5 +112,5 @@ A `/doctor:runtime-mirrors` run from a Claude Code, OpenCode, Codex, Cursor or P
 - [`hooks/README.md`](./hooks/README.md): why `hooks/` is a discovery mirror
 - [`.cursor/README.md`](../.cursor/README.md): the Cursor runtime, which owns the routing rule
 - [`.skilled/hooks/README.md`](../.skilled/hooks/README.md): the hook cores and the coverage matrix
-- [the cli-devin skill](../.skilled/skills/cli-external-orchestration/cli-devin/README.md): dispatching Devin from another runtime
+- [the cli-devin skill](../.skilled/skills/system-cli-orchestration/cli-devin/README.md): dispatching Devin from another runtime
 - [`README.md`](../README.md): the repository overview

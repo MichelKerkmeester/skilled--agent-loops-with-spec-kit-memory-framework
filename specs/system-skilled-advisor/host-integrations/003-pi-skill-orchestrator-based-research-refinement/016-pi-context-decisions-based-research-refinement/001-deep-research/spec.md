@@ -78,7 +78,7 @@ N/A: this phase measures nothing before it starts. The questions themselves ask 
 ### In Scope
 - Answer research questions RQ1 to RQ8 below in a single lineage of 5 iterations.
 - Read `../context/pi-context-decisions-main/` in full: source, docs, benchmarks and tests.
-- Read the advisor side: `.skilled/skills/system-skill-advisor/` runtime, hooks and references, `.opencode/plugins/system-skill-advisor.js`, and the hosted Jev classifier at `.skilled/skills/cli-classifier/cli-jev/`.
+- Read the advisor side: `.skilled/skills/system-skill-advisor/` runtime, hooks and references, and `.opencode/plugins/system-skill-advisor.js`.
 
 ### Out of Scope
 - Editing the extension source or the advisor. This phase writes research artifacts only.
@@ -120,9 +120,6 @@ Advisor side, under `.skilled/skills/system-skill-advisor/`:
 
 Prior research, so the run does not repeat it:
 - `../../001-deep-research/research/research.md`, the pi-skill-orchestrator synthesis and its verdicts
-
-Related surface:
-- `.skilled/skills/cli-classifier/cli-jev/`, our existing call path to a hosted Jev decision model, which the extension also lists as a decision backend
 
 ### Research questions
 
@@ -197,7 +194,7 @@ _Source: `research/research.md` (single lineage, Claude Opus 5.5 medium on the s
 
 - **Verdicts: 1 ADOPT, 7 ADAPT, 14 REJECT.** Most of the extension does not transfer, because it replaces or withholds an advertisement and the advisor only adds a hint on top of one.
 - **ADOPT:** R1, history views show emit-time values and mark gaps `unknown`.
-- **ADAPT:** R2 a visible fallback on the Claude and Pi crash path, as OpenCode already does; R3 a weak-follow-up guard behind a benchmark; R4 opt-in why-fields under `SKILL_ADVISOR_DEBUG`; R5 a floored-confidence count; R6 a shadow tie-break lane through `cli-jev`, research only; R7 churn measurement, which needs a session key; R8 an `acceptable` class in the routing corpora.
+- **ADAPT:** R2 a visible fallback on the Claude and Pi crash path, as OpenCode already does; R3 a weak-follow-up guard behind a benchmark; R4 opt-in why-fields under `SKILL_ADVISOR_DEBUG`; R5 a floored-confidence count; R6 a shadow tie-break lane, research only; R7 churn measurement, which needs a session key; R8 an `acceptable` class in the routing corpora.
 - **REJECT:** replacing fusion with a hosted score, a global threshold, the inventory floor, additive-only advertising, skill suppression memory, previous-reply text in the lexical lanes, fail-closed by name, pins and tool or MCP filtering.
 - **Orchestrator corrections:** abstain scoring already exists (`goldNoneFalseFire`); the diagnostic record has no session key; OpenCode's crash path is already visible.
 - **Live probe:** "fix that too" passes for both sk-code and sk-doc at the 0.82 floor with no context.

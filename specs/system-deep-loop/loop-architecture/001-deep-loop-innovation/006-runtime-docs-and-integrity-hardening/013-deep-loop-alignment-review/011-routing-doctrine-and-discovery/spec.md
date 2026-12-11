@@ -100,7 +100,7 @@ hub's discovery vocabulary names only families it can serve.
 | `.opencode/skills/system-deep-loop/hub-router.json` | Modify | Declare the fallback-only semantics and contract |
 | `.opencode/skills/system-deep-loop/SKILL.md` | Modify | Drop six retired families from the keyword block |
 | `.opencode/skills/system-deep-loop/graph-metadata.json` | Modify | Drop two retired discovery terms |
-| `.opencode/skills/{sk-code,sk-doc,cli-external-orchestration}/hub-router.json` | Modify | Declare the fallback-only semantics and contract |
+| `.opencode/skills/{sk-code,sk-doc,system-cli-orchestration}/hub-router.json` | Modify | Declare the fallback-only semantics and contract |
 | activation `manifest.json`, both copies | Modify | Re-mint the four hubs whose inputs changed |
 <!-- /ANCHOR:scope -->
 

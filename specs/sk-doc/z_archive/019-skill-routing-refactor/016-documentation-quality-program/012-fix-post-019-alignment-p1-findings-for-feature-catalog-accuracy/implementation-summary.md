@@ -35,13 +35,13 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Ten sealed catalog findings now agree with current source authority. `cli-external-orchestration` documents all four executors and the wired Cursor MCP advisory without mutable phase/spec authority; `sk-code` points to the live hyphenated workflow files; and `sk-design` now carries command metadata, validation anchors, and styles-library paths that resolve and test cleanly.
+Ten sealed catalog findings now agree with current source authority. `system-cli-orchestration` documents all four executors and the wired Cursor MCP advisory without mutable phase/spec authority; `sk-code` points to the live hyphenated workflow files; and `sk-design` now carries command metadata, validation anchors, and styles-library paths that resolve and test cleanly.
 
 ### Files Changed
 
 | File Group | Action | Purpose |
 |------------|--------|---------|
-| `cli-external-orchestration/feature-catalog/**` | Modified | Correct executor count, Cursor wiring, and current-source authority |
+| `system-cli-orchestration/feature-catalog/**` | Modified | Correct executor count, Cursor wiring, and current-source authority |
 | `sk-code/feature-catalog/**` | Modified | Correct shared workflow paths |
 | `sk-design/feature-catalog/**` | Modified | Correct validation and styles-library paths |
 | `sk-design/command-metadata.json` | Modified | Match four descriptive hints to live command frontmatter |

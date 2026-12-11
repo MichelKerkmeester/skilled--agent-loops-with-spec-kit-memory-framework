@@ -26,7 +26,7 @@ Review Iteration: 3 of 5
 Mode: review
 Dimension: correctness (primary), security (secondary) — Angle 8
 Review Target: specs/system-deep-loop/049-deep-loop-alignment-review/001-angle-driven-review
-Review Scope Files: .opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts, the runner's command builders (runtime/scripts/fanout-run.cjs), the adapter stress matrix, each cli-*/SKILL.md executor roster under .opencode/skills/cli-external-orchestration/, and the deep-loop protocols' adapter lists (strategy §13 Angle 8 pointer). Both trees are in-scope (system-deep-loop, cli-external-orchestration).
+Review Scope Files: .opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts, the runner's command builders (runtime/scripts/fanout-run.cjs), the adapter stress matrix, each cli-*/SKILL.md executor roster under .opencode/skills/system-cli-orchestration/, and the deep-loop protocols' adapter lists (strategy §13 Angle 8 pointer). Both trees are in-scope (system-deep-loop, system-cli-orchestration).
 Prior Findings: P0=0 P1=1 P2=12 (F001-F013: iterations 1-2, the .opencode/commands/deep/ surface and the agent mirrors; see the findings registry; extend or refute only where Angle 8 evidence touches the same root cause)
 
 ## PIVOT LINEAGE

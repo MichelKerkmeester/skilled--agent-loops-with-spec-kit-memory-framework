@@ -42,7 +42,7 @@ Add a tool-mapping requirement and its literal text to the Codex persona-injecti
 ### Definition of Done
 - [ ] Every row in `acceptance-criteria.md` is `Met`
 - [ ] `scratch/codex-probe-report.txt` contains `FILES READ: .skilled/agents/README.txt`
-- [ ] `rg -c -i 'tool mapping' .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` prints 1 or more
+- [ ] `rg -c -i 'tool mapping' .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` prints 1 or more
 - [ ] `spec.md`, `plan.md` and `tasks.md` name the same files and commands
 <!-- /ANCHOR:quality-gates -->
 
@@ -69,14 +69,14 @@ An orchestrator reads the Codex rule, places the mapping line above the inlined 
 
 | Surface | Current Role | Action | Verification |
 |---|---|---|---|
-| `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` | Owns the Codex dispatch rules | update | REQ-001 and REQ-005 searches |
+| `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` | Owns the Codex dispatch rules | update | REQ-001 and REQ-005 searches |
 | `.skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md` | Cited as the canonical persona contract | update | REQ-004 search |
 | `.skilled/agents/context.md` | The persona that triggered the failure | unchanged | `git diff --stat main -- .skilled/agents/context.md` prints nothing |
 | `.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` | Builds prompts for research and review lineages | not a consumer | `rg -n -i 'persona' .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` reviewed in T002 |
 | Six other `cli-*` mode packets | Each attaches a persona its own way | checked | REQ-007 table |
 
 Required inventories:
-- Same-class producers: `rg -l -i 'persona' .skilled/skills/cli-external-orchestration/*/SKILL.md` lists every mode with a persona rule.
+- Same-class producers: `rg -l -i 'persona' .skilled/skills/system-cli-orchestration/*/SKILL.md` lists every mode with a persona rule.
 - Consumers of rule 17: `rg -n 'Persona Injection' .skilled/skills .skilled/agents` lists every citation.
 - Matrix axes: two runs, with and without the line, by one persona. Seven modes by one question in the REQ-007 table.
 - Algorithm invariant: N/A, no parser or path logic changes.

@@ -528,7 +528,7 @@ All 44 invocations exited 0 (both CLIs). Full per-prompt command records follow.
     }
   },
   {
-    "skillId": "cli-external-orchestration",
+    "skillId": "system-cli-orchestration",
     "score": 0.104194,
     "confidence": 0.82,
     "compiledRoute": {
@@ -564,7 +564,7 @@ All 44 invocations exited 0 (both CLIs). Full per-prompt command records follow.
 ```json
 [
   {
-    "skillId": "cli-external-orchestration",
+    "skillId": "system-cli-orchestration",
     "score": 0.171593,
     "confidence": 0.95,
     "compiledRoute": {
@@ -573,7 +573,7 @@ All 44 invocations exited 0 (both CLIs). Full per-prompt command records follow.
           "backendKind": "cli-dispatch",
           "packetId": "cli-opencode",
           "packetKind": "workflow",
-          "skillId": "cli-external-orchestration",
+          "skillId": "system-cli-orchestration",
           "workflowMode": "cli-opencode"
         }
       ],
@@ -621,7 +621,7 @@ All 44 invocations exited 0 (both CLIs). Full per-prompt command records follow.
 ```json
 [
   {
-    "skillId": "cli-external-orchestration",
+    "skillId": "system-cli-orchestration",
     "score": 0.152437,
     "confidence": 0.95,
     "compiledRoute": {
@@ -630,7 +630,7 @@ All 44 invocations exited 0 (both CLIs). Full per-prompt command records follow.
           "backendKind": "cli-dispatch",
           "packetId": "cli-cursor",
           "packetKind": "workflow",
-          "skillId": "cli-external-orchestration",
+          "skillId": "system-cli-orchestration",
           "workflowMode": "cli-cursor"
         }
       ],

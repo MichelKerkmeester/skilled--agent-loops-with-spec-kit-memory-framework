@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/008-vibe-repo-guards",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/008-vibe-repo-guards",
+  "parent_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "vibe repo guards",
+      "phase 8 vibe repo guards",
+      "vibe strict pre_tool hooks",
+      "vibe repo guards plan",
+      "vibe repo guards tasks",
+      "vibe repo guards goal",
+      "vibe repo guards implementation summary"
+    ],
+    "key_topics": [
+      "vibe",
+      "repo",
+      "guards",
+      "phase",
+      "strict",
+      "hooks",
+      "plan",
+      "tasks",
+      "goal",
+      "implementation",
+      "summary",
+      "never"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".vibe/hooks.toml",
+      ".vibe/plugins/repo-guards/lib/hook-io.mjs",
+      ".vibe/plugins/repo-guards/tests/spec-gate.test.mjs",
+      ".vibe/SYNC.md",
+      ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/references/guards-and-hooks.md",
+      ".vibe/config.toml"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.toml",
+        "kind": "file",
+        "path": ".vibe/hooks.toml",
+        "source": "derived"
+      },
+      {
+        "name": "hook-io.mjs",
+        "kind": "file",
+        "path": ".vibe/plugins/repo-guards/lib/hook-io.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "spec-gate.test.mjs",
+        "kind": "file",
+        "path": ".vibe/plugins/repo-guards/tests/spec-gate.test.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "SYNC.md",
+        "kind": "doc",
+        "path": ".vibe/SYNC.md",
+        "source": "derived"
+      },
+      {
+        "name": "guards-and-hooks.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/references/guards-and-hooks.md",
+        "source": "derived"
+      },
+      {
+        "name": "config.toml",
+        "kind": "file",
+        "path": ".vibe/config.toml",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Mistral Vibe",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview First",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Declarative",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Vibe never imports or evaluates OpenCode's JavaScript or TypeScript plugins (research section 6, `vibe/core/plugins/foreign.py:310`), so every guard this repository runs under OpenCode is absent in a Vibe session",
+    "created_at": "2026-11-14T12:56:21Z",
+    "last_save_at": "2026-12-11T15:09:08.984Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:8bb1b7214ea969efd25e35bd54b6ce1a8d9710ae429203bf013c17d5757ed616",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "402ac843abe4c4aaa56e9422baf4f767cd2ef4ea739e4fe75a37679e975b24ef",
+      "plan.md": "021283d991d8cd29259e7098a3656f74a39b4c8adbb7416240fd58a512f40a21",
+      "tasks.md": "629c72f1a90c5b90cb3103af26454fabd8edf3d56f61ba8dcef7cdf6072947a7",
+      "implementation-summary.md": "a1c109826dd266218aa805aba514ecb6ad6ad2520e23d611f564235441ee6e12"
+    },
+    "last_active_at": null
+  }
+}

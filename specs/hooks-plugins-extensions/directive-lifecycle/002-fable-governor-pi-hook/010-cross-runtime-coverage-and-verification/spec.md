@@ -120,7 +120,7 @@ Record, with command-backed evidence, that the root-cause fix (exact basename-se
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-004 | The two cross-runtime documentation artifacts are confirmed to exist and their paths recorded. | `manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md` and `feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md` both exist under `.opencode/skills/cli-external-orchestration/`. |
+| REQ-004 | The two cross-runtime documentation artifacts are confirmed to exist and their paths recorded. | `manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md` and `feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md` both exist under `.opencode/skills/system-cli-orchestration/`. |
 | REQ-005 | R2-P1-002 and R2-P1-003 are recorded as deferred, not resolved. | This spec, `implementation-summary.md`, and `checklist.md` name both finding IDs, their files/lines from `deep-review-findings-registry.json`, and state they are out of this packet's changed-file scope. |
 | REQ-006 | The uncommitted working-tree state of the fix files is recorded honestly. | `git status --porcelain` output for the four dispatch files is captured verbatim in `implementation-summary.md`. |
 <!-- /ANCHOR:requirements -->
@@ -159,7 +159,7 @@ bash .opencode/skills/system-spec-kit/scripts/spec/validate.sh .opencode/specs/h
 | Risk | The fix files remain uncommitted; a `git stash`, hard reset, or worktree switch elsewhere could silently drop them before this phase's evidence is acted on. | High | Record the exact `git status --porcelain` output in `implementation-summary.md` so the uncommitted state is traceable; recommend committing as a follow-up (not performed by this phase). |
 | Risk | R2-P1-002 and R2-P1-003 could be mistaken for resolved if this packet's Complete status is read out of context. | Medium | Every document in this phase names both finding IDs explicitly as deferred/out-of-scope, never as done. |
 | Dependency | `deep-review-findings-registry.json` (parked review session `review-1785915676506`) | Low | Read-only source for finding IDs/files/lines; not modified by this phase. |
-| Dependency | `.opencode/skills/cli-external-orchestration/manual-testing-playbook/` and `feature-catalog/` artifacts authored separately by the orchestrator | Low | Existence and path confirmed by this phase; content authored elsewhere and not duplicated here. |
+| Dependency | `.opencode/skills/system-cli-orchestration/manual-testing-playbook/` and `feature-catalog/` artifacts authored separately by the orchestrator | Low | Existence and path confirmed by this phase; content authored elsewhere and not duplicated here. |
 <!-- /ANCHOR:risks -->
 
 ---
@@ -228,7 +228,7 @@ bash .opencode/skills/system-spec-kit/scripts/spec/validate.sh .opencode/specs/h
 | Finding | Requirement(s) | Acceptance scenario(s) | Task(s) | Rollback boundary | Objective verification |
 |---------|----------------|------------------------|---------|-------------------|------------------------|
 | R1-P1-001 quoted executor forms bypass Pi dispatch inspection | REQ-001, REQ-002, REQ-003 | SC-001, SC-002, SC-003, SC-004 | T001-T004 | This phase is documentation-only; the rollback boundary is the four already-modified dispatch source/test files, none of which this phase edits. | `npx vitest run .opencode/hooks/dispatch/lib/dispatch-audit.test.mjs --reporter=dot` |
-| Cross-runtime documentation coverage | REQ-004 | SC-005 | T005 | Remove only this phase's docs if a cited path is wrong; the playbook/feature-catalog artifacts are owned outside this phase. | `ls .opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md .opencode/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md` |
+| Cross-runtime documentation coverage | REQ-004 | SC-005 | T005 | Remove only this phase's docs if a cited path is wrong; the playbook/feature-catalog artifacts are owned outside this phase. | `ls .opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md .opencode/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md` |
 | R2-P1-002 / R2-P1-003 explicit deferral | REQ-005 | SC-006 | T006 | Revert only wording; never mark either finding resolved from inside this packet. | `git diff --stat -- .opencode/skills/system-deep-loop` (expected empty) |
 
 ## RELATED DOCUMENTS

@@ -197,7 +197,6 @@ post-apply state, and check #1 below remains the record of the partial state.
 conflict (2): command:commands/doctor, skill:system-spec-kit
 current (5): command:commands/agent-router.md, command:commands/goal-opencode.md, command:commands/README.txt, command:commands/vision.md, skill:README.txt
 update (0): 
-new (72): skill:.state, root:(root), directory:agents, directory:bin, directory:changelog, skill:cli-classifier, skill:cli-classifier/cli-jev, skill:cli-external-orchestration, ...
 
 $ rsync -a --delete /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/091-consolidate-small-packets/.skilled/ /private/tmp/claude-501/-Users-michelkerkmeester-MEGA-Development-Code-Environment-Public/bd2aa56c-623b-43f8-a2ef-69a13c32d626/scratchpad/compat-v3/repo/.skilled/
 exit=0  elapsed=176s
@@ -396,21 +395,21 @@ exit=1  elapsed=1018s
 $ wc -l -c /tmp/compat-scan/dryrun-postmove.out
     4109  672893 /tmp/compat-scan/dryrun-postmove.out
 --- first 15 lines:
-unreadable specs/cli-external-orchestration/026-cli-external-parent: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
-unreadable specs/cli-external-orchestration/026-cli-external-parent/001-research-and-context: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
-unreadable specs/cli-external-orchestration/026-cli-external-parent/002-architecture-decision: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
-unreadable specs/cli-external-orchestration/026-cli-external-parent/003-scaffold-hub: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
-unreadable specs/cli-external-orchestration/026-cli-external-parent/004-onboard-cli-opencode: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
-unreadable specs/cli-external-orchestration/026-cli-external-parent/005-foldin-cli-claude-code: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
-unreadable specs/cli-external-orchestration/026-cli-external-parent/006-advisor-and-integration: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
-unreadable specs/cli-external-orchestration/026-cli-external-parent/007-routing-benchmark-and-review: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
-unreadable specs/cli-external-orchestration/026-cli-external-parent/008-cutover-and-rollout: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
-unreadable specs/cli-external-orchestration/027-cli-codex-revival: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
-unreadable specs/cli-external-orchestration/027-cli-codex-revival/001-codex-contract-pin: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
-unreadable specs/cli-external-orchestration/027-cli-codex-revival/002-deep-loop-executor-support: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
-unreadable specs/cli-external-orchestration/027-cli-codex-revival/003-cli-codex-skill-packet: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
-unreadable specs/cli-external-orchestration/027-cli-codex-revival/004-codex-hook-adapter-layer: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
-unreadable specs/cli-external-orchestration/027-cli-codex-revival/005-codex-agent-toml-sync: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/026-cli-external-parent: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/026-cli-external-parent/001-research-and-context: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/026-cli-external-parent/002-architecture-decision: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/026-cli-external-parent/003-scaffold-hub: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/026-cli-external-parent/004-onboard-cli-opencode: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/026-cli-external-parent/005-foldin-cli-claude-code: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/026-cli-external-parent/006-advisor-and-integration: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/026-cli-external-parent/007-routing-benchmark-and-review: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/026-cli-external-parent/008-cutover-and-rollout: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/027-cli-codex-revival: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/027-cli-codex-revival/001-codex-contract-pin: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/027-cli-codex-revival/002-deep-loop-executor-support: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/027-cli-codex-revival/003-cli-codex-skill-packet: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/027-cli-codex-revival/004-codex-hook-adapter-layer: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
+unreadable specs/system-cli-orchestration/027-cli-codex-revival/005-codex-agent-toml-sync: exit 3: Run: cd .skilled/skills/system-spec-kit/runtime && npm run build
 --- last 15 lines:
 [per-packet listing condensed: unreadable x2051]
 ### phase_5_upgrade_preview — corrected run (harness prep: skill dist files touched after the copy)
@@ -430,15 +429,15 @@ $ wc -l -c /tmp/compat-scan/dryrun2.out ; grep -c '^failing ' ; grep -c unreadab
 failing lines: 2048
 unreadable lines: 0
 --- first 10 lines:
-failing specs/cli-external-orchestration/026-cli-external-parent: GENERATED_METADATA_INTEGRITY
-failing specs/cli-external-orchestration/026-cli-external-parent/001-research-and-context: GENERATED_METADATA_INTEGRITY
-failing specs/cli-external-orchestration/026-cli-external-parent/002-architecture-decision: GENERATED_METADATA_INTEGRITY
-failing specs/cli-external-orchestration/026-cli-external-parent/003-scaffold-hub: GENERATED_METADATA_INTEGRITY
-failing specs/cli-external-orchestration/026-cli-external-parent/004-onboard-cli-opencode: GENERATED_METADATA_INTEGRITY
-failing specs/cli-external-orchestration/026-cli-external-parent/005-foldin-cli-claude-code: GENERATED_METADATA_INTEGRITY
-failing specs/cli-external-orchestration/026-cli-external-parent/006-advisor-and-integration: GENERATED_METADATA_INTEGRITY
-failing specs/cli-external-orchestration/026-cli-external-parent/007-routing-benchmark-and-review: GENERATED_METADATA_INTEGRITY
-failing specs/cli-external-orchestration/026-cli-external-parent/008-cutover-and-rollout: GENERATED_METADATA_INTEGRITY
+failing specs/system-cli-orchestration/026-cli-external-parent: GENERATED_METADATA_INTEGRITY
+failing specs/system-cli-orchestration/026-cli-external-parent/001-research-and-context: GENERATED_METADATA_INTEGRITY
+failing specs/system-cli-orchestration/026-cli-external-parent/002-architecture-decision: GENERATED_METADATA_INTEGRITY
+failing specs/system-cli-orchestration/026-cli-external-parent/003-scaffold-hub: GENERATED_METADATA_INTEGRITY
+failing specs/system-cli-orchestration/026-cli-external-parent/004-onboard-cli-opencode: GENERATED_METADATA_INTEGRITY
+failing specs/system-cli-orchestration/026-cli-external-parent/005-foldin-cli-claude-code: GENERATED_METADATA_INTEGRITY
+failing specs/system-cli-orchestration/026-cli-external-parent/006-advisor-and-integration: GENERATED_METADATA_INTEGRITY
+failing specs/system-cli-orchestration/026-cli-external-parent/007-routing-benchmark-and-review: GENERATED_METADATA_INTEGRITY
+failing specs/system-cli-orchestration/026-cli-external-parent/008-cutover-and-rollout: GENERATED_METADATA_INTEGRITY
 [per-packet listing condensed: x GENERATED_METADATA_INTEGRITY x2055, x ANCHORS_VALID x293, x SPEC_DOC_INTEGRITY x269, x FRONTMATTER_VALID x125, x GREP_CONVENTION x120, x GRAPH_METADATA_CHILD_IDENTITY x108, x SCAFFOLD_NEVER_TOUCHED x86, x METADATA_DISK_PATH_CONSISTENCY x72, x FILE_EXISTS x65, x LEVEL_MATCH x65, x TEMPLATE_SOURCE x49, x FRONTMATTER_MEMORY_BLOCK x35, x SPEC_DOC_SUFFICIENCY x24, x GENERATED_METADATA_DRIFT x10, x STATUS_CROSS_DOC_CONSISTENCY x7]
 ### phase_5 exit_policy outcome: exit=2 (preview could not fully run)
 --- stderr tail (full stderr):
@@ -554,7 +553,7 @@ SUBSTITUTION (recorded): the task asked for 5 upgraded packets, but the apply wr
 (manifest refusal: Invalid string length; 'no packet changes were made'), so zero packets were
 upgraded and no post-upgrade validation can exist. The 5 packets below are the first five from
 the phase_5 failing list; validating them shows the corpus is unchanged and still failing.
-$ bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/cli-external-orchestration/026-cli-external-parent --strict
+$ bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-cli-orchestration/026-cli-external-parent --strict
 exit=2
 
 ### EVIDENCE FILE / WORKTREE CHECKS

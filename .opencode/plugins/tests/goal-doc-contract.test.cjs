@@ -25,10 +25,10 @@ test('every repository path a goal document cites still exists', () => {
     '.skilled/hooks/goal/README.md',
     '.skilled/hooks/goal/goal-plugin.md',
     '.skilled/skills/system-skilled-advisor/manual-testing-playbook/cli-hooks-and-plugin/goal-opencode-plugin.md',
-    '.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md',
-    '.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook.md',
-    '.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/goal-hook/goal-hook.md',
-    '.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md',
+    '.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md',
+    '.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook.md',
+    '.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/goal-hook/goal-hook.md',
+    '.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md',
   ];
   // Only paths inside the two trees this contract owns; a reference to a spec
   // packet or an external file is not this test's business.
@@ -51,7 +51,7 @@ test('every repository path a goal document cites still exists', () => {
 });
 
 test('the plugin suite count a playbook states matches the suite it names', () => {
-  const playbook = read('.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md');
+  const playbook = read('.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md');
   const stated = [...playbook.matchAll(/(\d+)\/\1\b/g)].map((m) => Number(m[1]));
   assert.ok(stated.length > 0, 'the playbook states a suite count');
 

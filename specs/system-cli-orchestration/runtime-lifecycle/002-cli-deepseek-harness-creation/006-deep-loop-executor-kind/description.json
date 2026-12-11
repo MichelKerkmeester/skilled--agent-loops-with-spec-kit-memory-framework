@@ -1,0 +1,26 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/006-deep-loop-executor-kind",
+  "description": "Fan-out has no `cli-deepseek-harness` executor kind, so a deep-loop lineage cannot dispatch dsh at all",
+  "keywords": [
+    "fan-out",
+    "cli-deepseek-harness",
+    "executor",
+    "kind",
+    "deep-loop",
+    "lineage",
+    "cannot",
+    "dispatch",
+    "dsh"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.167Z",
+  "specId": "006",
+  "folderSlug": "deep-loop-executor-kind",
+  "parentChain": [
+    "system-cli-orchestration",
+    "runtime-lifecycle",
+    "002-cli-deepseek-harness-creation"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

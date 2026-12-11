@@ -70,7 +70,7 @@ The type gap is closed by `tsconfig.pi.json` at the repo root, covering the two 
 | `.hermes/plugins/repo-guards/__init__.py` | Modified | `_open_spec_gate`, `_spec_gate_notice`, `_spec_gate_denial`, the enforced write block in `pre_tool_call`, the notice merged into `_result_advisory`; the prompt-time question read retired |
 | `.hermes/plugins/repo-guards/tests/test_repo_guards.py` | Modified | The two gate tests rewritten to the mutation-time contract; shebang added for the header guard |
 | `.hermes/plugins/repo-guards/plugin.yaml` | Modified | Manifest description no longer claims a prompt-time question |
-| `.hermes/SYNC.md`, `.skilled/skills/cli-external-orchestration/cli-hermes/references/hook-contract.md` | Modified | Hook-map rows for classify, the enforced write block and the once-per-session notice |
+| `.hermes/SYNC.md`, `.skilled/skills/system-cli-orchestration/cli-hermes/references/hook-contract.md` | Modified | Hook-map rows for classify, the enforced write block and the once-per-session notice |
 | `.skilled/.../cli-hermes/manual-testing-playbook/goal-hook/advisor-brief-and-gate-delivery.md` | Renamed + rewritten | HERMES-028 now contracts mutation-time delivery and records three live sessions |
 | `.skilled/.../cli-hermes/manual-testing-playbook/manual-testing-playbook.md` | Modified | Both index rows repointed at the renamed page |
 | `.skilled/.../manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md` | Modified | Classify is silent; the read-only live run no longer greps for a notice it cannot exercise |

@@ -55,7 +55,7 @@ Other: documents relocated to the skill that applies them.
 
 ### Key Components
 - **sk-code universal references**: evidence, root cause, restraint and scope, which the implement, debug and verify workflows already cite.
-- **sk-git, cli-external-orchestration, sk-doc references**: blast radius, delegation and hub routing beside the workflows that act on them.
+- **sk-git, system-cli-orchestration, sk-doc references**: blast radius, delegation and hub routing beside the workflows that act on them.
 
 ### Data Flow
 A session loads a skill's workflow reference, which links to the rule beside it. `AGENTS.md` links to the same paths for its headline clauses.

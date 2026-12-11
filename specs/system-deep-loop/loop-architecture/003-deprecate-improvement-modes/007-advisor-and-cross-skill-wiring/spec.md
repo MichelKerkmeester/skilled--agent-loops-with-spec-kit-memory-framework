@@ -45,7 +45,7 @@ This is **Phase 7** of the agent-improvement and model-benchmark removal packet.
 **Deliverables**:
 - Advisor: alias groups, the `deep-improvement` fold, explicit boosts, projection entries, Python catalog, fixtures, holdout prompts, drift guard and scorer tests
 - sk-doc: hub rows, the model and agent families of `sk-create-benchmark`, family-registry test, durable-directory manifest, validators and allowlists
-- CLI skills, cli-classifier, sk-code and system-spec-kit docs and tests in `scratch/files.txt`
+- CLI skills, sk-code and system-spec-kit docs and tests in `scratch/files.txt`
 
 **Changelog**:
 - When this phase closes, refresh the matching file in ../changelog/ using the parent packet number plus this phase folder name.
@@ -71,7 +71,7 @@ No prompt routes to a removed mode, and no other skill depends on one.
 ### In Scope
 - Advisor: alias groups, the `deep-improvement` fold, explicit boosts, projection entries, Python catalog, fixtures, holdout prompts, drift guard and scorer tests
 - sk-doc: hub rows, the model and agent families of `sk-create-benchmark`, family-registry test, durable-directory manifest, validators and allowlists
-- CLI skills, cli-classifier, sk-code and system-spec-kit docs and tests in `scratch/files.txt`
+- CLI skills, sk-code and system-spec-kit docs and tests in `scratch/files.txt`
 
 ### Out of Scope
 - Generated bridges, skill graph and retrieval fixtures - regenerated in phase 010

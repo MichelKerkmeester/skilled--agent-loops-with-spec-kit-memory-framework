@@ -99,7 +99,7 @@ const NON_HUBS = ['sk-git', 'system-code-graph', 'system-skill-advisor', 'system
 // against per-hub route-shape and volume evidence.
 const RECOMMENDED_ORDER = [
   'sk-prompt',
-  'cli-external-orchestration',
+  'system-cli-orchestration',
   'mcp-tooling',
   'system-deep-loop',
   'sk-doc',

@@ -238,7 +238,7 @@ Two released `sk-code-quality` entries name an internal scenario id and carry te
 <!-- ANCHOR:adr-003-context -->
 ### Context
 
-The cli-external-orchestration playbook root sat in `routingGoldRoots`, which the corpus manifest reserves for homogeneous routing-oracle hubs. That hub holds 10 routing-gold files and 14 hermetic operator scenarios that carry no expected workflow mode. The 14 escaped the operator validator only because of the broad entry.
+The system-cli-orchestration playbook root sat in `routingGoldRoots`, which the corpus manifest reserves for homogeneous routing-oracle hubs. That hub holds 10 routing-gold files and 14 hermetic operator scenarios that carry no expected workflow mode. The 14 escaped the operator validator only because of the broad entry.
 
 ### Constraints
 
@@ -275,7 +275,7 @@ The cli-external-orchestration playbook root sat in `routingGoldRoots`, which th
 ### Consequences
 
 **What improves**:
-- `validate-playbook-package.cjs --package cli-external-orchestration` prints `PASS ... operator=14 routing_gold_excluded=10 violations=0`.
+- `validate-playbook-package.cjs --package system-cli-orchestration` prints `PASS ... operator=14 routing_gold_excluded=10 violations=0`.
 
 **What it costs**:
 - The narrowing exposed one older warning, the missing result-persistence marker, which the root playbook now carries (tasks T019).

@@ -15,9 +15,9 @@ trigger_phrases:
 
 `.devin/hooks/` is an index of the hooks a Devin session runs in this repository. Devin finds each one by reading its own config file, [`.devin/hooks.v1.json`](../hooks.v1.json). Every command in that file names a real path under `.skilled/`. Nothing in this folder runs. A broken link costs you a lookup and costs the session nothing.
 
-The folder holds 29 links, one per entry. Twelve point into `.skilled/hooks/`, where a thin adapter reads the payload and hands the decision to a runtime-neutral core. Eleven point into an owning skill. The last six are whole programs under `.skilled/bin/` or `.skilled/scripts/`. `check-dist-staleness.sh` is Python despite the suffix.
+The folder holds 28 links, one per entry. Eleven point into `.skilled/hooks/`, where a thin adapter reads the payload and hands the decision to a runtime-neutral core. Eleven point into an owning skill. The last six are whole programs under `.skilled/bin/` or `.skilled/scripts/`. `check-dist-staleness.sh` is Python despite the suffix.
 
-Of the eleven, eight are spec-kit runtime hooks and two are `sk-git` hook scripts. The remaining one is the sk-code dist-staleness check. Three links land on compiled output in `runtime/dist/`, which the spec-kit package builds from the `.ts` sources in `.skilled/skills/system-spec-kit/runtime/hooks/devin/`.
+Of the skill links, eight are spec-kit runtime hooks and two are `sk-git` hook scripts. The remaining one is the sk-code dist-staleness check. Three links land on compiled output in `runtime/dist/`, which the spec-kit package builds from the `.ts` sources in `.skilled/skills/system-spec-kit/runtime/hooks/devin/`.
 
 One link needs a word of its own. `env-secret-guard-after.cjs` is a one-line re-export of the guard next to it, because the Codex installer identifies a hook by its script path and one file cannot sit on two events.
 
@@ -66,7 +66,7 @@ The config is generated. `hook-registry.json` names each hook once with its per-
 One row per link. The Event column names the Devin event and matcher that carries the entry. The core column is the file the link resolves to, written from the repository root. Two entries carry two registrations each: `goal-inject.mjs` on two events and `spec-gate-enforce.mjs` on two PreToolUse matchers, so the 29 links carry 31 registrations. The Event column writes `exec` for a matcher of `^exec$`. Only the two env-secret matchers also carry `bash`, `run-command` and `run_command`.
 
 <details>
-<summary>All 29 entries</summary>
+<summary>All 28 entries</summary>
 
 | Entry | Event | Real file or core | Effect |
 |---|---|---|---|
@@ -90,7 +90,6 @@ One row per link. The Event column names the Devin event and matcher that carrie
 | `env-secret-guard.cjs` | PreToolUse read, edit, write, grep, exec, multiedit, patch, apply_patch, apply-patch, bash, run-command, run_command | `.skilled/hooks/env-secret-guard/command-hook/env-secret-guard.cjs` | Denies a call that would print or change a guarded dotenv value. |
 | `post-edit-quality.cjs` | PostToolUse edit, write | `.skilled/hooks/post-edit-quality/devin/post-edit-quality.cjs` | Adds the quality warning for the edited file. |
 | `dispatch-audit-posttooluse.mjs` | PostToolUse exec | `.skilled/hooks/cli-dispatch/devin/dispatch-audit-posttooluse.mjs` | Appends a redacted audit line for a completed dispatch. |
-| `classifier-injection-screen-posttooluse.mjs` | PostToolUse webfetch | `.skilled/hooks/classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs` | Adds a warning when fetched text reads as instructions. |
 | `decision-capture-posttooluse.mjs` | PostToolUse ask_user_question | `.skilled/hooks/decision-capture/devin/decision-capture-posttooluse.mjs` | Queues the answered question for the capture log. |
 | `env-secret-guard-after.cjs` | PostToolUse exec | `.skilled/hooks/env-secret-guard/command-hook/env-secret-guard-after.cjs` | Undoes a dotenv write and reports a dotenv value in the output. |
 | `permission-request-policy.mjs` | PermissionRequest | `.skilled/skills/system-spec-kit/runtime/hooks/devin/permission-request-policy.mjs` | Approves an exempt write or a clean exec call. Everything else is denied. |

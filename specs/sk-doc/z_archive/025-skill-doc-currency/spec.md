@@ -91,7 +91,7 @@ Every statement a skill document makes about an executor, a canon rule, a routin
 
 ### In Scope
 
-- Documentation currency repair across twelve skill roots: `cli-external-orchestration`, `system-deep-loop`, `mcp-code-mode`, `mcp-tooling`, `sk-doc`, `sk-code`, `sk-design`, `sk-git`, `sk-prompt`, `system-skill-advisor`, `system-spec-kit`, and the `.opencode/install-guides/` install surface.
+- Documentation currency repair across twelve skill roots: `system-cli-orchestration`, `system-deep-loop`, `mcp-code-mode`, `mcp-tooling`, `sk-doc`, `sk-code`, `sk-design`, `sk-git`, `sk-prompt`, `system-skill-advisor`, `system-spec-kit`, and the `.opencode/install-guides/` install surface.
 - Canon self-consistency repair inside `sk-doc/sk-create-skill` — the authority every other child in this packet cites when deciding whether a document conforms.
 - Derivation and detection mechanisms that make re-rot visible: versioned CLI help fixtures, a prose-versus-module conformance test, a relative-link resolver, a dangling-symlink check, and cardinality assertions.
 - Repair of the `mcp-tooling` leaf manifest so the fleet gate returns to green, and capture of the true fleet pass count as the program baseline.
@@ -113,8 +113,8 @@ Summary across all phases; per-phase detail lives in each child's `plan.md`.
 
 | File Path | Change Type | Phase | Description |
 |-----------|-------------|-------|-------------|
-| `.opencode/skills/cli-external-orchestration/{cli-claude-code,cli-codex,cli-cursor,cli-devin}/references/**` | Modify | 001 | Flag tables, invocation forms and permission/model surfaces regenerated from versioned CLI help fixtures |
-| `.opencode/skills/cli-external-orchestration/{cli-opencode,cli-pi}/**` | Modify | 001 | New-audit surface; carries the two synthesis-discovered gaps |
+| `.opencode/skills/system-cli-orchestration/{cli-claude-code,cli-codex,cli-cursor,cli-devin}/references/**` | Modify | 001 | Flag tables, invocation forms and permission/model surfaces regenerated from versioned CLI help fixtures |
+| `.opencode/skills/system-cli-orchestration/{cli-opencode,cli-pi}/**` | Modify | 001 | New-audit surface; carries the two synthesis-discovered gaps |
 | `.opencode/skills/system-deep-loop/**/{SKILL.md,references/**}` | Modify | 001 | Executor-kind lists derived from the executor schema and the council allowlist |
 | `.opencode/commands/deep/assets/deep-*-{auto,confirm}.yaml` | Modify | 001 | Copilot branch disposition |
 | `.opencode/skills/{mcp-code-mode,mcp-tooling}/**` | Modify | 001 | Tool catalog, namespace examples, hub topology, leaf manifest |

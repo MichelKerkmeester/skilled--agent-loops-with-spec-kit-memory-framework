@@ -202,7 +202,7 @@
     ],
     "causal_summary": "A hub serves compiled routing only after it earns the `compiled-serving` verdict, and the only tool that measured it was retired",
     "created_at": "2026-09-19T05:30:03Z",
-    "last_save_at": "2026-11-10T05:48:21.698Z",
+    "last_save_at": "2026-12-11T15:09:23.789Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,13 +212,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4edae99c8e4c08be685aad97fb9fb1148bfa99dc15b33d879e63dcd4d3fff990",
+    "source_fingerprint": "sha256:78666a80703b5e17867b7052a534c835ba32ae52dacbd206389a7a94c67df8c8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "89d4e38f143620728f0f00e4c802ede224e322dffcdaddfb0d23194c92df05aa",
       "plan.md": "50aa30713d4bec4c3f5689dc7615d2208cbd81762d0f102bf5b29aac85cc9641",
       "tasks.md": "b1f10c84014cf4b52129b325e15b66c88c5a3753950824ca71de67d56bca758b",
-      "implementation-summary.md": "9de09b2b9538560b3eac9bf7bacb2d5188de8dc1a58c57725444334f0d70b265"
+      "implementation-summary.md": "d0583f8586beb683aeee3884baec6423b2829a11402001dcc2d784913d88bc85"
     },
     "last_active_at": null
   }

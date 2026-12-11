@@ -247,7 +247,6 @@ index bb889f101ab..06b700c289b 100644
 -**Skill-owned concerns are indexed here too**: the tree above shows only the concerns whose *real code* lives in this hub. Every skill-owned concern is additionally present as per-runtime symlinks under `<concern>/<runtime>/` (real code stays in the owning skill, as "Full index + kill-switches" above describes): `skill-advisor/`, `spec-gate/`, `session-lifecycle/`, `completion/`, `directive-lifecycle/`, `git-preflight/`, `git-message-gate/`, `dist-freshness/`, `codex-watchdog/`, and `permission-policy/`. The same pattern covers the bin-backed concerns: `git-live-follow/` and `git-primary-reconcile/` hold one symlink per runtime into `.skilled/bin/` and are indexed in the additional-hooks table below. DSH's skill-owned adapters follow it too: `skill-advisor/dsh/`, `spec-gate/dsh/`, `session-lifecycle/dsh/`, `completion/dsh/`, `git-preflight/dsh/` and `git-message-gate/dsh/` hold index links to the real files in `system-skill-advisor/hooks/dsh/`, `system-spec-kit/runtime/hooks/dsh/` and `sk-git/scripts/hooks/dsh/`.
 +**Skill-owned concerns are indexed here too**: the tree above shows only the concerns whose *real code* lives in this hub. Every skill-owned concern is additionally present as per-runtime symlinks under `<concern>/<runtime>/` (real code stays in the owning skill, as "Full index + kill-switches" above describes): `skill-advisor/`, `spec-gate/`, `session-lifecycle/`, `completion/`, `directive-lifecycle/`, `git-preflight/`, `git-message-gate/`, `dist-freshness/`, and `permission-policy/`. The same pattern covers the bin-backed concerns: `git-live-follow/` and `git-primary-reconcile/` hold one symlink per runtime into `.skilled/bin/` and are indexed in the additional-hooks table below. `codex-global-hooks-check/` holds three links into `.skilled/bin/` and one into `.opencode/plugins/`. DSH's skill-owned adapters follow it too: `skill-advisor/dsh/`, `spec-gate/dsh/`, `session-lifecycle/dsh/`, `completion/dsh/`, `git-preflight/dsh/` and `git-message-gate/dsh/` hold index links to the real files in `system-skill-advisor/hooks/dsh/`, `system-spec-kit/runtime/hooks/dsh/` and `sk-git/scripts/hooks/dsh/`.
  
- Pi's portable adapters live here too, in per-concern `pi/` subfolders (`dispatch/pi/`, `env-secret-guard/pi/`, `mcp-route-guard/pi/`, `overlay-guard/pi/`, `post-edit-quality/pi/`, `task-dispatch/pi/`, `classifier-injection-screen/pi/`, `decision-capture/pi/`, `goal/pi/`, `session-handover/pi/`), Pi auto-discovers `.pi/extensions/`, whose one-line entry files re-export these adapters, so each adapter loads from its own folder and the imports Pi resolves are relative to that folder. A few adapters also carry a long specifier left from the link-based layout. It does not resolve from the adapter's folder, so under Pi it never loads. OpenCode (`.opencode/plugins/*.js`) remains the runtime whose adapter files genuinely cannot live here: its plugins are real modules in a fixed folder that its loader scans, so only their path to these cores changed. For browsability, each concern's `opencode/` subfolder holds a *relative symlink back into* `.opencode/plugins/`, the reverse of Pi's direction: nothing loads through the OpenCode symlink (verified: the loader globs only `.opencode/plugins/`, not the tree), it is a documentation mirror so the tree shows OpenCode beside the other runtimes. Cursor's multiplexed `post-tool-use.mjs` proxy is indexed under both `dispatch/cursor/` and `post-edit-quality/cursor/` because one live adapter serves both concerns.
  
 @@ -298,7 +294,7 @@ Expected result: `ok`, no module-resolution error (repeat for `sk-code-post-edit
  grep -n COMMENT_CHECKER .skilled/scripts/git-hooks/pre-commit
@@ -261,7 +260,6 @@ index bb889f101ab..06b700c289b 100644
 @@ -306,7 +302,6 @@ Expected result: a `COMMENT_CHECKER=${SOURCE_ROOT}/skills/sk-code/sk-code-qualit
  
  - [`injection-contract.md`](./injection-contract.md): what every hook (including the ones that stayed in their skill) actually injects.
- - Per-concern READMEs: [`dispatch/`](./dispatch/README.md), [`mcp-route-guard/`](./mcp-route-guard/README.md), [`overlay-guard/`](./overlay-guard/README.md), [`env-secret-guard/`](./env-secret-guard/README.md), [`post-edit-quality/`](./post-edit-quality/README.md), [`classifier-injection-screen/`](./classifier-injection-screen/README.md), [`task-dispatch/`](./task-dispatch/README.md), [`shared/`](./shared/README.md).
 -- [`git/README.md`](./git/README.md): the git commit-hooks installer nested in this tree.
  - [`../scripts/git-hooks/README.md`](../scripts/git-hooks/README.md): the primary git-hooks installer, whose `pre-commit` carries its own comment-hygiene gate.
  - [`../../.claude/hooks/README.md`](../../.claude/hooks/README.md), [`../../.cursor/hooks/README.md`](../../.cursor/hooks/README.md), [`../../.devin/hooks/README.md`](../../.devin/hooks/README.md), [`../../.codex/hooks/README.md`](../../.codex/hooks/README.md): per-runtime discovery mirrors pointing back into this tree.
@@ -1400,7 +1398,6 @@ index e34301198f0..35b0dc0a09e 100644
 -| TypeScript | `hook-flags.ts` | Pi, Claude `.ts` adapters | Typed `createRequire` facade over `.cjs`. |
  | POSIX sh | `hook-flags.sh` | Shell entrypoints (dist-freshness, git hooks, `validate.sh`) | `source` + `hook_enabled <concern>` or `hook_flag_on <name>`. Default-shape flags only. |
  | CommonJS | `hook-adapter-shared.cjs` | `mcp-route-guard/{claude,codex,devin}`, `task-dispatch/{claude,devin}`, `post-edit-quality/{claude,codex,devin}` | `require()`; `readStdin()` + `parseJsonFailOpen()`. |
- | ESM | `hook-adapter-shared.cjs` | `classifier-injection-screen/{claude,devin}`, `dispatch/{claude,codex,cursor,devin}` (preflight), `dispatch/{claude,codex,devin}` (audit), `goal/{cursor,devin}`, `mcp-route-guard/cursor`, `task-dispatch/{cursor,claude}` | `import { readStdin }` from this folder's `hook-adapter-shared.cjs`, through a relative specifier that climbs from the adapter's runtime folder to the hooks root and then into `shared/`. Node reads the named exports from the CommonJS file. |
 @@ -57,7 +56,6 @@ The resolver family currently gates 25 concerns: `skill-advisor`, `spec-gate`, `
  shared/
  +-- hook-flags.cjs              # canonical kill-switch resolver (isHookEnabled, isFlagOn, concernFlag, isTruthy, LEGACY_ALIASES)
@@ -2070,7 +2067,7 @@ index 9b15312fbfb..2e56eb3242b 100644
 +      "auto_fixable_count": 0,
 +      "blocking_errors": [],
 +      "document_type": "readme",
-+      "file": ".skilled/skills/cli-external-orchestration/cli-mistral-vibe/README.md",
++      "file": ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/README.md",
 +      "return_code": 0,
 +      "total_issues": 0,
 +      "valid": true,
@@ -2157,9 +2154,6 @@ index 39baf6b497b..748f2975c11 100644
      ".",
      ".claude",
 @@ -47,8 +47,11 @@
-     ".skilled/hooks/classifier-injection-screen/opencode",
-     ".skilled/hooks/classifier-injection-screen/pi",
-     ".skilled/hooks/classifier-injection-screen/tests",
 -    ".skilled/hooks/codex-watchdog",
 -    ".skilled/hooks/codex-watchdog/opencode",
 +    ".skilled/hooks/codex-global-hooks-check",
@@ -2261,7 +2255,6 @@ index 9e455b54761..d830374c982 100644
  | `SYSTEM_HOOK_INSTALL_DISABLED` | unset (enabled) | truthy disable flag | Disables Codex hook installation and check mode. No aliases. | `.skilled/bin/install-codex-hooks.mjs`, `hooks/pi/session-start-advisories.ts` |
 -| `SYSTEM_GIT_COMMIT_HOOKS_DISABLED` | unset (enabled) | truthy disable flag | Emergency-off switch for the pre-commit chain. No aliases. Unset keeps every pre-commit gate active. The mass-deletion gate belongs to pre-push and has its own switch. | `.skilled/scripts/git-hooks/pre-commit`, `.skilled/hooks/git/pre-commit` |
 +| `SYSTEM_GIT_COMMIT_HOOKS_DISABLED` | unset (enabled) | truthy disable flag | Emergency-off switch for the pre-commit chain. No aliases. Unset keeps every pre-commit gate active. The mass-deletion gate belongs to pre-push and has its own switch. | `.skilled/scripts/git-hooks/pre-commit` |
- | `SYSTEM_INJECTION_SCREEN_DISABLED` | unset (enabled when a Jev credential is stored) | truthy disable flag | Disables the injection-screen advisory on the runtimes that wire it (Claude Code, Devin, OpenCode, Pi). The Jev feature switches also turn it off: `JEV_FEATURE_INJECTION_SCREEN=0` and `JEV_FEATURES=0`. | `.skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs` |
  | `SYSTEM_LIVE_SYNC_DISABLED` | unset (enabled) | truthy disable flag | Master switch for the whole live-sync loop: post-commit autosync publish, SessionStart primary reconcile, IDE follower auto-start, and self-heal hook auto-install. No aliases. | `.skilled/scripts/git-hooks/post-commit`, `.skilled/bin/check-git-hooks.sh`, `.skilled/bin/git-primary-reconcile.sh`, `.skilled/bin/git-live-follow.sh` |
  | `SYSTEM_PRIMARY_RECONCILE_DISABLED` | unset (enabled) | truthy disable flag | Disables SessionStart reconciliation of the clean primary live checkout only. Publish, follower, and self-heal legs keep running. No aliases. | `.skilled/bin/git-primary-reconcile.sh` |
 diff --git a/.skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json b/.skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json
@@ -2285,9 +2278,6 @@ index 1b0c92d7c96..75f5dddfc7e 100644
      ".skilled/changelog/skilled/README.md",
      ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
 @@ -102,8 +102,11 @@
-     ".skilled/hooks/classifier-injection-screen/opencode/README.md",
-     ".skilled/hooks/classifier-injection-screen/pi/README.md",
-     ".skilled/hooks/classifier-injection-screen/tests/README.md",
 -    ".skilled/hooks/codex-watchdog/README.md",
 -    ".skilled/hooks/codex-watchdog/opencode/README.md",
 +    ".skilled/hooks/codex-global-hooks-check/README.md",
@@ -2793,9 +2783,6 @@ index ecbe540a433..40ee443756c 100644
      "case": "lower",
      "maxPhraseLength": 120,
 @@ -82,8 +82,11 @@
-     ".skilled/hooks/classifier-injection-screen/opencode/README.md",
-     ".skilled/hooks/classifier-injection-screen/pi/README.md",
-     ".skilled/hooks/classifier-injection-screen/tests/README.md",
 -    ".skilled/hooks/codex-watchdog/README.md",
 -    ".skilled/hooks/codex-watchdog/opencode/README.md",
 +    ".skilled/hooks/codex-global-hooks-check/README.md",
@@ -13425,17 +13412,14 @@ index ecbe540a433..40ee443756c 100644
 -      13258
 +      13283
      ],
-     "2026 09 20 cli jev playbook re run": [
 -      287
 +      285
      ],
-     "2026 09 20 cli jev validation": [
 -      260,
 -      286
 +      258,
 +      284
      ],
-     "2026 09 26 cli jev validation": [
 -      261
 +      259
      ],
@@ -13443,7 +13427,6 @@ index ecbe540a433..40ee443756c 100644
 -      1565
 +      1563
      ],
-     "2026 10 03 injection screen run": [
 -      262
 +      260
      ],
@@ -15141,7 +15124,6 @@ index ecbe540a433..40ee443756c 100644
 -      11694
 +      11719
      ],
-     "advisor ambiguity cluster jev": [
 -      3855
 +      3853
      ],
@@ -15919,23 +15901,18 @@ index ecbe540a433..40ee443756c 100644
 -      17680
 +      17705
      ],
-     "advisor jev tie break arm": [
 -      3855
 +      3853
      ],
-     "advisor jev tie break goal": [
 -      3852
 +      3850
      ],
-     "advisor jev tie break plan": [
 -      3854
 +      3852
      ],
-     "advisor jev tie break summary": [
 -      3853
 +      3851
      ],
-     "advisor jev tie break tasks": [
 -      3856
 +      3854
      ],
@@ -18688,19 +18665,19 @@ index ecbe540a433..40ee443756c 100644
 -      9760
 +      9785
      ],
-     "align cli external orchestration": [
+     "align system cli orchestration": [
 -      9763
 +      9788
      ],
-     "align cli external orchestration implementation summary": [
+     "align system cli orchestration implementation summary": [
 -      9761
 +      9786
      ],
-     "align cli external orchestration plan": [
+     "align system cli orchestration plan": [
 -      9762
 +      9787
      ],
-     "align cli external orchestration tasks": [
+     "align system cli orchestration tasks": [
 -      9764
 +      9789
      ],
@@ -31257,7 +31234,6 @@ index ecbe540a433..40ee443756c 100644
 -      4013
 +      4011
      ],
-     "citation drift scan jev arm": [
 -      1789
 +      1787
      ],
@@ -31701,7 +31677,6 @@ index ecbe540a433..40ee443756c 100644
 -      3887
 +      3885
      ],
-     "classifier injection screen": [
 -      4284
 +      4282
      ],
@@ -32185,7 +32160,6 @@ index ecbe540a433..40ee443756c 100644
 -      15132
 +      15157
      ],
-     "claude injection screen": [
        65
      ],
      "claude live follow": [
@@ -34713,321 +34687,321 @@ index ecbe540a433..40ee443756c 100644
 -      321
 +      319
      ],
-     "cli external orchestration": [
+     "system cli orchestration": [
 -      3650,
 -      9039
 +      3648,
 +      9064
      ],
-     "cli external orchestration 1 0 0 0": [
+     "system cli orchestration 1 0 0 0": [
 -      321
 +      319
      ],
-     "cli external orchestration 1 1 0 0": [
+     "system cli orchestration 1 1 0 0": [
 -      322
 +      320
      ],
-     "cli external orchestration 1 2 0 0": [
+     "system cli orchestration 1 2 0 0": [
 -      323
 +      321
      ],
-     "cli external orchestration 1 3 0 0": [
+     "system cli orchestration 1 3 0 0": [
 -      324
 +      322
      ],
-     "cli external orchestration 1 4 0 0": [
+     "system cli orchestration 1 4 0 0": [
 -      325
 +      323
      ],
-     "cli external orchestration 1 4 1 0": [
+     "system cli orchestration 1 4 1 0": [
 -      326
 +      324
      ],
-     "cli external orchestration 1 4 2 0": [
+     "system cli orchestration 1 4 2 0": [
 -      327
 +      325
      ],
-     "cli external orchestration 1 4 3 0": [
+     "system cli orchestration 1 4 3 0": [
 -      328
 +      326
      ],
-     "cli external orchestration 1 4 4 0": [
+     "system cli orchestration 1 4 4 0": [
 -      329
 +      327
      ],
-     "cli external orchestration 1 4 5 0": [
+     "system cli orchestration 1 4 5 0": [
 -      330
 +      328
      ],
-     "cli external orchestration 1 5 0 0": [
+     "system cli orchestration 1 5 0 0": [
 -      331
 +      329
      ],
-     "cli external orchestration 1 6 0 0": [
+     "system cli orchestration 1 6 0 0": [
 -      332
 +      330
      ],
-     "cli external orchestration 1 7 0 0": [
+     "system cli orchestration 1 7 0 0": [
 -      333
 +      331
      ],
-     "cli external orchestration 1 7 1 0": [
+     "system cli orchestration 1 7 1 0": [
 -      334
 +      332
      ],
-     "cli external orchestration 1 7 10 0": [
+     "system cli orchestration 1 7 10 0": [
 -      335
 +      333
      ],
-     "cli external orchestration 1 7 11 0": [
+     "system cli orchestration 1 7 11 0": [
 -      336
 +      334
      ],
-     "cli external orchestration 1 7 12 0": [
+     "system cli orchestration 1 7 12 0": [
 -      337
 +      335
      ],
-     "cli external orchestration 1 7 13 0": [
+     "system cli orchestration 1 7 13 0": [
 -      338
 +      336
      ],
-     "cli external orchestration 1 7 14 0": [
+     "system cli orchestration 1 7 14 0": [
 -      339
 +      337
      ],
-     "cli external orchestration 1 7 2 0": [
+     "system cli orchestration 1 7 2 0": [
 -      340
 +      338
      ],
-     "cli external orchestration 1 7 3 0": [
+     "system cli orchestration 1 7 3 0": [
 -      341
 +      339
      ],
-     "cli external orchestration 1 7 4 0": [
+     "system cli orchestration 1 7 4 0": [
 -      342
 +      340
      ],
-     "cli external orchestration 1 7 5 0": [
+     "system cli orchestration 1 7 5 0": [
 -      343
 +      341
      ],
-     "cli external orchestration 1 7 6 0": [
+     "system cli orchestration 1 7 6 0": [
 -      344
 +      342
      ],
-     "cli external orchestration 1 7 7 0": [
+     "system cli orchestration 1 7 7 0": [
 -      345
 +      343
      ],
-     "cli external orchestration 1 7 8 0": [
+     "system cli orchestration 1 7 8 0": [
 -      346
 +      344
      ],
-     "cli external orchestration 1 7 9 0": [
+     "system cli orchestration 1 7 9 0": [
 -      347
 +      345
      ],
-     "cli external orchestration 1 8 0 0": [
+     "system cli orchestration 1 8 0 0": [
 -      348
 +      346
      ],
-     "cli external orchestration 2 0 0 0": [
+     "system cli orchestration 2 0 0 0": [
 -      349
 +      347
      ],
-     "cli external orchestration 2 1 0 0": [
+     "system cli orchestration 2 1 0 0": [
 -      350
 +      348
      ],
-     "cli external orchestration benchmark": [
+     "system cli orchestration benchmark": [
 -      320
 +      318
      ],
-     "cli external orchestration changelog retrofit": [
+     "system cli orchestration changelog retrofit": [
 -      9464
 +      9489
      ],
-     "cli external orchestration changelog rewrite": [
+     "system cli orchestration changelog rewrite": [
 -      9464
 +      9489
      ],
-     "cli external orchestration changelog rewrite plan": [
+     "system cli orchestration changelog rewrite plan": [
 -      9463
 +      9488
      ],
-     "cli external orchestration changelog rewrite status": [
+     "system cli orchestration changelog rewrite status": [
 -      9462
 +      9487
      ],
-     "cli external orchestration changelog rewrite tasks": [
+     "system cli orchestration changelog rewrite tasks": [
 -      9465
 +      9490
      ],
-     "cli external orchestration compiled routing": [
+     "system cli orchestration compiled routing": [
 -      632,
 -      635
 +      630,
 +      633
      ],
-     "cli external orchestration conversation plan": [
+     "system cli orchestration conversation plan": [
 -      8958
 +      8983
      ],
-     "cli external orchestration conversation scenarios": [
+     "system cli orchestration conversation scenarios": [
 -      8959
 +      8984
      ],
-     "cli external orchestration conversation tasks": [
+     "system cli orchestration conversation tasks": [
 -      8960
 +      8985
      ],
-     "cli external orchestration eighth mode": [
+     "system cli orchestration eighth mode": [
 -      3817
 +      3815
      ],
-     "cli external orchestration feature catalog": [
+     "system cli orchestration feature catalog": [
 -      635
 +      633
      ],
-     "cli external orchestration hub capabilities": [
+     "system cli orchestration hub capabilities": [
 -      635
 +      633
      ],
-     "cli external orchestration hub router scoring": [
+     "system cli orchestration hub router scoring": [
 -      631
 +      629
      ],
-     "cli external orchestration implementation summary": [
+     "system cli orchestration implementation summary": [
 -      8957
 +      8982
      ],
-     "cli external orchestration skill benchmark artifacts": [
+     "system cli orchestration skill benchmark artifacts": [
 -      320
 +      318
      ],
-     "cli external orchestration smart routing": [
+     "system cli orchestration smart routing": [
 -      319,
 -      631
 +      317,
 +      629
      ],
-     "cli external orchestration v1 0 0 0": [
+     "system cli orchestration v1 0 0 0": [
 -      321
 +      319
      ],
-     "cli external orchestration v1 1 0 0": [
+     "system cli orchestration v1 1 0 0": [
 -      322
 +      320
      ],
-     "cli external orchestration v1 2 0 0": [
+     "system cli orchestration v1 2 0 0": [
 -      323
 +      321
      ],
-     "cli external orchestration v1 3 0 0": [
+     "system cli orchestration v1 3 0 0": [
 -      324
 +      322
      ],
-     "cli external orchestration v1 4 0 0": [
+     "system cli orchestration v1 4 0 0": [
 -      325
 +      323
      ],
-     "cli external orchestration v1 4 1 0": [
+     "system cli orchestration v1 4 1 0": [
 -      326
 +      324
      ],
-     "cli external orchestration v1 4 2 0": [
+     "system cli orchestration v1 4 2 0": [
 -      327
 +      325
      ],
-     "cli external orchestration v1 4 3 0": [
+     "system cli orchestration v1 4 3 0": [
 -      328
 +      326
      ],
-     "cli external orchestration v1 4 4 0": [
+     "system cli orchestration v1 4 4 0": [
 -      329
 +      327
      ],
-     "cli external orchestration v1 4 5 0": [
+     "system cli orchestration v1 4 5 0": [
 -      330
 +      328
      ],
-     "cli external orchestration v1 5 0 0": [
+     "system cli orchestration v1 5 0 0": [
 -      331
 +      329
      ],
-     "cli external orchestration v1 6 0 0": [
+     "system cli orchestration v1 6 0 0": [
 -      332
 +      330
      ],
-     "cli external orchestration v1 7 0 0": [
+     "system cli orchestration v1 7 0 0": [
 -      333
 +      331
      ],
-     "cli external orchestration v1 7 1 0": [
+     "system cli orchestration v1 7 1 0": [
 -      334
 +      332
      ],
-     "cli external orchestration v1 7 10 0": [
+     "system cli orchestration v1 7 10 0": [
 -      335
 +      333
      ],
-     "cli external orchestration v1 7 11 0": [
+     "system cli orchestration v1 7 11 0": [
 -      336
 +      334
      ],
-     "cli external orchestration v1 7 12 0": [
+     "system cli orchestration v1 7 12 0": [
 -      337
 +      335
      ],
-     "cli external orchestration v1 7 13 0": [
+     "system cli orchestration v1 7 13 0": [
 -      338
 +      336
      ],
-     "cli external orchestration v1 7 14 0": [
+     "system cli orchestration v1 7 14 0": [
 -      339
 +      337
      ],
-     "cli external orchestration v1 7 2 0": [
+     "system cli orchestration v1 7 2 0": [
 -      340
 +      338
      ],
-     "cli external orchestration v1 7 3 0": [
+     "system cli orchestration v1 7 3 0": [
 -      341
 +      339
      ],
-     "cli external orchestration v1 7 4 0": [
+     "system cli orchestration v1 7 4 0": [
 -      342
 +      340
      ],
-     "cli external orchestration v1 7 5 0": [
+     "system cli orchestration v1 7 5 0": [
 -      343
 +      341
      ],
-     "cli external orchestration v1 7 6 0": [
+     "system cli orchestration v1 7 6 0": [
 -      344
 +      342
      ],
-     "cli external orchestration v1 7 7 0": [
+     "system cli orchestration v1 7 7 0": [
 -      345
 +      343
      ],
-     "cli external orchestration v1 7 8 0": [
+     "system cli orchestration v1 7 8 0": [
 -      346
 +      344
      ],
-     "cli external orchestration v1 7 9 0": [
+     "system cli orchestration v1 7 9 0": [
 -      347
 +      345
      ],
-     "cli external orchestration v1 8 0 0": [
+     "system cli orchestration v1 8 0 0": [
 -      348
 +      346
      ],
-     "cli external orchestration v2 0 0 0": [
+     "system cli orchestration v2 0 0 0": [
 -      349
 +      347
      ],
-     "cli external orchestration v2 1 0 0": [
+     "system cli orchestration v2 1 0 0": [
 -      350
 +      348
      ],
@@ -35303,117 +35277,89 @@ index ecbe540a433..40ee443756c 100644
 -      18195
 +      18220
      ],
-     "cli jev": [
 -      8994
 +      9019
      ],
-     "cli jev 0 1 0 0": [
 -      264,
 -      289
 +      262,
 +      287
      ],
-     "cli jev 0 1 1 0": [
 -      290
 +      288
      ],
-     "cli jev 0 1 10 0": [
 -      291
 +      289
      ],
-     "cli jev 0 1 11 0": [
 -      292
 +      290
      ],
-     "cli jev 0 1 2 0": [
 -      293
 +      291
      ],
-     "cli jev 0 1 3 0": [
 -      294
 +      292
      ],
-     "cli jev 0 1 4 0": [
 -      295
 +      293
      ],
-     "cli jev 0 1 5 0": [
 -      296
 +      294
      ],
-     "cli jev 0 1 6 0": [
 -      297
 +      295
      ],
-     "cli jev 0 1 7 0": [
 -      298
 +      296
      ],
-     "cli jev 0 1 8 0": [
 -      299
 +      297
      ],
-     "cli jev 0 1 9 0": [
 -      300
 +      298
      ],
-     "cli jev 0 2 0 0": [
 -      265
 +      263
      ],
-     "cli jev authenticated verification": [
 -      285
 +      283
      ],
-     "cli jev benchmark": [
 -      284
 +      282
      ],
-     "cli jev benchmark index": [
 -      288
 +      286
      ],
-     "cli jev benchmark reports": [
 -      288
 +      286
      ],
-     "cli jev canary replay baseline": [
 -      3892
 +      3890
      ],
-     "cli jev capabilities": [
 -      302
 +      300
      ],
-     "cli jev changelog entry": [
 -      17970
 +      17995
      ],
-     "cli jev changelog evidence": [
 -      17968
 +      17993
      ],
-     "cli jev changelog retrofit": [
 -      9469
 +      9494
      ],
-     "cli jev changelog rewrite": [
 -      9469
 +      9494
      ],
-     "cli jev changelog rewrite plan": [
 -      9468
 +      9493
      ],
-     "cli jev changelog rewrite status": [
 -      9467
 +      9492
      ],
-     "cli jev changelog rewrite tasks": [
 -      9470
 +      9495
      ],
-     "cli jev closeout": [
 -      3814,
 -      3838,
 -      3841
@@ -35421,35 +35367,28 @@ index ecbe540a433..40ee443756c 100644
 +      3836,
 +      3839
      ],
-     "cli jev creation": [
 -      3817
 +      3815
      ],
-     "cli jev decoupling": [
 -      3828,
 -      3831
 +      3826,
 +      3829
      ],
-     "cli jev disposition table": [
 -      3893
 +      3891
      ],
-     "cli jev feature catalog": [
 -      302,
 -      3808
 +      300,
 +      3806
      ],
-     "cli jev git mv plan": [
 -      3891
 +      3889
      ],
-     "cli jev git mv whole hub": [
 -      3892
 +      3890
      ],
-     "cli jev hub": [
 -      3823,
 -      3824,
 -      3843
@@ -35457,87 +35396,66 @@ index ecbe540a433..40ee443756c 100644
 +      3822,
 +      3841
      ],
-     "cli jev hub identity": [
 -      264
 +      262
      ],
-     "cli jev hub migration": [
 -      3845
 +      3843
      ],
-     "cli jev hub move": [
 -      3892
 +      3890
      ],
-     "cli jev hub move goal": [
 -      3889
 +      3887
      ],
-     "cli jev hub move plan": [
 -      3891
 +      3889
      ],
-     "cli jev hub move status": [
 -      3890
 +      3888
      ],
-     "cli jev hub move summary": [
 -      3890
 +      3888
      ],
-     "cli jev hub move tasks": [
 -      3893
 +      3891
      ],
-     "cli jev hub routing baseline": [
 -      260
 +      258
      ],
-     "cli jev hub routing phrasings": [
 -      261
 +      259
      ],
-     "cli jev implementation summary": [
 -      8992
 +      9017
      ],
-     "cli jev into cli classifier": [
 -      3892
 +      3890
      ],
-     "cli jev into cli classifier criteria": [
 -      3889
 +      3887
      ],
-     "cli jev joins the compiled serving closure": [
 -      265
 +      263
      ],
-     "cli jev manual testing playbook benchmark": [
 -      284
 +      282
      ],
-     "cli jev mode of cli classifier": [
 -      267
 +      265
      ],
-     "cli jev move kill criterion": [
 -      3889
 +      3887
      ],
-     "cli jev move results": [
 -      3890
 +      3888
      ],
-     "cli jev overview fix": [
 -      4308
 +      4306
      ],
-     "cli jev parent hub": [
 -      3845
 +      3843
      ],
-     "cli jev pipefail": [
 -      18011,
 -      18012,
 -      18013,
@@ -35549,21 +35467,17 @@ index ecbe540a433..40ee443756c 100644
 +      18039,
 +      18040
      ],
-     "cli jev plan": [
 -      8993
 +      9018
      ],
-     "cli jev playbook": [
 -      306,
 -      3808
 +      304,
 +      3806
      ],
-     "cli jev playbook remediation": [
 -      3844
 +      3842
      ],
-     "cli jev playbook run": [
 -      260,
 -      261,
 -      286
@@ -35571,35 +35485,27 @@ index ecbe540a433..40ee443756c 100644
 +      259,
 +      284
      ],
-     "cli jev post migration re verification": [
 -      287
 +      285
      ],
-     "cli jev replay baseline goal": [
 -      3889
 +      3887
      ],
-     "cli jev replay baseline tasks": [
 -      3893
 +      3891
      ],
-     "cli jev replay results": [
 -      3890
 +      3888
      ],
-     "cli jev route replay plan": [
 -      3891
 +      3889
      ],
-     "cli jev router": [
 -      282
 +      280
      ],
-     "cli jev routing": [
 -      282
 +      280
      ],
-     "cli jev run keyword": [
 -      17994,
 -      17995,
 -      17996,
@@ -35613,95 +35519,73 @@ index ecbe540a433..40ee443756c 100644
 +      18023,
 +      18024
      ],
-     "cli jev skill packet": [
 -      3796
 +      3794
      ],
-     "cli jev skill packet acceptance criteria": [
 -      3792
 +      3790
      ],
-     "cli jev skill packet implementation summary": [
 -      3794
 +      3792
      ],
-     "cli jev skill packet tasks": [
 -      3797
 +      3795
      ],
-     "cli jev tasks": [
 -      8995
 +      9020
      ],
-     "cli jev track": [
 -      3818,
 -      3821
 +      3816,
 +      3819
      ],
-     "cli jev v0 1 0 0": [
 -      264,
 -      289
 +      262,
 +      287
      ],
-     "cli jev v0 1 1 0": [
 -      290
 +      288
      ],
-     "cli jev v0 1 10 0": [
 -      291
 +      289
      ],
-     "cli jev v0 1 11 0": [
 -      292
 +      290
      ],
-     "cli jev v0 1 2 0": [
 -      293
 +      291
      ],
-     "cli jev v0 1 3 0": [
 -      294
 +      292
      ],
-     "cli jev v0 1 4 0": [
 -      295
 +      293
      ],
-     "cli jev v0 1 5 0": [
 -      296
 +      294
      ],
-     "cli jev v0 1 6 0": [
 -      297
 +      295
      ],
-     "cli jev v0 1 7 0": [
 -      298
 +      296
      ],
-     "cli jev v0 1 8 0": [
 -      299
 +      297
      ],
-     "cli jev v0 1 9 0": [
 -      300
 +      298
      ],
-     "cli jev v0 2 0 0": [
 -      265
 +      263
      ],
-     "cli jev validation report": [
 -      284
 +      282
      ],
-     "cli jev workflow integration": [
 -      4301
 +      4299
      ],
-     "cli jev workflow integration goal": [
 -      4300
 +      4298
      ],
@@ -37367,11 +37251,9 @@ index ecbe540a433..40ee443756c 100644
 +      3841,
 +      3843
      ],
-     "cli usage to cli jev rename goal": [
 -      4052
 +      4050
      ],
-     "cli usage to cli jev rename plan": [
 -      4054
 +      4052
      ],
@@ -61619,7 +61501,6 @@ index ecbe540a433..40ee443756c 100644
 -      6307
 +      6332
      ],
-     "devin injection screen": [
        66
      ],
      "devin live follow": [
@@ -67320,7 +67201,6 @@ index ecbe540a433..40ee443756c 100644
 -      475
 +      473
      ],
-     "dsh injection screen": [
        67
 @@ -66362,773 +66434,769 @@
        71
@@ -72346,7 +72226,6 @@ index ecbe540a433..40ee443756c 100644
 -      10722
 +      10747
      ],
-     "every claim the cli jev packet makes about": [
 -      3790
 +      3788
      ],
@@ -76598,21 +76477,17 @@ index ecbe540a433..40ee443756c 100644
      "fetched text injection check": [
        64
      ],
-     "fetched text injection screen": [
 -      312,
 -      4031
 +      310,
 +      4029
      ],
-     "fetched text injection screen goal": [
 -      4028
 +      4026
      ],
-     "fetched text injection screen research": [
 -      4150
 +      4148
      ],
-     "fetched text injection screen summary": [
 -      4029
 +      4027
      ],
@@ -79606,11 +79481,9 @@ index ecbe540a433..40ee443756c 100644
 -      3867
 +      3865
      ],
-     "four lineage jev research": [
 -      3866
 +      3864
      ],
-     "four lineage jev research criteria": [
 -      3862
 +      3860
      ],
@@ -86035,19 +85908,15 @@ index ecbe540a433..40ee443756c 100644
 -      3860
 +      3858
      ],
-     "goal verifier jev plan": [
 -      3859
 +      3857
      ],
-     "goal verifier jev shadow": [
 -      3860
 +      3858
      ],
-     "goal verifier jev summary": [
 -      3858
 +      3856
      ],
-     "goal verifier jev tasks": [
 -      3861
 +      3859
      ],
@@ -90541,7 +90410,6 @@ index ecbe540a433..40ee443756c 100644
 -      1620
 +      1618
      ],
-     "how to phrase a jev question": [
 -      283
 +      281
      ],
@@ -93159,123 +93027,94 @@ index ecbe540a433..40ee443756c 100644
 -      5843
 +      5841
      ],
-     "injection screen adapters plan": [
 -      4288
 +      4286
      ],
-     "injection screen benchmark report": [
 -      262
 +      260
      ],
-     "injection screen build order": [
 -      4030
 +      4028
      ],
-     "injection screen fixture tests": [
 -      258
 +      256
      ],
-     "injection screen hook": [
        64,
 -      4313
 +      4311
      ],
-     "injection screen improvements": [
 -      4209
 +      4207
      ],
-     "injection screen improvements implementation summary": [
 -      4207
 +      4205
      ],
-     "injection screen improvements plan": [
 -      4208
 +      4206
      ],
-     "injection screen improvements tasks": [
 -      4210
 +      4208
      ],
-     "injection screen keep rule": [
 -      4028,
 -      4031
 +      4026,
 +      4029
      ],
-     "injection screen keep verdict": [
 -      271
 +      269
      ],
-     "injection screen label gate": [
 -      4030
 +      4028
      ],
-     "injection screen label tasks": [
 -      4032
 +      4030
      ],
-     "injection screen library": [
        68
      ],
-     "injection screen measurement": [
 -      311,
 -      312
 +      309,
 +      310
      ],
-     "injection screen parity tests": [
        71
      ],
-     "injection screen plan": [
 -      4030
 +      4028
      ],
-     "injection screen plugin": [
        69
      ],
-     "injection screen research": [
 -      4151
 +      4149
      ],
-     "injection screen research implementation summary": [
 -      4148
 +      4146
      ],
-     "injection screen research plan": [
 -      4149
 +      4147
      ],
-     "injection screen research tasks": [
 -      4152
 +      4150
      ],
-     "injection screen runtime parity": [
 -      4289
 +      4287
      ],
-     "injection screen scorer": [
 -      268
 +      266
      ],
-     "injection screen status": [
 -      4029
 +      4027
      ],
-     "injection screen tasks": [
 -      4032
 +      4030
      ],
-     "injection screen tests": [
 -      258
 +      256
      ],
-     "injection screen verdict": [
 -      4028,
 -      4029
 +      4026,
 +      4027
      ],
-     "injection screen verification": [
 -      4032
 +      4030
      ],
@@ -94468,389 +94307,296 @@ index ecbe540a433..40ee443756c 100644
 -      2973
 +      2971
      ],
-     "jev advisor census first slice": [
 -      3865
 +      3863
      ],
-     "jev advisor tie break arm": [
 -      3849
 +      3847
      ],
-     "jev alignment and hook parity": [
 -      4289
 +      4287
      ],
-     "jev answer shapes": [
 -      303
 +      301
      ],
-     "jev arm key gate": [
 -      3852,
 -      3854
 +      3850,
 +      3852
      ],
-     "jev arm skipped no credential": [
 -      3855
 +      3853
      ],
-     "jev arm verification tasks": [
 -      3856
 +      3854
      ],
-     "jev audit shape": [
 -      301
 +      299
      ],
-     "jev auto grader": [
 -      4313
 +      4311
      ],
-     "jev batch questions": [
 -      308
 +      306
      ],
-     "jev benefit overview": [
 -      4127
 +      4125
      ],
-     "jev census baseline column": [
 -      3854
 +      3852
      ],
-     "jev changelog accuracy": [
 -      4298
 +      4296
      ],
-     "jev choice near tie cluster": [
 -      3855
 +      3853
      ],
-     "jev citation drift improvement": [
 -      4144
 +      4142
      ],
-     "jev clarify default improvement": [
 -      4168
 +      4166
      ],
-     "jev classifier drift research": [
 -      4304
 +      4302
      ],
-     "jev cli": [
 -      281
 +      279
      ],
-     "jev cli comparison": [
 -      313
 +      311
      ],
-     "jev cli reference": [
 -      307
 +      305
      ],
-     "jev cli surface": [
 -      304
 +      302
      ],
-     "jev compaction census brief recorded": [
 -      3865
 +      3863
      ],
-     "jev compaction recall census": [
 -      3849
 +      3847
      ],
-     "jev compaction recall research": [
 -      3866
 +      3864
      ],
-     "jev completion claim audit improvement": [
 -      4186
 +      4184
      ],
-     "jev contract research and pin": [
 -      3790
 +      3788
      ],
-     "jev contract research and pin acceptance criteria": [
 -      3786
 +      3784
      ],
-     "jev contract research and pin implementation summary": [
 -      3788
 +      3786
      ],
-     "jev contract research and pin tasks": [
 -      3791
 +      3789
      ],
-     "jev council re synthesis": [
 -      3866
 +      3864
      ],
-     "jev council re synthesis goal": [
 -      3862
 +      3860
      ],
-     "jev custom provider": [
 -      310
 +      308
      ],
-     "jev deem context reduction research": [
 -      3878
 +      3876
      ],
-     "jev deep research goal": [
 -      3846
 +      3844
      ],
-     "jev deletion arm stop line": [
 -      3871
 +      3869
      ],
-     "jev dispatch guards": [
 -      301,
 -      302
 +      299,
 +      300
      ],
-     "jev exit code checks": [
 -      306
 +      304
      ],
-     "jev exit codes": [
 -      307
 +      305
      ],
-     "jev fan out merge improvement": [
 -      4132
 +      4130
      ],
-     "jev feature auto enable": [
 -      4313
 +      4311
      ],
-     "jev feature auto enable acceptance criteria": [
 -      4310
 +      4308
      ],
-     "jev feature auto enable plan": [
 -      4312
 +      4310
      ],
-     "jev feature auto enable summary": [
 -      4311
 +      4309
      ],
-     "jev feature auto enable tasks": [
 -      4314
 +      4312
      ],
-     "jev feature improvement build": [
 -      4252
 +      4250
      ],
-     "jev feature improvement research": [
 -      4190
 +      4188
      ],
-     "jev feature refinement": [
 -      4190
 +      4188
      ],
-     "jev feature remeasure": [
 -      4261
 +      4259
      ],
-     "jev feature removal sweep": [
 -      4278
 +      4276
      ],
-     "jev feature review": [
 -      4261,
 -      4264
 +      4259,
 +      4262
      ],
-     "jev features": [
 -      4313
 +      4311
      ],
-     "jev features env switches": [
 -      4313
 +      4311
      ],
-     "jev features helper": [
 -      4312
 +      4310
      ],
-     "jev features switch summary": [
 -      4311
 +      4309
      ],
-     "jev final synthesis summary": [
 -      3863
 +      3861
      ],
-     "jev flags": [
 -      307
 +      305
      ],
-     "jev folder suggestion improvement": [
 -      4174
 +      4172
      ],
-     "jev follow ups": [
 -      4269
 +      4267
      ],
-     "jev gate": [
 -      308
 +      306
      ],
-     "jev goal binding": [
 -      4300
 +      4298
      ],
-     "jev goal criteria lint": [
 -      3849
 +      3847
      ],
-     "jev goal verifier shadow": [
 -      3849
 +      3847
      ],
-     "jev hallucination grader improvement": [
 -      4156
 +      4154
      ],
-     "jev hard rules": [
 -      301
 +      299
      ],
-     "jev injection screen improvement": [
 -      4150
 +      4148
      ],
-     "jev injection screen result": [
 -      262
 +      260
      ],
-     "jev integration build phases": [
 -      4301
 +      4299
      ],
-     "jev integration completion criteria": [
 -      4300
 +      4298
      ],
-     "jev integration pattern": [
 -      308
 +      306
      ],
-     "jev joins as a transport": [
 -      332
 +      330
      ],
-     "jev judgment": [
 -      281
 +      279
      ],
-     "jev judgment contract": [
 -      293
 +      291
      ],
-     "jev judgment dispatch": [
 -      308
 +      306
      ],
-     "jev judgment hub": [
 -      255
 +      253
      ],
-     "jev judgment primitives": [
 -      302,
 -      303
 +      300,
 +      301
      ],
-     "jev key gate tasks": [
 -      3856
 +      3854
      ],
-     "jev live judgment run": [
 -      285,
 -      287
 +      283,
 +      285
      ],
-     "jev live measurement": [
 -      4127
 +      4125
      ],
-     "jev manual testing": [
 -      306
 +      304
      ],
-     "jev mcp": [
 -      281,
 -      309
 +      279,
 +      307
      ],
-     "jev mcp host": [
 -      309
 +      307
      ],
-     "jev mcp server": [
 -      309
 +      307
      ],
-     "jev mcp server contract": [
 -      289
 +      287
      ],
-     "jev mcp surface": [
 -      304
 +      302
      ],
-     "jev mcp tools": [
 -      309
 +      307
      ],
-     "jev model ids": [
 -      310
 +      308
      ],
-     "jev moves into cli classifier": [
 -      267
 +      265
      ],
-     "jev near tie cluster arm": [
 -      3852
 +      3850
      ],
-     "jev noul choice score run": [
 -      307
 +      305
      ],
-     "jev only changelog": [
 -      4116,
 -      4119
 +      4114,
 +      4117
      ],
-     "jev only changelog plan": [
 -      4118
 +      4116
      ],
-     "jev only changelog tasks": [
 -      4120
 +      4118
      ],
-     "jev only classifier": [
 -      2403,
 -      4121,
 -      4122
@@ -94858,323 +94604,245 @@ index ecbe540a433..40ee443756c 100644
 +      4119,
 +      4120
      ],
-     "jev only classifier hub": [
 -      270
 +      268
      ],
-     "jev only classifier mode": [
 -      296
 +      294
      ],
-     "jev only scorer": [
 -      4104,
 -      4107
 +      4102,
 +      4105
      ],
-     "jev only scorer plan": [
 -      4106
 +      4104
      ],
-     "jev only scorer tasks": [
 -      4108
 +      4106
      ],
-     "jev opt in integration": [
 -      4301
 +      4299
      ],
-     "jev opt in measured integration": [
 -      3850
 +      3848
      ],
-     "jev packet folder rename": [
 -      4055
 +      4053
      ],
-     "jev packetkind": [
 -      305
 +      303
      ],
-     "jev phase reconciliation goal": [
 -      3862
 +      3860
      ],
-     "jev phase reconciliation summary": [
 -      3863
 +      3861
      ],
-     "jev phase reconciliation tasks": [
 -      3867
 +      3865
      ],
-     "jev pi transport improvement": [
 -      4180
 +      4178
      ],
-     "jev prompt card": [
 -      283
 +      281
      ],
-     "jev proof test plan": [
 -      4273
 +      4271
      ],
-     "jev provider table": [
 -      304
 +      302
      ],
-     "jev providers": [
 -      310
 +      308
      ],
-     "jev question shaping": [
 -      283
 +      281
      ],
-     "jev re synthesis plan": [
 -      3864
 +      3862
      ],
-     "jev re synthesis tasks": [
 -      3867
 +      3865
      ],
-     "jev research angles": [
 -      3848
 +      3846
      ],
-     "jev research completion criteria": [
 -      3846
 +      3844
      ],
-     "jev research packet goal": [
 -      4300
 +      4298
      ],
-     "jev research plan": [
 -      3848
 +      3846
      ],
-     "jev research progress": [
 -      3847
 +      3845
      ],
-     "jev research round 2": [
 -      3866
 +      3864
      ],
-     "jev research round 2 goal": [
 -      3862
 +      3860
      ],
-     "jev research round 2 plan": [
 -      3864
 +      3862
      ],
-     "jev research round 2 summary": [
 -      3863
 +      3861
      ],
-     "jev research round 2 tasks": [
 -      3867
 +      3865
      ],
-     "jev research round 3": [
 -      3882
 +      3880
      ],
-     "jev research round 3 plan": [
 -      3880
 +      3878
      ],
-     "jev research round 3 summary": [
 -      3879
 +      3877
      ],
-     "jev research round 3 tasks": [
 -      3883
 +      3881
      ],
-     "jev research summary": [
 -      3847
 +      3845
      ],
-     "jev research tasks": [
 -      3851
 +      3849
      ],
-     "jev research verification": [
 -      3847
 +      3845
      ],
-     "jev resource loading table": [
 -      295
 +      293
      ],
-     "jev round 2 synthesis": [
 -      3865
 +      3863
      ],
-     "jev routing control": [
 -      256
 +      254
      ],
-     "jev shadow mode plan": [
 -      3859
 +      3857
      ],
-     "jev shadow mode status": [
 -      3858
 +      3856
      ],
-     "jev shadow mode tasks": [
 -      3861
 +      3859
      ],
-     "jev shadow verifier mode": [
 -      3860
 +      3858
      ],
-     "jev skills and workflows research": [
 -      4301
 +      4299
      ],
-     "jev smart routing template": [
 -      295
 +      293
      ],
-     "jev spec track narrowing": [
 -      3940
 +      3938
      ],
-     "jev state input": [
 -      307
 +      305
      ],
-     "jev synthesis tasks": [
 -      3851
 +      3849
      ],
-     "jev tie break power line": [
 -      3855
 +      3853
      ],
-     "jev tie break results": [
 -      3853
 +      3851
      ],
-     "jev track narrowing improvement": [
 -      4138
 +      4136
      ],
-     "jev transport": [
 -      316,
 -      3845
 +      314,
 +      3843
      ],
-     "jev transport auto": [
 -      4256
 +      4254
      ],
-     "jev transport classification": [
 -      302,
 -      305
 +      300,
 +      303
      ],
-     "jev transport comparison": [
 -      4043
 +      4041
      ],
-     "jev transport comparison goal": [
 -      4040
 +      4038
      ],
-     "jev transport default on": [
 -      4180
 +      4178
      ],
-     "jev transport mjs": [
 -      314
 +      312
      ],
-     "jev transport mode": [
 -      3817
 +      3815
      ],
-     "jev transport module": [
 -      314
 +      312
      ],
-     "jev transport pi switch": [
 -      4049
 +      4047
      ],
-     "jev transport selection": [
 -      294
 +      292
      ],
-     "jev transport switch": [
 -      314
 +      312
      ],
-     "jev transport switch design": [
 -      4048
 +      4046
      ],
-     "jev transport switch goal": [
 -      4046
 +      4044
      ],
-     "jev transport switch tasks": [
 -      4050
 +      4048
      ],
-     "jev transport tests": [
 -      317
 +      315
      ],
-     "jev triage": [
 -      308
 +      306
      ],
-     "jev typed judgment integration": [
 -      4301
 +      4299
      ],
-     "jev typed judgment seams": [
 -      3850
 +      3848
      ],
-     "jev validation scenarios": [
 -      306,
 -      3808
 +      304,
 +      3806
      ],
-     "jev vercel openrouter": [
 -      310
 +      308
      ],
-     "jev verdict fallback improvement": [
 -      4162
 +      4160
      ],
-     "jev verdict lines": [
 -      4127
 +      4125
      ],
-     "jev what not to build": [
 -      3849
 +      3847
      ],
-     "jev workflow integration research": [
 -      3850
 +      3848
      ],
-     "jev workflow integration synthesis": [
 -      3849
 +      3847
      ],
@@ -97151,7 +96819,6 @@ index ecbe540a433..40ee443756c 100644
 -      3958
 +      3956
      ],
-     "leaf route replay jev arm": [
 -      2193
 +      2191
      ],
@@ -104836,23 +104503,18 @@ index ecbe540a433..40ee443756c 100644
 -      5846
 +      5844
      ],
-     "measure every jev feature": [
 -      4127
 +      4125
      ],
-     "measure every jev feature acceptance criteria": [
 -      4123
 +      4121
      ],
-     "measure every jev feature implementation summary": [
 -      4125
 +      4123
      ],
-     "measure every jev feature plan": [
 -      4126
 +      4124
      ],
-     "measure every jev feature tasks": [
 -      4128
 +      4126
      ],
@@ -110235,7 +109897,6 @@ index ecbe540a433..40ee443756c 100644
 -      2700
 +      2698
      ],
-     "mode cli jev over cli usage": [
 -      3892
 +      3890
      ],
@@ -116130,7 +115791,6 @@ index ecbe540a433..40ee443756c 100644
 -      5775
 +      5773
      ],
-     "opencode injection screen": [
        69
      ],
      "opencode install": [
@@ -123763,7 +123423,7 @@ index ecbe540a433..40ee443756c 100644
 -      5404
 +      5402
      ],
-     "phase 11 align cli external orchestration": [
+     "phase 11 align system cli orchestration": [
 -      9763
 +      9788
      ],
@@ -124023,7 +123683,7 @@ index ecbe540a433..40ee443756c 100644
 -      8827
 +      8852
      ],
-     "phase 13 cli external orchestration": [
+     "phase 13 system cli orchestration": [
 -      8959
 +      8984
      ],
@@ -124569,11 +124229,10 @@ index ecbe540a433..40ee443756c 100644
 -      9006
 +      9031
      ],
-     "phase 2 cli external orchestration": [
+     "phase 2 system cli orchestration": [
 -      9039
 +      9064
      ],
-     "phase 2 cli jev": [
 -      8994
 +      9019
      ],
@@ -125411,7 +125070,6 @@ index ecbe540a433..40ee443756c 100644
 -      18261
 +      18286
      ],
-     "phase 3 stale jev canary": [
 -      7398
 +      7423
      ],
@@ -128601,7 +128259,6 @@ index ecbe540a433..40ee443756c 100644
      "pi fetch content screen": [
        70
      ],
-     "pi first jev transport": [
 -      271
 +      269
      ],
@@ -128777,7 +128434,6 @@ index ecbe540a433..40ee443756c 100644
 -      6760
 +      6785
      ],
-     "pi injection screen": [
        70
      ],
      "pi input latency": [
@@ -133774,7 +133430,6 @@ index ecbe540a433..40ee443756c 100644
 -      312
 +      310
      ],
-     "prompt injection screen measurement": [
 -      4031
 +      4029
      ],
@@ -142334,7 +141989,6 @@ index ecbe540a433..40ee443756c 100644
 -      4056
 +      4054
      ],
-     "rename cli usage to cli jev": [
 -      4055
 +      4053
      ],
@@ -146260,7 +145914,6 @@ index ecbe540a433..40ee443756c 100644
 -      4280
 +      4278
      ],
-     "retire unproven jev features": [
 -      4279
 +      4277
      ],
@@ -146288,7 +145941,6 @@ index ecbe540a433..40ee443756c 100644
 -      17552
 +      17577
      ],
-     "retired jev features removed": [
 -      273
 +      271
      ],
@@ -153768,49 +153420,38 @@ index ecbe540a433..40ee443756c 100644
 -      3877
 +      3875
      ],
-     "score injection screen": [
 -      312,
 -      4031
 +      310,
 +      4029
      ],
-     "score injection screen completion criteria": [
 -      4028
 +      4026
      ],
-     "score injection screen plan": [
 -      4030
 +      4028
      ],
-     "score injection screen planned": [
 -      4029
 +      4027
      ],
-     "score injection screen tasks": [
 -      4032
 +      4030
      ],
-     "score injection screen tests": [
 -      258
 +      256
      ],
-     "score jev tiebreak": [
 -      3855
 +      3853
      ],
-     "score jev tiebreak completion criteria": [
 -      3852
 +      3850
      ],
-     "score jev tiebreak plan": [
 -      3854
 +      3852
      ],
-     "score jev tiebreak status": [
 -      3853
 +      3851
      ],
-     "score jev tiebreak tasks": [
 -      3856
 +      3854
      ],
@@ -172795,7 +172436,6 @@ index ecbe540a433..40ee443756c 100644
 -      2966
 +      2964
      ],
-     "spec folder alignment jev": [
 -      4174
 +      4172
      ],
@@ -176554,19 +176194,15 @@ index ecbe540a433..40ee443756c 100644
 -      6106
 +      6131
      ],
-     "stale jev canary": [
 -      7398
 +      7423
      ],
-     "stale jev canary implementation summary": [
 -      7396
 +      7421
      ],
-     "stale jev canary plan": [
 -      7397
 +      7422
      ],
-     "stale jev canary tasks": [
 -      7399
 +      7424
      ],
@@ -179625,7 +179261,6 @@ index ecbe540a433..40ee443756c 100644
 -      3864
 +      3862
      ],
-     "swe 2 max jev lineage": [
 -      3866
 +      3864
      ],
@@ -185725,11 +185360,10 @@ index ecbe540a433..40ee443756c 100644
 -      4325
 +      4323
      ],
-     "the cli external orchestration hub carries 363 versioned": [
+     "the system cli orchestration hub carries 363 versioned": [
 -      9823
 +      9848
      ],
-     "the cli jev creation packet sat inside": [
 -      3821
 +      3819
      ],
@@ -185816,7 +185450,6 @@ index ecbe540a433..40ee443756c 100644
 -      10903
 +      10928
      ],
-     "the fan out merge scorer reports jev against": [
 -      4194
 +      4192
      ],
@@ -185856,11 +185489,9 @@ index ecbe540a433..40ee443756c 100644
 -      8587
 +      8612
      ],
-     "the injection screen scores only a corpus": [
 -      4209
 +      4207
      ],
-     "the jev transport lived as a mode id": [
 -      3826
 +      3824
      ],
@@ -186200,7 +185831,6 @@ index ecbe540a433..40ee443756c 100644
 -      3851
 +      3849
      ],
-     "three lineage jev research": [
 -      3846,
 -      3850
 +      3844,
@@ -187637,7 +187267,6 @@ index ecbe540a433..40ee443756c 100644
 -      293
 +      291
      ],
-     "transport axis jev": [
 -      305
 +      303
      ],
@@ -188625,7 +188254,6 @@ index ecbe540a433..40ee443756c 100644
 -      1304
 +      1302
      ],
-     "two backend gate deem jev": [
 -      3881
 +      3879
      ],
@@ -189011,7 +188639,6 @@ index ecbe540a433..40ee443756c 100644
 -      8612
 +      8637
      ],
-     "typed jev judgments": [
 -      289
 +      287
      ],
@@ -189081,19 +188708,15 @@ index ecbe540a433..40ee443756c 100644
 -      2996
 +      2994
      ],
-     "typesafe api key": [
 -      310
 +      308
      ],
-     "typesafe jev": [
 -      281
 +      279
      ],
-     "typesafe jev judgment": [
 -      3817
 +      3815
      ],
-     "typesafe jev mcp": [
 -      309
 +      307
      ],
@@ -189642,7 +189265,6 @@ index ecbe540a433..40ee443756c 100644
 -      4275
 +      4273
      ],
-     "unproven jev feature proof": [
 -      4274
 +      4272
      ],
@@ -194569,10 +194191,8 @@ index ecbe540a433..40ee443756c 100644
 -      4031
 +      4029
      ],
-     "webfetch injection screen": [
        64
      ],
-     "webfetch injection screen default on": [
 -      4150
 +      4148
      ],
@@ -196891,8 +196511,6 @@ index 5c6a66eb31b..a11f6f5b605 100644
  
  `.skilled/hooks/` carries the runtime-agnostic cores the plugin adapters call into.
  
--The cores are `goal`, `dispatch`, `decision-capture`, `spec-gate`, `completion`, `mcp-route-guard`, `overlay-guard`, `env-secret-guard`, `permission-policy`, `post-edit-quality`, `classifier-injection-screen` and `ask-surface`. The git cores are `git`, `git-hooks-check`, `git-preflight`, `git-message-gate`, `git-live-follow`, `git-primary-reconcile`, `git-worktree-guard` and `hook-install`. The rest are `session-cleanup`, `session-lifecycle`, `session-handover`, `skill-advisor`, `task-dispatch`, `directive-lifecycle`, `dist-freshness` and `codex-watchdog`, plus `shared` for the helpers they all use.
-+The cores are `goal`, `dispatch`, `decision-capture`, `spec-gate`, `completion`, `mcp-route-guard`, `overlay-guard`, `env-secret-guard`, `permission-policy`, `post-edit-quality`, `classifier-injection-screen` and `ask-surface`. The git cores are `git-hooks-check`, `git-preflight`, `git-message-gate`, `git-live-follow`, `git-primary-reconcile` and `git-worktree-guard`. The rest are `session-cleanup`, `session-lifecycle`, `session-handover`, `skill-advisor`, `task-dispatch`, `directive-lifecycle`, `dist-freshness` and `codex-global-hooks-check`, plus `shared` for the helpers they all use.
  
  The [hooks README](.skilled/hooks/README.md) holds the coverage matrix: which runtime runs each hook, and why a runtime that skips one cannot carry it. Codex runs a repository hook only after you approve that entry. Open `/hooks` after an update and approve every entry it lists as needing review. Its shell matchers name both `exec` and `Bash`, the tool's name from Codex 0.160 on.
  

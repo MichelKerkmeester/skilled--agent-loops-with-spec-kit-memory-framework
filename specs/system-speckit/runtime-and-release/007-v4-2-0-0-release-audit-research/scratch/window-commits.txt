@@ -726,7 +726,7 @@ f72638a3710 2026-11-19 docs(specs): record operator answers ended sessions left 
 2df1515110b 2026-11-19 docs(specs): record operator answers ended sessions left in sk-doc
 9ceff26eb1c 2026-11-19 docs(specs): record operator answers ended sessions left in sk-code
 6c0bcfa4f0e 2026-11-19 docs(specs): record operator answers ended sessions left in hooks-plugins-extensions
-4a3c3d788bc 2026-11-19 docs(specs): record operator answers ended sessions left in cli-external-orchestration
+4a3c3d788bc 2026-11-19 docs(specs): record operator answers ended sessions left in system-cli-orchestration
 e9e0094b0d1 2026-11-19 docs(specs): record operator answers ended sessions left in agents-md
 2f5fe41bb9e 2026-11-19 docs(specs): record operator answers ended sessions left in agents
 31ffd18beab 2026-11-19 feat(system-skill-advisor): keep every skill and command vector current
@@ -796,7 +796,7 @@ b162e1b98f5 2026-11-19 feat(system-skill-advisor): route requests that name the 
 b0a3b9f2edb 2026-11-19 chore(system-spec-kit): rebuild the trigger index
 a0f0bb4b292 2026-11-19 docs(specs): list the GLM-5.3 roster packet in the model-rosters track
 66dba4840eb 2026-11-19 fix(system-skill-advisor): forward the routing thresholds to the advisor daemon
-5448a59e3a8 2026-11-19 docs(cli-external-orchestration): roster GLM-5.3 on opencode-go for cli-pi and cli-opencode
+5448a59e3a8 2026-11-19 docs(system-cli-orchestration): roster GLM-5.3 on opencode-go for cli-pi and cli-opencode
 f46b4d27c1b 2026-11-19 docs(deep): record observed live cost and the open iteration-3 dimension
 651a0cff84b 2026-11-19 chore(system-spec-kit): rebuild the trigger index
 0c4dc99b608 2026-11-19 docs(system-skill-advisor): apply the alignment runs' literal doc fixes

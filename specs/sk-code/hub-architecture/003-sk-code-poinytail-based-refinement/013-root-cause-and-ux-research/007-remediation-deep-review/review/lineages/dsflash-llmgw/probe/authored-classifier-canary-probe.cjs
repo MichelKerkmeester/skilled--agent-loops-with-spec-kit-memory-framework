@@ -6,7 +6,6 @@
 const path = require('node:path');
 
 const repoRoot = path.resolve(process.argv[2] ?? '.');
-const H = require(path.join(repoRoot, 'specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/harness/build-artifacts.cjs'));
 const { fixture, snapshot } = H.loadSnapshot();
 const rows = H.typedGold(snapshot, fixture).cases;
 let bad = 0;

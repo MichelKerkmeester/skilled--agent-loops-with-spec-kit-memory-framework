@@ -57,7 +57,7 @@ This is **Phase 2** of the README template conformance specification.
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-A mode packet README is what a reader opens after the hub routes them to one mode, such as `cli-codex` or `sk-create-readme`. These 41 files were written by many hands against older templates. 12 of them fail the voice scan, with 45 hard blockers between them, and `mcp-notion` alone carries 17. 16 differ from the skill README section model: the eight CLI packets carry a `STRUCTURE` section the template does not name, and `cli-jev`, `sk-create-goal`, `sk-design-chart` and two sk-code packets use section sets of their own. Their paths, counts and command lists were never re-checked after the packets moved.
+A mode packet README is what a reader opens after the hub routes them to one mode, such as `cli-codex` or `sk-create-readme`. These 41 files were written by many hands against older templates. 12 of them fail the voice scan, with 45 hard blockers between them, and `mcp-notion` alone carries 17. 16 differ from the skill README section model: the eight CLI packets carry a `STRUCTURE` section the template does not name, and `sk-create-goal`, `sk-design-chart` and two sk-code packets use section sets of their own. Their paths, counts and command lists were never re-checked after the packets moved.
 
 ### Purpose
 Each of the 41 mode packet READMEs follows the skill README template, passes the validator and the voice scan with zero hard blockers, and states only facts that the packet's own files confirm.
@@ -75,9 +75,8 @@ $ bash baseline.sh $(cat r002.txt) | awk -F'\t' '{split($4,a,"=");h+=a[2]; if(a[
 files=41 lines=8490 hard_sum=45 files_with_hard=12
 
 $ grep -v 'hard=0' baseline-002-before.tsv | cut -f1,4,5
-cli-classifier/cli-jev/README.md	hard=6	ceil=68/100
-cli-external-orchestration/cli-claude-code/README.md	hard=1	ceil=85/100
-cli-external-orchestration/cli-deepseek-harness/README.md	hard=3	ceil=82/100
+system-cli-orchestration/cli-claude-code/README.md	hard=1	ceil=85/100
+system-cli-orchestration/cli-deepseek-harness/README.md	hard=3	ceil=82/100
 mcp-tooling/mcp-mobbin/README.md	hard=3	ceil=76/100
 mcp-tooling/mcp-notion/README.md	hard=17	ceil=8/100
 mcp-tooling/mcp-obsidian/README.md	hard=2	ceil=86/100
@@ -126,8 +125,7 @@ All 41 already print `✅ VALID` and none has an emoji in a heading. `sk-doc/mod
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.skilled/skills/cli-classifier/cli-jev/README.md` | Modify | Rewrite to the template, 6 hard blockers to clear |
-| `.skilled/skills/cli-external-orchestration/cli-*/README.md` (8) | Modify | Rewrite to the template and fold the `STRUCTURE` section into HOW IT WORKS, 4 hard blockers to clear |
+| `.skilled/skills/system-cli-orchestration/cli-*/README.md` (8) | Modify | Rewrite to the template and fold the `STRUCTURE` section into HOW IT WORKS, 4 hard blockers to clear |
 | `.skilled/skills/mcp-tooling/mcp-*/README.md` (8) | Modify | Rewrite to the template, 25 hard blockers to clear across four files |
 | `.skilled/skills/sk-code/sk-code-*/README.md` (5) | Modify | Rewrite to the template, 1 hard blocker to clear |
 | `.skilled/skills/sk-design/sk-design-*/README.md` (3) | Modify | Rewrite to the template, 5 hard blockers to clear |

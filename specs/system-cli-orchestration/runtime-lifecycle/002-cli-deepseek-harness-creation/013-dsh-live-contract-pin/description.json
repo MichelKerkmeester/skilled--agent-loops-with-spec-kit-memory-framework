@@ -1,0 +1,26 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/013-dsh-live-contract-pin",
+  "description": "The LLM Gateway route now has a saved completed turn",
+  "keywords": [
+    "llm",
+    "gateway",
+    "route",
+    "now",
+    "saved",
+    "completed",
+    "turn"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.227Z",
+  "specId": "013",
+  "folderSlug": "dsh-live-contract-pin",
+  "parentChain": [
+    "system-cli-orchestration",
+    "runtime-lifecycle",
+    "002-cli-deepseek-harness-creation"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "06-11-26_15-40__phase-013-remains-key-gated.md"
+  ]
+}

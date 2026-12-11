@@ -108,7 +108,7 @@ The deep-research sibling is correct: `.skilled/skills/system-deep-loop/deep-res
 
 ## 10. Routing Misdescriptions (Q3)
 
-**`.skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247`** carries three separate errors in one table cell:
+**`.skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247`** carries three separate errors in one table cell:
 
 - It claims an "11 agents ... split into 3 classes" but names only nine project agents, padding the count with `general` and `plan`, which are Claude Code built-ins with no file in `.skilled/agents/`. The two project agents missing from the classification are `code` and `design`.
 - It classifies `prompt-improver` as "command-owned ... dispatched only by their parent `/deep:*` command". Its registry dispatchers are `/prompt:improve` and `orchestrate`; no `/deep:*` command dispatches it.
@@ -138,7 +138,7 @@ Two stale line citations round out the playbook findings: `exhausted-approach-re
 
 ## Eliminated Alternatives
 
-- **Counting the eight CLI bridges as an agent-inventory error.** `README.md:69`'s "Eight CLI bridges" resolves correctly against the eight `workflow` modes in `.skilled/skills/cli-external-orchestration/mode-registry.json`.
+- **Counting the eight CLI bridges as an agent-inventory error.** `README.md:69`'s "Eight CLI bridges" resolves correctly against the eight `workflow` modes in `.skilled/skills/system-cli-orchestration/mode-registry.json`.
 - **Treating `.claude/agents/Explore.md` as an undocumented twelfth agent.** `.claude/README.md:41` documents it and `check-agent-mirror-sync.cjs:40` lists it in `CLAUDE_ONLY_AGENTS`.
 - **Treating `.skilled/agents/README.txt`'s model-pin claim as wrong.** The claim that the Claude tree pins `context`, `markdown` and `Explore` to haiku and `prompt-improver` to sonnet matches `.claude/agents/*.md` exactly.
 - **Treating `ai-council`'s `task: allow` as a LEAF violation.** `.skilled/agents/ai-council.md:38-47` defines a Depth 0 operator-invocation exception and a Depth 1 refusal, so the permission matches the agent's own contract.
@@ -183,7 +183,7 @@ No divergent pivots were taken. The three iterations were assigned distinct docu
 - `.skilled/commands/doctor/scripts/agent-roster-mirror-check.cjs`, `.skilled/commands/doctor/runtime-mirrors.md`
 - `.skilled/skills/system-deep-loop/SKILL.md`, `deep-research/SKILL.md`, `deep-research/README.md`, `deep-review/SKILL.md`
 - `.skilled/skills/system-deep-loop/deep-review/references/protocol/loop-state-and-gates.md`
-- `.skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md`
+- `.skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md`
 - `.skilled/skills/system-deep-loop/deep-research/manual-testing-playbook/command-flow-stress-tests/`
 - `.skilled/skills/system-deep-loop/deep-review/manual-testing-playbook/command-flow-stress-tests/`
 - `.claude/README.md`, `.claude/agents/*.md`, `.dsh/README.md`, `.vibe/SYNC.md`, `.vibe/agents/*.toml`

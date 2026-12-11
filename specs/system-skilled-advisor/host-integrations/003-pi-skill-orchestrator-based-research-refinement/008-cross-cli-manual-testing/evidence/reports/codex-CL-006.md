@@ -1,7 +1,7 @@
 <!-- dispatch: codex CL-006; ledger: 2026-09-26T18:35:33Z 2026-09-26T18:36:18Z 0 45 -->
 
 RESULT: BLOCKED | scenario=CL-006 | runtime=Codex
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---:|---|---|---|

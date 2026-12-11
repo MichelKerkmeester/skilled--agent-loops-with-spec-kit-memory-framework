@@ -9,7 +9,7 @@ This prompt pack renders the per-iteration context for the `@deep-research` LEAF
 
 STATE SUMMARY (auto-generated):
 Segment: 1 | Iteration: 3 of 3
-Questions: 4/4 answered | Last focus: Reconcile the 14 ENV-REFERENCE section 5 hook variables against the 12 gates.tsv gate rows, and attribute the entry's trigger-lookup paragraph between cli-jev/003/010, the 048 audit and 049.
+Questions: 4/4 answered | Last focus: Reconcile the 14 ENV-REFERENCE section 5 hook variables against the 12 gates.tsv gate rows, and attribute the entry's trigger-lookup paragraph between the 048 audit and 049.
 Last 2 ratios: 0.9 -> 0.6 | Stuck count: 0
 Resource map: resource-map.md not present; skipping coverage gate.
 Lineage context refresh: 2 iterations reduced; 2 key findings; 4 resolved and 0 open questions; reducer next focus: [All tracked questions are resolved]
@@ -23,9 +23,8 @@ Carried-Forward Open Questions:
 - (New, self-owned) The entry's "Trigger Lookups Handle No Hits" paragraph mixes 048-era `--scoring-only` work with 049/001's doctor verdict. Iteration 2 should attribute items correctly between the 048 audit packet and 049 so the added text does not credit the wrong phase. (iteration 1)
 - (New, self-owned) The precise placement and wording of the added entry sections (at-a-glance bullets, section order, Upgrade Notes list) is not yet fixed. (iteration 1)
 - (New, self-owned) `ENV-REFERENCE.md` section 5 lists 14 hook switches while `gates.tsv` carries 12 gate rows; iteration 2 should confirm the two counts describe different sets (whole-hook kill switches vs switchable gates) so no count is quoted wrongly. (iteration 1)
-- Whether the added text should note the `cli-jev/003/010` origin of `--scoring-only` inside the existing paragraph or leave that paragraph untouched and only add the doctor-side sentence (new, wording-level). (iteration 2)
 - The precise placement and wording of the added entry sections (at-a-glance bullets, section order, Upgrade Notes list) is still not fixed (carried forward). (iteration 2)
-Last 3 Iterations Summary: run 1: Map 049 phases 001-010 and the git-hook gate surfaces against the v4.0.0.3 entry to separate missing, partial and stale items. (0.9); run 2: Reconcile the 14 ENV-REFERENCE section 5 hook variables against the 12 gates.tsv gate rows, and attribute the entry's trigger-lookup paragraph between cli-jev/003/010, the 048 audit and 049. (0.6)
+Last 3 Iterations Summary: run 1: Map 049 phases 001-010 and the git-hook gate surfaces against the v4.0.0.3 entry to separate missing, partial and stale items. (0.9); run 2: Reconcile the 14 ENV-REFERENCE section 5 hook variables against the 12 gates.tsv gate rows, and attribute the entry's trigger-lookup paragraph between the 048 audit and 049. (0.6)
 Pivot Lineage: none yet
 Saturated Directions: none yet
 

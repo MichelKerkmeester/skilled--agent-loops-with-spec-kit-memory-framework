@@ -44,7 +44,6 @@
       "research/research.md",
       "research/deep-research-state.jsonl",
       "research/deep-research-strategy.md",
-      ".skilled/commands/deep/assets/deep-research-auto.yaml",
       "research/deep-research-config.json",
       ".opencode/agents/README.txt",
       ".skilled/agents/README.txt"
@@ -96,12 +95,6 @@
         "name": "deep-research-strategy.md",
         "kind": "doc",
         "path": "research/deep-research-strategy.md",
-        "source": "derived"
-      },
-      {
-        "name": "deep-research-auto.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/deep/assets/deep-research-auto.yaml",
         "source": "derived"
       },
       {
@@ -193,11 +186,17 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Every v4 release from v4.0.0.0 to v4.0.2.0 changed the doctor, git, CI and runtime layer: `.skilled/skills/system-skilled-doctor/` and `/doctor:`, Skilled in your project and vendored overlays, `sk-git/` and its hooks, `.github/workflows`, `.skilled/agents` and the runtime mirrors, `.skilled/repo-rules/` and `AGENTS.md`, and no pass has read the release notes, the code and the docs against each other",
     "created_at": "2026-11-08T19:49:08Z",
-    "last_save_at": "2026-11-10T05:48:31.487Z",
+    "last_save_at": "2026-12-11T15:09:25.028Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -208,15 +207,15 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:59b08da9f3677bfb11f93c6b6e26e8e2da669fc4210c706edff24c2c5996f158",
+    "source_fingerprint": "sha256:d3cbba003b773834384b8b8cda0bf7cf91f72ed89e905d605a1b273555fbe595",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "ae27a3c1fbd633413c12510693e38a8a9fde9e48ab6c79d469657e352605f9bb",
       "plan.md": "6a5bc8b594c8b59544877dee7c6a6d91dc737a1470db20df20b8c26d395fdab2",
       "tasks.md": "b3b9fbe07409d9f198df6558fc5f9fb90b3a77794d3e832d06a5b58ae79442c5",
-      "decision-record.md": "f0e43e3e13719b9372a751fa32c902959e9c280372a1dcfbd47d3d07bf4b3fde",
+      "decision-record.md": "f920ba4213883d37f98e99922d505467ba6029278233faff0981c72d563334a3",
       "implementation-summary.md": "2502086dc71a9e601d9864c4d5eed7852adb3805fbb99aa2dc42f0b6dadadabe",
-      "research/research.md": "0cf1e925baf844ab25090ed15d596847ff0fb07c7d45ab58edf30f63e54362e5"
+      "research/research.md": "db76561d140153304a8aa3839efbfc17d8ed018bb6f38cad2721199345eba391"
     },
     "last_active_at": null
   }

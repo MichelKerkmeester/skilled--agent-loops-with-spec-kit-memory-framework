@@ -44,7 +44,7 @@ _memory:
 | **Branch** | `skilled/v4.0.0.0` |
 | **Parent Spec** | `../spec.md` (004-standalone-readme-revisit) |
 | **Parent Packet** | `sk-doc/026-skill-readme-refinement` |
-| **Predecessor** | `001-cli-external-orchestration` |
+| **Predecessor** | `001-system-cli-orchestration` |
 | **Successor** | `003-mcp-tooling` |
 | **Handoff Criteria** | The mcp-code-mode README is purpose-first on the refined template with a one-line pitch and a problem-first OVERVIEW, passes `validate_document.py --type readme` with zero issues, carries a bumped version field and a changelog entry and passes the HVR grep. This phase folder validates with zero errors |
 <!-- /ANCHOR:metadata -->

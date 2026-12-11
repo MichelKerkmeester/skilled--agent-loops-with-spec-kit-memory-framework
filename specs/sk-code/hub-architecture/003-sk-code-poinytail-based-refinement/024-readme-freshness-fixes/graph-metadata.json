@@ -44,9 +44,8 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
-      ".skilled/skills/system-skill-advisor/README.md",
       ".skilled/scripts/git-hooks/README.md",
-      ".skilled/skills/cli-external-orchestration/README.md",
+      ".skilled/skills/system-cli-orchestration/README.md",
       ".skilled/bin/README.md",
       ".skilled/bin/lib/README.md",
       ".skilled/skills/system-spec-kit/README.md",
@@ -57,7 +56,8 @@
       ".skilled/skills/system-deep-loop/runtime/README.md",
       ".skilled/commands/doctor/scripts/parent-skill-check.cjs",
       ".skilled/commands/doctor/scripts/tests/parent-skill-check-invariants.test.cjs",
-      ".skilled/skills/sk-doc/sk-create-frontmatter/references/frontmatter-versioning.md"
+      ".skilled/skills/sk-doc/sk-create-frontmatter/references/frontmatter-versioning.md",
+      "review/review-report.md"
     ],
     "entities": [
       {
@@ -99,7 +99,7 @@
       {
         "name": "README.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skill-advisor/README.md",
+        "path": ".skilled/scripts/git-hooks/README.md",
         "source": "derived"
       },
       {
@@ -124,6 +124,12 @@
         "name": "frontmatter-versioning.md",
         "kind": "doc",
         "path": ".skilled/skills/sk-doc/sk-create-frontmatter/references/frontmatter-versioning.md",
+        "source": "derived"
+      },
+      {
+        "name": "review-report.md",
+        "kind": "doc",
+        "path": "review/review-report.md",
         "source": "derived"
       },
       {
@@ -197,17 +203,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The root README and eleven related docs still carry counts and setup lines from before v4.0.0.4: 12 agents where 11 exist, 39 commands where 37 exist, a ClickUp key requirement that no longer applies, and more",
     "created_at": "2026-10-12T15:52:27Z",
-    "last_save_at": "2026-11-10T05:20:35.767Z",
+    "last_save_at": "2026-12-11T15:08:52.226Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,13 +218,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e90eaae1661aa9943c8ba2eba19709183edb7f330d287e25b8a56cd823089c69",
+    "source_fingerprint": "sha256:79d084a929d1bef37872e968e2eef7ae0b434255be686a5361525922d440ff8a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "7e86382755c0c4843c012867c4ce4a5ffa7c2cb490f6df09a40c134959e52fae",
+      "spec.md": "3cc936e029e3d63a50335774d26df18ce961c65142434c18efec9edf70a2dac2",
       "plan.md": "f25795a966e883c2b8812cb511fdc058471a05e5ed77ed300c7bc54fac4d4911",
       "tasks.md": "b4999de31b27a8e6b5987561039ae4f43215829f038ed39004c8891c0daeb252",
-      "implementation-summary.md": "a6535e8c61b69d523debe0966d3dadc55f2ee0729af645b5ca39c018685557e4"
+      "implementation-summary.md": "b9c0d33eeb341b865c5e18a401889db56100f838cdaaa3a884d64e0b25cea704"
     },
     "last_active_at": null
   }

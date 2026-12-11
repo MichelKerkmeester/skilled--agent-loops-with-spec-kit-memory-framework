@@ -197,7 +197,7 @@ export const PHRASE_BOOSTS: Readonly<Record<string, readonly [string, number][]>
   // vocabulary is the authoring nouns below. Only the two-word phrase routes, so a
   // bare runtime mention still reaches the code hub through its own author keyword
   // at reduced weight, and the provider route reaches the hub that dispatches it.
-  'opencode go': [['cli-external-orchestration', 1]],
+  'opencode go': [['system-cli-orchestration', 1]],
   // sk-code phrases: system-code surfaces.
   'opencode skill': [['sk-code', 0.95]],
   'opencode agent': [['sk-code', 0.85]],

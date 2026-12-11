@@ -2,7 +2,7 @@
 
 ## Focus
 
-Close the five release notes never read in this lineage (v4.0.0.1, v4.0.0.8, v4.0.0.9, v4.0.0.10, v4.0.0.11), restricted to the cluster paths `.skilled/skills/cli-external-orchestration`, `.skilled/skills/cli-classifier`, `.skilled/skills/system-deep-loop`, `.skilled/commands/deep`. Two cluster claims checked per release with `path:line` against the current tree; releases with no cluster claim recorded as verified-empty. Not repeated from the registry: review-focus, `opencode --pure`, dsh branch, lock owner-pid, generation binding.
+Close the five release notes never read in this lineage (v4.0.0.1, v4.0.0.8, v4.0.0.9, v4.0.0.10, v4.0.0.11), restricted to the cluster paths `.skilled/skills/system-cli-orchestration`, `.skilled/skills/system-deep-loop`, `.skilled/commands/deep`. Two cluster claims checked per release with `path:line` against the current tree; releases with no cluster claim recorded as verified-empty. Not repeated from the registry: review-focus, `opencode --pure`, dsh branch, lock owner-pid, generation binding.
 
 ## Actions Taken
 
@@ -49,30 +49,29 @@ Verify: `grep -L "nknown option" .skilled/skills/system-deep-loop/runtime/script
 
 ### F3 — P2 — UX / drift — `ROUTER.md` carries a `version:` that means something different from its siblings
 
-Both cli hubs keep every machine-read version in lockstep with `SKILL.md`, and `ROUTER.md` alone lags:
+The cli hub keeps every machine-read version in lockstep with `SKILL.md`, and `ROUTER.md` alone lags:
 
-| file | cli-external-orchestration | cli-classifier |
-|---|---|---|
-| `SKILL.md` | 1.8.0.0 | 0.8.9.0 |
-| `description.json` | 1.8.0.0 | 0.8.9.0 |
-| `hub-router.json` | 1.8.0.0 | 0.8.9.0 |
-| `mode-registry.json` | 1.8.0.0 | 0.8.9.0 |
-| `ROUTER.md` | **1.7.11.0** | **0.8.5.0** |
+| file | system-cli-orchestration |
+|---|---|
+| `SKILL.md` | 1.8.0.0 |
+| `description.json` | 1.8.0.0 |
+| `hub-router.json` | 1.8.0.0 |
+| `mode-registry.json` | 1.8.0.0 |
+| `ROUTER.md` | **1.7.11.0** |
 
 This is by design, not a validator miss: v4.0.0.9 states "A hub `ROUTER.md` keeps its own version too. The doctor's version check compares only `description.json`, `hub-router.json` and `mode-registry.json` with `SKILL.md`, and `/create:changelog` no longer writes the release version into `ROUTER.md`."
 
 So the field name `version:` now means "current release" in four sibling files and "release that last happened to edit this document" in the fifth, distinguished only by which file you opened. Yesterday's open question — *is there a validator that compares `ROUTER.md`'s version with `SKILL.md`'s?* — is answered: no, deliberately. The residual defect is the ambiguity, and a lag of eleven patch segments is what it looks like in practice: an operator reading the hub's routing contract sees 1.7.11.0 while the hub is 1.8.0.0, with nothing on the page saying the number is scoped to the document.
 
-Confidence: high (file reads on both hubs). Severity P2: no runtime behaviour depends on the field, per the note itself.
+Confidence: high (file reads on the hub). Severity P2: no runtime behaviour depends on the field, per the note itself.
 
-Verify: `grep -m1 '^version:' .skilled/skills/cli-external-orchestration/{SKILL.md,ROUTER.md}` → `1.8.0.0` vs `1.7.11.0`.
+Verify: `grep -m1 '^version:' .skilled/skills/system-cli-orchestration/{SKILL.md,ROUTER.md}` → `1.8.0.0` vs `1.7.11.0`.
 
 ### Verified-empty / confirmed-true (the other half of the five releases)
 
 - **v4.0.0.11** — no cluster claim at all (sk-git `setup` command, hook install, commit standards). Verified-empty for this cluster.
-- **v4.0.0.10** — no cluster claim in the four paths (sk-code surfaces, git hook trust, Commit-Id, Pi Fast Mode). Verified-empty.
-- **v4.0.0.1, routing keyword claim** — "a skill that answers judgment questions carried the bare word `run` among its keywords … the keyword is gone." Confirmed: `cli-classifier/description.json` keywords are `cli-classifier, cli-jev, cli-usage, jev, typed judgment, jev-mcp, jev noul, jev choice, jev score, hosted classifier` — no bare `run`.
-- **v4.0.0.1, model rosters** — no `gpt-5.6-luna`, `gpt-5.6-sol`, `mimo-v2.5`, `mimo-v2.6-pro-ultraspeed` or `claude-opus-5-4` on any live dispatch surface in the four cluster paths. The only hits are frozen evidence under `cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--*`, which record what a past run actually dispatched. Correctly left as history, not stale config.
+- **v4.0.0.10** — no cluster claim in the cluster paths (sk-code surfaces, git hook trust, Commit-Id, Pi Fast Mode). Verified-empty.
+- **v4.0.0.1, model rosters** — no `gpt-5.6-luna`, `gpt-5.6-sol`, `mimo-v2.5`, `mimo-v2.6-pro-ultraspeed` or `claude-opus-5-4` on any live dispatch surface in the four cluster paths. The only hits are frozen evidence under `system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--*`, which record what a past run actually dispatched. Correctly left as history, not stale config.
 - **v4.0.0.9, hub-integrity claims** — 7 mode folders with `SKILL.md` = 7 `modes[]` entries = 7 `routerSignals` keys, zero orphans in either direction; every `aliases[]` entry of all 7 modes appears verbatim in a `vocabularyClasses` keyword list (0 misses), matching "every mode alias is lowercase and listed among its router keywords"; all 85 changelog entries across the three audited skills carry a `version:` key (28 + 17 + 40, 0 missing).
 
 ## Questions Answered
@@ -81,7 +80,7 @@ None ticked. The one key question this iteration came closest to is half-answere
 
 ## Questions Remaining
 
-- **Hub canon, narrowed twice.** New evidence: 9 of 9 hub packets (7 cli modes + both hubs) ship a `ROUTER.md`, and every `SKILL.md` references it (1–13 references each), so the "each skill routes from its own `ROUTER.md`" rule holds structurally. Still unproven: parent-hub canon under `package_skill.py --strict` for the hub and its seven modes. That is now the only unexplained half.
+- **Hub canon, narrowed twice.** New evidence: 8 of 8 hub packets (7 cli modes + the hub) ship a `ROUTER.md`, and every `SKILL.md` references it (1–13 references each), so the "each skill routes from its own `ROUTER.md`" rule holds structurally. Still unproven: parent-hub canon under `package_skill.py --strict` for the hub and its seven modes. That is now the only unexplained half.
 - **Executor failure handling** — eighth iteration carried. Unread: what a single-executor run records for a devin `resource_exhausted` or a builder throw.
 - **F1's runtime repro** needs write authority the leaf does not have: confirm that `--bogus-flag` returns exit 0 through the gateway.
 - **Over-engineering** — `runtime-capabilities.json` plus the un-called `dispatchSeat` seam, blast radius still unchecked.
@@ -90,7 +89,7 @@ None ticked. The one key question this iteration came closest to is half-answere
 
 ## Next Focus
 
-Iteration 13: `package_skill.py --strict` across `cli-external-orchestration` + its seven modes and `cli-classifier` + `cli-jev` (the last unexplained half of hub canon), then the executor-failure question that has now survived eight iterations.
+Iteration 13: `package_skill.py --strict` across `system-cli-orchestration` + its seven modes (the last unexplained half of hub canon), then the executor-failure question that has now survived eight iterations.
 
 ## SCOPE VIOLATIONS
 

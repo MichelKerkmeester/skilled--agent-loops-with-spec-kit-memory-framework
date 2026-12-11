@@ -26,7 +26,6 @@ contextType: "general"
 | **Parent Spec** | ../spec.md |
 | **Phase** | 2 of 6 |
 | **Predecessor** | 001-compiled-route-manifest-suite |
-| **Successor** | 003-stale-jev-canary |
 | **Handoff Criteria** | Every criterion in this phase's `goal.md` passes and the phase is committed |
 <!-- /ANCHOR:metadata -->
 

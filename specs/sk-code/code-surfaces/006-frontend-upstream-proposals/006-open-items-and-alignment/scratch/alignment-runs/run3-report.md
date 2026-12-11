@@ -46,8 +46,7 @@ Failures are not compared against the scope's start point in this version, so a 
 | pass | P2 | no | `S1-quality-gate` | 0 | 1364 |
 | pass | P0 | yes | `S1-comment-hygiene` | 0 | 258 |
 | pass | P0 | yes | `S1-package-check:.skilled/skills/system-spec-kit/runtime/cli` | 0 | 4884 |
-| pass | P1 | no | `S2-skill-package:.skilled/skills/cli-classifier` | 0 | 363 |
-| pass | P1 | no | `S2-skill-package:.skilled/skills/cli-external-orchestration` | 0 | 1394 |
+| pass | P1 | no | `S2-skill-package:.skilled/skills/system-cli-orchestration` | 0 | 1394 |
 | pass | P1 | no | `S2-skill-package:.skilled/skills/mcp-tooling` | 0 | 1256 |
 | pass | P1 | no | `S2-skill-package:.skilled/skills/mcp-tooling/mcp-figma` | 0 | 142 |
 | pass | P1 | no | `S2-skill-package:.skilled/skills/sk-code` | 0 | 730 |
@@ -60,8 +59,7 @@ Failures are not compared against the scope's start point in this version, so a 
 | pass | P1 | no | `S2-skill-package:.skilled/skills/system-deep-loop` | 0 | 709 |
 | pass | P1 | no | `S2-skill-package:.skilled/skills/system-skill-advisor` | 0 | 376 |
 | pass | P1 | no | `S2-skill-package:.skilled/skills/system-spec-kit` | 0 | 697 |
-| pass | P2 | no | `S2-quick-validate:.skilled/skills/cli-classifier` | 0 | 37 |
-| pass | P2 | no | `S2-quick-validate:.skilled/skills/cli-external-orchestration` | 0 | 37 |
+| pass | P2 | no | `S2-quick-validate:.skilled/skills/system-cli-orchestration` | 0 | 37 |
 | pass | P2 | no | `S2-quick-validate:.skilled/skills/mcp-tooling` | 0 | 40 |
 | pass | P2 | no | `S2-quick-validate:.skilled/skills/mcp-tooling/mcp-figma` | 0 | 39 |
 | pass | P2 | no | `S2-quick-validate:.skilled/skills/sk-code` | 0 | 39 |
@@ -77,8 +75,7 @@ Failures are not compared against the scope's start point in this version, so a 
 | pass | P0 | yes | `S2-skill-root-metadata` | 0 | 4804 |
 | pass | P0 | yes | `S2-skill-derived-freshness` | 0 | 31 |
 | pass | P0 | yes | `S2-leaf-manifest-freshness` | 0 | 4757 |
-| pass | P2 | no | `S2-frontmatter-version:.skilled/skills/cli-classifier` | 0 | 65 |
-| pass | P2 | no | `S2-frontmatter-version:.skilled/skills/cli-external-orchestration` | 0 | 120 |
+| pass | P2 | no | `S2-frontmatter-version:.skilled/skills/system-cli-orchestration` | 0 | 120 |
 | pass | P2 | no | `S2-frontmatter-version:.skilled/skills/mcp-tooling` | 0 | 202 |
 | pass | P2 | no | `S2-frontmatter-version:.skilled/skills/sk-code` | 0 | 112 |
 | pass | P2 | no | `S2-frontmatter-version:.skilled/skills/sk-design` | 0 | 603 |
@@ -145,8 +142,7 @@ Failures are not compared against the scope's start point in this version, so a 
 | pass | P2 | no | `S2-validate-document:.skilled/skills/system-spec-kit/SKILL.md` | 0 | 176 |
 | pass | P2 | no | `S2-validate-document:.skilled/skills/system-spec-kit/changelog/v2.12.31.0.md` | 0 | 173 |
 | pass | P0 | yes | `S3-catalog-package` | 0 | 1299 |
-| pass | P0 | yes | `S4-playbook-package:.skilled/skills/cli-classifier` | 0 | 57 |
-| pass | P0 | yes | `S4-playbook-package:.skilled/skills/cli-external-orchestration` | 0 | 65 |
+| pass | P0 | yes | `S4-playbook-package:.skilled/skills/system-cli-orchestration` | 0 | 65 |
 | pass | P0 | yes | `S4-playbook-package:.skilled/skills/mcp-tooling` | 0 | 45 |
 | pass | P0 | yes | `S4-playbook-package:.skilled/skills/sk-code` | 0 | 73 |
 | pass | P0 | yes | `S4-playbook-package:.skilled/skills/sk-design` | 0 | 42 |
@@ -154,8 +150,7 @@ Failures are not compared against the scope's start point in this version, so a 
 | pass | P0 | yes | `S4-playbook-package:.skilled/skills/system-deep-loop` | 0 | 59 |
 | pass | P0 | yes | `S4-playbook-package:.skilled/skills/system-skill-advisor` | 0 | 81 |
 | pass | P0 | yes | `S4-playbook-package:.skilled/skills/system-spec-kit` | 0 | 176 |
-| pass | P2 | no | `S4-playbook-topology:.skilled/skills/cli-classifier` | 0 | 39 |
-| pass | P2 | no | `S4-playbook-topology:.skilled/skills/cli-external-orchestration` | 0 | 39 |
+| pass | P2 | no | `S4-playbook-topology:.skilled/skills/system-cli-orchestration` | 0 | 39 |
 | pass | P2 | no | `S4-playbook-topology:.skilled/skills/mcp-tooling` | 0 | 37 |
 | pass | P2 | no | `S4-playbook-topology:.skilled/skills/sk-code` | 0 | 34 |
 | pass | P2 | no | `S4-playbook-topology:.skilled/skills/sk-design` | 0 | 33 |
@@ -165,22 +160,19 @@ Failures are not compared against the scope's start point in this version, so a 
 | pass | P2 | no | `S5-derived-counts` | 0 | 293 |
 | pass | P2 | no | `S5-readme-references` | 0 | 4035 |
 | pass | P0 | yes | `S7-skill-graph-freshness` | 0 | 34 |
-| pass | P0 | yes | `S7-parent-skill-check:.skilled/skills/cli-classifier` | 0 | 136 |
-| pass | P0 | yes | `S7-parent-skill-check:.skilled/skills/cli-external-orchestration` | 0 | 687 |
+| pass | P0 | yes | `S7-parent-skill-check:.skilled/skills/system-cli-orchestration` | 0 | 687 |
 | pass | P0 | yes | `S7-parent-skill-check:.skilled/skills/mcp-tooling` | 0 | 634 |
 | pass | P0 | yes | `S7-parent-skill-check:.skilled/skills/sk-code` | 0 | 498 |
 | pass | P0 | yes | `S7-parent-skill-check:.skilled/skills/sk-design` | 0 | 679 |
 | pass | P0 | yes | `S7-parent-skill-check:.skilled/skills/sk-doc` | 0 | 1383 |
 | pass | P0 | yes | `S7-parent-skill-check:.skilled/skills/system-deep-loop` | 0 | 462 |
-| pass | P0 | yes | `S7-router-intent-signals:.skilled/skills/cli-classifier` | 0 | 28 |
-| pass | P0 | yes | `S7-router-intent-signals:.skilled/skills/cli-external-orchestration` | 0 | 29 |
+| pass | P0 | yes | `S7-router-intent-signals:.skilled/skills/system-cli-orchestration` | 0 | 29 |
 | pass | P0 | yes | `S7-router-intent-signals:.skilled/skills/mcp-tooling` | 0 | 30 |
 | pass | P0 | yes | `S7-router-intent-signals:.skilled/skills/sk-code` | 0 | 29 |
 | pass | P0 | yes | `S7-router-intent-signals:.skilled/skills/sk-design` | 0 | 30 |
 | pass | P0 | yes | `S7-router-intent-signals:.skilled/skills/sk-doc` | 0 | 28 |
 | pass | P0 | yes | `S7-router-intent-signals:.skilled/skills/system-deep-loop` | 0 | 27 |
-| pass | P2 | no | `S7-router-vocabulary-reach:.skilled/skills/cli-classifier` | 0 | 10564 |
-| pass | P2 | no | `S7-router-vocabulary-reach:.skilled/skills/cli-external-orchestration` | 0 | 21830 |
+| pass | P2 | no | `S7-router-vocabulary-reach:.skilled/skills/system-cli-orchestration` | 0 | 21830 |
 | pass | P2 | no | `S7-router-vocabulary-reach:.skilled/skills/mcp-tooling` | 0 | 28897 |
 | pass | P2 | no | `S7-router-vocabulary-reach:.skilled/skills/sk-code` | 0 | 23291 |
 | pass | P2 | no | `S7-router-vocabulary-reach:.skilled/skills/sk-design` | 0 | 24180 |
@@ -247,7 +239,6 @@ None.
 - `opencode-plugin-tests.yml`: pull_request: paths match .hermes/SYNC.md
 - `playbook-operator-contract.yml`: pull_request: no path filter
 - `prompt-card-sync.yml`: pull_request: no path filter
-- `routing-registry-drift.yml`: push: paths match .skilled/skills/cli-classifier/graph-metadata.json
 - `rule-canary-sync.yml`: pull_request: no path filter
 - `runtime-no-spec-import.yml`: push: paths match .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/001-sk-code/fixtures/canary-cases.v1.json
 - `sk-code-script-tests.yml`: pull_request: paths match .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/001-sk-code/fixtures/canary-cases.v1.json
@@ -379,9 +370,8 @@ None.
 - `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/002-system-deep-loop/lib/canary-router.cjs`
 - `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/002-system-deep-loop/lib/policy-card.cjs`
 - `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/003-mcp-tooling/lib/router.cjs`
-- `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/lib/router.cjs`
+- `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/lib/router.cjs`
 - `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/007-sk-doc/lib/router.cjs`
-- `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/lib/router.cjs`
 - `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/009-sk-design/lib/canary-router.cjs`
 - `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/009-sk-design/lib/policy-card.cjs`
 - `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/mcp-tooling/manifest.json`

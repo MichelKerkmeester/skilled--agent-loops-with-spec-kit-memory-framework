@@ -50,7 +50,7 @@
     ".opencode/bin/lib/compiled-routing/011-runtime-engine/lib/compiled-route.cjs",
     ".opencode/bin/compiled-routing-foundation.vitest.ts",
     ".opencode/skills/system-skill-advisor/mcp-server/scripts/skill-graph.json",
-    ".opencode/skills/cli-external-orchestration/leaf-manifest.json",
+    ".opencode/skills/system-cli-orchestration/leaf-manifest.json",
     ".opencode/skills/mcp-tooling/leaf-manifest.json",
     ".opencode/skills/sk-code/leaf-manifest.json",
     ".opencode/skills/sk-design/leaf-manifest.json",

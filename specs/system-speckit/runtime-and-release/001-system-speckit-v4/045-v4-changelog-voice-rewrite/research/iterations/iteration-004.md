@@ -95,7 +95,7 @@ Ordered; each item names its verification. This is the artifact the implementati
 
 **D. Structure** — merge `Internal Seams` into the collapsed appendix; drop `After This Draft`; dedupe glance vs thesis vs README; apply the F-018 order (family rows Code → MCP → Design → Documentation → Prompt; core block unchanged). Reconcile the REQ-005 counts as noted above.
 
-**E. Post-edit publication checks** — re-run `grep -c` counts against the amended REQ; probe every remaining `.skilled/` mention for existence; confirm no `.opencode` current-path spellings remain in reader-facing sentences; re-verify the six/seven roster statement against `.skilled/skills/cli-external-orchestration/`.
+**E. Post-edit publication checks** — re-run `grep -c` counts against the amended REQ; probe every remaining `.skilled/` mention for existence; confirm no `.opencode` current-path spellings remain in reader-facing sentences; re-verify the six/seven roster statement against `.skilled/skills/system-cli-orchestration/`.
 
 ## QUESTIONS ANSWERED
 

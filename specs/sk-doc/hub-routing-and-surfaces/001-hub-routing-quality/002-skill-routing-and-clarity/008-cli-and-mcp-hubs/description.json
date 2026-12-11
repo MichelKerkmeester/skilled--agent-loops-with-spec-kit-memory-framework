@@ -1,10 +1,9 @@
 {
   "level": "2",
   "specFolder": "sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/008-cli-and-mcp-hubs",
-  "description": "cli-external-orchestration, cli-classifier and mcp-tooling carry executor vocabulary that drifts between the registry and `ROUTER.md`",
+  "description": "",
   "keywords": [
-    "cli-external-orchestration",
-    "cli-classifier",
+    "system-cli-orchestration",
     "mcp-tooling",
     "carry",
     "executor",

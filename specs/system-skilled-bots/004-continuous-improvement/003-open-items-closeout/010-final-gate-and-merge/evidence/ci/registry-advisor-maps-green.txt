@@ -5,8 +5,7 @@ exit=0
 
 Other registry drift job commands on the final tree:
 RESULT: PASSED
-parent .opencode/skills/cli-classifier exit=0
-parent .opencode/skills/cli-external-orchestration exit=0
+parent .opencode/skills/system-cli-orchestration exit=0
 parent .opencode/skills/mcp-browser-use exit=0
 parent .opencode/skills/mcp-tooling exit=0
 parent .opencode/skills/sk-code exit=0

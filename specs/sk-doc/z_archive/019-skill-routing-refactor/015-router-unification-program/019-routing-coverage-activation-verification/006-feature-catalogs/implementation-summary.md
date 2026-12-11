@@ -40,7 +40,7 @@ Each of the 6 previously-catalog-less hubs got a root catalog with exactly 2 H2 
 
 | Area | Files | Purpose |
 |------|-------|---------|
-| New hub-root catalogs | `{sk-code,mcp-tooling,system-deep-loop,cli-external-orchestration,sk-prompt,sk-doc}/feature-catalog/feature-catalog.md` (6) | Canonical, discoverable per-hub feature inventory (previously absent) |
+| New hub-root catalogs | `{sk-code,mcp-tooling,system-deep-loop,system-cli-orchestration,sk-prompt,sk-doc}/feature-catalog/feature-catalog.md` (6) | Canonical, discoverable per-hub feature inventory (previously absent) |
 | New hub-architecture leaves | one per new-catalog hub, e.g. `sk-code/feature-catalog/two-axis-registry-driven-routing/two-axis-registry-driven-routing.md` (6) | The hub's own registry-driven routing mechanism — the "not only routing" second feature |
 | New compiled-routing leaves | `<hub>/feature-catalog/compiled-routing-and-legacy-fallback/compiled-routing-and-legacy-fallback.md` (7, all hubs incl. `sk-design`) | Resolution order, tri-state flag, outcome handling, serving-status/drift |
 | `sk-design` extension | `feature-catalog.md` (edit: +1 H3 under MANAGER SHELL, version 1.2.0.0→1.3.0.0) | Section extension per REQ-007, not a rewritten root |

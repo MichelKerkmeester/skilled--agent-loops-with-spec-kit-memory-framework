@@ -8,7 +8,6 @@ Path prefixes used below:
 
 - `CTX/` = `specs/system-skill-advisor/host-integrations/003-pi-skill-orchestrator-based-research-refinement/016-pi-context-decisions-based-research-refinement/context/pi-context-decisions-main/`
 - `ADV/` = `.skilled/skills/system-skill-advisor/`
-- `JEV/` = `.skilled/skills/cli-classifier/`
 
 Claim marks: **CONFIRMED** means I read the code or ran the command and read its output. **INFERRED** means reasoning from confirmed facts, with what would confirm it.
 
@@ -27,11 +26,11 @@ Nineteen items: R1 to R8 from section 11, and the eleven rows of Eliminated Alte
 | R3 Weak-follow-up guard, gated on a benchmark | ADAPT, gated | PARTLY | `ADV/runtime/lib/prompt-policy.ts:182`. `ADV/runtime/lib/render.ts:540`, `:590-619`. `ADV/runtime/lib/scorer/scoring-constants.ts:190-192`. Live probe | The probe reproduces, but the stated result is wrong. "fix that too" returns three passing skills (sk-code, sk-doc, local-webflow), `ambiguous: false`. The renderer then names only the top one (`render.ts:618-619`), so the brief is a single-skill brief for sk-code, not "a two-skill brief". CONFIRMED by probe and code read. The item also overlaps sibling R10 (soft session-family preference, deferred behind a replay) without citing it. |
 | R4 Opt-in "why" fields under `SKILL_ADVISOR_DEBUG` | ADAPT | AGREE | `ADV/runtime/lib/metrics.ts:50-64`, `:456-461`. `ADV/runtime/lib/scorer/types.ts:174` | CONFIRMED. Two additions: the closed-schema validator at `metrics.ts:443` must accept the new fields, and `confidenceFloored` should be the fourth field because it already exists on the recommendation. |
 | R5 Floored-confidence count | ADAPT | AGREE | `ADV/runtime/lib/scorer/fusion.ts:1383-1400`. `ADV/runtime/lib/scorer/types.ts:174`. `ADV/runtime/lib/scorer/ambiguity.ts:29-33`, `:73` | CONFIRMED, and cheaper than stated. The scorer already sets `confidenceFloored: true` per recommendation. The flag is dropped from the public CLI output (my probe shows no such field), so the work is one counter and one pass-through. |
-| R6 Shadow tie-break through `cli-jev`, per-model threshold | ADAPT, research only | PARTLY | `CTX/docs/benchmarks/relevance-choice-vs-score.md:126`, `:181-193`, `:395-407`. `JEV/shared/scripts/jev-transport.mjs:4`, `:90`, `:142`, `:608`. `JEV/cli-jev/SKILL.md:100`. `ADV/runtime/lib/scorer/lane-registry.ts:13`. `ADV/runtime/handlers/advisor-recommend.ts:610-621` | Right idea, wrong question type and wrong cost. See correction 1. |
+| R6 Shadow tie-break through a decision model, per-model threshold | ADAPT, research only | PARTLY | `CTX/docs/benchmarks/relevance-choice-vs-score.md:126`, `:181-193`, `:395-407`. `ADV/runtime/lib/scorer/lane-registry.ts:13`. `ADV/runtime/handlers/advisor-recommend.ts:610-621` | Right idea, wrong question type and wrong cost. See correction 1. |
 | R7 Per-session flip rate, needs a new session key | ADAPT, narrowed | PARTLY | `ADV/runtime/lib/metrics.ts:50-64`. `ADV/hooks/vibe/prompt-advisor.mjs:74-77`, `:168-188`. `ADV/hooks/lib/directive-lifecycle.ts:129-170`. `ADV/runtime/lib/render.ts:469-497`. `ADV/runtime/lib/policy-plan.ts:836-881` | The diagnostic record has no session key: CONFIRMED. "Which does not exist today" is too broad. Session-keyed state already exists in three places, and the Vibe head receipt already compares this turn's routing head with the last one for the session (`vibe:185`). A counter at that comparison measures flips with no new persisted identifier. |
 | R8 `acceptable` class in the routing corpora | ADAPT, narrowed | AGREE | `ADV/runtime/scripts/routing-accuracy/labeled-prompts.jsonl` (195 rows, 18 with `skill_top_1: none`, counted). `ADV/runtime/tests/parity/scorer-eval-baseline-ratchet.vitest.ts:199-203`, `:247-249`. `CTX/scripts/benchmark-relevance-methods.ts:384-400` | CONFIRMED. The orchestrator's correction of iterations 1 and 5 is right. The ratchet pins the corpus hash but not the skill inventory, which the extension's benchmark does pin. |
 | E1 Hosted model score replacing fusion | REJECT | PARTLY | `CTX/docs/benchmarks/relevance-choice-vs-score.md:120-126`, `:173`, `:181-193` | The verdict stands. The evidence is from the wrong arm. See correction 1. |
-| E2 One global normalized threshold | REJECT | AGREE | `CTX/docs/benchmarks/relevance-choice-vs-score.md:283-297` | CONFIRMED. Jev F1 0.40 at 0.75 and 0.88 at 1.75 match the doc. |
+| E2 One global normalized threshold | REJECT | AGREE | `CTX/docs/benchmarks/relevance-choice-vs-score.md:283-297` | CONFIRMED. The F1 of 0.40 at 0.75 and 0.88 at 1.75 matches the doc. |
 | E3 Inventory floor of 8 | REJECT | PARTLY | `CTX/src/apps/skill-filter.ts:147-155`. `.pi/extensions/pi-cache-optimizer/index.ts:209`, `:612-650`, `:679-696`. `.pi/settings.json:24` | REJECT stands, the reason does not. "The advisor hides nothing" is false on Pi in this repository, where the skills section is already rewritten. See section 2. |
 | E4 Additive-only advertising | REJECT | PARTLY | `CTX/src/extension/runtime.ts:274-278`. `ADV/hooks/claude/user-prompt-submit.ts:447-451`. `ADV/hooks/pi/prompt-advisor.ts:356-357`. `.opencode/plugins/system-skill-advisor.js:1566`, `:1671` | "The advisor injects into the newest user turn" is CONFIRMED for Claude and Pi and false for OpenCode, where the brief is pushed into `output.system` through `experimental.chat.system.transform`. The research cites only the two runtimes that fit. |
 | E5 Suppressing already-surfaced skills | REJECT | DISAGREE | `ADV/hooks/vibe/prompt-advisor.mjs:7-8`, `:156-188`. `ADV/hooks/lib/directive-lifecycle.ts:72-74`, `:165-170` | The repository ships this on Vibe. See correction 3. |
@@ -52,7 +51,7 @@ The same benchmark has a third arm that is the top-1 task: one `choice` question
 
 - Latency 201 to 758 ms, median 279 ms (`:126`).
 - Cost $0.000020 to $0.000060 per request (`:134-146`).
-- Precision 1.00 for four of five models, Jev included (`:181-193`).
+- Precision 1.00 for four of five models (`:181-193`).
 - `none` returned on the unrelated control by four of five models (`:395-407`).
 
 The 5,704 ms figure is one request, flagged in the doc as that model's first call of the run (`:115`). No other score request passed 1,647 ms.
@@ -60,7 +59,7 @@ The 5,704 ms figure is one request, flagged in the doc as that model's first cal
 Two consequences:
 
 1. E1 still stands, because a network call on every prompt adds a failure mode and sends the prompt off the machine. The latency and precision argument does not support it.
-2. R6 should be a `choice` question over the ambiguity-cluster members plus `none`, not a per-skill `score`. `cli-jev`'s Pi transport maps only `choice` and `noul` (`JEV/shared/scripts/jev-transport.mjs:4`, `:608`), and `score` stays on the CLI (`JEV/cli-jev/SKILL.md:100`). A `choice` needs no per-model threshold, so that part of R6 falls away. The quoted cost of "$0.0002-0.0018 per call" is the thirty-question arm. A two or three option tie-break is INFERRED to cost at or below the single-winner figure.
+2. R6 should be a `choice` question over the ambiguity-cluster members plus `none`, not a per-skill `score`. A `choice` needs no per-model threshold, so that part of R6 falls away. The quoted cost of "$0.0002-0.0018 per call" is the thirty-question arm. A two or three option tie-break is INFERRED to cost at or below the single-winner figure.
 
 Caveat I owe the reader: the single-winner arm is 4 calls per model. It is direction, not proof.
 
@@ -122,7 +121,7 @@ Each idea was checked against the advisor before being called a gap. Verdicts us
 
 ### N2. Tie-break by single `choice`, not per-skill `score`. ADAPT (replaces R6's design)
 
-Covered in correction 1. Extension evidence `CTX/docs/benchmarks/relevance-choice-vs-score.md:28`, `:126`, `:181-193`. Advisor side: the shadow seam `ADV/runtime/lib/scorer/lane-registry.ts:13`, the sink that already stores an HMAC of the prompt and not the prompt (`ADV/runtime/handlers/advisor-recommend.ts:610-621`), and the `choice` transport (`JEV/shared/scripts/jev-transport.mjs:181-196`). **Benefit.** A measurable answer to "does a model break our ties better" at about a tenth of the quoted cost. **Cost.** A daemon-side async call and a labelled ambiguity slice, which exists (`scorer-eval-baseline-ratchet.vitest.ts:208`). **Risk.** Prompt egress, unchanged from R6.
+Covered in correction 1. Extension evidence `CTX/docs/benchmarks/relevance-choice-vs-score.md:28`, `:126`, `:181-193`. Advisor side: the shadow seam `ADV/runtime/lib/scorer/lane-registry.ts:13` and the sink that already stores an HMAC of the prompt and not the prompt (`ADV/runtime/handlers/advisor-recommend.ts:610-621`). **Benefit.** A measurable answer to "does a model break our ties better" at about a tenth of the quoted cost. **Cost.** A daemon-side async call and a labelled ambiguity slice, which exists (`scorer-eval-baseline-ratchet.vitest.ts:208`). **Risk.** Prompt egress, unchanged from R6.
 
 ### N3. Score the task, not the text around it. ADAPT
 
@@ -164,7 +163,7 @@ Covered in correction 1. Extension evidence `CTX/docs/benchmarks/relevance-choic
 ### N8. Budget gates for any live classifier measurement. ADAPT, only if N2 or R6 is built
 
 - **Extension mechanism.** Two independent opt-ins before any billable call (`CTX/scripts/benchmark-relevance-methods.ts:411`, `:703`). A hard request cap enforced by a counting `fetch` wrapper across resumes (`:228-236`). A soft cost stop between runs (`:462-463`). The inventory hash and policy are written into the report and checked on resume (`:384-400`, `:429`). Labels were fixed before any output was seen (`CTX/docs/benchmarks/relevance-choice-vs-score.md:83`).
-- **Advisor counterpart.** None found. I searched the `JEV/benchmark` and `JEV/shared/scripts` `.mjs` files for `maxRequests`, `max-requests`, `maxCost`, `--live` and `LIVE=1`. The only "budget" hits are a row budget and a time budget.
+- **Advisor counterpart.** None found. A search of the benchmark and shared-script `.mjs` files for `maxRequests`, `max-requests`, `maxCost`, `--live` and `LIVE=1` returned only a row budget and a time budget.
 - **Change.** Give the shadow tie-break run the same four gates.
 - **Benefit.** A shadow lane that scores live prompts cannot overspend or silently change inventory mid-run. **Cost.** Small. **Risk.** None.
 
@@ -173,7 +172,7 @@ Covered in correction 1. Extension evidence `CTX/docs/benchmarks/relevance-choic
 - **Stale-result guard** (`CTX/src/extension/runtime.ts:264`, `:282`). The OpenCode plugin has an epoch check (`system-skill-advisor.js:1385`), and the other hooks run one process per prompt. REJECT.
 - **Record at commit, not at compute** (`runtime.ts:334-347`). The advisor defers its receipt until delivery (`user-prompt-submit.ts:396`, `:453-459`). Already present.
 - **Large-inventory sharding and one shared deadline** (`CTX/src/apps/relevance.ts:112-155`, `:182-236`). A local scorer has no batches. REJECT, except as input to N2.
-- **HTTP layer: endpoint allowlist, `redirect: "error"`, byte caps, bounded Retry-After** (`CTX/src/core/http.ts:23-27`, `:44-52`, `:83-97`). The advisor makes no HTTP call, and `cli-jev` shells out. REJECT.
+- **HTTP layer: endpoint allowlist, `redirect: "error"`, byte caps, bounded Retry-After** (`CTX/src/core/http.ts:23-27`, `:44-52`, `:83-97`). The advisor makes no HTTP call, and a model call would shell out. REJECT.
 - **Subagent manager and parent-routed diagnostics** (`CTX/src/extension/manager-diagnostics.ts:13-26`). The advisor gives child sessions no brief (`vibe:62-66`, `render.ts:529`). The principle "never infer a capability from a name or an installed file" is sound, and Pi `:285` is its one local violation, noted under R2. REJECT as a feature.
 - **Changelog and publishing discipline** (`CTX/docs/publishing.md`, `CTX/test/changelog.test.ts`). This repository has its own changelog system under `sk-doc`. Not compared in depth. REJECT for the advisor.
 - **Secret rejection in settings** (`CTX/src/settings.ts:93-100`). The advisor stores no settings file. REJECT.
@@ -205,7 +204,7 @@ Covered in correction 1. Extension evidence `CTX/docs/benchmarks/relevance-choic
 | Whether OpenCode's system-prompt injection costs cache hits | Needs provider cache counters | Compare cache-read tokens on two consecutive prompts with different briefs |
 | How often the unhandled catch fires | The diagnostics file is runtime state I did not read | Count `fail_open` rows with `errorCode: UNKNOWN` |
 | The single-winner benchmark numbers against raw data | Read from the doc, not recomputed from `relevance-methods-raw.json` | Recompute hit rate and latency for the `choice-shortlist` records |
-| Cost of a two-option `choice` through `cli-jev` | No billable call made | One gated call, read `usage` |
+| Cost of a two-option `choice` through a decision model | No billable call made | One gated call, read `usage` |
 | V20 (`allowed-tools` as the static floor) and iteration 4's findings on Code Mode pull behaviour | Not opened beyond the MCP configs and the tool count | Read `mcp-code-mode/mcp-server/index.ts:245-290` against iteration 4 |
 | Whether the Codex adapter shares the Claude handler | Only `.codex/hooks.json:53` was read, which points at a built spec-kit adapter | Read `system-spec-kit/runtime/hooks/codex/user-prompt-submit` source |
 | The `acceptable` label design for R8 | Judgment, not code | A second labeller on twenty rows |

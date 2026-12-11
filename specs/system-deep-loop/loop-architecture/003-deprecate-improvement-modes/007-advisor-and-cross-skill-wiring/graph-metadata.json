@@ -195,7 +195,7 @@
     ],
     "causal_summary": "The advisor keeps hardcoded projection maps that its drift guard compares with the hub registry, and asserts that `agent-improvement` is the only default-fold mode",
     "created_at": "2026-10-10T18:23:52Z",
-    "last_save_at": "2026-11-10T05:41:02.908Z",
+    "last_save_at": "2026-12-11T10:20:33.797Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,13 +205,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:a15a9453e3565433436aee3a85f6003337a0b22dc6c3f80932827f5b33427f51",
+    "source_fingerprint": "sha256:53cce5e7da7f1ba11de547166467a8eeba464f0f0709211530e4fe6cbe424f5d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "f99e12645622b8563edfd0e10195117d1a466940edd0eb142a04575e7d1f5ac7",
-      "plan.md": "3fb4aa5b4b03797b0710dce719878de7aa19d873663e81f313c129a691cab371",
-      "tasks.md": "a2cae80236505d1a4e0a99cdab33731f4201d40e90908321b13f0f4d1a3f7364",
-      "implementation-summary.md": "149e555522c6bb265e770398736b36ebfe4f6991753ac701d9ea733a00acde00"
+      "spec.md": "fa2673a3883f18e2f84a95e03c7f9431b19397b95961da78dea8cb8c834fc968",
+      "plan.md": "e7de599f6464078da2b8499d900006c2de2248be2b9b3a72d56570f41ae4ba27",
+      "tasks.md": "a9dfdcba89eda6ad35de6e7981e837cff31eb8c623a59e53073016bd4afac63a",
+      "implementation-summary.md": "c108666ff84152aedd6ad80496f39a56c3b972c07cda0597a2ea94093243558a"
     },
     "last_active_at": null
   }

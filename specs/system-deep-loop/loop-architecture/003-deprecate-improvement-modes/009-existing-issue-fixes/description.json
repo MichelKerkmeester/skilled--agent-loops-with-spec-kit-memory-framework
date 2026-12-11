@@ -1,10 +1,9 @@
 {
   "level": "2",
   "specFolder": "system-deep-loop/loop-architecture/003-deprecate-improvement-modes/009-existing-issue-fixes",
-  "description": "`CITATIONRE` in `classifier-cite-drift-scan.mjs` leaves `+` out of its path characters, so a citation of `.skilled/changelog/skilled/v3+/v3.5.0.0.md`",
+  "description": "",
   "keywords": [
     "citationre",
-    "classifier-cite-drift-scan",
     "mjs",
     "leaves",
     "path",

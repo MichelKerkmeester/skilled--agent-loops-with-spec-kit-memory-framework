@@ -16,7 +16,7 @@ _memory:
     next_safe_action: "Optionally schedule the deferred feature-flag-reference env-row task"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md"
+      - ".opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md"
     session_dedup:
       fingerprint: "sha256:4b32879abf840bfbf79896a19e88a06f2ec9b653690346fadd1b966aa284cb2d"
       session_id: "2026-08-07-hooks-002-009"

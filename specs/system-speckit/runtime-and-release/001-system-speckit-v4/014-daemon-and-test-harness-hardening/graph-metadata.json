@@ -46,7 +46,6 @@
       "spec.md",
       "goal.md",
       ".opencode/skills/system-spec-kit/vitest.config.ts",
-      ".opencode/bin/lib/model-server-supervision.cjs",
       ".opencode/bin/git-live-follow.sh",
       "tests/_support/vitest-setup.ts",
       "ops/README.md",
@@ -72,12 +71,6 @@
         "name": "vitest.config.ts",
         "kind": "code",
         "path": ".opencode/skills/system-spec-kit/vitest.config.ts",
-        "source": "derived"
-      },
-      {
-        "name": "model-server-supervision.cjs",
-        "kind": "file",
-        "path": ".opencode/bin/lib/model-server-supervision.cjs",
         "source": "derived"
       },
       {
@@ -161,7 +154,7 @@
     ],
     "causal_summary": "A live process sweep on 2026-08-30 found 13 leaked processes attributable to this repository's system skills: three wedged vitest trees holding roughly 290% CPU for 2h35m–4h12m, and one orphaned spec-memory launcher alive at `ppid 1` for 2 days 14 hours",
     "created_at": "2026-08-30T09:55:25Z",
-    "last_save_at": "2026-11-10T05:48:04.882Z",
+    "last_save_at": "2026-12-11T15:11:23.158Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

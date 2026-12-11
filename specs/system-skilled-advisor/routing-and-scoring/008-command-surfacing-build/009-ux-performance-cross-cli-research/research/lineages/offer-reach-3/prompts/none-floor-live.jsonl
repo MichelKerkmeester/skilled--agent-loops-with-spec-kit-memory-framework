@@ -5,7 +5,7 @@
 {"id":"mns-d3-05","row_type":"must-not-start","recs":[]}
 {"id":"mns-d3-06","row_type":"must-not-start","recs":[]}
 {"id":"mns-d3-07","row_type":"must-not-start","recs":[{"skillId":"sk-code","score":0.433675,"confidence":0.82,"uncertainty":0.12,"command":null}]}
-{"id":"mns-d3-08","row_type":"must-not-start","recs":[{"skillId":"sk-code","score":0.57979,"confidence":0.8316,"uncertainty":0.16,"command":null},{"skillId":"cli-external-orchestration","score":0.22792,"confidence":0.82,"uncertainty":0.22,"command":null},{"skillId":"sk-doc","score":0.157376,"confidence":0.82,"uncertainty":0.26,"command":null}]}
+{"id":"mns-d3-08","row_type":"must-not-start","recs":[{"skillId":"sk-code","score":0.57979,"confidence":0.8316,"uncertainty":0.16,"command":null},{"skillId":"system-cli-orchestration","score":0.22792,"confidence":0.82,"uncertainty":0.22,"command":null},{"skillId":"sk-doc","score":0.157376,"confidence":0.82,"uncertainty":0.26,"command":null}]}
 {"id":"mns-d3-09","row_type":"must-not-start","recs":[]}
 {"id":"mns-d3-10","row_type":"must-not-start","recs":[]}
 {"id":"mns-chat-01","row_type":"must-not-start","recs":[]}
@@ -31,5 +31,5 @@
 {"id":"nm-system-spec-kit-01","row_type":"near-miss","recs":[{"skillId":"system-spec-kit","score":0.881121,"confidence":0.95,"uncertainty":0.12,"command":null}]}
 {"id":"sv-01","row_type":"slash-variant","recs":[]}
 {"id":"sv-02","row_type":"slash-variant","recs":[{"skillId":"system-spec-kit","score":0.208835,"confidence":0.82,"uncertainty":0.22,"command":null},{"skillId":"sk-code","score":0.152425,"confidence":0.82,"uncertainty":0.22,"command":null},{"skillId":"sk-doc","score":0.129649,"confidence":0.82,"uncertainty":0.26,"command":null}]}
-{"id":"sv-03","row_type":"slash-variant","recs":[{"skillId":"system-skilled-doctor","score":0.125331,"confidence":0.82,"uncertainty":0.26,"command":null},{"skillId":"cli-external-orchestration","score":0.106475,"confidence":0.82,"uncertainty":0.34,"command":null},{"skillId":"mcp-code-mode","score":0.10558,"confidence":0.82,"uncertainty":0.34,"command":null}]}
+{"id":"sv-03","row_type":"slash-variant","recs":[{"skillId":"system-skilled-doctor","score":0.125331,"confidence":0.82,"uncertainty":0.26,"command":null},{"skillId":"system-cli-orchestration","score":0.106475,"confidence":0.82,"uncertainty":0.34,"command":null},{"skillId":"mcp-code-mode","score":0.10558,"confidence":0.82,"uncertainty":0.34,"command":null}]}
 {"id":"sv-04","row_type":"slash-variant","recs":[]}

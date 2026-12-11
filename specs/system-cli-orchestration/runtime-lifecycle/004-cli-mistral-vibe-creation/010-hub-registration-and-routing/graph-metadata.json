@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/010-hub-registration-and-routing",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/010-hub-registration-and-routing",
+  "parent_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "hub registration and routing",
+      "phase 10 hub registration and routing",
+      "cli-mistral-vibe hub registration",
+      "delegate to vibe routing",
+      "hub registration and routing plan",
+      "hub registration and routing tasks",
+      "hub registration and routing goal",
+      "hub registration and routing implementation summary"
+    ],
+    "key_topics": [
+      "hub",
+      "registration",
+      "routing",
+      "phase",
+      "cli-mistral-vibe",
+      "delegate",
+      "vibe",
+      "plan",
+      "tasks",
+      "goal",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-cli-orchestration/mode-registry.json",
+      ".skilled/skills/system-cli-orchestration/SKILL.md",
+      ".skilled/agents/orchestrate.md",
+      "scratch/replays.txt",
+      ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md",
+      ".skilled/CROSS-CLI.md",
+      ".skilled/skills/system-cli-orchestration/hub-router.json",
+      ".skilled/skills/system-cli-orchestration/ROUTER.md",
+      ".skilled/skills/system-cli-orchestration/graph-metadata.json",
+      ".skilled/skills/system-cli-orchestration/leaf-manifest.json",
+      ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs",
+      ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/fixtures/canary-cases.v1.json",
+      ".skilled/skills/sk-prompt/SKILL.md",
+      ".skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md",
+      ".skilled/agents/prompt-improver.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "mode-registry.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-cli-orchestration/mode-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "orchestrate.md",
+        "kind": "doc",
+        "path": ".skilled/agents/orchestrate.md",
+        "source": "derived"
+      },
+      {
+        "name": "replays.txt",
+        "kind": "file",
+        "path": "scratch/replays.txt",
+        "source": "derived"
+      },
+      {
+        "name": "CROSS-CLI.md",
+        "kind": "doc",
+        "path": ".skilled/CROSS-CLI.md",
+        "source": "derived"
+      },
+      {
+        "name": "hub-router.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-cli-orchestration/hub-router.json",
+        "source": "derived"
+      },
+      {
+        "name": "ROUTER.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/ROUTER.md",
+        "source": "derived"
+      },
+      {
+        "name": "graph-metadata.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-cli-orchestration/graph-metadata.json",
+        "source": "derived"
+      },
+      {
+        "name": "leaf-manifest.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-cli-orchestration/leaf-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "build-artifacts.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "canary-cases.v1.json",
+        "kind": "config",
+        "path": ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/fixtures/canary-cases.v1.json",
+        "source": "derived"
+      },
+      {
+        "name": "cli-prompt-quality-card.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md",
+        "source": "derived"
+      },
+      {
+        "name": "prompt-improver.md",
+        "kind": "doc",
+        "path": ".skilled/agents/prompt-improver.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Mistral Vibe",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The hub's registry lists seven modes and no hub routing file names `cli-mistral-vibe`, so a request to delegate to Vibe can reach the hub but never the mode",
+    "created_at": "2026-11-14T12:56:34Z",
+    "last_save_at": "2026-12-11T15:09:09.004Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:0e6df5a436cfe8a40f4555fd235dcde3222abf1dbc959105eb1590e326c9777a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "e086642f241d6b0399d054c47c49de64d5a85d20e3e8fa509c429a6989df1acb",
+      "plan.md": "e90079cb0e07946d54e15514e9224b6852d1f95917e82e0f91f2980e9330d934",
+      "tasks.md": "83db125c3a8bf80b5cb44e8695dbfdab631cc4c92a86fedb0f7c4c23630f9466",
+      "implementation-summary.md": "e6d0930a0be79f859c95725a454cbb3389cb69c63a7a39f3060e19da94df4fad"
+    },
+    "last_active_at": null
+  }
+}

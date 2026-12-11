@@ -90,13 +90,13 @@ purpose, not a template-conformance defect. Ruled out.
 
 ### F4-4 (Informational): track-root `graph-metadata.json` files (no `spec.md`) are structurally invisible to normal validate.sh usage
 
-Track roots like `specs/cli-external-orchestration/` and
+Track roots like `specs/system-cli-orchestration/` and
 `specs/system-deep-loop/` have `description.json` + `graph-metadata.json` but
 **no `spec.md`**
-[SOURCE: file:.opencode/specs/cli-external-orchestration (directory listing: description.json, graph-metadata.json, no spec.md)].
-`specs/cli-external-orchestration/graph-metadata.json` declares 10 children
+[SOURCE: file:.opencode/specs/system-cli-orchestration (directory listing: description.json, graph-metadata.json, no spec.md)].
+`specs/system-cli-orchestration/graph-metadata.json` declares 10 children
 (`026`-`035`) while 36 packet folders actually exist up to `064`
-[SOURCE: file:.opencode/specs/cli-external-orchestration/graph-metadata.json].
+[SOURCE: file:.opencode/specs/system-cli-orchestration/graph-metadata.json].
 `validate.sh`'s packet-discovery condition requires `spec.md` OR
 `description.json` to treat a folder as a validatable unit
 [SOURCE: file:.opencode/skills/system-spec-kit/runtime/cli/spec/validate.sh:335],
@@ -120,8 +120,8 @@ that happen to be the target of a `validate.sh` invocation.
 - `.opencode/specs/system-speckit/054-decommission-debt-fixes/005-hook-fallback-failure-signal/spec.md`
 - `.opencode/skills/system-spec-kit/runtime/cli/rules/check-graph-metadata-child-drift.sh`
 - `.opencode/skills/system-spec-kit/runtime/cli/spec/validate.sh:335`
-- `.opencode/specs/cli-external-orchestration/{description.json,graph-metadata.json}` + directory listing
-- 28-packet cross-track sample of `spec.md` Status fields (agents, cli-external-orchestration, hooks, mcp-tooling, sk-code, sk-communication, sk-design, sk-doc, sk-git, sk-prompt, sk-vision, system-deep-loop, system-skill-advisor, system-speckit)
+- `.opencode/specs/system-cli-orchestration/{description.json,graph-metadata.json}` + directory listing
+- 28-packet cross-track sample of `spec.md` Status fields (agents, system-cli-orchestration, hooks, mcp-tooling, sk-code, sk-communication, sk-design, sk-doc, sk-git, sk-prompt, sk-vision, system-deep-loop, system-skill-advisor, system-speckit)
 
 ## Assessment
 

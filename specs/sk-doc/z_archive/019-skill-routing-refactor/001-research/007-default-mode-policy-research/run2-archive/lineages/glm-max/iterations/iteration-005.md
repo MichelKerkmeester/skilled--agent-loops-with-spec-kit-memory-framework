@@ -21,7 +21,7 @@ The honest contrarian principle, refined from iter 4 (detection-defaulted) and i
 
 Under this principle:
 - **sk-prompt** — KEEP (condition b; Run 1 already correct).
-- **cli-external-orchestration** — Run 1 said FLIP to null. The steelman says **NO: cli satisfies condition (a).** Its best default is "the executor of the runtime you're currently inside" — that is environmentally determined (the runtime is the process) and self-correcting (in opencode → cli-opencode; in claude → cli-claude-code; no user override needed for the common case). Run 1 itself called cli's default "runtime-dependent (unrepresentable as a static default)" and concluded null. The contrarian inversion: *because* the right default is a function of a detectable environment, the fix is not to remove the default but to make it self-correcting — `defaultMode: null` + a runtime-detection block (iter 4 F4.1). Nulling it throws away cli's one genuine signal. **This is the one flip the steelman overturns: cli should be detection-defaulted, not pure-defer.**
+- **system-cli-orchestration** — Run 1 said FLIP to null. The steelman says **NO: cli satisfies condition (a).** Its best default is "the executor of the runtime you're currently inside" — that is environmentally determined (the runtime is the process) and self-correcting (in opencode → cli-opencode; in claude → cli-claude-code; no user override needed for the common case). Run 1 itself called cli's default "runtime-dependent (unrepresentable as a static default)" and concluded null. The contrarian inversion: *because* the right default is a function of a detectable environment, the fix is not to remove the default but to make it self-correcting — `defaultMode: null` + a runtime-detection block (iter 4 F4.1). Nulling it throws away cli's one genuine signal. **This is the one flip the steelman overturns: cli should be detection-defaulted, not pure-defer.**
 
 ### F5.2 — The three remaining flips (system-deep-loop, mcp-tooling, sk-design) SURVIVE the steelman — but only as *unfalsified-directional*, not *proven*.
 
@@ -39,7 +39,7 @@ Run 1's encoding: add one "defer-routed keyword hub" archetype. The contrarian e
 | Shape | Condition (falsifiable) | Example |
 |---|---|---|
 | keyword-with-default | one mode is the genuine catch-all anchor (condition b) | sk-prompt |
-| detection-defaulted | default resolvable from environment (condition a) | **cli-external-orchestration** (Run 1 missed this) |
+| detection-defaulted | default resolvable from environment (condition a) | **system-cli-orchestration** (Run 1 missed this) |
 | detection-routed (surface) | axis signal is environmental | sk-code (surface axis) |
 | pure-defer (null + card) | no environmental signal AND no catch-all | deep-loop, mcp-tooling, sk-design |
 

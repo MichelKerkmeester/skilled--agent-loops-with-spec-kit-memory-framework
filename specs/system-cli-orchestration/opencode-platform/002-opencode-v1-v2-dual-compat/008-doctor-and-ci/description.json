@@ -1,0 +1,25 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/008-doctor-and-ci",
+  "description": "No repeatable check proves that the repo's plugins load on the pinned versions",
+  "keywords": [
+    "repeatable",
+    "check",
+    "proves",
+    "repo",
+    "plugins",
+    "load",
+    "pinned",
+    "versions"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.256Z",
+  "specId": "008",
+  "folderSlug": "doctor-and-ci",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

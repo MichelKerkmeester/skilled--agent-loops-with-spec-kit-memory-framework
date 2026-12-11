@@ -80,7 +80,6 @@ Every cited defect still reproduces on read at `b5353b1f7a`. That commit only ad
 - **R-05.** No stem exists for `salvaged_from_stdout`, and no runtime script calls the gateway as a subprocess. The only in-process API is `appendModeEvent` (`lib/mode-append-gateway/index.ts`).
 - **R-06.** Validation errors use one shape, `{ id, message }`, and every id must be listed in `commitRuleIds` or `prRuleIds`.
 - **R-07.** The drain pattern to copy is `deep-review-auto.yaml:2292-2319`.
-- **R-17.** The multi-key session fallback to copy is `system-spec-gate.js:60-70`.
 
 ### Recommendations
 - R-01: use the reserved stems for six rows and pin two (ADR-003).
@@ -100,7 +99,7 @@ Every cited defect still reproduces on read at `b5353b1f7a`. That commit only ad
 | Devin spec gate | `tests/hooks/spec-gate-devin.test.mjs`, `spec-gate-core.test.mjs` | `node --test tests/hooks/*.test.mjs` (`.skilled/skills/system-spec-kit/runtime`) |
 | Hook registry | `runtime/cli/tests/hook-registration-sync.vitest.ts` | `npm test` (`.skilled/skills/system-spec-kit/runtime/cli`) |
 | sk-git | `message-contract.test.mjs`, `git-rule-checks.test.mjs` | `node --test .skilled/skills/sk-git/scripts/lib/<file>` (repo root) |
-| Goal, injection screen | `goal-core.test.cjs`, `classifier-screen-fetched-text.test.mjs`, `.opencode/plugins/tests/classifier-injection-screen.test.cjs` | `node --test <file>` (repo root) |
+| Goal | `goal-core.test.cjs` | `node --test <file>` (repo root) |
 | sk-doc scripts | `test_validator.py`, `test_check_repo_rules.py`, `test-cite-drift-scan.mjs` | `bash .skilled/skills/sk-doc/scripts/tests/run-script-tests.sh` (repo root) |
 | validate.sh | `runtime/cli/tests/validate-skip-switch.vitest.ts`, `test-validation.sh` | `npm run test:validation` (`.skilled/skills/system-spec-kit/runtime/cli`) |
 | Rule copies | `check-rule-copies.js` | `node .skilled/skills/sk-code/sk-code-review/scripts/check-rule-copies.js` (repo root) |
@@ -127,8 +126,6 @@ Seven read-only design agents drafted one work package per workstream on 2026-10
 **F5 changes from a permission to a correction.** Acquire already reclaims a stale lock itself (`loop-lock.ts:457-476`). The note "stale-lock override is confirm-only or explicit recovery-only" describes no step that exists, and Luna stopped because it read it literally. Under ADR-004, every lock note states what acquire does, in both modes.
 
 **F8's lock reclaim is unnecessary.** A respawned lineage's own acquire already reclaims a stale lock. F8 keeps only the `needs_input` classification. This is the "build nothing" move: the existing acquire meets the need.
-
-**R-16's symptom is misdescribed in the review.** With no citation in range, `runAdvise` returns before printing (`classifier-cite-drift-scan.mjs:911`), so the scan prints nothing at all rather than `checked=0 flagged=0 unchecked=0`. The fix stands, because the summary still omits out-of-range citations.
 
 **A second sk-git parse bug.** `parseGitCommand('git commit -s -m "wip"')` gives flags `["-s"]` and paths `["wip"]` (lead probe). `VALUE_FLAGS` (`git-rule-checks.mjs:39-43`) treats `-s` and `-u` as value flags for every subcommand, and `BARE_IN_SUBCOMMAND` (`:47`) has no `commit` entry. WP-D fixes it with R-08.
 

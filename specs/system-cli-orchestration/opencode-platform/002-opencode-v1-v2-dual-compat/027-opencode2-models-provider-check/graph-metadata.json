@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/027-opencode2-models-provider-check",
+  "spec_folder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/027-opencode2-models-provider-check",
+  "parent_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "opencode2 models provider check",
+      "phase 27 opencode2 models provider check",
+      "opencode2 models standalone",
+      "unexpected positional argument opencode2 models",
+      "opencode2 models provider check plan",
+      "opencode2 models provider check tasks",
+      "opencode2 models provider check implementation summary"
+    ],
+    "key_topics": [
+      "opencode2",
+      "models",
+      "provider",
+      "check",
+      "phase",
+      "standalone",
+      "unexpected",
+      "positional",
+      "argument",
+      "plan",
+      "tasks",
+      "implementation"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "scratch/baseline-cli-opencode-tests.txt",
+      "scratch/mutation/m0-old-docs.txt",
+      "scratch/mutation/m17-round4-docs.txt",
+      "scratch/mutation/m14-round3-docs.txt",
+      "scratch/mutation/m10-round2-docs.txt",
+      "scratch/mutation/m8-unlabelled-v1-docs.txt",
+      "scratch/preflight-live.txt",
+      "scratch/v2-positional.txt",
+      "scratch/v2-models-help.txt",
+      "scratch/v1-missing.txt",
+      ".skilled/skills/system-cli-orchestration/cli-devin/references/providers-and-models.md",
+      "scratch/baseline-sites.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "baseline-cli-opencode-tests.txt",
+        "kind": "file",
+        "path": "scratch/baseline-cli-opencode-tests.txt",
+        "source": "derived"
+      },
+      {
+        "name": "m0-old-docs.txt",
+        "kind": "file",
+        "path": "scratch/mutation/m0-old-docs.txt",
+        "source": "derived"
+      },
+      {
+        "name": "m17-round4-docs.txt",
+        "kind": "file",
+        "path": "scratch/mutation/m17-round4-docs.txt",
+        "source": "derived"
+      },
+      {
+        "name": "m14-round3-docs.txt",
+        "kind": "file",
+        "path": "scratch/mutation/m14-round3-docs.txt",
+        "source": "derived"
+      },
+      {
+        "name": "m10-round2-docs.txt",
+        "kind": "file",
+        "path": "scratch/mutation/m10-round2-docs.txt",
+        "source": "derived"
+      },
+      {
+        "name": "m8-unlabelled-v1-docs.txt",
+        "kind": "file",
+        "path": "scratch/mutation/m8-unlabelled-v1-docs.txt",
+        "source": "derived"
+      },
+      {
+        "name": "preflight-live.txt",
+        "kind": "file",
+        "path": "scratch/preflight-live.txt",
+        "source": "derived"
+      },
+      {
+        "name": "v2-positional.txt",
+        "kind": "file",
+        "path": "scratch/v2-positional.txt",
+        "source": "derived"
+      },
+      {
+        "name": "v2-models-help.txt",
+        "kind": "file",
+        "path": "scratch/v2-models-help.txt",
+        "source": "derived"
+      },
+      {
+        "name": "v1-missing.txt",
+        "kind": "file",
+        "path": "scratch/v1-missing.txt",
+        "source": "derived"
+      },
+      {
+        "name": "providers-and-models.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-devin/references/providers-and-models.md",
+        "source": "derived"
+      },
+      {
+        "name": "baseline-sites.txt",
+        "kind": "file",
+        "path": "scratch/baseline-sites.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement On",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "On OpenCode 2.0.32, `models` takes no positional argument: `opencode2 models opencode-go` exits 1 with `Unexpected positional argument: \"opencode-go\"` (`scratch/v2-positional.txt`)",
+    "created_at": "2026-10-20T11:51:31Z",
+    "last_save_at": "2026-12-11T15:09:05.621Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:16c5e79f7b0b3e6373532d63786a2dee9fece2b7656a8ecd4a5039a46ff4f7d7",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c41242eb1b3e5460227fc5f55fd1e5d532e088106c5123d13dd8746f642c5f55",
+      "plan.md": "7d11ea799322c8e4d94b892295a89525561caa37d6d3f832cd2398aeff237b88",
+      "tasks.md": "2f88a63a06a42d5c6038bdbc955b703fde4d61198e0144d064b6fe4da58f8e49",
+      "implementation-summary.md": "3e98dd527eabf4bf02cf3472dac5252a2da4c5b48ed2a2b855f8d2bf209999f4"
+    },
+    "last_active_at": null
+  }
+}

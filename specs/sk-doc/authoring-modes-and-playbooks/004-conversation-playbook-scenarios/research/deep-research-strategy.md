@@ -165,7 +165,7 @@ Continuity ladder: no handover.md; the parent is a phase parent with no implemen
 
 ### Bounded Context Snapshot
 
-- Source pointers: `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/` (SKILL.md, scripts/validate-playbook-package.cjs, scripts/tests/, assets/manual-testing-playbook-snippet-template.md, references/); `.skilled/skills/cli-external-orchestration/cli-*/`; `specs/hooks-plugins-extensions/decision-capture/001-decision-capture/006-live-conversation-test/`.
+- Source pointers: `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/` (SKILL.md, scripts/validate-playbook-package.cjs, scripts/tests/, assets/manual-testing-playbook-snippet-template.md, references/); `.skilled/skills/system-cli-orchestration/cli-*/`; `specs/hooks-plugins-extensions/decision-capture/001-decision-capture/006-live-conversation-test/`.
 - Reuse candidates: the validator's prompt-sync copies and `chainTurnOnePrompt`, the test fixture, the cli-* skills' interactive and headless flag notes.
 - Integration points: the validator export consumed by the runner; the 043/006 goal and stage marks.
 - Constraints and risks: research is read-only; the sibling 043 run is active in parallel and its packet must not be touched.

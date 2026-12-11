@@ -103,7 +103,7 @@ Loop complete — all 10 iterations executed. Proceeding to phase_synthesis with
 
 ### Bounded Context Snapshot
 
-- **Target pointers:** the 13 phase packets under `specs/system-deep-loop/049-deep-loop-alignment-review/001..013`; the 150-file change list at `review/reviewed-files.txt`; the four hubs `sk-code`, `sk-doc`, `mcp-tooling`, `cli-external-orchestration`, `system-deep-loop`; command assets under `.opencode/commands/`; agent trees `.opencode/agents`, `.claude/agents`, `.codex/agents`, `.pi/agents`, `.devin/agents`, `.cursor/agents`; hook `.opencode/scripts/git-hooks/pre-push`.
+- **Target pointers:** the 13 phase packets under `specs/system-deep-loop/049-deep-loop-alignment-review/001..013`; the 150-file change list at `review/reviewed-files.txt`; the four hubs `sk-code`, `sk-doc`, `mcp-tooling`, `system-cli-orchestration`, `system-deep-loop`; command assets under `.opencode/commands/`; agent trees `.opencode/agents`, `.claude/agents`, `.codex/agents`, `.pi/agents`, `.devin/agents`, `.cursor/agents`; hook `.opencode/scripts/git-hooks/pre-push`.
 - **Behavior claims to verify:** each phase record asserts what it measured and fixed — those claims are the review corpus, not the phase's conclusions.
 - **Mechanisms added by the program:** ledger stem census checker (`check-ledger-stem-producers.cjs`), confirm-variant census, leaf-scope generator (`generate-leaf-manifest.cjs` + `leaf-scopes.json`), agent crosswalk (`agent-mirror-crosswalk.md`), push parity check (`pre-push`).
 - **Review risks and gaps:** reviewer sees current tree state, not pre-change state; the concurrent session's files on the same branch are out of scope; `resource-map.md` not present — skipping coverage gate; no `checklist.md` — AC_COVERAGE predicate inactive.

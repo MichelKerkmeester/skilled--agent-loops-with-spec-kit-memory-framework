@@ -22,7 +22,7 @@ awareness.
    `.github/workflows/routing-registry-drift.yml:101-110` loops `for registry in
    .opencode/skills/*/mode-registry.json`, deriving each hub and running
    `parent-skill-check.cjs "$hub"` — and exactly seven hubs carry `mode-registry.json`
-   (cli-external-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, sk-prompt,
+   (system-cli-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, sk-prompt,
    system-deep-loop), so the ROUTER.md two-state check 12 DOES run fleet-wide in CI.
    However, the `paths:` triggers (lines 15-56) list mode-registry.json, hub-router.json,
    SKILL.md, leaf-manifest*, description.json, graph-metadata.json — but NOT

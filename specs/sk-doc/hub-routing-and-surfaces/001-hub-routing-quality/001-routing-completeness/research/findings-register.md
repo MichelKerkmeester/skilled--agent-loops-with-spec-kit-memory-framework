@@ -49,7 +49,7 @@ with those phases rather than being asserted from this document.
 | 9 | Gate B stands at 8 of 180 realistic phrasings | 003 | Planned | - |
 | 10 | The semantic lane is weighted 0.05 and has five of fourteen skill nodes without a vector | 003 | Decision | Out of scope here by D2 and planned in `specs/system-skill-advisor/023-semantic-lane-enablement` (`c0c20756fd`), which corrected the premise: the lane is live rather than shadow-only and nine nodes already carry a vector. |
 | 11 | Two modes route by command surface and cannot be reached through a prompt | 003 | Fixed | - |
-| 12 | Duplicate uncompiled entries under bare executor names outrank their compiled routes | 004 | Fixed | `aa11c2b622` changed the run-time override to lift the hub. Re-verified 2026-09-02: six bare executor names return `cli-external-orchestration` at rank one with a compiled route, and no routeless bare-name entry appears |
+| 12 | Duplicate uncompiled entries under bare executor names outrank their compiled routes | 004 | Fixed | `aa11c2b622` changed the run-time override to lift the hub. Re-verified 2026-09-02: six bare executor names return `system-cli-orchestration` at rank one with a compiled route, and no routeless bare-name entry appears |
 | 13 | One hub takes fourteen rows it does not own, from outside the measured five | 004 | Planned | Not attempted, per `004-cross-hub-vocabulary/implementation-summary.md` |
 | 14 | Surface vocabulary bundling takes rows belonging to three other hubs | 004 | Planned | Not attempted, per `004-cross-hub-vocabulary/implementation-summary.md` |
 | 15 | The skill-creation intent loses to the code hub when phrased with a product name | 004 | Planned | Not attempted, per `004-cross-hub-vocabulary/implementation-summary.md` |

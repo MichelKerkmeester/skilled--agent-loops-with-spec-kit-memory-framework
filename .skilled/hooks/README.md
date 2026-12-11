@@ -62,7 +62,6 @@ Two switches silence a concern: the master `SYSTEM_HOOKS_DISABLED` and the conce
 | `session-cleanup` | `SYSTEM_SESSION_CLEANUP_DISABLED` | none | enabled | teardown | wired |
 | `hook-install` | `SYSTEM_HOOK_INSTALL_DISABLED` | none | enabled | cleanup / check | wired |
 | `git-commit-hooks` | `SYSTEM_GIT_COMMIT_HOOKS_DISABLED` | none | enabled | deny | wired |
-| `injection-screen` | `SYSTEM_INJECTION_SCREEN_DISABLED` | `JEV_FEATURE_INJECTION_SCREEN=0` and `JEV_FEATURES=0` (Jev feature switches, read the other way round) | enabled when a Jev credential is stored | inject (advisory) | wired |
 | `session-handover` | `SYSTEM_SESSION_HANDOVER_DISABLED` | `SYSTEM_IN_SESSION_HANDOVER_DISABLED` and the same second spelling of each enable switch, read only while the main switch is unset or blank | on for Claude Code and off elsewhere, set with `SYSTEM_SESSION_HANDOVER_ENABLED`, per runtime with `SYSTEM_SESSION_HANDOVER_<RUNTIME>_ENABLED` | inject / arm | wired |
 
 The switch name follows the concern key, not the folder it sits in.
@@ -76,7 +75,6 @@ The switch name follows the concern key, not the folder it sits in.
 | `codex-watchdog` | `codex-global-hooks-check/` |
 | `hook-install` | `codex-global-hooks-check/` |
 | `ask-surface` | `ask-surface-guard/` |
-| `injection-screen` | `classifier-injection-screen/` |
 | `live-sync` | `git-live-follow/`, `git-primary-reconcile/` |
 | `live-follow` | `git-live-follow/` |
 | `primary-reconcile` | `git-primary-reconcile/` |
@@ -124,8 +122,6 @@ A core keeps its real code in this tree only when it imports Node builtins and f
 | `ask-surface` | Node builtins only (`node:crypto`, `node:fs`, `node:os`, `node:path`) | Portable |
 | `env-secret-guard` | Node builtins only (`node:crypto`, `node:fs`, `node:path`) | Portable |
 
-The Jev classifier hook in [the classifier injection screen](./classifier-injection-screen/README.md) is the deliberate exception. It lives here for hook registration, and its adapter and library import the gate, transport and measured question from `cli-classifier`. The live hook and the offline measurement therefore cannot drift apart.
-
 Other concerns keep their code in the skill that owns them, because the core logic is that skill's engine. The spec-gate and session-lifecycle hooks live in `system-spec-kit`, as does the completion hook. The advisor brief lives in `system-skilled-advisor`, and the git preflight advisory in `sk-git`, which depends on its own rule engine. Each one has a runtime index link here and honors the shared kill-switch. A concern with one shared adapter keeps it in `shared/`, and the editors link it from their discovery mirrors.
 
 `shared/hook-adapter-shared.cjs` parses the raw JSON payload a runtime hands an adapter, and gives up at a 3000 ms deadline when the host never closes the stream. A second, independent ESM sibling serves `system-spec-kit` and its own adapters. The two copies are separate files, so one can change without the other.
@@ -141,7 +137,6 @@ hooks/
 +-- hook-flags.env.example           # the kill-switch config template
 +-- vitest.config.ts                 # the vitest config for hook suites
 +-- ask-surface-guard/               # prose option menus sent back to the question tool
-+-- classifier-injection-screen/     # Jev screen of fetched web text
 +-- cli-dispatch/                    # CLI dispatch preflight, environment dump refusal and audit
 +-- codex-global-hooks-check/        # Codex user-global hook file drift check
 +-- completion-evidence/             # advisories on completion claims
@@ -200,7 +195,7 @@ Each concern folder carries its own README. A larger nested folder carries one t
 | Boundary | Rule |
 |---|---|
 | Ownership | A core belongs here only when it has no real dependency on a specific skill's other content. If a future core develops one, move it back out. |
-| Imports | Cores import Node builtins and files inside this tree, or run an unmoved checker script by project-root-relative path. An adapter imports its concern's own `lib/` one level up and, where needed, `shared/hook-adapter-shared.cjs` two levels up. The Jev classifier adapter is the exception, and it imports its gate, transport and measured question from `cli-classifier`. |
+| Imports | Cores import Node builtins and files inside this tree, or run an unmoved checker script by project-root-relative path. An adapter imports its concern's own `lib/` one level up and, where needed, `shared/hook-adapter-shared.cjs` two levels up. |
 | Runtime wiring | Each runtime's own config points its command string at the file here. The four discovery mirrors (`.claude/hooks/`, `.cursor/hooks/`, `.devin/hooks/` and `.codex/hooks/`) hold a relative link to the same file for browsability only. Pi, OpenCode and DSH are wired through their plugin trees, and Vibe through its hook table. |
 | Tests | Tests sit in the concern's own `tests/` folder, and some cores keep one beside their code in `lib/`. |
 
@@ -240,7 +235,6 @@ For the why behind each absence, see [the coverage rationale](./coverage-rationa
 | `git-preflight` | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | by-design: the rules stay in sk-git's skill docs, as the plugin classification records |
 | `env-secret-guard` | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered |
 | `goal` | by-design: native host goal command, and the packet goal reaches it through the speckit workflows | by-design: native host goal command, as for Claude | ✓ covered (injection + packet read) | ✓ covered (injection only) | ✓ covered | ✓ covered | ✓ covered | ✓ covered |
-| `injection-screen` | ✓ covered | n/a: only web tool is the provider-hosted `web_search`, so no local hook ever sees a fetched page | n/a: the `Fetch` postToolUse payload carries only `url`, `status_code` and `content_length` | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered |
 | `mcp-route-guard` | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered |
 | `overlay-guard` | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered |
 | `permission-policy` | by-design: permission via `PreToolUse` decision, no dedicated permission-request adapter | n/a: fires no permission event at all, so no approval hook exists | by-design: no dedicated permission-request adapter | ✓ covered | by-design: no dedicated permission-request adapter | by-design: no separate approval event beyond `tool_call` | by-design: `tools/pre-execute` already carries the spec-gate and dispatch decisions, and `approval/request` carries no tool arguments to judge | by-design: the dispatch runs `--auto-approve` behind the strict rendered guards |
@@ -320,7 +314,7 @@ Expected result: `Test Files  1 passed (1)` and `Tests  133 passed (133)`. The d
 
 - [The hook injection contract](./injection-contract.md): what every hook injects, the skill-owned ones included.
 - [The coverage rationale](./coverage-rationale.md): why a runtime lacks a concern, by concern.
-- Per-concern detail: [the shared helpers](./shared/README.md), [CLI dispatch](./cli-dispatch/README.md), [the MCP route guard](./mcp-route-guard/README.md), [the overlay guard](./overlay-guard/README.md), [the env secret guard](./env-secret-guard/README.md), [post-edit quality](./post-edit-quality/README.md), [the classifier injection screen](./classifier-injection-screen/README.md), [task dispatch](./subagent-dispatch-guard/README.md), [session handover](./session-handover/README.md) and [goal](./goal/README.md).
+- Per-concern detail: [the shared helpers](./shared/README.md), [CLI dispatch](./cli-dispatch/README.md), [the MCP route guard](./mcp-route-guard/README.md), [the overlay guard](./overlay-guard/README.md), [the env secret guard](./env-secret-guard/README.md), [post-edit quality](./post-edit-quality/README.md), [task dispatch](./subagent-dispatch-guard/README.md), [session handover](./session-handover/README.md) and [goal](./goal/README.md).
 - [The primary git-hooks installer](../scripts/git-hooks/README.md), whose `pre-commit` carries its own comment-hygiene gate.
 - Runtime discovery mirrors: [Claude](../../.claude/hooks/README.md), [Cursor](../../.cursor/hooks/README.md), [Devin](../../.devin/hooks/README.md) and [Codex](../../.codex/hooks/README.md).
 - Runtime plugin trees: [OpenCode plugins](../../.opencode/plugins/README.md), [Pi extensions](../../.pi/extensions/README.md), [the DSH bundle](../../.dsh/plugins/repo-guards/README.md) and [Vibe](../../.vibe/README.md).

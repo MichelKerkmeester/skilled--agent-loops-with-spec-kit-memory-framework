@@ -1565,8 +1565,8 @@ test('the hub gap argument accepts the inline --into-hub=<hub> form', () => {
 
 test('the shipped hub and its mode report every applicable row present', () => {
   const context = surface.createContext({ repoRoot: REPO_ROOT, cwd: REPO_ROOT });
-  const hubRoot = path.join(REPO_ROOT, '.skilled', 'skills', 'cli-classifier');
-  const report = runHubGapReport({ target: 'cli-jev', intoHub: hubRoot }, context);
+  const hubRoot = path.join(REPO_ROOT, '.skilled', 'skills', 'mcp-browser-use');
+  const report = runHubGapReport({ target: 'mcp-bladebro', intoHub: hubRoot }, context);
 
   assert.deepEqual(report.rows.map((row) => row.row), Array.from({ length: 11 }, (_, index) => `H${index + 1}`));
   assert.equal(report.findingCount, 0, JSON.stringify(report.rows.filter((row) => row.status === 'FINDING')));

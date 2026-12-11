@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/018-dsh-single-executor-loop",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/018-dsh-single-executor-loop",
+  "parent_id": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "dsh single executor loop",
+      "phase 18 dsh single executor loop",
+      "single lineage cli-deepseek-harness",
+      "dsh single executor deep review",
+      "dispatchEnv completionCheck runAuditedExecutorCommand",
+      "dsh single executor loop plan",
+      "dispatchEnv completionCheck plan",
+      "if_cli_deepseek_harness single lineage edits",
+      "dsh single executor loop tasks",
+      "dsh single executor loop acceptance criteria",
+      "018-dsh-single-executor-loop operator decisions",
+      "dsh single executor loop implementation summary"
+    ],
+    "key_topics": [
+      "dsh",
+      "single",
+      "executor",
+      "loop",
+      "phase",
+      "lineage",
+      "cli-deepseek-harness",
+      "deep",
+      "review",
+      "dispatchenv",
+      "completioncheck",
+      "runauditedexecutorcommand"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
+      ".skilled/commands/deep/assets/deep-review-presentation.txt",
+      ".skilled/commands/deep/assets/deep-research-presentation.txt",
+      ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/fanout-executor.md",
+      ".skilled/skills/system-deep-loop/runtime/tests/executor-audit-cli-branch-receipts.test.ts",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/executor-branch-contract.vitest.ts",
+      ".skilled/commands/deep/assets/compiled/deep-review.contract.markdown",
+      ".skilled/commands/deep/assets/compiled/deep-research.contract.markdown",
+      "runtime/vitest.config.ts",
+      ".skilled/skills/system-deep-loop/changelog/v1.6.24.0.md",
+      "scratch/dsh-branch-smoke.py"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "executor-audit.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "deep-review-presentation.txt",
+        "kind": "file",
+        "path": ".skilled/commands/deep/assets/deep-review-presentation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "deep-research-presentation.txt",
+        "kind": "file",
+        "path": ".skilled/commands/deep/assets/deep-research-presentation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-executor.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/fanout-executor.md",
+        "source": "derived"
+      },
+      {
+        "name": "executor-audit-cli-branch-receipts.test.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/executor-audit-cli-branch-receipts.test.ts",
+        "source": "derived"
+      },
+      {
+        "name": "executor-branch-contract.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/executor-branch-contract.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "deep-review.contract.markdown",
+        "kind": "file",
+        "path": ".skilled/commands/deep/assets/compiled/deep-review.contract.markdown",
+        "source": "derived"
+      },
+      {
+        "name": "deep-research.contract.markdown",
+        "kind": "file",
+        "path": ".skilled/commands/deep/assets/compiled/deep-research.contract.markdown",
+        "source": "derived"
+      },
+      {
+        "name": "vitest.config.ts",
+        "kind": "code",
+        "path": "runtime/vitest.config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "v1.6.24.0.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/changelog/v1.6.24.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "dsh-branch-smoke.py",
+        "kind": "file",
+        "path": "scratch/dsh-branch-smoke.py",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Draft",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "An operator who runs `/deep:review` or `/deep:research` in `:auto` with one `cli-deepseek-harness` executor gets the refusal message and exit 2, so a dsh run needs at least two lineages",
+    "created_at": "2026-11-14T10:25:57Z",
+    "last_save_at": "2026-12-11T15:09:08.581Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:8538c9d57fadcb2be9c254f536a4dfa6e0fcf5ac9b4a8d99716c60d41f1fc701",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "f071e96751e667ab98736d22f1be64574f1874017d948bf658edf5c92bb14b6d",
+      "plan.md": "97d574f662d07bd2dfe4ecfb68d4b508be9b0263c199c861d9e28342549af472",
+      "tasks.md": "7f8ea16aaf17216c328c5fac917f48612f1e589db29a7f270291fd00d7ddf3ed",
+      "decision-record.md": "70847e67d5aa98c6d9659983d8111bcfdf9b3dc3623c1840298aea982d5610c7",
+      "implementation-summary.md": "b462e08746562c6393b65053584920f74c0544934f74d10b5c85ada73e90b3ae"
+    },
+    "last_active_at": null
+  }
+}

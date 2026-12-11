@@ -67,8 +67,7 @@ Decide, with file and line evidence, which routing shape each kind of skill shou
 $ ls -d .skilled/skills/*/ | wc -l
       14
 $ find .skilled/skills -name ROUTER.md -not -path "*/node_modules/*" | sort
-./cli-classifier/ROUTER.md
-./cli-external-orchestration/ROUTER.md
+./system-cli-orchestration/ROUTER.md
 ./mcp-tooling/ROUTER.md
 ./sk-code/ROUTER.md
 ./sk-design/ROUTER.md

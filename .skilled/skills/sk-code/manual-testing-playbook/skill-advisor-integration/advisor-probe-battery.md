@@ -1,7 +1,7 @@
 ---
 title: "SA-001: Skill Advisor Probe Battery"
 description: "Run a labeled probe set (12 positives + >=5 negatives) through the skill advisor and verify sk-code routing accuracy meets threshold."
-version: 1.5.4.0
+version: 1.5.5.0
 ---
 
 # SA-001: Skill Advisor Probe Battery
@@ -139,4 +139,4 @@ Catalog: `feature-catalog/two-axis-registry-driven-routing/two-axis-registry-dri
 - **Concurrent-safe**: Yes (advisor probes can run in parallel; cap at 5)
 - **Last validated**: pending first manual run against this scenario's current probe set and criteria.
 
-**Note on global impact**: These changes affect global advisor routing across all skills. The N4 prompt ("Reorganize the cli-opencode README into Quick Start, Architecture, and Reference sections") routes to `cli-external-orchestration` rather than sk-code, which is the intended negative. The aggregate rule decides, so a routing change to another skill is recorded rather than assumed.
+**Note on global impact**: These changes affect global advisor routing across all skills. The N4 prompt ("Reorganize the cli-opencode README into Quick Start, Architecture, and Reference sections") routes to `system-cli-orchestration` rather than sk-code, which is the intended negative. The aggregate rule decides, so a routing change to another skill is recorded rather than assumed.

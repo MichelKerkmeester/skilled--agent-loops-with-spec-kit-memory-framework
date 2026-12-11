@@ -178,7 +178,7 @@ Each CLI packet owns different command syntax, auth preflight, models, sandbox f
 <!-- ANCHOR:adr-002-decision -->
 ### Decision
 
-**We chose**: A hybrid playbook layout: adapter-specific snippets under `.opencode/skills/cli-external-orchestration/cli-*/manual-testing-playbook/stress/`, and shared fan-out snippets under `.opencode/skills/cli-external-orchestration/manual-testing-playbook/fanout-stress/`.
+**We chose**: A hybrid playbook layout: adapter-specific snippets under `.opencode/skills/system-cli-orchestration/cli-*/manual-testing-playbook/stress/`, and shared fan-out snippets under `.opencode/skills/system-cli-orchestration/manual-testing-playbook/fanout-stress/`.
 
 **How it works**: Each adapter's 14 rows stay with its native command and dependency contract. Fan-out's rows are written once against `fanout-run.cjs`, then linked from the hub index and the coverage matrix. The root/hub playbook owns orchestration policy; per-feature files own execution truth.
 <!-- /ANCHOR:adr-002-decision -->

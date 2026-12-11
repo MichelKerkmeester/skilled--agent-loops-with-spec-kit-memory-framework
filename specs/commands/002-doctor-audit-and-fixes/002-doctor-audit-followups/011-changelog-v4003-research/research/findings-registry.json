@@ -119,11 +119,6 @@
       "source": "iteration-markdown"
     },
     {
-      "text": "Whether the added text should note the `cli-jev/003/010` origin of `--scoring-only` inside the existing paragraph or leave that paragraph untouched and only add the doctor-side sentence (new, wording-level).",
-      "addedAtIteration": 2,
-      "source": "iteration-markdown"
-    },
-    {
       "text": "The precise placement and wording of the added entry sections (at-a-glance bullets, section order, Upgrade Notes list) is still not fixed (carried forward).",
       "addedAtIteration": 2,
       "source": "iteration-markdown"
@@ -233,12 +228,6 @@
       "sources": []
     },
     {
-      "id": "finding-3-9-line-20-also-list-add-specs-system-speckit-049-doctor-audit-followups-level-2-op",
-      "text": "Line 20, `> Also:` list: add `specs/system-speckit/049-doctor-audit-followups` (Level 2). Optionally also add `specs/cli-jev/003-cli-jev-workflow-integration/010-trigger-index-search-fixes` (Level 2), which is the origin of the existing trigger-lookup paragraph and is not listed in any changelog today.",
-      "addedAtIteration": 3,
-      "sources": []
-    },
-    {
       "id": "finding-3-6-line-3-description-the-frontmatter-description-has-a-250-character-guard-templat",
       "text": "Line 3, description: the frontmatter description has a 250-character guard (template section 2). The current text is about 205 characters, so the doctor theme must be folded in by rewriting, not appended. Draft: `v4.0.0.3 aligns repository message checks, improves classifier routing and gives the doctor one-job commands, saved git-hook gates and a safer updater. It adds an offline reader check and removes the standalone communication skill.` (about 237 characters).",
       "addedAtIteration": 3,
@@ -247,12 +236,6 @@
     {
       "id": "finding-3-8-lines-14-16-opening-narrative-add-one-sentence-naming-the-doctor-and-git-hook-th",
       "text": "Lines 14-16, opening narrative: add one sentence naming the doctor and git-hook theme so the release story matches the glance list and the sections.",
-      "addedAtIteration": 3,
-      "sources": []
-    },
-    {
-      "id": "finding-3-1-lines-36-37-jev-hub-and-pi-transport-describe-one-routing-improvement-and-merge-",
-      "text": "Lines 36-37 (Jev hub and Pi transport) describe one routing improvement and merge cleanly into one bullet.",
       "addedAtIteration": 3,
       "sources": []
     },

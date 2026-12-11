@@ -60,7 +60,7 @@ ALLOWED WRITE PATHS:
 VERIFY (run from the repo root, paste output):
   python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/render-gate.py | grep -E 'sk-code-skilled/' ; python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/render-gate.py | tail -1
   python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/check-anchors.py . | tail -1   (baseline broken=21, all deliberate example links in sk-create-skill templates; it must not rise)
-  for f in <each file you edited>; do JEV_FEATURES=0 python3 -B .skilled/skills/sk-doc/scripts/validate_document.py $f --json | head -3; done
+  for f in <each file you edited>; do python3 -B .skilled/skills/sk-doc/scripts/validate_document.py $f --json | head -3; done
   rg -l 'Provides focused Rust guidance for' .skilled/skills/sk-code/sk-code-skilled/references   (must print nothing)
   bash .skilled/skills/sk-code/sk-code-skilled/scripts/run-all-drift-guards.sh >/dev/null 2>&1; echo drift=$?   (must be 0)
 SCOPE NOTE: of the paths above, edit only those named by the SK-1, SK-2 and SK-3 rows of research.md and by task T025; the list is wider so you never need an unlisted path.

@@ -1035,29 +1035,29 @@ index 6acc843195..34a8a6719e 100644
      ".opencode/install-guides/README.md",
      ".opencode/install-guides/install-scripts/README.md",
 @@ -839,6 +839,7 @@
-     ".opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/commands-and-skills/skills-roster.md",
-     ".opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/commands-and-skills/unquoted-colon-frontmatter-regression.md",
-     ".opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md",
-+    ".opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md",
-     ".opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/hooks/confirmed-events-smoke-matrix.md",
-     ".opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/hooks/permission-request-auto-vs-bypass.md",
-     ".opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/hooks/pretooluse-still-fires-under-bypass.md",
+     ".opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/commands-and-skills/skills-roster.md",
+     ".opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/commands-and-skills/unquoted-colon-frontmatter-regression.md",
+     ".opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md",
++    ".opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md",
+     ".opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/hooks/confirmed-events-smoke-matrix.md",
+     ".opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/hooks/permission-request-auto-vs-bypass.md",
+     ".opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/hooks/pretooluse-still-fires-under-bypass.md",
 @@ -1144,6 +1145,7 @@
-     ".opencode/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.3.0.md",
-     ".opencode/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.4.0.md",
-     ".opencode/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.5.0.md",
-+    ".opencode/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.6.0.md",
-     ".opencode/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/context-leaf-agent.md",
-     ".opencode/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-research-agent-iterations.md",
-     ".opencode/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-review-agent-audit.md",
+     ".opencode/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.3.0.md",
+     ".opencode/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.4.0.md",
+     ".opencode/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.5.0.md",
++    ".opencode/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.6.0.md",
+     ".opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/context-leaf-agent.md",
+     ".opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-research-agent-iterations.md",
+     ".opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-review-agent-audit.md",
 @@ -1369,6 +1371,7 @@
-     ".opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.5.0.0.md",
-     ".opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.5.1.0.md",
-     ".opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.5.2.0.md",
-+    ".opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.5.3.0.md",
-     ".opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/agent-bridge/project-agent-override.md",
-     ".opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/cli-invocation/default-invocation-and-settings-merge.md",
-     ".opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/cli-invocation/hallucination-fixture-undocumented-pi-syntax.md",
+     ".opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.5.0.0.md",
+     ".opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.5.1.0.md",
+     ".opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.5.2.0.md",
++    ".opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.5.3.0.md",
+     ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/agent-bridge/project-agent-override.md",
+     ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/cli-invocation/default-invocation-and-settings-merge.md",
+     ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/cli-invocation/hallucination-fixture-undocumented-pi-syntax.md",
 @@ -2851,6 +2854,7 @@
      ".opencode/skills/sk-design/sk-design-chart/changelog/v0.20.0.0.md",
      ".opencode/skills/sk-design/sk-design-chart/changelog/v0.21.0.0.md",
@@ -1134,18 +1134,18 @@ index 6acc843195..34a8a6719e 100644
 +    "specs/agents/009-turn-closeout-next-steps/006-synthesis-presentation/spec.md",
 +    "specs/agents/009-turn-closeout-next-steps/006-synthesis-presentation/tasks.md",
 +    "specs/agents/009-turn-closeout-next-steps/spec.md",
-     "specs/cli-external-orchestration/026-cli-external-parent/001-research-and-context/plan.md",
-     "specs/cli-external-orchestration/026-cli-external-parent/001-research-and-context/spec.md",
-     "specs/cli-external-orchestration/026-cli-external-parent/001-research-and-context/tasks.md",
+     "specs/system-cli-orchestration/026-cli-external-parent/001-research-and-context/plan.md",
+     "specs/system-cli-orchestration/026-cli-external-parent/001-research-and-context/spec.md",
+     "specs/system-cli-orchestration/026-cli-external-parent/001-research-and-context/tasks.md",
 @@ -8734,6 +8781,8 @@
-     "specs/cli-external-orchestration/068-drop-openrouter-provider/spec.md",
-     "specs/cli-external-orchestration/068-drop-openrouter-provider/tasks.md",
-     "specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/acceptance-criteria.md",
-+    "specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/decision-record.md",
-+    "specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/handover.md",
-     "specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/implementation-summary.md",
-     "specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/plan.md",
-     "specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/spec.md",
+     "specs/system-cli-orchestration/068-drop-openrouter-provider/spec.md",
+     "specs/system-cli-orchestration/068-drop-openrouter-provider/tasks.md",
+     "specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/acceptance-criteria.md",
++    "specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/decision-record.md",
++    "specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/handover.md",
+     "specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/implementation-summary.md",
+     "specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/plan.md",
+     "specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/spec.md",
 @@ -9333,6 +9382,13 @@
      "specs/hooks/020-spec-metadata-auto-remint/plan.md",
      "specs/hooks/020-spec-metadata-auto-remint/spec.md",
@@ -1631,39 +1631,39 @@ index a1cc82ab82..a5477adbbf 100644
        "single-token": 304,
        "stop-word-only": 3
 @@ -4670,6 +4670,12 @@
-       "path": ".opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md",
+       "path": ".opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md",
        "reason": "no trigger_phrases key in frontmatter"
      },
 +    {
 +      "category": "missing-frontmatter",
 +      "line": 2,
-+      "path": ".opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md",
++      "path": ".opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md",
 +      "reason": "no trigger_phrases key in frontmatter"
 +    },
      {
        "category": "missing-frontmatter",
        "line": 2,
 @@ -6434,6 +6440,12 @@
-       "path": ".opencode/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.5.0.md",
+       "path": ".opencode/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.5.0.md",
        "reason": "no trigger_phrases key in frontmatter"
      },
 +    {
 +      "category": "missing-frontmatter",
 +      "line": 2,
-+      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.6.0.md",
++      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.6.0.md",
 +      "reason": "no trigger_phrases key in frontmatter"
 +    },
      {
        "category": "missing-frontmatter",
        "line": 2,
 @@ -7700,6 +7712,12 @@
-       "path": ".opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.5.2.0.md",
+       "path": ".opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.5.2.0.md",
        "reason": "no trigger_phrases key in frontmatter"
      },
 +    {
 +      "category": "missing-frontmatter",
 +      "line": 2,
-+      "path": ".opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.5.3.0.md",
++      "path": ".opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.5.3.0.md",
 +      "reason": "no trigger_phrases key in frontmatter"
 +    },
      {
@@ -3686,18 +3686,18 @@ index f8c2c255ab..004bc067da 100644
 +    "specs/agents/009-turn-closeout-next-steps/006-synthesis-presentation/spec.md",
 +    "specs/agents/009-turn-closeout-next-steps/006-synthesis-presentation/tasks.md",
 +    "specs/agents/009-turn-closeout-next-steps/spec.md",
-     "specs/cli-external-orchestration/026-cli-external-parent/001-research-and-context/plan.md",
-     "specs/cli-external-orchestration/026-cli-external-parent/001-research-and-context/spec.md",
-     "specs/cli-external-orchestration/026-cli-external-parent/001-research-and-context/tasks.md",
+     "specs/system-cli-orchestration/026-cli-external-parent/001-research-and-context/plan.md",
+     "specs/system-cli-orchestration/026-cli-external-parent/001-research-and-context/spec.md",
+     "specs/system-cli-orchestration/026-cli-external-parent/001-research-and-context/tasks.md",
 @@ -2429,6 +2461,8 @@
-     "specs/cli-external-orchestration/068-drop-openrouter-provider/spec.md",
-     "specs/cli-external-orchestration/068-drop-openrouter-provider/tasks.md",
-     "specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/acceptance-criteria.md",
-+    "specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/decision-record.md",
-+    "specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/handover.md",
-     "specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/implementation-summary.md",
-     "specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/plan.md",
-     "specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/spec.md",
+     "specs/system-cli-orchestration/068-drop-openrouter-provider/spec.md",
+     "specs/system-cli-orchestration/068-drop-openrouter-provider/tasks.md",
+     "specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/acceptance-criteria.md",
++    "specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/decision-record.md",
++    "specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/handover.md",
+     "specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/implementation-summary.md",
+     "specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/plan.md",
+     "specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/spec.md",
 @@ -2867,6 +2901,11 @@
      "specs/hooks/020-spec-metadata-auto-remint/plan.md",
      "specs/hooks/020-spec-metadata-auto-remint/spec.md",
@@ -33375,120 +33375,120 @@ index f8c2c255ab..004bc067da 100644
 -      5076
 +      5115
      ],
-     "cli external orchestration": [
+     "system cli orchestration": [
 -      1832
 +      1833
      ],
-     "cli external orchestration 4th mode": [
+     "system cli orchestration 4th mode": [
 -      1947,
 -      2018
 +      1979,
 +      2050
      ],
-     "cli external orchestration 6th mode": [
+     "system cli orchestration 6th mode": [
 -      2099
 +      2131
      ],
-     "cli external orchestration benchmark": [
+     "system cli orchestration benchmark": [
        11
      ],
-     "cli external orchestration cli opencode": [
+     "system cli orchestration cli opencode": [
 -      1913
 +      1945
      ],
-     "cli external orchestration compiled routing": [
+     "system cli orchestration compiled routing": [
        82,
        84
      ],
-     "cli external orchestration devin": [
+     "system cli orchestration devin": [
 -      6639
 +      6678
      ],
-     "cli external orchestration feature catalog": [
+     "system cli orchestration feature catalog": [
        84
      ],
-     "cli external orchestration git mv": [
+     "system cli orchestration git mv": [
 -      1904
 +      1936
      ],
-     "cli external orchestration hub capabilities": [
+     "system cli orchestration hub capabilities": [
        84
      ],
-     "cli external orchestration hub rename": [
+     "system cli orchestration hub rename": [
 -      1907,
 -      1936
 +      1939,
 +      1968
      ],
-     "cli external orchestration hub router scoring": [
+     "system cli orchestration hub router scoring": [
        81
      ],
-     "cli external orchestration kebab case migration": [
+     "system cli orchestration kebab case migration": [
 -      6195
 +      6234
      ],
-     "cli external orchestration naming phases": [
+     "system cli orchestration naming phases": [
 -      6195
 +      6234
      ],
-     "cli external orchestration opencode": [
+     "system cli orchestration opencode": [
 -      6643
 +      6682
      ],
-     "cli external orchestration playbook violations": [
+     "system cli orchestration playbook violations": [
 -      6912
 +      6951
      ],
-     "cli external orchestration readme": [
+     "system cli orchestration readme": [
 -      6580,
 -      6582
 +      6619,
 +      6621
      ],
-     "cli external orchestration readme plan": [
+     "system cli orchestration readme plan": [
 -      6581
 +      6620
      ],
-     "cli external orchestration readme rewrite": [
+     "system cli orchestration readme rewrite": [
 -      6582
 +      6621
      ],
-     "cli external orchestration readme tasks": [
+     "system cli orchestration readme tasks": [
 -      6583
 +      6622
      ],
-     "cli external orchestration restored": [
+     "system cli orchestration restored": [
 -      5683
 +      5722
      ],
-     "cli external orchestration rollout plan": [
+     "system cli orchestration rollout plan": [
 -      5518
 +      5557
      ],
-     "cli external orchestration rollout result": [
+     "system cli orchestration rollout result": [
 -      5517
 +      5556
      ],
-     "cli external orchestration rollout tasks": [
+     "system cli orchestration rollout tasks": [
 -      5520
 +      5559
      ],
-     "cli external orchestration router activation": [
+     "system cli orchestration router activation": [
 -      5519
 +      5558
      ],
-     "cli external orchestration skill benchmark artifacts": [
+     "system cli orchestration skill benchmark artifacts": [
        11
 @@ -36658,299 +36630,299 @@
        81
      ],
-     "cli external orchestration stale manifest": [
+     "system cli orchestration stale manifest": [
 -      5676,
 -      5685
 +      5715,
 +      5724
      ],
-     "cli external orchestration test repair": [
+     "system cli orchestration test repair": [
 -      5341
 +      5380
      ],
@@ -152526,7 +152526,7 @@ index f8c2c255ab..004bc067da 100644
 -      6256
 +      6295
      ],
-     "system deep loop cli external orchestration routing": [
+     "system deep loop system cli orchestration routing": [
 -      5676
 +      5715
      ],

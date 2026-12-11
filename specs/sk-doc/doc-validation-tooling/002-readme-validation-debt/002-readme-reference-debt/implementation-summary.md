@@ -55,10 +55,10 @@ The 12 READMEs went from 573 unresolved references and 83 count failures to 36 a
 |--------|------------------:|------:|----------------------:|------:|
 | `README.md` | 298 | 16 | 41 | 1 |
 | `.skilled/bin/README.md` | 33 | 3 | 4 | 1 |
-| `cli-external-orchestration/README.md` | 6 | 1 | 4 | 0 |
-| `cli-external-orchestration/cli-codex/README.md` | 21 | 2 | 3 | 0 |
-| `cli-external-orchestration/cli-opencode/README.md` | 48 | 1 | 6 | 0 |
-| `cli-external-orchestration/cli-pi/README.md` | 3 | 0 | 1 | 0 |
+| `system-cli-orchestration/README.md` | 6 | 1 | 4 | 0 |
+| `system-cli-orchestration/cli-codex/README.md` | 21 | 2 | 3 | 0 |
+| `system-cli-orchestration/cli-opencode/README.md` | 48 | 1 | 6 | 0 |
+| `system-cli-orchestration/cli-pi/README.md` | 3 | 0 | 1 | 0 |
 | `sk-code/README.md` | 29 | 1 | 8 | 0 |
 | `sk-code/sk-code-skilled/README.md` | 4 | 0 | 4 | 1 |
 | `sk-doc/README.md` | 59 | 0 | 4 | 0 |
@@ -142,9 +142,9 @@ The argument of an output flag (`-o file.txt`) is a file the command writes, so 
 |--------|------------------:|------:|----------------------:|------:|
 | `README.md` | 16 | 0 (7 allowed by marker) | 1 | 0 (marker) |
 | `.skilled/bin/README.md` | 3 | 0 (gitignored `dist/`) | 1 | 1 |
-| `cli-external-orchestration/README.md` | 1 | 0 (per-mode) | 0 | 0 |
-| `cli-external-orchestration/cli-codex/README.md` | 2 | 0 (compiled `.js`, output flag) | 0 | 0 |
-| `cli-external-orchestration/cli-opencode/README.md` | 1 | 1 | 0 | 0 |
+| `system-cli-orchestration/README.md` | 1 | 0 (per-mode) | 0 | 0 |
+| `system-cli-orchestration/cli-codex/README.md` | 2 | 0 (compiled `.js`, output flag) | 0 | 0 |
+| `system-cli-orchestration/cli-opencode/README.md` | 1 | 1 | 0 | 0 |
 | `sk-code/README.md` | 1 | 0 (on-demand config) | 0 | 0 |
 | `sk-code/sk-code-skilled/README.md` | 0 | 0 | 1 | 1 |
 | `sk-doc/sk-create-skill/README.md` | 2 | 2 | 0 | 0 |

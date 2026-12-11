@@ -64,7 +64,7 @@ Five hubs point `defaultMode` at a child. For four of them the metadata contradi
 ## 3. SCOPE
 
 ### In Scope (config-only, this packet)
-- Flip `defaultMode` → `null` on `system-deep-loop`, `mcp-tooling`, `cli-external-orchestration`, `sk-design`.
+- Flip `defaultMode` → `null` on `system-deep-loop`, `mcp-tooling`, `system-cli-orchestration`, `sk-design`.
 - Repoint each flipped hub's `defaultResource` → `["shared/references/smart_routing.md", "mode-registry.json"]` (the routing helper).
 - `sk-design`: remove `hub-identity` from all six modes' `classes` (keep the class definition as discovery-only).
 - Keep `sk-prompt` unchanged.
@@ -75,7 +75,7 @@ Five hubs point `defaultMode` at a child. For four of them the metadata contradi
 |-----|------------------|----------------------|
 | system-deep-loop | `research` | `["README.md"]` |
 | mcp-tooling | `mcp-chrome-devtools` | `["mcp-chrome-devtools/SKILL.md"]` |
-| cli-external-orchestration | `cli-opencode` | `["cli-opencode/SKILL.md"]` |
+| system-cli-orchestration | `cli-opencode` | `["cli-opencode/SKILL.md"]` |
 | sk-design | `interface` | four `shared/*` docs |
 
 Route-gold baselines (must hold after): sdl 20/20, mcp 13/13, cli 7/7, sk-design 0/0 — all PASS.

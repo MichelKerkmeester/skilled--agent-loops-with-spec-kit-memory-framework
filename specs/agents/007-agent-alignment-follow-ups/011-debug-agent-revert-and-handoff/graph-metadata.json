@@ -197,7 +197,7 @@
     ],
     "causal_summary": "When a fix fails, Phase 5 of the debug agent goes to the next hypothesis or back to Phase 1 and never undoes the failed edit, so fixes stack in the file against its own rule \"single fix at a time\"",
     "created_at": "2026-11-14T20:19:22Z",
-    "last_save_at": "2026-11-15T00:06:58.739Z",
+    "last_save_at": "2026-12-11T15:08:49.310Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,11 +206,11 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c85363691413cd3eb6d1019d56606b01ff79eb671a800d4f0b047bb9d9ed3204",
+    "source_fingerprint": "sha256:163b444c0c0b35709d8787d9ff4d54401d8c6ebfbc4c97479c16ce7346d619e0",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "0b3141b1edd20e9c1cea8d8c5e1fc2241a170d1004031e227bc1a597107b2e14",
-      "plan.md": "116c27c942c89795d32d1fba6e6b361cbcac7e0b3df721ac9bcc9b1810a10965",
+      "spec.md": "c5c24dc131909c26fc1df0d2487bb23d98878edd2d82c43b5d9e73dfb7f4d716",
+      "plan.md": "54ed6141e8222fdc4c1400ec3ef26686e7f68e8e0ba876ca33f298da87a6a294",
       "tasks.md": "476922ca767dc972dade22d6e39d4501a297d9f1e630ebf5eaa19a29fc172624",
       "implementation-summary.md": "4c3a9f6ed16c55b1e72b118f0617648f6944e781a26fcfc8d6aff7aa000347ee"
     },

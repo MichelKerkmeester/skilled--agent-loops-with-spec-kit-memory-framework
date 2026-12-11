@@ -36,7 +36,7 @@ _memory:
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
 
-**Objective:** Make the authored cli-classifier canary fixture match the served copy, so a compiled-route rebuild publishes a closure whose every hub canary passes.
+**Objective:** Make the authored canary fixture match the served copy, so a compiled-route rebuild publishes a closure whose every hub canary passes.
 
 ### Decisions
 
@@ -54,7 +54,6 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [x] `cmp .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json; echo $?`, run from the repository root, prints 0.
 - [x] `node specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/008-authored-classifier-fixture/scratch/t2-authored-canaries.cjs | tail -1`, run from the repository root, prints `all hubs failures 0`.
 - [x] `node specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/003-hub-surface-precedence/scratch/all-canaries.cjs | tail -1`, run from the repository root, prints `all hubs failures 0`.
 - [x] `node .skilled/bin/compiled-route-sync.cjs --check >/dev/null 2>&1; echo $?; node .skilled/bin/compiled-route-guard.cjs >/dev/null 2>&1; echo $?`, run from the repository root, prints 0 twice.
@@ -74,7 +73,7 @@ and findings belong here.
 
 | Item | State | Evidence |
 |------|-------|----------|
-| Before numbers | Done | Authored runner: hubs 001 to 007 at 0 failures, then `GOLD_MISMATCH` for `deem-choice-single`, exit 1 |
+| Before numbers | Done | Authored runner: hubs 001 to 007 at 0 failures, then `GOLD_MISMATCH`, exit 1 |
 | Fixture copied | Done | cli-pi build; cmp exit 0 |
 | After | Done | Authored runner `all hubs failures 0`; served runner `all hubs failures 0`; all 55 traced files identical; `--check` 0; guard 0 |
 

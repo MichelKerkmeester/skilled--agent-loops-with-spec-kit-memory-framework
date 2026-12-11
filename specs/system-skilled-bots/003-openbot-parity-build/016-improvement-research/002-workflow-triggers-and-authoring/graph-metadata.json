@@ -52,10 +52,10 @@
       ".vibe/config.toml",
       ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
       ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
-      ".skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md",
-      ".skilled/commands/bots/author.md",
-      ".skilled/commands/bots/assets/bots-author-auto.yaml",
-      ".skilled/skills/system-skilled-bots/bots-author/SKILL.md"
+      ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
+      ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+      ".skilled/commands/doctor/bots.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts"
     ],
     "entities": [
       {
@@ -155,27 +155,27 @@
         "source": "derived"
       },
       {
-        "name": "bot-definition.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md",
+        "name": "definition.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
         "source": "derived"
       },
       {
-        "name": "author.md",
-        "kind": "doc",
-        "path": ".skilled/commands/bots/author.md",
+        "name": "bot-check.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
         "source": "derived"
       },
       {
-        "name": "bots-author-auto.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/bots/assets/bots-author-auto.yaml",
+        "name": "bots.md",
+        "kind": "doc",
+        "path": ".skilled/commands/doctor/bots.md",
         "source": "derived"
       },
       {
-        "name": "SKILL.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-author/SKILL.md",
+        "name": "event-intake.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts",
         "source": "derived"
       },
       {
@@ -205,7 +205,7 @@
     ],
     "causal_summary": "Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but the runtime has no external-event trigger, no multi-bot workflow file and no create-workflow command, so a loop such as a ClickUp code review status loop needs hand-written glue",
     "created_at": "2026-11-29T14:31:25Z",
-    "last_save_at": "2026-11-29T18:03:54.601Z",
+    "last_save_at": "2026-12-11T15:09:20.156Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,11 +217,11 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:f0c278f3dc1b393ab15afbaf5f0c261460465cd7c4007ecd9893285887edd070",
+    "source_fingerprint": "sha256:2bf0b62fd8bab1ed3f70942ffd8f492a5f14bcc9f1814b90f158e30f60f0452e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "6c76ea94c8656ecab7223187ffbcd6bdde768afb6efce82c2cb1ee6f96331f70",
-      "plan.md": "6f85192915b46556cd61105dbac575a384b7acf8727fbe6730e4eb5a55ea9c38",
+      "spec.md": "22e5f642723ba48c5ae34a5ff529e4c928c4d37f5b70735416c776e8c0da367b",
+      "plan.md": "35a503f60722d139b9dbbf5f404ea0b90cf670813cf7349a99c6dad90f86d06f",
       "tasks.md": "11ee1f911f11d7a61d7773baf4375be4334f1e5314d7c2ebd01d7dcd9babdbd6",
       "implementation-summary.md": "937ce47b6176e711f0d78e2702c093b7834e819ca7b45c24fc9feea751d47694",
       "research/research.md": "8018cd17a3461fb69bc151efa2df03cf080851bc5624a6496dabe95a7960eeca"

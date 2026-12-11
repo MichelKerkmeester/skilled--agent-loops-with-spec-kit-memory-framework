@@ -47,7 +47,7 @@ _memory:
 | **Parent Spec** | `../spec.md` |
 | **Parent Packet** | sk-doc/020-hyphen-naming-convention/008-component-migration/004-sk-prompt |
 | **Predecessor** | 003-sk-doc |
-| **Successor** | 005-cli-external-orchestration |
+| **Successor** | 005-system-cli-orchestration |
 | **Handoff Criteria** | All seven child packets have concrete scope, path evidence, and blocking checklist contracts |
 <!-- /ANCHOR:metadata -->
 

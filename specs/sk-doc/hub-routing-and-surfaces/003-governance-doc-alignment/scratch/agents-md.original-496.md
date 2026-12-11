@@ -484,7 +484,7 @@ Entry points only. Where a Flow column is present it names an order that is not 
 
 | Rule                  | Requirement                                                                                                           |
 | -----------------------| -----------------------------------------------------------------------------------------------------------------------|
-| **CLI dispatch**      | Before composing any `cli-X` prompt, MUST `Read` `.opencode/skills/cli-external-orchestration/cli-X/SKILL.md` first.  |
+| **CLI dispatch**      | Before composing any `cli-X` prompt, MUST `Read` `.opencode/skills/system-cli-orchestration/cli-X/SKILL.md` first.  |
 | **Agent I/O pointer** | Optional dispatch headers documented in `.opencode/skills/system-spec-kit/references/workflows/agent-io-contract.md`. |
 
 ##### Communication

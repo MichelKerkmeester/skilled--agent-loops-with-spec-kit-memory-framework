@@ -193,7 +193,7 @@
     ],
     "causal_summary": "Devin sessions on this repo have no way to carry an operator-set goal across turns",
     "created_at": "2026-07-28T17:25:01.861Z",
-    "last_save_at": "2026-11-15T07:08:31.736Z",
+    "last_save_at": "2026-12-11T15:08:50.093Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -202,11 +202,11 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2ea9bd75b1fa6a0ff3163298fee44b04e8d4c63dadf1ad15235300d44393144d",
+    "source_fingerprint": "sha256:d8a21d56d747cc020239f5a61dccc97530123e4d69d8d3e2e7d3632a1115fd0d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "ddb8af464e4fa4e25be7708d32e6ad4551bffc834a5305a6a042a230710eda7f",
-      "plan.md": "440dbd49c5013d8fc09f74312d4455bb9dfda50036fbe8cb1c1f1bebc353237f",
+      "spec.md": "013b2e029ceb86de39af4a8869b50dbf77260353303d9a90790a505b798d4123",
+      "plan.md": "b9ee5249ec7314f80bcec8a46095258730ef1c80d392673a6016758700e033a8",
       "tasks.md": "0816a6253d3381d35eac7a7ff3c6cb759286525dc639ad1b35eab4ea6c37c273",
       "implementation-summary.md": "d2e7a021fac9a82ec9589b3e331e32a06beec0b0c73f84a0ca93f0d17dc96d29"
     },

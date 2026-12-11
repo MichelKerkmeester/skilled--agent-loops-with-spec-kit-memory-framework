@@ -89,7 +89,7 @@ required-content list, exact prompts and commands, evidence requirements, a bina
 
 **Corpus B — Lane-C typed routing gold.** Compact frontmatter plus prompt plus expected behavior, read by the
 skill-benchmark loader and gated by `validate-playbook-topology.cjs`. `mcp-tooling`, `system-skill-advisor`,
-`sk-doc`, `mcp-code-mode`, `system-deep-loop`, `cli-external-orchestration`, and `sk-prompt` are predominantly this.
+`sk-doc`, `mcp-code-mode`, `system-deep-loop`, `system-cli-orchestration`, and `sk-prompt` are predominantly this.
 
 The split is mechanically provable. Running the live topology gate across all 11 hubs produces four `FAIL`
 verdicts — and `sk-git`, the reference-quality **operator** playbook, scores **0 valid of 42** because that gate

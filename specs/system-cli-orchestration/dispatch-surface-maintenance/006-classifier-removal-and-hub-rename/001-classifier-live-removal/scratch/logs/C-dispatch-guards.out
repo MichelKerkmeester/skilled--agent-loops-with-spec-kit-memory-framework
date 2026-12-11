@@ -1,0 +1,20 @@
+Task C is done. All six files are free of Jev, `jev`, `cli-classifier`, `cli-jev` and `JEV_*`, and every behavior that never depended on Jev still passes.
+
+The `node --test` command in the brief fails on one of its three files for a reason that predates this change: `dispatch-audit.test.mjs` imports `describe`, `it` and `expect` from vitest and its own header says to run it with the pinned binary. Under `node --test` it crashes in vitest's module evaluation before any test runs, and the unmodified HEAD copy crashes identically (verified against `git show HEAD:` in a temp directory, which I removed). Under its documented runner it passes 133 of 133.
+
+What I changed, per file:
+
+1. `dispatch-audit.mjs`: dropped the Jev `DISPATCH_SHAPES` row, `jev` and `jev-mcp` from `EXECUTOR_BASENAMES` and from `EXECUTOR_SKILLS`, the `binary === 'jev' || binary === 'jev-mcp'` branch, the Jev alternative in `hasDispatchText`, and the Jev comments. The doc comment's packet-folder example now reads `cli-claude-code`.
+2. `dispatch-rule-checks.mjs`: dropped all seven `JEV_*` constants, the eight Jev rule ids (`jev-stdin-bounded`, `jev-choice-option-cardinality`, `jev-score-level-cardinality`, `jev-value-not-with-run`, `jev-custom-endpoint-required`, `jev-no-inline-credential`, `jev-mcp-host-only`, `command-v-jev-required`) and `repeatedFlagCount`, which only those two cardinality rules used.
+3. `dispatch-audit.test.mjs`: removed `cli-classifier` from the expected `DISPATCH_SHAPES` skills list and its `packetPath` assertion, the seven Jev `skillFor` assertions and the four `executorSkill` mappings.
+4. `dispatch-rule-checks.test.mjs`: removed the `CLI_CLASSIFIER` constant, `PACKET_ROOTS` and `scanned`, so `packetSkillDocs()` reads the one hub root directly (it would otherwise have thrown, since that skill folder is already deleted), plus the nine Jev fixtures and the Jev dispatch/mention test. The `>= 8` packet floor still holds against the eight remaining `cli-*` packets.
+5. `dispatch-preflight-lint.ts`: dropped `|jev` from `EXECUTOR_NAME_SOURCE` and the `cli-jev` example.
+6. `hook-stdin-deadline.test.mjs`: removed the two `classifier-injection-screen` rows and the deleted suite file name from the line-10 comment.
+
+I also ran the vitest suite for the lint twin (`.skilled/hooks/cli-dispatch/pi/dispatch-preflight-lint.test.ts`, outside my file list but the consumer of edit 5): 260 of 260 pass. No compiled `.mjs` twin still names jev, so nothing upstream needs regenerating from my `.ts` edit. `git status` shows exactly the six files modified and nothing else touched by me.
+
+FILES: .skilled/hooks/cli-dispatch/lib/dispatch-audit.mjs, .skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs, .skilled/hooks/cli-dispatch/lib/dispatch-audit.test.mjs, .skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.test.mjs, .skilled/hooks/cli-dispatch/pi/dispatch-preflight-lint.ts, .skilled/hooks/shared/hook-stdin-deadline.test.mjs
+VERIFY: node --test .skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.test.mjs → 65/65 pass, 0 fail; node --test .skilled/hooks/shared/hook-stdin-deadline.test.mjs → 20/20 pass, 0 fail; node --test .skilled/hooks/cli-dispatch/lib/dispatch-audit.test.mjs → 0 pass, 1 fail (pre-existing: the file is a vitest suite, HEAD fails identically); .skilled/node_modules/.bin/vitest run .skilled/hooks/cli-dispatch/lib/dispatch-audit.test.mjs → 133/133 pass; .skilled/node_modules/.bin/vitest run .skilled/hooks/cli-dispatch/pi/dispatch-preflight-lint.test.ts → 260/260 pass
+LEFT: none
+
+Two things are yours to decide. First, whether the brief's `VERIFY` line should name the pinned vitest for `dispatch-audit.test.mjs`, since `node --test` cannot ever run it. Second, the working tree already carries a large staged deletion of `specs/cli-classifier/**` and `008-cli-classifier` archives from the wider retirement, which is outside my scope and still uncommitted.

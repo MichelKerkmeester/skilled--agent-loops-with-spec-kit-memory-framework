@@ -16,7 +16,7 @@ The change in commits `191aea6baa..03e31f902b` (base `bb3878b570`) on branch `wo
 | dffd7f98e2 | create-skill guidance; the leaf-manifest stale message |
 | 479186cfed | Advisor name-mention scoring in the TypeScript explicit lane; guard and `findings` removal mirrored in Python |
 | eeb6285a8e | `surfaceHint` passthrough on advisor_recommend; package `engines` field |
-| 827e44abc8 | cli-classifier vocabulary and compiled graph refresh; freshness panel can fail; CI steps |
+| 827e44abc8 | Vocabulary and compiled graph refresh; freshness panel can fail; CI steps |
 | 03e31f902b | Catalog and package validator false positives |
 
 ## Iteration focus (one per iteration)

@@ -78,7 +78,7 @@ Every batch task means: brief, rule run, V1 to V8 from `plan.md`, then one commi
 - [x] T027 B41 to B43 system-skill-advisor documents [DeepSeek]
 - [x] T028 B44 to B46 sk-doc documents, then `test_readme_verdict_parity.py --write` [DeepSeek]
 - [x] T029 B47 to B49 sk-code documents [DeepSeek]
-- [x] T030 B50 to B54 cli-external-orchestration documents [DeepSeek]
+- [x] T030 B50 to B54 system-cli-orchestration documents [DeepSeek]
 - [x] T031 B55 to B62 mcp-tooling, sk-design, sk-git, sk-vision, mcp-code-mode, sk-prompt and sk-communication documents [DeepSeek]
 
 ### Manual rows

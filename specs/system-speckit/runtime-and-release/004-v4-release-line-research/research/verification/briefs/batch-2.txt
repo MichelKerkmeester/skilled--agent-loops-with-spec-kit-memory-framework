@@ -49,8 +49,6 @@ CORRECTED CLAIM: <only for CHANGED, else "-">
 FINDINGS
 
 - V09 [P1] (introduced: v4.0.0.16)
-  CLAIM: Write containment snapshots git status over the whole repository, so a sibling run's write lands in this run's quarantine (cli-classifier.zip appears in quarantine manifests of children 001, 003, 005); containment records out-of-folder writes after the fact and does not prevent them.
-  CITES / CHECKS: system-deep-loop runtime write-containment.ts:1133-1143; specs/system-speckit/runtime-and-release/004-v4-release-line-research/00*/research/containment/ manifests (grep cli-classifier.zip)
 
 - V10 [P1] (introduced: v4.0.0.x)
   CLAIM: In confirm mode the only lock refresh runs before the operator gates, and a transient lock expires after twice its 30-minute TTL, so an operator waiting >60 min at a gate lets another run reclaim the packet.

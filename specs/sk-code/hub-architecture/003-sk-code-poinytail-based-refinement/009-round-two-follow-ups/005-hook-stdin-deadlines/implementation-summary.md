@@ -60,8 +60,6 @@ A new table-driven test spawns all fourteen hooks with stdin left open and never
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs` | Modified | Import `readStdin`, delete the local reader |
-| `.skilled/hooks/classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs` | Modified | Import `readStdin`, delete the local reader |
 | `.skilled/hooks/dispatch/claude/dispatch-preflight-lint.mjs` | Modified | Import `readStdin`, delete the local reader |
 | `.skilled/hooks/dispatch/codex/dispatch-preflight-lint.mjs` | Modified | Import `readStdin`, delete the local reader |
 | `.skilled/hooks/dispatch/cursor/dispatch-preflight-lint.mjs` | Modified | Import `readStdin`, delete the local reader |
@@ -134,12 +132,11 @@ The existing suites that spawn or pin these hooks still pass (78 node:test and 5
 ## Known Limitations
 
 1. **A host that writes its payload slower than 3000 ms is cut short.** The parse fails and the hook takes its fail-open path, so a guard that would have denied approves. This applies to the preflight guards under `dispatch/{claude,codex,devin}` (block-severity rules) and to `task-dispatch/cursor`. The audit hooks drop a log line and the goal hooks skip an injection. No host write latency was measured, so 3000 ms is a judgment shared with the CommonJS adapters.
-2. **The REQ-008 search cannot print nothing.** `rg -n "timeoutMs" .skilled/hooks --glob '*.mjs'` matches `classifier-injection-screen/lib/classifier-screen-fetched-text.mjs:160`, where a classifier request carries its own `timeoutMs`. That file is tracked, unchanged and present in the saved before copy. The search does not look at `readStdin` calls, so the pattern needs narrowing, for example `readStdin\([^)]`, which printed nothing and exited 1.
-3. **Other unbounded readers remain under `.skilled/skills/system-spec-kit/runtime/hooks/`.** `rg -n "for await \(const chunk of process\.stdin\)|readFileSync\(0"` finds 15 matches in 15 files there: six TypeScript files built to dist and nine `.mjs` or `.cjs` files, including its ESM sibling `lib/hook-adapter-shared.mjs`. The Cursor `dispatch/cursor/post-tool-use.mjs` and `post-edit-quality/cursor/post-tool-use.mjs` are symlinks into that tree, so the search over `.skilled/hooks` does not see them. They belong to system-spec-kit and are another owner's change.
-4. **The named import is confirmed on Node v26.8.2 only.** The repo floor of 20.11.0 is inferred to behave the same because Node reads CommonJS export names from the same literal shape. If an older Node prints `Named export 'readStdin' not found`, the fallback is `createRequire(import.meta.url)('../../shared/hook-adapter-shared.cjs')`.
-5. **The deadline test is timing based.** It spawns fourteen Node processes at once and allows 8000 ms. If a loaded gate ever trips it, raise only `LATEST_EXIT_MS`.
-6. **`check-placeholders.sh` cannot print `PASS` for this folder.** It reports 3 placeholder patterns, all `[REPO_ROOT]` at `plan.md` lines 326, 335 and 346. They are the array literals `workspace_roots: [REPO_ROOT]` inside the verbatim test file that `plan.md` quotes, so they are code and not template text. `plan.md` is outside the builder's scope, so it was left alone. `validate.sh --strict` does not run this scan and passes.
-7. **The drift verifier has not scanned the new test.** It reads only files git tracks, so the check on the new file waits until it is staged.
+2. **Other unbounded readers remain under `.skilled/skills/system-spec-kit/runtime/hooks/`.** `rg -n "for await \(const chunk of process\.stdin\)|readFileSync\(0"` finds 15 matches in 15 files there: six TypeScript files built to dist and nine `.mjs` or `.cjs` files, including its ESM sibling `lib/hook-adapter-shared.mjs`. The Cursor `dispatch/cursor/post-tool-use.mjs` and `post-edit-quality/cursor/post-tool-use.mjs` are symlinks into that tree, so the search over `.skilled/hooks` does not see them. They belong to system-spec-kit and are another owner's change.
+3. **The named import is confirmed on Node v26.8.2 only.** The repo floor of 20.11.0 is inferred to behave the same because Node reads CommonJS export names from the same literal shape. If an older Node prints `Named export 'readStdin' not found`, the fallback is `createRequire(import.meta.url)('../../shared/hook-adapter-shared.cjs')`.
+4. **The deadline test is timing based.** It spawns fourteen Node processes at once and allows 8000 ms. If a loaded gate ever trips it, raise only `LATEST_EXIT_MS`.
+5. **`check-placeholders.sh` cannot print `PASS` for this folder.** It reports 3 placeholder patterns, all `[REPO_ROOT]` at `plan.md` lines 326, 335 and 346. They are the array literals `workspace_roots: [REPO_ROOT]` inside the verbatim test file that `plan.md` quotes, so they are code and not template text. `plan.md` is outside the builder's scope, so it was left alone. `validate.sh --strict` does not run this scan and passes.
+6. **The drift verifier has not scanned the new test.** It reads only files git tracks, so the check on the new file waits until it is staged.
 <!-- /ANCHOR:limitations -->
 
 ---

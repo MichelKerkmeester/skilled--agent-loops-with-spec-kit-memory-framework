@@ -16,7 +16,7 @@ trigger_phrases:
   - "repo rule"
   - "frontmatter contract"
   - "document diff"
-version: 2.3.15.0
+version: 2.3.16.0
 ---
 
 # sk-doc
@@ -187,7 +187,6 @@ Thirteen `/create:*` commands front those modes. `sk-create-frontmatter` and `sk
 | `"action":"defer"` from the router | No mode matched the prompt | Name the artifact you need or call its `/create:*` command |
 | A DQI band of Needs Work | Checklist failures, thin content or style findings | Fix the checklist failures first, then content, then style |
 | `validate_document.py` exits 1 | A blocking format error, such as a missing H2 or malformed frontmatter | Read each reported line, fix it and run the validator again |
-| A `cite-drift advisory` line appears | A Jev credential is stored, so the citation check ran on the document | Treat it as advice because it never changes the exit code. Set `JEV_FEATURE_CITE_DRIFT=0` to skip the check |
 
 ---
 

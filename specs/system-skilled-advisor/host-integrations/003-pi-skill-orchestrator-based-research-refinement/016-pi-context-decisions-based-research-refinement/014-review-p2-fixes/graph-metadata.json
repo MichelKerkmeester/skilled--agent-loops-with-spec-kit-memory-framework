@@ -202,7 +202,7 @@
     ],
     "causal_summary": "The regex that finds a `Now:` or `Task:` marker backtracks on a long whitespace run that contains newlines",
     "created_at": "2026-11-19T05:16:45Z",
-    "last_save_at": "2026-11-29T20:03:18.232Z",
+    "last_save_at": "2026-12-11T15:09:18.377Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -213,14 +213,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:776beb5f2bd96106b4d8d0e95c0ad926510ce7b728fa1393673b63c71bfa4bb8",
+    "source_fingerprint": "sha256:683f841a216a54ff230eb037af524f24d6a8512a788dcb98f772be3a2b0456f2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "23528bd4effd3f1c870f8db8f76038604398acfe02a99b2ab2d6c46fa4f8efb1",
       "plan.md": "560b7e6df960ba35dbf837ee83e2b75ecec7c5afdc02793029515c8559b0eab2",
       "tasks.md": "1cbba3b24499092c79d15d4cc390b9c6cbe530d748d1ad60deabaeaf5617c188",
-      "decision-record.md": "7e1921ce84af7c8a256532e60e98f9d56d7fab966c6b5b1f10994ee4ec6a2523",
-      "implementation-summary.md": "b730bc5f5f008eacdab5d24c66fa8de00351c667233f2da9cf0363e87da63b75"
+      "decision-record.md": "4407dc5b3eb3f65af46726f8967a14127e423438ea81813ef5d22580ec0426b0",
+      "implementation-summary.md": "27885c03ddaae2faa851792d3fd970df17c78f59f231f6b63abb58ae61406c5b"
     },
     "last_active_at": null
   }

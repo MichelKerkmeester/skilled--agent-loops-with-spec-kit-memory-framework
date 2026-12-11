@@ -1,0 +1,27 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/069-llmgateway-deepseek-v4-1-flash",
+  "description": "The bare literal `deepseek-v4-flash-vision-exp` was the DevPass route for DeepSeek Flash and the cli-pi default in the deep-loop fan-out",
+  "keywords": [
+    "bare",
+    "literal",
+    "deepseek-v4-flash-vision-exp",
+    "devpass",
+    "route",
+    "deepseek",
+    "flash",
+    "cli-pi",
+    "default",
+    "deep-loop",
+    "fan-out"
+  ],
+  "lastUpdated": "2026-11-13T10:04:39.059Z",
+  "specId": "069",
+  "folderSlug": "llmgateway-deepseek-v4-1-flash",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

@@ -150,7 +150,7 @@ describe('flag tri-state truth-table (both read sites agree)', () => {
         expect(route.hubId).toBe(hub);
       }
     }
-    expect(staleHubs).toEqual(staleHubs.length === 0 ? [] : ['cli-external-orchestration']);
+    expect(staleHubs).toEqual(staleHubs.length === 0 ? [] : ['system-cli-orchestration']);
   });
 
   it('kill-switch and invalid values also resolve legacy for every hub', () => {
@@ -239,7 +239,7 @@ describe('status causeCode matrix (drift vs breakage)', () => {
     const staleHubs = promotedRows
       .filter((r: { causeCode: string }) => r.causeCode !== 'compiled-serving')
       .map((r: { hubId: string }) => r.hubId);
-    expect(staleHubs).toEqual(staleHubs.length === 0 ? [] : ['cli-external-orchestration']);
+    expect(staleHubs).toEqual(staleHubs.length === 0 ? [] : ['system-cli-orchestration']);
     expect(promotedRows.every((r: { causeCode: string }) => (
       r.causeCode === 'compiled-serving' || r.causeCode === 'stale-manifest'
     ))).toBe(true);

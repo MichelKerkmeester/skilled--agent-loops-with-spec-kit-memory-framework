@@ -26,7 +26,7 @@ The shared test contract makes the omitted behavior load-bearing:
 - :625-647 proves the four stdout adapters observe only after stdout emission and Pi observes after output construction.
 - :649-655 proves the suppression predicate is not called from classification or enforcement.
 
-Those exact invariants are absent from .opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:28-70, which calls itself a current-state reference and lists the adapter/test anchors. This keeps the P1 must-fix classification.
+Those exact invariants are absent from .opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:28-70, which calls itself a current-state reference and lists the adapter/test anchors. This keeps the P1 must-fix classification.
 
 ### No new finding in playbooks
 

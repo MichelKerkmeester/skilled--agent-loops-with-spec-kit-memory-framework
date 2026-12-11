@@ -1407,20 +1407,20 @@
       "sources": []
     },
     {
-      "id": "finding-4-8-source-source-skilled-skills-cli-external-orchestration-cli-claude-code-referenc",
-      "text": "**Source:** [SOURCE: .skilled/skills/cli-external-orchestration/cli-claude-code/references/agent-delegation.md:3]",
+      "id": "finding-4-8-source-source-skilled-skills-system-cli-orchestration-cli-claude-code-referenc",
+      "text": "**Source:** [SOURCE: .skilled/skills/system-cli-orchestration/cli-claude-code/references/agent-delegation.md:3]",
       "addedAtIteration": 4,
       "sources": []
     },
     {
-      "id": "finding-4-3-source-source-skilled-skills-cli-external-orchestration-cli-claude-code-referenc",
-      "text": "**Source:** [SOURCE: .skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247]",
+      "id": "finding-4-3-source-source-skilled-skills-system-cli-orchestration-cli-claude-code-referenc",
+      "text": "**Source:** [SOURCE: .skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247]",
       "addedAtIteration": 4,
       "sources": []
     },
     {
-      "id": "finding-4-13-source-source-skilled-skills-cli-external-orchestration-cli-devin-manual-testing",
-      "text": "**Source:** [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md:66]",
+      "id": "finding-4-13-source-source-skilled-skills-system-cli-orchestration-cli-devin-manual-testing",
+      "text": "**Source:** [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md:66]",
       "addedAtIteration": 4,
       "sources": []
     },

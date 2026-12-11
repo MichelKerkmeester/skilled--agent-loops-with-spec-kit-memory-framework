@@ -25,7 +25,7 @@ contextType: "general"
 
 **Task Format**: `T### [P?] Description (file path). Verify: <command> prints <expected output>`
 
-**Variables**: `A` is `.skilled/agents`. `K` is `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md`. `Q` is `.skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md`.
+**Variables**: `A` is `.skilled/agents`. `K` is `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md`. `Q` is `.skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md`.
 <!-- /ANCHOR:notation -->
 
 ---
@@ -45,10 +45,10 @@ contextType: "general"
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [x] T006 Add the tool-mapping requirement and its literal text to rule 17 (`.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md`). Verify: `rg -c -i 'tool mapping' .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` prints 1 or more.
-- [x] T007 Add the failure signature to the dispatch gotchas (`.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md`). Verify: `rg -c 'FILES READ: none' .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` prints 1 or more.
+- [x] T006 Add the tool-mapping requirement and its literal text to rule 17 (`.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md`). Verify: `rg -c -i 'tool mapping' .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` prints 1 or more.
+- [x] T007 Add the failure signature to the dispatch gotchas (`.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md`). Verify: `rg -c 'FILES READ: none' .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` prints 1 or more.
 - [x] T008 State the rule in the canonical contract for every CLI whose tools differ from the persona's (`.skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md`). Verify: `rg -c -i 'tool mapping' .skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md` prints 1 or more.
-- [x] T009 Bump the packet version and add the changelog entry the version rule requires (`.skilled/skills/cli-external-orchestration/cli-codex/changelog/`). Verify: the newest file name under `cli-codex/changelog/` matches `rg -n '^version:'` in the packet's `SKILL.md`.
+- [x] T009 Bump the packet version and add the changelog entry the version rule requires (`.skilled/skills/system-cli-orchestration/cli-codex/changelog/`). Verify: the newest file name under `cli-codex/changelog/` matches `rg -n '^version:'` in the packet's `SKILL.md`.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -118,7 +118,7 @@ A `[B]` task blocks close until its blocker is named in this file and the operat
 - [x] CHK-010 [P0] The literal mapping text names read commands only: `cat`, `sed -n`, `rg`, `ls`, `wc`, `find` Evidence: the text in rule 17 names `cat`, `sed -n`, `rg`, `find`, `ls` and `wc`, and ends `Run no other command.`
 - [x] CHK-011 [P0] Both probe dispatches carry `--sandbox read-only`, `</dev/null` and the child-dispatch preamble Evidence: both runs used `--sandbox read-only` and `</dev/null`, and both prompts open with the child-dispatch preamble. Each run log prints `sandbox: read-only`.
 - [x] CHK-012 [P1] The rule is stated once in the canonical contract and cited, not copied, from `cli-codex/SKILL.md` Evidence: the card's section 6.3 states the rule for every CLI and points at Rule 17 for the Codex text. Rule 17 holds the literal Codex text and cites the card as the canonical contract on its next line.
-- [x] CHK-013 [P1] No changed line names a spec path, a packet number or a task id Evidence: `git show 7018e7f5dc -- .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md .skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md | rg '^\+.*(specs/|REQ-|CHK-|T0)'` printed no line. The changelog entry names the spec folder, as every entry in that folder does.
+- [x] CHK-013 [P1] No changed line names a spec path, a packet number or a task id Evidence: `git show 7018e7f5dc -- .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md .skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md | rg '^\+.*(specs/|REQ-|CHK-|T0)'` printed no line. The changelog entry names the spec folder, as every entry in that folder does.
 <!-- /ANCHOR:code-quality -->
 
 ---

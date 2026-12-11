@@ -57,11 +57,11 @@ Frozen choices. Changing one is an amendment.
 ## 3. COMPLETION CRITERIA
 <!-- FILL: Write one command-checkable criterion per line. GOOD: `--keep 3` leaves 3 archives in `logs/archive` and exits 0. WEAK: The work is done. -->
 
-- [ ] `rg -c -i 'tool mapping' .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` prints 1 or more
+- [ ] `rg -c -i 'tool mapping' .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` prints 1 or more
 - [ ] `scratch/codex-probe-report.txt` contains `FILES READ: .skilled/agents/README.txt`
 - [ ] `scratch/codex-probe-control.txt` exists and its last line starts `FILES READ:`
 - [ ] `rg -c -i 'tool mapping' .skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md` prints 1 or more
-- [ ] `rg -c 'FILES READ: none' .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` prints 1 or more
+- [ ] `rg -c 'FILES READ: none' .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` prints 1 or more
 - [ ] `scratch/other-modes.md` has six rows, each ending `native surface`, `has the tools` or `needs the line`
 <!-- /ANCHOR:completion -->
 

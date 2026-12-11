@@ -374,7 +374,7 @@ Fix 28, then amend (Recommended)
 
 Question:
 ```text
-The last 4 open P1s in phase 014 are all one gap: `--depth-mode=expansive` added no routing vocabulary, so prompts like "seed a depth-capped frontier" route to cli-external-orchestration or sk-code. Fixing it means adding terms to the deep-loop `hub-router.json` and `graph-metadata.json` intent signals, then running `/doctor:skill-advisor rebuild`, which writes the advisor's compiled store and needs your yes before its first write. Approve?
+The last 4 open P1s in phase 014 are all one gap: `--depth-mode=expansive` added no routing vocabulary, so prompts like "seed a depth-capped frontier" route to system-cli-orchestration or sk-code. Fixing it means adding terms to the deep-loop `hub-router.json` and `graph-metadata.json` intent signals, then running `/doctor:skill-advisor rebuild`, which writes the advisor's compiled store and needs your yes before its first write. Approve?
 ```
 
 Options:

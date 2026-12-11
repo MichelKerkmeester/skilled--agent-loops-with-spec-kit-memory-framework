@@ -22,7 +22,7 @@
 
 ### DOC-003 Hermes documentation still claims a two-model roster
 - severity: P1
-- file: .skilled/skills/cli-external-orchestration/cli-hermes/README.md:37,70
+- file: .skilled/skills/system-cli-orchestration/cli-hermes/README.md:37,70
 - claim: Only `deepseek-v4.1-flash` and `glm-5.3-flash` are allowed.
 - reality: `executor-config.ts:261-269` and `fanout-run.cjs:2619-2627` allow seven models. The current `SKILL.md:198` also documents seven.
 - fix: Update the live Hermes README, references, feature catalog and manual-playbook claims to the seven-model roster.
@@ -65,8 +65,8 @@
 ### DOC-009 The skills catalog omits the Hermes dispatch mode
 - severity: P2
 - file: .skilled/skills/README.txt:45
-- claim: `cli-external-orchestration` routes to six CLI modes ending at `cli-pi`.
-- reality: `.skilled/skills/cli-external-orchestration/SKILL.md:3,15,33` and its registry include the seventh mode, `cli-hermes`.
+- claim: `system-cli-orchestration` routes to six CLI modes ending at `cli-pi`.
+- reality: `.skilled/skills/system-cli-orchestration/SKILL.md:3,15,33` and its registry include the seventh mode, `cli-hermes`.
 - fix: Add `cli-hermes` to the catalog entry.
 
 ### DOC-010 Skill creation instructions contradict automatic discovery

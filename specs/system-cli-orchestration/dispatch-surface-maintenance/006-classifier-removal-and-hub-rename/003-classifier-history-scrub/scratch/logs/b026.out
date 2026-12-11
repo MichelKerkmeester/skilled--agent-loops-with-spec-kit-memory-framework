@@ -1,0 +1,41 @@
+All 20 assigned files now carry no classifier, Jev or injection-screen mention, and the verify command prints `LEFT: none`.
+
+What I removed, by file:
+
+- **003-hook-folder-readmes:** the canary is now "the smallest README" instead of being named by hook. Two per-file measurement rows lost their classifier entry, and one review-record bullet was deleted whole. Plan and tasks keep their numbers because the deleted hook was the 163-line smallest target and its handback evidence is described generically.
+- **004-hook-runtime-readmes:** four whole review-record bullets deleted, all of which were for that hook across four runtimes, one of them carrying the injection-screen switch description.
+- **007-hook-code-folder-readmes:** two whole review-record bullets for that hook's `lib/` and `tests/` READMEs deleted.
+- **010-readme-text-diagrams:** the T009 task line was for two findings and now covers the one surviving finding, with its sk-design-diagram evidence kept intact.
+- **devin lineage:** the hub lists in steer, strategy, dashboard and iteration-001 lost the retired hub. Finding 4 of iteration-001 was deleted whole and finding 5 rewritten to keep the graph-metadata drift evidence. The `cli-jev` bullet in Ruled Out, two Sources Consulted lines, a section 4.3 in research.md, its readability table row, its quoted passage, a drift-table clause, the `cli-jev` recommendation and Phase 1 row, and the iteration-index focus cell all went, with the affected numbered lists and section headings renumbered so each series stays contiguous.
+- **pi lineage, research.md, its resource maps, spec.md:** hub memberships, the split sentence, the `ROUTER.md` listing in the measured-behavior block, and four resource rows per lineage map were removed.
+- **002-baseline-and-routing-correctness:** the `cli-jev` fix row and decision row deleted, four counts adjusted to match the surviving rows (six changelog entries, four manifests, six files in the fixes table), and the plan step now lists three findings.
+
+Two judgment calls worth your review: I left historical fleet totals alone (for example "the fleet is exactly seven Class H hubs", the "25 files" gate counts, the per-iteration finding counts), because those record measurements taken when the classifier still existed, and changing them would rewrite evidence rather than remove a mention. I did renumber the numbered lists, table rows and `### 4.x` headings whose members I deleted, so each series reads 1..n with no gap.
+
+The lineage `deltas/*.jsonl` and `findings-registry.json` files under the devin and pi lineages were already scrubbed by another worker before I started, and I did not touch them. One consequence is theirs to check: `devin/deltas/iter-001.jsonl` no longer carries `f-iter001-005`, while the devin `research.md` and `resource-map.md` still cite that id.
+
+Do not commit on my behalf: this worktree already holds a large in-progress rename across thousands of files, so the operator decides when the change lands.
+
+FILES:
+- specs/sk-doc/document-standards/006-readme-template-conformance/003-hook-folder-readmes/implementation-summary.md
+- specs/sk-doc/document-standards/006-readme-template-conformance/003-hook-folder-readmes/plan.md
+- specs/sk-doc/document-standards/006-readme-template-conformance/003-hook-folder-readmes/tasks.md
+- specs/sk-doc/document-standards/006-readme-template-conformance/004-hook-runtime-readmes/implementation-summary.md
+- specs/sk-doc/document-standards/006-readme-template-conformance/007-hook-code-folder-readmes/implementation-summary.md
+- specs/sk-doc/document-standards/006-readme-template-conformance/010-readme-text-diagrams/tasks.md
+- specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/001-deep-research/research/lineages/devin/deep-research-dashboard.md
+- specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/001-deep-research/research/lineages/devin/deep-research-strategy.md
+- specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/001-deep-research/research/lineages/devin/iterations/iteration-001.md
+- specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/001-deep-research/research/lineages/devin/iterations/iteration-005.md
+- specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/001-deep-research/research/lineages/devin/research.md
+- specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/001-deep-research/research/lineages/devin/resource-map.md
+- specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/001-deep-research/research/lineages/devin/steer.md
+- specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/001-deep-research/research/lineages/pi/research.md
+- specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/001-deep-research/research/lineages/pi/steer.md
+- specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/001-deep-research/research/research.md
+- specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/001-deep-research/research/resource-map.md
+- specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/001-deep-research/spec.md
+- specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/002-baseline-and-routing-correctness/implementation-summary.md
+- specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/002-baseline-and-routing-correctness/plan.md
+
+LEFT: none

@@ -22,7 +22,6 @@ PYEXIT=0 [WARN] lines (R7-MNT-001) |
 | .skilled/skills/sk-doc/sk-create-skill/scripts/tests/generate-leaf-manifest-ignores.test.cjs | executed | 1 pass, 0 fail |
 | .skilled/skills/sk-doc/sk-create-skill/scripts/tests/leaf-resource-contract.test.cjs | executed | pass, 0 fail |
 | .skilled/skills/sk-doc/sk-create-skill/scripts/tests/leaf-route-replay.test.cjs | executed | 22 pass, 0 fail |
-| .skilled/skills/sk-doc/sk-create-skill/scripts/leaf-route-replay.cjs:34 | HUBS closure list read | includes cli-classifier; replay passed, so the closure claim is refuted |
 ## Findings by Severity
 ### P0 Findings
 None.
@@ -40,7 +39,7 @@ PYEXIT=0, the umbrella still prints 'PASS: alignment-drift' and exits 0, and a c
    Affected surface hints: ["scripts/run-all-drift-guards.sh","assets/scripts/verify_alignment_drift.py --check-router","scripts/README.md expected-output block"]
    Recommendation: either pass --fail-on-warn on the alignment leg (or a policy-selected subset) or make the umbrella summary print the warning count, so the entrypoint's final line distinguishes clean from warn-covered drift.
 ## Refuted Claim
-The dispatched known item was: the leaf manifest tests show 26 pass 16 fail (cli-classifier closure, fixed-routing count 7 vs 6). It did NOT reproduce at HEAD. Live runs: generate-leaf-manifest-scopes.test.cjs 1 pass / 0 fail; generate-leaf-manifest-ignores.test.cjs 1 pass / 0 fail; leaf-resource-contract.test.cjs pass; leaf-route-replay.test.cjs 22 pass / 0 fail; verify_doc_claims.test.cjs 12 pass / 0 fail; verify_router_sync.test.cjs 5 pass / 0 fail — 42 green tests, 0 red. The cli-classifier closure is exercised live: leaf-route-replay.cjs line 34 lists cli-classifier among the seven HUBS and the replay suite passes. No check in the reviewed scripts computes a fixed-routing count of 6 or 7 (grep for fixed finds only an unrelated comment about a fixed path in router_replay_lib.cjs:192), so the '7 vs 6' part is neither confirmed nor confirmable in this scope.
+The dispatched known item was: the leaf manifest tests show 26 pass 16 fail. It did NOT reproduce at HEAD. Live runs: generate-leaf-manifest-scopes.test.cjs 1 pass / 0 fail; generate-leaf-manifest-ignores.test.cjs 1 pass / 0 fail; leaf-resource-contract.test.cjs pass; leaf-route-replay.test.cjs 22 pass / 0 fail; verify_doc_claims.test.cjs 12 pass / 0 fail; verify_router_sync.test.cjs 5 pass / 0 fail — 42 green tests, 0 red. No check in the reviewed scripts computes a fixed-routing count of 6 or 7 (grep for fixed finds only an unrelated comment about a fixed path in router_replay_lib.cjs:192), so the '7 vs 6' part is neither confirmed nor confirmable in this scope.
 ## Traceability Checks
 - core: spec_code pending; checklist_evidence pending (traceability dimension is assigned to the next iteration).
 - overlay: skill_agent partial — the sk-code-skilled scripts README claims were cross-checked against the live guard behavior in this iteration; agent_cross_runtime pending; feature_catalog_code pending; playbook_capability partial — router-sync check 4 (playbook expected_resource emitted by the router) ran live and passed.

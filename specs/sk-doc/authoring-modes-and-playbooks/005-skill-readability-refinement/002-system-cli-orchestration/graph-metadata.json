@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "packet_id": "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration",
+  "spec_folder": "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration",
+  "parent_id": "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement",
+  "children_ids": [
+    "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration/001-hub-and-shared",
+    "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration/002-cli-claude-code",
+    "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration/003-cli-codex",
+    "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration/004-cli-cursor",
+    "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration/005-cli-devin",
+    "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration/006-cli-hermes",
+    "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration/007-cli-opencode",
+    "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration/008-cli-pi"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "system cli orchestration",
+      "phase 2 system cli orchestration",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "system",
+      "cli",
+      "orchestration",
+      "phase",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding",
+      "yourvaluehere"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "001-hub-and-shared/goal.md",
+      "002-cli-claude-code/goal.md",
+      "003-cli-codex/goal.md",
+      "004-cli-cursor/goal.md",
+      "005-cli-devin/goal.md",
+      "006-cli-hermes/goal.md",
+      "007-cli-opencode/goal.md",
+      "008-cli-pi/goal.md",
+      ".skilled/skills/sk-doc/sk-create-skill/scripts/render-known-debt.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "render-known-debt.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/sk-create-skill/scripts/render-known-debt.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Draft",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions Frozen",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Level",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "1. DURABLE DIRECTIVE",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "2. BINDING",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "created_at": "2026-11-04T07:15:53Z",
+    "last_save_at": "2026-12-11T15:08:54.769Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:9fca376b69fcfbad72d331630159f3f3a1aa5b8cafcbf65418cff2c13e030e34",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "532f80173c237d4800897f5ab62e361906467e6a6f7b612c296d3b1e352b0047"
+    },
+    "last_active_at": null
+  }
+}

@@ -63,7 +63,7 @@ Full per-row tables with dangling/absolute columns and long origin citations are
 | `.claude/hooks/task-dispatch-guard.cjs` | `../../.opencode/hooks/task-dispatch/claude/task-dispatch-guard.cjs` | unchanged | `../../.skilled/hooks/task-dispatch/claude/task-dispatch-guard.cjs` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.claude/hooks/user-prompt-submit.js` | `../../.opencode/skills/system-spec-kit/runtime/dist/hooks/claude/user-prompt-submit.js` | unchanged | `../../.skilled/skills/system-spec-kit/runtime/dist/hooks/claude/user-prompt-submit.js` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.claude/hooks/worktree-guard.sh` | `../../.opencode/bin/worktree-guard.sh` | unchanged | `../../.skilled/bin/worktree-guard.sh` | generated: sync-runtime-mirrors.cjs | regenerate |
-| `.claude/manual-testing-playbook` | `../.opencode/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook` | unchanged | `../.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook` | hand-made | mechanical |
+| `.claude/manual-testing-playbook` | `../.opencode/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook` | unchanged | `../.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook` | hand-made | mechanical |
 | `.claude/skills` | `../.opencode/skills` | unchanged | `../.skilled/skills` | hand-made | mechanical |
 
 ### Map A · `.codex` (19 links) — 19 links
@@ -88,7 +88,7 @@ Full per-row tables with dangling/absolute columns and long origin citations are
 | `.codex/hooks/spec-gate-enforce.mjs` | `../../.opencode/skills/system-spec-kit/runtime/hooks/codex/spec-gate-enforce.mjs` | unchanged | `../../.skilled/skills/system-spec-kit/runtime/hooks/codex/spec-gate-enforce.mjs` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.codex/hooks/user-prompt-submit.js` | `../../.opencode/skills/system-spec-kit/runtime/dist/hooks/codex/user-prompt-submit.js` | unchanged | `../../.skilled/skills/system-spec-kit/runtime/dist/hooks/codex/user-prompt-submit.js` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.codex/hooks/worktree-guard.sh` | `../../.opencode/bin/worktree-guard.sh` | unchanged | `../../.skilled/bin/worktree-guard.sh` | generated: sync-runtime-mirrors.cjs | regenerate |
-| `.codex/manual-testing-playbook` | `../.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook` | unchanged | `../.skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook` | hand-made | mechanical |
+| `.codex/manual-testing-playbook` | `../.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook` | unchanged | `../.skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook` | hand-made | mechanical |
 
 ### Map A · `.cursor` (65 links) — 65 links
 
@@ -157,7 +157,7 @@ Full per-row tables with dangling/absolute columns and long origin citations are
 | `.cursor/hooks/task-dispatch-guard.mjs` | `../../.opencode/hooks/task-dispatch/cursor/task-dispatch-guard.mjs` | unchanged | `../../.skilled/hooks/task-dispatch/cursor/task-dispatch-guard.mjs` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.cursor/hooks/user-prompt-submit.js` | `../../.opencode/skills/system-spec-kit/runtime/dist/hooks/cursor/user-prompt-submit.js` | unchanged | `../../.skilled/skills/system-spec-kit/runtime/dist/hooks/cursor/user-prompt-submit.js` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.cursor/hooks/worktree-guard.sh` | `../../.opencode/bin/worktree-guard.sh` | unchanged | `../../.skilled/bin/worktree-guard.sh` | generated: sync-runtime-mirrors.cjs | regenerate |
-| `.cursor/manual-testing-playbook` | `../.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook` | unchanged | `../.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook` | hand-made | mechanical |
+| `.cursor/manual-testing-playbook` | `../.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook` | unchanged | `../.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook` | hand-made | mechanical |
 | `.cursor/rules/sk-vision.md` | `../../.opencode/skills/sk-vision/hooks/cursor/vision-rule.md` | unchanged | `../../.skilled/skills/sk-vision/hooks/cursor/vision-rule.md` | hand-made | mechanical |
 
 ### Map A · `.devin` (34 links) — 34 links
@@ -197,14 +197,14 @@ Full per-row tables with dangling/absolute columns and long origin citations are
 | `.devin/hooks/task-dispatch-guard.cjs` | `../../.opencode/hooks/task-dispatch/devin/task-dispatch-guard.cjs` | unchanged | `../../.skilled/hooks/task-dispatch/devin/task-dispatch-guard.cjs` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.devin/hooks/user-prompt-submit.js` | `../../.opencode/skills/system-spec-kit/runtime/dist/hooks/devin/user-prompt-submit.js` | unchanged | `../../.skilled/skills/system-spec-kit/runtime/dist/hooks/devin/user-prompt-submit.js` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.devin/hooks/worktree-guard.sh` | `../../.opencode/bin/worktree-guard.sh` | unchanged | `../../.skilled/bin/worktree-guard.sh` | generated: sync-runtime-mirrors.cjs | regenerate |
-| `.devin/manual-testing-playbook` | `../.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook` | unchanged | `../.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook` | hand-made | mechanical |
+| `.devin/manual-testing-playbook` | `../.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook` | unchanged | `../.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook` | hand-made | mechanical |
 
 ### Map A · `.hermes` (2 links) — 2 links
 
 | link | raw target | required target (with `.opencode` compat) | required target (no compat) | origin | class |
 |---|---|---|---|---|---|
 | `.hermes/agents` | `../.opencode/agents` | unchanged | `../.skilled/agents` | hand-made | mechanical |
-| `.hermes/manual-testing-playbook` | `../.opencode/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook` | unchanged | `../.skilled/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook` | hand-made | mechanical |
+| `.hermes/manual-testing-playbook` | `../.opencode/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook` | unchanged | `../.skilled/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook` | hand-made | mechanical |
 
 ### Map A · `.pi` (19 links) — 19 links
 
@@ -227,7 +227,7 @@ Full per-row tables with dangling/absolute columns and long origin citations are
 | `.pi/extensions/spec-gate-classify.ts` | `../../.opencode/skills/system-spec-kit/runtime/hooks/pi/spec-gate-classify.ts` | unchanged | `../../.skilled/skills/system-spec-kit/runtime/hooks/pi/spec-gate-classify.ts` | hand-made | mechanical |
 | `.pi/extensions/spec-gate-enforce.ts` | `../../.opencode/skills/system-spec-kit/runtime/hooks/pi/spec-gate-enforce.ts` | unchanged | `../../.skilled/skills/system-spec-kit/runtime/hooks/pi/spec-gate-enforce.ts` | hand-made | mechanical |
 | `.pi/extensions/task-dispatch-guard.ts` | `../../.opencode/hooks/task-dispatch/pi/task-dispatch-guard.ts` | unchanged | `../../.skilled/hooks/task-dispatch/pi/task-dispatch-guard.ts` | hand-made | mechanical |
-| `.pi/manual-testing-playbook` | `../.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook` | unchanged | `../.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook` | hand-made | mechanical |
+| `.pi/manual-testing-playbook` | `../.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook` | unchanged | `../.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook` | hand-made | mechanical |
 | `.pi/skills` | `../.opencode/skills` | unchanged | `../.skilled/skills` | hand-made | mechanical |
 
 ### Map A · internal `.opencode` — hooks index (101 links) — 101 links
@@ -340,10 +340,10 @@ Full per-row tables with dangling/absolute columns and long origin citations are
 
 | link | raw target | required target (with `.opencode` compat) | required target (no compat) | origin | class |
 |---|---|---|---|---|---|
-| `.opencode/changelog/cli-external-orchestration/cli-claude-code` | `../../skills/cli-external-orchestration/cli-claude-code/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
-| `.opencode/changelog/cli-external-orchestration/cli-codex` | `../../skills/cli-external-orchestration/cli-codex/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
-| `.opencode/changelog/cli-external-orchestration/cli-opencode` | `../../skills/cli-external-orchestration/cli-opencode/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
-| `.opencode/changelog/cli-external-orchestration/parent` | `../../skills/cli-external-orchestration/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
+| `.opencode/changelog/system-cli-orchestration/cli-claude-code` | `../../skills/system-cli-orchestration/cli-claude-code/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
+| `.opencode/changelog/system-cli-orchestration/cli-codex` | `../../skills/system-cli-orchestration/cli-codex/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
+| `.opencode/changelog/system-cli-orchestration/cli-opencode` | `../../skills/system-cli-orchestration/cli-opencode/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
+| `.opencode/changelog/system-cli-orchestration/parent` | `../../skills/system-cli-orchestration/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
 | `.opencode/changelog/mcp-code-mode` | `../skills/mcp-code-mode/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
 | `.opencode/changelog/mcp-tooling/mcp-aside-devtools` | `../../skills/mcp-tooling/mcp-aside-devtools/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
 | `.opencode/changelog/mcp-tooling/mcp-chrome-devtools` | `../../skills/mcp-tooling/mcp-chrome-devtools/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
@@ -459,7 +459,7 @@ Full per-row tables with dangling/absolute columns and long origin citations are
 
 | link | raw target | required target (with `.opencode` compat) | required target (no compat) | origin | class |
 |---|---|---|---|---|---|
-| `.opencode/manual-testing-playbook` | `skills/cli-external-orchestration/cli-opencode/manual-testing-playbook` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
+| `.opencode/manual-testing-playbook` | `skills/system-cli-orchestration/cli-opencode/manual-testing-playbook` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
 | `.opencode/specs` | `../specs` | `unchanged (target outside .opencode does not move)` | unchanged (target outside .opencode does not move) | hand-made | none |
 
 ### Map A · internal `.opencode` — plugins (1 link) — 1 links

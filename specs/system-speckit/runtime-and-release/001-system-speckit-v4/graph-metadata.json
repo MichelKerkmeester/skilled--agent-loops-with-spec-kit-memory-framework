@@ -152,16 +152,16 @@
     ],
     "causal_summary": "Thirty-eight packets shipped system-spec-kit's fourth generation between 2026-08-15 and 2026-09-12 as separate top-level folders numbered by creation order rather than by the order the work actually started, with names that said what was planned rather than what shipped",
     "created_at": "2026-09-06T06:42:39Z",
-    "last_save_at": "2026-11-10T05:47:58.062Z",
+    "last_save_at": "2026-12-11T10:21:18.080Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md"
     ],
-    "source_fingerprint": "sha256:d9994fef3d1737b249c8411642ef4552a7bac9e9265177c0c14e6074494f631b",
+    "source_fingerprint": "sha256:717c9b5986beb240831f5136d5db08f5bcc7f1b616131ba0b1009b8909327b81",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d04cc4d5617633cba6a520d2850bfbd01e2b800a767706c4f1c64cf4cae16ea9"
+      "spec.md": "a0b392c6c342353a749623a83290e3b17861025014844a327c6fdbdbc62e6316"
     },
     "last_active_child_id": "system-speckit/runtime-and-release/001-system-speckit-v4/069-v4-0-0-3-review-remediation",
     "last_active_at": "2026-10-06T17:42:01.436Z"

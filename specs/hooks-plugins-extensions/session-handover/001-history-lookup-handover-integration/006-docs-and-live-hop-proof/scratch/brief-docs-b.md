@@ -71,8 +71,8 @@ and correct it to the shipped behaviour. Remove sentences that describe a compac
    and .skilled/hooks/session-lifecycle/vibe/README.md: drop the compaction-time lookup sentences.
 6. .opencode/plugins/README.md and .opencode/plugins/ARCHITECTURE.md: remove the
    `session-history-lookup.js` rows and mentions.
-7. .skilled/hooks/injection-contract.md, .skilled/skills/cli-external-orchestration/cli-mistral-vibe/references/guards-and-hooks.md
-   and .skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-compaction-reinjection-conversation.md:
+7. .skilled/hooks/injection-contract.md, .skilled/skills/system-cli-orchestration/cli-mistral-vibe/references/guards-and-hooks.md
+   and .skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-compaction-reinjection-conversation.md:
    correct any statement that a compaction adds a lookup section.
 8. .skilled/changelog/skilled/v4.0.2.2.md (an unreleased note): add one short section, in the
    file's existing style and placed before "## How It Was Checked", titled "History Lookup Moves to
@@ -92,6 +92,6 @@ ALLOWED WRITE PATHS (nothing else)
 - .skilled/hooks/session-lifecycle/vibe/README.md
 - .opencode/plugins/README.md and .opencode/plugins/ARCHITECTURE.md
 - .skilled/hooks/injection-contract.md
-- .skilled/skills/cli-external-orchestration/cli-mistral-vibe/references/guards-and-hooks.md
-- .skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-compaction-reinjection-conversation.md
+- .skilled/skills/system-cli-orchestration/cli-mistral-vibe/references/guards-and-hooks.md
+- .skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-compaction-reinjection-conversation.md
 - .skilled/changelog/skilled/v4.0.2.2.md

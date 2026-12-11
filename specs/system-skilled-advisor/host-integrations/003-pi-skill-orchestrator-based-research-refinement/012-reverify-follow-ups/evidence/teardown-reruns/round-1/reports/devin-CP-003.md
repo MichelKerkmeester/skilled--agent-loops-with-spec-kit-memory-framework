@@ -2,12 +2,12 @@
 
 STEP 0: The Advisor line visible in my context is:
 
-`Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
+`Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
 
 Now reading the scenario file.Scenario CP-003: validate `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED` across four surfaces. Running step 1 — native CLI in an isolated sandbox with teardown.Step 1 passed: empty recommendations, `freshness: "unavailable"`, `ADVISOR_DISABLED`, and `sandbox launcher 33150 stopped`. Verifying no sandbox folder remains, then running steps 2–4.Steps 1–2 pass. Running step 3 — the OpenCode plugin opt-out test.Step 3 passed (3 opt-out tests green). Running step 4 — the hook adapter with diagnostics JSONL check.All four steps ran and matched the expected signals. Printing the report.
 
 RESULT: PASS | scenario=CP-003 | runtime=Devin CLI (SWE-2 High)
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `mktemp` sandbox + `skill-advisor.cjs advisor_recommend` with `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1`, then launcher teardown + `rm -rf` | 0 | `recommendations: []`, `freshness: "unavailable"`, `trustState.reason: "ADVISOR_DISABLED"`, warnings `["ADVISOR_DISABLED"]`; teardown printed `sandbox launcher 33150 stopped`; `ls -d /tmp/cp003.*` → none left | `recommendations: []`, `freshness: "unavailable"`, `ADVISOR_DISABLED`; `sandbox launcher <pid> stopped`; no `/tmp/cp003.*` remains | yes |

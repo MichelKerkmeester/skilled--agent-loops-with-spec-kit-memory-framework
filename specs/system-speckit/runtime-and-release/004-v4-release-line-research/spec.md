@@ -102,7 +102,7 @@ Every write stays inside this packet.
 |-------|--------|-------|--------|
 | 1 | 001-spec-kit-core/ | system-spec-kit: gates, validate, trigger index, continuity, goal, upgrade | Complete |
 | 2 | 002-authoring-hubs/ | sk-doc, sk-code, sk-design, sk-prompt | Complete |
-| 3 | 003-cli-and-deep-loop/ | cli-external-orchestration, cli-classifier, DeepSeek harness, system-deep-loop runtime | Complete |
+| 3 | 003-cli-and-deep-loop/ | system-cli-orchestration, DeepSeek harness, system-deep-loop runtime | Complete |
 | 4 | 004-advisor-hooks-relaunch/ | system-skill-advisor, compiled routing, hooks and plugins, session relaunch, compaction history | Complete |
 | 5 | 005-doctor-git-ci-runtime/ | doctor commands, Skilled-in-your-project, overlays, sk-git, CI, agents, commands, runtime mirrors, repo-rules | Complete |
 | 6 | 006-deep-loop-single-executor-dispatch/ | Remediation: deep loop single executor dispatch (scope in `research/research.md`) | Complete |

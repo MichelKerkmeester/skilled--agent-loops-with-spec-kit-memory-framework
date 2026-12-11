@@ -33,7 +33,7 @@ contextType: "general"
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-`.skilled/hooks` is the index of every runtime hook, plugin and extension, but twelve Vibe guard scripts in `.vibe/plugins/repo-guards/` and the OpenCode `ask-surface-guard.js` and `decision-capture.js` plugins had no link from it. A reader who browses a concern folder sees every runtime except these. Separately, 29 conversation scenario files in the cli-external-orchestration playbooks end in `-conversation` although no playbook rule asks for it and no twin needs the suffix to stay distinct.
+`.skilled/hooks` is the index of every runtime hook, plugin and extension, but twelve Vibe guard scripts in `.vibe/plugins/repo-guards/` and the OpenCode `ask-surface-guard.js` and `decision-capture.js` plugins had no link from it. A reader who browses a concern folder sees every runtime except these. Separately, 29 conversation scenario files in the system-cli-orchestration playbooks end in `-conversation` although no playbook rule asks for it and no twin needs the suffix to stay distinct.
 
 ### Purpose
 Every Skilled hook, plugin and extension is reachable from `.skilled/hooks`, and conversation scenarios without a single-prompt twin carry plain kebab-case names.
@@ -64,7 +64,7 @@ The 54 still unlinked are one-line Pi entry stubs that re-export a covered file,
 
 ### Out of Scope
 - The 11 conversation scenarios whose plain name would collide with a single-prompt twin. They keep the suffix because it is what tells the two files apart.
-- Conversation scenarios outside the cli-external-orchestration hub. The operator chose the CLI playbooks only.
+- Conversation scenarios outside the system-cli-orchestration hub. The operator chose the CLI playbooks only.
 - Spec-folder history that names the old scenario paths. Those docs record what was true when written.
 - Moving the vendored Pi packages into `.skilled/hooks`. They are third-party forks, not Skilled hooks.
 
@@ -108,7 +108,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 ## 5. SUCCESS CRITERIA
 
 - **SC-001**: The coverage scan moves from 94 to 108 linked files with 0 dangling links.
-- **SC-002**: No file under `.skilled/skills/cli-external-orchestration` ends in `-conversation.md` unless a single-prompt twin shares its stem.
+- **SC-002**: No file under `.skilled/skills/system-cli-orchestration` ends in `-conversation.md` unless a single-prompt twin shares its stem.
 <!-- /ANCHOR:success-criteria -->
 
 ---

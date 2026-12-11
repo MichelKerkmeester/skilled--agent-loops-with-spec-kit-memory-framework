@@ -47,7 +47,7 @@ Frozen choices. Changing one is an amendment.
 |----|----------|
 | D1 | The runner accepts `isolation: shared` only and refuses `worktree` before dispatch until worktree isolation exists. |
 | D2 | The lease is taken on `loop-lock`, keyed by workflow, repository and spec target, never by a worktree path. |
-| D3 | Dispatch is headless through the `cli-external-orchestration` packets with `AI_SESSION_CHILD=1` and an allowlisted environment, and `SKILLED_BOT_RUN_ID` joins `EXECUTOR_COMMON_ENV_ALLOWLIST` (ADR-005). |
+| D3 | Dispatch is headless through the `system-cli-orchestration` packets with `AI_SESSION_CHILD=1` and an allowlisted environment, and `SKILLED_BOT_RUN_ID` joins `EXECUTOR_COMMON_ENV_ALLOWLIST` (ADR-005). |
 | D4 | A run that needs a decision ends `awaiting-decision`, writes one needs-you item and releases its lease. The bot's other runs are refused with `awaiting-decision-hold` until the item is answered or expires (ADR-001). |
 | D5 | This phase adds `bots inbox` but no queue code and no `bots answer`, and calls no `launchctl`. |
 

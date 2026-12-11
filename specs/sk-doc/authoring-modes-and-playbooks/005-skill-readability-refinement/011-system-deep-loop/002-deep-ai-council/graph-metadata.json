@@ -44,20 +44,10 @@
       "goal.md",
       "implementation-summary.md",
       "scratch/findings.md",
-      ".skilled/skills/system-deep-loop/deep-ai-council/README.md",
-      ".skilled/skills/system-deep-loop/deep-ai-council/ROUTER.md",
-      ".skilled/skills/system-deep-loop/deep-ai-council/SKILL.md",
-      ".skilled/skills/system-deep-loop/deep-ai-council/assets/deep-ai-council-dashboard.md",
-      ".skilled/skills/system-deep-loop/deep-ai-council/assets/deep-ai-council-strategy.md",
-      ".skilled/skills/system-deep-loop/deep-ai-council/assets/prompt-pack-round.md",
-      ".skilled/skills/system-deep-loop/deep-ai-council/references/convergence/convergence-signals.md",
-      ".skilled/skills/system-deep-loop/deep-ai-council/references/convergence/deep-mode.md",
-      ".skilled/skills/system-deep-loop/deep-ai-council/references/convergence/depth-dispatch.md",
-      ".skilled/skills/system-deep-loop/deep-ai-council/references/convergence/failure-handling.md",
-      ".skilled/skills/system-deep-loop/deep-ai-council/references/integration/graph-support.md",
-      ".skilled/skills/system-deep-loop/deep-ai-council/references/integration/loop-protocol.md",
-      ".skilled/skills/system-deep-loop/deep-ai-council/references/integration/quick-reference.md",
-      ".skilled/skills/system-deep-loop/deep-ai-council/references/patterns/anti-patterns.md"
+      "scratch/scope.txt",
+      "scratch/gate-after.txt",
+      "scratch/inbound-anchors.txt",
+      "specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/011-system-deep-loop/002-deep-ai-council/scratch/findings.md"
     ],
     "entities": [
       {
@@ -97,87 +87,21 @@
         "source": "derived"
       },
       {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-deep-loop/deep-ai-council/README.md",
+        "name": "scope.txt",
+        "kind": "file",
+        "path": "scratch/scope.txt",
         "source": "derived"
       },
       {
-        "name": "ROUTER.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-deep-loop/deep-ai-council/ROUTER.md",
+        "name": "gate-after.txt",
+        "kind": "file",
+        "path": "scratch/gate-after.txt",
         "source": "derived"
       },
       {
-        "name": "SKILL.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-deep-loop/deep-ai-council/SKILL.md",
-        "source": "derived"
-      },
-      {
-        "name": "deep-ai-council-dashboard.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-deep-loop/deep-ai-council/assets/deep-ai-council-dashboard.md",
-        "source": "derived"
-      },
-      {
-        "name": "deep-ai-council-strategy.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-deep-loop/deep-ai-council/assets/deep-ai-council-strategy.md",
-        "source": "derived"
-      },
-      {
-        "name": "prompt-pack-round.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-deep-loop/deep-ai-council/assets/prompt-pack-round.md",
-        "source": "derived"
-      },
-      {
-        "name": "convergence-signals.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-deep-loop/deep-ai-council/references/convergence/convergence-signals.md",
-        "source": "derived"
-      },
-      {
-        "name": "deep-mode.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-deep-loop/deep-ai-council/references/convergence/deep-mode.md",
-        "source": "derived"
-      },
-      {
-        "name": "depth-dispatch.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-deep-loop/deep-ai-council/references/convergence/depth-dispatch.md",
-        "source": "derived"
-      },
-      {
-        "name": "failure-handling.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-deep-loop/deep-ai-council/references/convergence/failure-handling.md",
-        "source": "derived"
-      },
-      {
-        "name": "graph-support.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-deep-loop/deep-ai-council/references/integration/graph-support.md",
-        "source": "derived"
-      },
-      {
-        "name": "loop-protocol.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-deep-loop/deep-ai-council/references/integration/loop-protocol.md",
-        "source": "derived"
-      },
-      {
-        "name": "quick-reference.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-deep-loop/deep-ai-council/references/integration/quick-reference.md",
-        "source": "derived"
-      },
-      {
-        "name": "anti-patterns.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-deep-loop/deep-ai-council/references/patterns/anti-patterns.md",
+        "name": "inbound-anchors.txt",
+        "kind": "file",
+        "path": "scratch/inbound-anchors.txt",
         "source": "derived"
       },
       {
@@ -203,11 +127,77 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Read",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The docs of the `deep-ai-council` mode were never read as a whole for readability, layout and structure",
     "created_at": "2026-11-04T07:16:51Z",
-    "last_save_at": "2026-11-10T05:26:18.032Z",
+    "last_save_at": "2026-12-11T15:11:20.009Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

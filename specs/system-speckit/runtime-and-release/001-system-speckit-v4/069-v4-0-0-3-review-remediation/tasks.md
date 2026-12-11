@@ -123,7 +123,7 @@ Wave 2: W-D, W-F, W-A and W-E in parallel.
 
 ### Phase C: release-tail and contract-gap P2s [M2]
 
-Wave 3: up to eight agents, one per WP-G row.
+Wave 3: up to five agents, one per WP-G row.
 
 - [x] T030 [P] G7: write the raw NUL bytes as `\u0000`, with no-NUL tests (R-19)
   <!-- agent: W-G | deps: [T029] | touched-files: [".skilled/skills/system-spec-kit/runtime/hooks/lib/completion-evidence-sentinel.cjs", ".skilled/skills/system-deep-loop/deep-improvement/scripts/shared/rubric-guard.cjs", ".skilled/skills/system-spec-kit/runtime/tests/completion-evidence-sentinel.vitest.ts", ".skilled/skills/system-deep-loop/deep-improvement/scripts/shared/tests/anti-goodhart.vitest.ts"] -->
@@ -131,18 +131,12 @@ Wave 3: up to eight agents, one per WP-G row.
   <!-- agent: W-G | deps: [T029] | touched-files: [".skilled/skills/sk-doc/shared/scripts/validate_document.py", ".skilled/skills/sk-doc/scripts/tests/test_frontmatter_values.py"] -->
 - [x] T032 [P] G2: scan the evidence before the tail for blockers (R-11)
   <!-- agent: W-G | deps: [T029] | touched-files: [".skilled/hooks/goal/lib/goal-core.cjs", ".skilled/hooks/goal/lib/goal-core.test.cjs"] -->
-- [x] T033 [P] G3: per-section and total caps on fetched text (R-12)
-  <!-- agent: W-G | deps: [T029] | touched-files: [".skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs", ".skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.test.mjs", ".skilled/hooks/classifier-injection-screen/README.md"] -->
 - [x] T034 [P] G4: validate a numbered child that holds packet docs, and report each skip (R-13)
   <!-- agent: W-G | deps: [T029] | touched-files: [".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh", ".skilled/skills/system-spec-kit/runtime/cli/tests/validate-recursive-artifact-skip.vitest.ts"] -->
-- [x] T035 [P] G5: report out-of-range citations in the advise summary (R-16)
-  <!-- agent: W-G | deps: [T029] | touched-files: [".skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs", ".skilled/skills/sk-doc/scripts/tests/test-cite-drift-scan.mjs"] -->
-- [x] T036 [P] G6: multi-key session id, and drain the only pending session (R-17)
-  <!-- agent: W-G | deps: [T029] | touched-files: [".opencode/plugins/classifier-injection-screen.js", ".opencode/plugins/tests/classifier-injection-screen.test.cjs"] -->
 - [x] T037 [P] G8: let short `ed`/`ing` stems meet, keeping 11/11 on the live corpus (R-21)
   <!-- agent: W-G | deps: [T029] | touched-files: [".skilled/skills/sk-doc/sk-create-repo-rule/scripts/check-repo-rules.cjs", ".skilled/skills/sk-doc/scripts/tests/test_check_repo_rules.py"] -->
 - [x] T039 W-H runs `run-script-tests.sh` once, verifies and commits Phase C (SYNC-4)
-  <!-- agent: W-H | deps: [T030, T031, T032, T033, T034, T035, T036, T037] | touched-files: [] -->
+  <!-- agent: W-H | deps: [T030, T031, T032, T034, T037] | touched-files: [] -->
 
 ### Phase D: lineage-prompt fixes [M3]
 
@@ -344,7 +338,6 @@ Wave 4.
 <!-- ANCHOR:perf-verify -->
 ## L3+: Performance Verification
 
-- [x] CHK-110 [P1] The R-12 byte cap bounds classifier stdin (NFR-P01) — Met: per-section and total caps in `cd9e829c79`, with tests
 - [ ] CHK-111 [P1] No suite's runtime grows by more than the new tests it adds
 <!-- /ANCHOR:perf-verify -->
 

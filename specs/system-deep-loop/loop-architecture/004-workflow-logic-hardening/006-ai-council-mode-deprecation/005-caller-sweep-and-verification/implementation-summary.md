@@ -59,7 +59,7 @@ The sweep also proved what did not change. No `ai-council/` artifact folder unde
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/cli-external-orchestration/cli-opencode/` docs | Modified | Five files name `/speckit:ai-council` |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/` docs | Modified | Five files name `/speckit:ai-council` |
 | `README.md`, `.env.example` | Modified | The council is described as an agent, and two unread variables are removed |
 | `.skilled/skills/system-spec-kit/shared/gate-3-classifier.ts` and its menu parity test | Modified | The resume phrase and the file list follow the new command |
 | `.opencode/plugins/tests/system-deep-loop-guard.test.cjs`, `claude-task-dispatch-guard.test.cjs` | Modified | Two registered modes, and a new case for an agent with no mode |

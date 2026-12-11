@@ -195,7 +195,7 @@
     ],
     "causal_summary": "Seven hubs' `SKILL.md` lines and all eight `ROUTER.md` callouts told an agent to run `node .skilled/bin/compiled-route.cjs --hub <hub> --prompt \"<task>\"`",
     "created_at": "2026-11-24T11:30:31Z",
-    "last_save_at": "2026-11-24T11:39:32.807Z",
+    "last_save_at": "2026-12-11T15:08:50.970Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,14 +207,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:387c204922037ea171655e9905b82f0a87fdc9e1394ab87e6d273442caad0797",
+    "source_fingerprint": "sha256:49b150fd029463602e4509333699b37e169715caecab9ecf3cb8d6c088d55bf0",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "91c27ebd34702d549d0f4299ccdf4b6398d82f8df2319b2548f8237f1066244b",
+      "spec.md": "86731036821d233cb930db16ad381bb63ff2121f7a8022fc730ec166dcc06ee8",
       "plan.md": "0ba36a10152a51c16112fa2e89aed580890e4f7451866c376d501be4a6c45078",
       "tasks.md": "55df13e106cd00f529bb3219c234dd085731e60ce324910b37497d0a5fab5671",
       "decision-record.md": "525d1fcbc7bace346f161be35898c1aa040283b3474b4d837a7a8c71f4e695eb",
-      "implementation-summary.md": "ecdef6496566e6f480f7cba4978d6f05173fee5d83d26d32b14515b92c0ad188"
+      "implementation-summary.md": "b9a71ce68ce90d5b7b2db4ed86467ba5583681b1995626b7b86e9c6043ba9662"
     },
     "last_active_at": null
   }

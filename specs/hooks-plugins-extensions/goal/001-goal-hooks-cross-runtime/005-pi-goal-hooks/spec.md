@@ -49,7 +49,7 @@ _memory:
 | **Status** | Complete |
 | **Created** | 2026-07-28 |
 | **Branch** | `skilled/v4.0.0.0` (direct, per parent packet operator choice) |
-| **Authority** | `cli-external-orchestration`, phase child of `003-goal-hooks-cross-runtime` |
+| **Authority** | `system-cli-orchestration`, phase child of `003-goal-hooks-cross-runtime` |
 | **Parent Spec** | ../spec.md |
 | **Predecessor** | `004-cursor-goal-hooks` |
 | **Successor** | `006-dispatch-shape-coverage` |

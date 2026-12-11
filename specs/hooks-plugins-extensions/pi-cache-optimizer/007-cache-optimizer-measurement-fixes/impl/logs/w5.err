@@ -150,7 +150,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/assets/prompt-quality-card.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/assets/prompt-quality-card.md",
       "phrases": [
         "claude code dispatch prompt discipline",
         "claude code prompt precedence rule",
@@ -160,7 +160,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/assets/prompt-templates.md",
       "phrases": [
         "claude code prompt templates",
         "claude code review prompt template",
@@ -171,7 +171,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/assets/prompt-quality-card.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/assets/prompt-quality-card.md",
       "phrases": [
         "codex dispatch prompt discipline",
         "codex prompt framework selection",
@@ -181,7 +181,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/assets/prompt-templates.md",
       "phrases": [
         "codex prompt templates",
         "codex review prompt template"
@@ -190,7 +190,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-cursor/assets/prompt-quality-card.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-cursor/assets/prompt-quality-card.md",
       "phrases": [
         "cursor dispatch prompt discipline",
         "cursor prompt framework selection",
@@ -200,7 +200,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-cursor/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-cursor/assets/prompt-templates.md",
       "phrases": [
         "cursor prompt templates"
       ],
@@ -208,7 +208,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/assets/prompt-quality-card.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/assets/prompt-quality-card.md",
       "phrases": [
         "devin dispatch prompt discipline",
         "devin prompt framework selection",
@@ -218,7 +218,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/assets/prompt-templates.md",
       "phrases": [
         "devin prompt templates",
         "devin review prompt template"
@@ -227,7 +227,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/assets/prompt-quality-card.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/assets/prompt-quality-card.md",
       "phrases": [
         "opencode prompt quality card"
       ],
@@ -235,7 +235,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/assets/prompt-templates.md",
       "phrases": [
         "opencode prompt templates"
       ],
@@ -243,7 +243,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/assets/prompt-quality-card.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/assets/prompt-quality-card.md",
       "phrases": [
         "pi dispatch prompt discipline",
         "pi prompt framework selection",
@@ -253,7 +253,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/assets/prompt-templates.md",
       "phrases": [
         "pi prompt templates",
         "pi review prompt template"
@@ -262,7 +262,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/references/cli-reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/references/cli-reference.md",
       "phrases": [
         "pi api key"
       ],
@@ -270,7 +270,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/references/native-skills-and-extensions.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/references/native-skills-and-extensions.md",
       "phrases": [
         "pi prompt templates"
       ],

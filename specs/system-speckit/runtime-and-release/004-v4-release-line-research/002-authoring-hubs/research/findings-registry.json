@@ -1132,7 +1132,7 @@
     },
     {
       "id": "finding-4-25-source-skilled-skills-sk-prompt-assets-cli-prompt-quality-card-md-212-cli-extern",
-      "text": "[SOURCE: .skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md:212] \"- `../../../cli-external-orchestration/cli-opencode/assets/prompt-quality-card.md`\"",
+      "text": "[SOURCE: .skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md:212] \"- `../../../system-cli-orchestration/cli-opencode/assets/prompt-quality-card.md`\"",
       "addedAtIteration": 4,
       "sources": []
     },

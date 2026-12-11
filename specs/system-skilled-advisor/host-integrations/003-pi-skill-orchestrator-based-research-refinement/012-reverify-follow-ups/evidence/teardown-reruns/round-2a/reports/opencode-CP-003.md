@@ -5,7 +5,7 @@ Step 1 matches. Running Step 2 (Python shim).
 Step 2 matches. Running Step 3 (OpenCode plugin test).
 Step 3 matches. Running Step 4 (hook adapter + diagnostics).
 RESULT: PASS | scenario=CP-003 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

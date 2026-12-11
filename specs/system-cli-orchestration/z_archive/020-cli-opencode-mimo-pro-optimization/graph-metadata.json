@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/020-cli-opencode-mimo-pro-optimization",
+  "spec_folder": "system-cli-orchestration/z_archive/020-cli-opencode-mimo-pro-optimization",
+  "parent_id": null,
+  "children_ids": [
+    "system-cli-orchestration/z_archive/020-cli-opencode-mimo-pro-optimization/001-mimo-provider-integration",
+    "system-cli-orchestration/z_archive/020-cli-opencode-mimo-pro-optimization/002-deep-skills-executor-integration",
+    "system-cli-orchestration/z_archive/020-cli-opencode-mimo-pro-optimization/003-mimo-efficiency-deep-research",
+    "system-cli-orchestration/z_archive/020-cli-opencode-mimo-pro-optimization/004-mimo-prompt-framework-benchmark"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "126-cli-opencode-mimo-pro-optimization",
+      "phase parent",
+      "mimo",
+      "mimo-v2.5-pro",
+      "xiaomi token plan"
+    ],
+    "key_topics": [
+      "126-cli-opencode-mimo-pro-optimization",
+      "phase",
+      "parent",
+      "mimo",
+      "mimo-v2",
+      "5-pro",
+      "xiaomi",
+      "token",
+      "plan",
+      "cli-opencode",
+      "supports",
+      "three"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Token Plan Europe",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Xiaomi Token Plan",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "cli-opencode supports three provider families (`opencode-go` default, `deepseek` direct-API, and MiniMax via the Token Plan `minimax-coding-plan` / Direct API `minimax`)",
+    "created_at": "2026-06-01T20:21:29.312Z",
+    "last_save_at": "2026-12-11T15:09:10.215Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md"
+    ],
+    "source_fingerprint": "sha256:29d4f08d36f14ff4dd807f5722c8dd37818bf7d2283cf97b290bb2240c06198d",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ad4361de2b1097d3ad877d2eeb7f10d3fa7161e03b7cc99c6da6aad68b8573d9"
+    },
+    "last_active_child_id": "system-cli-orchestration/z_archive/020-cli-opencode-mimo-pro-optimization/002-deep-skills-executor-integration",
+    "last_active_at": "2026-06-01T21:27:52.168Z"
+  }
+}

@@ -42,7 +42,7 @@ This is **Phase 1** of the mcp-browser-use hub: Bladebro, Aside and Chrome DevTo
 
 **Dependencies**:
 - `/deep:research` workflow (`.skilled/commands/deep/research.md`) with the `cli-opencode` executor.
-- An opencode-go login so `opencode-go/hy4-flash-free#high` resolves (`.skilled/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md`).
+- An opencode-go login so `opencode-go/hy4-flash-free#high` resolves (`.skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md`).
 - Read access to github.com/dondai44423/bladebro for upstream facts.
 
 **Deliverables**:

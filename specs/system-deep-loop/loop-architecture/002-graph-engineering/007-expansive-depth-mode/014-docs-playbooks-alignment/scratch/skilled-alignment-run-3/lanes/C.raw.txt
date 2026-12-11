@@ -1522,9 +1522,8 @@ Fourteen skills ship with Skilled. Gate 2 loads one when the advisor matches it 
 
 **[system-deep-loop](.skilled/skills/system-deep-loop/README.md)** runs the autonomous loops over one shared runtime. Its two modes are deep research and deep review.
 
-**[cli-external-orchestration](.skilled/skills/cli-external-orchestration/README.md)** hands work to another AI CLI. Its eight modes are bridges to OpenCode, Claude Code, Codex, Cursor, Devin, Pi, DeepSeek Harness and Mistral Vibe.
+**[system-cli-orchestration](.skilled/skills/system-cli-orchestration/README.md)** hands work to another AI CLI. Its eight modes are bridges to OpenCode, Claude Code, Codex, Cursor, Devin, Pi, DeepSeek Harness and Mistral Vibe.
 
-**[cli-classifier](.skilled/skills/cli-classifier/README.md)** asks a hosted classifier for typed judgments. It has one mode today, the Jev transport, and future classifiers join as new modes.
 
 **[mcp-tooling](.skilled/skills/mcp-tooling/README.md)** bridges outside tools through Code Mode. Its eight modes cover Chrome DevTools, ClickUp, the Aside browser, Notion and Obsidian. Three more are read-only design sources: Figma, Refero and Mobbin.
 
@@ -2944,8 +2943,7 @@ v1.9.8.0.md
 v1.9.7.0.md
 > build · deepseek-v4.1-flash
 [0m$ [0mls .skilled/changelog/ ; echo ---; ls -l .skilled/changelog/system-deep-loop 2>/dev/null | tail -5; ls -l .skilled/changelog/deep-loop-runtime 2>/dev/null | tail -5
-cli-classifier
-cli-external-orchestration
+system-cli-orchestration
 cli-orca
 mcp-code-mode
 mcp-tooling
@@ -3125,7 +3123,6 @@ No migration required.
 #   Code Mode loads a filled-in .env for its provider secrets (Section 1), and
 #   nothing else in this repository loads it. Hooks, validators and git hooks
 #   read the process environment. The validation off switches in Section 5, the
-#   hook kill-switches in Section 8 and the Jev feature switches in Section 17
 #   also read .skilled/hooks/hook-flags.env, where a saved switch stays on until
 #   a set environment value overrides it. A switch written only in .env counts
 #   where your shell or runtime exports it.
@@ -3136,7 +3133,6 @@ No migration required.
 #     - export NAME=value in ~/.zshrc or ~/.bashrc works for every setting and wins
 #       over hook-flags.env
 #     - .skilled/hooks/hook-flags.env (copy hook-flags.env.example) for the hook,
-#       validation and Jev switches, SESSION_HANDOVER_NOTIFY_HOPS and SESSION_HANDOVER_GOAL
 #     - .claude/settings.local.json, env block, for Claude Code sessions only
 #     - .env (copy this file) only for the Code Mode keys in Section 1
 #   ENV_SECRET_GUARD_PEPPER (Section 8) is the exception: export it in your shell
@@ -3311,8 +3307,7 @@ When the sender ran one of those five runtimes, the session that claims the note
 Read more in the [session handover README](.skilled/hooks/session-handover/README.md).
 [0m$ [0mls -d .skilled/skills/*/ | wc -l; ls -d .skilled/skills/*/ | sed 's|.skilled/skills/||'
 14
-cli-classifier/
-cli-external-orchestration/
+system-cli-orchestration/
 cli-orca/
 mcp-code-mode/
 mcp-tooling/
@@ -4524,11 +4519,9 @@ exit=0
       74
 > build · deepseek-v4.1-flash
 [0m$ [0mls -d .skilled/hooks/*/ | sed 's|.skilled/hooks/||' | tr '\n' ' '; echo; echo "---hook readme count---"; grep -n "hooks" .skilled/hooks/README.md | head -5
-ask-surface-guard/ classifier-injection-screen/ cli-dispatch/ codex-global-hooks-check/ completion-evidence/ decision-capture/ directive-lifecycle/ dist-freshness/ env-secret-guard/ git-hooks-check/ git-live-follow/ git-message-gate/ git-preflight/ git-primary-reconcile/ git-worktree-guard/ goal/ mcp-route-guard/ overlay-guard/ permission-policy/ post-edit-quality/ session-cleanup/ session-handover/ session-lifecycle/ shared/ skill-advisor/ spec-gate/ subagent-dispatch-guard/ 
 ---hook readme count---
 5:  - "hooks tree"
 6:  - "runtime hooks"
-23:`.skilled/hooks/` is the single home for every hook concept in the repo. These concern folders hold AI-runtime lifecycle hooks as real code here. They are `ask-surface-guard/`, `cli-dispatch/`, `env-secret-guard/`, `mcp-route-guard/`, `overlay-guard/`, `post-edit-quality/`, `subagent-dispatch-guard/`, `classifier-injection-screen/`, `decision-capture/`, `goal/` and `session-handover/`. The `shared/` folder holds their shared helpers and session readers. The classifier reaches into `cli-classifier` for its Jev gate, transport and measured question.
 70:| `git-hooks-check` | `SYSTEM_GIT_HOOKS_CHECK_DISABLED` | `SPECKIT_GIT_HOOKS_GUARD=off` (caller-side) | enabled | warn | wired |
 77:| `git-commit-hooks` | `SYSTEM_GIT_COMMIT_HOOKS_DISABLED` | none | enabled | deny | wired |
 > build · deepseek-v4.1-flash

@@ -85,5 +85,5 @@ All REQ-001..REQ-007 acceptance criteria met: research record with convergence r
 - Predecessor: `../011-plugin-installation/`
 - Package: `.opencode/skills/mcp-tooling/mcp-obsidian/`
 - Research contract: `.opencode/skills/system-deep-loop/deep-research/SKILL.md` + `.opencode/commands/deep/research.md`
-- Executor contract: `.opencode/skills/cli-external-orchestration/cli-codex/SKILL.md`
+- Executor contract: `.opencode/skills/system-cli-orchestration/cli-codex/SKILL.md`
 <!-- /ANCHOR:cross-refs -->

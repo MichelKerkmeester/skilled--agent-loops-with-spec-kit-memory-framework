@@ -21,7 +21,7 @@ All actions were read-only; the only writes were this narrative, the iteration d
 
 Observed. Depth histogram of `.skilled/skills/**/SKILL.md`: **14 at depth 2** (hub `SKILL.md`) and **45 at depth 3** (child packet `SKILL.md`), **zero at depth ≥ 4**. No grandchild packets exist anywhere in the tree.
 
-The 45 children distribute across six composite hubs: `sk-doc` 14, `mcp-tooling` 9, `cli-external-orchestration` 9, `sk-code` 5, `sk-design` 4, `system-deep-loop` 4.
+The 45 children distribute across six composite hubs: `sk-doc` 14, `mcp-tooling` 9, `system-cli-orchestration` 9, `sk-code` 5, `sk-design` 4, `system-deep-loop` 4.
 
 Consequence for the updater: the update unit is always *exactly* a hub or a direct child — never a deeper path. The addressing scheme `git diff <base>..<release> -- .skilled/skills/<hub>/` (hub unit) and `-- .skilled/skills/<hub>/<child>/` (child unit) is complete; no recursive walk logic is needed. Name prefixes (`sk-*`, `mcp-*`, `cli-*`, `deep-*`) are workload-family conventions, not addressing rules.
 
@@ -58,7 +58,7 @@ Rules the updater inherits:
 
 ### F-iter010-004 — The hub-projection sub-item is closed: regeneration belongs in the same apply transaction
 
-Recap plus confirmation: iteration 004 F6 already specified the ordering. This iteration adds that six composite hubs carry all three projections (`sk-code`, `sk-doc`, `sk-design`, `mcp-tooling`, `cli-external-orchestration`, `system-deep-loop`), so the "same transaction" rule applies to any unit whose apply changes leaf inventory or routing text. The byte-gate `generate-leaf-manifest.cjs --check <hub>` is the trigger detector; its failure means the update was structural.
+Recap plus confirmation: iteration 004 F6 already specified the ordering. This iteration adds that six composite hubs carry all three projections (`sk-code`, `sk-doc`, `sk-design`, `mcp-tooling`, `system-cli-orchestration`, `system-deep-loop`), so the "same transaction" rule applies to any unit whose apply changes leaf inventory or routing text. The byte-gate `generate-leaf-manifest.cjs --check <hub>` is the trigger detector; its failure means the update was structural.
 
 ### Observation — why Q1b kept resurfacing
 

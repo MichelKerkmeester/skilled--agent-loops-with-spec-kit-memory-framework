@@ -51,7 +51,7 @@ Main's sk-doc tests are green, and the sanitizer warnings left are the ones that
 ### Phase 26: doctor-run-followups
 
 - **Kill-switch test.** Each uncommented example line must load with the value it shows, and any line other than a `0` kill switch must still switch on.
-- **Stamps.** `cli-classifier`, `cli-orca`, `sk-doc`, `sk-git`, `sk-prompt`, `sk-vision` and `system-skill-advisor` now carry `sanitizer_version`. All 286 of their labels pass the sanitizer unchanged.
+- **Stamps.** `cli-orca`, `sk-doc`, `sk-git`, `sk-prompt`, `sk-vision` and `system-skill-advisor` now carry `sanitizer_version`. All 286 labels across the seven stamped skills pass the sanitizer unchanged.
 - **Left for the operator.** In seven other skills the sanitizer would drop 22 routing labels, among them the skill names `system-spec-kit` and `system-deep-loop`, because its instruction filter matches plain words such as `system`, `tool` and `run`. Those blocks stay unstamped, so DOC-362 still ends at PARTIAL.
 
 ### Files Changed

@@ -112,18 +112,18 @@ Exempt them in validator
 
 Question:
 ```text
-SECURITY.md now discloses six risks it did not before, each sourced: live sync auto-pushes commits, the Jev screen sends fetched web text to a hosted classifier, the link option can share .env with a linked project, the stale-build rebuild at session start, Vibe dispatches run with auto-approve, and the git-hook trust rule. Keep them?
+SECURITY.md now discloses five risks it did not before, each sourced: live sync auto-pushes commits, the link option can share .env with a linked project, the stale-build rebuild at session start, Vibe dispatches run with auto-approve, and the git-hook trust rule. Keep them?
 ```
 
 Options:
 ```text
-Keep all six (Recommended)
+Keep all five (Recommended)
 Remove the new ones
 ```
 
 Answer:
 ```text
-Keep all six (Recommended)
+Keep all five (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

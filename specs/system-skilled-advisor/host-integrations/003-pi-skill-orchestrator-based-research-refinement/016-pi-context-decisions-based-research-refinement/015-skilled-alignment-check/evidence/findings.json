@@ -166,11 +166,11 @@
     "fix_class": "judgment",
     "file": null,
     "line": null,
-    "issue": "Probe P04 \"rotate the session lifecycle clock when dsh starts an agent or finishes compaction\" expected system-skill-advisor; top-1 was cli-external-orchestration/cli-deepseek-harness.",
+    "issue": "Probe P04 \"rotate the session lifecycle clock when dsh starts an agent or finishes compaction\" expected system-skill-advisor; top-1 was system-cli-orchestration/cli-deepseek-harness.",
     "evidence": {
       "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"rotate the session lifecycle clock when dsh starts an agent or finishes compaction\"}' --format json",
       "exit": 0,
-      "out": "top-1 was cli-external-orchestration/cli-deepseek-harness"
+      "out": "top-1 was system-cli-orchestration/cli-deepseek-harness"
     },
     "fix": null,
     "inferred": false,
@@ -539,11 +539,11 @@
     "fix_class": "judgment",
     "file": ".skilled/skills/system-skill-advisor/graph-metadata.json",
     "line": "66",
-    "issue": "The change adds five feature names — pasted reply, route receipt, outage line, lifecycle clock, confidence floor — but none appears in the skill's stage-one routing metadata: `graph-metadata.json` `intent_signals` (line 66), `SKILL.md` `intent_signals` (lines 21-26) and `ROUTER.md` contain none of them. Probes P02-P06 miss: `route receipt` routes to sk-code, `outage line` to sk-prompt, `lifecycle clock` + `dsh` to cli-external-orchestration/cli-deepseek-harness, `python scorer` + `pasted reply` to sk-code/sk-code-skilled, and `confidence floor` routes nowhere. P01 passes on the generic 'advisor hook' wording. An operator asking for the new work by its own name is steered to another skill.",
+    "issue": "The change adds five feature names — pasted reply, route receipt, outage line, lifecycle clock, confidence floor — but none appears in the skill's stage-one routing metadata: `graph-metadata.json` `intent_signals` (line 66), `SKILL.md` `intent_signals` (lines 21-26) and `ROUTER.md` contain none of them. Probes P02-P06 miss: `route receipt` routes to sk-code, `outage line` to sk-prompt, `lifecycle clock` + `dsh` to system-cli-orchestration/cli-deepseek-harness, `python scorer` + `pasted reply` to sk-code/sk-code-skilled, and `confidence floor` routes nowhere. P01 passes on the generic 'advisor hook' wording. An operator asking for the new work by its own name is steered to another skill.",
     "evidence": {
       "cmd": "node .skilled/commands/assets/local-skilled-alignment/run-probes.cjs --probes /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/local-skilled-alignment-scratch/20261119T054734Z/D/probes.json --out /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/local-skilled-alignment-scratch/20261119T054734Z/D/probes-out.json --timeout-ms 120000",
       "exit": 1,
-      "out": "pass P01 want=system-skill-advisor got=system-skill-advisor\nfail P02 want=system-skill-advisor got=sk-code\nfail P03 want=system-skill-advisor got=sk-prompt\nfail P04 want=system-skill-advisor got=cli-external-orchestration/cli-deepseek-harness\nfail P05 want=system-skill-advisor got=sk-code/sk-code-skilled\nfail P06 want=system-skill-advisor got=-\npass P07 want=sk-code got=sk-code/sk-code-review\npass P08 want=system-spec-kit got=system-spec-kit\npass P09 want=sk-doc got=sk-doc/sk-create-changelog\npass P10 want=sk-git got=sk-git\nfail P11 want=sk-design got=sk-code/sk-code-frontend\nSTATUS=FINDINGS run-probes: pass=5 fail=6 cannot_run=0"
+      "out": "pass P01 want=system-skill-advisor got=system-skill-advisor\nfail P02 want=system-skill-advisor got=sk-code\nfail P03 want=system-skill-advisor got=sk-prompt\nfail P04 want=system-skill-advisor got=system-cli-orchestration/cli-deepseek-harness\nfail P05 want=system-skill-advisor got=sk-code/sk-code-skilled\nfail P06 want=system-skill-advisor got=-\npass P07 want=sk-code got=sk-code/sk-code-review\npass P08 want=system-spec-kit got=system-spec-kit\npass P09 want=sk-doc got=sk-doc/sk-create-changelog\npass P10 want=sk-git got=sk-git\nfail P11 want=sk-design got=sk-code/sk-code-frontend\nSTATUS=FINDINGS run-probes: pass=5 fail=6 cannot_run=0"
     },
     "fix": null,
     "inferred": false,

@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/031-cli-pi-creation/011-docs-agents-governance-and-closeout",
+  "spec_folder": "system-cli-orchestration/z_archive/031-cli-pi-creation/011-docs-agents-governance-and-closeout",
+  "parent_id": "system-cli-orchestration/z_archive/031-cli-pi-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli-pi closeout",
+      "cli-pi governance docs",
+      "cli-pi agent roster",
+      "pi docs and closeout",
+      "cli-pi closeout plan",
+      "pi governance plan",
+      "cli-pi closeout tasks",
+      "pi governance tasks",
+      "cli-pi closeout summary",
+      "pi governance docs summary"
+    ],
+    "key_topics": [
+      "cli-pi",
+      "closeout",
+      "governance",
+      "docs",
+      "agent",
+      "roster",
+      "plan",
+      "tasks",
+      "summary",
+      "6th",
+      "cli",
+      "mode"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".opencode/skills/system-cli-orchestration/README.md",
+      "README.md",
+      ".opencode/skills/system-cli-orchestration/leaf-manifest.json",
+      ".opencode/commands/doctor/scripts/parent-skill-check.cjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "leaf-manifest.json",
+        "kind": "config",
+        "path": ".opencode/skills/system-cli-orchestration/leaf-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "parent-skill-check.cjs",
+        "kind": "file",
+        "path": ".opencode/commands/doctor/scripts/parent-skill-check.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Grep",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Docs",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow No",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "evidence",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "LUNA",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Adding pi as a 6th CLI mode is not complete until it appears wherever its 5 siblings (`cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`) already appear across agent rosters, governance docs, and hub-level catalogs",
+    "created_at": "2026-07-27T06:48:18.460Z",
+    "last_save_at": "2026-12-11T15:09:13.533Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:cea115e04b2903de8fe5f8cd9cc7541c55da06ef580ac3ea7cda3fc2d6bcd558",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "fae974ee6309acb88e3ef66d2680253275b8f69390fa997a92f10eeb0fccb63e",
+      "plan.md": "939405e9aef8f72fe72a4afcd7933521394cc4e0a45bd685bc35c41f88a7f811",
+      "tasks.md": "78d9e56400c0053312689ea7f10ba8d03f5b6f6cc42d5e17ad8209c4fe2a7187",
+      "implementation-summary.md": "c9a1d4bc8715b5712574ddcad0a8327f131277168c43963669b6396cf45a1544"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

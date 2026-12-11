@@ -49,7 +49,7 @@ Each appendix item uses the same id as its operator decision. The options are in
 
 Question:
 ```text
-Eight of the eleven routing probes still miss. Prompts like "Make the Claude Code Stop hook return a block…" go to the cli-claude-code executor instead of sk-code, because the cli-external-orchestration hub's runtime-name keywords outscore sk-code. Fixing that changes routing for every prompt that names a runtime. How should I handle it?
+Eight of the eleven routing probes still miss. Prompts like "Make the Claude Code Stop hook return a block…" go to the cli-claude-code executor instead of sk-code, because the system-cli-orchestration hub's runtime-name keywords outscore sk-code. Fixing that changes routing for every prompt that names a runtime. How should I handle it?
 ```
 
 Options:

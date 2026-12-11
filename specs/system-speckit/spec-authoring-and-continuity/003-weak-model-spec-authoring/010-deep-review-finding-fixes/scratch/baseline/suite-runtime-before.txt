@@ -756,7 +756,6 @@ stdout | ../system-deep-loop/runtime/tests/integration/deep-research-postflip-fa
      ✓ serves empty results from missing database directories without creating them  624ms
      ✓ leaves populated database directories byte-identical across read-only runs  1039ms
  ✓ ../system-deep-loop/runtime/tests/unit/score-fanout-pairs.vitest.ts (42 tests) 1465ms
-     ✓ writes one Jev report and one call record per arm request  565ms
  ✓ ../system-deep-loop/runtime/tests/unit/next-focus.vitest.ts (18 tests) 1750ms
      ✓ accepts semantic retries and fails closed on conflicting identity reuse  401ms
      ✓ accepts a recomputed retry when invalid candidates arrive in a different order  358ms

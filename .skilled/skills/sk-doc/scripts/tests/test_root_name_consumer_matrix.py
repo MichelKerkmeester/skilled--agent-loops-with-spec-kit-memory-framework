@@ -40,7 +40,7 @@ SKILL_FAMILIES = (
     'system-deep-loop',
     'system-skilled-advisor',
     'system-spec-kit',
-    'cli-external-orchestration',
+    'system-cli-orchestration',
 )
 
 

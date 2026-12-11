@@ -1,9 +1,8 @@
 ---
 title: "Implementation Summary: v4 changelog late-cycle entries"
-description: "What the After This Draft section gained for the jev and orca late-cycle moves, and the evidence each sentence rests on."
+description: "What the After This Draft section gained for the orca late-cycle move, and the evidence each sentence rests on."
 trigger_phrases:
   - "v4 changelog late cycle summary"
-  - "cli-jev changelog evidence"
 importance_tier: "normal"
 contextType: "implementation"
 _memory:
@@ -37,8 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Status** | Complete |
-| **Shipped As** | Commit `799bb5e679`, "docs(release-notes): record the cli-jev and cli-orca work after the draft", pushed to `skilled/v4.0.0.0` and `main` |
-| **Input** | The two skills' changelogs, both recorded benchmark reports, the live mode registry, `git log` |
+| **Shipped As** | Commit `799bb5e679`, pushed to `skilled/v4.0.0.0` and `main` |
+| **Input** | The `cli-orca` skill's changelog, the recorded benchmark report, the live mode registry, `git log` |
 | **Output** | `../CHANGELOG-v4.0.0.0.md`, After This Draft section updated (+3/−2 lines) |
 <!-- /ANCHOR:status -->
 
@@ -49,7 +48,6 @@ _memory:
 
 - The section intro's post-draft commit count went from 231 to 266, the measured `git rev-list --count 1d43dbd38b..HEAD` at edit time.
 - The orca bullet now tells the whole arc instead of stopping at the addition: `a3272f5944` and five follow-ups added `mcp-orca-cli` (ten modes), then the 2026-09-20 close promoted it to the standalone `cli-orca` class-S skill (`4685bdea2a`, post-closure review `ec25183f806`), leaving `mcp-tooling` at nine modes and carrying the version-matched routing and the mutation and receipt discipline with it.
-- A new jev bullet records `cli-jev` becoming its own hub (`099990cf343`), leaving `cli-external-orchestration` at seven workflow modes; its read-only `cli-usage` transport asking the `jev` CLI for one typed verdict; compiled-routing cohort membership (proven live: the front door routes `cli-jev` at packetKind transport, generation 1); and both playbook re-runs from the new home (`b8c17906f78`): 22 of 22 transport scenarios, 3 of 3 hub-routing scenarios.
 <!-- /ANCHOR:changes -->
 
 ---
@@ -57,8 +55,7 @@ _memory:
 <!-- ANCHOR:verification -->
 ## 3. VERIFICATION
 
-- `git log --format="%h %ad %s" --date=short` resolved all four cited hashes: `a3272f5944` (2026-09-19, the mcp-tooling orca packet), `4685bdea2a` and `ec25183f806` (2026-09-20, the orca close and review reopen), `099990cf343` and `b8c17906f78` (2026-09-20, the jev hub sync and the migration closeout).
-- `rg "22 PASS|3 PASS"` on `.skilled/skills/cli-jev/cli-usage/benchmark/reports/2026-09-20-post-migration-reverification/skill-benchmark-report.md` and `.skilled/skills/cli-jev/benchmark/reports/2026-09-20-hub-routing-baseline/skill-benchmark-report.md` confirmed both verdicts as recorded.
+- `git log --format="%h %ad %s" --date=short` resolved all three cited hashes: `a3272f5944` (2026-09-19, the mcp-tooling orca packet), `4685bdea2a` and `ec25183f806` (2026-09-20, the orca close and review reopen).
 - A `python3` read of `.skilled/skills/mcp-tooling/mode-registry.json` printed 9 modes, grounding the corrected count.
 - `git rev-list --count 1d43dbd38b..HEAD` printed 266 at edit time.
 - An HVR sweep over the changed lines returned zero em dashes, zero prose semicolons and zero hard blocker words.

@@ -18,7 +18,7 @@ _memory:
     next_safe_action: "None; tasks complete"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration"
+      - ".opencode/skills/system-cli-orchestration"
       - ".opencode/skills/mcp-tooling"
     session_dedup:
       fingerprint: "sha256:8d4dedbfa8aa6d66a94b9264e4b2347e3ad7c35fd425b12560ceea2845bb463e"
@@ -56,7 +56,7 @@ _memory:
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [x] T-003 Remediate the six CLI orchestration roots by violation class. Evidence: final census `PASS package=cli-external-orchestration/cli-opencode scenarios=55 categories=13 violations=0` and the same shape for `cli-claude-code` 52 across 12, `cli-codex` 42 across 11, `cli-cursor` 40 across 13, `cli-pi` 37 across 11, `cli-devin` 35 across 11.
+- [x] T-003 Remediate the six CLI orchestration roots by violation class. Evidence: final census `PASS package=system-cli-orchestration/cli-opencode scenarios=55 categories=13 violations=0` and the same shape for `cli-claude-code` 52 across 12, `cli-codex` 42 across 11, `cli-cursor` 40 across 13, `cli-pi` 37 across 11, `cli-devin` 35 across 11.
 - [x] T-004 Remediate the eight MCP tooling roots by violation class. Evidence: final census `violations=0` for `mcp-click-up` 44 across 10, `mcp-notion` 33 across 8, `mcp-chrome-devtools` 30 across 7, `mcp-obsidian` 30 across 6, `mcp-aside-devtools` 29 across 8, `mcp-mobbin` 18 across 6, `mcp-figma` 17 across 6, `mcp-refero` 17 across 5.
 - [x] T-005 Classify the `mcp-notion` link violations as a grader defect and route the durable fix out of this phase. Evidence: the Code Mode call form `notion["notion_tool"]({...})` was read as a markdown link across 34 files; the repair shipped in `038-authoring-hardening` phase `002-validator-false-positives`, and no call syntax was rewritten to satisfy the scan.
 - [x] T-006 Revert the sample-code workaround two remediation agents had introduced. Evidence: the spaced form `hooks['x'] (...)` was inserted into sample JavaScript to stop the link scan firing, and was removed once the grader was fixed.

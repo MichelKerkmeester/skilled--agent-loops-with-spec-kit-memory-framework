@@ -193,7 +193,7 @@
     ],
     "causal_summary": "Each hub writes its mode vocabulary in several places that nothing generates from one another: `hub-router.json` classes, `mode-registry.json` aliases, `ROUTER.md` `INTENTSIGNALS` and packet `Keyword triggers:` lines",
     "created_at": "2026-10-28T06:38:45Z",
-    "last_save_at": "2026-11-10T05:26:29.252Z",
+    "last_save_at": "2026-12-11T15:08:58.394Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -203,13 +203,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:d3fcd49a2324d6976dc0269c5f1d9b6db77075982b85b7361177c27b24c9e122",
+    "source_fingerprint": "sha256:d6cd7074f6942ec832a9a7d96edc9df99a1113d5b3c089aacd065921ac30a1b5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "3cb305ec2db1433e54e6994faa6b107f966499d20cb2bde73e7b0725f0cf3db7",
+      "spec.md": "fba4d05762e7196dadc5b7e986e9026a5403cd52b004926545a9bb90d7c4f82b",
       "plan.md": "a05938e16f67f7538cf2e1b619636048e12bdfaaf1f5357f511fbb761572d49a",
       "tasks.md": "b926157cad8012521700dfac9d6749e2436a8846a7821721c7519543eb4d07fe",
-      "implementation-summary.md": "1e7e5d467f6a11643efa9159e7a5e921e69cebd07ea2be99e93f867718963b79"
+      "implementation-summary.md": "667c19402187f3d053ff425379f29df5a6619b239ec0d4c466a167f58266f8b5"
     },
     "last_active_at": null
   }

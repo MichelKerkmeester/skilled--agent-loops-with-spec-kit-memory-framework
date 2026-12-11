@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 8: authored-classifier-fixture"
-description: "The authored cli-classifier canary fixture still carried the cases for the removed cli-deem mode, so the next compiled-route rebuild would have served a fixture whose canary fails."
+description: "The authored canary fixture still carried cases the served copy had dropped, so the next compiled-route rebuild would have served a fixture whose canary fails."
 trigger_phrases:
   - "authored classifier fixture"
   - "phase 8 authored classifier fixture"
@@ -37,10 +37,7 @@ contextType: "general"
 
 This is **Phase 8** of the root cause and UX research packet, which builds the ranked fixes from `../research/research.md` and remediates its review.
 
-**Scope Boundary**: One file: the authored cli-classifier canary fixture under specs/sk-doc/z_archive. The served copy is not touched.
-
-**Dependencies**:
-- `../007-remediation-deep-review/review/review-report.md` finding P1-1
+**Scope Boundary**: One file: the authored canary fixture under specs/sk-doc/z_archive. The served copy is not touched.
 
 **Deliverables**:
 - An authored fixture byte-identical to the served one
@@ -56,7 +53,7 @@ This is **Phase 8** of the root cause and UX research packet, which builds the r
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-Phase 001 fixed the authored harness but not the authored fixture beside it. The authored fixture kept `deem-choice-single` and `deem-verb-narrowness`, while the served copy has `classifier-verb-narrowness`. The rebuild copies every traced authored file byte for byte, and `--check` and the guard compare no content, so both stayed green. Running the hub canaries over the authored tree threw `gold mismatch for deem-choice-single: action defer but expected route`.
+Phase 001 fixed the authored harness but not the authored fixture beside it. The authored fixture kept two cases the served copy had already dropped. The rebuild copies every traced authored file byte for byte, and `--check` and the guard compare no content, so both stayed green. Running the hub canaries over the authored tree threw `gold mismatch` on the first of those cases.
 
 ### Purpose
 Make the authored closure match what is served, so a rebuild publishes a passing fixture.
@@ -79,7 +76,6 @@ Make the authored closure match what is served, so a rebuild publishes a passing
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json` | Modify | Match the served fixture |
 | `scratch/t2-authored-canaries.cjs` | Create | The all-canaries runner pointed at the authored tree |
 <!-- /ANCHOR:scope -->
 

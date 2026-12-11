@@ -159,7 +159,7 @@ Constraints honored: enforcement stays in hooks/render.ts · KEEP memory-system-
 | regression-baseline-and-delta.md | CLAUDE:71, AGENTS:71, BARTER:89 | same |
 | finding-is-a-hypothesis.md | CLAUDE:72, AGENTS:72, BARTER:90 | same |
 | main-branch-direct-push.md | CLAUDE:90, AGENTS:90, BARTER:108 | same |
-| cli-dispatch-skill-preload.md | CLAUDE:116, AGENTS:116, BARTER:134 | same; also mirrored by cli-external-orchestration/SKILL.md (already exists) |
+| cli-dispatch-skill-preload.md | CLAUDE:116, AGENTS:116, BARTER:134 | same; also mirrored by system-cli-orchestration/SKILL.md (already exists) |
 | gate-tool-routing.md | CLAUDE:363, AGENTS:363, BARTER:357 (short path) | same; decision tree is inline at CLAUDE:363 |
 
 **Recommendation: Option 1** — keep the folder as the unindexed reference-docs home for the KEEP-AS-DOC files (H3 + H4), strip `importanceTier: constitutional` frontmatter, stop indexing it (C1). Zero link churn, no new surface, owner constraint "keep a few as unindexed reference docs" satisfied. Delete only the 8 fully-inlined files (H1 + H2).

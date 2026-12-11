@@ -487,7 +487,7 @@ Written for the executing swarm. Follow each rule as written. Where a rule and y
 
 ### Pre-Task Checklist
 - [ ] Read this phase's `spec.md`, this plan and `tasks.md` before the first dispatch
-- [ ] Read `.skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md` NEVER rules 1 and 5 before the first dispatch, because they forbid a nested CLI dispatch from inside OpenCode and name the Task tool as the replacement
+- [ ] Read `.skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md` NEVER rules 1 and 5 before the first dispatch, because they forbid a nested CLI dispatch from inside OpenCode and name the Task tool as the replacement
 - [ ] Read `.skilled/skills/sk-git/SKILL.md` and its `references/worktree-workflows.md` before creating the worktree
 - [ ] Confirm the conductor's working directory is `RUNROOT`, never the disposable worktree for durable writes
 - [ ] Confirm `rg -c 'deepseek-v4.1-flash-1017' opencode.json` prints a number above 0

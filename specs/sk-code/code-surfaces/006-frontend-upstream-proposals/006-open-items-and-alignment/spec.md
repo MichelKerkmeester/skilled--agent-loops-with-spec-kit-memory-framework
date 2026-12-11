@@ -67,8 +67,8 @@ Every open item is closed, and every skill this packet touched reads the same in
 $ node --test .skilled/bin/tests/compiled-route-admission.test.cjs
 ✖ the live corpus holds the pinned number of gold scenarios
   84 !== 96
-(per hub now: sk-code=8 system-deep-loop=16 mcp-tooling=16 cli-external-orchestration=10
- cli-classifier=4 sk-doc=26 sk-design=4; at the 96 pin, 0bf2d2c3d46: sk-code=15 system-deep-loop=21)
+(per hub now: sk-code=8 system-deep-loop=16 mcp-tooling=16 system-cli-orchestration=10
+ sk-doc=26 sk-design=4; at the 96 pin, 0bf2d2c3d46: sk-code=15 system-deep-loop=21)
 
 $ node -e '<scoreIntents on a snapshot with two same-mode intents that tie>'
 THROWS: compareText is not defined

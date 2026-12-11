@@ -36,7 +36,7 @@ Three live read-only Codex runs decide whether the fan-out runner changes at all
 
 ### Definition of Ready
 - [x] `codex login status` reports a ChatGPT login
-- [x] `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` has been read before the first dispatch
+- [x] `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` has been read before the first dispatch
 - [x] `scratch/baseline.txt` holds the Measured Behavior output and the vitest counts
 
 ### Definition of Done

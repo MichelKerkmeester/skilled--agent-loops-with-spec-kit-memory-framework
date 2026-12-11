@@ -90,6 +90,6 @@ Two further contradictions, `depth-framework.md:110,130` against the agent's no-
 
 ## 5. Outside the three surfaces
 
-- `run-all-drift-guards.sh` exits 1 at this base. All nine errors are in tracked files this packet does not touch: six probe scripts under `cli-jev/.../benchmark/reports/*/raw/` without `set -uo pipefail`, and three `ROUTER-DEAD-PATH` hits in skill copies inside old spec-folder containment directories.
-- `cli-external-orchestration/shared/references/child-dispatch-preamble.md:61` defines completion as files existing on disk, which a read-only dispatch cannot meet.
+- `run-all-drift-guards.sh` exits 1 at this base. The errors are in tracked files this packet does not touch: three `ROUTER-DEAD-PATH` hits in skill copies inside old spec-folder containment directories.
+- `system-cli-orchestration/shared/references/child-dispatch-preamble.md:61` defines completion as files existing on disk, which a read-only dispatch cannot meet.
 - The cli-devin docs disagree on the default permission mode and default model, note Gemini as retired while the allowlist keeps `gemini-3-8-flash-high`, and list Grok without an allowlist entry.

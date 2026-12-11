@@ -27,7 +27,7 @@ contextType: "general"
 | **Parent Spec** | ../spec.md |
 | **Phase** | 5 of 12 |
 | **Predecessor** | 004-system-spec-kit-changelogs |
-| **Successor** | 006-cli-external-orchestration-changelogs |
+| **Successor** | 006-system-cli-orchestration-changelogs |
 | **Handoff Criteria** | Each of the 204 files is kept with every gate passed, or restored with its last finding recorded |
 <!-- /ANCHOR:metadata -->
 

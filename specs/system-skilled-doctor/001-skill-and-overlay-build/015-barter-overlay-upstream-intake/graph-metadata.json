@@ -54,10 +54,10 @@
       ".skilled/skills/mcp-tooling/graph-metadata.json",
       ".skilled/bin/lib/compiled-routing/013-live-activation/activation/mcp-tooling/manifest.json",
       "scratch/repin-check.sh",
-      ".skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts",
       ".skilled/bin/compiled-route.cjs",
       ".skilled/bin/compiled-route-admission.cjs",
-      ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      ".skilled/skills/sk-doc/shared/scripts/validate_document.py"
     ],
     "entities": [
       {
@@ -157,12 +157,6 @@
         "source": "derived"
       },
       {
-        "name": "explicit.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts",
-        "source": "derived"
-      },
-      {
         "name": "compiled-route.cjs",
         "kind": "file",
         "path": ".skilled/bin/compiled-route.cjs",
@@ -178,6 +172,12 @@
         "name": "overlay-engine.cjs",
         "kind": "file",
         "path": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "validate_document.py",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/shared/scripts/validate_document.py",
         "source": "derived"
       },
       {
@@ -207,7 +207,7 @@
     ],
     "causal_summary": "The vendoring project keeps overlays for Skilled files that are wrong upstream: a stale hub list, two template sentences, an example script that misses the env names `.env.example` declares, and a bare `health` keyword that routes backend health checks to Obsidian",
     "created_at": "2026-11-17T08:23:07Z",
-    "last_save_at": "2026-11-19T17:37:38.682Z",
+    "last_save_at": "2026-12-11T15:09:20.435Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,14 +218,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4351fc49eb37e658647ba2649c62e0af2e2415650eacdd191035dda5fc53747c",
+    "source_fingerprint": "sha256:70f3889974acaafcd96e6534b42b0c38b5731efbfbd08b97963c9684eff091e8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4b54dc6bd5f83166f5a80e1558f0d8d9dad9e05d61ca390287e9c4d8b31f75a1",
+      "spec.md": "884d112a07aedaaf9261d869ccc666b17b5f131ca99d82b3c4ef16e7421d0d42",
       "plan.md": "dfff9c90dcdb85ae56fb22470394a35f46d8f1ba9ac06f6d3bee9955666693d4",
       "tasks.md": "0ed0f76c9c9d9b817aa530e44bc19fbdf8278ab8dba398e4a4423b6afd9e8622",
-      "decision-record.md": "c21950cad884d1e946efd20496c752731a4d66b971a512e7171e99e8b6cae438",
-      "implementation-summary.md": "0051c078e1f16a486856d2fc587888e1000ccf165117ecf7e913d38d9b763f29"
+      "decision-record.md": "b02f1196051b6ed42d576236de8f577a311aa5d39850c2b00ead9c96fb3911e1",
+      "implementation-summary.md": "9ca1d3804395b14015a8a2b477672e24cc8aecc90d0f8ec05f1fcc4df65146ce"
     },
     "last_active_at": null
   }

@@ -2,10 +2,10 @@
 
 I'll start with STEP 0: the Advisor line visible in my prompt context is:
 
-`Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.`
+`Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.`
 
 Now reading the scenario file.Scenario read. Plan: skip step 1 (prebuilt), run three vitest groups (steps 2–4), run the cadence harness into the packet evidence dir (step 5), skip step 6 (orchestrator-owned). Let me verify the paths exist, then run the tests.Paths confirmed. Checking the plugin test file location, then running step 2.Both `dist/` trees exist — builds are in place. Running step 2 (advisor runtime vitest group).Step 2 passed: 4 files / 129 tests, exit 0. Running step 3 (spec-kit runtime group).Suite still running — waiting for it to finish.Step 3 passed: 3 files / 30 tests, exit 0. Running step 4 (Pi suite from `.skilled`).Step 4 passed: 2 files / 50 tests, exit 0. Now step 5 — checking the target evidence dir doesn't already exist, then running the cadence harness from the repo root.Harness ran clean. Reading `summary.json` for per-runtime `passed` values.All four runtimes `passed: true`. Verifying a runtime JSON records the envelope/cadence as expected, then checking for evidence hashing.RESULT: PASS | scenario=457 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `npm run build` ×2 (advisor + spec-kit runtimes) | — | skipped: prebuilt by orchestrator | build both runtime owners | n/a (deviation) |

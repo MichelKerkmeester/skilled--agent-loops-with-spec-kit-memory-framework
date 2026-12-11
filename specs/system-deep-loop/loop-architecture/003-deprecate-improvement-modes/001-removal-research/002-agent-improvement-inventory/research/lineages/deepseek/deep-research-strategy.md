@@ -271,7 +271,7 @@ Follow up on: **Convergence telemetry** — with iteration 10 recorded, the run 
 <!-- MACHINE-OWNED: END -->
 ## 12. KNOWN CONTEXT
 
-Resource map not present; skipping coverage gate. Known starting points are the paths named in the research topic: `.skilled/skills/system-deep-loop/` (registry, routers, manifests, deep-improvement packet, runtime), `.skilled/commands/deep/` (command and YAML assets), `.skilled/agents/` (agent definitions), `.skilled/skills/system-skill-advisor/` (projections and drift guards), `.skilled/skills/sk-doc/`, `.skilled/skills/cli-external-orchestration/`, and the seven runtime mirror directories at the repository root.
+Resource map not present; skipping coverage gate. Known starting points are the paths named in the research topic: `.skilled/skills/system-deep-loop/` (registry, routers, manifests, deep-improvement packet, runtime), `.skilled/commands/deep/` (command and YAML assets), `.skilled/agents/` (agent definitions), `.skilled/skills/system-skill-advisor/` (projections and drift guards), `.skilled/skills/sk-doc/`, `.skilled/skills/system-cli-orchestration/`, and the seven runtime mirror directories at the repository root.
 
 ### Bounded Context Snapshot
 

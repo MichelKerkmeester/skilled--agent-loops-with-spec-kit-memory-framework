@@ -101,7 +101,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Live-policy enforcement measured | Done | No `defaultResource` key in any of the five hubs' loaded policies; schema is `additionalProperties: false` |
-| Four hubs declare fallback-only | Done | `system-deep-loop`, `sk-code`, `sk-doc`, `cli-external-orchestration` `hub-router.json` |
+| Four hubs declare fallback-only | Done | `system-deep-loop`, `sk-code`, `sk-doc`, `system-cli-orchestration` `hub-router.json` |
 | Retired families pruned | Done | Six terms out of `SKILL.md:8`, two out of `graph-metadata.json` derived terms |
 | Manifests re-minted | Done | Guard exit 0, five hubs fresh |
 

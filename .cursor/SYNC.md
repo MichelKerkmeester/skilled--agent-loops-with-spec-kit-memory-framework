@@ -36,7 +36,7 @@ The authored files carry decisions that no generator derives. The routing rule n
 | `mcp.json` | authored copy | `.claude/mcp.json` | Yes. No check compares this copy with `.claude/mcp.json`. |
 | `cli.json` | authored | none | Yes. No check reads it. Cursor applies it as its deny list. |
 | `repo-rules` | relative symlink | `../.skilled/repo-rules` | No. The link holds no content. |
-| `manual-testing-playbook` | relative symlink | `../.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook` | No. The link holds no content. |
+| `manual-testing-playbook` | relative symlink | `../.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook` | No. The link holds no content. |
 | `README.md` | authored | none | No source to drift from. No check reads it. |
 | `SYNC.md` | authored | none | No source to drift from. No check reads it. |
 

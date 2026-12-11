@@ -50,7 +50,7 @@ A mode packet with no benchmark folder of its own can now save its playbook runs
 
 ### Phase 3: hub-reports-destination
 
-Before this phase the recorder wrote only into the playbook's own skill. Three packets have no benchmark folder: `sk-code-ci` and `sk-code-frontend`, which sit in the `sk-code` hub, and `cli-mistral-vibe`, which sits in `cli-external-orchestration`. Their playbooks named a reports folder that the recorder could not reach. Now the save command carries `--reports`, and the runner prints it too. The 25 cli-mistral-vibe verdicts that sat as blocks inside scenario files are now two report folders: 22 PASS dated 2026-11-14 and 3 PASS dated 2026-11-15. The root playbook names the command with the flag.
+Before this phase the recorder wrote only into the playbook's own skill. Three packets have no benchmark folder: `sk-code-ci` and `sk-code-frontend`, which sit in the `sk-code` hub, and `cli-mistral-vibe`, which sits in `system-cli-orchestration`. Their playbooks named a reports folder that the recorder could not reach. Now the save command carries `--reports`, and the runner prints it too. The 25 cli-mistral-vibe verdicts that sat as blocks inside scenario files are now two report folders: 22 PASS dated 2026-11-14 and 3 PASS dated 2026-11-15. The root playbook names the command with the flag.
 
 ### Files Changed
 
@@ -66,11 +66,11 @@ Before this phase the recorder wrote only into the playbook's own skill. Three p
 | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/changelog/v1.3.1.0.md` | Created | Review follow-up: the tighter `--reports` check |
 | `.skilled/skills/sk-code/sk-code-ci/manual-testing-playbook/manual-testing-playbook.md` | Modified | Result block names `--reports`; version 1.1.4.0 |
 | `.skilled/skills/sk-code/sk-code-frontend/manual-testing-playbook/manual-testing-playbook.md` | Modified | Result block names `--reports`; version 1.0.4.0 |
-| `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md` | Modified | Root block names `--reports`; version 1.0.12.0 |
+| `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md` | Modified | Root block names `--reports`; version 1.0.12.0 |
 | 25 cli-mistral-vibe scenario files under `manual-testing-playbook/` | Modified | Per-scenario `Recorded Result` block removed; `fanout/adapter-stress-cells.md` gains a `Skip blocker:` line |
-| `.skilled/skills/cli-external-orchestration/benchmark/reports/2026-11-14--manual-testing-playbook--recorded-results/` | Created | Recorder-written run folder, 22 PASS |
-| `.skilled/skills/cli-external-orchestration/benchmark/reports/2026-11-15--manual-testing-playbook--recorded-results/` | Created | Recorder-written run folder, 3 PASS |
-| `.skilled/skills/cli-external-orchestration/benchmark/reports/README.md` | Created | Reports index the recorder wrote for those two runs |
+| `.skilled/skills/system-cli-orchestration/benchmark/reports/2026-11-14--manual-testing-playbook--recorded-results/` | Created | Recorder-written run folder, 22 PASS |
+| `.skilled/skills/system-cli-orchestration/benchmark/reports/2026-11-15--manual-testing-playbook--recorded-results/` | Created | Recorder-written run folder, 3 PASS |
+| `.skilled/skills/system-cli-orchestration/benchmark/reports/README.md` | Created | Reports index the recorder wrote for those two runs |
 ### Review follow-up
 
 An independent review after commit `413d3268b8a` found that the first `--reports` check only asked whether the folder above `benchmark/reports` contained the playbook. Any folder above the playbook passed: a dry run accepted the repository root, the disk root and a folder inside the playbook. `resolveReports` now accepts only the playbook's own skill or its direct parent hub, a folder holding `mode-registry.json`, and the parent counts as a hub only when it holds `mode-registry.json`, so `.skilled/skills/` is never an owner. Paths are compared after resolving symlinks. Run against each earlier version of the check, the new test fails on its first new assertion: "a folder above the hub is refused", then "a parent folder without mode-registry.json is not a hub and is refused". The same review found that `sk-code-ci` and `sk-code-frontend` still carried the old paragraph saying a run is written by hand and leaves the index alone, which contradicted the recorder command above it. That paragraph is removed, and the two roots are now 1.1.5.0 and 1.0.5.0. SKILL.md is 1.3.1.0 with changelog `v1.3.1.0.md`.

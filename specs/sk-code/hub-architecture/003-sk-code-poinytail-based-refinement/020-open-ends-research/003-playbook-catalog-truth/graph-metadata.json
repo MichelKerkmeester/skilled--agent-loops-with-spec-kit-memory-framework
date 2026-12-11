@@ -47,7 +47,6 @@
       "implementation-summary.md",
       "research/research.md",
       "research/deep-research-state.jsonl",
-      ".skilled/repo-rules/prevent-overengineering.md",
       ".skilled/commands/design/diagram.md",
       "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/018-create-sh-unknown-options/spec.md",
       "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/016-residual-closeout/003-admission-gold/spec.md"
@@ -93,12 +92,6 @@
         "name": "deep-research-state.jsonl",
         "kind": "file",
         "path": "research/deep-research-state.jsonl",
-        "source": "derived"
-      },
-      {
-        "name": "prevent-overengineering.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/prevent-overengineering.md",
         "source": "derived"
       },
       {
@@ -196,11 +189,17 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Manual-testing playbooks and feature catalogs drift from reality silently",
     "created_at": "2026-10-11T15:54:54Z",
-    "last_save_at": "2026-11-10T05:20:34.696Z",
+    "last_save_at": "2026-12-11T15:11:18.263Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,14 +210,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:b15d969f35c328e7debcc8111d76db4d31a19553a52ab6279339115ec7188bed",
+    "source_fingerprint": "sha256:e594aa45dd2b4e509ad7e38a402ac441561a23753a8d79266add2d04507abb96",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "789bb34181c1e03d8864690f49b395d827f32dc397f7e8c071cf4df1b8b94f0d",
       "plan.md": "8fbb4e3e3765c160dbac0590823a6a10b8e382b8a942ee592f97093fd5b3a6e7",
       "tasks.md": "ab2850416fdbfc950c2618ed2e5671a859ffb3a249cae1add1cdd366236ec926",
       "implementation-summary.md": "6f15a0f6490eba22ec0998b5c3d8a8d993cb7957c4d15bac428c242fc95a58ba",
-      "research/research.md": "819250c1465d058864b998afc132f54521d9fccc4b20a3e11bcbe67cf2a0d460"
+      "research/research.md": "0a25ada86585ae578cd073839686971aec1129bcbf46e1da9f54cb6bd5e629dd"
     },
     "last_active_at": null
   }

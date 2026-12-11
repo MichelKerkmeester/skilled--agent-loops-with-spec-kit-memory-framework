@@ -41,8 +41,7 @@
   subsection under §3 (RCAF/112, COSTAR/144, TIDD-EC/155, RACE/165, CIDI/205,
   CRISPE/249, CRAFT/294). `framework-registry.json` description corrected to
   "five of the seven" — matches `[rcaf, race, cidi, tidd-ec, costar]` exactly.
-  `cli-prompt-quality-card.md` persona table updated for the `cli-usage`→
-  `cli-jev`-under-`cli-classifier` rename — accurate per the hub layout.
+
   Version 3.0.2.0 consistent with new changelog entry.
 - `steer.md` — re-read; unchanged.
 

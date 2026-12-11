@@ -8,8 +8,7 @@ Captured 2026-10-28 at this phase's commit `782195b82b` in worktree `257-single-
 
 | Gate | Before (exit) | After (exit) |
 |------|------|------|
-| psc-cli-classifier | 0 | 0 |
-| psc-cli-external-orchestration | 0 | 0 |
+| psc-system-cli-orchestration | 0 | 0 |
 | psc-mcp-tooling | 0 | 0 |
 | psc-sk-code | 0 | 0 |
 | psc-sk-design | 0 | 0 |
@@ -18,8 +17,7 @@ Captured 2026-10-28 at this phase's commit `782195b82b` in worktree `257-single-
 | route-guard | 0 | 0 |
 | route-sync-check | 0 | 0 |
 | verify-router-sync | 0 | 0 |
-| pkg-cli-classifier | 0 | 0 |
-| pkg-cli-external-orchestration | 0 | 0 |
+| pkg-system-cli-orchestration | 0 | 0 |
 | pkg-cli-orca | 0 | 0 |
 | pkg-mcp-code-mode | 0 | 0 |
 | pkg-mcp-tooling | 0 | 0 |

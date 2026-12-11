@@ -937,7 +937,6 @@ stdout | ../system-deep-loop/runtime/tests/integration/deep-research-postflip-fa
  ✓ ../system-deep-loop/runtime/tests/integration/divergent-pivot.vitest.ts (14 tests) 1388ms
      ✓ produces an identical completed result via prepare / recordPivotSeatResult / finalize as via runDivergentPivot  313ms
  ✓ ../system-deep-loop/runtime/tests/unit/score-fanout-pairs.vitest.ts (42 tests) 1462ms
-     ✓ writes one Jev report and one call record per arm request  558ms
 FATAL WARN: lineage (cli-opencode) runs with --dangerously-skip-permissions. The lineageDir write boundary is prompt-only, not sandbox-enforced.
 FATAL WARN: lineage (cli-opencode) runs with --auto. The lineageDir write boundary is prompt-only, not sandbox-enforced.
 FATAL WARN: lineage (cli-opencode) runs with --auto. The lineageDir write boundary is prompt-only, not sandbox-enforced.

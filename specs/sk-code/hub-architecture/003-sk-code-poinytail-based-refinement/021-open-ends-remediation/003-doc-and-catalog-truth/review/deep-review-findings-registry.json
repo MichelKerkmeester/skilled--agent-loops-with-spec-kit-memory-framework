@@ -687,24 +687,6 @@
     },
     {
       "iteration": 1,
-      "id": "SL-007",
-      "dimension": "correctness",
-      "targetRefs": [
-        ".skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs",
-        ".skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs"
-      ],
-      "bugClass": "logic_error",
-      "disposition": "ruled_out",
-      "rationale": "candidate order preserves prior resolutions and the advisory semantics match their tests",
-      "evidenceRefs": [
-        ".skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs:360",
-        ".skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:118",
-        "command:cite-drift-tests"
-      ],
-      "reason": "direct read plus 67 green tests"
-    },
-    {
-      "iteration": 1,
       "id": "SL-008",
       "dimension": "correctness",
       "targetRefs": [
@@ -829,23 +811,6 @@
         ".skilled/skills/sk-doc/sk-create-feature-catalog/scripts/validate_catalog_package.py:586"
       ],
       "reason": "containment check precedes any git call and no shell is used"
-    },
-    {
-      "iteration": 2,
-      "id": "SL-206",
-      "dimension": "security",
-      "targetRefs": [
-        ".skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs",
-        ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs"
-      ],
-      "bugClass": "untrusted_input_regex",
-      "disposition": "ruled_out",
-      "rationale": "Token comparison is exact, not pattern-based.",
-      "evidenceRefs": [
-        ".skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:118",
-        ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:375"
-      ],
-      "reason": "no dynamic RegExp construction; patterns are fixed and linear"
     },
     {
       "iteration": 2,
@@ -1160,24 +1125,6 @@
     },
     {
       "iteration": 1,
-      "id": "SL-007",
-      "dimension": "correctness",
-      "targetRefs": [
-        ".skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs",
-        ".skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs"
-      ],
-      "bugClass": "logic_error",
-      "disposition": "ruled_out",
-      "rationale": "candidate order preserves prior resolutions and the advisory semantics match their tests",
-      "evidenceRefs": [
-        ".skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs:360",
-        ".skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:118",
-        "command:cite-drift-tests"
-      ],
-      "proof": "direct read plus 67 green tests"
-    },
-    {
-      "iteration": 1,
       "id": "SL-008",
       "dimension": "correctness",
       "targetRefs": [
@@ -1302,23 +1249,6 @@
         ".skilled/skills/sk-doc/sk-create-feature-catalog/scripts/validate_catalog_package.py:586"
       ],
       "proof": "containment check precedes any git call and no shell is used"
-    },
-    {
-      "iteration": 2,
-      "id": "SL-206",
-      "dimension": "security",
-      "targetRefs": [
-        ".skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs",
-        ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs"
-      ],
-      "bugClass": "untrusted_input_regex",
-      "disposition": "ruled_out",
-      "rationale": "Token comparison is exact, not pattern-based.",
-      "evidenceRefs": [
-        ".skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:118",
-        ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:375"
-      ],
-      "proof": "no dynamic RegExp construction; patterns are fixed and linear"
     },
     {
       "iteration": 2,

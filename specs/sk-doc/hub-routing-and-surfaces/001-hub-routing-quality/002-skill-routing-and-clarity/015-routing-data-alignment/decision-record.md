@@ -51,13 +51,12 @@ _memory:
 
 The follow-up list held items a reviewer marked real, items it marked refute and items it marked plausible. Each was probed live before any change, because a routing fix built on an unconfirmed cause moves routing for nothing.
 
-Five items turned out to be correct behavior:
+Four items turned out to be correct behavior:
 
-- **cli-classifier D-05.** "Show me the cli-jev machine router" ranks cli-classifier first (0.639496 against 0.21905) and only misses the surfacing bar. Adding "router" would pull sk-doc and sk-code prompts.
 - **mcp-tooling D-09.** The advisor gives "Use the MCP tool bridge for this." to mcp-code-mode (0.779014), the skill that owns the generic bridge. That stage-one choice is defensible, so only the MT-004 text changes.
 - **The sk-git router-reach allowlist entry.** The reach check never probes a standalone root, and the entry would record sk-code as the winner of a GitLens phrase. The phrase now reaches sk-git instead.
 - **The YAML half of sk-prompt D-03.** sk-doc wins "Turn this instruction into YAML frontmatter config for a prompt file." at 0.713394, and frontmatter is sk-doc's work.
-- **cli-classifier P14 and sk-doc P18.** Both prompts go to `memory:save` (0.653333 and 0.7). The system-skill-advisor changelog v0.11.1.0 keeps `memory:save` as the scorer key after the rename to `/speckit:save`, so a top-1 of `memory:save` is the expected answer.
+- **sk-doc P18.** The prompt goes to `memory:save` (0.7). The system-skill-advisor changelog v0.11.1.0 keeps `memory:save` as the scorer key after the rename to `/speckit:save`, so a top-1 of `memory:save` is the expected answer.
 
 Three items have a real user impact but a cause outside routing data. Each prompt opens with a read-only verb ("Show me", "Explain"), and `isReadOnlyExplainer` in `runtime/lib/scorer/text.ts` matches it. `fusion.ts` then floors the confidence at 0.25 (`readOnlyExplainerFloor`, `scoring-constants.ts`). The items are mcp-tooling N-03, mcp-code-mode D-06 and system-skill-advisor probe P05, which ranks system-skill-advisor first at 0.553091 and still abstains. Probe P04 opens with "Show me" too, and it also has no signal, because the one that reached it pulled a changelog prompt toward the advisor (ADR-003).
 

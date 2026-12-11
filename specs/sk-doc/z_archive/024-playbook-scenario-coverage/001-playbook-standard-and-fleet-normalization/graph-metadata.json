@@ -200,7 +200,7 @@
     ],
     "causal_summary": "Two contracts share one directory name, and only one of them is checked",
     "created_at": "2026-07-30T19:29:15.567Z",
-    "last_save_at": "2026-10-08T19:30:11.388Z",
+    "last_save_at": "2026-12-11T15:09:01.870Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,10 +210,10 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c789c2a12cb9347756b12f7f4b5ed4752618fd3bac69c8ec1641a53ec48746cb",
+    "source_fingerprint": "sha256:60d0e26a88487779062fa5a870d5b429dbf68055bba7e0801f5585540ec6221f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2849096c70abf304f0558464419267916df583f240a92d66d5b4de3b055ade4c",
+      "spec.md": "b098cdad452443a17a1a5e706fb11214bbe7ece00dfba9677b854f12a875025d",
       "plan.md": "26c57fe5b5af5c069708d45bcd8021896c927a30176a630c1522d5528130b70e",
       "tasks.md": "9d77d50beb237caa6bb36c847778c92aa2f94300f7ff0fbe97d04877afaa9ac2",
       "decision-record.md": "631ff176d14c8a111d54ca86aa704648c19102609c93179998d17b40ed3c64fa",

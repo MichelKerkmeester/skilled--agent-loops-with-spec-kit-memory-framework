@@ -81,7 +81,7 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 - AC-008 — Met. `node .skilled/skills/sk-code/sk-code-skilled/assets/scripts/verify-doc-claims.cjs | tail -1` printed doc-claims: 4/4 checks passed.
 - AC-009 — Met. T096 printed PASS, T097 printed ℹ pass 9 and ℹ fail 0, T098 printed ℹ pass 14 and ℹ fail 0, and T099 printed PASS.
 - AC-010 — Met. T101 printed ℹ pass 109 and ℹ fail 0, T102 printed PASS, README parity printed PARITY PASS: verdict diff is empty, and manifest validation printed manifest=reproducible.
-- AC-011 — Met. T104 phase-scoped D6 comparisons returned 20, 0 and 0 after excluding the unrelated cli-external-orchestration manifest.
+- AC-011 — Met. T104 phase-scoped D6 comparisons returned 20, 0 and 0 after excluding the unrelated system-cli-orchestration manifest.
 - AC-012 — Met. `diff <live fixture> <authored twin> && echo IDENTICAL` printed IDENTICAL. `test -L .opencode/skills && echo LINK-OK` printed LINK-OK, and the link checker reported 0 broken links.
 - AC-013 - Met. Re-observed 2026-10-25: top `skillId` `sk-code`, `compiledRoute` target `sk-code-skilled`.
 - AC-014 - Met. `e3beac65f4` and `1218b94938` are ancestors of `origin/main` (`git merge-base --is-ancestor`, exit 0), and recursive strict validation printed `RESULT: PASSED` on 2026-10-25.

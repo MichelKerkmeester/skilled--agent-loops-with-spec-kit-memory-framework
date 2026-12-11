@@ -23,7 +23,7 @@ runType: "divergent-run2"
 
 Run 1's core verdict **survives** an adversarial GLM lens — but with one overturned flip, one epistemic downgrade, and a constructive replacement of its encoding.
 
-1. **One per-hub disagreement (the load-bearing delta):** `cli-external-orchestration` should be **detection-defaulted**, not pure-defer null. Its best default ("the executor of the runtime you're inside") is environmentally determined and self-correcting; nulling throws away cli's one genuine signal. Run 1 correctly killed the *static* bias but left cli's best behavior unencoded.
+1. **One per-hub disagreement (the load-bearing delta):** `system-cli-orchestration` should be **detection-defaulted**, not pure-defer null. Its best default ("the executor of the runtime you're inside") is environmentally determined and self-correcting; nulling throws away cli's one genuine signal. Run 1 correctly killed the *static* bias but left cli's best behavior unencoded.
 2. **One epistemic downgrade:** the three pure-defer nulls (system-deep-loop, mcp-tooling, sk-design) stand as *directional-pending-measurement*, not *proven* — Run 1's deliberate no-corpus method leaves them unfalsifiable in the over-deferring direction. They are truth-reconciliation, not validated behavior improvement (the benchmark is blind to keep-vs-null, Run 1's own finding).
 3. **One constructive replacement of the encoding:** Run 1's uniform "third archetype" becomes a falsifiable **four-shape decision rule**, where each shape is nominated by a *testable condition* (is there an environmental signal for this axis?), not by imitation.
 
@@ -34,7 +34,7 @@ Run 1's core verdict **survives** an adversarial GLM lens — but with one overt
 | Hub | Run 1 verdict | glm-max delta | Confidence | The testable reason |
 |---|---|---|---|---|
 | `sk-prompt` | KEEP | **agree** | 0.85 | Condition (b): genuine catch-all anchor with fresh route-gold receipts. |
-| `cli-external-orchestration` | FLIP → null | **DISAGREE → detection-defaulted** | 0.55 | Condition (a): in-runtime default is env-determined + self-correcting. Flip the *static* default, but encode a runtime-detection block, not null. |
+| `system-cli-orchestration` | FLIP → null | **DISAGREE → detection-defaulted** | 0.55 | Condition (a): in-runtime default is env-determined + self-correcting. Flip the *static* default, but encode a runtime-detection block, not null. |
 | `system-deep-loop` | FLIP → null | **agree (downgraded)** | 0.85 | No env signal, metadata already dead. *Directional-pending-measurement.* |
 | `mcp-tooling` | FLIP → null | **agree (downgraded)** | 0.85 | No env signal, already defer-with-suggestion. *Directional-pending-measurement.* |
 | `sk-design` | FLIP → null (+ move hub-identity) | **agree (downgraded)** | 0.85 | No env signal for 5 judgment modes; carries live over-emission bug. *Directional-pending-measurement.* Most likely hub to gain a detection signal later (URL → md-generator). |
@@ -48,7 +48,7 @@ The encoding deliverable. Each shape is nominated by a **falsifiable condition**
 | Shape | Default resolution | Falsifiable nomination condition | Example |
 |---|---|---|---|
 | **keyword-with-default** | static named child (catch-all anchor) | one mode is the genuine dominant case AND serves as the legal home for hub-generic vocabulary (canon's hub-identity-on-default rule) | sk-prompt → prompt-improve |
-| **detection-defaulted** | `null` static + env-detected default | an environmental signal exists that resolves the *default* (not a specific mode) | cli-external-orchestration (runtime) |
+| **detection-defaulted** | `null` static + env-detected default | an environmental signal exists that resolves the *default* (not a specific mode) | system-cli-orchestration (runtime) |
 | **detection-routed (axis)** | `null` + env-detected mode | an environmental signal exists that resolves a specific mode/axis | sk-code surface axis (CWD/markers) |
 | **pure-defer** | `null` + disambiguation-card fallback | NO environmental signal AND no genuine catch-all | deep-loop, mcp-tooling, sk-design |
 
@@ -88,7 +88,7 @@ The strongest *falsifiable* steelman: a default is justified when self-correctin
 | Null pushes disambiguation cost to Layer-0 (thread 2 framing) | Hub defer terminates at the user via `UNKNOWN_FALLBACK_CHECKLIST`, not the advisor; re-escalation only if a bespoke deep-routing layer is also built (none exists for the four flips). | `skill_advisor.py:2810-2866`; `iteration-001.md` | 1 |
 | All hubs converge on detection-routed (sk-code pattern) | Detection requires an environmental signal; cli's is runtime-only, the other three flips have only intentional discriminators with no machine-detectable handle. | `sk-design/mode-registry.json:55-118`; `iteration-002.md` | 2 |
 | Loading `smart_routing.md` on null fallback recreates catch-all bias | Its `DEFAULT_RESOURCE = []`; it emits typed leaves only on a positive intent score and loads nothing on zero-signal. | `sk-design/shared/references/smart_routing.md:72-75`; `iteration-003.md` | 3 |
-| All four flips encode identically (Run 1's uniform treatment) | cli has an environmental signal (active runtime) the others lack; it is detection-defaulted, the other three are pure-defer — distinct encodings. | `cli-external-orchestration/hub-router.json:4-14`; `iteration-004.md` | 4 |
+| All four flips encode identically (Run 1's uniform treatment) | cli has an environmental signal (active runtime) the others lack; it is detection-defaulted, the other three are pure-defer — distinct encodings. | `system-cli-orchestration/hub-router.json:4-14`; `iteration-004.md` | 4 |
 | Categorical steelman: "keep all five defaults" | Three of five (deep-loop, mcp-tooling, sk-design) satisfy neither condition (no env signal AND not catch-all anchor); unsupported by evidence. | `iteration-005.md` | 5 |
 | "The three flips are proven correct" | Run 1's own no-corpus method makes them unfalsifiable in the over-deferring direction; the benchmark is blind to keep-vs-null. They are directional-pending-measurement, not validated. | Run 1 `research.md` ("routes around needing a corpus"); `iteration-005.md` | 5 |
 
@@ -98,7 +98,7 @@ The strongest *falsifiable* steelman: a default is justified when self-correctin
 
 ### A. Per-hub router changes (the 1+3 split)
 1. **sk-prompt** — KEEP (agrees with Run 1).
-2. **cli-external-orchestration** — **DETECTION-DEFAULTED, not null.** Flip the *static* `defaultMode: null` AND add a runtime-detection block (`defaultResolution: "runtime-detected"`) that resolves the default from the active runtime. Neutralize the static `defaultResource: ["cli-opencode/SKILL.md"]` child-bias. This is the one real divergence from Run 1.
+2. **system-cli-orchestration** — **DETECTION-DEFAULTED, not null.** Flip the *static* `defaultMode: null` AND add a runtime-detection block (`defaultResolution: "runtime-detected"`) that resolves the default from the active runtime. Neutralize the static `defaultResource: ["cli-opencode/SKILL.md"]` child-bias. This is the one real divergence from Run 1.
 3. **system-deep-loop, mcp-tooling, sk-design** — **FLIP to null + disambiguation-card fallback** (agrees with Run 1's flip, refines the fallback per B below). Treat as *directional-pending-measurement*: ship behind the route-gold gate, watch for over-deferring friction.
 
 ### B. Fallback semantics (the menu-vs-scorer split — refines Run 1's "load both")
@@ -144,7 +144,7 @@ The strongest *falsifiable* steelman: a default is justified when self-correctin
 - `file:.opencode/skills/sk-design/mode-registry.json:39-164` — six modes; lexical-only discriminators.
 - `file:.opencode/skills/sk-design/shared/references/smart_routing.md:72-75` — `DEFAULT_RESOURCE = []`.
 - `file:.opencode/skills/sk-design/hub-router.json` — `hub-identity` class on modes (live over-emission bug).
-- `file:.opencode/skills/cli-external-orchestration/hub-router.json:4-14` — static default; no runtime field.
+- `file:.opencode/skills/system-cli-orchestration/hub-router.json:4-14` — static default; no runtime field.
 - `file:.opencode/skills/sk-doc/create-skill/assets/parent_skill/parent_skill_hub_router_template.json:2,5,37,60` — canon: bidirectional alignment, hub-identity-on-default-only.
 - `file:.opencode/skills/system-skill-advisor/SKILL.md:87` — single-mode standalone skill precedent.
 - `file:.opencode/specs/sk-doc/019-skill-routing-refactor/001-research/007-default-mode-policy-research/run1-archive/research.md` — Run 1 baseline.

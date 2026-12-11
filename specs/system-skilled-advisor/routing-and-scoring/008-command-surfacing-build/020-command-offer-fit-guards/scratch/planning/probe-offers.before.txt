@@ -1,7 +1,7 @@
 PROMPT: do not run /speckit:complete yet, just explain what it does
   row 0: command-speckit-complete 0.8225/0.16 command=/speckit:complete policy=start owner=system-spec-kit ambiguous=false
   row 1: system-spec-kit 0.82/0.22 command=- policy=- owner=- ambiguous=false
-  row 2: cli-external-orchestration 0.82/0.26 command=- policy=- owner=- ambiguous=false
+  row 2: system-cli-orchestration 0.82/0.26 command=- policy=- owner=- ambiguous=false
 PROMPT: I never want to use /create:agent again, delete the agent file
   row 0: create:agent 0.82/0.16 command=/create:agent policy=start owner=sk-doc ambiguous=false
   row 1: system-spec-kit 0.82/0.22 command=- policy=- owner=- ambiguous=false
@@ -12,7 +12,7 @@ PROMPT: someone ran /speckit:save by accident, how do I undo what it wrote
 PROMPT: please do not start /deep:research, I only want a two line summary of the readme
   row 0: system-deep-loop 0.8575/0.16 command=/deep:research policy=ask owner=system-deep-loop ambiguous=true
   row 1: sk-doc 0.8909/0.16 command=/create:readme policy=start owner=- ambiguous=true
-  row 2: cli-external-orchestration 0.82/0.22 command=- policy=- owner=- ambiguous=true
+  row 2: system-cli-orchestration 0.82/0.22 command=- policy=- owner=- ambiguous=true
 PROMPT: what does /create:readme do?
   row 0: sk-doc 0.95/0.12 command=/create:readme policy=start owner=sk-doc ambiguous=false
   row 1: system-spec-kit 0.82/0.22 command=- policy=- owner=- ambiguous=false
@@ -68,7 +68,7 @@ PROMPT: write a readme for the doctor scripts folder
 PROMPT: run /speckit:complete for the rate limiter
   row 0: command-speckit-complete 0.821/0.16 command=/speckit:complete policy=start owner=system-spec-kit ambiguous=false
   row 1: system-spec-kit 0.82/0.22 command=- policy=- owner=- ambiguous=false
-  row 2: cli-external-orchestration 0.82/0.26 command=- policy=- owner=- ambiguous=false
+  row 2: system-cli-orchestration 0.82/0.26 command=- policy=- owner=- ambiguous=false
 PROMPT: /create:agent security-reviewer
   row 0: create:agent 0.82/0.16 command=/create:agent policy=start owner=sk-doc ambiguous=false
   row 1: sk-doc 0.82/0.22 command=- policy=- owner=- ambiguous=false
@@ -84,7 +84,7 @@ PROMPT: how does /speckit:plan differ from /speckit:complete?
 PROMPT: explain /deep:review to me
   row 0: system-deep-loop 0.9338/0.16 command=/deep:review policy=ask owner=system-deep-loop ambiguous=true
   row 1: sk-code 0.8897/0.12 command=- policy=- owner=- ambiguous=true
-  row 2: cli-external-orchestration 0.82/0.22 command=- policy=- owner=- ambiguous=true
+  row 2: system-cli-orchestration 0.82/0.22 command=- policy=- owner=- ambiguous=true
 PROMPT: skip /create:readme, just append one line to the existing README
   row 0: sk-doc 0.8989/0.12 command=/create:readme policy=start owner=sk-doc ambiguous=false
   row 1: mcp-tooling 0.82/0.18 command=- policy=- owner=- ambiguous=false

@@ -6,8 +6,8 @@
 .skilled/commands/deep/assets/compiled/deep-research.contract.md
 .skilled/commands/deep/assets/compiled/deep-review.contract.md
 .skilled/skills/README.txt
-.skilled/skills/cli-external-orchestration/benchmark/README.md
-.skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md
+.skilled/skills/system-cli-orchestration/benchmark/README.md
+.skilled/skills/system-cli-orchestration/cli-claude-code/benchmark/README.md
 .skilled/skills/sk-code/benchmark/README.md
 .skilled/skills/sk-doc/sk-create-benchmark/SKILL.md
 .skilled/skills/sk-doc/sk-create-benchmark/assets/behavior-benchmark/behavior-benchmark-baseline-template.md

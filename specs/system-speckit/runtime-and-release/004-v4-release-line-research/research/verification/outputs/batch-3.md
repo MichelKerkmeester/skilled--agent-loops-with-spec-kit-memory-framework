@@ -5,31 +5,17 @@ EVIDENCE: `.skilled/skills/system-deep-loop/runtime/references/state-format.md:1
 COMMAND: Read-only recursive JSONL summary -> exit 0
 CORRECTED CLAIM: -
 
-### V18
-VERDICT: CHANGED
-SEVERITY: agree P1
-EVIDENCE: `.skilled/skills/cli-classifier/shared/scripts/jev-transport.mjs:36` pins `0.99.2`; `:319-336` resolves the package manifest before `:374` compares versions. The installed command reports `1.5.0`, but the manifest probe found no matching package. Lines `:47-48` and `:399-403` explicitly report the fallback: `using jev CLI`.
-COMMAND: `pi --version` and read-only package-manifest resolution probe -> exit 0
-CORRECTED CLAIM: Pi transport is unavailable for the installed executable, but the evidence points to package resolution failing before the version comparison. The fallback to Jev CLI is reported, not silent.
-
-### V19
-VERDICT: CHANGED
-SEVERITY: agree P1
-EVIDENCE: `.skilled/skills/cli-classifier/ROUTER.md:67` and `cli-jev/ROUTER.md:117` advertise `jev urgency check`, `jev yes or no` and `jev probability`. `hub-router.json:33` has the longer keyword `jev probability judgment`, but not those exact entries. Compiled-route probes for all three standalone phrases returned `action: defer`.
-COMMAND: `node .skilled/bin/compiled-route.cjs --hub cli-classifier --prompt '<phrase>'` for the three phrases -> exit 0
-CORRECTED CLAIM: The three exact phrases are absent as hub-router keywords, though `jev probability` occurs within the longer `jev probability judgment` entry. Each standalone phrase defers at stage one.
-
 ### V20
 VERDICT: CHANGED
 SEVERITY: agree P1
-EVIDENCE: `.skilled/skills/cli-external-orchestration/hub-router.json:104-130` contains routing vocabulary, while `mode-registry.json:37-49` has a separate alias list. The advisor command returned only `sk-code`; a compiled-route probe for the same prompt returned `cli-deepseek-harness`, while `opencode` alone returned `cli-opencode`.
+EVIDENCE: `.skilled/skills/system-cli-orchestration/hub-router.json:104-130` contains routing vocabulary, while `mode-registry.json:37-49` has a separate alias list. The advisor command returned only `sk-code`; a compiled-route probe for the same prompt returned `cli-deepseek-harness`, while `opencode` alone returned `cli-opencode`.
 COMMAND: `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"opencode go route this task"}' --format json`; compiled-route probes -> exit 0
-CORRECTED CLAIM: The advisor returns a single `sk-code` recommendation, not a ranking against `cli-external-orchestration`. Separately, compiled routing misroutes the full prompt to `cli-deepseek-harness`.
+CORRECTED CLAIM: The advisor returns a single `sk-code` recommendation, not a ranking against `system-cli-orchestration`. Separately, compiled routing misroutes the full prompt to `cli-deepseek-harness`.
 
 ### V21
 VERDICT: CONFIRMED
 SEVERITY: agree P1
-EVIDENCE: `.skilled/skills/cli-external-orchestration/SKILL.md:189` requires the resolved persona on every external dispatch. The prompt template at `.../deep-research/assets/prompt-pack-iteration.md.tmpl:2` carries a route line naming `@deep-research`, but no persona. `fanout-run.cjs:1629-1640` tells the child to read the persona file by path; the canonical prompt contract at `sk-prompt/assets/cli-prompt-quality-card.md:147` says the fanout runtime must inline it.
+EVIDENCE: `.skilled/skills/system-cli-orchestration/SKILL.md:189` requires the resolved persona on every external dispatch. The prompt template at `.../deep-research/assets/prompt-pack-iteration.md.tmpl:2` carries a route line naming `@deep-research`, but no persona. `fanout-run.cjs:1629-1640` tells the child to read the persona file by path; the canonical prompt contract at `sk-prompt/assets/cli-prompt-quality-card.md:147` says the fanout runtime must inline it.
 COMMAND: `nl -ba` reads of the cited skill, template and prompt assembly -> exit 0
 CORRECTED CLAIM: -
 

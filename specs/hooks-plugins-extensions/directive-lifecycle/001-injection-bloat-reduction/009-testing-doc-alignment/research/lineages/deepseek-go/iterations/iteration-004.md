@@ -12,7 +12,7 @@ Complete the sweep of the remaining cli-executor root playbook bodies, the syste
 
 ### F14 — All cli-executor root playbook bodies are clear of delivery-contract assertions
 
-Checked the root `manual-testing-playbook.md` of claude-code, devin, pi, codex, cursor, opencode, cli-external-orchestration hub, system-deep-loop, sk-git, and sk-code:
+Checked the root `manual-testing-playbook.md` of claude-code, devin, pi, codex, cursor, opencode, system-cli-orchestration hub, system-deep-loop, sk-git, and sk-code:
 - `cli-devin` root: only DV-007's event-count table (6 events observed live under bypass) — describes lifecycle-event delivery for Devin, accurate; the "approval delivery" phrase (`:68`) refers to Devin `PermissionRequest`, not Gate-3 confirmation. Not stale.
 - `cli-pi` root (`:284`): "live `session_start` restore delivery through Pi's real extension loader" — Pi lifecycle delivery, unrelated to the changed contract.
 - `sk-code` root (`:188`, `:313`): WEBFLOW Lenis/IntersectionObserver and post-edit-quality-router kill-switch — unrelated vocabulary ("gate" here = IntersectionObserver / quality gate). Not stale.
@@ -35,9 +35,9 @@ Both `.opencode/skills/system-spec-kit/feature-catalog/feature-flag-reference/` 
 
 ## Sources Consulted
 
-- [SOURCE: root playbook bodies of claude-code, devin, pi, codex, cursor, opencode, cli-external-orchestration, system-deep-loop, sk-git, sk-code]
+- [SOURCE: root playbook bodies of claude-code, devin, pi, codex, cursor, opencode, system-cli-orchestration, system-deep-loop, sk-git, sk-code]
 - [SOURCE: grep MK_SPEC_GATE/GATE_3/DELIVERY_SUPPRESSION over system-spec-kit feature-flag-reference (catalog + playbook) → zero rows]
-- [SOURCE: .opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/{cli-dispatch-preflight-authorization,cli-dispatch-audit-trail}.md]
+- [SOURCE: .opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/{cli-dispatch-preflight-authorization,cli-dispatch-audit-trail}.md]
 - [SOURCE: .opencode/skills/sk-code/manual-testing-playbook/skill-advisor-integration/advisor-probe-battery.md]
 
 ## Assessment

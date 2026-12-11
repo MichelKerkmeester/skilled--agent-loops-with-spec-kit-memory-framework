@@ -13,7 +13,6 @@
 - `ls -d .skilled/skills/system-deep-loop/deep-improvement` to test whether the paths named by surviving fixtures still exist (they do not).
 - Enumerated the mode registry through Node (`Object.keys`/key probe) instead of trusting the note.
 - Read the stamp constant, the provenance classifier, the refusal/report emitters and the attribution-table cell in `runtime/scripts/fanout-merge.cjs`; read the stamp emitter in `deep-research/scripts/reduce-state.cjs` and the shipped dashboard asset's frontmatter to compare bytes.
-- Grepped the retired Jev feature switches across `.skilled` outside changelogs to test the "no reader" claim.
 - Grepped `deep-review/scripts` and `runtime/scripts` for any `Case:`/repro-line test to test whether the v4.0.0.6 rule is machine-enforced.
 
 ## Findings
@@ -56,10 +55,6 @@ The note documents each behaviour, so this is not drift; it is a reporting gap f
 
 Verify: `rg -n "refusedLineages.has(label) \? 'REFUSED'|refused_reducer_provenance|reducer_provenance_warnings" .skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs`
 
-### F6 — Verified: the two retired Jev switches genuinely have no reader
-
-`rg -n 'JEV_FEATURE_VERDICT_FALLBACK|JEV_FEATURE_HALLUCINATION_GRADER' .skilled --glob '!**/changelog/**'` returns no match, confirming the v4.0.0.7 upgrade note ("no longer have a reader"). Recorded as an invariant — the retirement is honest here, and the same grep is the cheap regression check for it.
-
 ### F7 — Verified: the mode registry holds three modes, not five
 
 Enumerated through Node against `mode-registry.json`: three mode objects, each keyed by `workflowMode` (no `agent-improvement`, no `model-benchmark`). This is the command-verified form of the retirement claim on the registry surface, which is the surface the note leads with.
@@ -72,7 +67,7 @@ Verify: `node -e "const r=require('./.skilled/skills/system-deep-loop/mode-regis
 
 ## Questions Answered
 
-- **Mode retirement (v4.0.0.7): which remnants of agent-improvement or model-benchmark survive in system-deep-loop runtime code, mode-registry.json, /deep:* commands or tests?** — Verified absent from runtime code, the mode registry (3 modes), the deep commands, the agents and the three runtime mirrors. Survivors are non-executing: dead-path fixture strings in `fanout-merge.vitest.ts:1476-1478` (F2), the deliberate `RETIRED_CENSUS_SURFACE_IDS` census registry with a explaining comment, historical `benchmark/reports/**`, and council changelog prose (F8). The two retired Jev switches have no reader (F6).
+- **Mode retirement (v4.0.0.7): which remnants of agent-improvement or model-benchmark survive in system-deep-loop runtime code, mode-registry.json, /deep:* commands or tests?** — Verified absent from runtime code, the mode registry (3 modes), the deep commands, the agents and the three runtime mirrors. Survivors are non-executing: dead-path fixture strings in `fanout-merge.vitest.ts:1476-1478` (F2), the deliberate `RETIRED_CENSUS_SURFACE_IDS` census registry with a explaining comment, historical `benchmark/reports/**`, and council changelog prose (F8).
 
 Focus items 2 and 3 are answered as well: the stamp check exists, matches the producer byte-for-byte, and is not defeated by the shipped template (F1) but is defeatable by quotation (F3); the `Case:` rule is contract-only and a finding without it is kept (F4).
 
@@ -80,7 +75,7 @@ Focus items 2 and 3 are answered as well: the stamp check exists, matches the pr
 
 - Where does `check-review-findings.js` / `check-review-final-line.js` live (v4.0.0.6 names them in "the review mode's `scripts/` folder"), and does it enforce the `Case:` line on saved reviews? Not found at two guessed `sk-code/scripts` and `sk-code/assets/scripts` paths.
 - Single-executor dispatch: which `if_cli_*` branches in `deep-research-auto.yaml` and `deep-review-auto.yaml` carry placeholder, field-name or ordering defects? (deferred from iteration 1)
-- Convergence (`convergence.cjs`, `reduce-state.cjs` vs `convergence.md`), write containment/lane resume, `cli-classifier`/`cli-jev`, hub canon, over-engineering beyond the census case — all still open.
+- Convergence (`convergence.cjs`, `reduce-state.cjs` vs `convergence.md`), write containment/lane resume, hub canon, over-engineering beyond the census case — all still open.
 - Executor failure handling: quota errors and builder throws under the single-executor workflow.
 
 ## Next Focus

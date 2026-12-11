@@ -45,9 +45,9 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
-      ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
       ".skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md",
-      ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.16.0.md",
+      ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.16.0.md",
       "scratch/other-modes.md",
       "scratch/codex-probe-report.txt",
       ".skilled/agents/context.md",
@@ -98,7 +98,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
         "source": "derived"
       },
       {
@@ -110,7 +110,7 @@
       {
         "name": "v1.9.16.0.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.16.0.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.16.0.md",
         "source": "derived"
       },
       {
@@ -206,7 +206,7 @@
     ],
     "causal_summary": "Rule 17 of `cli-codex/SKILL.md` requires every Codex dispatch to inline the agent persona",
     "created_at": "2026-11-14T11:36:25Z",
-    "last_save_at": "2026-11-14T14:18:18.461Z",
+    "last_save_at": "2026-12-11T15:08:49.143Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9149ca5df52c335ac4a07fa9cbe35f9b1de4a4e17070e1fe7f33f2b2aa4458fc",
+    "source_fingerprint": "sha256:0fc8ce4469ecac6e7f4ee64229b7244410b48a0b3e421be968e2bcf3f65b1885",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "a0fceb2305197d8e7c75f74faed2510598274828c685e434498ee86a883fb1c3",
-      "plan.md": "820c2138c440127fa85b69d4e13d9b39d157780bee47a9ee67420fd4d09fee91",
-      "tasks.md": "03c723cea1f355379ecb02ec7d0a0ce66929dbbb7a447cbde35975673b2bf83f",
-      "implementation-summary.md": "a1c3905ce1903a775483864c0f9e6ff9840ac05eae04838e1b49a53fd991a4a7"
+      "spec.md": "0fbcd44a54fb7451adef707cc8f2528739657faa54d3ed645b5c132715028595",
+      "plan.md": "3e2281e235e68b43a3e43eefca2352cd83aa0a1d5dc1b7f414fbc2c1dbac3874",
+      "tasks.md": "e343008bf0bee4ed4901d4a9b3c85e60613286addf91d36b9f076b3c158908cc",
+      "implementation-summary.md": "d7b874cd7b536f26902a56e060aafc4901c4bb98ae036feea7c4ea011a179ecd"
     },
     "last_active_at": null
   }

@@ -5,9 +5,9 @@
 
 /**
  * Census recorded fan-out lineage registries: report the near-line and
- * cross-body candidate pairs and the merge's own decision on each, then
- * score one backend's answers against the operator's labels when an arm is
- * named. The default run makes no model call and writes no file.
+ * cross-body candidate pairs, the merge's own decision on each and the
+ * operator's labeled pairs under both dedup settings. No run makes a model
+ * call, and a run writes a file only when asked for a pair sheet.
  */
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -17,12 +17,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { spawn, spawnSync } = require('node:child_process');
+const { spawnSync } = require('node:child_process');
 const { parseArgs } = require('node:util');
 
-// The merge itself is the oracle: the census must compare a backend against the
-// rule that actually ships, so it calls the merge's exported functions rather
-// than keeping a second copy of the collapse rule here.
+// The merge itself is the oracle: the census must agree with the rule that
+// actually ships, so it calls the merge's exported functions rather than
+// keeping a second copy of the collapse rule here.
 const { mergeResearchRegistries, mergeReviewRegistries } = require('./fanout-merge.cjs');
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -55,8 +55,8 @@ const NEAR_LINE_MAX_OVERLAP = 0.30;
 // records that pair as a cross-body candidate.
 const CROSS_BODY_MIN_OVERLAP = 0.5;
 
-// The label floors: below either count no arm can be scored, because the sign
-// test needs enough labeled pairs on each class for its tails to mean anything.
+// The label floors: below either count the comparison cannot open, because a
+// gain needs enough labeled pairs on each class for its tails to mean anything.
 const LABEL_GATE = 40;
 const CROSS_BODY_LABEL_GATE = 10;
 
@@ -64,9 +64,9 @@ const CROSS_BODY_LABEL_GATE = 10;
 // first by hash keeps the sample the same for the same corpus.
 const SHEET_PER_CLASS = 60;
 
-// A baseline already right on more than nine pairs in ten leaves no room for a
-// backend to show a gain; the comparison stays strict so exactly ninety percent
-// still opens the gate.
+// A baseline already right on more than nine pairs in ten leaves no headroom to
+// show a gain; the comparison stays strict so exactly ninety percent still
+// opens the gate.
 const HEADROOM = 0.9;
 
 // Stopwords stripped before titles are compared, copied from the merge's own list so
@@ -77,25 +77,9 @@ const TITLE_STOPWORDS = new Set([
   'by', 'from', 'into', 'after', 'before', 'when', 'where', 'which', 'has', 'have',
 ]);
 
-// The one judgment question the arms ask, fixed before any run; the answer's
-// noul counts as "same" from one half upward.
-const NOUL_QUESTION = 'Do these two findings describe the same problem?';
-
-// The first two orders swap the findings; only a split pays for a third order.
-const JEV_INITIAL_ORDERS = ['AB', 'BA'];
-const JEV_MAX_ORDERS = 3;
-
-// Zero-call comparators and the displayed calibration cuts stay fixed across runs.
+// The zero-call comparator the baseline reports beside the merge: the text
+// overlap at which two findings read as one problem with no model call.
 const LEXICAL_JACCARD_AT = 0.4;
-const CUT_SWEEP = [0.4, 0.45, 0.5];
-
-// The pinned client version the gate accepts.
-const JEV_VERSION = 'jev 0.6.2';
-
-// Every measured call is bounded so one hung spawn cannot hang the run, and
-// the backoff is the single retry wait a transient Jev failure gets.
-const JEV_CALL_TIMEOUT_MS = 90000;
-const JEV_BACKOFF_MS = 2000;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 3. CENSUS
@@ -514,11 +498,11 @@ function mergeDecision(loop, la, fa, lb, fb, dedup) {
 /**
  * Score the merge against the operator's labels, under both dedup settings.
  *
- * The merge is the incumbent a backend must beat, so its agreement with the
- * labels is the bar a verdict is read against; counting both settings shows
- * whether the shipped default or near-duplicate folding reads the corpus better.
- * A tie keeps the shipped default, dedup off, so a backend is asked to add
- * signal only where folding measurably helps.
+ * The merge is the incumbent every run measures, so its agreement with the
+ * labels is the bar the census reports; counting both settings shows whether
+ * the shipped default or near-duplicate folding reads the corpus better. A
+ * tie keeps the shipped default, dedup off, so folding is credited only where
+ * it measurably reads more pairs right.
  *
  * @param {Array<Object>} labeled - Classed pair records, each carrying the operator's `label`
  * @returns {{method: 'dedup-on'|'dedup-off', onRight: number, offRight: number,
@@ -665,16 +649,16 @@ function parseLabels(text, pairIndex) {
 
 /**
  * The gate's state and the one line it prints: the two label floors, the
- * baseline's headroom, or the open run with the calls it plans.
+ * baseline's headroom, or an open run with the pairs it can score.
  *
- * Every arm stays closed until both floors are met, so a backend is never
- * scored on fewer pairs than the sign test needs. A baseline already right on
- * more than nine pairs in ten leaves no room for a backend to show a gain, and
- * the comparison is strict so exactly ninety percent still opens.
+ * The gate opens only when both floors are met, so the labeled set is never
+ * smaller than the comparison needs. A baseline already right on more than
+ * nine pairs in ten leaves no headroom to show a gain, and the comparison is
+ * strict so exactly ninety percent still opens.
  *
  * @param {Map<string, 'same'|'different'>} labels - Kept labels from the reader
  * @param {Map<string, Object>} pairIndex - The sheet's pairs, keyed by pair key
- * @param {{right: number}} baseline - The baseline an arm must beat
+ * @param {{right: number}} baseline - The baseline the merge's own decisions set
  * @returns {{kind: 'label'|'cross-body'|'headroom'|'open', line: string}} Gate state and printed line
  */
 function gateState(labels, pairIndex, baseline) {
@@ -694,672 +678,36 @@ function gateState(labels, pairIndex, baseline) {
   if (baseline.right > HEADROOM * labeled) {
     return { kind: 'headroom', line: 'no headroom' };
   }
-  return {
-    kind: 'open',
-    line: `planned calls: jev up to ${JEV_MAX_ORDERS * labeled + 1} (two initial orders, third on split)`,
-  };
+  return { kind: 'open', line: `open: ${labeled} labeled pairs` };
 }
+
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 7. JEV GATE AND ARM
+// 7. USAGE AND MAIN
 // ─────────────────────────────────────────────────────────────────────────────
 
-/**
- * First executable file of this name on PATH, or null when none is executable.
- * Empty PATH entries are skipped; a missing path, a directory, or a file that
- * cannot be executed is not a match.
- *
- * @param {string} name - Executable file name
- * @param {Record<string, string|undefined>} env - Environment whose PATH is searched
- * @returns {string|null} First executable match, or null when none is executable
- */
-function which(name, env) {
-  for (const dir of (env.PATH ?? '').split(path.delimiter)) {
-    if (dir.length === 0) continue;
-    const candidate = path.join(dir, name);
-    try {
-      if (fs.statSync(candidate).isFile()) {
-        fs.accessSync(candidate, fs.constants.X_OK);
-        return candidate;
-      }
-    } catch {
-      continue;
-    }
-  }
-  return null;
-}
+const USAGE = 'usage: score-fanout-pairs.cjs [--labels <file>] [--write-pair-sheet <path>]';
 
-/**
- * Whether a path exists at the published branch.
- *
- * Only text already committed there may leave the machine for the hosted
- * backend, so the answer comes from git and never from the working tree.
- *
- * @param {string} relPath - Repo-relative path to test
- * @param {{ git?: Function }} [deps] - Injected git runner, as `main` takes
- * @returns {boolean} True when git finds the path at origin/main
- */
-function publishedAt(relPath, { git } = {}) {
-  const run = typeof git === 'function' ? git : (args) => spawnSync('git', args, {
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
-  const result = run(['cat-file', '-e', `origin/main:${relPath}`]);
-  return Boolean(result) && !result.error && result.status === 0;
-}
-
-/**
- * Identity line, then the pinned client version and a credential check under
- * the one provider every later call reuses. A miss prints a skip line and
- * leaves the census text already written; none of the checks sends a payload.
- *
- * @param {{ out: (line: string) => void, env: Record<string, string|undefined>,
- *   timeoutMs?: number }} ctx - Line writer, environment and per-call timeout
- * @returns {{ passed: boolean, path: string|null, provider: string, reason?: string }}
- *   True when the gate passed; a failed gate carries the skip line it printed
- */
-function jevGate(ctx) {
-  const provider = ctx.env.JEV_PROVIDER || 'official';
-  const jevPath = which('jev', ctx.env);
-  ctx.out(`jev: path=${jevPath ?? 'none'} provider=${provider}`);
-  if (jevPath === null) {
-    const skipLine = 'jev arm skipped: jev not on PATH';
-    ctx.out(skipLine);
-    return { passed: false, path: jevPath, provider, reason: skipLine };
-  }
-
-  const opts = {
-    env: ctx.env,
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'pipe'],
-    timeout: ctx.timeoutMs ?? JEV_CALL_TIMEOUT_MS,
-  };
-  const version = spawnSync(jevPath, ['--version'], opts);
-  const trimmed = (version.stdout ?? '').trim();
-  const found = trimmed === '' ? '' : trimmed.split('\n')[0];
-  if (found !== JEV_VERSION) {
-    const skipLine = 'jev arm skipped: version';
-    ctx.out(skipLine);
-    ctx.out(`jev: found=${JSON.stringify(found)} path=${jevPath}`);
-    return { passed: false, path: jevPath, provider, reason: skipLine };
-  }
-
-  const auth = spawnSync(jevPath, ['auth', 'status', '--provider', provider], opts);
-  if (auth.status !== 0) {
-    const skipLine = 'jev arm skipped: no credential';
-    ctx.out(skipLine);
-    return { passed: false, path: jevPath, provider, reason: skipLine };
-  }
-  return { passed: true, path: jevPath, provider };
-}
-
-/**
- * The text one call reads for a pair, the two findings under their own
- * headings. The BA order swaps the two blocks so neither finding keeps the
- * first position across a pair's calls.
- *
- * @param {string} aText - The first finding's text
- * @param {string} bText - The second finding's text
- * @param {'AB'|'BA'} order - The order the pair is asked in
- * @returns {string} `Finding A:` and `Finding B:` blocks, swapped for BA
- */
-function stateText(aText, bText, order) {
-  const first = order === 'BA' ? bText : aText;
-  const second = order === 'BA' ? aText : bText;
-  return `Finding A:\n${first}\n\nFinding B:\n${second}\n`;
-}
-
-/**
- * One bounded child process. Resolves exactly once with the exit code, the
- * collected output, the wall time and whether the timeout fired. The timer
- * kills the child and resolves at once, without waiting for close: a
- * grandchild can hold the pipes open past the kill. Stdin is closed after the
- * write because the CLI reads it to EOF and exits 2 on an inherited terminal.
- * A spawn error is code 127 with the message as stderr.
- *
- * @param {string} file - Executable to spawn
- * @param {string[]} args - Arguments after the executable
- * @param {string} stdinText - Text written to stdin, then closed
- * @param {Record<string, string|undefined>} env - Child environment
- * @param {number} timeoutMs - Kill and resolve after this many milliseconds
- * @returns {Promise<{ code: number|null, stdout: string, stderr: string,
- *   wallMs: number, timedOut: boolean }>} Call outcome
- */
-function spawnCall(file, args, stdinText, env, timeoutMs) {
-  return new Promise((resolve) => {
-    const start = Date.now();
-    const child = spawn(file, args, { env, stdio: ['pipe', 'pipe', 'pipe'] });
-    let stdout = '';
-    let stderr = '';
-    let settled = false;
-
-    child.stdout.setEncoding('utf8');
-    child.stderr.setEncoding('utf8');
-    child.stdout.on('data', (chunk) => { stdout += chunk; });
-    child.stderr.on('data', (chunk) => { stderr += chunk; });
-    // A child that exits before reading stdin cannot fail the call through the
-    // pipe: its exit code is the outcome the caller needs.
-    child.stdin.on('error', () => {});
-    child.stdin.end(stdinText);
-
-    const timer = setTimeout(() => {
-      child.kill('SIGKILL');
-      settle(null, true);
-    }, timeoutMs);
-
-    function settle(code, timedOut) {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      resolve({ code, stdout, stderr, wallMs: Date.now() - start, timedOut });
-    }
-
-    child.on('close', (code) => settle(code === null ? -1 : code, false));
-    child.on('error', (error) => {
-      stderr = error.message;
-      settle(127, false);
-    });
-  });
-}
-
-/**
- * One JSON-line record per model call under outDir. A missing or empty outDir
- * keeps no records, so nothing is created. The file is created on the first
- * append, and one line per call keeps a killed arm's earlier records readable.
- *
- * @param {string|undefined} outDir - Directory that holds calls.jsonl
- * @returns {{ append: (record: object) => void }} Append-only call log
- */
-function createCallLog(outDir) {
-  let created = false;
-  return {
-    append(record) {
-      if (typeof outDir !== 'string' || outDir === '') return;
-      const file = path.join(outDir, 'calls.jsonl');
-      if (!created) {
-        fs.mkdirSync(outDir, { recursive: true });
-        fs.writeFileSync(file, '');
-        created = true;
-      }
-      fs.appendFileSync(file, `${JSON.stringify(record)}\n`);
-    },
-  };
-}
-
-/**
- * The Jev arm: the published pairs first, then one auth test and two swapped
- * orders per pair. A third order is requested only when the first two disagree at one of the
- * displayed cuts; its presentation is selected by stable pair identity. A pair whose registries
- * are not both at origin/main is withheld whole and gets no call. A call that
- * exits without a finite noul stays unmeasured, an exit-4 call waits once and
- * retries, and a stop line ends the arm with the pairs it finished.
- *
- * @param {{ rows: Array<{ key: string, label: string, textA: string,
- *   textB: string, registries?: string[] }>,
- *   baselineCalls: Map<string, 'same'|'different'> }} plan - Labeled pairs
- *   with their texts and registries, and the baseline's call per pair
- * @param {{ path: string, provider: string }} gate - Passing jevGate result
- * @param {{ out: (line: string) => void, env: Record<string, string|undefined>,
- *   timeoutMs?: number, backoffMs?: number,
- *   callLog: { append: (record: object) => void }, stored?: object|null,
- *   git?: Function, publishedAt?: (relPath: string) => boolean }} ctx - Line
- *   writer, environment, per-call bounds, call log, the earlier report and the
- *   published-check seam
- * @returns {Promise<{ column: object, requalify: string|null } |
- *   { stopped: string, partialRows: number }>} The finished column or the stop
- *   line with the pairs finished
- */
-async function runJevArm(plan, gate, ctx) {
-  const jevVersion = JEV_VERSION.split(' ')[1];
-  const timeoutMs = ctx.timeoutMs ?? JEV_CALL_TIMEOUT_MS;
-  const backoffMs = ctx.backoffMs ?? JEV_BACKOFF_MS;
-  const rows = Array.isArray(plan.rows) ? plan.rows : [];
-  const isPublished = typeof ctx.publishedAt === 'function'
-    ? ctx.publishedAt
-    : (relPath) => publishedAt(relPath, { git: ctx.git });
-
-  // Withheld pairs are recorded before the arm spends anything, and a row
-  // without registries cannot prove publication, so it is withheld too.
-  const callable = [];
-  for (const row of rows) {
-    const registries = Array.isArray(row.registries) ? row.registries : [];
-    if (registries.length > 0 && registries.every((relPath) => isPublished(relPath))) {
-      callable.push(row);
-    } else {
-      ctx.callLog.append({
-        pair_key: row.key,
-        backend: 'jev',
-        order: null,
-        wall_ms: 0,
-        exit_code: null,
-        probability: null,
-        status: 'unmeasured_unpublished',
-        jev_version: jevVersion,
-        provider: gate.provider,
-        model: null,
-      });
-    }
-  }
-
-  let chars = 0;
-  for (const row of callable) {
-    const textA = typeof row.textA === 'string' ? row.textA : '';
-    const textB = typeof row.textB === 'string' ? row.textB : '';
-    for (const order of JEV_INITIAL_ORDERS) chars += stateText(textA, textB, order).length + NOUL_QUESTION.length;
-    chars += stateText(textA, textB, tieBreakOrder(row.key)).length + NOUL_QUESTION.length;
-  }
-  ctx.out(`jev: payload: published fan-out finding text; planned calls: up to ${JEV_MAX_ORDERS * callable.length + 1}; estimated input tokens: up to ${Math.ceil(chars / 4)}`);
-
-  let finished = 0;
-  let model = 'unknown';
-  const answers = new Map();
-
-  function stop(line) {
-    ctx.out(line);
-    ctx.out(`jev: partial rows=${finished}`);
-    return { stopped: line, partialRows: finished };
-  }
-
-  /**
-   * One calls.jsonl record. A spawn that led to a stop or a retry carries no
-   * judgment, so its probability and status stay empty.
-   */
-  function record(row, order, call, probability, status) {
-    return {
-      pair_key: row.key,
-      backend: 'jev',
-      order,
-      wall_ms: call.wallMs,
-      exit_code: call.code,
-      probability,
-      status,
-      jev_version: jevVersion,
-      provider: gate.provider,
-      model,
-    };
-  }
-
-  const auth = await spawnCall(gate.path, ['auth', 'test', '--provider', gate.provider], '', ctx.env, timeoutMs);
-  if (auth.code === 0) {
-    let parsed;
-    try {
-      parsed = JSON.parse(auth.stdout);
-    } catch {
-      // A body that does not parse leaves the model unknown.
-    }
-    if (typeof parsed?.model === 'string') model = parsed.model;
-  }
-  ctx.callLog.append({
-    pair_key: null,
-    backend: 'jev',
-    order: null,
-    wall_ms: auth.wallMs,
-    exit_code: auth.code,
-    probability: null,
-    status: auth.code === 0 ? 'measured' : 'unmeasured',
-    jev_version: jevVersion,
-    provider: gate.provider,
-    model,
-  });
-  if (auth.code !== 0) {
-    if (auth.code === 3) return stop('jev arm stopped: key rejected');
-    if (auth.code === 130) return stop('jev arm stopped: interrupted');
-    return stop('jev arm stopped: usage error');
-  }
-  ctx.out(`jev: auth test provider=${gate.provider} model=${model}`);
-
-  async function ask(row, order) {
-    const textA = typeof row.textA === 'string' ? row.textA : '';
-    const textB = typeof row.textB === 'string' ? row.textB : '';
-    const state = stateText(textA, textB, order);
-    const args = ['noul', '--provider', gate.provider, '-q', NOUL_QUESTION];
-    let call = await spawnCall(gate.path, args, state, ctx.env, timeoutMs);
-
-    if (!call.timedOut && call.code === 4) {
-      ctx.callLog.append(record(row, order, call, null, 'unmeasured'));
-      await new Promise((resolve) => setTimeout(resolve, backoffMs));
-      call = await spawnCall(gate.path, args, state, ctx.env, timeoutMs);
-    }
-
-    let probability = null;
-    let status = 'unmeasured';
-    let stopLine = null;
-    if (call.timedOut) {
-      status = 'unmeasured_timeout';
-    } else if (call.code === 0) {
-      let parsed;
-      try {
-        parsed = JSON.parse(call.stdout);
-      } catch {
-        // A body that does not parse is an unmeasured call, not a crash.
-      }
-      const value = parsed?.answers?.answer?.noul;
-      if (Number.isFinite(value) && value >= 0 && value <= 1) {
-        probability = value;
-        status = 'measured';
-      }
-    } else if (call.code === 2) {
-      stopLine = 'jev arm stopped: usage error';
-    } else if (call.code === 3) {
-      stopLine = 'jev arm stopped: key rejected';
-    } else if (call.code === 130) {
-      stopLine = 'jev arm stopped: interrupted';
-    }
-
-    ctx.callLog.append(record(row, order, call, probability, status));
-    return { probability, stopLine };
-  }
-
-  for (const row of callable) {
-    const values = [];
-    for (const order of JEV_INITIAL_ORDERS) {
-      const result = await ask(row, order);
-      if (result.stopLine !== null) return stop(result.stopLine);
-      values.push(result.probability);
-    }
-
-    const needsThird = CUT_SWEEP.some((cut) => pairDecision(values, cut)?.needsThird === true);
-    if (needsThird) {
-      const result = await ask(row, tieBreakOrder(row.key));
-      if (result.stopLine !== null) return stop(result.stopLine);
-      values.push(result.probability);
-    }
-
-    answers.set(row.key, values);
-    finished += 1;
-  }
-
-  const suffix = `jev_version=${jevVersion} provider=${gate.provider} model=${model}`;
-  const cutSweep = CUT_SWEEP.map((cut) => summarizeColumn('jev', plan.rows, answers, plan.baselineCalls, suffix, cut));
-  const column = cutSweep.find((entry) => entry.cut === SAME_AT) ?? cutSweep[cutSweep.length - 1];
-  const storedJev = ctx.stored?.columns?.jev;
-  let requalify = null;
-  if (storedJev && (storedJev.provider !== gate.provider || storedJev.model !== model)) {
-    requalify = 'requalify: model changed';
-    ctx.out(requalify);
-  }
-  for (const sweepColumn of cutSweep) ctx.out(sweepColumn.line);
-  return {
-    column: { ...column, cutSweep, jevVersion, provider: gate.provider, model },
-    requalify,
-  };
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 8. ARM HELPERS
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Parsed report.json written by an earlier run into the same out directory.
- * A later run reads it to requalify a verdict the earlier run measured on a
- * different model pair, before printing its own.
- *
- * @param {string|undefined} outDir - Directory that may hold report.json
- * @returns {object|null} The parsed report, or null when outDir is empty, the
- *   file is missing, or the file does not parse
- */
-function readStoredReport(outDir) {
-  if (typeof outDir !== 'string' || outDir === '') return null;
-  try {
-    return JSON.parse(fs.readFileSync(path.join(outDir, 'report.json'), 'utf8'));
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Nearest-rank percentile. An empty list has no rank.
- *
- * @param {number[]} values - Raw values
- * @param {number} q - Quantile in (0, 1]
- * @returns {number|null} The value at the nearest rank, or null for an empty list
- */
-function nearestRank(values, q) {
-  if (values.length === 0) return null;
-  const sorted = [...values].sort((left, right) => left - right);
-  return Math.round(sorted[Math.ceil(q * sorted.length) - 1]);
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 9. KEEP RULE, REPORT AND MAIN
-// ─────────────────────────────────────────────────────────────────────────────
-
-// One cut turns each order's probability into the call the modal rule counts
-// and decides which side of a pair the column's judgment falls on; keeping it
-// here leaves no caller free to score with its own threshold.
-const SAME_AT = 0.5;
-const RUBRIC = {
-  question: NOUL_QUESTION,
-  sameAt: SAME_AT,
-  cuts: CUT_SWEEP,
-  lexicalJaccardAt: LEXICAL_JACCARD_AT,
-  initialOrders: JEV_INITIAL_ORDERS,
-  maximumOrders: JEV_MAX_ORDERS,
-  thirdWhen: 'initial orders disagree at any displayed cut',
-  symmetricTiebreak: 'sha256 pair-key parity selects the third order',
-};
-
-const USAGE = 'usage: score-fanout-pairs.cjs [--out <dir>] [--labels <file>] [--write-pair-sheet <path>] [--jev]';
-
-/**
- * Resolve the calls available for one pair, requesting a third only when the
- * first two measured answers disagree at the selected cut.
- *
- * @param {Array<number|null>} values - Measured answer probabilities in call order
- * @param {number} [cut] - Probability at or above which one call says `same`
- * @returns {{decision: 'same'|'different'|null, needsThird: boolean}|null} Pick state
- */
-function pairDecision(values, cut = SAME_AT) {
-  if (!Array.isArray(values) || (values.length !== 2 && values.length !== JEV_MAX_ORDERS)) return null;
-  if (!values.every((value) => Number.isFinite(value) && value >= 0 && value <= 1)) return null;
-  const sameVotes = values.filter((value) => value >= cut).length;
-  if (values.length === 2 && sameVotes === 1) return { decision: null, needsThird: true };
-  const decision = values.length === 2
-    ? (sameVotes === 2 ? 'same' : 'different')
-    : (sameVotes >= 2 ? 'same' : 'different');
-  return { decision, needsThird: false };
-}
-
-/**
- * Select a repeat order from stable pair identity so a split does not always
- * give the same finding the first position.
- *
- * @param {string} key - Canonical pair key
- * @returns {'AB'|'BA'} Repeat order for the third call
- */
-function tieBreakOrder(key) {
-  return Number.parseInt(sha256Hex(key)[0], 16) % 2 === 0 ? 'AB' : 'BA';
-}
-
-/**
- * Exact one-sided chance of `successes` or more in `trials` fair coin flips.
- * The tail sum is built coefficient by coefficient in BigInt, and the below
- * 0.05 test stays exact as 20 * num < den, never a float comparison.
- *
- * @param {number} successes - Outcomes whose tail is summed
- * @param {number} trials - Total flips
- * @returns {{ num: bigint, den: bigint, p: number }} Tail numerator over 2^trials
- */
-function binomialTail(successes, trials) {
-  let coefficient = 1n;
-  let num = 0n;
-  for (let i = 0; i <= trials; i += 1) {
-    if (i > 0) coefficient = (coefficient * BigInt(trials - i + 1)) / BigInt(i);
-    if (i >= successes) num += coefficient;
-  }
-  const den = 1n << BigInt(trials);
-  return { num, den, p: Number(num) / Number(den) };
-}
-
-/**
- * First failed check decides, in this order: coverage, kill, margin, sign
- * test, flips. `p` is the tail the deciding step read, so a kill prints the
- * loss tail while every other outcome prints the win tail.
- *
- * @param {{ backend: string, K: number, M: number, A: number, B: number,
- *   W: number, L: number, F: number, C: number }} counts - Column counts
- * @returns {{ backend: string, outcome: 'keep'|'kill'|'stop',
- *   reason: 'coverage'|'margin'|'sign test'|'flips'|null, p: number }} Verdict
- */
-function decideVerdict({ backend, K, M, A, B, W, L, F, C }) {
-  const win = binomialTail(W, W + L);
-  const loss = binomialTail(L, W + L);
-  if (!(10 * M >= 9 * K)) return { backend, outcome: 'stop', reason: 'coverage', p: win.p };
-  if (20n * loss.num < loss.den) return { backend, outcome: 'kill', reason: null, p: loss.p };
-  if (!(10 * (A - B) >= M)) return { backend, outcome: 'stop', reason: 'margin', p: win.p };
-  if (!(20n * win.num < win.den)) return { backend, outcome: 'stop', reason: 'sign test', p: win.p };
-  if (10 * F > C) return { backend, outcome: 'stop', reason: 'flips', p: win.p };
-  return { backend, outcome: 'keep', reason: null, p: win.p };
-}
-
-/**
- * @param {number} p - Probability in [0, 1]
- * @returns {string} Four significant digits
- */
-function formatP(p) {
-  return p.toPrecision(4);
-}
-
-/**
- * One column's counts and verdict line. A pair is measured when the first two
- * orders agree or all three orders are available with finite probabilities.
- * An unresolved split at a displayed cut stays unmeasured for that cut.
- *
- * @param {'jev'} backend - Backend name, printed on the verdict line
- * @param {Array<{ key: string, label: string }>} rows - Labeled pairs, in file order
- * @param {Map<string, Array<number|null>>} answers - Pair key -> one answer per order
- * @param {Map<string, 'same'|'different'> & { method?: string }} baselineCalls -
- *   Pair key -> the baseline's call, with the setting it was read under riding
- *   on the map so the line can name the baseline it beat
- * @param {string} suffix - Backend identity appended to the line when non-empty
- * @param {number} [cut] - Probability threshold for a call to vote `same`
- * @returns {Object} Counts plus the verdict `line`
- */
-function summarizeColumn(backend, rows, answers, baselineCalls, suffix, cut = SAME_AT) {
-  const baselineMethod = baselineCalls && typeof baselineCalls.method === 'string' ? baselineCalls.method : 'dedup-off';
-  const labeled = Array.isArray(rows) ? rows : [];
-  const K = labeled.length;
-  let M = 0;
-  let A = 0;
-  let B = 0;
-  let W = 0;
-  let L = 0;
-  let F = 0;
-  let C = 0;
-
-  for (const row of labeled) {
-    const values = answers instanceof Map ? answers.get(row.key) : undefined;
-    const pair = pairDecision(values, cut);
-    if (pair === null || pair.needsThird || pair.decision === null) continue;
-    M += 1;
-
-    const sameVotes = values.filter((value) => value >= cut).length;
-    const call = pair.decision;
-    C += values.length;
-    F += call === 'same' ? values.length - sameVotes : sameVotes;
-
-    const columnRight = call === row.label;
-    const baselineRight = baselineCalls instanceof Map && baselineCalls.get(row.key) === row.label;
-    if (columnRight) A += 1;
-    if (baselineRight) B += 1;
-    if (columnRight && !baselineRight) W += 1;
-    if (baselineRight && !columnRight) L += 1;
-  }
-
-  const verdict = decideVerdict({ backend, K, M, A, B, W, L, F, C });
-  const outcomeText = verdict.reason === null ? verdict.outcome : `stop (${verdict.reason})`;
-  let line = `verdict ${backend}: ${outcomeText} cut=${cut} K=${K} M=${M} A=${A} B=${B} W=${W} L=${L} F=${F} C=${C} p=${formatP(verdict.p)} baseline=${baselineMethod} reader=none named`;
-  if (typeof suffix === 'string' && suffix.length > 0) line += ` ${suffix}`;
-  return {
-    backend,
-    cut,
-    K,
-    M,
-    unmeasured: K - M,
-    A,
-    B,
-    W,
-    L,
-    F,
-    C,
-    p: verdict.p,
-    outcome: verdict.outcome,
-    reason: verdict.reason,
-    line,
-  };
-}
-
-/**
- * Assemble reproducibility hashes, the question, the census, labeled counts,
- * oracle decisions, baseline rows, the gate line and one bucket per arm. A
- * skipped arm lands in `skipped`, a stopped arm in `stopped` with the pairs it
- * finished, and a finished column in `columns` with its verdict line.
- *
- * @param {Object} parts - Run results and reproducibility metadata
- * @returns {Object} Report object ready for JSON.stringify
- */
-function buildReport(parts) {
-  const report = {
-    question: parts.question,
-    labelDigest: parts.labelDigest ?? null,
-    rubric: parts.rubric,
-    rubricHash: parts.rubricHash,
-    scorerHash: parts.scorerHash,
-    census: parts.census,
-    labeled: parts.labeled,
-    baseline: parts.baseline,
-    oracle: parts.oracle,
-    gate: parts.gate,
-    columns: {},
-    stopped: {},
-    skipped: {},
-    requalify: {},
-  };
-
-  for (const [backend, arm] of [['jev', parts.jev]]) {
-    if (!arm) continue;
-    if (typeof arm.skipped === 'string') {
-      report.skipped[backend] = arm.skipped;
-      continue;
-    }
-    if (typeof arm.stopped === 'string') {
-      report.stopped[backend] = { line: arm.stopped, partialRows: arm.partialRows };
-      continue;
-    }
-    if (!arm.column) continue;
-    report.columns[backend] = arm.column;
-    report.requalify[backend] = arm.requalify ?? null;
-  }
-
-  return report;
-}
 
 /**
  * Parse the switches, run the zero-call census, resolve the label gate and,
- * for each requested arm whose own gate passes, score the backend column and
- * record the run. Every refusal returns before the first model call or the
- * report write, and the arms stay independent: one arm's skip or stop never
- * runs the other backend in its place.
+ * when asked, write the operator's pair sheet. A refusal returns before the
+ * gate line, so a run either reports every line or writes the one error it
+ * refused on.
  *
  * @param {string[]} argv - Arguments after the script name
  * @param {Object} [deps] - Injected collaborators
  * @param {(line: string) => void} [deps.out] - Line writer, default stdout
  * @param {(line: string) => void} [deps.err] - Error writer, default stderr
- * @param {Record<string, string|undefined>} [deps.env] - Environment, default process.env
- * @param {number} [deps.timeoutMs] - Per-call timeout, both arms
- * @param {number} [deps.backoffMs] - Jev retry wait after an exit-4 call
  * @param {string} [deps.root] - Repository root the census reads, default the repo root
  * @param {Function} [deps.listTracked] - Tracked-path seam handed to the walker
- * @param {Function} [deps.git] - Git runner the published check reads
  * @returns {Promise<number>} Exit code: 0 on a completed run, 2 on a refusal
  *   or unreadable input
  */
 async function main(argv, deps = {}) {
   const out = deps.out ?? ((line) => process.stdout.write(`${line}\n`));
   const err = deps.err ?? ((line) => process.stderr.write(`${line}\n`));
-  const env = deps.env ?? process.env;
-  const timeoutMs = deps.timeoutMs ?? JEV_CALL_TIMEOUT_MS;
-  const backoffMs = deps.backoffMs ?? JEV_BACKOFF_MS;
+
   const root = deps.root ?? path.resolve(__dirname, '../../../../..');
 
   let values;
@@ -1369,10 +717,8 @@ async function main(argv, deps = {}) {
       strict: true,
       allowPositionals: false,
       options: {
-        out: { type: 'string' },
         labels: { type: 'string' },
         'write-pair-sheet': { type: 'string' },
-        jev: { type: 'boolean' },
       },
     }).values;
   } catch (error) {
@@ -1381,15 +727,6 @@ async function main(argv, deps = {}) {
     return 2;
   }
 
-  // A model arm records every call, so it cannot run without a directory to
-  // record into; the refusal comes before the census so nothing is spent or
-  // written on a run that can never measure anything.
-  const needOut = [];
-  if (values.jev === true) needOut.push('--jev');
-  if (needOut.length > 0 && (typeof values.out !== 'string' || values.out === '')) {
-    err(`${needOut.join(' and ')} ${needOut.length === 1 ? 'needs' : 'need'} --out <dir> so every call is recorded`);
-    return 2;
-  }
 
   const runs = walkRuns(root, { listTracked: deps.listTracked });
   const byKind = selectCandidates(root, { listTracked: deps.listTracked });
@@ -1414,7 +751,7 @@ async function main(argv, deps = {}) {
   out(`class cross-body: research=${classCounts['cross-body'].research} review=${classCounts['cross-body'].review}`);
 
   // The merge is the incumbent, so the census reads its own decision on every
-  // classed pair under both dedup settings before any backend is measured.
+  // classed pair under both dedup settings before a comparison opens.
   const decisions = { 'near-line': {}, 'cross-body': {} };
   let undecidable = 0;
   for (const kind of classes) {
@@ -1488,8 +825,7 @@ async function main(argv, deps = {}) {
   }
 
   let labels = new Map();
-  let dropped = 0;
-  let labelText = null;
+
   if (typeof values.labels === 'string' && values.labels !== '') {
     let text;
     try {
@@ -1498,15 +834,14 @@ async function main(argv, deps = {}) {
       err(`cannot read labels: ${error instanceof Error ? error.message : String(error)}`);
       return 2;
     }
-    labelText = text;
+
     try {
       labels = parseLabels(text, pairIndex);
     } catch (error) {
       err(error instanceof Error ? error.message : String(error));
       return 2;
     }
-    const rowsRead = text.split('\n').filter((line) => line.trim() !== '').length;
-    dropped = rowsRead - labels.size;
+
   }
 
   const labeledPairs = [];
@@ -1518,83 +853,12 @@ async function main(argv, deps = {}) {
   const gate = gateState(labels, pairIndex, baseline);
   out(gate.line);
 
-  const registryByRunLineage = new Map();
-  for (const run of runs) {
-    for (const lineage of run.lineages) {
-      registryByRunLineage.set(`${run.loop}:${run.runDir}:${lineage.label}`, lineage.registry);
-    }
-  }
-  const baselineCalls = new Map();
-  const oracleDecisions = [];
-  for (const pair of labeledPairs) {
-    const dedupOn = mergeDecision(pair.loop, pair.la, pair.a, pair.lb, pair.b, true);
-    const dedupOff = mergeDecision(pair.loop, pair.la, pair.a, pair.lb, pair.b, false);
-    const decision = baseline.method === 'dedup-on' ? dedupOn : dedupOff;
-    baselineCalls.set(pair.key, decision);
-    oracleDecisions.push({ key: pair.key, label: pair.label, dedupOn, dedupOff, decision });
-  }
-  const oracle = {
-    method: baseline.method,
-    decisions: oracleDecisions,
-    dropouts: oracleDecisions.filter((entry) => entry.decision === 'undecidable'),
-  };
-  // The arms read one calls map; the setting those calls were taken under
-  // rides on it so each verdict line can name the baseline it was read against.
-  baselineCalls.method = baseline.method;
-  const plan = {
-    rows: labeledPairs.map((pair) => ({
-      key: pair.key,
-      label: pair.label,
-      textA: pair.textA,
-      textB: pair.textB,
-      registries: [
-        registryByRunLineage.get(`${pair.loop}:${pair.runDir}:${pair.la}`),
-        registryByRunLineage.get(`${pair.loop}:${pair.runDir}:${pair.lb}`),
-      ].filter((relPath) => typeof relPath === 'string'),
-    })),
-    baselineCalls,
-  };
-
-  const stored = typeof values.out === 'string' && values.out !== '' ? readStoredReport(values.out) : null;
-  const callLog = createCallLog(values.out);
-
-  let jevResult;
-  if (values.jev === true) {
-    if (gate.kind !== 'open') {
-      const line = gate.kind === 'headroom' ? 'jev arm skipped: no headroom' : 'jev arm skipped: label gate';
-      out(line);
-      jevResult = { skipped: line };
-    } else {
-      const check = jevGate({ out, env, timeoutMs });
-      jevResult = check.passed
-        ? await runJevArm(plan, check, { out, env, timeoutMs, backoffMs, callLog, stored, git: deps.git })
-        : { skipped: check.reason };
-    }
-  }
-
-  if (values.jev === true) {
-    const report = buildReport({
-      question: NOUL_QUESTION,
-      labelDigest: labelText === null ? null : sha256Hex(labelText),
-      rubric: RUBRIC,
-      rubricHash: sha256Hex(JSON.stringify(RUBRIC)),
-      scorerHash: sha256Hex(fs.readFileSync(__filename)),
-      census,
-      labeled: { K: labels.size, dropped },
-      baseline,
-      oracle,
-      gate: gate.line,
-      jev: jevResult,
-    });
-    fs.mkdirSync(values.out, { recursive: true });
-    fs.writeFileSync(path.join(values.out, 'report.json'), `${JSON.stringify(report, null, 2)}\n`, 'utf8');
-  }
 
   return 0;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 10. EXPORTS
+// 8. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
 module.exports = {
@@ -1616,27 +880,12 @@ module.exports = {
   writePairSheet,
   parseLabels,
   gateState,
-  which,
-  publishedAt,
-  jevGate,
-  stateText,
-  spawnCall,
-  createCallLog,
-  runJevArm,
-  readStoredReport,
-  nearestRank,
-  binomialTail,
-  pairDecision,
-  tieBreakOrder,
-  decideVerdict,
-  formatP,
-  summarizeColumn,
-  buildReport,
+
   main,
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 11. CLI ENTRYPOINT
+// 9. CLI ENTRYPOINT
 // ─────────────────────────────────────────────────────────────────────────────
 
 if (require.main === module) {

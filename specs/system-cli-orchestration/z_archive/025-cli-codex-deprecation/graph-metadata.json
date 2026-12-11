@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/025-cli-codex-deprecation",
+  "spec_folder": "system-cli-orchestration/z_archive/025-cli-codex-deprecation",
+  "parent_id": null,
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli-codex deprecation",
+      "codex cli skill retirement",
+      "remove cli-codex references",
+      "skill executor retirement",
+      "cli-codex deprecation plan",
+      "codex cli skill retirement plan",
+      "remove cli-codex executor",
+      "skill graph cleanup",
+      "cli-codex deprecation tasks",
+      "codex cli retirement tasks",
+      "executor cleanup tasks",
+      "cli-codex deprecation decision"
+    ],
+    "key_topics": [
+      "cli-codex",
+      "deprecation",
+      "codex",
+      "cli",
+      "skill",
+      "retirement",
+      "remove",
+      "references",
+      "executor",
+      "plan",
+      "graph",
+      "cleanup"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "README.md",
+      "AGENTS.md",
+      ".codex/config.toml",
+      ".codex/README.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "README.md",
+        "source": "derived"
+      },
+      {
+        "name": "AGENTS.md",
+        "kind": "doc",
+        "path": "AGENTS.md",
+        "source": "derived"
+      },
+      {
+        "name": "config.toml",
+        "kind": "file",
+        "path": ".codex/config.toml",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Codex Desktop App",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Validate Codex Desktop",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Skill Advisor",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Implement",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Planning Evidence",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Source",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Added Codex Desktop App",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scaffold Level",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`cli-codex` remains a first-class skill and executor in active OpenCode surfaces even though the user wants it deprecated",
+    "created_at": "2026-06-30T06:25:16Z",
+    "last_save_at": "2026-12-11T15:09:11.014Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:d3bb7162323fae348b31b21ac9b1b46a18df3a5d245251669d86cf24f1d128e4",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "f34d9f6a01665ba181dcfd9a7fe31a50c3b9251b72dc8c44d212ac468ee7b188",
+      "plan.md": "497a21f4cf7f1030608aff4bb0d3d4f10506b24ff0886f64e3d428606b07a8d7",
+      "tasks.md": "3f8d505b438fbac28b1ed96fbbbd9eb300f1d5554e2085c75c39d27d1203215b",
+      "decision-record.md": "04c466eddd61811149e8b75a9bf8ff6c16c4eb6f095aaab8b266db13ab1146de",
+      "implementation-summary.md": "bfa0715b05fdb59ae941b5ed5bda7d90a8efeee95244b3506360a5c136a293e1"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

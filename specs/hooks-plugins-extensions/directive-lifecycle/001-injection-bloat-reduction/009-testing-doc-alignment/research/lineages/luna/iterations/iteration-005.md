@@ -20,9 +20,9 @@ Search all 41 playbooks for indirect Gate-3 delivery wording that does not use t
 
 The indirect sweep still resolves to the same three root playbooks and no receipt/epoch/post-emission/suppression language:
 
-- .opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:444 calls the sessionStart/preToolUse/sessionEnd table “live-confirmed delivery.” This is host-event delivery, not Gate-3 question delivery or a receipt confirmation.
-- .opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md:502-504 checks the generic Codex hook stdout shape ({}/additionalContext and an Advisor brief). It does not assert a Gate-3 receipt or lifecycle epoch.
-- .opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:456-464 is the already-verified CU-014 non-delivery contract.
+- .opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:444 calls the sessionStart/preToolUse/sessionEnd table “live-confirmed delivery.” This is host-event delivery, not Gate-3 question delivery or a receipt confirmation.
+- .opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md:502-504 checks the generic Codex hook stdout shape ({}/additionalContext and an Advisor brief). It does not assert a Gate-3 receipt or lifecycle epoch.
+- .opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:456-464 is the already-verified CU-014 non-delivery contract.
 - Codex lines 324, 520, 604, and 622 use “skip Gate 3” as a pre-approved setup condition, or use “observed/confirming” for approvals, session continuity, template output, or generated code. Those are not delivery-state assertions.
 - OpenCode line 280 uses “skip Gate 3” as a test fixture precondition and “emits” for a memory MCP tool event, not the Gate-3 question observer.
 

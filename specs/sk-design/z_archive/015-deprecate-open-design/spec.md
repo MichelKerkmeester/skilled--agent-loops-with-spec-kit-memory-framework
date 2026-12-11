@@ -89,7 +89,7 @@ Leave zero live references to the Open Design transport in the main workspace wh
 - Strip references from runtime agents: `.opencode/agents/design.md`, `deep-alignment.md`; `.claude/agents/*`; `.codex/agents/*.toml`; `.pi/agents/*.md`.
 - Strip references from commands: `.opencode/commands/interface/design.md`, `design-reference.md`; `.opencode/commands/doctor/mcp.md`, `doctor-mcp-install.yaml`; `.opencode/install-guides/README.md`.
 - Strip references from deep-alignment: `system-deep-loop/deep-alignment/` adapters, feature-catalog, playbook, scripts, tests.
-- Strip references from sibling skills: `mcp-code-mode/` (tool-catalog, route-guard), `mcp-tooling/mcp-figma/` docs, `cli-external-orchestration/*` SKILL.md + playbook, `sk-code` mcp-server-authoring checklist, `sk-prompt` improve docs + design-generation-patterns, `sk-doc` fixtures/tests/templates, `system-spec-kit` manual-testing-playbook + eval ground-truth, `system-skill-advisor` corpus (`skill_advisor.py`, `skill-graph.json`).
+- Strip references from sibling skills: `mcp-code-mode/` (tool-catalog, route-guard), `mcp-tooling/mcp-figma/` docs, `system-cli-orchestration/*` SKILL.md + playbook, `sk-code` mcp-server-authoring checklist, `sk-prompt` improve docs + design-generation-patterns, `sk-doc` fixtures/tests/templates, `system-spec-kit` manual-testing-playbook + eval ground-truth, `system-skill-advisor` corpus (`skill_advisor.py`, `skill-graph.json`).
 - Update root docs: `README.md`, `AGENTS.md`, `BARTER.md`.
 - Update compiled-routing fixture `009-parent-hub-rollout/006-sk-design/fixtures/canary-cases.v1.json` (or mark not-live, per review).
 - Write `review/` packet: 10 iterations, `review-report.md`.
@@ -121,7 +121,7 @@ Leave zero live references to the Open Design transport in the main workspace wh
 | `.opencode/install-guides/README.md` | Modify | Remove install entry |
 | `.opencode/skills/system-deep-loop/deep-alignment/**` | Modify | Remove adapter docs/scripts/tests referencing the transport |
 | `.opencode/skills/mcp-code-mode/**`, `.opencode/skills/mcp-tooling/mcp-figma/**` | Modify | Remove comparison/route references |
-| `.opencode/skills/cli-external-orchestration/**` | Modify | Remove open-design dispatch references |
+| `.opencode/skills/system-cli-orchestration/**` | Modify | Remove open-design dispatch references |
 | `.opencode/skills/sk-code/sk-code-skilled/assets/checklists/mcp-server-authoring.md` | Modify | Remove example reference |
 | `.opencode/skills/sk-prompt/sk-prompt-improve/**`, `references/design-generation-patterns.md` | Modify | Remove start_run/od patterns |
 | `.opencode/skills/sk-doc/**` (fixtures, tests, templates) | Modify | Remove open-design baselines/validation rules |

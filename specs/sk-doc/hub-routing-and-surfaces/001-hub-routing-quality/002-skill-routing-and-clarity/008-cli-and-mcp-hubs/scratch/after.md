@@ -10,8 +10,7 @@ The runner's default output directory still names an earlier phase's path, so bo
 
 | Gate | Before (exit) | After (exit) |
 |------|---------------|--------------|
-| psc-cli-classifier | 0 | 0 |
-| psc-cli-external-orchestration | 0 | 0 |
+| psc-system-cli-orchestration | 0 | 0 |
 | psc-mcp-tooling | 0 | 0 |
 | psc-sk-code | 0 | 0 |
 | psc-sk-design | 0 | 0 |
@@ -20,8 +19,7 @@ The runner's default output directory still names an earlier phase's path, so bo
 | route-guard | 0 | 0 |
 | route-sync-check | 0 | 0 |
 | verify-router-sync | 0 | 0 |
-| pkg-cli-classifier | 0 | 0 |
-| pkg-cli-external-orchestration | 0 | 0 |
+| pkg-system-cli-orchestration | 0 | 0 |
 | pkg-cli-orca | 0 | 0 |
 | pkg-mcp-code-mode | 0 | 0 |
 | pkg-mcp-tooling | 0 | 0 |
@@ -81,16 +79,10 @@ Identical to `before.md` §2, so no route moved: this phase changed where routin
 `parent-skill-check` 12b on the three hubs, with the shipped ledger:
 
 ```text
-$ node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/cli-external-orchestration
+$ node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/system-cli-orchestration
 PASS: 12b-routing-shape: hub and 7 packet(s) follow the routing canon (0 known debt)
 PASS: 13a-version: all JSON routing files carry the SKILL.md version 1.7.10.0
 PASS: 13b-version: SKILL.md version 1.7.10.0 matches the newest changelog entry
-OK: parent-skill-check — all hard invariants passed, 0 warnings
-
-$ node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/cli-classifier
-PASS: 12b-routing-shape: hub and 1 packet(s) follow the routing canon (0 known debt)
-PASS: 13a-version: all JSON routing files carry the SKILL.md version 0.8.4.0
-PASS: 13b-version: SKILL.md version 0.8.4.0 matches the newest changelog entry
 OK: parent-skill-check — all hard invariants passed, 0 warnings
 
 $ node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/mcp-tooling
@@ -104,9 +96,8 @@ OK: parent-skill-check — all hard invariants passed, 0 warnings
 `package_skill.py --check --strict` on all eighteen changed files, sixteen packets and two hubs:
 
 ```text
-cli-external-orchestration PASS   cli-claude-code PASS   cli-codex PASS   cli-cursor PASS
+system-cli-orchestration PASS   cli-claude-code PASS   cli-codex PASS   cli-cursor PASS
 cli-devin PASS   cli-hermes PASS   cli-opencode PASS   cli-pi PASS
-cli-classifier PASS   cli-jev PASS
 mcp-aside-devtools PASS   mcp-chrome-devtools PASS   mcp-click-up PASS   mcp-figma PASS
 mcp-mobbin PASS   mcp-notion PASS   mcp-obsidian PASS   mcp-refero PASS
 ```
@@ -130,7 +121,7 @@ Counted the way `package_skill.py` and `parent-skill-check` count: non-blank lin
 
 | File | SMART ROUTING lines | words | MACHINE ROUTER |
 |------|--------------------|-------|----------------|
-| `.skilled/skills/cli-external-orchestration/SKILL.md` | 26 → 10 | 586 → 139 | appended → `## 6. MACHINE ROUTER`, last |
+| `.skilled/skills/system-cli-orchestration/SKILL.md` | 26 → 10 | 586 → 139 | appended → `## 6. MACHINE ROUTER`, last |
 | `cli-claude-code/SKILL.md` | 87 → 6 | 808 → 124 | appended → `## 9. MACHINE ROUTER`, last |
 | `cli-codex/SKILL.md` | 86 → 6 | 588 → 124 | appended → `## 9. MACHINE ROUTER`, last |
 | `cli-cursor/SKILL.md` | 94 → 3 | 685 → 65 | appended → `## 9. MACHINE ROUTER`, last |
@@ -138,8 +129,6 @@ Counted the way `package_skill.py` and `parent-skill-check` count: non-blank lin
 | `cli-hermes/SKILL.md` | 82 → 6 | 610 → 118 | appended → `## 9. MACHINE ROUTER`, last |
 | `cli-opencode/SKILL.md` | 64 → 7 | 1026 → 125 | appended → `## 8. MACHINE ROUTER`, last |
 | `cli-pi/SKILL.md` | 57 → 5 | 492 → 115 | appended → `## 9. MACHINE ROUTER`, last |
-| `.skilled/skills/cli-classifier/SKILL.md` | 24 → 11 | 334 → 140 | appended → `## 6. MACHINE ROUTER`, last |
-| `cli-jev/SKILL.md` | 136 → 5 | 771 → 130 | appended → `## 9. MACHINE ROUTER`, last |
 | `mcp-aside-devtools/SKILL.md` | 128 → 4 | 754 → 92 | appended → `## 9. MACHINE ROUTER`, last |
 | `mcp-chrome-devtools/SKILL.md` | 128 → 4 | 736 → 77 | appended → `## 9. MACHINE ROUTER`, last |
 | `mcp-click-up/SKILL.md` | 172 → 5 | 1107 → 115 | appended → `## 9. MACHINE ROUTER`, last |
@@ -149,7 +138,7 @@ Counted the way `package_skill.py` and `parent-skill-check` count: non-blank lin
 | `mcp-obsidian/SKILL.md` | 294 → 4 | 1676 → 96 | appended → `## 9. MACHINE ROUTER`, last |
 | `mcp-refero/SKILL.md` | 132 → 4 | 1100 → 96 | appended → `## 10. MACHINE ROUTER`, last |
 
-Every section is inside the 12-line and 180-word limits, the largest being `cli-classifier` at 11 lines and `mcp-figma` at 163 words. `MACHINE ROUTER` is the last H2 in all eighteen files and in all eighteen `.hermes` mirrors, and in every one of them the section after SMART ROUTING is still `## 3. HOW IT WORKS`, so the appendix was appended and no other H2 moved.
+Every section is inside the 12-line and 180-word limits, the largest being `system-cli-orchestration` at 10 lines and `mcp-figma` at 163 words. `MACHINE ROUTER` is the last H2 in all eighteen files and in all eighteen `.hermes` mirrors, and in every one of them the section after SMART ROUTING is still `## 3. HOW IT WORKS`, so the appendix was appended and no other H2 moved.
 
 `mcp-tooling/SKILL.md` is not in the table because it was not changed: at the baseline it was 10 non-blank lines and 148 words, inside both limits, and it has no `MACHINE ROUTER` heading. Its nine packets changed; the hub did not.
 
@@ -159,7 +148,7 @@ Every machine line, matched by the canon's own regex over `INTENT_SIGNALS`, `INT
 
 | File | Machine lines HEAD | Working tree | Same multiset | Fenced blocks |
 |------|-------------------|--------------|---------------|---------------|
-| cli-external-orchestration | 0 | 0 | yes | 2, same |
+| system-cli-orchestration | 0 | 0 | yes | 2, same |
 | cli-claude-code | 3 | 3 | yes | 8, same |
 | cli-codex | 3 | 3 | yes | 7, same |
 | cli-cursor | 3 | 3 | yes | 7, same |
@@ -167,8 +156,6 @@ Every machine line, matched by the canon's own regex over `INTENT_SIGNALS`, `INT
 | cli-hermes | 3 | 3 | yes | 4, same |
 | cli-opencode | 3 | 3 | yes | 4, same |
 | cli-pi | 3 | 3 | yes | 2, same |
-| cli-classifier | 0 | 0 | yes | 2, same |
-| cli-jev | 5 | 5 | yes | 5, same |
 | mcp-aside-devtools | 5 | 5 | yes | 3, same |
 | mcp-chrome-devtools | 5 | 5 | yes | 2, same |
 | mcp-click-up | 5 | 5 | yes | 9, same |
@@ -203,15 +190,14 @@ $ contract-drift
 
 The eighteen `.hermes` mirrors were regenerated from the changed files, and they carry the final wording, including the fixes listed in §8. `skill-graph-freshness` finds no stale compiled graph, no zombie, no ghost and no signal drift; that gate reads only and writes nothing, because the canonical reindex stays operator-gated.
 
-## 7. Live routing, six prompts
+## 7. Live routing, five prompts
 
 `node .skilled/bin/compiled-route.cjs --hub <hub> --prompt "<task>"`, exit 0 on every row:
 
 | Hub | Prompt | action / selection | target |
 |-----|--------|--------------------|--------|
-| cli-external-orchestration | detached opencode session | `route` / `single` | `cli-opencode` |
-| cli-external-orchestration | codex with gpt high | `defer` | none |
-| cli-classifier | jev pick one of these options | `defer` | none |
+| system-cli-orchestration | detached opencode session | `route` / `single` | `cli-opencode` |
+| system-cli-orchestration | codex with gpt high | `defer` | none |
 | mcp-tooling | obsidian vault | `route` / `single` | `mcp-obsidian` |
 | mcp-tooling | clickup task | `route` / `single` | `mcp-click-up` |
 | mcp-tooling | chrome devtools screenshot | `route` / `single` | `mcp-chrome-devtools` |

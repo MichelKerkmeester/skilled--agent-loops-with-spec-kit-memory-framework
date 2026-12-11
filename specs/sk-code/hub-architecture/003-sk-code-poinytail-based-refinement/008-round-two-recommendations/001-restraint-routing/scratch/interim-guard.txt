@@ -1,5 +1,4 @@
-  cli-classifier              fresh
-  cli-external-orchestration  fresh
+  system-cli-orchestration  fresh
   mcp-tooling                 fresh
   sk-code                     stale-manifest
   sk-design                   fresh

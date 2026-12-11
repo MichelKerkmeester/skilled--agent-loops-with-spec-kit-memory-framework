@@ -24,10 +24,10 @@ This detached run used repository-local evidence only. No web, external connecto
 
 | ID | Source | Role |
 |---|---|---|
-| R6 | .opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:28-70 | P1 detailed catalog finding |
-| R7 | .opencode/skills/cli-external-orchestration/feature-catalog/feature-catalog.md:69-77 | P2 root catalog finding |
-| R8 | .opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:444-486 | Host-event and prebind playbook contracts |
-| R9 | .opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:15-49 | Authoritative prompt-event non-delivery contract |
+| R6 | .opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:28-70 | P1 detailed catalog finding |
+| R7 | .opencode/skills/system-cli-orchestration/feature-catalog/feature-catalog.md:69-77 | P2 root catalog finding |
+| R8 | .opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:444-486 | Host-event and prebind playbook contracts |
+| R9 | .opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:15-49 | Authoritative prompt-event non-delivery contract |
 
 ## Search coverage
 

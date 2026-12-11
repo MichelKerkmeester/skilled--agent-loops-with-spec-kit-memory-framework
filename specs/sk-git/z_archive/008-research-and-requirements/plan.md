@@ -82,7 +82,7 @@ Run independent research lineages over the same charter question, one per model.
 | `parallel-git-luna` | GPT-5.6-LUNA, effort `max`, tier `fast` | `cli-codex` | `--model gpt-5.6-luna -c model_reasoning_effort="max" -c service_tier="fast"` | 5 | Complete |
 | `parallel-git-glm` | GLM-5.2 | `cli-opencode` | opencode run with the GLM-5.2 model id | 0 | Dropped for safety |
 
-The fan-out ran through the sanctioned `deep-research` mode packet (`fanout-run.cjs --executors`), not a raw `codex exec` loop. Dispatch contracts were frozen for the phase: read `cli-external-orchestration/cli-codex/SKILL.md` before composing any dispatch. Each lineage ran read-only research (writing only its own lineage iteration files). GLM was dropped because its executor required `--dangerously-skip-permissions` on the shared dirty tree.
+The fan-out ran through the sanctioned `deep-research` mode packet (`fanout-run.cjs --executors`), not a raw `codex exec` loop. Dispatch contracts were frozen for the phase: read `system-cli-orchestration/cli-codex/SKILL.md` before composing any dispatch. Each lineage ran read-only research (writing only its own lineage iteration files). GLM was dropped because its executor required `--dangerously-skip-permissions` on the shared dirty tree.
 
 ### Lineage layout
 

@@ -56,7 +56,6 @@ No finding has a case that produces a wrong result on this dimension. The observ
 
 ## Edge Cases
 
-- Two dated benchmark probe scripts still name the removed `dispatch/` folder: `.skilled/skills/cli-classifier/cli-jev/benchmark/reports/2026-09-20-post-migration-reverification/raw/preflight-probe.sh:18` and `preflight-probe2.sh:13` point at `.skilled/hooks/dispatch/claude/dispatch-preflight-lint.mjs`. They are historical raw evidence from a September run and are not in `reviewScopeFiles`; D3 keeps historical artifacts as written. Recorded as context, not a finding.
 - `goal-context.ts` and `prompt-advisor.ts` import no hook flags at all; the phase 5 line "six Pi adapters, one import each" describes the edit set, not six hook-flag consumers. No dangling specifier follows from it.
 - Pi uses concern `session-lifecycle` for the primary-reconcile check while DSH uses `primary-reconcile`. D1 freezes concern keys for operator-config compatibility, so the difference is recorded and not changed.
 - A linked worktree still judges orphans against its own tree (phase 6 known limitation 1); that is why `--check` is the only mode allowed through the guard.

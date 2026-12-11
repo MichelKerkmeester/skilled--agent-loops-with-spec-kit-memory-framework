@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Thirty-one workflows answer a pull request, and 32 of the repository's 33 workflows have no `concurrency:` group (`research.md:101`), so two pushes to one PR leave two full runs racing and the older verdict is thrown away only after it has been paid for",
     "created_at": "2026-10-23T08:47:51Z",
-    "last_save_at": "2026-11-10T05:47:56.743Z",
+    "last_save_at": "2026-12-11T15:09:21.036Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:7c3212ed56abde2fcec41ca9616077ec1f1f9235555df8cc3f81f642fa839665",
+    "source_fingerprint": "sha256:ec57a89b5c434d8756ab03fa494c1ad27f152ef544671d06f9500a3260af3ddc",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "032896fd9133907522f6431e2119fe2b3548fcc161a147a53f0cfacb121fec1c",
       "plan.md": "b0c51ce0f8c4f149439176104907322af73f333fbb7996462235e785237a40b4",
-      "tasks.md": "85d964bc9a484a0e2ec454f595944e5583e5b1a10a7bbd2bdba8964b05cc2f00",
-      "decision-record.md": "1b91c5eb84746d5f807d08b389a8705ef1035c8c76f906117aff45282c60e0ae",
-      "implementation-summary.md": "67d934cd878c8320c219a7c5033001cc33cd5d97a53c133558ee1cf61d450641"
+      "tasks.md": "335eb5a93eb270aa6fba5cb153f642f438c768b23d6f3d519630a95621d7e302",
+      "decision-record.md": "ff49917f85b0268aaa91f7dd889d82b7e845c19a6b6629413e52917ce723509c",
+      "implementation-summary.md": "3d619c11f57fa709f722ed8f403491595572a5bf6bb1666d574a3e984177640b"
     },
     "last_active_at": null
   }

@@ -145,17 +145,17 @@
     ],
     "causal_summary": "The containment packet changed the deep-loop runtime, its commands, protocols, catalogs, agents and packet docs across twenty phases",
     "created_at": "2026-09-20T08:33:40.387Z",
-    "last_save_at": "2026-11-10T05:40:45.154Z",
+    "last_save_at": "2026-12-11T15:09:16.277Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:dc33ccc01ddb17b93e7f083e80b9b5a61fe60dd2b43c888aba3a51f40870bba7",
+    "source_fingerprint": "sha256:f5c66f1f7282f559b02c683aba2b35e0e788dc25cab026ecfa28e65dab1c0e94",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "5d79e2213a2c7e8a68c85f6a6a3f5ede9f357ee4cb97fa5eeecf455271a74079"
+      "spec.md": "5d362c44e5efd7b73751deabdf807971a5598764c587b49b9eecd613f50b4386"
     },
     "last_active_child_id": "system-deep-loop/loop-architecture/001-deep-loop-innovation/006-runtime-docs-and-integrity-hardening/013-deep-loop-alignment-review/017-guard-index-and-parent-doc-fixes",
     "last_active_at": null

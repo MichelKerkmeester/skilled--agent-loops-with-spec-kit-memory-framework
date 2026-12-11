@@ -1,0 +1,2271 @@
+[
+  {
+    "id": "BAT-02",
+    "source_id": "S14-packet-validate:specs/agents-md/instruction-file-architecture/004-prompting-guide-alignment",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents-md/instruction-file-architecture/004-prompting-guide-alignment",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents-md/instruction-file-architecture/004-prompting-guide-alignment (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents-md/instruction-file-architecture/004-prompting-guide-alignment",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents-md/instruction-file-architecture/004-prompting-guide-alignment --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/agents-md/instruction-file-architecture/004-prompting-guide-alignment: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-03",
+    "source_id": "S14-packet-validate:specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Slim the repo rule system: hook-delivered reply card, action rules moved into owning skills, router and Gate 5 retired' drifted from fresh 'The repo rules reach a session only whe\nFAIL specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-04",
+    "source_id": "S14-packet-validate:specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 1: action-rules-to-skills' drifted from fresh 'The seven action rules load only when a session reads the router and then the rule, a path skipped before 19.1% of first write\nFAIL specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-05",
+    "source_id": "S14-packet-validate:specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 4: reference-routing-wiring' drifted from fresh 'Phase 1 moved seven rules into skill folders, but no router or skill doc names them, so an agent reaches them only through `\nFAIL specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-06",
+    "source_id": "S14-packet-validate:specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 5: authoring-alignment' drifted from fresh 'The authoring mode quoted 255 phrases across 13 rule files and used moved action rules as its examples'\nFAIL specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-07",
+    "source_id": "S14-packet-validate:specs/agents/002-orchestrate-external-cli-delegation",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents/002-orchestrate-external-cli-delegation",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents/002-orchestrate-external-cli-delegation (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents/002-orchestrate-external-cli-delegation",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents/002-orchestrate-external-cli-delegation --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/agents/002-orchestrate-external-cli-delegation: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-08",
+    "source_id": "S14-packet-validate:specs/agents/006-agent-contract-and-registry-alignment",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents/006-agent-contract-and-registry-alignment",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents/006-agent-contract-and-registry-alignment (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents/006-agent-contract-and-registry-alignment",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents/006-agent-contract-and-registry-alignment --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Fix every contract defect in the eleven agent definition files, add an agent registry that generates the orchestrator rosters, bind agents to skills t' drifted from fresh 'The ele\nFAIL specs/agents/006-agent-contract-and-registry-alignment: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-09",
+    "source_id": "S14-packet-validate:specs/agents/006-agent-contract-and-registry-alignment/006-codex-persona-tool-mapping",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents/006-agent-contract-and-registry-alignment/006-codex-persona-tool-mapping",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents/006-agent-contract-and-registry-alignment/006-codex-persona-tool-mapping (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents/006-agent-contract-and-registry-alignment/006-codex-persona-tool-mapping",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents/006-agent-contract-and-registry-alignment/006-codex-persona-tool-mapping --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 6: codex-persona-tool-mapping' drifted from fresh 'Rule 17 of `cli-codex/SKILL.md` requires every Codex dispatch to inline the agent persona'\nFAIL specs/agents/006-agent-contract-and-registry-alignment/006-codex-persona-tool-mapping: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-10",
+    "source_id": "S14-packet-validate:specs/agents/007-agent-alignment-follow-ups",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents/007-agent-alignment-follow-ups",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents/007-agent-alignment-follow-ups (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents/007-agent-alignment-follow-ups",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents/007-agent-alignment-follow-ups --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Agent alignment follow-ups: close the predecessor's four open findings and every finding of the agent file review' drifted from fresh 'The packet `agents/006-agent-contract-and-re\nFAIL specs/agents/007-agent-alignment-follow-ups: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-11",
+    "source_id": "S14-packet-validate:specs/agents/007-agent-alignment-follow-ups/001-fanout-persona-tool-mapping",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents/007-agent-alignment-follow-ups/001-fanout-persona-tool-mapping",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents/007-agent-alignment-follow-ups/001-fanout-persona-tool-mapping (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents/007-agent-alignment-follow-ups/001-fanout-persona-tool-mapping",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents/007-agent-alignment-follow-ups/001-fanout-persona-tool-mapping --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 1: fanout-persona-tool-mapping' drifted from fresh '`agentPersonaBlock` in the fan-out runner inlines `.skilled/agents/<name>.md` into the prompt of every lineage whose kind\nFAIL specs/agents/007-agent-alignment-follow-ups/001-fanout-persona-tool-mapping: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-12",
+    "source_id": "S14-packet-validate:specs/agents/007-agent-alignment-follow-ups/002-deepseek-harness-persona-probe",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents/007-agent-alignment-follow-ups/002-deepseek-harness-persona-probe",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents/007-agent-alignment-follow-ups/002-deepseek-harness-persona-probe (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents/007-agent-alignment-follow-ups/002-deepseek-harness-persona-probe",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents/007-agent-alignment-follow-ups/002-deepseek-harness-persona-probe --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 2: deepseek-harness-persona-probe' drifted from fresh 'Rule 7 of `cli-deepseek-harness/SKILL.md` requires every dispatch to inline the agent persona, and the personas name R\nFAIL specs/agents/007-agent-alignment-follow-ups/002-deepseek-harness-persona-probe: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-13",
+    "source_id": "S14-packet-validate:specs/agents/007-agent-alignment-follow-ups/005-alignment-report-fixes",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents/007-agent-alignment-follow-ups/005-alignment-report-fixes",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents/007-agent-alignment-follow-ups/005-alignment-report-fixes (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents/007-agent-alignment-follow-ups/005-alignment-report-fixes",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents/007-agent-alignment-follow-ups/005-alignment-report-fixes --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 5: alignment-report-fixes' drifted from fresh '`/local-skilled-alignment` ran on the phase 1 to 4 change on 2026-11-14 and reported eleven findings, ten distinct'\nFAIL specs/agents/007-agent-alignment-follow-ups/005-alignment-report-fixes: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-14",
+    "source_id": "S14-packet-validate:specs/agents/007-agent-alignment-follow-ups/008-orchestrate-routing-and-retry",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents/007-agent-alignment-follow-ups/008-orchestrate-routing-and-retry",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents/007-agent-alignment-follow-ups/008-orchestrate-routing-and-retry (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents/007-agent-alignment-follow-ups/008-orchestrate-routing-and-retry",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents/007-agent-alignment-follow-ups/008-orchestrate-routing-and-retry --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 8: orchestrate-routing-and-retry' drifted from fresh 'The orchestrator routes an \"Evidence / iterative investigation\" request to `@deep-research` and tells itself to dispatc\nFAIL specs/agents/007-agent-alignment-follow-ups/008-orchestrate-routing-and-retry: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-15",
+    "source_id": "S14-packet-validate:specs/agents/007-agent-alignment-follow-ups/011-debug-agent-revert-and-handoff",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents/007-agent-alignment-follow-ups/011-debug-agent-revert-and-handoff",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents/007-agent-alignment-follow-ups/011-debug-agent-revert-and-handoff (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents/007-agent-alignment-follow-ups/011-debug-agent-revert-and-handoff",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents/007-agent-alignment-follow-ups/011-debug-agent-revert-and-handoff --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 11: debug-agent-revert-and-handoff' drifted from fresh 'When a fix fails, Phase 5 of the debug agent goes to the next hypothesis or back to Phase 1 and never undoes the fail\nFAIL specs/agents/007-agent-alignment-follow-ups/011-debug-agent-revert-and-handoff: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-16",
+    "source_id": "S14-packet-validate:specs/agents/007-agent-alignment-follow-ups/020-agent-docs-alignment-research",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents/007-agent-alignment-follow-ups/020-agent-docs-alignment-research",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents/007-agent-alignment-follow-ups/020-agent-docs-alignment-research (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents/007-agent-alignment-follow-ups/020-agent-docs-alignment-research",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents/007-agent-alignment-follow-ups/020-agent-docs-alignment-research --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/agents/007-agent-alignment-follow-ups/020-agent-docs-alignment-research: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-17",
+    "source_id": "S14-packet-validate:specs/agents/007-agent-alignment-follow-ups/021-vibe-budget-default",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents/007-agent-alignment-follow-ups/021-vibe-budget-default",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/agents/007-agent-alignment-follow-ups/021-vibe-budget-default (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/agents/007-agent-alignment-follow-ups/021-vibe-budget-default",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents/007-agent-alignment-follow-ups/021-vibe-budget-default --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 21: vibe-budget-default' drifted from fresh 'Mistral bills a Vibe budget and an API budget separately'\nFAIL specs/agents/007-agent-alignment-follow-ups/021-vibe-budget-default: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-18",
+    "source_id": "S14-packet-validate:specs/commands/002-doctor-audit-and-fixes/001-doctor-command-audit/011-skill-budget",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/commands/002-doctor-audit-and-fixes/001-doctor-command-audit/011-skill-budget",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/commands/002-doctor-audit-and-fixes/001-doctor-command-audit/011-skill-budget (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/commands/002-doctor-audit-and-fixes/001-doctor-command-audit/011-skill-budget",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/commands/002-doctor-audit-and-fixes/001-doctor-command-audit/011-skill-budget --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/commands/002-doctor-audit-and-fixes/001-doctor-command-audit/011-skill-budget: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-19",
+    "source_id": "S14-packet-validate:specs/commands/002-doctor-audit-and-fixes/002-doctor-audit-followups/003-doctor-gates-and-drift",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/commands/002-doctor-audit-and-fixes/002-doctor-audit-followups/003-doctor-gates-and-drift",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/commands/002-doctor-audit-and-fixes/002-doctor-audit-followups/003-doctor-gates-and-drift (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/commands/002-doctor-audit-and-fixes/002-doctor-audit-followups/003-doctor-gates-and-drift",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/commands/002-doctor-audit-and-fixes/002-doctor-audit-followups/003-doctor-gates-and-drift --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/commands/002-doctor-audit-and-fixes/002-doctor-audit-followups/003-doctor-gates-and-drift: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-20",
+    "source_id": "S14-packet-validate:specs/commands/002-doctor-audit-and-fixes/002-doctor-audit-followups/004-doctor-scripts-conformance",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/commands/002-doctor-audit-and-fixes/002-doctor-audit-followups/004-doctor-scripts-conformance",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/commands/002-doctor-audit-and-fixes/002-doctor-audit-followups/004-doctor-scripts-conformance (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/commands/002-doctor-audit-and-fixes/002-doctor-audit-followups/004-doctor-scripts-conformance",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/commands/002-doctor-audit-and-fixes/002-doctor-audit-followups/004-doctor-scripts-conformance --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/commands/002-doctor-audit-and-fixes/002-doctor-audit-followups/004-doctor-scripts-conformance: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-21",
+    "source_id": "S14-packet-validate:specs/commands/005-doctor-symlink-install/006-doctor-helper-handoff",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/commands/005-doctor-symlink-install/006-doctor-helper-handoff",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/commands/005-doctor-symlink-install/006-doctor-helper-handoff (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/commands/005-doctor-symlink-install/006-doctor-helper-handoff",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/commands/005-doctor-symlink-install/006-doctor-helper-handoff --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/commands/005-doctor-symlink-install/006-doctor-helper-handoff: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-22",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/ask-surface-guard/001-ask-surface-enforcement",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/ask-surface-guard/001-ask-surface-enforcement",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/ask-surface-guard/001-ask-surface-enforcement (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/ask-surface-guard/001-ask-surface-enforcement",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/ask-surface-guard/001-ask-surface-enforcement --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/ask-surface-guard/001-ask-surface-enforcement: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-23",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/decision-capture/001-decision-capture",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/decision-capture/001-decision-capture",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/decision-capture/001-decision-capture (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/decision-capture/001-decision-capture",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/decision-capture/001-decision-capture --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/decision-capture/001-decision-capture: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-24",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/009-testing-doc-alignment",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/009-testing-doc-alignment",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/009-testing-doc-alignment (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/009-testing-doc-alignment",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/009-testing-doc-alignment --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/009-testing-doc-alignment: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-25",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/010-playbook-cheapest-model",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/010-playbook-cheapest-model",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/010-playbook-cheapest-model (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/010-playbook-cheapest-model",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/010-playbook-cheapest-model --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/010-playbook-cheapest-model: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-26",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/012-playbook-fails-remediation",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/012-playbook-fails-remediation",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/012-playbook-fails-remediation (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/012-playbook-fails-remediation",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/012-playbook-fails-remediation --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/012-playbook-fails-remediation: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-27",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/015-directive-docs-alignment",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/015-directive-docs-alignment",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/015-directive-docs-alignment (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/015-directive-docs-alignment",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/015-directive-docs-alignment --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/015-directive-docs-alignment: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-28",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/006-dispatch-authorization-hardening",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/006-dispatch-authorization-hardening",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/006-dispatch-authorization-hardening (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/006-dispatch-authorization-hardening",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/006-dispatch-authorization-hardening --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/006-dispatch-authorization-hardening: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-29",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/010-cross-runtime-coverage-and-verification",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/010-cross-runtime-coverage-and-verification",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/010-cross-runtime-coverage-and-verification (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/010-cross-runtime-coverage-and-verification",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/010-cross-runtime-coverage-and-verification --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/directive-lifecycle/002-fable-governor-pi-hook/010-cross-runtime-coverage-and-verification: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-30",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/git-hooks/002-routing-manifest-auto-remint",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/git-hooks/002-routing-manifest-auto-remint",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/git-hooks/002-routing-manifest-auto-remint (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/git-hooks/002-routing-manifest-auto-remint",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/git-hooks/002-routing-manifest-auto-remint --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/git-hooks/002-routing-manifest-auto-remint: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-31",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/git-hooks/004-spec-metadata-auto-remint",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/git-hooks/004-spec-metadata-auto-remint",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/git-hooks/004-spec-metadata-auto-remint (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/git-hooks/004-spec-metadata-auto-remint",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/git-hooks/004-spec-metadata-auto-remint --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/git-hooks/004-spec-metadata-auto-remint: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-32",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-33",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/001-goal-core-and-state",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/001-goal-core-and-state",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/001-goal-core-and-state (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/001-goal-core-and-state",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/001-goal-core-and-state --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/001-goal-core-and-state: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-34",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/003-devin-goal-hooks",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/003-devin-goal-hooks",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/003-devin-goal-hooks (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/003-devin-goal-hooks",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/003-devin-goal-hooks --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/003-devin-goal-hooks: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-35",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/005-pi-goal-hooks",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/005-pi-goal-hooks",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/005-pi-goal-hooks (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/005-pi-goal-hooks",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/005-pi-goal-hooks --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/005-pi-goal-hooks: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-36",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/006-dispatch-shape-coverage",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/006-dispatch-shape-coverage",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/006-dispatch-shape-coverage (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/006-dispatch-shape-coverage",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/006-dispatch-shape-coverage --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/006-dispatch-shape-coverage: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-37",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/007-opencode-plugin-symlinks",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/007-opencode-plugin-symlinks",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/007-opencode-plugin-symlinks (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/007-opencode-plugin-symlinks",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/007-opencode-plugin-symlinks --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/goal/001-goal-hooks-cross-runtime/007-opencode-plugin-symlinks: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-38",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/goal/002-goal-hook-playbooks-and-validation",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/goal/002-goal-hook-playbooks-and-validation",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/goal/002-goal-hook-playbooks-and-validation (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/goal/002-goal-hook-playbooks-and-validation",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/goal/002-goal-hook-playbooks-and-validation --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/goal/002-goal-hook-playbooks-and-validation: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-39",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/goal/003-goal-isolation/004-legacy-cutover-and-docs",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/goal/003-goal-isolation/004-legacy-cutover-and-docs",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/goal/003-goal-isolation/004-legacy-cutover-and-docs (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/goal/003-goal-isolation/004-legacy-cutover-and-docs",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/goal/003-goal-isolation/004-legacy-cutover-and-docs --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/goal/003-goal-isolation/004-legacy-cutover-and-docs: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-40",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/goal/003-goal-isolation/005-verification-and-validation",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/goal/003-goal-isolation/005-verification-and-validation",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/goal/003-goal-isolation/005-verification-and-validation (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/goal/003-goal-isolation/005-verification-and-validation",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/goal/003-goal-isolation/005-verification-and-validation --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/goal/003-goal-isolation/005-verification-and-validation: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-41",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/hook-platform/002-hook-docs-relocation",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/hook-platform/002-hook-docs-relocation",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/hook-platform/002-hook-docs-relocation (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/hook-platform/002-hook-docs-relocation",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/hook-platform/002-hook-docs-relocation --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/hook-platform/002-hook-docs-relocation: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-42",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/hook-platform/007-hub-index-gap-links",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/hook-platform/007-hub-index-gap-links",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/hook-platform/007-hub-index-gap-links (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/hook-platform/007-hub-index-gap-links",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/hook-platform/007-hub-index-gap-links --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Hook hub index gap links and conversation scenario renames' drifted from fresh '`.skilled/hooks` is the index of every runtime hook, plugin and extension, but twelve Vibe guard sc\nFAIL specs/hooks-plugins-extensions/hook-platform/007-hub-index-gap-links: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-43",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme-rewrite/003-literal-hook-renames",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme-rewrite/003-literal-hook-renames",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme-rewrite/003-literal-hook-renames (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme-rewrite/003-literal-hook-renames",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme-rewrite/003-literal-hook-renames --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme-rewrite/003-literal-hook-renames: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-44",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme-rewrite/004-hook-readme-fold-and-rewrite",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme-rewrite/004-hook-readme-fold-and-rewrite",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme-rewrite/004-hook-readme-fold-and-rewrite (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme-rewrite/004-hook-readme-fold-and-rewrite",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme-rewrite/004-hook-readme-fold-and-rewrite --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup-and-readme-rewrite/004-hook-readme-fold-and-rewrite: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-45",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/pi-cache-optimizer/001-pi-caching-like-reasonix",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/pi-cache-optimizer/001-pi-caching-like-reasonix",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/pi-cache-optimizer/001-pi-caching-like-reasonix (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/pi-cache-optimizer/001-pi-caching-like-reasonix",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/pi-cache-optimizer/001-pi-caching-like-reasonix --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/pi-cache-optimizer/001-pi-caching-like-reasonix: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-46",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/pi-cache-optimizer/004-cache-optimizer-absorbs-deep-pi/006-reconcile-extension-documentation",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/pi-cache-optimizer/004-cache-optimizer-absorbs-deep-pi/006-reconcile-extension-documentation",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/pi-cache-optimizer/004-cache-optimizer-absorbs-deep-pi/006-reconcile-extension-documentation (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/pi-cache-optimizer/004-cache-optimizer-absorbs-deep-pi/006-reconcile-extension-documentation",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/pi-cache-optimizer/004-cache-optimizer-absorbs-deep-pi/006-reconcile-extension-documentation --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/pi-cache-optimizer/004-cache-optimizer-absorbs-deep-pi/006-reconcile-extension-documentation: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-47",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/retrieval-integrations/001-sweet-search-integration/004-total-candidate-count",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/retrieval-integrations/001-sweet-search-integration/004-total-candidate-count",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/retrieval-integrations/001-sweet-search-integration/004-total-candidate-count (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/retrieval-integrations/001-sweet-search-integration/004-total-candidate-count",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/retrieval-integrations/001-sweet-search-integration/004-total-candidate-count --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/retrieval-integrations/001-sweet-search-integration/004-total-candidate-count: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-48",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/016-handover-trigger-review",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/016-handover-trigger-review",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/016-handover-trigger-review (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/016-handover-trigger-review",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/016-handover-trigger-review --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/016-handover-trigger-review: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-49",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/026-goal-rebind-shared-core-and-opencode",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/026-goal-rebind-shared-core-and-opencode",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/026-goal-rebind-shared-core-and-opencode (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/026-goal-rebind-shared-core-and-opencode",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/026-goal-rebind-shared-core-and-opencode --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/026-goal-rebind-shared-core-and-opencode: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-50",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/036-review-remediation/008-alignment-findings",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/036-review-remediation/008-alignment-findings",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/036-review-remediation/008-alignment-findings (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/036-review-remediation/008-alignment-findings",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/036-review-remediation/008-alignment-findings --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/036-review-remediation/008-alignment-findings: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-51",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/038-goal-and-workflow-resume/005-opencode-continuation-hop",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/038-goal-and-workflow-resume/005-opencode-continuation-hop",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/038-goal-and-workflow-resume/005-opencode-continuation-hop (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/038-goal-and-workflow-resume/005-opencode-continuation-hop",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/038-goal-and-workflow-resume/005-opencode-continuation-hop --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/038-goal-and-workflow-resume/005-opencode-continuation-hop: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-52",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/038-goal-and-workflow-resume/008-review-advisories",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/038-goal-and-workflow-resume/008-review-advisories",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/038-goal-and-workflow-resume/008-review-advisories (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/038-goal-and-workflow-resume/008-review-advisories",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/038-goal-and-workflow-resume/008-review-advisories --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/038-goal-and-workflow-resume/008-review-advisories: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-53",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/043-vibe-handover-flag-and-live-hop",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/043-vibe-handover-flag-and-live-hop",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/043-vibe-handover-flag-and-live-hop (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/043-vibe-handover-flag-and-live-hop",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/043-vibe-handover-flag-and-live-hop --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/043-vibe-handover-flag-and-live-hop: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-54",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/047-vibe-handover-hardening",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/047-vibe-handover-hardening",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/047-vibe-handover-hardening (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/047-vibe-handover-hardening",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/047-vibe-handover-hardening --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 2 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 47: vibe-handover-hardening' drifted from fresh 'After `prepare`, a looped Vibe session is told \"nothing ends this session\" while the nudge told it the loop ends it'\nFAIL specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/047-vibe-handover-hardening: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-55",
+    "source_id": "S14-packet-validate:specs/hooks-plugins-extensions/spec-gate/001-spec-gate-question-noise",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/hooks-plugins-extensions/spec-gate/001-spec-gate-question-noise",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/hooks-plugins-extensions/spec-gate/001-spec-gate-question-noise (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/hooks-plugins-extensions/spec-gate/001-spec-gate-question-noise",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/hooks-plugins-extensions/spec-gate/001-spec-gate-question-noise --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/hooks-plugins-extensions/spec-gate/001-spec-gate-question-noise: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-56",
+    "source_id": "S14-packet-validate:specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/001-research",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/001-research",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/001-research (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/001-research",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/001-research --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 1: research' drifted from fresh 'The program has to choose a hub contract, mode names, a CLI-versus-Code-Mode rule and a migration scope before it builds anything'\nFAIL specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/001-research: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-57",
+    "source_id": "S14-packet-validate:specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/007-bladebro-parity-and-changelogs",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/007-bladebro-parity-and-changelogs",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/007-bladebro-parity-and-changelogs (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/007-bladebro-parity-and-changelogs",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/007-bladebro-parity-and-changelogs --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 7: bladebro-parity-and-changelogs' drifted from fresh 'Bladebro had no install guide, no manual asset and no scripts, while Aside and Chrome DevTools had all three'\nFAIL specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/007-bladebro-parity-and-changelogs: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-58",
+    "source_id": "S14-packet-validate:specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/015-fix-follow-up-review-findings",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/015-fix-follow-up-review-findings",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/015-fix-follow-up-review-findings (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/015-fix-follow-up-review-findings",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/015-fix-follow-up-review-findings --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 15: fix-follow-up-review-findings' drifted from fresh 'The follow-up deep review after phase 014 returned CONDITIONAL, with 10 P1 findings across four lineages'\nFAIL specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/015-fix-follow-up-review-findings: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-59",
+    "source_id": "S14-packet-validate:specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/017-fleet-front-door-stdin",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/017-fleet-front-door-stdin",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/017-fleet-front-door-stdin (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/017-fleet-front-door-stdin",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/017-fleet-front-door-stdin --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\n  x GENERATED_METADATA_DRIFT: Generated metadata drift found 1 drifted field(s) (enforced): description: stored 'Phase 17: fleet-front-door-stdin' drifted from fresh 'Seven hubs' `SKILL.md` lines and all eight `ROUTER.md` callouts told an agent to run `node .skilled/bin/compiled-route.cjs --\nFAIL specs/mcp/mcp-browser-use/001-mcp-browser-use-hub/017-fleet-front-door-stdin: error rules GENERATED_METADATA_DRIFT,GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-60",
+    "source_id": "S14-packet-validate:specs/mcp/mcp-tooling/z_archive/011-routing-remediation",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/mcp/mcp-tooling/z_archive/011-routing-remediation",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/mcp/mcp-tooling/z_archive/011-routing-remediation (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/mcp/mcp-tooling/z_archive/011-routing-remediation",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/mcp/mcp-tooling/z_archive/011-routing-remediation --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/mcp/mcp-tooling/z_archive/011-routing-remediation: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-61",
+    "source_id": "S14-packet-validate:specs/mcp/mcp-tooling/z_archive/013-mcp-obsidian/001-deep-research",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/mcp/mcp-tooling/z_archive/013-mcp-obsidian/001-deep-research",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/mcp/mcp-tooling/z_archive/013-mcp-obsidian/001-deep-research (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/mcp/mcp-tooling/z_archive/013-mcp-obsidian/001-deep-research",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/mcp/mcp-tooling/z_archive/013-mcp-obsidian/001-deep-research --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/mcp/mcp-tooling/z_archive/013-mcp-obsidian/001-deep-research: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-62",
+    "source_id": "S14-packet-validate:specs/mcp/mcp-tooling/z_archive/013-mcp-obsidian/012-skill-support-extension",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/mcp/mcp-tooling/z_archive/013-mcp-obsidian/012-skill-support-extension",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/mcp/mcp-tooling/z_archive/013-mcp-obsidian/012-skill-support-extension (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/mcp/mcp-tooling/z_archive/013-mcp-obsidian/012-skill-support-extension",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/mcp/mcp-tooling/z_archive/013-mcp-obsidian/012-skill-support-extension --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/mcp/mcp-tooling/z_archive/013-mcp-obsidian/012-skill-support-extension: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-63",
+    "source_id": "S14-packet-validate:specs/mcp/mcp-tooling/z_archive/014-mcp-notion/001-deep-research",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/mcp/mcp-tooling/z_archive/014-mcp-notion/001-deep-research",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/mcp/mcp-tooling/z_archive/014-mcp-notion/001-deep-research (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/mcp/mcp-tooling/z_archive/014-mcp-notion/001-deep-research",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/mcp/mcp-tooling/z_archive/014-mcp-notion/001-deep-research --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/mcp/mcp-tooling/z_archive/014-mcp-notion/001-deep-research: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-64",
+    "source_id": "S14-packet-validate:specs/mcp/mcp-tooling/z_archive/015-notion-to-obisidian-migration/001-deep-research",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/mcp/mcp-tooling/z_archive/015-notion-to-obisidian-migration/001-deep-research",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/mcp/mcp-tooling/z_archive/015-notion-to-obisidian-migration/001-deep-research (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/mcp/mcp-tooling/z_archive/015-notion-to-obisidian-migration/001-deep-research",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/mcp/mcp-tooling/z_archive/015-notion-to-obisidian-migration/001-deep-research --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/mcp/mcp-tooling/z_archive/015-notion-to-obisidian-migration/001-deep-research: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-65",
+    "source_id": "S14-packet-validate:specs/sk-code/code-surfaces/005-sk-code-mobile-cli-deprecation",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/sk-code/code-surfaces/005-sk-code-mobile-cli-deprecation",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/sk-code/code-surfaces/005-sk-code-mobile-cli-deprecation (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/sk-code/code-surfaces/005-sk-code-mobile-cli-deprecation",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/code-surfaces/005-sk-code-mobile-cli-deprecation --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/sk-code/code-surfaces/005-sk-code-mobile-cli-deprecation: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-66",
+    "source_id": "S14-packet-validate:specs/sk-code/code-surfaces/006-frontend-upstream-proposals/002-tooling-fixes",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/sk-code/code-surfaces/006-frontend-upstream-proposals/002-tooling-fixes",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/sk-code/code-surfaces/006-frontend-upstream-proposals/002-tooling-fixes (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/sk-code/code-surfaces/006-frontend-upstream-proposals/002-tooling-fixes",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/code-surfaces/006-frontend-upstream-proposals/002-tooling-fixes --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/sk-code/code-surfaces/006-frontend-upstream-proposals/002-tooling-fixes: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-67",
+    "source_id": "S14-packet-validate:specs/sk-code/code-surfaces/006-frontend-upstream-proposals/006-open-items-and-alignment",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/sk-code/code-surfaces/006-frontend-upstream-proposals/006-open-items-and-alignment",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/sk-code/code-surfaces/006-frontend-upstream-proposals/006-open-items-and-alignment (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/sk-code/code-surfaces/006-frontend-upstream-proposals/006-open-items-and-alignment",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/code-surfaces/006-frontend-upstream-proposals/006-open-items-and-alignment --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/sk-code/code-surfaces/006-frontend-upstream-proposals/006-open-items-and-alignment: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-68",
+    "source_id": "S14-packet-validate:specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-69",
+    "source_id": "S14-packet-validate:specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/008-round-two-recommendations/001-restraint-routing",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/008-round-two-recommendations/001-restraint-routing",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/008-round-two-recommendations/001-restraint-routing (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/008-round-two-recommendations/001-restraint-routing",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/008-round-two-recommendations/001-restraint-routing --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/008-round-two-recommendations/001-restraint-routing: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-70",
+    "source_id": "S14-packet-validate:specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-71",
+    "source_id": "S14-packet-validate:specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/004-webflow-and-obsidian",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/004-webflow-and-obsidian",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/004-webflow-and-obsidian (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/004-webflow-and-obsidian",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/004-webflow-and-obsidian --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/004-webflow-and-obsidian: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-72",
+    "source_id": "S14-packet-validate:specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/005-opencode-and-guards",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/005-opencode-and-guards",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/005-opencode-and-guards (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/005-opencode-and-guards",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/005-opencode-and-guards --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/005-opencode-and-guards: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-73",
+    "source_id": "S14-packet-validate:specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/006-deep-loop-follow-ups",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/006-deep-loop-follow-ups",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/006-deep-loop-follow-ups (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/006-deep-loop-follow-ups",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/006-deep-loop-follow-ups --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/010-round-three-remediation/006-deep-loop-follow-ups: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-74",
+    "source_id": "S14-packet-validate:specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/003-hub-surface-precedence",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/003-hub-surface-precedence",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/003-hub-surface-precedence (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/003-hub-surface-precedence",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/003-hub-surface-precedence --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/003-hub-surface-precedence: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-75",
+    "source_id": "S14-packet-validate:specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/008-session-aware-tie-break",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/008-session-aware-tie-break",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/008-session-aware-tie-break (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/008-session-aware-tie-break",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/008-session-aware-tie-break --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/008-session-aware-tie-break: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-76",
+    "source_id": "S14-packet-validate:specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/012-post-merge-deep-review",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/012-post-merge-deep-review",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/012-post-merge-deep-review (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/012-post-merge-deep-review",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/012-post-merge-deep-review --strict --no-recursive --json\n  x SPEC_DOC_SUFFICIENCY: 1 spec_doc_sufficiency issue(s) found: SPECDOC_SUFFICIENCY_005: goal.md: durable slice is 4117 characters (> 4000). Cut it in the order section 3 of sk-create-goal's references/budget-and-handoff.md gives, and never drop a criterion.\nFAIL specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/012-post-merge-deep-review: error rules SPEC_DOC_SUFFICIENCY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-77",
+    "source_id": "S14-packet-validate:specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/009-pi-guard-classification",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/009-pi-guard-classification",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/009-pi-guard-classification (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/009-pi-guard-classification",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/009-pi-guard-classification --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/009-pi-guard-classification: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-78",
+    "source_id": "S14-packet-validate:specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/003-unread-version-fields",
+    "lane": "battery",
+    "surface": "S14",
+    "standard": ".github/workflows/changed-packet-validation.yml",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/003-unread-version-fields",
+    "line": null,
+    "issue": "S14-packet-validate failed for specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/003-unread-version-fields (exit 1).",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/validate-packet.cjs specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/003-unread-version-fields",
+      "exit": 1,
+      "out": "$ SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/003-unread-version-fields --strict --no-recursive --json\n  x GENERATED_METADATA_INTEGRITY: Generated metadata integrity found 1 violation(s) (enforced): graph-metadata.json: SOURCE_FINGERPRINT_MISMATCH: source_fingerprint does not match a re-derive of the current source docs, the stored derived fields may be stale\nFAIL specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/003-unread-version-fields: error rules GENERATED_METADATA_INTEGRITY (validate.sh exit 2)",
+      "ci_gated": true,
+      "ci_workflows": [
+        "changed-packet-validation.yml > changed-packets > Validate the packets this PR changed"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "X-S14-01",
+    "source_id": "X-S14-01",
+    "lane": "critic",
+    "surface": "S14",
+    "standard": "system-spec-kit packet validation",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": "specs/agents/002-orchestrate-external-cli-delegation/graph-metadata.json",
+    "line": "219",
+    "issue": "The battery reports 77 failing packet validations. All 76 generated-metadata failures are new against origin/main: each packet’s stored fingerprint matches a re-derive from its origin/main documents, while its source documents changed in this worktree and its generated metadata was not refreshed. The remaining failure is a 4,117-character goal that is byte-identical to origin/main. The battery also leaves 793 packets unchecked after its 100-packet limit.",
+    "evidence": {
+      "cmd": "SPECKIT_DRAFT_AUTO_REPAIR=0 bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/agents/002-orchestrate-external-cli-delegation --strict --verbose",
+      "exit": 2,
+      "out": "RESULT: FAILED with SOURCE_FINGERPRINT_MISMATCH at graph-metadata.json. Separate origin/main replay using the fingerprint projection: 76/76 stored fingerprints match; 76/76 source-document sets differ in the current worktree. The other S14 failure is the unchanged oversized goal. This read-only run also hit five unrelated temp-file errors in registry shell bridges."
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-79",
+    "source_id": "S15-ci-contract-drift",
+    "lane": "battery",
+    "surface": "S15",
+    "standard": ".github/workflows",
+    "severity": "P0",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "S15-ci-contract-drift failed (exit 2).",
+    "evidence": {
+      "cmd": "node .skilled/skills/system-deep-loop/runtime/scripts/check-contract-drift.cjs",
+      "exit": 2,
+      "out": "[CONTRACT DRIFT] command=deep/review class=STALE_SOURCE_DIGEST reason=source digest mismatch for .skilled/commands/deep/assets/deep-review.yaml recordedSha256=d2880b0afd8618dccf481a5dc176be759c735493a04adcdb8c73dad504a04640 liveSha256=3676995158f6e57ca38586b30bdf491476b67aafe4dc26c8edf0ce9dbdcaa476\n[CONTRACT DRIFT] command=deep/review class=STALE_SOURCE_DIGEST reason=source digest mismatch for .skilled/skills/system-deep-loop/SKILL.md recordedSha256=8750dd12a413d01160074d8997ee7ccca6aea377f1d04f86f314f4f489fd1e78 liveSha256=333c3efde712affae2353783a2c498badbcbf8b6b711f456fe4d8cc2d75559e5\n[CONTRACT DRIFT] command=deep/review class=STALE_SOURCE_DIGEST reason=source digest mismatch for .skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md recordedSha256=e5db0ff60aa35d424d4630cb5b9cc408c53a9f9c0356eae05c44878d39eb4cf2 liveSha256=66ff4a27733b963059d666bcdfa2785f9c4ef5325866c0ba3ad18f5564bdbf5f\n[CONTRACT DRIFT] command=deep/research class=STALE_SOURCE_DIGEST reason=source digest mismatch for .skilled/commands/deep/assets/deep-research.yaml recordedSha256=1bbd406560b5806c290f869961d141faf501b3bf0e96f11e0017667bb65616f5 liveSha256=c48df0f817ec6e23d5838281c5c0b52cb017674c8fb9ea0eb2f3ffa171b99d3b\n[CONTRACT DRIFT] command=deep/research class=STALE_SOURCE_DIGEST reason=source digest mismatch for .skilled/skills/system-deep-loop/SKILL.md recordedSha256=8750dd12a413d01160074d8997ee7ccca6aea377f1d04f86f314f4f489fd1e78 liveSha256=333c3efde712affae2353783a2c498badbcbf8b6b711f456fe4d8cc2d75559e5\n[CONTRACT DRIFT] command=deep/research class=STALE_SOURCE_DIGEST reason=source digest mismatch for .skilled/skills/system-deep-loop/deep-research/references/protocol/loop-protocol.md recordedSha256=380cfcda8f93d8b325ba54e2b3b06e7402d1054dc44fbc22622b3023a5ba5081 liveSha256=0b2d423a05809a8f048010e896e0bab3c2a4cc8e3e724782423efceac7e835f8",
+      "ci_gated": true,
+      "ci_workflows": [
+        "deep-loop-runtime.yml > deep-loop-runtime > Refuse a stale compiled command contract before the full suite"
+      ]
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "A-2",
+    "source_id": "2",
+    "lane": "A",
+    "surface": "S1",
+    "standard": "sk-code",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs",
+    "line": "169",
+    "issue": "The canary fixture still declares expected actions, selection kinds, modes, and gold outcomes, but typedGold now serializes evaluateRoute results without checking them. If a prompt such as the opencode-single case starts returning the wrong action, the builder will produce a new gold artifact instead of failing, removing the independent regression check. Restore fixture-to-result assertions.",
+    "evidence": {
+      "cmd": "node -e 'const fs=require(\"node:fs\");const base=\".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/\";const s=fs.readFileSync(base+\"harness/build-artifacts.cjs\",\"utf8\");const f=JSON.parse(fs.readFileSync(base+\"fixtures/canary-cases.v1.json\",\"utf8\"));console.log(\"builder references expected fields: \"+[\"expectedAction\",\"expectedSelectionKind\",\"expectedModes\",\"assertGoldExpectations\"].some(k=>s.includes(k)));console.log(\"fixture retains expected fields: \"+f.cases.every(c=>Object.hasOwn(c,\"expectedAction\")&&Object.hasOwn(c,\"gold\")));'",
+      "exit": 0,
+      "out": "builder references expected fields: false\nfixture retains expected fields: true"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": "pre-existing (critic)",
+    "critic_override": {
+      "verdict": "pre-existing",
+      "note": "origin/main’s canary fixture already has expectedAction and gold fields, while its builder has no references to expectedAction, expectedSelectionKind, expectedModes, or assertGoldExpectations.",
+      "lane_severity": "P1"
+    }
+  },
+  {
+    "id": "C-S13-01",
+    "source_id": "C-S13-01",
+    "lane": "C",
+    "surface": "S13",
+    "standard": ".env.example header contract",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/run-plugin-scenario.sh",
+    "line": "13",
+    "issue": "Case: an operator sets EVIDENCE_DIR to change the capture location or RUN_ALARM to change the timeout. The runner documents and reads both overrides, but neither .env.example nor ENV-REFERENCE.md lists them. Add both with their defaults and constraints.",
+    "evidence": {
+      "cmd": "printf 'DOCS\\n'; rg -n 'EVIDENCE_DIR|RUN_ALARM' .env.example .skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md; code=$?; printf 'docs_rg_exit=%s\\nSOURCE\\n' \"$code\"; rg -n 'EVIDENCE_DIR|RUN_ALARM' .skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/run-plugin-scenario.sh; test \"$code\" -eq 1",
+      "exit": 0,
+      "out": "DOCS\ndocs_rg_exit=1\nSOURCE\n13:#   EVIDENCE_DIR  where the run files go (default: .skilled/skills/.state/plugin-utilization\n16:#   RUN_ALARM     whole seconds before the run is killed (default: 600)\n23:#   2 - Usage error, a bad RUN_ALARM, an unusable or outside-the-checkout folder, or the capture proxy did not start\n42:EVID=\"${EVIDENCE_DIR:-$ROOT/.skilled/skills/.state/plugin-utilization}\"\n43:ALARM=\"${RUN_ALARM:-600}\"\n45:  echo \"RUN_ALARM must be a whole number of seconds: $ALARM\" >&2\n54:  */../*) echo \"EVIDENCE_DIR must not contain ..: $EVID\" >&2; exit 2 ;;\n56:  *) echo \"EVIDENCE_DIR must be inside $ROOT: $EVID\" >&2; exit 2 ;;\n64:  *) echo \"EVIDENCE_DIR resolves outside $ROOT: $EVID\" >&2; exit 2 ;;\n70:  *) echo \"EVIDENCE_DIR resolves outside $ROOT: $EVID\" >&2; exit 2 ;;"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": "pre-existing (critic)",
+    "critic_override": {
+      "verdict": "pre-existing",
+      "note": "The origin/main runner is byte-identical and reads both overrides; origin/main .env.example and ENV-REFERENCE.md list neither.",
+      "lane_severity": "P1"
+    }
+  },
+  {
+    "id": "A-1",
+    "source_id": "1",
+    "lane": "A",
+    "surface": "S15",
+    "standard": ".github/workflows",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/commands/deep/assets/compiled/deep-review.contract.markdown",
+    "line": "25",
+    "issue": "The changed deep-loop source files are not reflected in the compiled deep-review and deep-research contracts. Their manifests retain old SHA-256 values, and the contract-drift check exits 2 on six stale digests. Regenerate both compiled contracts so CI can pass.",
+    "evidence": {
+      "cmd": "node .skilled/skills/system-deep-loop/runtime/scripts/check-contract-drift.cjs",
+      "exit": 2,
+      "out": "[CONTRACT DRIFT] command=deep/review class=STALE_SOURCE_DIGEST reason=source digest mismatch for .skilled/commands/deep/assets/deep-review.yaml recordedSha256=d2880b0afd8618dccf481a5dc176be759c735493a04adcdb8c73dad504a04640 liveSha256=3676995158f6e57ca38586b30bdf491476b67aafe4dc26c8edf0ce9dbdcaa476\n[CONTRACT DRIFT] command=deep/review class=STALE_SOURCE_DIGEST reason=source digest mismatch for .skilled/skills/system-deep-loop/SKILL.md recordedSha256=8750dd12a413d01160074d8997ee7ccca6aea377f1d04f86f314f4f489fd1e78 liveSha256=333c3efde712affae2353783a2c498badbcbf8b6b711f456fe4d8cc2d75559e5\n[CONTRACT DRIFT] command=deep/review class=STALE_SOURCE_DIGEST reason=source digest mismatch for .skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md recordedSha256=e5db0ff60aa35d424d4630cb5b9cc408c53a9f9c0356eae05c44878d39eb4cf2 liveSha256=66ff4a27733b963059d666bcdfa2785f9c4ef5325866c0ba3ad18f5564bdbf5f\n[CONTRACT DRIFT] command=deep/research class=STALE_SOURCE_DIGEST reason=source digest mismatch for .skilled/commands/deep/assets/deep-research.yaml recordedSha256=1bbd406560b5806c290f869961d141faf501b3bf0e96f11e0017667bb65616f5 liveSha256=c48df0f817ec6e23d5838281c5c0b52cb017674c8fb9ea0eb2f3ffa171b99d3b\n[CONTRACT DRIFT] command=deep/research class=STALE_SOURCE_DIGEST reason=source digest mismatch for .skilled/skills/system-deep-loop/SKILL.md recordedSha256=8750dd12a413d01160074d8997ee7ccca6aea377f1d04f86f314f4f489fd1e78 liveSha256=333c3efde712affae2353783a2c498badbcbf8b6b711f456fe4d8cc2d75559e5\n[CONTRACT DRIFT] command=deep/research class=STALE_SOURCE_DIGEST reason=source digest mismatch for .skilled/skills/system-deep-loop/deep-research/references/protocol/loop-protocol.md recordedSha256=380cfcda8f93d8b325ba54e2b3b06e7402d1054dc44fbc22622b3023a5ba5081 liveSha256=0b2d423a05809a8f048010e896e0bab3c2a4cc8e3e724782423efceac7e835f8"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": null
+  },
+  {
+    "id": "S2-01",
+    "source_id": "S2-01",
+    "lane": "B",
+    "surface": "S2",
+    "standard": "sk-doc/sk-create-skill",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-cli-orchestration/SKILL.md",
+    "line": "188",
+    "issue": "A maintainer following this ALWAYS rule must add a transport-axis extension and transports[] entry, but the current registry says no transport-axis exists and all eight modes are workflow packets. Remove the obsolete transport-mode contract and align the escalation guidance with the current registry.",
+    "evidence": {
+      "cmd": "rg -n 'transport-axis|transport-mode signal|orderedBundle|expected_workflow_mode|cli-opencode' .skilled/skills/system-cli-orchestration/mode-registry.json .skilled/skills/system-cli-orchestration/hub-router.json .skilled/skills/system-cli-orchestration/SKILL.md .skilled/skills/system-cli-orchestration/manual-testing-playbook/compiled-routing/ordered-bundle-cli-transport-compiled-routing.md",
+      "exit": 0,
+      "out": "mode-registry.json:8 says no transport-axis exists and lists all eight packets as workflow; SKILL.md:188 still requires a transport-axis and transports[] entry."
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": "pre-existing (critic)",
+    "critic_override": {
+      "verdict": "pre-existing",
+      "note": "The origin/main hub registry already says the transport axis belongs to cli-jev in cli-classifier, while the hub SKILL.md already contains the transport-axis ALWAYS rule.",
+      "lane_severity": "P1"
+    }
+  },
+  {
+    "id": "D-S8-01",
+    "source_id": "D-S8-01",
+    "lane": "D",
+    "surface": "S8",
+    "standard": "system-skilled-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-cli-orchestration/graph-metadata.json",
+    "line": "53",
+    "issue": "The probe “Help me choose and invoke the right external CLI for a coding task, including its model and reasoning settings” ranks mcp-code-mode first (0.78) and system-cli-orchestration second (0.70). The hub contract assigns external CLI dispatch to system-cli-orchestration, so this valid dispatch request can be routed to the wrong skill.",
+    "evidence": {
+      "cmd": "printf '%s\\n' 'Help me choose and invoke the right external CLI for a coding task, including its model and reasoning settings.' 'Remove the obsolete classifier skill from advisor routing so CLI delegation goes to the CLI orchestration hub.' | python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-local --batch-stdin --confidence-only --threshold 0",
+      "exit": 0,
+      "out": "Probe 1 top1=mcp-code-mode (0.78); system-cli-orchestration second (0.70). Probe 2 top1=system-cli-orchestration (0.85); system-skilled-advisor second (0.62)."
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "D-S8-02",
+    "source_id": "D-S8-02",
+    "lane": "D",
+    "surface": "S8",
+    "standard": "system-skilled-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-advisor/graph-metadata.json",
+    "line": "71",
+    "issue": "The probe “Remove the obsolete classifier skill from advisor routing so CLI delegation goes to the CLI orchestration hub” ranks system-cli-orchestration first (0.85) and system-skilled-advisor second (0.62). The advisor contract covers skill selection, Gate 2 routing and skill graph work, so this routing-maintenance request can be sent to a skill that does not own it.",
+    "evidence": {
+      "cmd": "printf '%s\\n' 'Help me choose and invoke the right external CLI for a coding task, including its model and reasoning settings.' 'Remove the obsolete classifier skill from advisor routing so CLI delegation goes to the CLI orchestration hub.' | python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py --force-local --batch-stdin --confidence-only --threshold 0",
+      "exit": 0,
+      "out": "Probe 1 top1=mcp-code-mode (0.78); system-cli-orchestration second (0.70). Probe 2 top1=system-cli-orchestration (0.85); system-skilled-advisor second (0.62)."
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": "pre-existing (critic)",
+    "critic_override": {
+      "verdict": "pre-existing",
+      "note": "The origin/main scorer replay ranks cli-external-orchestration at 0.85 over system-skilled-advisor at 0.62, matching the current hub’s 0.85 over 0.62.",
+      "lane_severity": "P1"
+    }
+  },
+  {
+    "id": "PRB-01",
+    "source_id": "P01",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skilled-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P01 \"Help me choose and invoke the right external CLI for a coding task, including its model and reasoning settings.\" expected system-cli-orchestration; top-1 was nothing.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"Help me choose and invoke the right external CLI for a coding task, including its model and reasoning settings.\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was nothing"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-02",
+    "source_id": "P02",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skilled-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P02 \"Remove the obsolete classifier skill from advisor routing so CLI delegation goes to the CLI orchestration hub.\" expected system-skilled-advisor; top-1 was nothing.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"Remove the obsolete classifier skill from advisor routing so CLI delegation goes to the CLI orchestration hub.\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was nothing"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "ENV-01",
+    "lane": "env",
+    "surface": "S13",
+    "standard": ".env.example header contract",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/run-plugin-scenario.sh",
+    "line": "42",
+    "issue": "EVIDENCE_DIR is read in changed code but .env.example does not list it.",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/check-env-tokens.cjs --scope /Users/michelkerkmeester/worktrees/public/674-cli-hub-rename/specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/alignment/skilled-alignment/scope.json --out /Users/michelkerkmeester/worktrees/public/674-cli-hub-rename/specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/alignment/skilled-alignment/env-tokens.json",
+      "exit": 1,
+      "out": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/run-plugin-scenario.sh:42"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "ENV-02",
+    "lane": "env",
+    "surface": "S13",
+    "standard": ".env.example header contract",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/run-plugin-scenario.sh",
+    "line": "43",
+    "issue": "RUN_ALARM is read in changed code but .env.example does not list it.",
+    "evidence": {
+      "cmd": "node ../../../MEGA/Development/Skilled/.skilled/commands/assets/local-skilled-alignment/check-env-tokens.cjs --scope /Users/michelkerkmeester/worktrees/public/674-cli-hub-rename/specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/alignment/skilled-alignment/scope.json --out /Users/michelkerkmeester/worktrees/public/674-cli-hub-rename/specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/alignment/skilled-alignment/env-tokens.json",
+      "exit": 1,
+      "out": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/run-plugin-scenario.sh:43"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-01",
+    "source_id": "S2-validate-document:.skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.md",
+    "lane": "battery",
+    "surface": "S2",
+    "standard": "sk-doc/sk-create-skill",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.md",
+    "line": null,
+    "issue": "S2-validate-document failed for .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.md (exit 1).",
+    "evidence": {
+      "cmd": "python3 .skilled/skills/sk-doc/shared/scripts/validate_document.py .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.md",
+      "exit": 1,
+      "out": "\n❌ INVALID: .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.md\nDocument type: readme\nTotal issues: 3\n\n🚫 Blocking errors (1):\n  - [missing_required_section] Missing required section: overview\n    Fix: Add section with name containing \"overview\"\n\n⚠️ Warnings (2):\n  - [render_section_order] The first H2 should be \"overview\"; found \"Coverage\".\n  - [document_type_fallback] No document type rule matched .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.md, so README rules were applied. Pass --type to choose the rule set.",
+      "ci_gated": false,
+      "ci_workflows": []
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "S4-01",
+    "source_id": "S4-01",
+    "lane": "B",
+    "surface": "S4",
+    "standard": "sk-doc/sk-create-manual-testing-playbook",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-cli-orchestration/manual-testing-playbook/compiled-routing/ordered-bundle-cli-transport-compiled-routing.md",
+    "line": "72",
+    "issue": "The scenario’s source list says hub-router.json contains a transport-mode signal. The registry says the transport-axis does not exist, and the router defines its orderedBundle outcome as multiple explicitly requested executors. Update the source note to describe the current workflow routing fields.",
+    "evidence": {
+      "cmd": "rg -n 'transport-axis|transport-mode signal|orderedBundle|expected_workflow_mode|cli-opencode' .skilled/skills/system-cli-orchestration/mode-registry.json .skilled/skills/system-cli-orchestration/hub-router.json .skilled/skills/system-cli-orchestration/SKILL.md .skilled/skills/system-cli-orchestration/manual-testing-playbook/compiled-routing/ordered-bundle-cli-transport-compiled-routing.md",
+      "exit": 0,
+      "out": "mode-registry.json:8 says no transport-axis exists; hub-router.json:19 defines orderedBundle as multiple explicitly requested executors; the scenario at line 72 names a transport-mode signal."
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": "pre-existing (critic)",
+    "critic_override": {
+      "verdict": "pre-existing",
+      "note": "The origin/main playbook already names a transport-mode signal in hub-router.json; that router defines orderedBundle as multiple explicitly requested executors.",
+      "lane_severity": "P2"
+    }
+  },
+  {
+    "id": "C-S6-01",
+    "source_id": "C-S6-01",
+    "lane": "C",
+    "surface": "S6",
+    "standard": "sk-doc/sk-create-changelog",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/changelog/skilled/v4.2.1.0.md",
+    "line": "493",
+    "issue": "Case: a reader checks the newest root release note for the removal of cli-classifier, its cli-jev transport and the classifier injection screen. The note records the system-cli-orchestration path and version update but omits those removals. Add a concise removal entry.",
+    "evidence": {
+      "cmd": "rg -n -i 'cli.classifier|cli.jev|jev|classifier|injection screen|hosted classifier' .skilled/changelog/skilled/v4.2.1.0.md",
+      "exit": 1,
+      "out": ""
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  }
+]

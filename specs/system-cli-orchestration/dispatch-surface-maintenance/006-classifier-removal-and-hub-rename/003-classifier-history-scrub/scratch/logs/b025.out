@@ -1,0 +1,35 @@
+All 20 files verify clean. Here is what I found and did.
+
+**The batch is clean: the mandated command prints `LEFT: none`.** Seventeen of the twenty files already carried no classifier reference when I arrived, because the interrupted attempt had done that work correctly. I confirmed each of those deletions is sound rather than assuming it: all twelve release bodies still have balanced `<details>` blocks, every table row still matches its header column count, every internal `#c-` link still resolves to a surviving anchor id, and no deleted row left a duplicate or missing `&nbsp;` separator.
+
+Three defects needed fixing, all introduced by that earlier attempt.
+
+1. **Two files lost a section break.** In `release-bodies-after/v4.0.0.3.md` and `release-bodies-before/v4.0.0.3.md` the deleted classifier section took its trailing `&nbsp;` with it, so `## Skill Advisor` became the only H2 in either file without the `&nbsp;` line above it. Every other H2 in both files has one. I restored it, and a recheck now reports no non-conforming H2 in either file.
+
+2. **One file gained a fabricated claim.** `012-small-skill-changelogs/spec.md` read "and 29 more across the other small skills". There are no 29 more. `scratch/lists/012.txt` holds exactly 70 lines, and its per-folder counts are sk-prompt 31, mcp-code-mode 19, cli-orca 11, system-skilled-doctor 9, which sums to 70 with nothing left over. All 29 cli-classifier changelog paths that were cut from that list are confirmed absent from disk. I deleted the invented clause so the sentence lists the four surviving groups and asserts nothing else.
+
+**What I deliberately left alone, because fixing it inside my batch would break more than it fixes.** The row deletions leave aggregate counts one item short, and those counts live in files I do not own.
+
+- The 012 phase's "99 files" appears in eight files of that packet and I own two. Renumbering only mine would split the packet.
+- `001-skill-readmes` says "the seven hubs" while now listing six, "13 tracked files hold 3,052 lines", "14 READMEs", and "Batch D (650 lines)". The same numbers appear in that packet's `goal.md` and `acceptance-criteria.md`, which are outside my batch.
+- `002-mode-packet-readmes` says "41 READMEs" and "45 hard blockers across 12 files". The same figures appear in its `goal.md`, `plan.md`, `tasks.md` and `acceptance-criteria.md`.
+
+For the owner these are arithmetically recoverable from numbers already printed in the same documents, and I checked each: seven hubs becomes six, 13 tracked files and 3,052 lines become 12 and 2,914, Batch D's 650 lines become 512, and the 002 figures become 41 to 40 files, 45 to 39 hard blockers, 12 to 11 files, with its `files=41 lines=8490 hard_sum=45 files_with_hard=12` line becoming 40, 8357, 39, 11. Treat those as my arithmetic, not as measurements. I did not change any version field and did not reflow any text.
+
+**The validator does not pass, and I am reporting that rather than hiding it.** `validate.sh --strict` returns `RESULT: FAILED` on all three packets. Three error classes, none attributable to this batch alone.
+
+- `SOURCE_TAGS` fails repository-wide. I proved it on two untouched `sk-prompt` packets with zero modified files, each printing the same single error and the same `check-source-tags-helper.mjs:25` origin.
+- `GENERATED_METADATA_INTEGRITY` and `GENERATED_METADATA_DRIFT` fail on the two 006 packets. The detail names `graph-metadata.json` with a `SOURCE_FINGERPRINT_MISMATCH` and a drifted `description` field. Those are derived files, they sit outside my batch, and editing source docs invalidates the fingerprint, so I did not run the repair.
+
+Knowledge gaps: I did not establish whether the metadata drift predates my edits, because the earlier attempt had already touched those source docs before my first read, so I cannot attribute it to one pass or the other. I also could not run the validator against pristine HEAD, since the exported tree lacks the built `dist` orchestrator.
+
+Nothing is still running. My temporary export of HEAD has been deleted.
+
+What is yours to do:
+
+1. Run `node .skilled/skills/system-spec-kit/runtime/cli/spec/repair-derived.cjs --folder <folder> --apply` for `001-skill-readmes` and `002-mode-packet-readmes`, then validate once, since `description.json` and `graph-metadata.json` are outside a docs batch's authority. My recommendation is to preview it without `--apply` first.
+2. Decide whether the packet-wide count reconciliation above happens now or in phase 004. My recommendation is now, as one pass per packet, because it spans files that no single batch owns.
+3. Accept `SOURCE_TAGS` as a pre-existing repository failure, or route it to whoever owns the redirect table, since it blocks every packet including untouched ones.
+
+FILES: specs/sk-doc/document-standards/003-changelog-system/010-changelog-layout-retrofit/scratch/release-bodies-after/v4.0.0.3.md, specs/sk-doc/document-standards/003-changelog-system/010-changelog-layout-retrofit/scratch/release-bodies-before/v4.0.0.3.md, specs/sk-doc/document-standards/003-changelog-system/010-changelog-layout-retrofit/012-small-skill-changelogs/spec.md
+LEFT: none

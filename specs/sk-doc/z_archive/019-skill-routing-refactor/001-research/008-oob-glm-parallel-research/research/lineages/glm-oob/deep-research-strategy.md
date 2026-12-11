@@ -22,7 +22,7 @@ synthesis.
 
 ### Prior answer (DO NOT RE-DERIVE)
 Run-1 + Run-2 of sibling packet `021` established: keep `sk-prompt` → `prompt-improve`;
-flip four hubs (`cli-external-orchestration`, `system-deep-loop`, `mcp-tooling`, `sk-design`) to
+flip four hubs (`system-cli-orchestration`, `system-deep-loop`, `mcp-tooling`, `sk-design`) to
 `defaultMode: null` with a routing-helper fallback. The cli hub may additionally be
 "detection-defaulted" via a runtime-detection block. Full study: `021/run2-archive/research.md`.
 This lineage must **diverge**, not re-litigate.
@@ -39,7 +39,7 @@ This lineage must **diverge**, not re-litigate.
 
 ### Ground-truth surfaces read at init
 - All seven parent-hub `hub-router.json` files (sk-doc, sk-code, sk-design, sk-prompt,
-  cli-external-orchestration, system-deep-loop, mcp-tooling).
+  system-cli-orchestration, system-deep-loop, mcp-tooling).
 - `sk-doc/create-skill/assets/skill/skill_smart_router.md` (the canonized router template).
 - `system-skill-advisor/mcp_server/scripts/skill_advisor.py:2810-2866`
   (`_apply_deep_skill_routing_layer` — the *one* precedent where Layer-0 pre-resolves a `(skill, mode)` pair for a Layer-1 hub).

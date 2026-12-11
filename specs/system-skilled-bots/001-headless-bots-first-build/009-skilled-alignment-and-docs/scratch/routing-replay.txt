@@ -79,7 +79,6 @@ ADJ s1 top=sk-prompt@0.9268 bots_rank=- bots-first=no | s2 defer hash=93ebae9de1
 ADJ s1 top=sk-code@0.82 bots_rank=- bots-first=no | s2 defer hash=93ebae9de124 routed=no | pause the build until Monday
 ADJ s1 top=sk-code@0.82 bots_rank=- bots-first=no | s2 defer hash=93ebae9de124 routed=no | run the tests until they pass
 TYPED py=[('command-bots-author', 0.82)] | s1 top=command-bots-author@0.82[/bots:author] bots_rank=1 | /bots:author weekly-digest --repo ~/code/acme
-TYPED py=[('command-bots-run', 0.8368), ('system-skilled-bots', 0.82), ('cli-classifier', 0.82)] | s1 top=command-bots-run@0.8368[/bots:run] bots_rank=1 | /bots:run answer item-42 yes
 TYPED py=[('command-bots-schedule', 0.8527), ('system-skilled-bots', 0.82)] | s1 top=command-bots-schedule@0.8527[/bots:schedule] bots_rank=1 | /bots:schedule pause nightly-cleanup
 TYPED py=[('command-bots-status', 0.8764), ('sk-code', 0.8641), ('system-skilled-bots', 0.82)] | s1 top=command-bots-status@0.8764[/bots:status] bots_rank=1 | /bots:status inbox --json
 SUMMARY in-pass=10 in-fail=4 ood-fail=6 adj-fail=4

@@ -79,6 +79,6 @@ Files reviewed:
 
 ## Recommended Next Focus
 
-Iteration 4: SKILL.md vs references/assets + feature catalog and playbook alignment — for `system-deep-loop`, its modes, `cli-external-orchestration` and its cli-* modes, and `sk-code`, whether each SKILL.md's routing/rules/claims match the files under its `references/`/`assets/`; then audit the `feature-catalog/` and `manual-testing-playbook/` trees under system-deep-loop (hub, runtime, deep-research, deep-review) against the shipped runtime.
+Iteration 4: SKILL.md vs references/assets + feature catalog and playbook alignment — for `system-deep-loop`, its modes, `system-cli-orchestration` and its cli-* modes, and `sk-code`, whether each SKILL.md's routing/rules/claims match the files under its `references/`/`assets/`; then audit the `feature-catalog/` and `manual-testing-playbook/` trees under system-deep-loop (hub, runtime, deep-research, deep-review) against the shipped runtime.
 
 Review verdict: CONDITIONAL

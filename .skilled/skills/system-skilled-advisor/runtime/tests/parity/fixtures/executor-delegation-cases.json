@@ -5,37 +5,37 @@
     {
       "id": "direct-alias-cli-opencode-literal",
       "prompt": "Use cli-opencode to delegate this coding task through OpenCode CLI.",
-      "expectedTop": "cli-external-orchestration",
+      "expectedTop": "system-cli-orchestration",
       "branch": "direct-alias"
     },
     {
       "id": "direct-alias-delegate-to-opencode",
       "prompt": "delegate to opencode and run the ablation suite",
-      "expectedTop": "cli-external-orchestration",
+      "expectedTop": "system-cli-orchestration",
       "branch": "direct-alias"
     },
     {
       "id": "direct-alias-cli-claude-code-literal",
       "prompt": "Use cli-claude-code to delegate the refactor to Claude Code CLI.",
-      "expectedTop": "cli-external-orchestration",
+      "expectedTop": "system-cli-orchestration",
       "branch": "direct-alias"
     },
     {
       "id": "direct-alias-anthropic-second-opinion",
       "prompt": "get an anthropic cli second opinion",
-      "expectedTop": "cli-external-orchestration",
+      "expectedTop": "system-cli-orchestration",
       "branch": "direct-alias"
     },
     {
       "id": "orchestrator-cue-opencode-executor",
       "prompt": "Ask OpenCode with a small-model executor to sweep the architecture and report what this repo is missing.",
-      "expectedTop": "cli-external-orchestration",
+      "expectedTop": "system-cli-orchestration",
       "branch": "orchestrator-cue"
     },
     {
       "id": "orchestrator-cue-opencode-second-opinion",
       "prompt": "Use an OpenCode second opinion for a wide-context read before we decide on the design.",
-      "expectedTop": "cli-external-orchestration",
+      "expectedTop": "system-cli-orchestration",
       "branch": "orchestrator-cue"
     },
     {
@@ -53,37 +53,37 @@
     {
       "id": "direct-alias-cli-codex",
       "prompt": "delegate to codex",
-      "expectedTop": "cli-external-orchestration",
+      "expectedTop": "system-cli-orchestration",
       "branch": "direct-alias"
     },
     {
       "id": "direct-alias-dsh-headless",
       "prompt": "run this task through dsh headless",
-      "expectedTop": "cli-external-orchestration",
+      "expectedTop": "system-cli-orchestration",
       "branch": "direct-alias"
     },
     {
       "id": "direct-alias-delegate-to-vibe",
       "prompt": "delegate to vibe",
-      "expectedTop": "cli-external-orchestration",
+      "expectedTop": "system-cli-orchestration",
       "branch": "direct-alias"
     },
     {
       "id": "conflict-opencode-with-mistral-model",
       "prompt": "use cli-opencode with mistral deepseek-v4-1-flash-1017",
-      "expectedTop": "cli-external-orchestration",
+      "expectedTop": "system-cli-orchestration",
       "branch": "direct-alias"
     },
     {
       "id": "split-handoff-delegate-object-to-codex",
       "prompt": "delegate this refactor to codex using gpt-6.1 terra",
-      "expectedTop": "cli-external-orchestration",
+      "expectedTop": "system-cli-orchestration",
       "branch": "split-handoff"
     },
     {
       "id": "split-handoff-hand-object-off-to-opencode",
       "prompt": "hand the whole sweep off to opencode",
-      "expectedTop": "cli-external-orchestration",
+      "expectedTop": "system-cli-orchestration",
       "branch": "split-handoff"
     },
     {
@@ -131,7 +131,7 @@
     {
       "id": "runtime-surface-beside-codex-handoff",
       "prompt": "use codex to fix the Claude Code Stop hook",
-      "expectedTop": "cli-external-orchestration",
+      "expectedTop": "system-cli-orchestration",
       "branch": "runtime-surface"
     }
   ]

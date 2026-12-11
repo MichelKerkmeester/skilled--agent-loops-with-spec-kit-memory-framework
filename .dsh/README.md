@@ -134,7 +134,7 @@ This run prints the composed config and makes no model call. Keep the command on
 
 ## 6. LIMITS AND KNOWN GAPS
 
-- **The OpenCode Go route is proven but not the default.** A keyed run has answered on that endpoint, as the [DeepSeek Harness provider reference](../.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/providers-and-models.md) records. The comment in the patch file that calls it unverified is older than that run. The composition check in section 5 shows only that the patch applies.
+- **The OpenCode Go route is proven but not the default.** A keyed run has answered on that endpoint, as the [DeepSeek Harness provider reference](../.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/providers-and-models.md) records. The comment in the patch file that calls it unverified is older than that run. The composition check in section 5 shows only that the patch applies.
 - **The top reasoning effort is proven only for LLM Gateway.** Each route patch declares `off`, `high` and `max`. The Gateway run at `max` completed with no `UNSUPPORTED_REASONING_EFFORT` error. Whether OpenCode Go accepts `max` on the wire is still unknown.
 - **A plugin that fails to load runs the rest unguarded.** The runtime prints `did not activate` and carries on. The deep-loop runner fails a lineage whose stderr holds that line, and a keyless boot of the guards patch is the cheap check.
 - **A renamed base row silently disables a patch.** A patch whose target row is missing becomes a loader warning. The composition check in section 5 catches it, so rerun that check after a dsh release change.
@@ -148,7 +148,7 @@ This run prints the composed config and makes no model call. Keep the command on
 - [`SYNC.md`](./SYNC.md): the surface inventory and every drift check
 - [`plugins/repo-guards/README.md`](./plugins/repo-guards/README.md): the bundle and its adapter links
 - [`manual-testing-playbook`](./manual-testing-playbook/manual-testing-playbook.md): the live probes and their evidence rules
-- [the dispatch packet](../.skilled/skills/cli-external-orchestration/cli-deepseek-harness/README.md): the command shape and the rules the preflight enforces
+- [the dispatch packet](../.skilled/skills/system-cli-orchestration/cli-deepseek-harness/README.md): the command shape and the rules the preflight enforces
 - [the hook library](../.skilled/hooks/README.md): the guard cores and their switches
 - [`AGENTS.md`](../AGENTS.md): the shared instruction file
 

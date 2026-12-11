@@ -68,8 +68,7 @@ The check runs in `.github/workflows/routing-registry-drift.yml` next to the int
 
 | Hub | Stage-two terms added to `ROUTER.md` | Vocabulary terms added to `hub-router.json` | Terms removed from the vocabulary and every copy | Trigger-line terms removed |
 |-----|----|----|----|----|
-| cli-classifier | 13 | 0 | 0 | 0 |
-| cli-external-orchestration | 34 of 36 | 0 | 2 (`spec kit runtime`, `spec kit memory`) | 0 |
+| system-cli-orchestration | 34 of 36 | 0 | 2 (`spec kit runtime`, `spec kit memory`) | 0 |
 | mcp-tooling | 59 of 62 | 0 | 3 (`design tokens`, `task list`, alias `dom inspect`) | 0 |
 | sk-code | exempt | 2 (sk-code-quality) | 0 | 8 (sk-code-quality) |
 | sk-design | 55 | 11 (diagram 9, chart 2) | 0 | 4 (diagram 2, chart 2) |

@@ -13,7 +13,6 @@
 .skilled/scripts/git-hooks/pre-commit
 .skilled/scripts/git-hooks/README.md
 .skilled/scripts/git-hooks/tests/pre-commit.test.sh
-.skilled/skills/cli-classifier/graph-metadata.json
 .skilled/skills/sk-code/graph-metadata.json
 .skilled/skills/sk-doc/scripts/tests/test_create_skill_contract.py
 .skilled/skills/sk-doc/scripts/tests/test_validate_catalog_package.py

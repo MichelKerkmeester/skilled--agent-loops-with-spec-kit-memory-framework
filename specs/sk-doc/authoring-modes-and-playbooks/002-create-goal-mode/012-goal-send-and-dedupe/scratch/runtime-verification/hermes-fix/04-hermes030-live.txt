@@ -1,4 +1,4 @@
-HERMES-030 live runs, 2026-09-26, scenario: .skilled/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook/goal-hook/goal-core-binding-by-session-id.md
+HERMES-030 live runs, 2026-09-26, scenario: .skilled/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook/goal-hook/goal-core-binding-by-session-id.md
 Command: the scenario's section 3 command as now written (prompt updated for the brief's objective line), run from the repo root.
 Deviations from the playbook command: OPENCODE_GOAL_STATE_DIR points at a temp dir so the bind never touches .skilled/skills/.state/goal, and SPECKIT_HERMES_READ_ONLY=1 so the plugin refuses write tools. Model, toolsets, turns and budget as written (glm-5.3-flash, -t file,todo, --max-turns 1, --run-budget 90).
 
@@ -7,8 +7,8 @@ START_UTC=2026-09-26T20:18:48Z
 EXIT=0
 ELAPSED_SECONDS=19
 --- stdout
-specs/cli-external-orchestration/071-cli-hermes-creation
-Execute specs/cli-external-orchestration/071-cli-hermes-creation/goal.md.
+specs/system-cli-orchestration/071-cli-hermes-creation
+Execute specs/system-cli-orchestration/071-cli-hermes-creation/goal.md.
 --- stderr
 
 session_id: 20260926_221850_f6df26
@@ -21,9 +21,9 @@ bind record created_at_ms=1790453937322 = 22:18:57.322 local, AFTER the goal sec
 ## Plugin Context: repo-guards-goal
 <!-- hermes-plugin-section-chars:1094 -->
 
-Bound packet: specs/cli-external-orchestration/071-cli-hermes-creation
+Bound packet: specs/system-cli-orchestration/071-cli-hermes-creation
 
-Execute specs/cli-external-orchestration/071-cli-hermes-creation/goal.md.
+Execute specs/system-cli-orchestration/071-cli-hermes-creation/goal.md.
 BINDING: read each phase's goal.md before working that phase; its criteria bind as if written here. PRECEDENCE: parent decisions outrank child detail; child detail outranks any summary of it.
 DONE WHEN:
 - `cli-hermes` is a hub mode and executor kind, proven by checkers and tests
@@ -56,8 +56,8 @@ ELAPSED_SECONDS=18
 SID=20260926_222218_712c46
 SHOW_EXIT=0
 --- stdout
-specs/cli-external-orchestration/071-cli-hermes-creation
-Execute specs/cli-external-orchestration/071-cli-hermes-creation/goal.md.
+specs/system-cli-orchestration/071-cli-hermes-creation
+Execute specs/system-cli-orchestration/071-cli-hermes-creation/goal.md.
 --- stderr
 
 session_id: 20260926_222218_712c46
@@ -67,7 +67,7 @@ goal_present=true
 goal_id=goal-1ea7de78-8ea2-4e7b-9c5e-06a166556936
 status=active
 created_at_ms=1790454141127
-packet_path="specs/cli-external-orchestration/071-cli-hermes-creation"
+packet_path="specs/system-cli-orchestration/071-cli-hermes-creation"
 packet_state=bound
 packet_bound=true
 --- agent log lines for this session
@@ -87,7 +87,7 @@ equals goal.cjs show injection_preview (time field masked): True
 ----- section content -----
 [active_goal:goal-1ea7de78-8ea2-4e7b-9c5e-06a166556936]
 status: active
-objective: Execute specs/cli-external-orchestration/071-cli-hermes-creation/goal.md. BINDING: read each phase's goal.md before working that phase; its criteria bind as if written here. PRECEDENCE: parent decisions outrank child detail; child detail outranks any summary of it.
+objective: Execute specs/system-cli-orchestration/071-cli-hermes-creation/goal.md. BINDING: read each phase's goal.md before working that phase; its criteria bind as if written here. PRECEDENCE: parent decisions outrank child detail; child detail outranks any summary of it.
 criteria:
 - `cli-hermes` is a hub mode and executor kind, proven by checkers and tests
 - A Hermes session here reaches the shared agents, commands, skills and MCP servers
@@ -96,7 +96,7 @@ criteria:
 - (7 more in the goal file)
 goal_prompt:
 Role: Focused hermes execution agent operating under the active session goal.
-Objective: Execute specs/cli-external-orchestration/071-cli-hermes-creation/goal.md. BINDING: read each phase's goal.md before working that phase; its criteria bind as if written here. PRECEDENCE: parent decisions outrank child detail; child detail outranks any summary of it.
+Objective: Execute specs/system-cli-orchestration/071-cli-hermes-creation/goal.md. BINDING: read each phase's goal.md before working that phase; its criteria bind as if written here. PRECEDENCE: parent decisions outrank child detail; child detail outranks any summary of it.
 Context: Use the current conversation, repository files, tests, and active spec constraints as source of truth. Preserve unrelated worktree changes and do not broaden scope.
 Method:
 - Restate the concrete completion condition from available evidence before acting.

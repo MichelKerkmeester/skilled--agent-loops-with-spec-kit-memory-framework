@@ -5,29 +5,16 @@
   "rootCount": 13,
   "results": [
     {
-      "skill": "cli-classifier",
+      "skill": "system-cli-orchestration",
       "command": [
         ".skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py",
-        ".skilled/skills/cli-classifier",
+        ".skilled/skills/system-cli-orchestration",
         "--check",
         "--strict",
         "--json"
       ],
       "exitCode": 0,
-      "stdout": "{\n  \"valid\": true,\n  \"message\": \"Skill is valid!\",\n  \"warnings\": [],\n  \"path\": \"$REPO/.skilled/skills/cli-classifier\"\n}\n",
-      "stderr": ""
-    },
-    {
-      "skill": "cli-external-orchestration",
-      "command": [
-        ".skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py",
-        ".skilled/skills/cli-external-orchestration",
-        "--check",
-        "--strict",
-        "--json"
-      ],
-      "exitCode": 0,
-      "stdout": "{\n  \"valid\": true,\n  \"message\": \"Skill is valid!\",\n  \"warnings\": [],\n  \"path\": \"$REPO/.skilled/skills/cli-external-orchestration\"\n}\n",
+      "stdout": "{\n  \"valid\": true,\n  \"message\": \"Skill is valid!\",\n  \"warnings\": [],\n  \"path\": \"$REPO/.skilled/skills/system-cli-orchestration\"\n}\n",
       "stderr": ""
     },
     {

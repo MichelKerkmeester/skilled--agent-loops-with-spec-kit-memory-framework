@@ -166,8 +166,8 @@ None.
   - Evidence: `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"add a regression test for the route receipt that holds a weak follow-up to the session route"}' --format json` exit 0: top-1 was sk-code
 - **PRB-02** P1 judgment: Probe P03 "make the prompt hook print the outage line instead of nothing when it crashes" expected system-skill-advisor; top-1 was sk-prompt.
   - Evidence: `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"make the prompt hook print the outage line instead of nothing when it crashes"}' --format json` exit 0: top-1 was sk-prompt
-- **PRB-03** P1 judgment: Probe P04 "rotate the session lifecycle clock when dsh starts an agent or finishes compaction" expected system-skill-advisor; top-1 was cli-external-orchestration/cli-deepseek-harness.
-  - Evidence: `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"rotate the session lifecycle clock when dsh starts an agent or finishes compaction"}' --format json` exit 0: top-1 was cli-external-orchestration/cli-deepseek-harness
+- **PRB-03** P1 judgment: Probe P04 "rotate the session lifecycle clock when dsh starts an agent or finishes compaction" expected system-skill-advisor; top-1 was system-cli-orchestration/cli-deepseek-harness.
+  - Evidence: `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"rotate the session lifecycle clock when dsh starts an agent or finishes compaction"}' --format json` exit 0: top-1 was system-cli-orchestration/cli-deepseek-harness
 - **PRB-04** P1 judgment: Probe P05 "strip the pasted reply in the python scorer so it matches the native scorer" expected system-skill-advisor; top-1 was sk-code/sk-code-skilled.
   - Evidence: `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"strip the pasted reply in the python scorer so it matches the native scorer"}' --format json` exit 0: top-1 was sk-code/sk-code-skilled
 - **PRB-05** P1 judgment: Probe P06 "measure how many top-1 advisor routes pass only on the confidence floor" expected system-skill-advisor; top-1 was nothing.
@@ -246,7 +246,7 @@ The critic refuted these or showed they repeat another finding, so they are left
 | P01 | system-skill-advisor | system-skill-advisor | pass |
 | P02 | system-skill-advisor | sk-code | fail |
 | P03 | system-skill-advisor | sk-prompt | fail |
-| P04 | system-skill-advisor | cli-external-orchestration/cli-deepseek-harness | fail |
+| P04 | system-skill-advisor | system-cli-orchestration/cli-deepseek-harness | fail |
 | P05 | system-skill-advisor | sk-code/sk-code-skilled | fail |
 | P06 | system-skill-advisor | - | fail |
 | P07 | sk-code | sk-code/sk-code-review | pass |

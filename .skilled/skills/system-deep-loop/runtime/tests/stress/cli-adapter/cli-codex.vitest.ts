@@ -23,7 +23,7 @@ import {
   CLI_DISPATCH_STACK_ENV,
   validateExecutorDispatchAllowed,
 } from '../../../lib/deep-loop/executor-audit.js';
-import modeRegistry from '../../../../../cli-external-orchestration/mode-registry.json';
+import modeRegistry from '../../../../../system-cli-orchestration/mode-registry.json';
 
 import {
   CLI_ADAPTER_STRESS_MATRIX,

@@ -45,10 +45,8 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
-      ".skilled/hooks/hook-flags.env",
       ".skilled/hooks/shared/hook-flags.cjs",
       ".skilled/hooks/shared/hook-flags.mjs",
-      ".skilled/hooks/shared/hook-flags.ts",
       ".skilled/hooks/shared/hook-flags.sh",
       ".skilled/hooks/shared/hook-flags.test.cjs",
       ".skilled/hooks/hook-flags.env.example",
@@ -58,7 +56,9 @@
       ".skilled/hooks/README.md",
       "scratch/red-flags.txt",
       "scratch/red-adapters.txt",
-      "scratch/red-hermes-arm.txt"
+      "scratch/red-hermes-arm.txt",
+      "scratch/baseline-flags.txt",
+      "scratch/baseline-node.txt"
     ],
     "entities": [
       {
@@ -98,12 +98,6 @@
         "source": "derived"
       },
       {
-        "name": "hook-flags.env",
-        "kind": "file",
-        "path": ".skilled/hooks/hook-flags.env",
-        "source": "derived"
-      },
-      {
         "name": "hook-flags.cjs",
         "kind": "file",
         "path": ".skilled/hooks/shared/hook-flags.cjs",
@@ -113,12 +107,6 @@
         "name": "hook-flags.mjs",
         "kind": "file",
         "path": ".skilled/hooks/shared/hook-flags.mjs",
-        "source": "derived"
-      },
-      {
-        "name": "hook-flags.ts",
-        "kind": "code",
-        "path": ".skilled/hooks/shared/hook-flags.ts",
         "source": "derived"
       },
       {
@@ -176,6 +164,18 @@
         "source": "derived"
       },
       {
+        "name": "baseline-flags.txt",
+        "kind": "file",
+        "path": "scratch/baseline-flags.txt",
+        "source": "derived"
+      },
+      {
+        "name": "baseline-node.txt",
+        "kind": "file",
+        "path": "scratch/baseline-node.txt",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "`isHookEnabled` in `.skilled/hooks/shared/hook-flags.cjs` returns true unless the master switch or one of the concern's kill switches resolves truthy",
     "created_at": "2026-10-25T17:48:08Z",
-    "last_save_at": "2026-11-15T14:28:42.259Z",
+    "last_save_at": "2026-12-11T15:11:17.041Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

@@ -326,7 +326,7 @@ Written for the executing swarm. Follow each rule as written. Where a rule and y
 
 ### Pre-Task Checklist
 - [ ] Read this phase's `spec.md`, this plan and `tasks.md` before the first dispatch
-- [ ] Read `.skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md` sections 3 and 4 before composing the first worker command
+- [ ] Read `.skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md` sections 3 and 4 before composing the first worker command
 - [ ] Confirm the working directory is the build worktree recorded in `../goal.md` section 4, never the main checkout
 - [ ] Confirm `opencode2 models --standalone` lists `llmgateway/deepseek-v4.1-flash-1017`
 - [ ] Save every brief to `scratch/briefs/<task-id>.txt` before dispatching it

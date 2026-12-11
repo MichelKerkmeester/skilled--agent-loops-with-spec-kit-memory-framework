@@ -1,7 +1,7 @@
 <!-- dispatch: devin CL-001; ledger: 2026-09-26T18:44:38Z 2026-09-26T18:48:25Z 0 227 -->
 
 I'll start by noting the Advisor line from my context, then read the scenario file.Scenario understood. Now I'll verify preconditions: hook script exists, `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED` unset, and set up a temp dir for captured output.Preconditions met. Now running the hook smoke test, capturing stdout and stderr separately.Stdout matches (exit 0, `Advisor: live; use sk-git ...`), but stderr is empty — the scenario expects a diagnostic JSONL line with `runtime: "claude"`, `emittedBytes`, and `directivesSuppressed`. Let me check the hook script to see whether diagnostics are gated.The shim captures child stderr via `spawnSync` — let me check whether the advisor target emits the diagnostic JSONL and whether the shim forwards it.`SKILL_ADVISOR_DEBUG=1` is set in this environment, so diagnostics are also persisted to a durable metrics file. Let me locate it to confirm the shim run's diagnostic was generated but lost at the pipe boundary.macOS tmpdir is under `/var/folders`. Checking there.RESULT: FAIL | scenario=CL-001 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `npm --prefix .skilled/skills/system-spec-kit/runtime run build` | — | not run | build output `tsc --build && node scripts/finalize-dist.mjs` | skipped (prebuilt) |

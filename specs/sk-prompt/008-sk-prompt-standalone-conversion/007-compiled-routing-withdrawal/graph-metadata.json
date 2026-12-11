@@ -191,7 +191,7 @@
     ],
     "causal_summary": "Compiled routing serves six parent hubs from a promoted closure with a per-hub activation fence",
     "created_at": "2026-08-28T08:49:39Z",
-    "last_save_at": "2026-09-10T20:45:55.509Z",
+    "last_save_at": "2026-12-11T15:09:03.245Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -200,12 +200,12 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c04c5bd62b0f2137167127e0df9b75c476c0fc7dc2360447204553d295155fb9",
+    "source_fingerprint": "sha256:be9996665e654e4e964e79fd16c362d68b709e57f065c7140232cdfc7bde7b4c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "baccaab889a02f3f974e84582e07a4c4d71296c7b7cf44efd5e2c7b2b00a7a1b",
       "plan.md": "299568184b0b8b97ab6c3fc8c1f9e5453dcc6ba1fdb21853b7b82aea270a2e6d",
-      "tasks.md": "00c1d97a246b0c504aa9320e6a05a1123854d491d29d27cade9cd9d84035f638",
+      "tasks.md": "705871eafc3bcd8965f83f56841a0de82a5fe5ea701164563a008fbff7274c35",
       "implementation-summary.md": "e0cc5a8bcbb93fee0d60c46a614bc62a30368308f1825ee62532d5d022ec0808"
     },
     "last_active_child_id": null,

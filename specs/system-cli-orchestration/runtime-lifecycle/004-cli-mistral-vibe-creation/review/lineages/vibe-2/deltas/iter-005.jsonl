@@ -1,0 +1,12 @@
+{"type":"finding","id":"R5-P2-001","severity":"P2","title":"Three hooks gate on a post_tool field value the reference doc records as unobserved","file":".vibe/plugins/repo-guards/post-edit-quality.mjs:45","iteration":5}
+{"type":"finding","id":"R5-P2-002","severity":"P2","title":"dist-freshness.mjs re-implements the shared sessionDirFor instead of importing it","file":".vibe/plugins/repo-guards/dist-freshness.mjs:53-55","iteration":5}
+{"type":"finding","id":"R5-P2-003","severity":"P2","title":"The port map records a clean hook verdict for two plugins whose tool registrations the port drops","file":".skilled/skills/system-cli-orchestration/cli-mistral-vibe/references/guards-and-hooks.md:122","iteration":5}
+{"type":"classification","detail":"traceability and maintainability (guards and port map): 3 P2 (two matrix/evidence, one instance-only). No new P0 or P1; R1-P1-001 remains active.","iteration":5}
+{"type":"traceability_check","protocolId":"spec_code","status":"partial","iteration":5}
+{"type":"traceability_check","protocolId":"checklist_evidence","status":"notApplicable","iteration":5}
+{"type":"traceability_check","protocolId":"agent_cross_runtime","status":"partial","iteration":5}
+{"type":"traceability_check","protocolId":"playbook_capability","status":"partial","iteration":5}
+{"type":"ruled_out","direction":"A missing binding in .vibe/hooks.toml","reason":"The count is 18 and the event split matches the doc","iteration":5}
+{"type":"ruled_out","direction":"An unclassified OpenCode plugin","reason":"All 21 rows are present","iteration":5}
+{"type":"ruled_out","direction":"post-edit-quality running on a failed write","reason":"The tool_status gate at line 45 covers it and line 55 covers a file that does not exist","iteration":5}
+{"type":"ruled_out","direction":"dist-freshness throwing on a missing python3","reason":"runChecker returns String(result.stdout ?? '') so a spawn error yields an empty banner","iteration":5}

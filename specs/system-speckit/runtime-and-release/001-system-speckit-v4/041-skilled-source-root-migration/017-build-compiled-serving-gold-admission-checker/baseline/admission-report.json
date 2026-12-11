@@ -3,7 +3,7 @@
   "ok": false,
   "hubs": [
     {
-      "hubId": "cli-external-orchestration",
+      "hubId": "system-cli-orchestration",
       "admitted": true,
       "verdict": "pass",
       "counts": {

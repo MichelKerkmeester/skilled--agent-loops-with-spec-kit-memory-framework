@@ -88,7 +88,7 @@ Resource Map Coverage Gate: skipped — `resource-map.md` not present at init (`
 
 - Commands: deep-review-auto/confirm YAML, deep-research-auto YAML, compiled contracts (review/research/council) + manifest, legacy bodies/READMEs.
 - Runtime: write-containment.ts, fanout-run.cjs, fanout-merge.cjs, append-mode-event.cjs, reduce-state.cjs (schema read), verify-iteration.cjs (contract read).
-- Skills: system-deep-loop hub SKILL.md/ROUTER.md/mode-registry.json/hub-router.json/leaf-manifest.json; deep-review SKILL.md + references; cli-external-orchestration SKILL.md + mode-registry; sk-code SKILL.md + mode-registry.
+- Skills: system-deep-loop hub SKILL.md/ROUTER.md/mode-registry.json/hub-router.json/leaf-manifest.json; deep-review SKILL.md + references; system-cli-orchestration SKILL.md + mode-registry; sk-code SKILL.md + mode-registry.
 - Agents: deep-review/deep-research/deep-improvement/orchestrate across .opencode/.claude/.pi/.codex.
 - Catalogs/playbooks: fanout-write-containment feature entry; write-containment WC-001 playbook.
 - Packet docs: spec.md, goal.md, tasks.md, acceptance-criteria.md, review/deep-review-config.json.

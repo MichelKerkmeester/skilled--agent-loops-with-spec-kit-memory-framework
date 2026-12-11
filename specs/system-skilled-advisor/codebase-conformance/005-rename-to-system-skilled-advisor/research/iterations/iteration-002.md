@@ -15,7 +15,7 @@ Which routing and identity surfaces key on the old skill_id, and what exact rebu
 
 1. **The advisor's source identity is held by two graph-metadata files.** The advisor metadata sets skill_id to system-skill-advisor and contains 14 literal old-name matches, including key_files and entity paths. The sk-code metadata has one incoming prerequisite edge targeting that id. These are must-change machine inputs. If the skill root moves while either source record stays stale, the graph can retain the old id or paths. [SOURCE: .skilled/skills/system-skill-advisor/graph-metadata.json:3] [SOURCE: .skilled/skills/system-skill-advisor/graph-metadata.json:154] [SOURCE: .skilled/skills/sk-code/graph-metadata.json:36]
 
-2. **The mode-registry matches are path references, not a second skill_id.** system-deep-loop/mode-registry.json contains two old-root paths under driftGuard. They should move with the test path. cli-external-orchestration/mode-registry.json contains one old-root path only inside its descriptive text about the advisor scorer. Update the first as a stale machine-readable pointer and the second as prose. The direct consumer of the driftGuard field was not traced here, so whether a stale value fails loudly or silently remains UNKNOWN. [SOURCE: .skilled/skills/system-deep-loop/mode-registry.json:17] [SOURCE: .skilled/skills/system-deep-loop/mode-registry.json:26] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:5]
+2. **The mode-registry matches are path references, not a second skill_id.** system-deep-loop/mode-registry.json contains two old-root paths under driftGuard. They should move with the test path. system-cli-orchestration/mode-registry.json contains one old-root path only inside its descriptive text about the advisor scorer. Update the first as a stale machine-readable pointer and the second as prose. The direct consumer of the driftGuard field was not traced here, so whether a stale value fails loudly or silently remains UNKNOWN. [SOURCE: .skilled/skills/system-deep-loop/mode-registry.json:17] [SOURCE: .skilled/skills/system-deep-loop/mode-registry.json:26] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:5]
 
 3. **The SQLite advisor graph must be rebuilt from graph metadata.** The documented order backs up skill-graph.sqlite, runs advisor_rebuild and skill_graph_scan through node .skilled/bin/skill-advisor.cjs, then runs skill_graph_validate and advisor_status. This keeps the short skill-advisor CLI unchanged. The separate compiled scripts/skill-graph.json is regenerated with python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_graph_compiler.py --export-json. [SOURCE: .skilled/commands/doctor/assets/doctor-skill-advisor-rebuild.yaml:23] [SOURCE: .skilled/commands/doctor/assets/doctor-skill-advisor-rebuild.yaml:94] [SOURCE: .skilled/commands/doctor/assets/doctor-skill-advisor-rebuild.yaml:104] [SOURCE: .skilled/commands/doctor/scripts/skill-graph-freshness.cjs:193]
 
@@ -57,7 +57,7 @@ Which routing and identity surfaces key on the old skill_id, and what exact rebu
 - .skilled/skills/system-skill-advisor/graph-metadata.json
 - .skilled/skills/sk-code/graph-metadata.json
 - .skilled/skills/system-deep-loop/mode-registry.json
-- .skilled/skills/cli-external-orchestration/mode-registry.json
+- .skilled/skills/system-cli-orchestration/mode-registry.json
 - .skilled/commands/doctor/assets/doctor-skill-advisor-rebuild.yaml
 - .skilled/commands/doctor/scripts/skill-graph-freshness.cjs
 - .skilled/skills/system-spec-kit/runtime/cli/retrieval/README.md

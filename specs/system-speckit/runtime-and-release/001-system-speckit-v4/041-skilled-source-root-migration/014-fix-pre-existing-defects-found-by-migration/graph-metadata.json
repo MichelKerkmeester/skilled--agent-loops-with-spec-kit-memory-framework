@@ -47,8 +47,7 @@
       "acceptance-criteria.md",
       "implementation-summary.md",
       ".skilled/skills/sk-doc/sk-create-skill/scripts/init_skill.py",
-      ".skilled/skills/cli-external-orchestration/cli-cursor/benchmark/README.md",
-      ".skilled/skills/system-deep-loop/runtime/lib/council/council-graph-db.ts",
+      ".skilled/skills/system-cli-orchestration/cli-cursor/benchmark/README.md",
       ".skilled/skills/system-spec-kit/runtime/cli/retrieval/rg-wrapper.mjs",
       ".github/workflows/README.md",
       ".skilled/skills/sk-doc/scripts/tests/run-script-tests.sh",
@@ -94,13 +93,7 @@
       {
         "name": "README.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-cursor/benchmark/README.md",
-        "source": "derived"
-      },
-      {
-        "name": "council-graph-db.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-deep-loop/runtime/lib/council/council-graph-db.ts",
+        "path": ".skilled/skills/system-cli-orchestration/cli-cursor/benchmark/README.md",
         "source": "derived"
       },
       {
@@ -198,11 +191,17 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Several checks failed or ran nowhere, and several callers still assumed the source tree is named `.skilled`",
     "created_at": "2026-09-18T16:30:31Z",
-    "last_save_at": "2026-11-10T05:48:21.001Z",
+    "last_save_at": "2026-12-11T15:09:23.452Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,13 +211,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:69ea7192e1cbdb4b0dae612f6ffa0126eef125320600ea3b4569aa7a884bd8f9",
+    "source_fingerprint": "sha256:7c2a209bb0dcc63c49ed0dd1bd8e2d6784c2c2a384ace414192230d13176625f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "85c47d616eb933df23a210d2cff5e962bf82cf045aca8f68278e2975c0ad54b8",
+      "spec.md": "946e1ab6eae6504777710767f1f684728bf292d546f34b11f20bc9434ca4bf2f",
       "plan.md": "d1b1fc928c4e7235a9d2cd1c9885c23fcf4b04d272b45489b896c9f38d1f3842",
-      "tasks.md": "2e7399d859dcdb3f6e900607f04940fbcf7bde50ef7ce3b9648b9c86375a8a79",
-      "implementation-summary.md": "9179a3454a178d5aab75c821279365dc36a37a2b9fcc5a8aff5f4f1d1fe5bf63"
+      "tasks.md": "a1781d209c7846104f72a02408042fd530e6b66af48319b10e13e90ca6d7617b",
+      "implementation-summary.md": "ccc61298046245c3a29af462a4936c8f03ead7bd7b8483b075ea7d4ec7781b1b"
     },
     "last_active_at": null
   }

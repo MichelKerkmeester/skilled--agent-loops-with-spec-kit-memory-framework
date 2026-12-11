@@ -207,7 +207,7 @@
     ],
     "causal_summary": "Multiple AI coding sessions run concurrently against one shared long-lived branch",
     "created_at": "2026-07-15T04:22:47.622Z",
-    "last_save_at": "2026-10-07T18:14:08.938Z",
+    "last_save_at": "2026-12-11T15:09:03.146Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,11 +218,11 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:1bc669284afb76b67ddb240dbc0b07f50684e4973c9544f6c83ec7342367dd36",
+    "source_fingerprint": "sha256:8357c7f2fe315c20efdad22f65a83287d575da74402f68e3ec5735d2cb3a0a7a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "7ebeae1cbcc07b2f8770c424ad06784fcf21608e2f10763587ebb5de7873a7b3",
-      "plan.md": "946ddc4d3dac50f59cbfcd1c6d24844031f827ede332bc1b1bc541038e3443e7",
+      "plan.md": "839240ec417acb570be8ee8f1277cf14551902d7dcff625510b87a7694b7965e",
       "tasks.md": "35154f4599751074808a2dc436a9dc59f7797ff49bfa169e0f5bf88558df7469",
       "decision-record.md": "d95f6ee2bbed8957ed786e66db28bbe279f16200db296ac5eee99f935109d34b",
       "implementation-summary.md": "024fcd429dfee03c1b42442cc4c4ef09ed8aa23dd39fc8ccd27fa3f6eee5b122",

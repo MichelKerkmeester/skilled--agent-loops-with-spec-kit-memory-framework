@@ -83,7 +83,7 @@ These bind every build phase, 002 to 006.
 
 | ID | Rule |
 |----|------|
-| E1 | Each build phase is executed by cli-codex with `--model gpt-6-luna`, reasoning effort `max` and service tier `fast`. The dispatcher reads `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` before the first dispatch |
+| E1 | Each build phase is executed by cli-codex with `--model gpt-6-luna`, reasoning effort `max` and service tier `fast`. The dispatcher reads `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` before the first dispatch |
 | E2 | The executor's report is a claim. The orchestrator reruns every completion criterion in the phase's `goal.md` itself before the phase counts as done |
 | E3 | All build work happens in one numbered git worktree created through the sk-git skill's worktree workflow before the first edit. No branch is created with raw git commands. This packet folder is untracked, so it is copied into the worktree before the first edit, and every packet doc update happens in that copy |
 | E4 | Phases run in order 002, 003, 004, 005, 006. Phase 003 never starts before 002 is complete |

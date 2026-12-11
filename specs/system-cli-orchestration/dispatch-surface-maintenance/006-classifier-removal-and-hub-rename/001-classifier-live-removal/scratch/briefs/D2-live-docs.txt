@@ -1,0 +1,66 @@
+TASK D2: remove every mention of the retired classifier from these live docs.
+
+FILES (only these):
+- .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/guards-and-hooks.md
+- .skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md
+- .skilled/skills/cli-external-orchestration/cli-mistral-vibe/references/guards-and-hooks.md
+- .skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md
+- .skilled/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md
+- .skilled/skills/cli-external-orchestration/feature-catalog/cli-executor-dispatch-routing/cli-executor-dispatch-routing.md
+- .skilled/skills/cli-external-orchestration/feature-catalog/feature-catalog.md
+- .skilled/skills/cli-external-orchestration/feature-catalog/mistral-vibe-dispatch-mode/mistral-vibe-dispatch-mode.md
+- .skilled/skills/sk-doc/README.md
+- .skilled/skills/sk-doc/ROUTER.md
+- .skilled/skills/sk-doc/SKILL.md
+- .skilled/skills/sk-doc/feature-catalog/document-validation/citation-drift-scan.md
+- .skilled/skills/sk-doc/feature-catalog/feature-catalog.md
+- .skilled/skills/sk-doc/manual-testing-playbook/document-validation/citation-drift-scan.md
+- .skilled/skills/sk-doc/manual-testing-playbook/manual-testing-playbook.md
+- .skilled/skills/sk-doc/sk-create-skill/manual-testing-playbook/manual-testing-playbook.md
+- .skilled/skills/sk-doc/sk-create-skill/references/parent-skill/compiled-routing-architecture.md
+- .skilled/skills/sk-doc/sk-create-skill/references/shared/skill-root-metadata-contract.md
+- .skilled/skills/sk-prompt/SKILL.md
+- .skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md
+- .skilled/skills/system-skilled-doctor/references/overlays.md
+- .skilled/skills/system-spec-kit/feature-catalog/governance/feature-flag-governance.md
+- .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/anchors-valid-nested-anchor.md
+- .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/heal-spec-docs-anchor-repair-apply.md
+- .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/heal-spec-docs-anchor-repair-dry-run.md
+- .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/heal-spec-docs-lane-modes.md
+- .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/phase-folder-creation.md
+- .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/template-phrase-lint-blocked-commit.md
+- .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/template-phrase-lint-bypass.md
+- .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/upgrade-legacy-apply-manifest.md
+- .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/upgrade-legacy-dry-run.md
+- .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/upgrade-legacy-refusal-without-git.md
+- .skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md
+
+WHAT TO REMOVE: any mention of cli-classifier, cli-jev, Jev / jev / jev-mcp / JEV_* switches,
+Typesafe, the classifier injection screen (classifier-injection-screen, "injection screen",
+SYSTEM_INJECTION_SCREEN_DISABLED, the fetched-web-text injection advisory), and the citation drift
+Jev advisory/arm (--jev, --advise, the labels draw and comparators). These features and files are
+already deleted from the repository.
+
+HOW:
+- A table row, list item, tree line, paragraph or section that exists only for a removed feature:
+  delete it whole. Keep tables, lists and code fences well formed after the deletion.
+- A sentence that mentions a removed feature next to live content: rewrite it so the live content
+  stays and the mention goes. Do not write "was removed", "deprecated" or "no longer" notes.
+- A mention used only as an example (a path, a skill name, a packet name): swap in a real example
+  that still exists in the repository (check with ls), for instance cli-codex or cli-opencode.
+- A count that included a removed item (for example "17 plugins", "eight hubs", "nine modes"):
+  correct the number.
+- The citation drift scan keeps only its census mode (counting dead file:line citations); describe
+  just that in its docs.
+- Agent files (orchestrate.md/.toml/.yml in each runtime folder): remove the classifier route the
+  same way in each copy so the copies stay identical in meaning.
+Do not touch frontmatter version fields. Do not edit any other file.
+
+VERIFY (from the repository root):
+  rg -n -i "cli-classifier|cli-jev|\bjev|jev\b|JEV_|typesafe|classifier-injection|injection[ -_]screen|INJECTION_SCREEN" <each file above>
+  must print nothing. For every edited .md file under .skilled/skills/, also run
+  python3 .skilled/skills/sk-doc/shared/scripts/validate_document.py <file> --blocking-only ; echo exit=$?
+  and report any file whose exit is not 0 together with whether the same command failed on
+  `git show HEAD:<file>` copied to a temp file (pre-existing) or not.
+
+RESUME NOTE: an earlier attempt at this task was interrupted mid-edit. Some files above may already be partly or fully done (deleted files stay deleted). Read the current state of each file first and finish the job from there.

@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Phase 007 adds playbook scenarios that claim new gate, guard and card behavior",
     "created_at": "2026-10-23T11:27:26Z",
-    "last_save_at": "2026-11-10T05:48:32.802Z",
+    "last_save_at": "2026-12-11T15:09:26.383Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +221,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:11dc36b4010808546d3b9bf5774c5caeb2e330ba323b7b68ac225a47b01a04b2",
+    "source_fingerprint": "sha256:13dbff8df003ce0b8030f63e7fb8878e100c8d681451246b38861c38a7a7e9a6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "7c78c67fc843b687f2df35db305e399467f0fe504c9ebf5643ed6772918c3799",
-      "plan.md": "6d836c9f5aadb746e36185243fb0aa7eee680ed48d7a59027c3612f0e56cbce8",
-      "tasks.md": "37c3c1cf6dbe1e1531b61287c8e274a1da71abf6f21bf5f5c89c7a7d3e9023ef",
+      "plan.md": "cb2397d733dfddcf2c36802d31e7c5f59d1da9306d9a303dd595cff4db4ca177",
+      "tasks.md": "2686270d33005ce3aaa663f333fe1907ff565ca09c630b934fc05adaf67b4d03",
       "implementation-summary.md": "d9eaa925600d0c5ef2f0578c1fd38f53050b5d446b0f09af30e82fadaf9352a2"
     },
     "last_active_at": null

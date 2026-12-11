@@ -50,7 +50,7 @@ _memory:
 
 ### Phase 5: changelog-version-keys
 
-A DeepSeek V4.1 Flash builder wrote `scratch/add_changelog_version_keys.py` and ran it once over the 28 units: changed=217, already_had=145, no_frontmatter=0. Each change is one inserted line above the closing fence. Ten non-hub units moved up one patch version with an entry. The four hubs whose changelogs changed (cli-classifier, cli-external-orchestration, mcp-tooling, system-deep-loop) are not bumped here, because their version also lives in JSON routing files kept in step by another owner.
+A DeepSeek V4.1 Flash builder wrote `scratch/add_changelog_version_keys.py` and ran it once over the 28 units: changed=217, already_had=145, no_frontmatter=0. Each change is one inserted line above the closing fence. Ten non-hub units moved up one patch version with an entry. The three hubs whose changelogs changed (system-cli-orchestration, mcp-tooling, system-deep-loop) are not bumped here, because their version also lives in JSON routing files kept in step by another owner.
 
 ### Files Changed
 
@@ -99,7 +99,7 @@ The builder reported its own receipts. The orchestrator then checked every added
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Hub bumps are pending a handoff.** cli-classifier 0.8.1.0 to 0.8.2.0, cli-external-orchestration 1.7.2.0 to 1.7.3.0, mcp-tooling 1.8.1.0 to 1.8.2.0 and system-deep-loop 1.5.4.0 to 1.5.5.0.
+1. **Hub bumps are pending a handoff.** system-cli-orchestration 1.7.2.0 to 1.7.3.0, mcp-tooling 1.8.1.0 to 1.8.2.0 and system-deep-loop 1.5.4.0 to 1.5.5.0.
 <!-- /ANCHOR:limitations -->
 
 ---

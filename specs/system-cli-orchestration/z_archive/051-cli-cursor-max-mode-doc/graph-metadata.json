@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/051-cli-cursor-max-mode-doc",
+  "spec_folder": "system-cli-orchestration/z_archive/051-cli-cursor-max-mode-doc",
+  "parent_id": null,
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cursor composer max mode",
+      "composer-2.5-max cli-cursor",
+      "cursor cli max mode toggle",
+      "cursor -max 1m context model id",
+      "cursor composer max mode plan",
+      "cursor composer max mode tasks",
+      "cursor composer max mode summary"
+    ],
+    "key_topics": [
+      "cursor",
+      "composer",
+      "max",
+      "mode",
+      "composer-2",
+      "5-max",
+      "cli-cursor",
+      "cli",
+      "toggle",
+      "context",
+      "model",
+      "plan"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".opencode/skills/system-cli-orchestration/cli-cursor/references/providers-and-models.md",
+      ".opencode/skills/system-cli-orchestration/cli-cursor/SKILL.md",
+      ".opencode/skills/system-cli-orchestration/cli-cursor/README.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "providers-and-models.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-cursor/references/providers-and-models.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-cursor/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-cursor/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Document Composer",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Mode Absence",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Max Mode",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Cursor Max Mode",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Documented Composer",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Use Composer",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Was Built",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A request to define \"Composer 2.5 Max Mode\" in the cli-cursor model roster surfaced a documentation gap",
+    "created_at": "2026-08-19T19:18:37.096Z",
+    "last_save_at": "2026-12-11T15:09:15.504Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:7dd6d51167315143a630628ae7714bf6f69367598eff4db895f3fb90c629e322",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "f63de4becf6f76a5633cb3f590e8a6059bb1766688c30c06ef6577061c58654e",
+      "plan.md": "394e21c4b45342040d23e6c9a8f735cced23789126b95806171d4c3998b9f816",
+      "tasks.md": "41a0fc052af4f53c244201291ec3710e9fca823ff76ad7683669ebf19f275fa9",
+      "implementation-summary.md": "768264ff1bf9296bbaa43922f69a79325068d9315948db5d8897ebbb5c4c30b3"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -3620,7 +3620,7 @@
     },
     {
       "id": "finding-4-22-cli-codex-oss-mode-which-is-codex-s-own-ollama-support-cli-reference-md-105-173-",
-      "text": "cli-codex `--oss` mode, which is Codex's own Ollama support: `cli-reference.md` 105, 173, 549 and `providers-and-models.md` 64. [SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/references/cli-reference.md:105]",
+      "text": "cli-codex `--oss` mode, which is Codex's own Ollama support: `cli-reference.md` 105, 173, 549 and `providers-and-models.md` 64. [SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/references/cli-reference.md:105]",
       "addedAtIteration": 4,
       "sources": [
         "`INSTALL-SKILLED.md`, `README.md`, `.env.example`, `.github/workflows/skill-advisor-stress.yml`",

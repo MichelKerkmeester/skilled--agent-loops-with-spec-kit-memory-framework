@@ -71,7 +71,7 @@ This is the design-faithful reading of activation: the compiled contract becomes
 
 Per hub, the driver runs six steps. (1) **Frozen-scorer gate** — re-hash the three shared scorer files (`router-replay.cjs`, `score-skill-benchmark.cjs`, `load-playbook-scenarios.cjs`) and abort on any drift from the pinned digests. (2) **Canary gate** — execute the child's `harness/validate-canary.cjs`; a non-zero exit (route-gold not GREEN, rollback not pass, serving-authority not legacy, or protected-digest drift) aborts. (3) **Seed** — byte-for-byte copy the child's prior + candidate manifests into `activation/<hub>/`, verifying the seeded prior hash equals the accepted `priorManifestHash` and the candidate `selectedPolicy` equals the accepted `candidatePolicy`. (4) **Fenced CAS ship** — assert the serving manifest's `selectedPolicy` equals the expected prior generation at the expected fence epoch (compare), then write the candidate bytes into `manifest.json` and advance the fence epoch (swap), with `servingAuthority` staying `legacy`. (5) **Rollback proof** — in a scope-validated temp dir, restore the prior manifest and assert the restored hash is byte-exact against `priorManifestHash` and `selectedPolicy` reverts to the prior generation, never disturbing the committed activated state. (6) **Record** — emit `activation/<hub>/activation-record.json`.
 
-The completed rollout children are treated strictly as read-only inputs: the driver never mutates a child, and all activation state is confined to `013-live-activation/activation/`. The seven hubs were activated in blast-radius order — `sk-code → mcp-tooling → system-deep-loop → cli-external-orchestration → sk-prompt → sk-design → sk-doc`.
+The completed rollout children are treated strictly as read-only inputs: the driver never mutates a child, and all activation state is confined to `013-live-activation/activation/`. The seven hubs were activated in blast-radius order — `sk-code → mcp-tooling → system-deep-loop → system-cli-orchestration → sk-prompt → sk-design → sk-doc`.
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -104,7 +104,7 @@ All seven hubs, in activation order, returned `ACTIVATION BOUND … serving=lega
 | sk-code | 2 | ✓ | compiled |
 | mcp-tooling | 4 | ✓ | compiled |
 | system-deep-loop | 4 | ✓ | compiled |
-| cli-external-orchestration | 5 | ✓ | compiled |
+| system-cli-orchestration | 5 | ✓ | compiled |
 | sk-prompt | 5 | ✓ | compiled |
 | sk-design | 6 | ✓ | compiled |
 | sk-doc | 5 | ✓ | compiled |

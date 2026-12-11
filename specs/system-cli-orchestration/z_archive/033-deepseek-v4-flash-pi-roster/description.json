@@ -1,0 +1,27 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/033-deepseek-v4-flash-pi-roster",
+  "description": "The operator asked to add DeepSeek V4 Flash to four system-cli-orchestration modes: cli-cursor, cli-devin, cli-opencode, cli-pi",
+  "keywords": [
+    "operator",
+    "asked",
+    "deepseek",
+    "flash",
+    "four",
+    "system-cli-orchestration",
+    "modes",
+    "cli-cursor",
+    "cli-devin",
+    "cli-opencode",
+    "cli-pi"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.744Z",
+  "specId": "033",
+  "folderSlug": "deepseek-v4-flash-pi-roster",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

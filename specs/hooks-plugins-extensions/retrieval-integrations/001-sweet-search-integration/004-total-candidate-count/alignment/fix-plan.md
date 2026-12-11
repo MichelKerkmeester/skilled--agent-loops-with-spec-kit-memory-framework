@@ -30,5 +30,5 @@ Target: HEAD; head: 3378c36a064da59e1ec6da406da1d2b999e671e8
 
 - [ ] C-1 P2 README.md:796 An operator reading the root README’s system-spec-kit summary learns that it owns the trigger index, but not that lookup reports the full candidate count or marks truncated results. The skill README d (reason unknown)
   fix: The mandatory orchestrator for all file modifications. It activates automatically for any code file change. It creates n -> The mandatory orchestrator for all file modifications. It activates automatically for any code file change. It creates n
-- [ ] B-2 P2 .skilled/skills/cli-external-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md:3 The reported S3 catalog-package failure predates this change. The baseline leaf description does not match the root catalog H3 “DeepSeek Harness Dispatch Mode”; both package files are unchanged from t (pre-existing (critic))
+- [ ] B-2 P2 .skilled/skills/system-cli-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md:3 The reported S3 catalog-package failure predates this change. The baseline leaf description does not match the root catalog H3 “DeepSeek Harness Dispatch Mode”; both package files are unchanged from t (pre-existing (critic))
 

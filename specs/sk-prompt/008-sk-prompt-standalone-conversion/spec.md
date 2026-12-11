@@ -90,7 +90,7 @@ _memory:
 - Deletion of the `sk-prompt-models` packet and every runtime, test, and CI consumer of its `model-profiles.json` registry
 - Recapture of the routing-accuracy corpus pins and scorer-eval ratchet floors that the deletion moves
 - Rewrite of the prompt-quality card-sync guard so its surviving checks point at a real canonical home
-- Repointing of the `cli-external-orchestration` executor packets away from the deleted canonical card
+- Repointing of the `system-cli-orchestration` executor packets away from the deleted canonical card
 - Reclassification of the `sk-prompt` root from Class H to Class S per the skill root metadata contract
 - Withdrawal of `sk-prompt` from the compiled-routing serving closure and live-activation fence
 - Refresh of the operator-facing docs that mandate or advertise the deleted capability
@@ -117,7 +117,7 @@ Aggregate file scope. Per-phase detail lives in each child plan.
 | `.opencode/skills/system-skill-advisor/mcp-server/scripts/check-prompt-quality-card-sync.sh` | Modify | 004 | Drop CHECK 3 and CHECK 4; repoint CHECK 1 and CHECK 2 |
 | `.github/workflows/prompt-card-sync.yml` | Modify | 004 | Update the guard's stated coverage |
 | `.opencode/scripts/git-hooks/pre-commit` | Modify | 004 | Update the prompt-knowledge path regex |
-| `.opencode/skills/cli-external-orchestration/**` | Modify | 005 | Repoint 41 files away from the deleted canonical card |
+| `.opencode/skills/system-cli-orchestration/**` | Modify | 005 | Repoint 41 files away from the deleted canonical card |
 | `.opencode/skills/sk-prompt/{mode-registry,hub-router,description,command-metadata}.json` | Delete | 006 | Forbidden on a Class S root |
 | `.opencode/skills/sk-prompt/ROUTER.md` | Delete | 006 | Stage-two hub control document |
 | `.opencode/skills/sk-prompt/sk-prompt-improve/**` | Modify | 006 | Flatten into the skill root |
@@ -142,7 +142,7 @@ Aggregate file scope. Per-phase detail lives in each child plan.
 | 2 | 002-models-packet-deletion/ | Delete the packet and remove its advisor, fixture, and test consumers | Pending |
 | 3 | 003-routing-baseline-recapture/ | Recapture corpus sha256 pins and scorer-eval ratchet floors | Pending |
 | 4 | 004-card-sync-guard-rewrite/ | Drop CHECK 3 and 4, repoint CHECK 1 and 2, update CI and the pre-commit hook | Pending |
-| 5 | 005-cli-orchestration-repoint/ | Repoint 41 cli-external-orchestration files off the deleted canonical card | Pending |
+| 5 | 005-cli-orchestration-repoint/ | Repoint 41 system-cli-orchestration files off the deleted canonical card | Pending |
 | 6 | 006-standalone-conversion/ | Flip the root from Class H to Class S and flatten the surviving packet | Pending |
 | 7 | 007-compiled-routing-withdrawal/ | Remove sk-prompt from the serving closure and activation fence | Pending |
 | 8 | 008-docs-and-final-gate/ | Refresh operator docs and re-run every gate from the final state | Pending |
@@ -163,7 +163,7 @@ Aggregate file scope. Per-phase detail lives in each child plan.
 | 002-models-packet-deletion | 003-routing-baseline-recapture | Packet deleted; no source file resolves the deleted registry path | `rg -l 'sk-prompt-models' .opencode/skills/system-skill-advisor` returns no source hits |
 | 003-routing-baseline-recapture | 004-card-sync-guard-rewrite | Ratchet and corpus gates green under recaptured pins | `npx vitest run tests/parity/scorer-eval-baseline-ratchet.vitest.ts` exits 0 |
 | 004-card-sync-guard-rewrite | 005-cli-orchestration-repoint | Guard runs with surviving checks only and exits 0 | `bash check-prompt-quality-card-sync.sh .` exits 0 |
-| 005-cli-orchestration-repoint | 006-standalone-conversion | No cli-external-orchestration file references the deleted card | `rg -l 'cli-prompt-quality-card' .opencode/skills/cli-external-orchestration` returns nothing |
+| 005-cli-orchestration-repoint | 006-standalone-conversion | No system-cli-orchestration file references the deleted card | `rg -l 'cli-prompt-quality-card' .opencode/skills/system-cli-orchestration` returns nothing |
 | 006-standalone-conversion | 007-compiled-routing-withdrawal | Root classifies as S with no forbidden files | `ci-skill-root-metadata.cjs` reports `[S] sk-prompt` and exits 0 |
 | 007-compiled-routing-withdrawal | 008-docs-and-final-gate | Serving closure carries five hubs and the guard is green | `compiled-route-guard.cjs` exits 0 with no sk-prompt row |
 <!-- /ANCHOR:phase-map -->

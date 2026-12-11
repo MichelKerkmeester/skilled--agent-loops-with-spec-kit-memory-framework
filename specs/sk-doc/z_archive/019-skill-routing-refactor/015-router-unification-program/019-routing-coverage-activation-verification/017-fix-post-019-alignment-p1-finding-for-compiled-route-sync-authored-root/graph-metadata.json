@@ -200,7 +200,7 @@
     ],
     "causal_summary": "Restore reproducible compiled-route closure checks after the router implementation tree was flattened and renumbered. Keep the stable serving root while synchronizing the current authored internal topology atomically and preserving routing parity.",
     "created_at": "2026-07-25T10:26:07Z",
-    "last_save_at": "2026-10-07T18:13:22.397Z",
+    "last_save_at": "2026-12-11T15:08:59.754Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,10 +210,10 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8d196ee39fa3401fc18372d1f10750b16e37c3f47e1ed2966b0b02e8ea67a1a3",
+    "source_fingerprint": "sha256:70067665bcc3e2294b8ba7c1ef6db0a1b856fdb531ac570cf9ce7fc08f693e2b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "def1944887710d1db1936f1c52edca086a68d315c567c5a9f15c5e38170ef0a3",
+      "spec.md": "bba9d7db44bbca94388dbc6e556affb6019256f4251d699418613f3d4821be58",
       "plan.md": "75ad408488e0c05d57eeb6fc098417db3c5081e595a930d6ad5f04a4ee1a0d6b",
       "tasks.md": "78a1c7cd88e2ddfa9da6b30cc667c668633281a1a92d91d546f2884ab3c2513d",
       "decision-record.md": "1ec97eb2defc24578235f8f79093b6bfbab2d75ad315216554130eb04e88e6e0",

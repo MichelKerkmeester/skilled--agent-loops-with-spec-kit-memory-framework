@@ -39,7 +39,7 @@ Dimension: traceability. Core protocol `spec_code`: compare normative claims in 
 - Novelty justification: The doctrine is unusually honest against the code — every normative claim (fleet roster, file matrix, generated-vs-authored, template inventory, related-resource links) was verified against shipped behavior and matched. The single finding is a cross-gate exit-code convention gap, not a doctrine-vs-code contradiction.
 
 ## Ruled Out
-- "Doctrine fleet roster drifted from reality": ruled out — live `ci-skill-root-metadata.cjs --format json` returns H=7 (cli-external-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, sk-prompt, system-deep-loop) and S=4 (mcp-code-mode, sk-git, system-skill-advisor, system-spec-kit), matching doctrine §2 exactly.
+- "Doctrine fleet roster drifted from reality": ruled out — live `ci-skill-root-metadata.cjs --format json` returns H=7 (system-cli-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, sk-prompt, system-deep-loop) and S=4 (mcp-code-mode, sk-git, system-skill-advisor, system-spec-kit), matching doctrine §2 exactly.
 - "Dead links in doctrine §7": ruled out — `parent-skills-nested-packets.md`, `parent-hub-router-schema.md` (under `references/parent-skill/`), and `validation-and-packaging.md` (under `references/shared/`) all exist.
 - "Template inventory drift": ruled out — all eight templates listed in doctrine §6 are present under `assets/parent-skill/` and `assets/skill/`.
 - "Overlay set non-empty": ruled out — `OVERLAY_FILES = Object.freeze({})` matches doctrine §5 "the overlay set is currently empty".

@@ -41,11 +41,10 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-relaunch.md",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id-conversation.md",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session-conversation.md",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook-conversation.md",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id-conversation.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session-conversation.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook-conversation.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md",
       "scratch/live-runs/closeout-evidence.md",
       "scratch/live-runs/plugin-utilization__session-relaunch/opencode/result.json",
       "scratch/live-runs/session-continuity__resume-by-session-id-conversation/opencode/result.json",
@@ -54,9 +53,9 @@
       ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/assets/manual-testing-playbook-conversation-snippet-template.md",
       ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs",
       "specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/003-conversation-adoption-research/research/research.md",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id.md",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session.md",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md"
+      ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md"
     ],
     "entities": [
       {
@@ -84,33 +83,27 @@
         "source": "derived"
       },
       {
-        "name": "session-relaunch.md",
-        "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-relaunch.md",
-        "source": "derived"
-      },
-      {
         "name": "resume-by-session-id-conversation.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id-conversation.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id-conversation.md",
         "source": "derived"
       },
       {
         "name": "continue-last-session-conversation.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session-conversation.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session-conversation.md",
         "source": "derived"
       },
       {
         "name": "goal-hook-conversation.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook-conversation.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook-conversation.md",
         "source": "derived"
       },
       {
         "name": "manual-testing-playbook.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md",
         "source": "derived"
       },
       {
@@ -140,19 +133,19 @@
       {
         "name": "resume-by-session-id.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id.md",
         "source": "derived"
       },
       {
         "name": "continue-last-session.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session.md",
         "source": "derived"
       },
       {
         "name": "goal-hook.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
         "source": "derived"
       },
       {
@@ -202,11 +195,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Overview Write",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The `[session-relaunch]` nudge appears on a later request, so one prompt cannot see it, and the OpenCode continuity and goal scenarios check flags but not the next turn",
     "created_at": "2026-11-02T18:33:48Z",
-    "last_save_at": "2026-11-10T05:26:04.416Z",
+    "last_save_at": "2026-12-11T15:08:54.315Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,13 +214,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5acc669e6cb74e372e24eb199d0793d9b35e9c31e77a72157eca2c7457e1f5de",
+    "source_fingerprint": "sha256:311d5089322c01a19ff80da86ce282c929a0bc0049a2d16a7f11a9436e900bf8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "716564028e200cc1b19a4eafa6b1779018eacec317bd9ef5083871c83fb8cfe2",
-      "plan.md": "94bb0ad851dba8f0289190c0306a8c6f2c30c1e4fee0863c3a48052f10476b48",
-      "tasks.md": "2c979ff7a507b8efbb269144f54d157740327ef9e280aa8be9be5e8fa657867e",
-      "implementation-summary.md": "7280ddfdc989d37819cc0f6acf78e8b65eeccd7573156dc5d1a905fbcd393628"
+      "spec.md": "b99f1e5edd40ea920084ae4d7ed888e7c6d683d05ea10cd47c03d28cfbf91eed",
+      "plan.md": "c68be1ecd66adf57ceeb6bb396a6926c0194cb351bd786e7b3e27db1a3e259b6",
+      "tasks.md": "5e364ec0a3c7de1644c671f0f8b7121024286fc1965840772b4dbf06a9627f5a",
+      "implementation-summary.md": "f9b0ec3e13d4cb5dd893514ed398e5d329bca34d29c3acb2b00bba3e947abf25"
     },
     "last_active_at": null
   }

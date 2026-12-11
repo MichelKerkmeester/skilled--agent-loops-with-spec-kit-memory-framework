@@ -48,7 +48,7 @@ Review Scope Files: - specs/system-speckit/spec-authoring-and-continuity/005-gol
 - .skilled/commands/speckit/assets/speckit-complete.yaml
 - .skilled/commands/speckit/assets/speckit-implement.yaml
 - .skilled/commands/speckit/assets/speckit-plan.yaml
-- .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md
+- .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md
 - .skilled/skills/system-deep-loop/deep-research/feature-catalog/loop-lifecycle/fanout-dispatch.md
 - .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs
 - .skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fanout.vitest.ts

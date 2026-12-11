@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/opencode-platform/003-opencode-worktree-confinement",
+  "spec_folder": "system-cli-orchestration/opencode-platform/003-opencode-worktree-confinement",
+  "parent_id": "system-cli-orchestration/opencode-platform",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "opencode worktree confinement",
+      "keep cli opencode workers inside the git worktree",
+      "opencode worker wrote into the main checkout",
+      "opencode worktree confinement plan",
+      "opencode worktree confinement tasks",
+      "opencode worktree confinement implementation summary"
+    ],
+    "key_topics": [
+      "opencode",
+      "worktree",
+      "confinement",
+      "keep",
+      "cli",
+      "workers",
+      "inside",
+      "git",
+      "worker",
+      "wrote",
+      "main",
+      "checkout"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/scripts/probe-worktree-confinement.cjs",
+      ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+      ".skilled/skills/system-deep-loop/runtime/tests/fanout-lineage-pwd.test.ts",
+      ".skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/integration-patterns.md",
+      "specs/system-skilled-doctor/001-skill-and-overlay-build/005-barter-parity/scratch/morning-decisions.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "probe-worktree-confinement.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/scripts/probe-worktree-confinement.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-run.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-lineage-pwd.test.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/fanout-lineage-pwd.test.ts",
+        "source": "derived"
+      },
+      {
+        "name": "child-dispatch-preamble.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "integration-patterns.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/integration-patterns.md",
+        "source": "derived"
+      },
+      {
+        "name": "morning-decisions.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-doctor/001-skill-and-overlay-build/005-barter-parity/scratch/morning-decisions.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement An",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior Four",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Change Type",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Probe",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "An OpenCode 2 worker started inside a linked git worktree read and wrote files in the main checkout instead",
+    "created_at": "2026-11-08T08:06:33Z",
+    "last_save_at": "2026-12-11T15:09:07.571Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:4e3ab7f0e709fb5892a93ee4632ecd07b7143ab9cc5746592c68af315d4b5674",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "796fb0fb252735cd632b2a69de6548e71c1fe2f62c9f6c95245c98fc22bdc516",
+      "plan.md": "6a817b9daaef451140791b8dd7c6c72efb31b1acafe1e26041f7e9b2ddfb67c2",
+      "tasks.md": "f3f774d09e4a9e1176b5360e21cc1f83c5d53cfe8394ea0cf4c0b7992c457714",
+      "implementation-summary.md": "b0727e93f8fbbf6e04d9114fdc5e6d872e280d15b0881eaa2a0639fc7b413ec9"
+    },
+    "last_active_at": null
+  }
+}

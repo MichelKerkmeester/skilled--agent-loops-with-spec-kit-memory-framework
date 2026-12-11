@@ -1,0 +1,39 @@
+The scrub is done and the gate passes: all 20 files are free of `cli-classifier`, `cli-jev`, `jev`, `JEV_`, the injection screen and `typesafe`, and body structure is intact.
+
+What changed, by shape of the edit:
+
+1. **Token dropped from a kept list** in `008-track-subtrack-regrouping/spec.md`, where `cli-classifier` sat in an out-of-scope list of flat tracks that otherwise stays.
+2. **Sentence rewritten, claim kept.** Most occurrences read "the largest real flat track, `cli-classifier`, holds 6". These became "no real flat track holds 8 or more live packets" across the spec, goal, tasks, decision-record, acceptance-criteria and implementation-summary files of phases 002, 004 and 005, plus `scratch/dispatch-brief-002-docs.md`. The archive-and-restore evidence in phase 004 named one deleted packet path twice per row, so those rows now say "on a live packet" and "on the archived path".
+3. **Two verification rows merged into one** in `002-subtrack-proposal/implementation-summary.md`, because both were a `--track cli-classifier` run and only the track name was removable. The threshold behaviour they prove survives in the merged row.
+4. **One diff section deleted whole** in `013-skill-docs-and-housekeeping/scratch/routing-review.md`. It was the `skill-graph.json` hunk of a reproduced commit diff, a single-line JSON graph whose only real delta was a `generated_at` timestamp, and the whole blob is classifier adjacency and signal data. The commit message above it still records that the graph was recompiled, and the neighbouring hunks are untouched.
+5. **One table cell trimmed** in `010-real-pipeline-tests/scratch/build-evidence.md`, dropping the deleted `classifier-cite-drift-scan.mjs` wrapper from the loads column.
+
+Verified by reading, not inferred: `.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs` still exists and is self-contained, with its own `REPO_ROOT` five levels up and its own `cite-drift-redirects.json`. That is why the three remaining `cite-drift-scan --rebuild-redirects` lines in build-evidence were left alone, and why the row above now describes the tool that still ships.
+
+Structural checks I ran after the edits: all code fences balanced, every `<!-- ANCHOR:x -->` matched by its close, markdown table pipe counts equal to their headers in every edited table (two flagged rows are pre-existing escaped `\|` inside code spans), and frontmatter parsed as YAML for all 17 packet docs. No version field or trigger phrase was touched, and none of the trigger phrases named the classifier.
+
+Two residual risks. First, I did not run `validate.sh` on the affected packets, because it can auto-repair Draft packets and rewrite content outside my file list. Second, the rewritten evidence keeps the observed counts ("6 live packets", "6-entry map") without the track name, so a later reader cannot re-run those historical runs. Both are consequences of removing the name rather than gaps in the edit.
+
+FILES:
+- specs/system-speckit/spec-folder-tooling/002-named-subtracks-and-host-repos/008-track-subtrack-regrouping/spec.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/001-relocation-engine/implementation-summary.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/002-subtrack-proposal/acceptance-criteria.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/002-subtrack-proposal/goal.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/002-subtrack-proposal/implementation-summary.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/002-subtrack-proposal/spec.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/002-subtrack-proposal/tasks.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/004-archive-search-and-json/acceptance-criteria.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/004-archive-search-and-json/goal.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/004-archive-search-and-json/implementation-summary.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/004-archive-search-and-json/tasks.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/005-tests-and-closeout/acceptance-criteria.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/005-tests-and-closeout/decision-record.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/005-tests-and-closeout/goal.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/005-tests-and-closeout/implementation-summary.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/005-tests-and-closeout/spec.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/005-tests-and-closeout/tasks.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/010-real-pipeline-tests/scratch/build-evidence.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/013-skill-docs-and-housekeeping/scratch/routing-review.md
+- specs/system-speckit/spec-folder-tooling/005-subtrack-proposal-and-archive-reach/scratch/dispatch-brief-002-docs.md
+
+LEFT: none

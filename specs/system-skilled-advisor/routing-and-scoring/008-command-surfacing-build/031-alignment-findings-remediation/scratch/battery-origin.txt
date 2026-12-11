@@ -25,13 +25,13 @@ LEFT after extracts:        0
 $ git -c core.fsmonitor=false diff --quiet 28a6d40f81f -- .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/setup-native-module-health-and-mcp-installation.md
 exit=0
 
-$ git -c core.fsmonitor=false diff --quiet 28a6d40f81f -- .skilled/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/source.md
+$ git -c core.fsmonitor=false diff --quiet 28a6d40f81f -- .skilled/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/source.md
 exit=0
 
-$ git -c core.fsmonitor=false diff --quiet 28a6d40f81f -- .skilled/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/source.md
+$ git -c core.fsmonitor=false diff --quiet 28a6d40f81f -- .skilled/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/source.md
 exit=0
 
-$ git -c core.fsmonitor=false diff --quiet 28a6d40f81f -- .skilled/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/source.md
+$ git -c core.fsmonitor=false diff --quiet 28a6d40f81f -- .skilled/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/source.md
 exit=0
 
 $ git -c core.fsmonitor=false check-ignore -v .skilled/skills/system-spec-kit/runtime/dist .skilled/skills/system-spec-kit/runtime/cli/dist

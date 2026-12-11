@@ -166,7 +166,7 @@ Must-not:
 - `.opencode/plugins/opencode-goal.js`
 - `.opencode/plugins/tests/speckit-goal-offer-contract.test.cjs`
 - `.opencode/commands/speckit/assets/speckit-plan-auto.yaml` (and seven sibling YAMLs)
-- `.opencode/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md`
+- `.opencode/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md`
 - `specs/system-speckit/033-spec-kit-template-optimization/goal.md`
 
 Spec-folder `resource-map.md` was absent at init; no placeholder citation.

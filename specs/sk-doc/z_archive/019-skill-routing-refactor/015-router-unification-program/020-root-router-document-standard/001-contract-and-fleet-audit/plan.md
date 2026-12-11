@@ -242,7 +242,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const replay = require('./.opencode/skills/system-deep-loop/deep-improvement/scripts/skill-benchmark/router-replay.cjs');
 const hubs = [
-  'cli-external-orchestration', 'sk-design', 'sk-prompt', 'sk-doc',
+  'system-cli-orchestration', 'sk-design', 'sk-prompt', 'sk-doc',
   'system-deep-loop', 'sk-code', 'mcp-tooling',
 ];
 const records = hubs.map((hub) => {
@@ -297,7 +297,7 @@ for entry in \
   '001-sk-code' \
   '002-system-deep-loop' \
   '003-mcp-tooling' \
-  '004-cli-external-orchestration' \
+  '004-system-cli-orchestration' \
   '005-sk-prompt' \
   '006-sk-design' \
   '007-sk-doc'
@@ -321,7 +321,7 @@ Each canary exit is captured before continuing. A non-zero exit remains a factua
 set -euo pipefail
 : > "$CHILD/scratch/baseline/manifest-freshness.jsonl"
 : > "$CHILD/scratch/baseline/manifest-freshness-exits.tsv"
-for hub in cli-external-orchestration sk-design sk-prompt sk-doc system-deep-loop sk-code mcp-tooling
+for hub in system-cli-orchestration sk-design sk-prompt sk-doc system-deep-loop sk-code mcp-tooling
 do
   set +e
   node .opencode/bin/compiled-route-manifest.cjs freshness \

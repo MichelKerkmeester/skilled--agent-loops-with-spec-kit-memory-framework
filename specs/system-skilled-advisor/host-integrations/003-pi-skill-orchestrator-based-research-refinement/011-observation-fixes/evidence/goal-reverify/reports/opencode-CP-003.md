@@ -5,7 +5,7 @@ Step 1 matches expected signals (`recommendations: []`, `freshness: "unavailable
 Step 2 matches (`[]`, no native scoring, no prompt literal). Running step 3 (OpenCode plugin opt-out test).
 Step 3 matches (opt-out tests: 3 passed, 63 skipped, exit 0). Running step 4 (hook adapter + diagnostics JSONL).
 RESULT: PASS | scenario=CP-003 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | --- | --- | --- | --- | --- | --- |

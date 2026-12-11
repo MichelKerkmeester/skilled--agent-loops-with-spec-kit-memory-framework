@@ -110,7 +110,7 @@ Done. 17 phrases added to sk-design, 2 removed from sk-doc; 9 of 11 fixed at gen
 - **One collision is ours, and removing vocabulary did not fix it.** `pi print mode` reaches
   `sk-design` at 0.82 on the print vocabulary added when fundamentals was broadened. Dropping the
   shortest print signal changed nothing; the match survives on the others through stemming. The other
-  side is the real gap: `cli-external-orchestration` declares 51 phrases and carries 29 signals, none
+  side is the real gap: `system-cli-orchestration` declares 51 phrases and carries 29 signals, none
   of them this one, so a weak match wins by default.
 - **The checker had a defect, found by running it.** It reported `: [` and `: 4,` as phrases, because
   the extractor matched quote-delimited text between keywords in a multi-line router block. Filtered

@@ -338,7 +338,7 @@ orthogonal knobs; today's `routerPolicy` conflates them. Name the smell, then ra
 
 ### The smell named (F1): routerPolicy fields conflate three orthogonal concerns
 
-Reading every `routerPolicy` block (sk-doc, sk-design, cli-external-orchestration,
+Reading every `routerPolicy` block (sk-doc, sk-design, system-cli-orchestration,
 system-deep-loop, mcp-tooling, sk-prompt, sk-code) against (T, R, P):
 
 - `defaultMode` is a **(T, R) joint**: setting it to X says "T is low" AND "R is none." Setting
@@ -560,7 +560,7 @@ Ordered by blast-radius, lowest first.
 4. **Security surface of learned routing.** If handoff records drive a learned table, what is the
    review/sign-off workflow before table promotion? (Per-source weighting is the proposal; needs
    adversarial review.)
-5. **cli-external-orchestration under (T, R, P).** Run-2 said cli should be "detection-defaulted"
+5. **system-cli-orchestration under (T, R, P).** Run-2 said cli should be "detection-defaulted"
    via a runtime-detection block. Under (T, R, P), is the detection block a fourth axis, or is it
    a `(P)` variant (`P: detected`)?
 
@@ -582,7 +582,7 @@ Ordered by blast-radius, lowest first.
   - `.opencode/skills/system-skill-advisor/mcp_server/scripts/skill_advisor.py:709,2572,2810-2812,2815-2866,4009`
   - `.opencode/skills/sk-doc/hub-router.json` (full file)
   - `.opencode/skills/sk-design/hub-router.json` (full file)
-  - `.opencode/skills/cli-external-orchestration/hub-router.json` (full file)
+  - `.opencode/skills/system-cli-orchestration/hub-router.json` (full file)
   - `.opencode/skills/system-deep-loop/hub-router.json` (full file)
   - `.opencode/skills/sk-doc/create-skill/assets/skill/skill_smart_router.md` (canon)
   - `.opencode/specs/sk-doc/019-skill-routing-refactor/001-research/008-oob-glm-parallel-research/spec.md` (agenda)

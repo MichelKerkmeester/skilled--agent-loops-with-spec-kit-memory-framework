@@ -59,7 +59,7 @@ The dispatcher now chooses the @prompt-improver model. The `/prompt:improve` wor
 
 | Finding | Outcome | Evidence (`scratch/after.txt`, `scratch/opus-probe.txt`) |
 |---------|---------|-------------------------------|
-| prompt-improver-1 | Fixed, outcome A. The T007 probe reproduced the refusal on Opus with no model. Section 0.1 is one backstop paragraph, the skill holds the table and the cli-jev sentence, both workflows pass `model=sonnet`, and the fork pins `model: sonnet` | deny rows: agent exit 1, skill 2; `5:model: sonnet`; 1 per workflow, both parse; explicit-Sonnet re-probe returns `FRAMEWORK: default skeleton ...` |
+| prompt-improver-1 | Fixed, outcome A. The T007 probe reproduced the refusal on Opus with no model. Section 0.1 is one backstop paragraph, the skill holds the table, both workflows pass `model=sonnet`, and the fork pins `model: sonnet` | deny rows: agent exit 1, skill 2; `5:model: sonnet`; 1 per workflow, both parse; explicit-Sonnet re-probe returns `FRAMEWORK: default skeleton ...` |
 | prompt-improver-2 | Fixed. `TEST: NOT RUN` in the agent and the skill's output block; VALIDATE records `TEST` as `NOT RUN`; the thorough branch drops the quick test | `194:TEST: NOT RUN`, `quick test` exit 1, `ran: summary` in the skill exit 1, `Quick test: NOT RUN` 1 |
 | prompt-improver-3 | Fixed. `@orchestrate` and `/prompt:improve` replace the old names; the Integration Touchpoint table, the three ID columns and the three citing lines are gone; ANALYZE now names `sk-prompt/SKILL.md` | old names exit 1, `/prompt:improve` 4, `INT-` and `Integration ID` exit 1 |
 
@@ -70,7 +70,7 @@ The dispatcher now chooses the @prompt-improver model. The `/prompt:improve` wor
 | `.skilled/agents/prompt-improver.md` | Modify | The three findings, 400 to 361 lines |
 | `.claude/agents/prompt-improver.md` | Regenerate | Canonical body from the H1, its own path line kept, and `model: sonnet` |
 | `.pi`, `.codex`, `.dsh` copies | Regenerate | The three sync scripts, one file each |
-| `.skilled/skills/sk-prompt/SKILL.md` | Modify | Canonical home of the table, the cli-jev sentence, `TEST: NOT RUN`, version 4.0.5.0 |
+| `.skilled/skills/sk-prompt/SKILL.md` | Modify | Canonical home of the table, `TEST: NOT RUN`, version 4.0.5.0 |
 | `.skilled/skills/sk-prompt/changelog/v4.0.5.0.md` | Create | The entry, shape check `pass=1 fail=0` |
 | `.skilled/commands/prompt/assets/prompt_improve_{auto,confirm}.yaml` | Modify | `model=sonnet` on the AGENT dispatch |
 | `.skilled/agents/README.txt`, `.skilled/bin/agent-mirror-crosswalk.md` | Modify | Name the Claude pins, `prompt-improver` among them |
@@ -92,7 +92,6 @@ The T007 probe ran first, before any edit. DeepSeek V4.1 Flash at `--thinking ma
 | Decision | Why |
 |----------|-----|
 | The backstop returns the blocked package with `REFUSE:` at the start of `ESCALATION_NOTES` | Both workflows capture the seven fields, so a bare refusal string would leave them nothing to read |
-| The cli-jev sentence moved into the skill | It explained the table's route list and would otherwise have been lost with section 0.1 |
 | ANALYZE names `.skilled/skills/sk-prompt/SKILL.md` | The deleted `INT-SKILL-PROMPT-IMPROVER` row said "read before composing", and the backstop points at the skill's table |
 | T013 (outcome B) skipped | The operator answered A on 2026-11-14 |
 <!-- /ANCHOR:decisions -->

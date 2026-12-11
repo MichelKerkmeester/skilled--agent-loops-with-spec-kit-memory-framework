@@ -1,0 +1,29 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/042-pi-remote-experience-parity",
+  "description": "The 041 Pi remote packet reproduces the engine of the Claude Code + Claude mobile app pairing (local-first relay, cross-device resume,",
+  "keywords": [
+    "remote",
+    "packet",
+    "reproduces",
+    "engine",
+    "claude",
+    "code",
+    "mobile",
+    "app",
+    "pairing",
+    "local-first",
+    "relay",
+    "cross-device",
+    "resume"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.860Z",
+  "specId": "042",
+  "folderSlug": "pi-remote-experience-parity",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

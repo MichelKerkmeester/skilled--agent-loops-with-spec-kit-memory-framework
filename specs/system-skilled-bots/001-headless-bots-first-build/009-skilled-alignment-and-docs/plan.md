@@ -78,7 +78,7 @@ Use this section when `research_intent=fix_bug`, when planning from a deep-revie
 | `runtime/lib/*.ts` | Owns run, queue, approval and install behavior | update for confirmed review findings | vitest 35 files |
 | `assets/bot-template.txt` | The BOT.md template the parser and tests read | rename from `.md` | `definition.vitest.ts`, frontmatter coverage `violations=0` |
 | `hub-router.json`, `ROUTER.md`, `graph-metadata.json` | Stage-two and stage-one routing vocabulary | update | compiled-route replay, advisor replay, admission |
-| system-deep-loop and cli-external-orchestration docs | Describe the read-only executor behavior | update | grep for the old refusal wording returns nothing |
+| system-deep-loop and system-cli-orchestration docs | Describe the read-only executor behavior | update | grep for the old refusal wording returns nothing |
 | `.github/workflows/bots-runtime.yml` | Runs the bots suites in CI | create | CI report no drift flags, `check-gate-inputs.sh` PASSED |
 
 Required inventories:

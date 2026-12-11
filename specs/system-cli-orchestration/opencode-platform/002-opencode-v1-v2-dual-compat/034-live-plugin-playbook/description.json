@@ -1,0 +1,26 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/034-live-plugin-playbook",
+  "description": "The doctor's version battery reports all 17 files in `.opencode/plugins/` as loaded on OpenCode 1.19.3 and active on OpenCode 2.0.32",
+  "keywords": [
+    "doctor",
+    "version",
+    "battery",
+    "reports",
+    "files",
+    "opencode",
+    "plugins",
+    "loaded",
+    "active"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.510Z",
+  "specId": "034",
+  "folderSlug": "live-plugin-playbook",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

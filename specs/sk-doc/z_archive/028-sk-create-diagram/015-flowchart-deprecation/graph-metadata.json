@@ -192,7 +192,7 @@
     ],
     "causal_summary": "Phase 012 merged `sk-create-flowchart`'s ASCII/markdown capability into `sk-create-diagram` and left the source skill as a redirect stub, matching the \"redirect, not delete\" decision recorded at the time",
     "created_at": "2026-08-13T05:55:33.000Z",
-    "last_save_at": "2026-10-07T18:14:02.232Z",
+    "last_save_at": "2026-12-11T15:09:02.588Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -201,13 +201,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e8e8860237c38b9f42dc03e0017e09350025b9c23236d4c3c90541c106cef14f",
+    "source_fingerprint": "sha256:d9eedf598d918a8aaa7a4c74f8cda2a449179d0522ced95f2a1da8229ef26b61",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4099cf28c86d54b4cb21419bd3ea11e848eba43c24e69866b42b4561cca0986a",
+      "spec.md": "7808ccf94de7a6388389aa36759e860fa464f12f5c0002e5db5933a052972226",
       "plan.md": "580c2d77e7dbf16009b495f7b8fc9a279215cef24c28c7653ef993e153ce57a0",
       "tasks.md": "b1d62e9f68f5acfb9627bb88d0f3195dbb5e2b005014d96480ae3d35e65b0053",
-      "implementation-summary.md": "141ac7f166f7bd8559394dbcc854fa1688a4a073ed30819b4c0e32282560882b"
+      "implementation-summary.md": "faafe404d4f30e3997680c623a05d35ca56aa264054e9054b22b08de88e05db6"
     },
     "last_active_child_id": null,
     "last_active_at": "2026-08-13T17:15:00.000Z"

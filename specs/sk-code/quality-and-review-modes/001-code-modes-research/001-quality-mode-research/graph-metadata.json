@@ -57,10 +57,10 @@
       ".skilled/skills/sk-code/SKILL.md",
       ".skilled/skills/sk-code/shared/references/stack-detection.md",
       ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md",
-      ".skilled/repo-rules/skill-hub-routing.md",
       "specs/sk-code/hub-architecture/005-private-surface-skills/spec.md",
-      ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
-      ".skilled/skills/cli-external-orchestration/cli-pi/SKILL.md"
+      ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-pi/SKILL.md",
+      "research/prompts/iteration-1.md"
     ],
     "entities": [
       {
@@ -148,9 +148,9 @@
         "source": "derived"
       },
       {
-        "name": "skill-hub-routing.md",
+        "name": "iteration-1.md",
         "kind": "doc",
-        "path": ".skilled/repo-rules/skill-hub-routing.md",
+        "path": "research/prompts/iteration-1.md",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "`sk-code-quality` is the author-side gate that runs after implementation and before a completion claim",
     "created_at": "2026-10-25T08:24:47Z",
-    "last_save_at": "2026-11-10T05:20:47.042Z",
+    "last_save_at": "2026-12-11T15:08:52.549Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -223,12 +223,12 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:7de0182a3c9252781b30cb2e394be6d144ffc47099878db5645889ae7d4d0d90",
+    "source_fingerprint": "sha256:98cb2fb26164881c79fcee26f93ccb03e42f593ffd56e8265e5c6636057c59d0",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "fc60f28a83005739835194a1fc7c59c6e9675cc003c0171e28789677999bcf91",
-      "plan.md": "729926fbbd48d707c34c3d1a5b99a215b16aa21c7806d60907d2569221dfbeb2",
-      "tasks.md": "30f142f81854ee40b496325b1262eb9b889032b539f8759560ca245c7c7e73aa",
+      "plan.md": "0cd3ced4445c94041de44f7b86647b8feb3b0a3d938a9e58c389a9d0bed26f5c",
+      "tasks.md": "2df5930830183e8a7d27314fa3baa8abe1f79148213dc6fcfe9106349839d8aa",
       "decision-record.md": "55bb9198fd514e6c8c9f3d22d9d4b900ce1e8836719520fae4535c6a1da9f567",
       "implementation-summary.md": "b8f18f4f1cbbdc0f3ff5ea1afa69824ab73b31d585690535377b18512ffd6e25",
       "research/research.md": "c10b8ee65dd548059d270b3b628f01780855543fd40c6254a0db2a54a3a7a1de"

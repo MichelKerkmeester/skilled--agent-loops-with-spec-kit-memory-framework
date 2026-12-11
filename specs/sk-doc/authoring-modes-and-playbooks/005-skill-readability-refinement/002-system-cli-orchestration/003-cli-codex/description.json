@@ -1,0 +1,30 @@
+{
+  "level": "1",
+  "specFolder": "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration/003-cli-codex",
+  "description": "The docs of the `.skilled/skills/system-cli-orchestration/cli-codex` mode were never read as a whole for readability, layout and structure",
+  "keywords": [
+    "docs",
+    "skilled",
+    "skills",
+    "system-cli-orchestration",
+    "cli-codex",
+    "mode",
+    "never",
+    "read",
+    "whole",
+    "readability",
+    "layout",
+    "structure"
+  ],
+  "lastUpdated": "2026-11-13T10:04:50.441Z",
+  "specId": "003",
+  "folderSlug": "cli-codex",
+  "parentChain": [
+    "sk-doc",
+    "authoring-modes-and-playbooks",
+    "005-skill-readability-refinement",
+    "002-system-cli-orchestration"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

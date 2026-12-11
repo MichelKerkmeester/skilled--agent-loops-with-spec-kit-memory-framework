@@ -47,7 +47,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Reconciled the `version:` field of 355 docs in the `cli-external-orchestration` hub through the
+Reconciled the `version:` field of 355 docs in the `system-cli-orchestration` hub through the
 contract's own generator. 8 docs were already correct and skipped.
 
 Before: 350 docs declared an `X.Y` era that did not match their skill — playbook rows at `1.0.0.0`
@@ -59,7 +59,7 @@ under a `SKILL.md` at `1.5.0.0`, and similar across all six modes. After: zero e
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-`frontmatter-version.mjs apply --skill cli-external-orchestration --update`, one pass, with the
+`frontmatter-version.mjs apply --skill system-cli-orchestration --update`, one pass, with the
 manifest written outside the repository so the run left no residue.
 
 The decision to reconcile at all followed an independent review by a fresh reviewer, which
@@ -97,8 +97,8 @@ incoherent while `W` is defined as a commit count, because no commit can ever le
 
 | Check | Command | Result |
 |-------|---------|--------|
-| Era mismatches cleared | `frontmatter-version.mjs verify --skill cli-external-orchestration` | `X.Y` wrong: 350 -> 0 |
-| Enforced gate green | `frontmatter-version.mjs gate --skill cli-external-orchestration` | 363/363 ok, exit 0 |
+| Era mismatches cleared | `frontmatter-version.mjs verify --skill system-cli-orchestration` | `X.Y` wrong: 350 -> 0 |
+| Enforced gate green | `frontmatter-version.mjs gate --skill system-cli-orchestration` | 363/363 ok, exit 0 |
 | Content untouched | `git diff` over the hub | 710 of 710 changed lines are `version:` fields |
 | Blast radius contained | `git status --porcelain` over the hub before the run | 0 dirty files; the other session's 94 dirty files are in a disjoint lane |
 | Apply accounting | `apply` output | 363 files: 355 updated, 8 already equal |

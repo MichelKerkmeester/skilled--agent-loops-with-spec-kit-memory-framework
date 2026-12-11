@@ -281,7 +281,7 @@
       "sources": [
         ".opencode/commands/doctor/_routes.yaml:167-186",
         ".opencode/skills/system-spec-kit/runtime/cli/pi/README.md",
-        ".opencode/skills/cli-external-orchestration/cli-pi/"
+        ".opencode/skills/system-cli-orchestration/cli-pi/"
       ],
       "trust": "confirmed"
     },

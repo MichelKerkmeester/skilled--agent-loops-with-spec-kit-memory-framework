@@ -32,14 +32,6 @@ EDIT 1
 OLD:     last_updated_by: "cli-pi mimo-v2.6-pro (orchestrated)"
 NEW:     last_updated_by: "cli-pi-mimo-v2.6-pro"
 
-EDIT 2
-OLD:     recent_action: "Greened the six CI surfaces and root-caused the scorer drop at cli-jev with T001 through T012 done"
-NEW:     recent_action: "Six CI surfaces green, scorer drop fixed at cli-jev, CLI suite passed"
-
-EDIT 3
-OLD:     next_safe_action: "Work T013 through T017 in order: packet docs and parent records, strict validation, merge main and re-mint cli-jev, merged-tree re-verification, then commit and push"
-NEW:     next_safe_action: "Strict-validate, commit, merge main, re-mint cli-jev, re-verify"
-
 EDIT 4
 OLD:       session_id: "[SESSION-ID]"
 NEW:       session_id: "scaffold-050-ci-cleanup-pi-proof"
@@ -54,7 +46,7 @@ NEW: | bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/s
 
 EDIT 7 (the AC-010 Verification cell)
 OLD: | N/A - insufficient source context. Task T016 is open and the evidence pack records no merged-tree run, so the row is Unmet | Unmet | - |
-NEW: | On the merged tree, sync-skills-hermes.cjs --check, the parity/scorer-eval-baseline-ratchet vitest, check-markdown-links.cjs and compiled-route-guard.cjs must each exit 0, with the guard reporting cli-jev fresh. Task T016 is open, so the row is Unmet | Unmet | - |
+NEW: | On the merged tree, sync-skills-hermes.cjs --check, the parity/scorer-eval-baseline-ratchet vitest, check-markdown-links.cjs and compiled-route-guard.cjs must each exit 0. Task T016 is open, so the row is Unmet | Unmet | - |
 
 EDIT 8
 OLD: AC-006, AC-008, AC-009 and AC-010 are the open rows and each must turn Met or carry a waiver ADR before this packet may close.

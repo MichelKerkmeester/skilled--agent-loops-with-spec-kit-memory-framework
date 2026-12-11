@@ -24,9 +24,9 @@ needs, including the MCP launcher, plugins, hooks and build products.
   - [SOURCE: `.opencode/plugins/README.md:94-103`]
 
 - **Finding:** The OpenCode delegation contract says project-local agents live under `.opencode/agents`, and an `opencode run` resolves that directory while loading project plugins, skills and MCP. **Classification:** `blocker`. **Consequence for the cutover:** Full OpenCode behavior needs `.opencode/agents`, `.opencode/plugins`, `.opencode/skills` and the MCP launcher/server paths to resolve at their current runtime names. The evidence does not establish an upstream configuration switch for replacing the `.opencode` project directory, so that configurability remains UNKNOWN.
-  - [SOURCE: `.opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:21-36`]
-  - [SOURCE: `.opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:55-60`]
-  - [SOURCE: `.opencode/skills/cli-external-orchestration/cli-opencode/references/cli-reference.md:108-117`]
+  - [SOURCE: `.opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:21-36`]
+  - [SOURCE: `.opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:55-60`]
+  - [SOURCE: `.opencode/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md:108-117`]
 
 - **Finding:** Host-specific hook and MCP configurations outside `.opencode/` invoke `.opencode/hooks/...` and `.opencode/bin/mcp-code-mode-launcher.cjs` directly, rather than discovering those paths through a central manifest. **Classification:** `mechanical`. **Consequence for the cutover:** Every direct command-string reference is an independent path-rewrite target; preserving only the OpenCode launcher does not preserve Claude, Codex, Cursor, Devin, Pi or other host hook/MCP behavior.
   - [SOURCE: `.claude/settings.json:23-63`]

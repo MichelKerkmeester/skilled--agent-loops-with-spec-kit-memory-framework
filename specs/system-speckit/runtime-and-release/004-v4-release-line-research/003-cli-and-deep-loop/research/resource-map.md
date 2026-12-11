@@ -1,5 +1,5 @@
 ---
-title: "Resource Map — Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-loop cluster: .skilled/skills/cli-external-orchestration/**, .skilled/skills/cli-classifier/**, .skilled/skills/system-deep-loop/** and .skilled/commands/deep/**. Find seven types: drift (release note vs code vs docs), misalignment with sk-code, sk-doc or Skilled canon, bugs (each with a repro command or failing check), improvement, operator and AI-user UX, over-engineering (name what breaks if removed), extension. Each finding states type, severity P0/P1/P2, a [SOURCE: path:line] you opened this iteration, the release that introduced it, confidence and a verify command. Release notes: .skilled/changelog/skilled/v4.0.*.md. Tags: v4.0.0.0 3fed08373e, .1 bcb775402e, .2 7980001709, .3 c9bd4b156c, .4-.10 4d8f403355, .11 e2b2e393fa, .12 7fecd5f219, .13 42b41dd286, .14 bb9b9d1c09, .15 22c3a9b2c7, .16 f459b06479, v4.0.1.0 6a93a2cfeb, v4.0.2.0 51f70a0317; always path-limit git diff. Read-only outside your research folder."
+title: "Resource Map — Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-loop cluster: .skilled/skills/system-cli-orchestration/**, .skilled/skills/system-deep-loop/** and .skilled/commands/deep/**. Find seven types: drift (release note vs code vs docs), misalignment with sk-code, sk-doc or Skilled canon, bugs (each with a repro command or failing check), improvement, operator and AI-user UX, over-engineering (name what breaks if removed), extension. Each finding states type, severity P0/P1/P2, a [SOURCE: path:line] you opened this iteration, the release that introduced it, confidence and a verify command. Release notes: .skilled/changelog/skilled/v4.0.*.md. Tags: v4.0.0.0 3fed08373e, .1 bcb775402e, .2 7980001709, .3 c9bd4b156c, .4-.10 4d8f403355, .11 e2b2e393fa, .12 7fecd5f219, .13 42b41dd286, .14 bb9b9d1c09, .15 22c3a9b2c7, .16 f459b06479, v4.0.1.0 6a93a2cfeb, v4.0.2.0 51f70a0317; always path-limit git diff. Read-only outside your research folder."
 description: "Auto-generated research resource map from convergence evidence."
 ---
 # Resource Map
@@ -81,37 +81,30 @@ description: "Auto-generated research resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .skilled/skills/cli-classifier/cli-jev/ROUTER.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-classifier/hub-router.json | Cited | OK | Citations=2; Iterations=2 |
-| .skilled/skills/cli-classifier/ROUTER.md | Cited | OK | Citations=3; Iterations=3 |
-| .skilled/skills/cli-classifier/shared/scripts/jev-features.mjs | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-classifier/shared/scripts/jev-transport.mjs | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-classifier/shared/scripts/tests/jev-transport.test.mjs | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-classifier/SKILL.md | Cited | OK | Citations=3; Iterations=3 |
-| .skilled/skills/cli-external-orchestration | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-claude-code/hard-rules.json | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-claude-code/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-codex/hard-rules.json | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-cursor/references/cli-reference.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-devin/hard-rules.json | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md | Cited | OK | Citations=2; Iterations=2 |
-| .skilled/skills/cli-external-orchestration/cli-opencode/README.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-opencode/references/cli-reference.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-opencode/scripts/opencode-setup.sh | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.16.0.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-pi/hard-rules.json | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/model-dispatch/supported-model-allowlist-smoke.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-pi/references/cli-reference.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-pi/ROUTER.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/hub-router.json | Cited | OK | Citations=2; Iterations=2 |
-| .skilled/skills/cli-external-orchestration/manual-testing-playbook.md | Cited | MISSING | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/manual-testing-playbook/fanout-stress/auth-failure.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/mode-registry.json | Cited | OK | Citations=3; Iterations=3 |
-| .skilled/skills/cli-external-orchestration/ROUTER.md | Cited | OK | Citations=2; Iterations=2 |
-| .skilled/skills/cli-external-orchestration/SKILL.md | Cited | OK | Citations=4; Iterations=4 |
+| .skilled/skills/system-cli-orchestration | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-claude-code/hard-rules.json | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-claude-code/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-codex/hard-rules.json | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-cursor/references/cli-reference.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-devin/hard-rules.json | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md | Cited | OK | Citations=2; Iterations=2 |
+| .skilled/skills/system-cli-orchestration/cli-opencode/README.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-opencode/scripts/opencode-setup.sh | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.16.0.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-pi/hard-rules.json | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/model-dispatch/supported-model-allowlist-smoke.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-pi/references/cli-reference.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-pi/ROUTER.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/hub-router.json | Cited | OK | Citations=2; Iterations=2 |
+| .skilled/skills/system-cli-orchestration/manual-testing-playbook.md | Cited | MISSING | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/manual-testing-playbook/fanout-stress/auth-failure.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/mode-registry.json | Cited | OK | Citations=3; Iterations=3 |
+| .skilled/skills/system-cli-orchestration/ROUTER.md | Cited | OK | Citations=2; Iterations=2 |
+| .skilled/skills/system-cli-orchestration/SKILL.md | Cited | OK | Citations=4; Iterations=4 |
 | .skilled/skills/system-deep-loop/changelog/v1.4.3.0.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/system-deep-loop/deep-ai-council/assets/runtime-capabilities.json | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/system-deep-loop/deep-ai-council/changelog/v1.2.0.0.md | Cited | OK | Citations=1; Iterations=1 |

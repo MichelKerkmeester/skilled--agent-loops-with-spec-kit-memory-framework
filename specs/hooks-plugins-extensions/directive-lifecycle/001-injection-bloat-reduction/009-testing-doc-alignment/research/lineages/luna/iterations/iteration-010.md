@@ -20,8 +20,8 @@ Complete the tenth required research iteration, rerun the objective surface coun
 
 ### Final must-fix split
 
-1. P1 / must-fix: .opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:28-36,48-70. Add the observed-receipt contract: hostReceiptStatus must be observed, lifecycleEpoch must be at least 1 and match the receipt, epoch 0 never confirms; document post-emission observer placement for stdout adapters and final pre-return placement for Pi/return hooks; document default-off, fail-open suppression and byte-identical output.
-2. P2 / optional: .opencode/skills/cli-external-orchestration/feature-catalog/feature-catalog.md:69-77. Add a concise pointer or summary of the same contract. It is a high-level index that already delegates behavior to the detailed catalog.
+1. P1 / must-fix: .opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:28-36,48-70. Add the observed-receipt contract: hostReceiptStatus must be observed, lifecycleEpoch must be at least 1 and match the receipt, epoch 0 never confirms; document post-emission observer placement for stdout adapters and final pre-return placement for Pi/return hooks; document default-off, fail-open suppression and byte-identical output.
+2. P2 / optional: .opencode/skills/system-cli-orchestration/feature-catalog/feature-catalog.md:69-77. Add a concise pointer or summary of the same contract. It is a high-level index that already delegates behavior to the detailed catalog.
 
 ### Playbook verdict
 

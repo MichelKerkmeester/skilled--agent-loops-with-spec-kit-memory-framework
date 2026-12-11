@@ -55,10 +55,10 @@
       ".skilled/commands/doctor/overlay.md",
       ".skilled/skills/system-skilled-doctor/references/overlays.md",
       ".skilled/skills/system-skilled-doctor/graph-metadata.json",
-      ".skilled/changelog/skilled/v4.0.2.1.md",
       ".skilled/skills/system-skilled-doctor/changelog/v1.1.6.0.md",
       ".skilled/hooks/README.md",
-      ".skilled/hooks/overlay-guard/README.md"
+      ".skilled/hooks/overlay-guard/README.md",
+      ".skilled/commands/README.txt"
     ],
     "entities": [
       {
@@ -158,12 +158,6 @@
         "source": "derived"
       },
       {
-        "name": "v4.0.2.1.md",
-        "kind": "doc",
-        "path": ".skilled/changelog/skilled/v4.0.2.1.md",
-        "source": "derived"
-      },
-      {
         "name": "v1.1.6.0.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-doctor/changelog/v1.1.6.0.md",
@@ -173,6 +167,12 @@
         "name": "README.md",
         "kind": "doc",
         "path": ".skilled/hooks/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.txt",
+        "kind": "file",
+        "path": ".skilled/commands/README.txt",
         "source": "derived"
       },
       {
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "Phase 8 shipped the opt-in write checks",
     "created_at": "2026-11-11T21:21:40Z",
-    "last_save_at": "2026-11-15T14:37:06.348Z",
+    "last_save_at": "2026-12-11T15:09:20.362Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,14 +220,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:48417bda84476163f2c0243f2068908172a51ea0251317b40325df6b28f9705a",
+    "source_fingerprint": "sha256:32c908a566ab79f838d312f86444a49f88ae450a5d822e565d1a5ccea29ca4dc",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "bca75899c9119fcc6a6ca0c1e3f022879a44a4e715a3ea8dfdbea88a3345783f",
       "plan.md": "178d3babcaeef13e55b72ea19b48b30fa9494a0e1c22bd392f36c9acbec2a621",
       "tasks.md": "2935d2209891bddec1c550f40ad4ab45b3cdc48b052bda4caef7f4c9b5f99d34",
-      "decision-record.md": "0a718f9c12d177a2750a7795032e712689a1a98d7ce2c242e4a291cf43aa5a59",
-      "implementation-summary.md": "94cdfd3975b3c70fdfbbec82e6766fefd030aadb6e19d399e3dec8a3b5edb130"
+      "decision-record.md": "8913cdf930692759830d713c215bd8357b05fa1bd3e634a74a3649473d6910e4",
+      "implementation-summary.md": "fd0c978c993490959442da5eb28738c160c5456b52907135b0693f0a93c1ac90"
     },
     "last_active_at": null
   }

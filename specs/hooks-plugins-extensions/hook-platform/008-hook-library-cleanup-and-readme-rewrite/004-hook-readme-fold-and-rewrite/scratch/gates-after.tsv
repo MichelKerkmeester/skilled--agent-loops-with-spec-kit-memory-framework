@@ -1,11 +1,4 @@
 PASS	.skilled/hooks/ask-surface-guard/README.md	G1=ok	G2=ok	G3=ok	G4=ok	G5=ok	G6=ok	G7=n/a
-PASS	.skilled/hooks/classifier-injection-screen/claude/README.md	G1=ok	G2=ok	G3=ok	G4=ok	G5=ok	G6=ok	G7=ok
-PASS	.skilled/hooks/classifier-injection-screen/devin/README.md	G1=ok	G2=ok	G3=ok	G4=ok	G5=ok	G6=ok	G7=ok
-PASS	.skilled/hooks/classifier-injection-screen/dsh/README.md	G1=ok	G2=ok	G3=ok	G4=ok	G5=ok	G6=ok	G7=ok
-PASS	.skilled/hooks/classifier-injection-screen/lib/README.md	G1=ok	G2=ok	G3=ok	G4=ok	G5=ok	G6=ok	G7=ok
-PASS	.skilled/hooks/classifier-injection-screen/pi/README.md	G1=ok	G2=ok	G3=ok	G4=ok	G5=ok	G6=ok	G7=ok
-PASS	.skilled/hooks/classifier-injection-screen/README.md	G1=ok	G2=ok	G3=ok	G4=ok	G5=ok	G6=ok	G7=ok
-PASS	.skilled/hooks/classifier-injection-screen/tests/README.md	G1=ok	G2=ok	G3=ok	G4=ok	G5=ok	G6=ok	G7=ok
 PASS	.skilled/hooks/cli-dispatch/claude/README.md	G1=ok	G2=ok	G3=ok	G4=ok	G5=ok	G6=ok	G7=ok
 PASS	.skilled/hooks/cli-dispatch/codex/README.md	G1=ok	G2=ok	G3=ok	G4=ok	G5=ok	G6=ok	G7=ok
 PASS	.skilled/hooks/cli-dispatch/cursor/README.md	G1=ok	G2=ok	G3=ok	G4=ok	G5=ok	G6=ok	G7=ok

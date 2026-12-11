@@ -45,7 +45,7 @@ contextType: "implementation"
 
 - [x] T006 Live-test the eight Grok 4.7 ids. Evidence: `cursor-agent -p ... --model <id> --mode ask` returned `PONG` with exit 0 and empty stderr for all eight.
 - [x] T007 Add the ids to both runtime allowlists and their tests (`executor-config.ts`, `fanout-run.cjs`, `executor-config.vitest.ts`, `fanout-run.vitest.ts`). Evidence: 257 of 257 pass before and after, `npm run typecheck` exit 0, `node --check` clean, comment hygiene clean.
-- [x] T008 [P] Update the cli-cursor roster, references and changelog for Grok 4.7 (`.skilled/skills/cli-external-orchestration/cli-cursor/`). Evidence: three MiMo briefs, each diff reviewed, `validate_document.py` 0 issues on all nine files, `package_skill.py --check` PASS, `changelog/v1.5.0.0.md` and `version: 1.5.0.0`.
+- [x] T008 [P] Update the cli-cursor roster, references and changelog for Grok 4.7 (`.skilled/skills/system-cli-orchestration/cli-cursor/`). Evidence: three MiMo briefs, each diff reviewed, `validate_document.py` 0 issues on all nine files, `package_skill.py --check` PASS, `changelog/v1.5.0.0.md` and `version: 1.5.0.0`.
 - [x] T009 Run the nine scenarios in each of the five CLIs and the casual probes (`evidence/`). Evidence: `evidence/ledger.tsv` holds 45 scenario dispatches and 4 probes, all exit 0, with 49 reports under `evidence/reports/`.
 <!-- /ANCHOR:phase-2 -->
 

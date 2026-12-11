@@ -48,7 +48,7 @@ Generated dependencies under `node_modules/` and repository metadata directories
 | Vitest configuration | `vitest.config.ts` |
 
 Consumers import domain behavior from `lib/` or invoke a documented script from `scripts/`. The mode workflows own user-facing orchestration and pass durable inputs into this runtime.
-The fan-out pair replay script `scripts/score-fanout-pairs.cjs` makes no model call by default, stops at the label gate below 40 labeled pairs or 10 labeled cross-body pairs and opens its scoring arm only behind the `--jev` switch.
+The fan-out pair replay script `scripts/score-fanout-pairs.cjs` makes no model call and stops at the label gate below 40 labeled pairs or 10 labeled cross-body pairs.
 
 ---
 

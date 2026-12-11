@@ -15,8 +15,8 @@ _memory:
     next_safe_action: "Hand the cli-hermes rule 2 wording to the operator"
     blockers: []
     key_files:
-      - ".skilled/skills/cli-external-orchestration/cli-devin/SKILL.md"
-      - ".skilled/skills/cli-external-orchestration/cli-cursor/SKILL.md"
+      - ".skilled/skills/system-cli-orchestration/cli-devin/SKILL.md"
+      - ".skilled/skills/system-cli-orchestration/cli-cursor/SKILL.md"
     session_dedup:
       fingerprint: "sha256:7ce066e365a10607fb788352909bfa5ada8407b1bdf5d016c5f1218146476db6"
       session_id: "scaffold-064-cli-devin-cursor-dispatch-rules"
@@ -58,14 +58,14 @@ In both packets, rule 2 and both Execution Ownership paragraphs send research an
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/cli-external-orchestration/cli-devin/SKILL.md` | Modified | Rule 2, Execution Ownership, version 1.4.3.0 |
-| `.skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.3.0.md` | Created | Changelog entry |
-| `.skilled/skills/cli-external-orchestration/cli-cursor/SKILL.md` | Modified | Rule 2, Execution Ownership, version 1.4.2.0 |
-| `.skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.4.2.0.md` | Created | Changelog entry |
+| `.skilled/skills/system-cli-orchestration/cli-devin/SKILL.md` | Modified | Rule 2, Execution Ownership, version 1.4.3.0 |
+| `.skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.3.0.md` | Created | Changelog entry |
+| `.skilled/skills/system-cli-orchestration/cli-cursor/SKILL.md` | Modified | Rule 2, Execution Ownership, version 1.4.2.0 |
+| `.skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.4.2.0.md` | Created | Changelog entry |
 | `.hermes/skills/cli-devin/SKILL.md` | Regenerated | Hermes copy of the skill |
 | `.hermes/skills/cli-cursor/SKILL.md` | Regenerated | Hermes copy of the skill |
-| `.skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json` | Regenerated | Runtime routing manifest for the cli hub |
-| `specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/cli-external-orchestration/manifest.json` | Regenerated | Authored source of that manifest |
+| `.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json` | Regenerated | Runtime routing manifest for the cli hub |
+| `specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/system-cli-orchestration/manifest.json` | Regenerated | Authored source of that manifest |
 | `specs/system-speckit/runtime-and-release/001-system-speckit-v4/spec.md` | Modified | Row 64 in the phase map |
 | `specs/system-speckit/runtime-and-release/001-system-speckit-v4/063-cli-codex-dispatch-rules/spec.md` | Modified | Phase count and successor |
 <!-- /ANCHOR:what-built -->
@@ -104,7 +104,7 @@ The edit made the same generated copies stale that phase 63's did. The guard rep
 | sk-doc `validate_document.py` on both changelogs | VALID, 0 issues each |
 | Search for the old rule wording | 0 hits in each `SKILL.md` |
 | Changelogs against the brief | Byte-identical |
-| `compiled-route-guard.cjs` | Before the refresh: cli-external-orchestration stale-manifest, exit 1. After: all hubs fresh, exit 0 |
+| `compiled-route-guard.cjs` | Before the refresh: system-cli-orchestration stale-manifest, exit 1. After: all hubs fresh, exit 0 |
 | `sync-skills-hermes.cjs --check` | Before: 2 drifted (cli-cursor, cli-devin), exit 1. After: 70 copies in sync, exit 0 |
 | Runtime against authored manifest | Byte-identical after the copy; before it only the policy hash differed |
 <!-- /ANCHOR:verification -->

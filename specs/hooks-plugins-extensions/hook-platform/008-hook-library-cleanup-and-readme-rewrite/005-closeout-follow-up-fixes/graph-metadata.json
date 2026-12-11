@@ -198,7 +198,7 @@
     ],
     "causal_summary": "The quality gate hands `.github/workflows/README.md` to actionlint, which fails on it",
     "created_at": "2026-11-16T07:17:16Z",
-    "last_save_at": "2026-11-16T07:29:33.157Z",
+    "last_save_at": "2026-12-11T10:18:14.729Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,10 +207,10 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5af7d412203a4d4b503541790602d4c7b5c68562c38921b0027c10b74237d00e",
+    "source_fingerprint": "sha256:0be3eed83e473aeebf640db53cd9bffd111885dc15ece8d7a4dbd546fb70abec",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "cb5bfd3f07b293b873f49b176ca050274563587ef32dfbd130525e5bd31bc4d6",
+      "spec.md": "c54c865404dff81b99e2d960b3e610d0fb314a08c285c824735e4ae93c651aa0",
       "plan.md": "9c892478eb2169e8809fe91c023394e44a7d6409c26adca9737674b7b9bd6122",
       "tasks.md": "f5fb35cc388c80bea2ed5c6a5730ae76aa9001746eab2d9244ec81007c555fe6",
       "implementation-summary.md": "d97561a1861395b822bc463bd15245dfe93bc93ca5838288456979bf2d5d7fd6"

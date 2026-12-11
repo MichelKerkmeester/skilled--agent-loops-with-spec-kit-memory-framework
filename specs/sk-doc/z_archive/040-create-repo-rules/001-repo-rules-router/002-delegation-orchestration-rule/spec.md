@@ -76,7 +76,7 @@ Give the rule set a seventh file that binds the delegating posture: orchestrate 
 - The `REPO RULES.md` index row summarizing the rule in one line.
 
 ### Out of Scope
-- **Executor mechanics** (which flags, which model uid, which env vars) - owned by `.opencode/skills/cli-external-orchestration/cli-X/SKILL.md`; the rule points there rather than copying, because a copy goes stale and a stale dispatch flag is exactly the failure this repository already paid for.
+- **Executor mechanics** (which flags, which model uid, which env vars) - owned by `.opencode/skills/system-cli-orchestration/cli-X/SKILL.md`; the rule points there rather than copying, because a copy goes stale and a stale dispatch flag is exactly the failure this repository already paid for.
 - **Agent routing and workflow selection** - owned by `AGENTS.md` sections 2, 5, and 9, and excluded from `repo-rules/` by the router's own scope statement.
 - **`AGENTS.md` edits** - if the research phase finds one is warranted, phase 4 makes it; this phase does not touch the always-loaded document.
 - **Enforcement tooling** - no hook, validator, or CI check; consistent with the parent packet's stated exclusion.

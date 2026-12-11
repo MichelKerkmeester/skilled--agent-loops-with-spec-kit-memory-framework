@@ -47,12 +47,10 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".skilled/commands/deep/assets/deep-review-auto.yaml",
-      ".skilled/commands/deep/assets/deep-review-confirm.yaml",
       ".skilled/skills/system-deep-loop/runtime/lib/deep-review-ledger-schema/deep-review-ledger-types.ts",
       ".skilled/skills/system-deep-loop/runtime/tests/unit/deep-review-run-open.vitest.ts",
       ".skilled/skills/system-deep-loop/runtime/tests/unit/stop-policy-yaml-parity.vitest.ts",
-      ".skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md"
+      ".skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md"
     ],
     "entities": [
       {
@@ -80,18 +78,6 @@
         "source": "derived"
       },
       {
-        "name": "deep-review-auto.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/deep/assets/deep-review-auto.yaml",
-        "source": "derived"
-      },
-      {
-        "name": "deep-review-confirm.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/deep/assets/deep-review-confirm.yaml",
-        "source": "derived"
-      },
-      {
         "name": "deep-review-ledger-types.ts",
         "kind": "code",
         "path": ".skilled/skills/system-deep-loop/runtime/lib/deep-review-ledger-schema/deep-review-ledger-types.ts",
@@ -112,7 +98,7 @@
       {
         "name": "child-dispatch-preamble.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md",
+        "path": ".skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md",
         "source": "derived"
       },
       {
@@ -198,11 +184,23 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Both deep-review workflows open a run by writing a config row straight into `deep-review-state.jsonl`, and no ledger event records it",
     "created_at": "2026-10-02T16:37:15Z",
-    "last_save_at": "2026-11-10T05:41:04.361Z",
+    "last_save_at": "2026-12-11T15:09:17.406Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,13 +209,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c199ee30b66e29d4ba232b105b8986f116b088d3aaf98c314a1f8b277baa6925",
+    "source_fingerprint": "sha256:f2e22ef5936a64ee551ac62a1490667d7ce596160a5b7dcf916c73d5c0ac98b9",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "eef8368be4d4da358aafcbab0d96e9368562fcf5d0864138fa2b304b06cd0415",
+      "spec.md": "4102fbfd8acb465747beffa5a1f448b14345895fcdd284f50f4a4b553973661b",
       "plan.md": "42c01949c96d76ed9df54aab71e3504a4e019c3bf44ce335f1ea6c15626d85d0",
       "tasks.md": "1271fc47c5517e6bb6b6e5cd64f1e84cd692af88c96fed81433e0ef77cce97fb",
-      "implementation-summary.md": "58f17e3fc3fb94d29645ca17348b53b1d77697e1585cb446a2025b427c62fc5e"
+      "implementation-summary.md": "1c013446745485734df9739c32def956f7d5c77afccd743155b2e68c1bbe1139"
     },
     "last_active_child_id": "system-deep-loop/review-lineage/001-review-and-cli-lineage/002-review-state-init-and-dispatch/001-lock-nonce-and-dispatch-failures",
     "last_active_at": "2026-10-05T17:53:00.071Z"

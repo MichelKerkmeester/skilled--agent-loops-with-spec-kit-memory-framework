@@ -1,7 +1,7 @@
 ---
 title: "473 -- Template phrase lint blocked commit"
 description: "This scenario validates the template phrase lint gate for `473` in a throwaway git repository. It focuses on the gate refusing a commit that stages an editor-fallback trigger phrase, the message it prints and the guarantee that a refused commit leaves history unchanged."
-version: 1.0.4.0
+version: 1.0.5.0
 id: tooling-and-scripts-template-phrase-lint-blocked-commit
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -27,7 +27,7 @@ Operators stage a spec document with an editor-fallback phrase in a throwaway re
 - Playbook ID: 473.
 - Real user request: `Commit this spec change with the new trigger phrase, and stop me if the phrase is a template or editor default.`
 - Prompt: `Commit this spec change with the new trigger phrase, and stop me if the phrase is a template or editor default.`
-- Preconditions: A checkout that holds `.skilled/skills/system-spec-kit`, `.skilled/skills/sk-doc`, `.skilled/skills/cli-classifier`, `.skilled/skills/sk-code`, `.skilled/hooks` and `.skilled/scripts/git-hooks`, with Node, git, rsync and bash available. The gate runs only inside a repository the local config trusts, so the fixture sets that switch itself.
+- Preconditions: A checkout that holds `.skilled/skills/system-spec-kit`, `.skilled/skills/sk-doc`, `.skilled/skills/sk-code`, `.skilled/hooks` and `.skilled/scripts/git-hooks`, with Node, git, rsync and bash available. The gate runs only inside a repository the local config trusts, so the fixture sets that switch itself.
 - Expected execution process: Build the throwaway repository, install the pre-commit hook, stage the phrase, run the linter directly, attempt the commit and read the history.
 - Expected signals: The linter exits 1 and prints an error line that carries `[gate:template-phrase-lint]`, the phrase `"session"`, the class `[editor-fallback]` and the reason. The commit exits 1 with the gate's closing lines, which name the bypass variable. The history still holds the two baseline commits.
 - Desired user-visible outcome: The operator sees the phrase, the reason and the bypass hint, and history is unchanged.
@@ -57,7 +57,7 @@ mkdir -p "$FIXTURE" && cd "$FIXTURE" && FIXTURE="$(pwd -P)"
 export GIT_CONFIG_GLOBAL="$FIXTURE.gitconfig" && : > "$GIT_CONFIG_GLOBAL"
 git init -q && git config user.name Fixture && git config user.email fixture@test.invalid
 mkdir -p .skilled/skills .skilled/scripts .opencode specs
-rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/cli-classifier" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
+rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
 ln -s "$CHECKOUT/.skilled/skills/system-spec-kit/node_modules" .skilled/skills/system-spec-kit/node_modules
 rsync -a "$CHECKOUT/.skilled/hooks" .skilled/
 rsync -a "$CHECKOUT/.skilled/scripts/git-hooks" .skilled/scripts/

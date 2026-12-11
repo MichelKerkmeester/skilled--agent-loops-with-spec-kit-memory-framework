@@ -24,7 +24,7 @@ Session: 2026-07-24T18:08:39.726Z (generation 1, lineage auto)
 - Adapter: sk-code
 - Artifact Class: code
 - Scope: {"type":"globs","values":[".opencode/bin/compiled-route-status.cjs",".opencode/bin/compiled-route-sync.cjs",".opencode/bin/lib/compiled-route-manifest.cjs",".opencode/bin/lib/compiled-routing/010-live-activation/activation/**",".opencode/bin/lib/compiled-routing/011-runtime-engine/**"]}
-- Artifacts Slice (check exactly these this iteration): [{"path":".opencode/bin/compiled-route-status.cjs"},{"path":".opencode/bin/compiled-route-sync.cjs"},{"path":".opencode/bin/lib/compiled-route-manifest.cjs"},{"path":".opencode/bin/lib/compiled-routing/010-live-activation/activation/cli-external-orchestration/fence-state.json"},{"path":".opencode/bin/lib/compiled-routing/010-live-activation/activation/cli-external-orchestration/manifest.json"}]
+- Artifacts Slice (check exactly these this iteration): [{"path":".opencode/bin/compiled-route-status.cjs"},{"path":".opencode/bin/compiled-route-sync.cjs"},{"path":".opencode/bin/lib/compiled-route-manifest.cjs"},{"path":".opencode/bin/lib/compiled-routing/010-live-activation/activation/system-cli-orchestration/fence-state.json"},{"path":".opencode/bin/lib/compiled-routing/010-live-activation/activation/system-cli-orchestration/manifest.json"}]
 
 Check this slice's artifacts against the sk-code authority's OWN creation-standard source, not general code or doc correctness. Stay inside this lane's authority/artifactClass/scope.
 

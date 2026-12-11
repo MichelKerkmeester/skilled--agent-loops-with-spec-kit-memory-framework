@@ -1,0 +1,2 @@
+.skilled/skills/system-cli-orchestration/cli-opencode/assets/permissions-matrix.example-packet-local.json
+.skilled/skills/system-cli-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json

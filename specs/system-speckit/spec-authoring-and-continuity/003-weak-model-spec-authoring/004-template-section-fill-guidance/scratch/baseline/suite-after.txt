@@ -904,7 +904,6 @@ stdout | ../system-deep-loop/runtime/tests/integration/deep-research-postflip-fa
      ✓ does not require optional L2 spec and plan anchors for ANCHORS_VALID  1147ms
  ✓ ../system-deep-loop/runtime/tests/integration/divergent-pivot.vitest.ts (14 tests) 1348ms
  ✓ ../system-deep-loop/runtime/tests/unit/score-fanout-pairs.vitest.ts (42 tests) 1309ms
-     ✓ writes one Jev report and one call record per arm request  418ms
  ✓ ../system-deep-loop/runtime/tests/unit/verify-authority-cli.vitest.ts (10 tests) 857ms
  ✓ runtime/tests/embedders/launcher-model-server-live-two-launcher.vitest.ts (5 tests | 2 skipped) 977ms
      ✓ leaves the socket file behind after SIGKILL (the stale-socket the launcher reclaims)  528ms

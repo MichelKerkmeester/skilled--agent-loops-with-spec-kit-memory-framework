@@ -19,7 +19,7 @@ Target: 57531ae8bc..869d4391bf; head: 869d4391bf9441c09ff1e5be713135f59caf43ed
 
 ### unowned
 
-- [ ] CR-1 P2 .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/guards-and-hooks.md:61 The harness reference presents the model-facing tool list as complete: `bash`, `write`, `edit` and `subagent`. The phase 2 control run in this change called a `read` tool, recorded as the one `tool_ca
+- [ ] CR-1 P2 .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/guards-and-hooks.md:61 The harness reference presents the model-facing tool list as complete: `bash`, `write`, `edit` and `subagent`. The phase 2 control run in this change called a `read` tool, recorded as the one `tool_ca
   fix: Harness tool names are lowercase (`bash`, `write`, `edit`, `subagent`), so a matcher written for capitalized tool names  -> Harness tool names are lowercase (`bash`, `write`, `edit`, `subagent`, `read`), so a matcher written for capitalized too
 - [ ] BAT-01 P2 -:- S6-release-coverage failed (exit 1).
 

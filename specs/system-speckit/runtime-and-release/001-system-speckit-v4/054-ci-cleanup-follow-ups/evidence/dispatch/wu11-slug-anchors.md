@@ -107,8 +107,8 @@ NEW: | AC-004 | REQ-004 | Given the two manual-testing playbooks corrected in wo
 END EDIT 15
 
 EDIT 16 in specs/system-speckit/031-system-speckit-v4/054-ci-cleanup-follow-ups/acceptance-criteria.md
-OLD: | AC-005 | REQ-005 | Given the six cli-jev probe scripts moved from set -u to set -uo pipefail, When bash -n parses each script and the sk-code drift guards run, Then every script parses and the drift guard reports 0 errors | bash -n on the six scripts reported all ok, and run-all-drift-guards.sh reported all 2 guards passed with Errors 0 against 6 before the change (wu6) | Met | - |
-NEW: | AC-005 | REQ-005 | Given the six cli-jev probe scripts moved from set -u to set -uo pipefail, When bash -n parses each script and the sk-code drift guards run, Then every script parses and the drift guard reports 0 errors | bash -n on the six scripts reported all ok, and run-all-drift-guards.sh reported all 2 guards passed with Errors 0 against 6 before the change (wu6). Anchor: .skilled/skills/cli-jev/benchmark/reports/2026-09-20-hub-routing-baseline/raw/hub-routing-run.sh:5. | Met | - |
+OLD: | AC-005 | REQ-005 | Given the six probe scripts moved from set -u to set -uo pipefail, When bash -n parses each script and the sk-code drift guards run, Then every script parses and the drift guard reports 0 errors | bash -n on the six scripts reported all ok, and run-all-drift-guards.sh reported all 2 guards passed with Errors 0 against 6 before the change (wu6) | Met | - |
+NEW: | AC-005 | REQ-005 | Given the six probe scripts moved from set -u to set -uo pipefail, When bash -n parses each script and the sk-code drift guards run, Then every script parses and the drift guard reports 0 errors | bash -n on the six scripts reported all ok, and run-all-drift-guards.sh reported all 2 guards passed with Errors 0 against 6 before the change (wu6). | Met | - |
 END EDIT 16
 
 EDIT 17 in specs/system-speckit/031-system-speckit-v4/054-ci-cleanup-follow-ups/implementation-summary.md

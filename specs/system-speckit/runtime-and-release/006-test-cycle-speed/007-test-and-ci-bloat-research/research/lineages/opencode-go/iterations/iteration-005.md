@@ -2,7 +2,7 @@
 
 ## Focus
 
-Key question 4: which test files under `specs/` guard retired or closed-packet code rather than shipping behavior. `spec.md` records "about 110 under specs/ (most in specs/cli-classifier/003-cli-jev-workflow-integration)" and treats them as a test surface. This iteration establishes what those files actually are, whether anything runs them, and whether the census itself is sound.
+Key question 4: which test files under `specs/` guard retired or closed-packet code rather than shipping behavior. `spec.md` records "about 110 under specs/" and treats them as a test surface. This iteration establishes what those files actually are, whether anything runs them, and whether the census itself is sound.
 
 ## Actions Taken
 
@@ -14,9 +14,9 @@ Key question 4: which test files under `specs/` guard retired or closed-packet c
 
 ## Findings
 
-1. The tracked test-suffixed surface under `specs/` is 94 files and 53,629 lines. [SOURCE: specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/14.pre.vitest.ts:1]
+1. The tracked test-suffixed surface under `specs/` is 94 files and 53,629 lines.
 2. 86 of those 94 files (91%) sit under a `scratch/` directory, 2 under `fixtures/`, and 4 under `z_archive/`. Only 4 tracked files are tests in a live packet location, and those 4 are measurement harnesses under `specs/system-speckit/memory-search-and-knowledge/`. [SOURCE: specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/007-guardrail-controls-and-activation/activation-matrix.test.mjs:1][SOURCE: specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/005-stress-test/003-fix-mcp-runtime-stress-findings/021-stress-test-enterprise-wiring-expansion/measurements/phase-h-stress.test.ts:1]
-3. All 77 files in `specs/cli-classifier/003-cli-jev-workflow-integration` are scratch artifacts, not tests: they are numbered build logs such as `14.pre.vitest.ts` and `15.pre.vitest.ts` under `scratch/w3-build/logs/`. The census counted file suffixes, so a build log with a test-like name became a test. [SOURCE: specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/15.pre.vitest.ts:1]
+3. The 77 files in the largest scratch tree are build logs, not tests: they are numbered logs such as `14.pre.vitest.ts` and `15.pre.vitest.ts` under `scratch/w3-build/logs/`. The census counted file suffixes, so a build log with a test-like name became a test.
 4. No runner collects any of them: no `vitest.config.*` in the repository roots an include at `specs/`, and no workflow runs a `specs/` test path. They cost zero CI minutes and zero commit minutes. [SOURCE: .skilled/vitest.config.bin.ts:7][SOURCE: .skilled/skills/system-spec-kit/runtime/vitest.config.ts:18]
 5. Because nothing runs them, deleting them saves no run time. The correct correction is to the census: `spec.md`'s "about 110 under specs/" should read 4 real test files, and the phase's test-surface total should drop by the 90 scratch and fixture entries. [SOURCE: specs/system-speckit/runtime-and-release/006-test-cycle-speed/007-test-and-ci-bloat-research/spec.md:111]
 6. There is a latent collection hazard in the naming: the repository's own configs collect `{vitest,test}.ts`, so a future config rooted at the repository root with a `**/*.vitest.ts` include would collect 86 numbered log files as tests and fail. The hazard is latent, not live. [INFERENCE: based on the include globs in the two runtime configs and the `.pre.vitest.ts` filenames in finding 3]
@@ -30,7 +30,7 @@ Key question 4: which test files under `specs/` guard retired or closed-packet c
 
 ## Dead Ends
 
-- Searching for a hidden runner by packet name (`cli-jev-workflow-integration`) found only benchmark scripts and fixture indices that reference packet paths as data, never a test command.
+- Searching for a hidden runner by packet name found only benchmark scripts and fixture indices that reference packet paths as data, never a test command.
 
 ## Edge Cases
 
@@ -46,8 +46,6 @@ None. Every write in this iteration is inside the lineage directory.
 ## Sources Consulted
 
 - `specs/system-speckit/runtime-and-release/006-test-cycle-speed/007-test-and-ci-bloat-research/spec.md:111`
-- `specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/14.pre.vitest.ts:1`
-- `specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/15.pre.vitest.ts:1`
 - `specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/007-guardrail-controls-and-activation/activation-matrix.test.mjs:1`
 - `specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/005-stress-test/003-fix-mcp-runtime-stress-findings/021-stress-test-enterprise-wiring-expansion/measurements/phase-h-stress.test.ts:1`
 - `.skilled/vitest.config.bin.ts:7`

@@ -875,20 +875,6 @@
       ]
     },
     {
-      "id": "finding-2-3-6-of-12-natural-prompts-surface-a-skill-instead-of-a-doctor-command-check-my-git",
-      "text": "6 of 12 natural prompts surface a SKILL instead of a doctor command: \"check my git hooks\" → sk-git 0.83; \"my MCP server is not connecting\" → mcp-code-mode 0.89 + sk-code + cli-classifier; \"the skill advisor keeps recommending the wrong skill\" → system-skill-advisor 0.85; \"verify my speckit setup\" → system-spec-kit 0.82; \"install git hooks for this repo\" → sk-git 0.82; \"something is wrong with my setup, run diagnostics\" → ambiguous with 3 weak ties (cli-external-orchestration, mcp-code-mode, system-skill-advisor, all 0.82 confidence / ~0.1 score) [SOURCE: .executor-state/baseline-probes.jsonl].",
-      "addedAtIteration": 2,
-      "sources": [
-        ".executor-state/baseline-probes.jsonl (17 advisor_recommend captures, this lineage)",
-        ".skilled/bin/skill-advisor.cjs:105-109",
-        ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json",
-        "steer.md: absent this iteration"
-      ],
-      "_lineages": [
-        "swe-2-max"
-      ]
-    },
-    {
       "id": "finding-2-3-three-of-the-four-topic-named-example-prompts-return-an-empty-recommendation-hel",
       "text": "Three of the four topic-named example prompts return an empty recommendation — `help me set up skilled`, `is my repo set up right`, `why is this rule not enforced` — and only `check my git hooks` routes. The flagship onboarding phrase in the research topic has no advisor owner today. [SOURCE: specs/system-skill-advisor/034-doctor-command-guidance/research/lineages/deepseek-flash-max/events/measure-iter2-01.json] [SOURCE: specs/system-skill-advisor/034-doctor-command-guidance/research/lineages/deepseek-flash-max/events/measure-iter2-02.json] [SOURCE: specs/system-skill-advisor/034-doctor-command-guidance/research/lineages/deepseek-flash-max/events/measure-iter2-03.json]",
       "addedAtIteration": 2,

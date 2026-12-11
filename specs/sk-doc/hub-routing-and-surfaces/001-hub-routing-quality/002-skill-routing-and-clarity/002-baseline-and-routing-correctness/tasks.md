@@ -42,10 +42,10 @@ contextType: "planning"
 ## Phase 2: Implementation
 
 - [x] T004 Run every gate in scope and save output and exit status to `scratch/baseline.md`. Evidence: `scratch/baseline.md` §1, all gates exit 0 at `bd8f7e946d`.
-- [x] T005 Recount the drift numbers and record them in `scratch/baseline.md`. Evidence: `scratch/baseline.md` §2: stage-one terms missing from stage two, mcp-tooling 64 and cli-external-orchestration 36; sk-doc trigger terms missing from `hub-router.json`, 17.
+- [x] T005 Recount the drift numbers and record them in `scratch/baseline.md`. Evidence: `scratch/baseline.md` §2: stage-one terms missing from stage two, mcp-tooling 64 and system-cli-orchestration 36; sk-doc trigger terms missing from `hub-router.json`, 17.
 - [x] T006 Fix the system-skill-advisor router and regenerate its leaf manifest and aliases. Evidence: `SKILL.md:104-110` roots fixed; `hooks` leaf root added; `ci-skill-root-metadata.cjs --fix --skill system-skill-advisor` wrote `leaf-manifest.json` and `leaf-aliases.json`; freshness 14/14.
 - [x] T007 Fix sk-code `ROUTER.md` §2 and §9. Evidence: §2 and §9 intent sets compare `EQUAL True`; verify-router-sync 5/5.
-- [x] T008 Fix the mcp-obsidian, cli-jev, shared-smart-router and benchmark-claim findings, one file per change. Evidence: `mcp-tooling/ROUTER.md:97`, `cli-classifier/cli-jev/SKILL.md:104,115,211`, `shared-smart-router.md:3,17,25`, `cli-external-orchestration/SKILL.md:75`, one dispatch each.
+- [x] T008 Fix the mcp-obsidian, shared-smart-router and benchmark-claim findings, one file per change. Evidence: `mcp-tooling/ROUTER.md:97`, `shared-smart-router.md:3,17,25`, `system-cli-orchestration/SKILL.md:75`, one dispatch each.
 - [x] T009 Rerun the baseline and record the delta. Evidence: `scratch/after.md` §1 delta table, no gate worse.
 <!-- /ANCHOR:phase-2 -->
 

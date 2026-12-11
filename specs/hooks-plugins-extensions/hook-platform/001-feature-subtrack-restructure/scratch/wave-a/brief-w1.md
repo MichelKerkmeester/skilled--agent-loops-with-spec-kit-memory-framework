@@ -26,7 +26,6 @@ Write one feature card per feature listed under FEATURES into exactly one new fi
 
 FEATURES (name => where its code lives)
 - ask-surface-guard => .skilled/hooks/ask-surface-guard/
-- classifier-injection-screen => .skilled/hooks/classifier-injection-screen/
 - codex-watchdog => .skilled/hooks/codex-watchdog/ and .opencode/plugins/codex-hooks-watchdog.js
 - completion => .skilled/hooks/completion/
 - decision-capture => .skilled/hooks/decision-capture/

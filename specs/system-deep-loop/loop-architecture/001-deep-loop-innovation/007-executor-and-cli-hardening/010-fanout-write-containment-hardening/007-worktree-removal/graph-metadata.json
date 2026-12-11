@@ -46,6 +46,7 @@
       "goal.md",
       "implementation-summary.md",
       "research/orchestration-summary.json",
+      "research/orchestration-status.log",
       ".opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
       ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
       ".opencode/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts",
@@ -92,6 +93,12 @@
         "name": "orchestration-summary.json",
         "kind": "config",
         "path": "research/orchestration-summary.json",
+        "source": "derived"
+      },
+      {
+        "name": "orchestration-status.log",
+        "kind": "file",
+        "path": "research/orchestration-status.log",
         "source": "derived"
       },
       {
@@ -189,17 +196,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The per-lineage worktree mechanism cost 1.6 GB and about 22 seconds per lane, existed only to make write attribution exact, and attribution is not a requirement: the operator's need is that a lane never halts on a neighbour's write and that no output is lost, which preserve-by-default plus the never-fatal untracked rule already meet",
     "created_at": "2026-09-20T08:33:41.631Z",
-    "last_save_at": "2026-11-10T05:40:52.258Z",
+    "last_save_at": "2026-12-11T15:11:21.324Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

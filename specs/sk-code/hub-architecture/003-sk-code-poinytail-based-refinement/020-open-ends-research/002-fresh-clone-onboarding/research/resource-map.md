@@ -10,9 +10,9 @@ description: "Auto-generated research resource map from convergence evidence."
 
 ## Summary
 
-- **Total references**: 68
-- **By category**: READMEs=3, Documents=15, Commands=1, Agents=0, Skills=18, Specs=3, Scripts=16, Tests=0, Config=11, Meta=1
-- **Missing on disk**: 3
+- **Total references**: 66
+- **By category**: READMEs=3, Documents=13, Commands=1, Agents=0, Skills=18, Specs=3, Scripts=16, Tests=0, Config=11, Meta=1
+- **Missing on disk**: 1
 - **Scope**: research convergence output for 002-fresh-clone-onboarding
 - **Generated**: 2026-10-11T17:34:51.003Z
 
@@ -40,8 +40,6 @@ description: "Auto-generated research resource map from convergence evidence."
 | .gitignore | Cited | OK | Citations=1; Iterations=1 |
 | .skilled_skills_cli-orca | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/bin/agent-mirror-crosswalk.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/changelog/cli-jev/cli-usage | Cited | MISSING | Citations=1; Iterations=1 |
-| .skilled/changelog/cli-jev/parent | Cited | MISSING | Citations=1; Iterations=1 |
 | .skilled/hooks/git/pre-commit | Cited | OK | Citations=2; Iterations=2 |
 | .skilled/repo-rules/prevent-overengineering.md | Cited | OK | Citations=4; Iterations=4 |
 | .skilled/scripts/git-hooks/post-commit | Cited | OK | Citations=1; Iterations=1 |

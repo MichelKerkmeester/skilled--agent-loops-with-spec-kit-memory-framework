@@ -100,9 +100,6 @@ description: "Auto-generated research resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/02.vitest.txt | Cited | OK | Citations=1; Iterations=1 |
-| specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/14.pre.vitest.ts | Cited | OK | Citations=1; Iterations=1 |
-| specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/15.pre.vitest.ts | Cited | OK | Citations=1; Iterations=1 |
 | specs/cli-orca/002-consolidate-official-orca-skills/context/orca-main/package.json | Cited | OK | Citations=1; Iterations=1 |
 | specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/007-guardrail-controls-and-activation/ | Cited | OK | Citations=1; Iterations=1 |
 | specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/007-guardrail-controls-and-activation/activation-matrix.test.mjs | Cited | OK | Citations=1; Iterations=1 |

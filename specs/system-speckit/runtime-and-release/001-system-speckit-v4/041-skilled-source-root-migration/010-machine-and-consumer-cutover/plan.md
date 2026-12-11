@@ -475,7 +475,7 @@ The raw census holds paths, key names, line numbers, link targets and counts, ne
 
 ### Dispatch Rules
 
-Read `cli-external-orchestration/cli-pi/SKILL.md` under the skills root before composing a brief. It requires a provider-qualified `--model` (`cli-pi/SKILL.md:21`), stdin closed with `</dev/null` (`:9`, `:189`) and `AI_SESSION_CHILD=1` with the exemption stated in the prompt (`:217`). Each brief binds write authority to its one output file, says no question needs asking and asks for kebab-case values.
+Read `system-cli-orchestration/cli-pi/SKILL.md` under the skills root before composing a brief. It requires a provider-qualified `--model` (`cli-pi/SKILL.md:21`), stdin closed with `</dev/null` (`:9`, `:189`) and `AI_SESSION_CHILD=1` with the exemption stated in the prompt (`:217`). Each brief binds write authority to its one output file, says no question needs asking and asks for kebab-case values.
 
 ### Checking Each Return
 

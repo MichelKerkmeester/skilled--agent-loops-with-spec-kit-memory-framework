@@ -96,7 +96,7 @@ DeepSeek V4.1 Flash drafted the maps. `gpt-6-luna` at xhigh through `cli-codex` 
 | sk-doc | `92f97738cf` |
 | system-skill-advisor | `b2346acdf1` |
 | agents-md | `40589fe4ad` |
-| cli-external-orchestration | `4df5b45276` |
+| system-cli-orchestration | `4df5b45276` |
 | system-deep-loop | `2b75cce694` |
 | mcp-tooling | `47ff986666` |
 | system-speckit | `31025c6b37` |
@@ -138,7 +138,7 @@ The goal-hook prose in three `goal.md` files exceeded the 4000-character durable
 | `sk-doc` strict validation | PASS: 24 passed, 0 failed |
 | `system-skill-advisor` strict validation | PASS: 23 passed, 0 failed |
 | `agents-md` strict validation | PASS: 22 passed, 0 failed |
-| `cli-external-orchestration` strict validation | PASS: 21 passed, 0 failed |
+| `system-cli-orchestration` strict validation | PASS: 21 passed, 0 failed |
 | `system-deep-loop` strict validation | PASS: 13 passed, 0 failed |
 | `mcp-tooling` strict validation | PASS: 12 passed, 0 failed |
 | `system-speckit` strict validation | PASS: 27 passed, 0 failed |

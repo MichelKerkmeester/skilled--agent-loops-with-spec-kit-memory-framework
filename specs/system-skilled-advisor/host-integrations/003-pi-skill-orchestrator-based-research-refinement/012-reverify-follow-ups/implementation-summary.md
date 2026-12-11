@@ -17,7 +17,7 @@ _memory:
     next_safe_action: "None. Phase 12 is complete"
     blockers: []
     key_files:
-      - ".skilled/skills/cli-external-orchestration/cli-devin/SKILL.md"
+      - ".skilled/skills/system-cli-orchestration/cli-devin/SKILL.md"
       - ".skilled/skills/system-skill-advisor/manual-testing-playbook/compat-and-disable/global-disable-flag.md"
       - ".skilled/skills/system-skill-advisor/manual-testing-playbook/compat-and-disable/daemon-absent-fallback.md"
       - ".skilled/skills/system-spec-kit/benchmark/reports/2026-09-27--manual-testing-playbook--directive-lifecycle-dedup-five-cli/README.md"
@@ -56,7 +56,7 @@ The goal re-verification after phase 11 left four things for the operator. Devin
 
 ### Phase 12: reverify-follow-ups
 
-**Devin approval (FU1).** The operator approved `--permission-mode dangerous` for cli-devin scenario runs, and the parent goal records it as D5 beside Codex's D4. cli-devin's NEVER rule 1 and ESCALATE IF rule 4 now say that one approval covers a whole task, the default invocation included, so the rules and the default no longer contradict each other. The skill reads 1.4.5.0 with a release entry. Its Hermes copy was rebuilt, and both `cli-external-orchestration` route manifests were re-minted because the hub compiler hashes every packet `SKILL.md`.
+**Devin approval (FU1).** The operator approved `--permission-mode dangerous` for cli-devin scenario runs, and the parent goal records it as D5 beside Codex's D4. cli-devin's NEVER rule 1 and ESCALATE IF rule 4 now say that one approval covers a whole task, the default invocation included, so the rules and the default no longer contradict each other. The skill reads 1.4.5.0 with a release entry. Its Hermes copy was rebuilt, and both `system-cli-orchestration` route manifests were re-minted because the hub compiler hashes every packet `SKILL.md`.
 
 **Sandbox teardown (FU2).** CP-003 step 1 cold-starts a sandbox advisor and used to delete its folder while the daemon still ran, so the daemon wrote the folder back later. The first fix copied CP-004's teardown, which signalled the pids recorded in the launcher's lease. GPT-6 Luna failed that twice. The socket check compared text, the pids went unchecked and a lease left by a killed launcher can name a pid that another process takes later. So the teardown stopped sending signals. The cold start gives the sandbox daemon a 12-second idle timeout, and the block waited for the lease file and the socket to go. Luna failed that as well, because a launcher that crashes deletes its lease without waiting for its daemon, and the daemon has no socket during its startup scan and closes it before its last database writes. On the operator's choice the wait now also needs `lsof` to find no process holding a file open in the sandbox. The daemon keeps its database open from the start of its main function until it exits, so by the code the block also waits out the daemon of a crashed launcher, and the fourth verify passed. No test in this phase showed the open-file test at work in that case, because case B's daemon exited inside the 25-second floor. Phase 13's watched crash test then found, in one run, that such a daemon keeps its socket file until after it closes its database, so the lease-and-socket test alone also waits for it. When something is still there after the wait's 60 checks, which took 67 seconds in case A2, the block keeps the sandbox and says so. CP-004 step 5 carries the same wait.
 
@@ -68,11 +68,11 @@ The goal re-verification after phase 11 left four things for the operator. Devin
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/cli-external-orchestration/cli-devin/SKILL.md` | Modified | NEVER rule 1 and ESCALATE IF rule 4 ask for one approval per task, version 1.4.5.0 |
-| `.skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.5.0.md` | Created | The release entry |
+| `.skilled/skills/system-cli-orchestration/cli-devin/SKILL.md` | Modified | NEVER rule 1 and ESCALATE IF rule 4 ask for one approval per task, version 1.4.5.0 |
+| `.skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.5.0.md` | Created | The release entry |
 | `.hermes/skills/cli-devin/SKILL.md` | Modified | The regenerated Hermes copy |
-| `.skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json` | Modified | Re-minted to policy hash `13d5747d…` |
-| `specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/cli-external-orchestration/manifest.json` | Modified | The authored copy, resynced to the runtime bytes |
+| `.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json` | Modified | Re-minted to policy hash `13d5747d…` |
+| `specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/system-cli-orchestration/manifest.json` | Modified | The authored copy, resynced to the runtime bytes |
 | `.skilled/skills/system-skill-advisor/manual-testing-playbook/compat-and-disable/global-disable-flag.md` | Modified | CP-003 step 1 removes the sandbox only once its lease, its socket and every open file in it are gone |
 | `.skilled/skills/system-skill-advisor/manual-testing-playbook/compat-and-disable/daemon-absent-fallback.md` | Modified | Sections 6 and 7 removed, and step 4 and step 5 use the same teardown |
 | `.skilled/skills/system-spec-kit/benchmark/reports/2026-09-27--manual-testing-playbook--directive-lifecycle-dedup-five-cli/` | Created | README, `results.csv`, five outcomes and `source.md` |
@@ -113,7 +113,7 @@ The orchestrator wrote every edit under the amended D1, because each was a few l
 | Check | Result |
 |-------|--------|
 | Route guard | Exit 0, every hub fresh, before and after the re-mint (`evidence/routing-after-remint.txt`) |
-| Devin prompt replay | Stage 2 routes to cli-devin at policy hash `13d5747d…`, and stage 1 picks `cli-external-orchestration` at 0.95 |
+| Devin prompt replay | Stage 2 routes to cli-devin at policy hash `13d5747d…`, and stage 1 picks `system-cli-orchestration` at 0.95 |
 | Hermes check | PASS, 71 copies in sync |
 | `validate_document.py` | 0 issues on the cli-devin skill and release entry, CP-003, CP-004, the 457 README and its source map |
 | Negative control | The committed step 1's folder came back about 30 seconds later, and the signal-free block's folder did not come back within 200 seconds (`evidence/cp003-negative-control-3-idle.txt`). The final block's normal path left nothing that came back within 60 seconds (`evidence/teardown-check/open-file-result.txt`, case C) |
@@ -128,7 +128,7 @@ The orchestrator wrote every edit under the amended D1, because each was a few l
 | Parent goal: OpenCode plugin live load | PASS. `opencode run --print-logs` exits 0 with no `failed to load plugin` line, and the session lists `spec_kit_skill_advisor_status` (`evidence/goal-reverify/opencode-plugin-live-load.txt`) |
 | Parent goal: the four suites | PASS with the counts phase 11 recorded. Advisor 129 files with 971 passed and 6 skipped. Spec-kit hook files 237 passed and 7 skipped, with the Copilot file skipping itself. Pi dispatch 50 of 50. Plugin 35 of 35 (`evidence/goal-reverify/`) |
 | Parent goal: sandboxed daemon | PASS. CP-004 steps 2 to 5 as written answered live from the sandbox, left the live generation file and lease unchanged and removed the sandbox (`evidence/goal-reverify/crit3-sandbox-daemon.txt`) |
-| Parent goal: the nine scenarios | PASS. Round 3 covers CP-003 and CP-004. The other seven keep their phase 11 result, 35 of 35, because no commit since that matrix changed code in the paths they run through. Changelog entries changed there, and so did the sk-doc and cli-external-orchestration route manifests, which the advisor attaches to a hub recommendation only as metadata none of the seven checks. The record first said only changelog entries changed, and phase 13 corrected it (`evidence/goal-reverify/changes-since-phase-11.txt`) |
+| Parent goal: the nine scenarios | PASS. Round 3 covers CP-003 and CP-004. The other seven keep their phase 11 result, 35 of 35, because no commit since that matrix changed code in the paths they run through. Changelog entries changed there, and so did the sk-doc and system-cli-orchestration route manifests, which the advisor attaches to a hub recommendation only as metadata none of the seven checks. The record first said only changelog entries changed, and phase 13 corrected it (`evidence/goal-reverify/changes-since-phase-11.txt`) |
 | Parent goal: `install-codex-hooks.mjs --check` | PASS, `install-codex-hooks: OK ~/.codex/hooks.json` (`evidence/goal-reverify/install-codex-hooks-check.txt`) |
 <!-- /ANCHOR:verification -->
 

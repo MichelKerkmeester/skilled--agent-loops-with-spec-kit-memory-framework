@@ -5,8 +5,7 @@
   "parent_id": "sk-doc/document-standards/003-changelog-system",
   "children_ids": [
     "sk-doc/document-standards/003-changelog-system/002-skill-changelog-retrofit/001-tooling-and-pilot",
-    "sk-doc/document-standards/003-changelog-system/002-skill-changelog-retrofit/002-cli-external-orchestration",
-    "sk-doc/document-standards/003-changelog-system/002-skill-changelog-retrofit/003-cli-jev",
+    "sk-doc/document-standards/003-changelog-system/002-skill-changelog-retrofit/002-system-cli-orchestration",
     "sk-doc/document-standards/003-changelog-system/002-skill-changelog-retrofit/005-mcp-code-mode",
     "sk-doc/document-standards/003-changelog-system/002-skill-changelog-retrofit/006-mcp-tooling",
     "sk-doc/document-standards/003-changelog-system/002-skill-changelog-retrofit/007-sk-code",
@@ -60,8 +59,7 @@
       "001-tooling-and-pilot/acceptance-criteria.md",
       "001-tooling-and-pilot/spec.md",
       "001-tooling-and-pilot/goal.md",
-      "002-cli-external-orchestration/goal.md",
-      "003-cli-jev/goal.md",
+      "002-system-cli-orchestration/goal.md",
       "005-mcp-code-mode/goal.md",
       "006-mcp-tooling/goal.md",
       "007-sk-code/goal.md",
@@ -73,7 +71,8 @@
       "013-sk-vision/goal.md",
       "014-system-deep-loop/goal.md",
       "015-system-skill-advisor/goal.md",
-      "016-system-spec-kit/goal.md"
+      "016-system-spec-kit/goal.md",
+      "scratch/check_changelog_shape.py"
     ],
     "entities": [
       {
@@ -92,6 +91,12 @@
         "name": "decision-record.md",
         "kind": "doc",
         "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "check_changelog_shape.py",
+        "kind": "file",
+        "path": "scratch/check_changelog_shape.py",
         "source": "derived"
       },
       {
@@ -199,7 +204,7 @@
     ],
     "causal_summary": "sk-create-changelog defines two narrative formats for a release, compact and expanded, and its canonical exemplar is `.skilled/skills/system-spec-kit/changelog/v4.0.0.0.md`",
     "created_at": "2026-09-24T15:48:26Z",
-    "last_save_at": "2026-11-24T18:38:42.901Z",
+    "last_save_at": "2026-12-11T15:08:56.688Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,10 +212,10 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:3ad52d8b24643c02ed1b35d0f198b00f4547752c85b3153fb20135c8957e1163",
+    "source_fingerprint": "sha256:b104a397a48d0f76c8cfdd5081bf4615c2ee724f203be544bd45912e8fc83548",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "df6dcb94e60a78e0b4676c8adcb5ba276a6d70d2efdb1266d134746c15041d0e",
+      "spec.md": "4c2a789654e271143d16dff2a7886fd70a895d14406df7e26ec47080a843d612",
       "decision-record.md": "d7fb5ee2e345e6db3dd809e352099112636c282809d6f7312aa299f50fa05519"
     },
     "last_active_child_id": "sk-doc/document-standards/003-changelog-system/002-skill-changelog-retrofit/016-system-spec-kit",

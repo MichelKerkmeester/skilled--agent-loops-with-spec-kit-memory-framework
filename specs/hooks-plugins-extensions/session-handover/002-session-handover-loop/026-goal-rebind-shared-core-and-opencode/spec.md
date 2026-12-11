@@ -95,7 +95,7 @@ A hop receiver that was told a goal packet and has no goal of its own is bound t
 | .opencode/plugins/opencode-goal.js and .opencode/plugins/tests/opencode-goal-*.test.cjs | Modify | Bind at session start without a record |
 | .skilled/hooks/goal/goal-plugin.md and README.md | Modify | Describe the hop bind and its limits |
 | .opencode/plugins/tests/opencode-goal-handover.test.cjs | Create | The OpenCode hand-over cases, kept apart so the lifecycle suite stays focused |
-| .skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md | Modify | Its stated suite count (155/155 across eight files) went stale with the new test file and now reads 164/164 across nine |
+| .skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md | Modify | Its stated suite count (155/155 across eight files) went stale with the new test file and now reads 164/164 across nine |
 <!-- /ANCHOR:scope -->
 
 ---

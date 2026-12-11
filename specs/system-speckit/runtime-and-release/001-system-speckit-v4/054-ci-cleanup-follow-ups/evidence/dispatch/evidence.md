@@ -25,7 +25,7 @@ Do not invent any fact that is not here. If a template section has no fact here,
   .github/workflows/spec-kit-check.yml.
 - Measured before the change with TMPDIR=/tmp: the core spec-gate suite failed 16 tests, the devin suite 6 and the
   cursor suite 8.
-- Six recorded cli-jev probe scripts carried only "set -u". The shell standard asks for "set -uo pipefail", and these
+- Six recorded probe scripts carried only "set -u". The shell standard asks for "set -uo pipefail", and these
   six were the sk-code drift guard's 6 remaining errors.
 
 ## Purpose
@@ -44,16 +44,16 @@ Do not invent any fact that is not here. If a template section has no fact here,
 4. .skilled/skills/system-spec-kit/manual-testing-playbook/plugins-and-hooks/spec-mutation-gate-enforce.md: step 3 now
    says any fixture location works, /tmp included (wu4). Step 2's expected count moved from 107 to 108 tests, since
    the suite gained one (wu7).
-5. .skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md: step 1
+5. .skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md: step 1
    no longer says the core exempts /tmp. (wu5)
-6. Six cli-jev scripts, set -u to set -uo pipefail: benchmark/reports/2026-09-20-hub-routing-baseline/raw/hub-routing-run.sh
+6. Six recorded probe scripts, set -u to set -uo pipefail: benchmark/reports/2026-09-20-hub-routing-baseline/raw/hub-routing-run.sh
    and cli-usage/benchmark/reports/2026-09-20-post-migration-reverification/raw/ auth-probe.sh, preflight-probe.sh,
    preflight-probe2.sh, probe-matrix.sh, probe-surface.sh. Every pipeline in them starts with printf, so a recorded exit
    code only changes if printf itself fails. (wu6)
 
 ## Commits (on branch worktrees/066-ci-cleanup-follow-ups, rebased onto origin/main)
 - 7bde922cba fix(system-spec-kit): gate a repository under /tmp like any other
-- a06dba0800 fix(cli-jev): run the recorded probe scripts under pipefail
+- a06dba0800 fix: run the recorded probe scripts under pipefail
 
 ## Verification (all observed)
 - Core suite (node --experimental-test-module-mocks --test spec-gate-core.test.mjs): 108 of 108 pass, with TMPDIR=/tmp
@@ -77,11 +77,11 @@ Do not invent any fact that is not here. If a template section has no fact here,
   devin, cursor and Pi suites above, root project 1,292 passed.
 - REQ-003 (P1): CI runs the runtime vitest step with the runner's default temp dir. AC-003. Met. Evidence: grep TMPDIR 0.
 - REQ-004 (P1): no doc still describes the /tmp exemption or the old count. AC-004. Met. Evidence: repo-wide search.
-- REQ-005 (P1): the six cli-jev scripts run under pipefail and the drift guard reports 0 errors. AC-005. Met. Evidence:
+- REQ-005 (P1): the six probe scripts run under pipefail and the drift guard reports 0 errors. AC-005. Met. Evidence:
   drift guards Errors 0, bash -n ok.
 - Tasks: T001 read the gate and its tests, T002 new /tmp test (red), T003 gate change, T004 run the four gate suites
   under both temp dirs, T005 root project under /tmp, T006 CI workaround removal, T007 playbook wording, T008 playbook
-  count, T009 cli-jev pipefail, T010 drift guards, T011 commit, T012 packet docs and parent rows.
+  count, T009 probe pipefail, T010 drift guards, T011 commit, T012 packet docs and parent rows.
   All done.
 
 ## Decisions

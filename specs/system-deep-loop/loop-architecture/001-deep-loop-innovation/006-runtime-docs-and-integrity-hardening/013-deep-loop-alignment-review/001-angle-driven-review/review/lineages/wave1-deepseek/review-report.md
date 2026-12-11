@@ -11,7 +11,7 @@ trigger_phrases: []
 **hasAdvisories:** `true`
 **Active findings:** P0=1, P1=12, P2=7 (20 open, 0 resolved, 1 drafted finding withdrawn after verification)
 
-Five iterations, one wave-one angle each, over the deep-loop hub, its three neighbour hubs and the deep-command asset tree. Every iteration landed confirmed defects; none came back clean. One blocker stands: `cli-external-orchestration`'s `ROUTER.md` omits its own seventh registered mode, `cli-hermes`, from all three roster statements while the same file's machine block registers it — the phase spec predicted this defect and the review confirms it at line.
+Five iterations, one wave-one angle each, over the deep-loop hub, its three neighbour hubs and the deep-command asset tree. Every iteration landed confirmed defects; none came back clean. One blocker stands: `system-cli-orchestration`'s `ROUTER.md` omits its own seventh registered mode, `cli-hermes`, from all three roster statements while the same file's machine block registers it — the phase spec predicted this defect and the review confirms it at line.
 
 The single highest-leverage finding is not the blocker. It is F011: the fleet's leaf-manifest generator skips symlinks, so twelve `sk-code` workflow-doctrine files that four surface `SKILL.md` files declare loadable never become typed leaves and are unreachable from the router. The CI drift gate cannot catch it because it regenerates with the same walker and byte-compares, so a manifest missing symlinks still reports fresh. One generator defect, twelve unreachable files, one blind gate.
 
@@ -31,14 +31,14 @@ Planning Packet
   "verdict": "FAIL",
   "hasAdvisories": true,
   "activeFindings": [
-    {"id":"F007","severity":"P0","findingClass":"roster-omission","title":"cli-external-orchestration ROUTER.md omits the seventh registered mode cli-hermes in all three roster statements"},
+    {"id":"F007","severity":"P0","findingClass":"roster-omission","title":"system-cli-orchestration ROUTER.md omits the seventh registered mode cli-hermes in all three roster statements"},
     {"id":"F011","severity":"P1","findingClass":"generator-symlink-skip","title":"Leaf-manifest generator skips symlinks, leaving 12 sk-code workflow doctrine files untyped and unreachable"},
     {"id":"F002","severity":"P1","findingClass":"internal-count-contradiction","title":"SKILL.md states two improvement-lane counts and a six-mode roster no artifact supports"},
     {"id":"F001","severity":"P1","findingClass":"version-drift-no-authority","title":"Seven hub routing artifacts carry six disagreeing version values, two with no version key"},
     {"id":"F003","severity":"P1","findingClass":"field-semantics-collision","title":"hub-router.json and ROUTER.md state opposite always-loaded-preamble policies, fleet-wide"},
     {"id":"F004","severity":"P1","findingClass":"n-to-one-leaf-non-distinctness","title":"Both improvement lanes receive byte-identical 61-leaf sets from a shared packet"},
-    {"id":"F008","severity":"P1","findingClass":"internal-count-contradiction","title":"cli-external-orchestration SKILL.md:74 says all six modes against seven in the same file"},
-    {"id":"F009","severity":"P1","findingClass":"version-pair-split","title":"cli-external-orchestration splits the mode-registry/hub-router version pair that sk-code keeps in parity"},
+    {"id":"F008","severity":"P1","findingClass":"internal-count-contradiction","title":"system-cli-orchestration SKILL.md:74 says all six modes against seven in the same file"},
+    {"id":"F009","severity":"P1","findingClass":"version-pair-split","title":"system-cli-orchestration splits the mode-registry/hub-router version pair that sk-code keeps in parity"},
     {"id":"F012","severity":"P1","findingClass":"doctrine-reachability-via-prose","title":"Implement-debug-verify doctrine reachable only by prose citation in four surfaces"},
     {"id":"F014","severity":"P1","findingClass":"stale-runtime-generation-reference","title":"Compiled-routing catalog cites a superseded runtime layout generation in four places"},
     {"id":"F015","severity":"P1","findingClass":"stale-catalog-reference","title":"Eight catalog entries cite files absent at the cited path across four verified stale-reference classes"},
@@ -53,7 +53,7 @@ Planning Packet
     {"id":"F020","severity":"P2","findingClass":"validation-scope-mismatch","title":"Legacy README presents a repository-wide command-reference checker as a local acceptance test"}
   ],
   "remediationWorkstreams": [
-    "WS1 cli-external-orchestration roster completion (P0 first): F007, F008, F010",
+    "WS1 system-cli-orchestration roster completion (P0 first): F007, F008, F010",
     "WS2 leaf-manifest generator symlink handling and sk-code doctrine reachability: F011, F012",
     "WS3 system-deep-loop hub count, roster and version authority: F001, F002, F003, F004, F005, F006",
     "WS4 catalog and README reference integrity: F014, F015, F016, F017, F018, F019, F020",
@@ -85,10 +85,10 @@ Planning Packet
 
 ### P0 — Blocker
 
-#### F007 — cli-external-orchestration ROUTER.md omits the seventh registered mode cli-hermes in all three roster statements
+#### F007 — system-cli-orchestration ROUTER.md omits the seventh registered mode cli-hermes in all three roster statements
 
 - Dimension: traceability
-- Location: `.opencode/skills/cli-external-orchestration/ROUTER.md:24-25`
+- Location: `.opencode/skills/system-cli-orchestration/ROUTER.md:24-25`
 - Evidence: `ROUTER.md:24-25` introduces the hub-router mode list as six, omitting `cli-hermes`. `ROUTER.md:38-46` carries exactly six per-mode INTENT MODEL bullets and zero occurrences of the word hermes in lines 1-70. `ROUTER.md:143-144`'s no-match fallback enumerates the same six. Against that: `mode-registry.json` registers seven modes, `hub-router.json` carries seven routerSignals and `cli-hermes` in its tieBreak, `leaf-manifest.json` carries a nine-leaf `cli-hermes` entry, `SKILL.md:31` has the mode-table row, and the *same* `ROUTER.md`'s machine block registers a HERMES key with two paths.
 - Impact: The hub's stage-two surface router cannot introduce its own seventh mode to a reader. The mode is registered, routable and has leaves; it is invisible in the document whose job is to introduce modes. The phase spec predicted exactly this defect.
 - Recommendation: Add `cli-hermes` to all three roster statements and verify against the registry.
@@ -128,7 +128,7 @@ Planning Packet
 - Dimension: traceability
 - Location: `.opencode/skills/system-deep-loop/hub-router.json:13`
 - Evidence: `routerPolicy.defaultResource` is `['ROUTER.md','mode-registry.json']` while `ROUTER.md`'s machine block declares `DEFAULT_RESOURCE = []`. Iteration 2 established the divergence is fleet-wide — no hub's two declarations agree — and that the array shape is outside the authored contract (`compiler.cjs:184-186` asserts a scalar string).
-- Impact: Bounded. Only the `004-cli-external-orchestration` compiler branch reads the field at all, so no live route fails today; the finding is a two-concept name collision across five surfaces.
+- Impact: Bounded. Only the `004-system-cli-orchestration` compiler branch reads the field at all, so no live route fails today; the finding is a two-concept name collision across five surfaces.
 - Recommendation: Adjudicate as one concept or two, fleet-wide, before editing either.
 - Disposition: active
 - findingClass: `field-semantics-collision`
@@ -147,10 +147,10 @@ Planning Packet
 - scopeProof: Generator walk read; per-mode set difference computed programmatically; fleet census of N-to-1 groups taken.
 - affectedSurfaceHints: `leaf-manifest.json`, `generate-leaf-manifest.cjs`.
 
-#### F008 — cli-external-orchestration SKILL.md:74 says all six modes against seven in the same file
+#### F008 — system-cli-orchestration SKILL.md:74 says all six modes against seven in the same file
 
 - Dimension: traceability
-- Location: `.opencode/skills/cli-external-orchestration/SKILL.md:74`
+- Location: `.opencode/skills/system-cli-orchestration/SKILL.md:74`
 - Evidence: `:74` says ROUTER.md defines the per-mode leaf-intent model for "all six modes" while `:3`, `:15`, `:54` and `:190` of the same file say seven, `README.md` says seven five times, and `description.json:3` enumerates all seven by name.
 - Impact: A self-contradiction inside one document, in the same hub as F007.
 - Recommendation: Correct `:74` to seven modes.
@@ -159,11 +159,11 @@ Planning Packet
 - scopeProof: Programmatic mode-count phrase extraction across the hub's three prose surfaces.
 - affectedSurfaceHints: `SKILL.md:74`.
 
-#### F009 — cli-external-orchestration splits the mode-registry/hub-router version pair that sk-code keeps in parity
+#### F009 — system-cli-orchestration splits the mode-registry/hub-router version pair that sk-code keeps in parity
 
 - Dimension: traceability
-- Location: `.opencode/skills/cli-external-orchestration/mode-registry.json:3`
-- Evidence: `mode-registry.json` 1.2.0.2 against `hub-router.json` 1.2.1.2, where `sk-code` keeps that pair identical at 4.1.0.1. Together with F001 this completes the fleet matrix: `system-deep-loop` splits both pairs, `cli-external-orchestration` splits one, `sk-code` splits neither.
+- Location: `.opencode/skills/system-cli-orchestration/mode-registry.json:3`
+- Evidence: `mode-registry.json` 1.2.0.2 against `hub-router.json` 1.2.1.2, where `sk-code` keeps that pair identical at 4.1.0.1. Together with F001 this completes the fleet matrix: `system-deep-loop` splits both pairs, `system-cli-orchestration` splits one, `sk-code` splits neither.
 - Impact: A 2-of-3 pattern, and correspondingly weaker evidence of defect than F001 — recorded at P1 because the registry and its router are the pair most likely to be edited together.
 - Recommendation: Bring the pair into parity or declare the two artifacts independently versioned.
 - Disposition: active
@@ -175,7 +175,7 @@ Planning Packet
 
 - Dimension: traceability
 - Location: `.opencode/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs:73-89`
-- Evidence: `walkLeafFiles` does `if (!entry.isFile()) continue;`, and Node's `fs.Dirent.isFile()` returns false for a symlink, so symlinked files are silently dropped. `sk-code`'s four surface packets each hold `references/workflow-{debug,implement,verify}.md` as symlinks to `../../shared/references/`, and the hub `SKILL.md:39` and `sk-code-obsidian/SKILL.md:62` state those files are loadable in each surface. None appear as typed leaves. Fleet symlink census: `system-deep-loop` 122 files/0 symlinks, `sk-code` 286 files/12 symlinks, `cli-external-orchestration` 66 files/0 symlinks — all twelve unreachable files are symlinks and all twelve are in `sk-code`.
+- Evidence: `walkLeafFiles` does `if (!entry.isFile()) continue;`, and Node's `fs.Dirent.isFile()` returns false for a symlink, so symlinked files are silently dropped. `sk-code`'s four surface packets each hold `references/workflow-{debug,implement,verify}.md` as symlinks to `../../shared/references/`, and the hub `SKILL.md:39` and `sk-code-obsidian/SKILL.md:62` state those files are loadable in each surface. None appear as typed leaves. Fleet symlink census: `system-deep-loop` 122 files/0 symlinks, `sk-code` 286 files/12 symlinks, `system-cli-orchestration` 66 files/0 symlinks — all twelve unreachable files are symlinks and all twelve are in `sk-code`.
 - Impact: Twelve declared-loadable files are unreachable from the router. The CI freshness gate (`ci-leaf-manifest-freshness.cjs`) regenerates with the same walker and byte-compares, so the manifest reports fresh while being semantically incomplete — the defect is invisible to the gate built to catch it.
 - Recommendation: Handle symlinked files in `walkLeafFiles`, regenerate, and confirm the leaves appear.
 - Disposition: active
@@ -262,7 +262,7 @@ Planning Packet
 
 - Dimension: traceability
 - Location: `.opencode/skills/system-deep-loop/mode-registry.json:147`
-- Evidence: `'prompt framework benchmark'` and `'benchmark-harness'` are registered aliases but absent from `hub-router.json`'s `model-benchmark-aliases` class (`['/deep:model-benchmark','model benchmark','benchmark a model']`), so prompts using those registered aliases score no mode. This is the only registry-only alias gap in the hub; `cli-external-orchestration` has none.
+- Evidence: `'prompt framework benchmark'` and `'benchmark-harness'` are registered aliases but absent from `hub-router.json`'s `model-benchmark-aliases` class (`['/deep:model-benchmark','model benchmark','benchmark a model']`), so prompts using those registered aliases score no mode. This is the only registry-only alias gap in the hub; `system-cli-orchestration` has none.
 - Impact: A real recall gap with the lowest consequence of any registry finding.
 - Recommendation: Add both aliases to the scoring class.
 - Disposition: active
@@ -273,7 +273,7 @@ Planning Packet
 #### F010 — cli-hermes leaf set carries a lane-unique reference no ROUTER.md sentence describes
 
 - Dimension: traceability
-- Location: `.opencode/skills/cli-external-orchestration/leaf-manifest.json:1`
+- Location: `.opencode/skills/system-cli-orchestration/leaf-manifest.json:1`
 - Evidence: `cli-hermes`'s entry carries `references/mcp-policy.md`, a reference no other CLI mode's leaf set contains and no ROUTER.md sentence accounts for, where `ROUTER.md:40-44` and `:139-143` describe every other mode's first slice and its on-demand catalog.
 - Impact: Advisory. The map is a declared first slice, which bounds the finding.
 - Recommendation: Either describe the lane's extra reference or move it out of the first slice.
@@ -332,7 +332,7 @@ Planning Packet
 
 ## Remediation Workstreams
 
-1. **WS1 — cli-external-orchestration roster completion (P0 first):** F007, F008, F010. Restore `cli-hermes` to all three ROUTER.md roster statements, correct `SKILL.md:74`, and account for the lane's extra first-slice reference. This workstream closes the only blocker.
+1. **WS1 — system-cli-orchestration roster completion (P0 first):** F007, F008, F010. Restore `cli-hermes` to all three ROUTER.md roster statements, correct `SKILL.md:74`, and account for the lane's extra first-slice reference. This workstream closes the only blocker.
 2. **WS2 — Leaf-manifest generator and doctrine reachability:** F011, F012. Fix the symlink skip in `walkLeafFiles`, regenerate every affected manifest, then decide whether the four surfaces route the doctrine or cite it. The generator fix must land and the freshness gate must be shown to now report the twelve leaves before F012 is adjudicated.
 3. **WS3 — system-deep-loop hub count, roster and version authority:** F001, F002, F003, F004, F005, F006. Establish one authoritative roster and one authoritative version, then make every statement derive from them. F003's fleet-wide scope means this workstream's first step is a decision, not an edit.
 4. **WS4 — Catalog and README reference integrity:** F014, F015, F016, F017, F018, F019, F020. Repoint the stale references, correct the three count claims, replace the false absence claim, and scope the validation block.

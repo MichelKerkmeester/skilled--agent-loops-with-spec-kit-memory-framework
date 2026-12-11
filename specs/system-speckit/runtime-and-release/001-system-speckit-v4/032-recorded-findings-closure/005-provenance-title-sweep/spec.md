@@ -90,7 +90,7 @@ The committed titles this session owns read like the feature they describe inste
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `title:` line of `spec.md`, `plan.md`, `tasks.md`, `implementation-summary.md` across 929 in-scope packets under `specs/system-speckit/` (742), `specs/system-deep-loop/` excluding 036 (67), `specs/system-skill-advisor/` (31), `specs/cli-external-orchestration/` (31), `specs/sk-prompt/` (20), `specs/sk-doc/` excluding 051 and 052 (12), `specs/sk-git/` (11), `specs/mcp-tooling/` (8), `specs/sk-code/` (7) | Modify | Strip the provenance token, keep the rest of the title |
+| `title:` line of `spec.md`, `plan.md`, `tasks.md`, `implementation-summary.md` across 929 in-scope packets under `specs/system-speckit/` (742), `specs/system-deep-loop/` excluding 036 (67), `specs/system-skill-advisor/` (31), `specs/system-cli-orchestration/` (31), `specs/sk-prompt/` (20), `specs/sk-doc/` excluding 051 and 052 (12), `specs/sk-git/` (11), `specs/mcp-tooling/` (8), `specs/sk-code/` (7) | Modify | Strip the provenance token, keep the rest of the title |
 | `description.json`, `graph-metadata.json` per touched packet | Modify | Regenerated so the title stays reflected |
 | `.opencode/skills/system-spec-kit/runtime/cli/rules/check-placeholders.sh` | Modify | Add the third `PLACEHOLDER_FILLED` class for a `title:` line carrying `[template:level` |
 | `.opencode/skills/system-spec-kit/runtime/cli/test-fixtures/002-valid-level1/{spec,plan,tasks,implementation-summary}.md` | Modify | Strip the token so the "No placeholders" pass fixture stays a pass |

@@ -67,7 +67,7 @@ This is **Phase 1** of the `mcp-obsidian` mode build. It is the ONLY research-fi
 
 **Dependencies**:
 - `/deep:research` loop (system-deep-loop) with its externalized state machine (`deep-research-state.jsonl`, `deltas/`, `logs/`).
-- Executor **cli-codex** (GPT-5.6 personas SOL / TERRA / LUNA). Per PLAN-WORKFLOW LOCK, **read `.opencode/skills/cli-external-orchestration/cli-codex/SKILL.md` before any dispatch** — it owns the exact persona/effort/speed flag syntax and the fan-out env gotcha (`MK_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 … </dev/null`).
+- Executor **cli-codex** (GPT-5.6 personas SOL / TERRA / LUNA). Per PLAN-WORKFLOW LOCK, **read `.opencode/skills/system-cli-orchestration/cli-codex/SKILL.md` before any dispatch** — it owns the exact persona/effort/speed flag syntax and the fan-out env gotcha (`MK_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 … </dev/null`).
 - `WebFetch` / `WebSearch` for the seed sources.
 
 **Deliverables**:

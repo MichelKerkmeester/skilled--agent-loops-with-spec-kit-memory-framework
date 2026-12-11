@@ -27,7 +27,7 @@ No gate got worse.
 
 - `ci-leaf-manifest-freshness.cjs` failed with `UNSUPPORTED_LEAF_ROOT: unsupported standalone leaf root: hooks` once `hooks` was added to system-skill-advisor's `leaf-manifest.config.json`. The leaf contract admitted no `hooks/` root. Widening the contract (`leaf-resource-contract.cjs`, `generate-leaf-manifest.cjs`) and regenerating the manifest and aliases with `ci-skill-root-metadata.cjs --fix --skill system-skill-advisor` cleared it.
 - The new unit test was run against a copy of the pre-change `sk-doc` tree and exited 1 on `assert.ok(contract.LEAF_ROOTS.includes('hooks/'))`. On the changed tree it passes.
-- `compiled-route-guard.cjs` reported 5 hubs stale (`cli-classifier`, `cli-external-orchestration`, `mcp-tooling`, `sk-code`, `sk-doc`) after the carrier bumps. `compiled-route-manifest.cjs refresh` on each, then copying each runtime manifest over its authored copy under `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/`, returned all 7 hubs fresh.
+- `compiled-route-guard.cjs` reported 4 hubs stale (`system-cli-orchestration`, `mcp-tooling`, `sk-code`, `sk-doc`) after the carrier bumps. `compiled-route-manifest.cjs refresh` on each, then copying each runtime manifest over its authored copy under `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/`, returned all 7 hubs fresh.
 - `validate.sh` failed `GENERATED_METADATA_INTEGRITY` and `GENERATED_METADATA_DRIFT` on the folders whose docs changed (the parent, 003, 010). `repair-derived.cjs --apply` regenerated their `description.json` and `graph-metadata.json`.
 
 ## 3. Routing replay of the changed stages

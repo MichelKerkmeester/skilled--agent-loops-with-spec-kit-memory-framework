@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/dispatch-surface-maintenance",
+  "spec_folder": "system-cli-orchestration/dispatch-surface-maintenance",
+  "parent_id": "system-cli-orchestration",
+  "children_ids": [
+    "system-cli-orchestration/dispatch-surface-maintenance/001-cli-pi-build-brief-and-blackhole",
+    "system-cli-orchestration/dispatch-surface-maintenance/002-cli-runtime-readme-refresh",
+    "system-cli-orchestration/dispatch-surface-maintenance/003-claude-code-native-dispatch",
+    "system-cli-orchestration/dispatch-surface-maintenance/004-pi-extension-brace-expansion",
+    "system-cli-orchestration/dispatch-surface-maintenance/005-block-env-dump-commands",
+    "system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [],
+    "key_topics": [
+      "system-cli-orchestration/dispatch-surface-maintenance"
+    ],
+    "causal_summary": "Container folder for system-cli-orchestration/dispatch-surface-maintenance."
+  }
+}

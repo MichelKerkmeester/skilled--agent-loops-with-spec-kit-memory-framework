@@ -338,7 +338,6 @@ exec
   "results": [
     {
       "matchClass": "query-containment",
-      "path": ".skilled/skills/cli-classifier/changelog/v0.8.4.0.md",
       "phrases": [
         "concise classifier routing",
         "machine router section"
@@ -347,7 +346,7 @@ exec
     },
     {
       "matchClass": "query-containment",
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.4.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.4.2.0.md",
       "phrases": [
         "root router",
         "surface router"
@@ -356,7 +355,7 @@ exec
     },
     {
       "matchClass": "query-containment",
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.10.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.10.0.md",
       "phrases": [
         "concise smart routing",
         "machine router section"

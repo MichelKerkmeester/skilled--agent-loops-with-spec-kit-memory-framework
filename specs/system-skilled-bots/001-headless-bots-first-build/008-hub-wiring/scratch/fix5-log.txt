@@ -144,9 +144,9 @@ ood | ok   top=('sk-code', 0.82, 0.213) bots=[(3, 0.82, 0.111)] | status of the 
 ood | ok   top=('sk-doc', 0.8453, 0.575) bots=[(6, 0.6204, 0.177)] | author a skill
 ood | ok   top=('sk-code', 0.5916, 0.127) bots=[] | check my email inbox
 ood | ok   top=('system-spec-kit', 0.5909, 0.125) bots=[] | answer the open question
-ood | ok   top=('cli-external-orchestration', 0.5574, 0.066) bots=[] | answer the open ticket
+ood | ok   top=('system-cli-orchestration', 0.5574, 0.066) bots=[] | answer the open ticket
 ood | ok   top=('sk-git', 0.82, 0.387) bots=[] | answer the open issues
-ood | ok   top=('cli-external-orchestration', 0.5574, 0.066) bots=[] | answer the open
+ood | ok   top=('system-cli-orchestration', 0.5574, 0.066) bots=[] | answer the open
 ood | ok   top=None bots=[] | answer the question
 ood | ok   top=('system-spec-kit', 0.5909, 0.125) bots=[] | answer my open questions
 ood | ok   top=('sk-git', 0.82, 0.524) bots=[] | answer the open pr comments

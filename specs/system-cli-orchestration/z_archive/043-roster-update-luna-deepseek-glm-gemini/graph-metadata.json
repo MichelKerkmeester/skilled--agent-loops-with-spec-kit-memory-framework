@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini",
+  "spec_folder": "system-cli-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini",
+  "parent_id": null,
+  "children_ids": [
+    "system-cli-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini/001-gpt-5-6-luna-max",
+    "system-cli-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini/002-deepseek-v4-max",
+    "system-cli-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini/003-glm-5-3-opencode-go",
+    "system-cli-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini/004-gemini-3-7-flash-high",
+    "system-cli-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini/005-deepseek-v4-1-flash"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "luna max roster",
+      "deepseek max devin",
+      "glm 5.3 opencode-go",
+      "gemini 3.7 flash high cursor devin",
+      "cli roster additions phase parent 043"
+    ],
+    "key_topics": [
+      "luna",
+      "max",
+      "roster",
+      "deepseek",
+      "devin",
+      "glm",
+      "opencode-go",
+      "gemini",
+      "flash",
+      "high",
+      "cursor",
+      "cli"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
+      ".opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "executor-config.ts",
+        "kind": "code",
+        "path": ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-run.cjs",
+        "kind": "file",
+        "path": ".opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Model Roster Additions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Luna Max",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Flash High",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The external-CLI orchestration modes enforce curated model rosters: cli-cursor and cli-devin hard-reject any `--model` id outside `CURSORSUPPORTEDMODELS` / `DEVINSUPPORTEDMODELS` (mirrored byte-identical in `fanout-run.cjs`), and cli-opencode's catalog documents the opencode-go gateway's curated scope",
+    "created_at": "2026-08-14T08:26:34.014Z",
+    "last_save_at": "2026-12-11T15:09:14.524Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md"
+    ],
+    "source_fingerprint": "sha256:fdaa4abb9f683deb38e49fd9041c102017f3bbe079b54b60ba9d9e99bd84a26a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b5b4f92e6cc6f08cc9e318caa35adc0280539c6a06cbdc6033658d8518f9a424"
+    },
+    "last_active_child_id": "system-cli-orchestration/043-roster-update-luna-deepseek-glm-gemini/003-glm-5-3-opencode-go",
+    "last_active_at": null
+  }
+}

@@ -97,7 +97,7 @@ DeepSeek V4.1 Flash at max effort through cli-pi on DevPass made every source ch
 |----------|-----|
 | Fix the RULES check, not the playbook SKILL.md | The skill has a correct RULES section; the checker read a `### Rules` subsection |
 | Move probe records rather than delete them | They are evidence with no other home; the reference keeps them word for word |
-| Release only skills whose files changed | The hubs cli-classifier, cli-external-orchestration, mcp-tooling and sk-design have no changed file of their own; their activation manifests are derived and re-minted. sk-create-manual-testing-playbook passes with no file changed, so it is not released |
+| Release only skills whose files changed | The hubs system-cli-orchestration, mcp-tooling and sk-design have no changed file of their own; their activation manifests are derived and re-minted. sk-create-manual-testing-playbook passes with no file changed, so it is not released |
 <!-- /ANCHOR:decisions -->
 
 ---

@@ -1,0 +1,17 @@
+All 20 files are scrubbed and the verify command prints `LEFT: none`.
+
+**What changed.** Every `psc-cli-classifier` and `pkg-cli-classifier` gate row is gone from the seven gate tables, along with the `cli-classifier` blocks inside the recorded `parent-skill-check` and `package_skill.py` output fences, the ledger and routing-shape rows, the two hub restructure rows, the `cli-classifier` and `cli-jev` changelog version rows, the `DRIFT cli-classifier` line, the two `cli-classifier` rows in the scratch baselines, the `jev` routing prompt row and the classifier hub in the 008 baseline heading, problem statement and Files to Change table. Name-bearing sentences were rewritten with the remaining content intact, for example the two-package advisory sentence, the `routerPolicy.defaultMode` sentence, the `cli-jev` clauses in 002's scope, plan step and T008, and T004, T006, T007 and CHK-013 in 008. One frontmatter description lost the classifier hub from its opening clause.
+
+**Structural proof.** A checker over the 20 files reports even fence counts, balanced `ANCHOR` pairs, rectangular tables and intact frontmatter, and no added line says "removed", "deprecated", "retired" or "no longer". No version field was touched.
+
+**Labels adjusted where they named the rows I deleted.** "5 hubs stale" became 4 with its four names, the "two of the fourteen runs carry one advisory each" sentence became one advisory, the largest SMART ROUTING section changed from `cli-classifier` to `cli-external-orchestration`, and the 008 live-routing heading reads five prompts over five rows. AC-001 in 008 now cites `scratch/after.md:9`, `83`, `90`, `99`, `182`, `186` and AC-002 cites `147`, the post-edit line numbers of the same evidence.
+
+**Residue I left alone on purpose.** The dated run totals still state what the tools printed at the named commits: 39 gates, eighteen changed files, 26 ledger entries at `HEAD`, `checked=7 hub(s)`, 55 served copies, 67 mirrors, fourteen `package_skill.py` runs, seven hubs. Row deletions make those counts differ from the visible tables. They are the run's record, so changing them would falsify a reproducible reading.
+
+**Two defects outside my write authority.** Six scratch runners now fail `bash -n` because an earlier pass deleted the `for h in ...; do` header and left the body and `done`: `002-skill-routing-and-clarity/{003,005,006,007,008,009}/scratch/gates.sh`. Separately, `008-cli-and-mcp-hubs/description.json` and `graph-metadata.json` already hold empty `description` and `causal_summary` strings from an earlier pass.
+
+FILES: specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/{002-baseline-and-routing-correctness/{spec.md,tasks.md,scratch/after.md,scratch/baseline.md},003-routing-canon-and-tooling/scratch/baseline.md,004-single-vocabulary-source/{spec.md,implementation-summary.md,scratch/after.md,scratch/baseline.md},005-sk-code-hub/scratch/{after.md,baseline.md},006-sk-doc-hub/scratch/after.md,007-sk-design-and-deep-loop-hubs/scratch/after.md,008-cli-and-mcp-hubs/{spec.md,tasks.md,plan.md,acceptance-criteria.md,implementation-summary.md,scratch/after.md,scratch/before.md}}
+
+LEFT: none
+
+Your call: have the six `gates.sh` loop headers restored by whoever owns those runners, and decide whether the dated totals in these records stay as printed or are reconciled with the shortened tables.

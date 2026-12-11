@@ -46,7 +46,7 @@ _memory:
 ## 2. WHAT WAS BUILT
 
 Every hub now states one always-loaded policy, and the statement lives where a reader can act on it.
-Four hubs — `system-deep-loop`, `sk-code`, `sk-doc` and `cli-external-orchestration` — gain
+Four hubs — `system-deep-loop`, `sk-code`, `sk-doc` and `system-cli-orchestration` — gain
 `routerPolicy.defaultResourceSemantics: "fallback-only"` and a `defaultResourceContract` sentence
 in `.opencode/skills/*/hub-router.json`, matching the two keys `mcp-tooling` already carried. The
 contract sentence names the other concept explicitly: the array is the zero-signal fallback consulted
@@ -114,11 +114,11 @@ like residue, but it resolves: `alignment verifier` is a live alias of `sk-code-
 | `.opencode/skills/system-deep-loop/hub-router.json` | Added the two policy keys |
 | `.opencode/skills/sk-code/hub-router.json` | Added the two policy keys |
 | `.opencode/skills/sk-doc/hub-router.json` | Added the two policy keys |
-| `.opencode/skills/cli-external-orchestration/hub-router.json` | Added the two policy keys |
+| `.opencode/skills/system-cli-orchestration/hub-router.json` | Added the two policy keys |
 | `.opencode/skills/system-deep-loop/SKILL.md` | Six retired families removed from the keyword block |
 | `.opencode/skills/system-deep-loop/graph-metadata.json` | Two retired discovery terms removed |
-| `.opencode/bin/lib/compiled-routing/013-live-activation/activation/{cli-external-orchestration,sk-code,sk-doc,system-deep-loop}/manifest.json` | Re-minted |
-| `specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/{cli-external-orchestration,sk-code,sk-doc,system-deep-loop}/manifest.json` | Authored copies mirrored byte-identically |
+| `.opencode/bin/lib/compiled-routing/013-live-activation/activation/{system-cli-orchestration,sk-code,sk-doc,system-deep-loop}/manifest.json` | Re-minted |
+| `specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/{system-cli-orchestration,sk-code,sk-doc,system-deep-loop}/manifest.json` | Authored copies mirrored byte-identically |
 | `.opencode/commands/deep/assets/compiled/{deep-ai-council,deep-review,deep-research}.contract.md` | Recompiled — the recorded `SKILL.md` source digest |
 <!-- /ANCHOR:files-changed -->
 
@@ -135,7 +135,7 @@ like residue, but it resolves: `alignment verifier` is a live alias of `sk-code-
 | Runtime suite | `npx vitest run --no-coverage` in `runtime/` | Exit 0; 154 files, 2678 passed, 8 skipped |
 | Spec validator | `validate.sh ... --strict` | RESULT: PASSED |
 
-Pre-change manifest hashes, recorded before the re-mint for rollback: `cli-external-orchestration`
+Pre-change manifest hashes, recorded before the re-mint for rollback: `system-cli-orchestration`
 `d7f28b79…`, `sk-code` `0da5f0f5…`, `sk-doc` `e91c3c1c…`, `system-deep-loop` `a69c5f7c…`.
 
 The first suite run exited 1 with four failures, all of them caused by this packet's `SKILL.md` edit

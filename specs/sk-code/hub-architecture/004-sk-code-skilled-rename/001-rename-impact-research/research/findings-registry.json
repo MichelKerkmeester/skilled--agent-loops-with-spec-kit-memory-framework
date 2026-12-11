@@ -250,8 +250,8 @@
       "sources": []
     },
     {
-      "id": "finding-3-8-e2-cli-opencode-live-child-skill-of-cli-external-orchestration-referenced-by-a-h",
-      "text": "E2 `cli-opencode` — live child skill of `cli-external-orchestration`: referenced by a hook policy, listed in the trigger index, and used as ai-council seat filenames. [SOURCE: .skilled/skills/system-spec-kit/runtime/hooks/devin/permission-request-policy.mjs:53] [SOURCE: .skilled/skills/system-spec-kit/runtime/data/trigger-index.json:316] [SOURCE: .skilled/skills/system-spec-kit/runtime/tests/multi-ai-council-rollback.vitest.ts:50] [SOURCE: .skilled/skills/system-spec-kit/runtime/hooks/lib/spec-gate/spec-gate-core.mjs:924]",
+      "id": "finding-3-8-e2-cli-opencode-live-child-skill-of-system-cli-orchestration-referenced-by-a-h",
+      "text": "E2 `cli-opencode` — live child skill of `system-cli-orchestration`: referenced by a hook policy, listed in the trigger index, and used as ai-council seat filenames. [SOURCE: .skilled/skills/system-spec-kit/runtime/hooks/devin/permission-request-policy.mjs:53] [SOURCE: .skilled/skills/system-spec-kit/runtime/data/trigger-index.json:316] [SOURCE: .skilled/skills/system-spec-kit/runtime/tests/multi-ai-council-rollback.vitest.ts:50] [SOURCE: .skilled/skills/system-spec-kit/runtime/hooks/lib/spec-gate/spec-gate-core.mjs:924]",
       "addedAtIteration": 3,
       "sources": []
     },

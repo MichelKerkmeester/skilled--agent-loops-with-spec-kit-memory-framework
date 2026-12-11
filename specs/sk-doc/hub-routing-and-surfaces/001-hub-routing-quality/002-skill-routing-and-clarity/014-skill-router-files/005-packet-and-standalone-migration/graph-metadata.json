@@ -55,10 +55,10 @@
       "scratch/router-replay-baseline.txt",
       "scratch/router-replay-after.txt",
       "ROUTER.md",
-      ".skilled/skills/cli-classifier/cli-jev/SKILL.md",
-      ".skilled/skills/cli-orca/SKILL.md",
       ".skilled/skills/mcp-code-mode/SKILL.md",
-      ".skilled/skills/sk-git/SKILL.md"
+      ".skilled/skills/sk-git/SKILL.md",
+      ".skilled/skills/sk-prompt/SKILL.md",
+      ".skilled/skills/system-spec-kit/SKILL.md"
     ],
     "entities": [
       {
@@ -160,7 +160,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-classifier/cli-jev/SKILL.md",
+        "path": ".skilled/skills/mcp-code-mode/SKILL.md",
         "source": "derived"
       },
       {
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "After phase 004, 47 of the 54 skills still carry their machine router inside `SKILL.md`: 41 mode packets and the six standalone skills",
     "created_at": "2026-10-29T07:52:44Z",
-    "last_save_at": "2026-11-10T05:26:32.348Z",
+    "last_save_at": "2026-12-11T15:08:58.671Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,12 +219,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4563c60d5e931667e3784f463f4313144c8234baa3bbace32ebbc2407cf9c1dc",
+    "source_fingerprint": "sha256:7a2ffa6bd3472af1f1920faadfc23c34f4978a7c14776852fbdf266299b317a7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "62ab798f094f18f76fae26dbd82ec01d1c84642eb4920def286ce1a476d911f2",
-      "plan.md": "16349f63617dc2768865cf638f324ea06f7fe84d5165cfcb9cd02096cd21e1db",
-      "tasks.md": "3910b53964f182a204c95f86a3e3171a1ab0e5271530407af7dda87aa4fdc702",
+      "spec.md": "74d143f96904996824e1596a8b82ea2879188e31ae59ab4aa10601c5b39504fa",
+      "plan.md": "819c056b4ff4657b325fadb66d78971c9c6afe45da22abf5c08a3d6297ed8181",
+      "tasks.md": "aefcde44ded3d5d25323855fc29eae38e1b8691f4ddb0c216571bcfda64a36ac",
       "implementation-summary.md": "901ef39c1f948410872f592e43d60e4b3fac4fd1fde73e5cdd58268c3f9557e5"
     },
     "last_active_at": null

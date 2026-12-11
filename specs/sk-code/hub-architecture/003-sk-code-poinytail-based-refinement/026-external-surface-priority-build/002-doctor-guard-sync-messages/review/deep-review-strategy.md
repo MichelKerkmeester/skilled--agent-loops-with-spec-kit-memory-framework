@@ -99,10 +99,10 @@ Stop policy is max-iterations: all five iterations run; convergence is telemetry
 - Why blocked: Repeated iteration evidence ruled this direction out.
 - Do NOT retry: **overlay (skill_agent, agent_cross_runtime, feature_catalog_code, playbook_capability):** pending, assigned to a later iteration.
 
-### **playbook_capability (overlay): notApplicable.** No playbook references the changed behavior; the only skill-tree hit is a cli-classifier benchmark report that records observed CLI output rather than documenting the capability. -- BLOCKED (iteration 3, 1 attempts)
-- What was tried: **playbook_capability (overlay): notApplicable.** No playbook references the changed behavior; the only skill-tree hit is a cli-classifier benchmark report that records observed CLI output rather than documenting the capability.
+### **playbook_capability (overlay): notApplicable.** No playbook references the changed behavior; the only skill-tree hit is a benchmark report that records observed CLI output rather than documenting the capability. -- BLOCKED (iteration 3, 1 attempts)
+- What was tried: **playbook_capability (overlay): notApplicable.** No playbook references the changed behavior; the only skill-tree hit is a benchmark report that records observed CLI output rather than documenting the capability.
 - Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: **playbook_capability (overlay): notApplicable.** No playbook references the changed behavior; the only skill-tree hit is a cli-classifier benchmark report that records observed CLI output rather than documenting the capability.
+- Do NOT retry: **playbook_capability (overlay): notApplicable.** No playbook references the changed behavior; the only skill-tree hit is a benchmark report that records observed CLI output rather than documenting the capability.
 
 ### **skill_agent (overlay): notApplicable.** `spec.md` D6 records that no skill changelog owns these files; `rg` over `.skilled/skills` for the guard, sync, the new failure strings and the README block found no skill doc restating the changed behavior. -- BLOCKED (iteration 3, 1 attempts)
 - What was tried: **skill_agent (overlay): notApplicable.** `spec.md` D6 records that no skill changelog owns these files; `rg` over `.skilled/skills` for the guard, sync, the new failure strings and the README block found no skill doc restating the changed behavior.

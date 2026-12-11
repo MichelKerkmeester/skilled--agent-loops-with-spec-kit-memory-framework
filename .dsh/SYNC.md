@@ -37,7 +37,7 @@ One row for each surface this folder exposes.
 | `skills/<name>` | generated relative link, one per `SKILL.md`, named by its frontmatter `name` | `.skilled/skills/**/SKILL.md` | Yes. `sync-skills-dsh.cjs --check` reports a missing, stale or extra link |
 | `prompts/*.md` | generated pointer stub | `.skilled/commands/**/*.md` | Yes. `sync-prompts-dsh.cjs --check` reports a missing, stale or extra stub |
 | `agents/<name>.patch.yml` | generated persona patch, one `system-prompt` row | `.skilled/agents/*.md` | Yes. `sync-agents-dsh.cjs --check` reports a missing, stale or extra patch |
-| `manual-testing-playbook` | relative link to a folder | `../.skilled/skills/cli-external-orchestration/cli-deepseek-harness/manual-testing-playbook` | No. The link holds no content of its own |
+| `manual-testing-playbook` | relative link to a folder | `../.skilled/skills/system-cli-orchestration/cli-deepseek-harness/manual-testing-playbook` | No. The link holds no content of its own |
 | `README.md` | authored | none | No. Nothing here generates it |
 | `SYNC.md` | authored | none | No. Nothing here generates it |
 
@@ -159,7 +159,7 @@ Each `--check` command prints a `PASS` line and exits 0 when in sync. On drift t
 | [`plugins/repo-guards/README.md`](./plugins/repo-guards/README.md) | The bundle, its entry map and its error policy |
 | [`plugins/repo-guards/adapters/README.md`](./plugins/repo-guards/adapters/README.md) | One row per adapter link and the event it serves |
 | [`../.skilled/hooks/README.md`](../.skilled/hooks/README.md) | The hook cores and the switch each concern reads |
-| [`runtime-folder-and-sync.md`](../.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/runtime-folder-and-sync.md) | The folder layout and the three homes |
+| [`runtime-folder-and-sync.md`](../.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/runtime-folder-and-sync.md) | The folder layout and the three homes |
 | [`../.claude/SYNC.md`](../.claude/SYNC.md) | A sibling runtime manifest |
 
 <!-- readme-check

@@ -381,7 +381,7 @@ Finish 010 first (Recommended)
 
 Question:
 ```text
-"Only cli pi, opencode and codex": do you mean which CLIs run the work, or which cli-external-orchestration mode docs get refined? Right now no Devin CLI is used: every call is cli-opencode (DeepSeek max, audit/review) or cli-pi (DeepSeek high, fixes); 'cli-devin' is only the name of the mode whose docs are being refined.
+"Only cli pi, opencode and codex": do you mean which CLIs run the work, or which system-cli-orchestration mode docs get refined? Right now no Devin CLI is used: every call is cli-opencode (DeepSeek max, audit/review) or cli-pi (DeepSeek high, fixes); 'cli-devin' is only the name of the mode whose docs are being refined.
 ```
 
 Options:
@@ -421,7 +421,7 @@ Add an overview section
 
 Question:
 ```text
-The first round of independent opus-medium reviews found misses my own diff reads didn't catch: a reordered procedure in system-spec-kit and a dropped paragraph in cli-jev. Should every remaining skill get one opus-medium review of its diff before its commit?
+The first round of independent opus-medium reviews found a miss my own diff reads didn't catch: a reordered procedure in system-spec-kit. Should every remaining skill get one opus-medium review of its diff before its commit?
 ```
 
 Options:

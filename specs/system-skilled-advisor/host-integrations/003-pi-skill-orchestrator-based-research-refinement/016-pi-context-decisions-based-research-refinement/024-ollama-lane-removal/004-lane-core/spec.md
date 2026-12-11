@@ -217,7 +217,6 @@ The two probes were throwaway scripts in this folder's `scratch/`, deleted after
 | `R/scripts/skill_advisor_bench.py` | Modify | Delete `BENCH_ENV_FLAG` (36) and its uses at 109, 142, 143, 162 to 165 and 179 |
 | `R/scripts/skill_advisor_regression.py` | Modify | Delete 108 |
 | `.skilled/bin/system-skill-advisor-launcher.cjs` | Modify | Delete the allowlist entry at 163 |
-| `.skilled/skills/cli-classifier/benchmark/pi-transport/replay-helpers.mjs` | Modify | Delete the flag at 257 and `VITEST` with its comment at 258 to 264 |
 | `R/tests/embedders/` | Delete | Five test files and `README.md` |
 | `R/tests/scorer/semantic-shadow-cosine.vitest.ts`, `semantic-shadow-ablation.vitest.ts`, `semantic-lane-promotion.vitest.ts`, `projection-embedding-staleness.vitest.ts`, `lane-weight-sweep.vitest.ts` | Delete | Subject is the lane or its seeded vectors |
 | `R/tests/skill-graph/embedding-coverage.vitest.ts` | Delete | Subject is `embeddingCoverage` |

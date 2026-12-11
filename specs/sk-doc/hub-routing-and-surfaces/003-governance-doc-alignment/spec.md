@@ -83,7 +83,7 @@ Return 006 to 10-of-10 validated state, then research the router and the root do
 
 - 006's implementation, phases 003 through 009. The packet stays theirs to execute.
 - The wording standard's six candidates and the sk-communication skill. Phases 007 and 004 own those surfaces.
-- The skill-hub documentation, the cli-external-orchestration and system-deep-loop packets. This specification cites their contracts, it does not amend them.
+- The skill-hub documentation, the system-cli-orchestration and system-deep-loop packets. This specification cites their contracts, it does not amend them.
 - Publishing. The creation commit stays local under the recorded no-push decision.
 
 ### Files to Change

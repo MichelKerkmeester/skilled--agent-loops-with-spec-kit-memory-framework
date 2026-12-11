@@ -114,7 +114,7 @@ MISSING release-notes sk-create-agent required by .skilled/skills/sk-doc/sk-crea
 | `.skilled/commands/create/assets/create-agent-auto.yaml`, `create-agent-confirm.yaml`, `create-agent-presentation.txt` | Modify | The registry step, the roster check and the report line |
 | `.skilled/agents/markdown.md` and its runtime copies | Modify, Regenerate | The write boundary and the `/create:agent` row |
 | `.skilled/skills/sk-doc/` hub routing files | Modify, Regenerate | The agent mode's vocabulary on each surface that carries it |
-| `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/guards-and-hooks.md` | Modify | The tool list |
+| `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/guards-and-hooks.md` | Modify | The tool list |
 | `README.md` | Modify | The `/create:agent` entry |
 | `.skilled/changelog/skilled/v4.0.2.1.md` | Modify | The component paragraph |
 | `.skilled/skills/system-spec-kit/runtime/` trigger-index outputs | Regenerate | The manifest hash |
@@ -143,7 +143,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-006 | The playbook has a scenario for the roster check and its index links every scenario once. | `rg -c 'AGV-003' .skilled/skills/sk-doc/sk-create-agent/manual-testing-playbook/manual-testing-playbook.md` prints 3 or more, and the playbook validator exits 0 |
 | REQ-007 | The skill README and the root README name the registry step. | `rg -c 'agent-registry' .skilled/skills/sk-doc/sk-create-agent/README.md` prints 1 or more, and the root README's `/create:agent` entry names the registry |
 | REQ-008 | The open release notes name `sk-create-agent`. | `check-release-coverage.cjs` on a scope of this branch prints `missing=0` |
-| REQ-009 | The harness reference lists `read` among the tool names. | `rg -c '.subagent., .read.' .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/guards-and-hooks.md` prints 1 |
+| REQ-009 | The harness reference lists `read` among the tool names. | `rg -c '.subagent., .read.' .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/guards-and-hooks.md` prints 1 |
 | REQ-010 | The trigger-index outputs match a fresh generation. | `generate-trigger-index.mjs --check` exits 0 and prints no `manifest hash differs` note |
 <!-- /ANCHOR:requirements -->
 

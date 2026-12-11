@@ -1,0 +1,27 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/z_archive/027-cli-codex-revival/004-codex-hook-adapter-layer",
+  "description": "Codex native hooks are stable, but no Codex adapters exist and the historical two-event configuration predates 0.144.1",
+  "keywords": [
+    "codex",
+    "native",
+    "hooks",
+    "stable",
+    "adapters",
+    "exist",
+    "historical",
+    "two-event",
+    "configuration",
+    "predates"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.484Z",
+  "specId": "004",
+  "folderSlug": "codex-hook-adapter-layer",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "027-cli-codex-revival"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

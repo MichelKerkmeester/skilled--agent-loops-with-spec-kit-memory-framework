@@ -29,8 +29,8 @@ DON'T
 TARGET: specs/system-speckit/031-system-speckit-v4/spec.md (the parent spec, not the packet)
 
 EDIT 1 (the phase map row 50: only its last cell changes, from "in progress" to "complete")
-OLD: | 50 | 050-ci-cleanup-pi-proof/ | The Pi Gate-3 dialog proven in a live headless run and a live TUI run, and the six CI surfaces left red after 049 made green without weakening a gate: the Hermes mirror, the cli-orca frontmatter and graph metadata, six archived Markdown links, a spec-kit test path and a scorer drop traced to the bare "run" keyword cli-jev declared | in progress |
-NEW: | 50 | 050-ci-cleanup-pi-proof/ | The Pi Gate-3 dialog proven in a live headless run and a live TUI run, and the six CI surfaces left red after 049 made green without weakening a gate: the Hermes mirror, the cli-orca frontmatter and graph metadata, six archived Markdown links, a spec-kit test path and a scorer drop traced to the bare "run" keyword cli-jev declared | complete |
+OLD: | 50 | 050-ci-cleanup-pi-proof/ | The Pi Gate-3 dialog proven in a live headless run and a live TUI run, and the six CI surfaces left red after 049 made green without weakening a gate: the Hermes mirror, the cli-orca frontmatter and graph metadata, six archived Markdown links, a spec-kit test path and a scorer drop traced to a bare "run" keyword in a skill manifest | in progress |
+NEW: | 50 | 050-ci-cleanup-pi-proof/ | The Pi Gate-3 dialog proven in a live headless run and a live TUI run, and the six CI surfaces left red after 049 made green without weakening a gate: the Hermes mirror, the cli-orca frontmatter and graph metadata, six archived Markdown links, a spec-kit test path and a scorer drop traced to a bare "run" keyword in a skill manifest | complete |
 
 VERIFY - run these, paste each command with its result line
   grep -c '^| 50 | 050-ci-cleanup-pi-proof/ .*| complete |$' specs/system-speckit/031-system-speckit-v4/spec.md   # expect 1

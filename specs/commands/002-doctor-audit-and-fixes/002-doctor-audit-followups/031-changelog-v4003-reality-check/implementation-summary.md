@@ -50,7 +50,7 @@ The release notes say what shipped, checked claim by claim.
 
 ### Phase 31: changelog-v4003-reality-check
 
-- **Claim fixes.** The injection screen runs on Claude Code, Devin, OpenCode, Pi and Hermes. Citation drift already ran by default and the benchmark features apply under their scorers. Each Jev answer carries its route. Spec docs outside scratch folders fell from 31 contextType values to 12. The hooks usually run machine-wide through a global `core.hooksPath`. The removed projection was opt-in.
+- **Claim fixes.** Spec docs outside scratch folders fell from 31 contextType values to 12. The hooks usually run machine-wide through a global `core.hooksPath`. The removed projection was opt-in.
 - **Coverage.** Advisor status truth, the stress suite in CI, the removed message-check bypass, contract lookup order, the linear-time regex fallback, the Dependabot exemption, Gate 6 and the Devin cut, rule concision and phrases, the description budget, the changelog style, the write-recipe fixes, deep-research bookkeeping, large ledger events, native Claude Code dispatch, the Layer 3 baseline, Code Mode's fresh-clone build, the Pi provider rename and the workflow security work.
 
 ### Files Changed

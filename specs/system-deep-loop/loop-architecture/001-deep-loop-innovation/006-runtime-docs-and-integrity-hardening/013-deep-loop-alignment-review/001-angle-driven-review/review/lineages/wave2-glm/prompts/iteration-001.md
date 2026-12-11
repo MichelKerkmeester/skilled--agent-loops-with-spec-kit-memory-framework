@@ -25,7 +25,7 @@ Review Iteration: 1 of 5
 Mode: review
 Dimension: correctness (primary), traceability (secondary) — Angle 16
 Review Target: specs/system-deep-loop/049-deep-loop-alignment-review/001-angle-driven-review
-Review Scope Files: the FOUR deep-command workflow YAMLs — .opencode/commands/deep/assets/deep-review-auto.yaml, deep-review-confirm.yaml, deep-research-auto.yaml, deep-research-confirm.yaml — plus the presentation assets they render and the prompt packs and runtime counterparts they reference (prompt-pack.ts, post-dispatch-validate.ts, verify-iteration.cjs, reduce-state.cjs, append-mode-event.cjs); the four in-scope trees bound the blast radius (system-deep-loop, sk-code, cli-external-orchestration, sk-doc)
+Review Scope Files: the FOUR deep-command workflow YAMLs — .opencode/commands/deep/assets/deep-review-auto.yaml, deep-review-confirm.yaml, deep-research-auto.yaml, deep-research-confirm.yaml — plus the presentation assets they render and the prompt packs and runtime counterparts they reference (prompt-pack.ts, post-dispatch-validate.ts, verify-iteration.cjs, reduce-state.cjs, append-mode-event.cjs); the four in-scope trees bound the blast radius (system-deep-loop, sk-code, system-cli-orchestration, sk-doc)
 Prior Findings: P0=0 P1=0 P2=0
 
 ## PIVOT LINEAGE

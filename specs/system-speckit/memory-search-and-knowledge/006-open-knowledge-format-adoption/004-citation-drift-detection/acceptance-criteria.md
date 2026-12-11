@@ -51,7 +51,7 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given the default invocation, When it runs, Then it makes no model call, reads no credential and writes no file | No file written (implementation-summary.md:118); only git is spawned outside `--jev` and `.env` is refused (implementation-summary.md:119) | Met | - |
+| AC-001 | REQ-001 | Given the default invocation, When it runs, Then it makes no model call, reads no credential and writes no file | No file written (implementation-summary.md:118); only git is spawned and `.env` is refused (implementation-summary.md:119) | Met | - |
 | AC-002 | REQ-002 | Given a citation to a renamed file and one to a deleted file, When the scanner resolves them, Then it reports moved and gone respectively | Moved and gone are separate classes (implementation-summary.md:61) with fixtures for each (implementation-summary.md:115); four census runs agree (implementation-summary.md:116) | Met | - |
 | AC-003 | REQ-003 | Given a census run, When its output is read, Then it names the commit | The total line ends `commit=5285608745fe` (census.txt:34) | Met | - |
 | AC-004 | REQ-004 | Given `--corpus specs` or `all`, When it runs, Then spec packets and research artifacts are read | `--corpus specs` and `all` read spec packets, research iterations included, archives left out (implementation-summary.md:57); the specs family holds 139,931 citations (census.txt:33) | Met | - |

@@ -118,7 +118,7 @@
     },
     {
       "from": ".opencode/skills/cli-external/",
-      "to": ".opencode/skills/cli-external-orchestration/",
+      "to": ".opencode/skills/system-cli-orchestration/",
       "records": 158,
       "agreement": 1
     },
@@ -795,50 +795,50 @@
       "agreement": 1
     },
     {
-      "from": ".opencode/specs/cli-external-orchestration/018-cli-devin-prompt-quality/",
-      "to": ".opencode/specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/",
+      "from": ".opencode/specs/system-cli-orchestration/018-cli-devin-prompt-quality/",
+      "to": ".opencode/specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/",
       "records": 224,
       "agreement": 1
     },
     {
-      "from": ".opencode/specs/cli-external-orchestration/019-cli-opencode-minimax-optimization/",
-      "to": ".opencode/specs/cli-external-orchestration/z_archive/019-cli-opencode-minimax-optimization/",
+      "from": ".opencode/specs/system-cli-orchestration/019-cli-opencode-minimax-optimization/",
+      "to": ".opencode/specs/system-cli-orchestration/z_archive/019-cli-opencode-minimax-optimization/",
       "records": 71,
       "agreement": 1
     },
     {
-      "from": ".opencode/specs/cli-external-orchestration/022-cli-devin-deprecation/",
-      "to": ".opencode/specs/cli-external-orchestration/z_archive/022-cli-devin-deprecation/",
+      "from": ".opencode/specs/system-cli-orchestration/022-cli-devin-deprecation/",
+      "to": ".opencode/specs/system-cli-orchestration/z_archive/022-cli-devin-deprecation/",
       "records": 102,
       "agreement": 1
     },
     {
-      "from": ".opencode/specs/cli-external-orchestration/023-kimi-k2-7-code-support/",
-      "to": ".opencode/specs/cli-external-orchestration/z_archive/023-kimi-k2-7-code-support/",
+      "from": ".opencode/specs/system-cli-orchestration/023-kimi-k2-7-code-support/",
+      "to": ".opencode/specs/system-cli-orchestration/z_archive/023-kimi-k2-7-code-support/",
       "records": 50,
       "agreement": 1
     },
     {
-      "from": ".opencode/specs/cli-external-orchestration/092-cli-devin-prompt-quality/",
-      "to": ".opencode/specs/cli-external-orchestration/018-cli-devin-prompt-quality/",
+      "from": ".opencode/specs/system-cli-orchestration/092-cli-devin-prompt-quality/",
+      "to": ".opencode/specs/system-cli-orchestration/018-cli-devin-prompt-quality/",
       "records": 224,
       "agreement": 1
     },
     {
-      "from": ".opencode/specs/cli-external-orchestration/098-cli-opencode-minimax-optimization/",
-      "to": ".opencode/specs/cli-external-orchestration/019-cli-opencode-minimax-optimization/",
+      "from": ".opencode/specs/system-cli-orchestration/098-cli-opencode-minimax-optimization/",
+      "to": ".opencode/specs/system-cli-orchestration/019-cli-opencode-minimax-optimization/",
       "records": 71,
       "agreement": 1
     },
     {
-      "from": ".opencode/specs/cli-external-orchestration/111-cli-devin-deprecation/",
-      "to": ".opencode/specs/cli-external-orchestration/022-cli-devin-deprecation/",
+      "from": ".opencode/specs/system-cli-orchestration/111-cli-devin-deprecation/",
+      "to": ".opencode/specs/system-cli-orchestration/022-cli-devin-deprecation/",
       "records": 102,
       "agreement": 1
     },
     {
-      "from": ".opencode/specs/cli-external-orchestration/116-kimi-k2-7-code-support/",
-      "to": ".opencode/specs/cli-external-orchestration/023-kimi-k2-7-code-support/",
+      "from": ".opencode/specs/system-cli-orchestration/116-kimi-k2-7-code-support/",
+      "to": ".opencode/specs/system-cli-orchestration/023-kimi-k2-7-code-support/",
       "records": 54,
       "agreement": 1
     },
@@ -1426,7 +1426,7 @@
     },
     {
       "from": ".opencode/specs/skilled-agent-orchestration/125-cli-external-parent/",
-      "to": ".opencode/specs/cli-external-orchestration/026-cli-external-parent/",
+      "to": ".opencode/specs/system-cli-orchestration/026-cli-external-parent/",
       "records": 80,
       "agreement": 1
     },
@@ -1468,7 +1468,7 @@
     },
     {
       "from": ".opencode/specs/skilled-agent-orchestration/134-cli-codex-revival/",
-      "to": ".opencode/specs/cli-external-orchestration/027-cli-codex-revival/",
+      "to": ".opencode/specs/system-cli-orchestration/027-cli-codex-revival/",
       "records": 56,
       "agreement": 1
     },
@@ -1480,7 +1480,7 @@
     },
     {
       "from": ".opencode/specs/skilled-agent-orchestration/135-cli-hub-rename/",
-      "to": ".opencode/specs/cli-external-orchestration/028-cli-hub-rename/",
+      "to": ".opencode/specs/system-cli-orchestration/028-cli-hub-rename/",
       "records": 50,
       "agreement": 1
     },
@@ -1696,13 +1696,13 @@
     },
     {
       "from": ".opencode/specs/skilled-agent-orchestration/z_archive/092-cli-devin-prompt-quality/",
-      "to": ".opencode/specs/cli-external-orchestration/092-cli-devin-prompt-quality/",
+      "to": ".opencode/specs/system-cli-orchestration/092-cli-devin-prompt-quality/",
       "records": 220,
       "agreement": 1
     },
     {
       "from": ".opencode/specs/skilled-agent-orchestration/z_archive/098-cli-opencode-minimax-optimization/",
-      "to": ".opencode/specs/cli-external-orchestration/098-cli-opencode-minimax-optimization/",
+      "to": ".opencode/specs/system-cli-orchestration/098-cli-opencode-minimax-optimization/",
       "records": 68,
       "agreement": 1
     },
@@ -1714,7 +1714,7 @@
     },
     {
       "from": ".opencode/specs/skilled-agent-orchestration/z_archive/111-cli-devin-deprecation/",
-      "to": ".opencode/specs/cli-external-orchestration/111-cli-devin-deprecation/",
+      "to": ".opencode/specs/system-cli-orchestration/111-cli-devin-deprecation/",
       "records": 96,
       "agreement": 1
     },
@@ -1750,7 +1750,7 @@
     },
     {
       "from": ".opencode/specs/skilled-agent-orchestration/z_archive/116-kimi-k2-7-code-support/",
-      "to": ".opencode/specs/cli-external-orchestration/116-kimi-k2-7-code-support/",
+      "to": ".opencode/specs/system-cli-orchestration/116-kimi-k2-7-code-support/",
       "records": 50,
       "agreement": 1
     },
@@ -3873,18 +3873,6 @@
       "agreement": 1
     },
     {
-      "from": ".skilled/skills/cli-classifier/cli-usage/",
-      "to": ".skilled/skills/cli-classifier/cli-jev/",
-      "records": 56,
-      "agreement": 1
-    },
-    {
-      "from": ".skilled/skills/cli-jev/",
-      "to": ".skilled/skills/cli-classifier/",
-      "records": 70,
-      "agreement": 1
-    },
-    {
       "from": ".skilled/skills/mcp-tooling/mcp-aside-devtools/",
       "to": ".skilled/skills/mcp-browser-use/mcp-aside-devtools/",
       "records": 75,
@@ -4011,57 +3999,45 @@
       "agreement": 0.99
     },
     {
-      "from": "specs/cli-external-orchestration/",
-      "to": "specs/cli-external-orchestration/z_archive/",
+      "from": "specs/system-cli-orchestration/",
+      "to": "specs/system-cli-orchestration/z_archive/",
       "records": 1410,
       "agreement": 1
     },
     {
-      "from": "specs/cli-external-orchestration/035-improved-communication/",
+      "from": "specs/system-cli-orchestration/035-improved-communication/",
       "to": "specs/sk-communication/001-sk-communication-creation/",
       "records": 718,
       "agreement": 1
     },
     {
-      "from": "specs/cli-external-orchestration/044-pi-mobile-ui-ux-research/research/",
+      "from": "specs/system-cli-orchestration/044-pi-mobile-ui-ux-research/research/",
       "to": "specs/app-remote-agent-chat/001-pi-remote-mobile-agent-like-cc/research/ui-ux/",
       "records": 120,
       "agreement": 1
     },
     {
-      "from": "specs/cli-external-orchestration/047-pi-remote-desktop-parity-chat-ux/research/",
+      "from": "specs/system-cli-orchestration/047-pi-remote-desktop-parity-chat-ux/research/",
       "to": "specs/app-remote-agent-chat/001-pi-remote-mobile-agent-like-cc/research/chat-ux-desktop-parity/",
       "records": 110,
       "agreement": 1
     },
     {
-      "from": "specs/cli-external-orchestration/071-cli-hermes-creation/",
-      "to": "specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/",
+      "from": "specs/system-cli-orchestration/071-cli-hermes-creation/",
+      "to": "specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/",
       "records": 325,
       "agreement": 1
     },
     {
-      "from": "specs/cli-external-orchestration/074-cli-jev-creation/",
-      "to": "specs/cli-jev/001-cli-jev-creation/",
-      "records": 93,
-      "agreement": 1
-    },
-    {
-      "from": "specs/cli-external-orchestration/082-opencode-v1-v2-dual-compat/",
-      "to": "specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/",
+      "from": "specs/system-cli-orchestration/082-opencode-v1-v2-dual-compat/",
+      "to": "specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/",
       "records": 2928,
       "agreement": 0.9996
     },
     {
-      "from": "specs/cli-external-orchestration/085-cli-deepseek-harness-creation/",
-      "to": "specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/",
+      "from": "specs/system-cli-orchestration/085-cli-deepseek-harness-creation/",
+      "to": "specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/",
       "records": 611,
-      "agreement": 1
-    },
-    {
-      "from": "specs/cli-jev/",
-      "to": "specs/cli-classifier/",
-      "records": 7826,
       "agreement": 1
     },
     {

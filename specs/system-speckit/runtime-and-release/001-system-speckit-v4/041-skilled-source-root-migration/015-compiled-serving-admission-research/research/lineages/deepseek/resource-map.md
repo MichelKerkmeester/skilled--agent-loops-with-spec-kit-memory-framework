@@ -20,7 +20,7 @@
 - `.skilled/bin/compiled-routing-foundation.vitest.ts`
 
 ### Admission-relevant corpus and bridges
-- `.skilled/skills/{sk-code,system-deep-loop,mcp-tooling,cli-external-orchestration,sk-doc}/manual-testing-playbook/**` (typed gold, holdout, negative, defer scenarios)
+- `.skilled/skills/{sk-code,system-deep-loop,mcp-tooling,system-cli-orchestration,sk-doc}/manual-testing-playbook/**` (typed gold, holdout, negative, defer scenarios)
 - `.skilled/skills/sk-doc/sk-create-skill/scripts/lib/leaf-resource-contract.cjs`
 - `.skilled/skills/*/leaf-manifest.json`, `.skilled/skills/*/mode-registry.json`
 - `.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/*/fixtures/canary-cases.v1.json`

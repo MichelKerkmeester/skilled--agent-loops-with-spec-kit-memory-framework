@@ -54,7 +54,6 @@ The compiled-routing move simulation resolves all seven hubs again. The local Py
 | File | Action | Purpose |
 |------|--------|---------|
 | `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/002-system-deep-loop/{fixtures/canary-cases.v1.json,lib/canary-router.cjs,lib/registry-compiler.cjs}` | Modified | Authored sources now match the runtime copy phase 005 edited |
-| `.../009-parent-hub-rollout/008-cli-classifier/{fixtures/canary-cases.v1.json,harness/build-artifacts.cjs}` | Modified | Authored sources drop the removed `cli-deem` mode, as the runtime copy already did |
 | `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py` | Modified | `waterfall` intent term for mcp-tooling |
 | `.skilled/skills/system-deep-loop/graph-metadata.json`, advisor `skill-graph.json` | Modified, regenerated | `deep-research pass` intent signal |
 | `.github/scripts/tests/broken-move-drill.sh` | Modified | Skips the move on a moved clone and reads the move commit from history |
@@ -89,7 +88,7 @@ The orchestrator traced each failure to its cause, made the five compiled-routin
 
 | Check | Baseline | Final (tree `f7d0871d5`) |
 |-------|----------|-------|
-| Bin vitest | 1 failed (move simulation: `cli-classifier`, and since phase 005 `system-deep-loop`) | 57/57 passed |
+| Bin vitest | 1 failed (move simulation: `system-deep-loop`) | 57/57 passed |
 | Advisor vitest | 2 failed | 1013 passed, 6 skipped, 0 failed |
 | Advisor regression | 82/84 (`P0-CHROME-002`) | 84/84 |
 | Advisor pytests | pass | pass |

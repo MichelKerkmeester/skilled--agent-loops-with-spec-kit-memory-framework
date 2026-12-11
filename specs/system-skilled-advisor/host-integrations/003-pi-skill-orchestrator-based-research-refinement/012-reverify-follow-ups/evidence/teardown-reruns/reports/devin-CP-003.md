@@ -1,7 +1,7 @@
 <!-- dispatch: devin CP-003; ledger: 2026-09-28T05:20:05Z 2026-09-28T05:21:48Z 0 103 -->
 
 The recommendation call returned the expected disabled output. The teardown wait loop is still running — I'll wait for it to finish.Steps 1–2 pass. Running step 3, the OpenCode plugin opt-out test.Step 3 passes. Running step 4, the hook-adapter diagnostics check.RESULT: PASS | scenario=CP-003 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `SYSTEM_SKILL_ADVISOR_DB_DIR=$SANDBOX/db SPECKIT_IPC_SOCKET_DIR=$SANDBOX/sock SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1 SPECKIT_LAUNCHER_IDLE_TIMEOUT_MIN=0.2 node .skilled/bin/skill-advisor.cjs advisor_recommend …` + teardown wait loop | 0 | `recommendations: []`, `freshness: "unavailable"`, `trustState.reason`/`warnings`: `ADVISOR_DISABLED`, `abstainReasons: ["Skill advisor disabled by SPECKIT_SKILL_ADVISOR_HOOK_DISABLED."]`; teardown printed `sandbox advisor exited; sandbox removed`; `ls -d /tmp/cp003.*` found nothing | `recommendations: []`, `freshness: "unavailable"`, `ADVISOR_DISABLED`; prints `sandbox advisor exited; sandbox removed`; no `/tmp/cp003.*` left | yes |

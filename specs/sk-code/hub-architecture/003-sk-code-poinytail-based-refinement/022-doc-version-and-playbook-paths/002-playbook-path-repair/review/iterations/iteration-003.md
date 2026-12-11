@@ -1,6 +1,6 @@
 # Iteration 003 -- Traceability (ledger rows PP-01..PP-28, PP-V; non-cli path identity)
 
-Run 1, iteration 3 of 5. Dimension: traceability. Target: the playbook path repair commits `41302e72be..HEAD` on `worktrees/118-playbook-paths` -- `82c90e85b7` (validator and report), `f30918f94b`, `3be9030128`, `cd34e1fbbe` (playbook repairs); 234 files = 223 manual-testing-playbook docs + validator and test + the sk-doc bump surfaces. This iteration maps each of the spec's 29 ledger rows (PP-01..PP-28, PP-V) to the actual changes, verifies that each rewritten path in the non-cli playbook files names the right file, and checks every removed row or cited module for a residual dependency. The seven cli-external-orchestration packages were covered in iteration 2 and are not re-entered; their outcomes are cited as evidence only.
+Run 1, iteration 3 of 5. Dimension: traceability. Target: the playbook path repair commits `41302e72be..HEAD` on `worktrees/118-playbook-paths` -- `82c90e85b7` (validator and report), `f30918f94b`, `3be9030128`, `cd34e1fbbe` (playbook repairs); 234 files = 223 manual-testing-playbook docs + validator and test + the sk-doc bump surfaces. This iteration maps each of the spec's 29 ledger rows (PP-01..PP-28, PP-V) to the actual changes, verifies that each rewritten path in the non-cli playbook files names the right file, and checks every removed row or cited module for a residual dependency. The seven system-cli-orchestration packages were covered in iteration 2 and are not re-entered; their outcomes are cited as evidence only.
 
 ## Dimension
 
@@ -9,9 +9,8 @@ Traceability: ledger row to change; rewritten path to target identity; removed r
 ## Files Reviewed
 
 - `spec.md:119` (Path Ledger table PP-01..PP-V), `goal.md:58`-`:62` (completion criteria)
-- `.../002-playbook-path-repair/implementation-summary.md` (scaffold: 0 of 29 ledger rows recorded, no Remaining table)
+- `.../002-playbook-path-repair/implementation-summary.md` (scaffold: 0 of 28 ledger rows recorded, no Remaining table)
 - sk-code Webflow rows: `motion-api-smoke.md:99`, `:100`; `prefers-reduced-motion.md:84`; plus `cross-browser-animate.md`, `cwv-gates.md`, `gpu-compositing.md`, `animation-regression-baseline.md`, `cdn-bundle-version-pin.md`
-- `.skilled/skills/cli-classifier/cli-jev/manual-testing-playbook/providers/auth-status-reports-key-state.md:61`
 - cli-orca (8): `hub-deferral-receipt.md:82`, `embedded-browser-boundary.md:79`, `official-skill-handoff.md:81`, `negative-holdouts.md:79`, `orca-positive-route.md:77`, `ambiguous-send-recovery.md:82`, `preflight-executable-resolution.md:81`, `runtime-stopped-recovery.md:83`
 - mcp-tooling: `mcp-click-up/.../install.md:29`, `mcp-figma/.../safe-connect.md:43`; mcp-obsidian `delete-throwaway-note.md`, `health-md-data.md`, `manage-tags.md:23`, `read-write-roundtrip.md:23`, `iconic-rules.md:25`
 - sk-code: `sk-code-obsidian/.../stack-standards-routing.md`, `routing-disambiguation/mixed-marker-ambiguity.md`, `surface-detection/obsidian-detection.md`, `surface-detection/webflow-detection.md`
@@ -22,7 +21,7 @@ Traceability: ledger row to change; rewritten path to target identity; removed r
 - system-spec-kit (15): `doctor-update-align.md:47`, `:50`, `doctor-update-compat.md`, `doctor-update-test-environment.md`, `feature-flag-governance.md:38`, `:51`, `core-workflow-infrastructure.md:59`, `shared-frontmatter-value-list.md:15`, the three `ux-hooks/comment-hygiene-*.md` files, `spec-folder-literal-naming-remediation-rule.md`
 - system-deep-loop: `deep-ai-council/.../council-graph-query-five-modes-prompt-safe-context.md:70`, `.../council-graph-upsert-idempotency-and-self-loop-rejection.md`, `.../council-graph-derived-projection-rebuilds-from-artifacts.md`, `.../decision-provenance-audit-graph-vs-baseline.md`, `.../advisor-routes-council-prompts-to-skill.md`; `runtime/.../append-mode-event-script.md`
 - PP-V surfaces: `validate-playbook-package.cjs` and `tests/validate-playbook-package.test.cjs`; sk-doc `SKILL.md`, `ROUTER.md`, `description.json`, `hub-router.json`, `mode-registry.json`, `changelog/v2.3.7.0.md`; `.hermes/skills/sk-doc/SKILL.md`; both compiled sk-doc `manifest.json` copies
-- residual warning: `.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:14`
+- residual warning: `.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:14`
 
 ## Findings by Severity
 

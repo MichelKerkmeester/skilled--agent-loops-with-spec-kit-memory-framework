@@ -337,7 +337,7 @@ FAIL .skilled/bin/README.md: references=145 unresolved=33 examples=0
   line 97: inline 'references/': path does not exist
   line 97: inline 'assets/': path does not exist
   line 97: inline 'references/providers-and-models.md': path does not exist
-FAIL .skilled/skills/cli-external-orchestration/README.md: references=56 unresolved=6 examples=0
+FAIL .skilled/skills/system-cli-orchestration/README.md: references=56 unresolved=6 examples=0
   line 52: inline '.codex/agents/': path does not exist
   line 76: command 'src/utils.ts': path does not exist
   line 89: command 'Express.js': path does not exist
@@ -359,7 +359,7 @@ FAIL .skilled/skills/cli-external-orchestration/README.md: references=56 unresol
   line 239: inline 'file.txt': path does not exist
   line 241: inline '~/.codex/config.toml': path does not exist
   line 241: inline '.codex/hooks.json': path does not exist
-FAIL .skilled/skills/cli-external-orchestration/cli-codex/README.md: references=61 unresolved=21 examples=0
+FAIL .skilled/skills/system-cli-orchestration/cli-codex/README.md: references=61 unresolved=21 examples=0
   line 39: inline 'llmgateway/deepseek-v4.1-flash-1017': path does not exist
   line 39: inline 'llmgateway/deepseek-v4.1-flash-1017': path does not exist
   line 48: inline '~/.local/share/opencode/': path does not exist
@@ -408,11 +408,11 @@ FAIL .skilled/skills/cli-external-orchestration/cli-codex/README.md: references=
   line 284: inline '/dev/null': resolves outside the repository
   line 284: inline 'llmgateway/deepseek-v4.1-flash-1017': path does not exist
   line 284: inline '/dev/null': resolves outside the repository
-FAIL .skilled/skills/cli-external-orchestration/cli-opencode/README.md: references=134 unresolved=48 examples=0
+FAIL .skilled/skills/system-cli-orchestration/cli-opencode/README.md: references=134 unresolved=48 examples=0
   line 113: command 'Conductor/executor': path does not exist
   line 116: command 'extensions/prompts': path does not exist
   line 117: command 'provider/model': path does not exist
-FAIL .skilled/skills/cli-external-orchestration/cli-pi/README.md: references=45 unresolved=3 examples=0
+FAIL .skilled/skills/system-cli-orchestration/cli-pi/README.md: references=45 unresolved=3 examples=0
   line 76: inline 'workflow-implement.md': path does not exist
   line 77: inline 'workflow-debug.md': path does not exist
   line 78: inline 'workflow-verify.md': path does not exist

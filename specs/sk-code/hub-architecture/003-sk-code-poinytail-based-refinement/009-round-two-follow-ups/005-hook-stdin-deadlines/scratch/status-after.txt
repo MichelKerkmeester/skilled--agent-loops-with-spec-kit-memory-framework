@@ -1,6 +1,4 @@
  M .skilled/hooks/README.md
- M .skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs
- M .skilled/hooks/classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs
  M .skilled/hooks/dispatch/claude/dispatch-audit-posttooluse.mjs
  M .skilled/hooks/dispatch/claude/dispatch-preflight-lint.mjs
  M .skilled/hooks/dispatch/codex/dispatch-audit-posttooluse.mjs

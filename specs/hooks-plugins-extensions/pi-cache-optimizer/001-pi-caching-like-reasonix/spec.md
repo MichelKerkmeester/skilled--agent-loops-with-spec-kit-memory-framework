@@ -61,7 +61,7 @@ _memory:
 | **Created** | 2026-08-06 |
 | **Branch** | `skilled/v4.0.0.0` |
 | **Parent Spec** | `../spec.md` |
-| **Parent Packet** | cli-external-orchestration |
+| **Parent Packet** | system-cli-orchestration |
 | **Predecessor** | None |
 | **Successor** | 003-fork-and-guard-cache-optimizer (re-entry; see Phase Documentation Map) |
 | **Handoff Criteria** | Phase 1 logs all research iterations with evidence; Phase 2 records a Go/No-Go decision with cited cost/benefit; phases 3-5 verified end-to-end with a payload-diff harness; phase 6 hardens deep-pi with a HANDOFF review round closed; phase 7 researches further improvements across a 4-executor fan-out; phase 8 turns those findings into 3 sequenced, planning-only child phases carrying the original file:line evidence; parent validates under `validate.sh --recursive --strict` |

@@ -36,7 +36,7 @@ own citation web:
     16,384 window. What crosses the cut is §3's Execution-Behavior tail
     (soft guidance), not a hard rule — the changelog claim holds.
 - `README.md` — content claims verified in iteration 6 (counts, plugin
-  inventory, gate description, cli-classifier rename). Maintainability view:
+  inventory, gate description). Maintainability view:
   the doc was rewritten in the same release as the surfaces it describes —
   counts 15→14 skills / 36→39 commands / 40→42 rules track the diff exactly.
 - `REPO RULES.md` — enrichment-only diff; no structural change.

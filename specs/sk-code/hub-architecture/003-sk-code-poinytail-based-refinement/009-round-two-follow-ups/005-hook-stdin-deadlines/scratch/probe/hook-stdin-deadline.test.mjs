@@ -7,7 +7,6 @@
 // deadline, exits 0 and prints its fail-open output. A second group of tests
 // pins the payload path of the adapters that no other suite spawns; the classifier,
 // goal, Codex dispatch and Fable adapters already have payload suites of their
-// own (classifier-injection-screen-posttooluse.test.mjs, goal-cursor.test.mjs,
 // goal-devin.test.mjs, codex-shell-tool.test.mjs and the Fable subagent guard
 // test under .opencode/plugins/tests).
 // ───────────────────────────────────────────────────────────────────
@@ -34,8 +33,6 @@ const KILL_AFTER_MS = 12000;
 const ALLOW = '{"permission":"allow"}';
 
 const HOOKS = [
-  { id: 'classifier-injection-screen/claude', file: 'classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs', failOpen: '' },
-  { id: 'classifier-injection-screen/devin', file: 'classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs', failOpen: '' },
   { id: 'dispatch/claude preflight', file: 'dispatch/claude/dispatch-preflight-lint.mjs', failOpen: '' },
   { id: 'dispatch/codex preflight', file: 'dispatch/codex/dispatch-preflight-lint.mjs', failOpen: '' },
   { id: 'dispatch/cursor preflight', file: 'dispatch/cursor/dispatch-preflight-lint.mjs', failOpen: ALLOW },

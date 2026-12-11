@@ -148,7 +148,7 @@ contextType: "general"
 <!-- FILL: Write this section when the packet fixes a reported finding. Delete it otherwise. GOOD: CHK-FIX-001 [P0] Every finding names one class. WEAK: All findings handled. -->
 
 - [x] CHK-FIX-001 [P0] Each actionable finding has a finding class: the routing misses are `class-of-bug` (matcher shape), the read-only docs are `cross-consumer`, and the rest are `instance-only`.
-- [x] CHK-FIX-002 [P0] Same-class producer inventory completed: a grep over system-deep-loop and cli-external-orchestration for the read-only refusal wording returns no live hit.
+- [x] CHK-FIX-002 [P0] Same-class producer inventory completed: a grep over system-deep-loop and system-cli-orchestration for the read-only refusal wording returns no live hit.
 - [x] CHK-FIX-003 [P0] Consumer inventory completed: every `bot-template` reference was updated, and the 706-prompt old-versus-new scoring pass left plain-keyword scores unchanged.
 - [x] CHK-FIX-004 [P0] Parser fixes include adversarial cases: the canary gold holds whole-word negatives (robot, chatbot) and a gap-too-wide defer.
 - [x] CHK-FIX-005 [P1] Matrix axes listed: probes by stage (two) and mode (four), in `scratch/alignment-triage.md`.

@@ -1,5 +1,4 @@
 feature	runtime	link	real file	event	event read from
-classifier-injection-screen	opencode	classifier-injection-screen.js	.opencode/plugins/classifier-injection-screen.js	experimental.chat.system.transform, tool.execute.after	hook keys and event types in the plugin file
 cli-dispatch	opencode	cli-dispatch-audit.js	.opencode/plugins/cli-dispatch-audit.js	tool.execute.after, tool.execute.before	hook keys and event types in the plugin file
 codex-global-hooks-check	claude	install-codex-hooks.mjs	.skilled/bin/install-codex-hooks.mjs	SessionStart [id install-codex-hooks, timeout 5]	hook-registry.json
 codex-global-hooks-check	cursor	install-codex-hooks.mjs	.skilled/bin/install-codex-hooks.mjs	sessionStart [id install-codex-hooks, timeout 10]	hook-registry.json

@@ -32,7 +32,7 @@ contextType: "implementation"
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [x] T001 Observe the guard's state after the class change — evidence: `sk-prompt inputs-do-not-compile` alongside `cli-external-orchestration stale-manifest`
+- [x] T001 Observe the guard's state after the class change — evidence: `sk-prompt inputs-do-not-compile` alongside `system-cli-orchestration stale-manifest`
 - [x] T002 Enumerate every surface that names the hub — evidence: Closure manifest hub list and file set, a runtime rollout bundle, an activation fence, four hardcoded lists and the authored copies of the first three
 <!-- /ANCHOR:phase-1 -->
 

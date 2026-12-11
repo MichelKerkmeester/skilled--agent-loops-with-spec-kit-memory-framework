@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/model-rosters/006-remove-llmgateway-luna-route",
+  "spec_folder": "system-cli-orchestration/model-rosters/006-remove-llmgateway-luna-route",
+  "parent_id": "system-cli-orchestration/model-rosters",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "remove llmgateway luna route",
+      "remove the llmgateway gpt 6 luna route",
+      "remove llmgateway luna route plan",
+      "remove llmgateway luna route tasks",
+      "remove llmgateway luna route implementation summary"
+    ],
+    "key_topics": [
+      "remove",
+      "llmgateway",
+      "luna",
+      "route",
+      "gpt",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "operator",
+      "rule",
+      "says"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".pi/models.json",
+      ".pi/settings.json",
+      ".pi/custom-providers.md",
+      ".skilled/changelog/skilled/v4.0.0.1.md",
+      "feature-catalog/feature-catalog.md",
+      "manual-testing-playbook/manual-testing-playbook.md",
+      ".skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
+      ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
+      ".skilled/skills/system-cli-orchestration/README.md",
+      ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "models.json",
+        "kind": "config",
+        "path": ".pi/models.json",
+        "source": "derived"
+      },
+      {
+        "name": "settings.json",
+        "kind": "config",
+        "path": ".pi/settings.json",
+        "source": "derived"
+      },
+      {
+        "name": "custom-providers.md",
+        "kind": "doc",
+        "path": ".pi/custom-providers.md",
+        "source": "derived"
+      },
+      {
+        "name": "v4.0.0.1.md",
+        "kind": "doc",
+        "path": ".skilled/changelog/skilled/v4.0.0.1.md",
+        "source": "derived"
+      },
+      {
+        "name": "feature-catalog.md",
+        "kind": "doc",
+        "path": "feature-catalog/feature-catalog.md",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": "manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "providers-and-models.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
+        "source": "derived"
+      },
+      {
+        "name": "executor-config.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "trigger-index.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose No",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Delete",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Test Files",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The operator rule of 2026-10-28 says GPT models run only on the GPT provider: cli-codex, or Pi's `openai` route, never through DevPass",
+    "created_at": "2026-10-28T08:35:42Z",
+    "last_save_at": "2026-12-11T15:09:03.825Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:1a005d5cf35ab6ff728a6e3d740aaf9caaca0d10ddddd9acc8655454172bfd98",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "398dbf0f66b1e19592a2dd494c22adcc7cd5b05d488bf473227ac1bdae72ff15",
+      "plan.md": "2fc7f5b8319080398af66567c96e8be15da42c395a31a37cdff1d133da60d170",
+      "tasks.md": "d73aa5b64610accf20b177c3a3f769fd32d674bde9caf45c9f7742d1ce99f352",
+      "implementation-summary.md": "521b0f350f327646db0cc93c2153206dd31a469e34927fb1e45cea4ad5d3afc0"
+    },
+    "last_active_at": null
+  }
+}

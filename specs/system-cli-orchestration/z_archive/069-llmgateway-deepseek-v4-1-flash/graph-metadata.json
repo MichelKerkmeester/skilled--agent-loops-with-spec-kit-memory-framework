@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/069-llmgateway-deepseek-v4-1-flash",
+  "spec_folder": "system-cli-orchestration/z_archive/069-llmgateway-deepseek-v4-1-flash",
+  "parent_id": null,
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "llmgateway deepseek v4.1 flash",
+      "devpass model deactivated 410",
+      "pi fan-out default model",
+      "gateway route repoint",
+      "gateway route repoint approach",
+      "probe before wiring",
+      "effort pin three copies",
+      "llmgateway deepseek v4 1 flash tasks",
+      "llmgateway deepseek v4 1 flash acceptance criteria",
+      "sibling route reopen decision",
+      "cline-pass listing-only rationale",
+      "scope reversal adr"
+    ],
+    "key_topics": [
+      "llmgateway",
+      "deepseek",
+      "flash",
+      "devpass",
+      "model",
+      "deactivated",
+      "fan-out",
+      "default",
+      "gateway",
+      "route",
+      "repoint",
+      "approach"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "handover.md",
+      ".pi/models.json",
+      ".pi/settings.json",
+      ".pi/custom-providers.md",
+      ".opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
+      ".opencode/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
+      ".opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+      ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
+      ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+      ".opencode/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md",
+      ".opencode/skills/system-deep-loop/runtime/tests/unit/executor-config.vitest.ts",
+      "specs/descriptions.json",
+      "specs/system-cli-orchestration/graph-metadata.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "handover.md",
+        "kind": "doc",
+        "path": "handover.md",
+        "source": "derived"
+      },
+      {
+        "name": "models.json",
+        "kind": "config",
+        "path": ".pi/models.json",
+        "source": "derived"
+      },
+      {
+        "name": "settings.json",
+        "kind": "config",
+        "path": ".pi/settings.json",
+        "source": "derived"
+      },
+      {
+        "name": "custom-providers.md",
+        "kind": "doc",
+        "path": ".pi/custom-providers.md",
+        "source": "derived"
+      },
+      {
+        "name": "providers-and-models.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-run.cjs",
+        "kind": "file",
+        "path": ".opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "executor-config.ts",
+        "kind": "code",
+        "path": ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-reference.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md",
+        "source": "derived"
+      },
+      {
+        "name": "executor-config.vitest.ts",
+        "kind": "test",
+        "path": ".opencode/skills/system-deep-loop/runtime/tests/unit/executor-config.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "descriptions.json",
+        "kind": "config",
+        "path": "specs/descriptions.json",
+        "source": "derived"
+      },
+      {
+        "name": "graph-metadata.json",
+        "kind": "config",
+        "path": "specs/system-cli-orchestration/graph-metadata.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Reopened Second Pass The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The bare literal `deepseek-v4-flash-vision-exp` was the DevPass route for DeepSeek Flash and the cli-pi default in the deep-loop fan-out",
+    "created_at": "2026-09-10T20:03:32Z",
+    "last_save_at": "2026-12-11T15:09:16.120Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "handover.md"
+    ],
+    "source_fingerprint": "sha256:c602fbb1fcbd0e4347ae25eee75d7789fe8cebcd32f163c5f9c166bcf7459705",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "915ae652fbf8e513e23a69efdbbe2674be7ab19218da6c4025151c899dd9c277",
+      "plan.md": "9a87383e6b1bb46b613ed225ad9964367654376f809380dbffbb23c7b8258840",
+      "tasks.md": "c35b36759852ac49c3fefeab98c88851f82a9d4c2020f57ed1cdb1d9bea07abf",
+      "decision-record.md": "8b73b03a8b3ea7a0dede2ec1cd300693ba1c119dcd0e60e13cc925a084f9ec8a",
+      "implementation-summary.md": "47bc1cbdde6defa5da2b5da8cad03d1772453683452123f617f8efbb2f6b5c6d",
+      "handover.md": "c8093aaebbc51baf2cabc500e87c473573de4d1a22d25adfb70bdb7fc43c46c9"
+    },
+    "last_active_at": null
+  }
+}

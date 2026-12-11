@@ -154,9 +154,9 @@ Neither lineage ran in divergent mode, so no pivots were taken or failed. Satura
 
 The claims that decide the recommendation were re-checked against the tree after the lineages finished:
 
-- `DEFAULT_ON_HUBS` and `HUB_CHILD` each list five hubs: sk-code, system-deep-loop, mcp-tooling, cli-external-orchestration, sk-doc (`resolve.cjs:34-40`, `compiled-route.cjs:30-36`).
+- `DEFAULT_ON_HUBS` and `HUB_CHILD` each list five hubs: sk-code, system-deep-loop, mcp-tooling, system-cli-orchestration, sk-doc (`resolve.cjs:34-40`, `compiled-route.cjs:30-36`).
 - `frozen-scorer-contract.cjs:29` names `.opencode/skills/system-skill-advisor/mcp-server/lib/scorer`, which does not exist; `.skilled/skills/system-skill-advisor/runtime/lib/scorer` does.
-- `expected_workflow_mode` appears in 73 scenario files at the five hubs' playbook roots: sk-code 1, system-deep-loop 20, mcp-tooling 16, cli-external-orchestration 10, sk-doc 26.
+- `expected_workflow_mode` appears in 73 scenario files at the five hubs' playbook roots: sk-code 1, system-deep-loop 20, mcp-tooling 16, system-cli-orchestration 10, sk-doc 26.
 
 ## 15. Confidence
 

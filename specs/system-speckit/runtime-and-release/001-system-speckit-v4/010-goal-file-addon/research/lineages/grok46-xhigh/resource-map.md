@@ -17,7 +17,7 @@ Emitted from this lineage's iteration deltas. Spec-folder `resource-map.md` was 
 - `.opencode/hooks/goal/README.md` — runtime matrix
 - `.opencode/hooks/goal/goal-plugin.md` — OpenCode plugin contract
 - `.opencode/commands/speckit/assets/speckit-plan-auto.yaml` — goal_prompting block
-- `.opencode/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` — CC-029
+- `.opencode/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` — CC-029
 - `specs/system-speckit/033-spec-kit-template-optimization/goal.md` — 15028-byte drift exhibit
 
 ## Scripts

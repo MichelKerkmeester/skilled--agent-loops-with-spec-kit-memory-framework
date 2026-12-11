@@ -31,7 +31,7 @@ Method note: the Angle-8 question was answered at the declaration/census layer; 
 | Gate | Rating | Basis |
 |------|--------|-------|
 | evidence | pass | every finding cites the exact lines; every negative result names the lines that killed it |
-| scope | pass | both trees are in-scope (system-deep-loop, cli-external-orchestration); writes stayed in the ALLOWED-WRITE set |
+| scope | pass | both trees are in-scope (system-deep-loop, system-cli-orchestration); writes stayed in the ALLOWED-WRITE set |
 | coverage | pass | the kind-vocabulary question, the flags question, the limits question (partially — see Dead Ends), the security-posture question, and the stress-matrix question each received a verdict; two leads were pursued to their death (Ruled Out) |
 
 # Findings by Severity

@@ -1953,7 +1953,7 @@
     },
     "sv-05": {
       "expected_command": "/deep:research",
-      "top": "cli-external-orchestration",
+      "top": "system-cli-orchestration",
       "top1": false,
       "top3": false,
       "offered": false

@@ -115,13 +115,13 @@ Every skill and release changelog reads in short, plain sentences that pass the 
 | 3 | 003-sk-doc-changelogs/ | 298 sk-doc changelogs | Complete |
 | 4 | 004-system-spec-kit-changelogs/ | 167 system-spec-kit changelogs | Complete |
 | 5 | 005-sk-code-changelogs/ | 204 sk-code changelogs | Complete |
-| 6 | 006-cli-external-orchestration-changelogs/ | 212 cli-external-orchestration changelogs | Complete |
+| 6 | 006-system-cli-orchestration-changelogs/ | 212 system-cli-orchestration changelogs | Complete |
 | 7 | 007-system-deep-loop-changelogs/ | 160 system-deep-loop changelogs | Complete |
 | 8 | 008-mcp-tooling-changelogs/ | 171 mcp-tooling changelogs | Complete |
 | 9 | 009-system-skill-advisor-changelogs/ | 74 system-skill-advisor changelogs | Complete |
 | 10 | 010-sk-design-changelogs/ | 71 sk-design changelogs | Complete |
 | 11 | 011-sk-git-changelogs/ | 54 sk-git changelogs | Complete |
-| 12 | 012-small-skill-changelogs/ | 98 changelogs of sk-prompt, cli-classifier, mcp-code-mode, cli-orca and system-skilled-doctor | Complete |
+| 12 | 012-small-skill-changelogs/ | 69 changelogs of sk-prompt, mcp-code-mode, cli-orca and system-skilled-doctor | Complete |
 
 ### Program Result
 
@@ -147,8 +147,8 @@ Follow-up: 17 changelogs reached main after the scope list was cut, and no phase
 | 002-skilled-release-line | 003-sk-doc-changelogs | Every file in the phase list passes or is restored, with each restore recorded | `validate.sh --strict` on the finished phase, then `measure-voice.py` on its list |
 | 003-sk-doc-changelogs | 004-system-spec-kit-changelogs | Every file in the phase list passes or is restored, with each restore recorded | `validate.sh --strict` on the finished phase, then `measure-voice.py` on its list |
 | 004-system-spec-kit-changelogs | 005-sk-code-changelogs | Every file in the phase list passes or is restored, with each restore recorded | `validate.sh --strict` on the finished phase, then `measure-voice.py` on its list |
-| 005-sk-code-changelogs | 006-cli-external-orchestration-changelogs | Every file in the phase list passes or is restored, with each restore recorded | `validate.sh --strict` on the finished phase, then `measure-voice.py` on its list |
-| 006-cli-external-orchestration-changelogs | 007-system-deep-loop-changelogs | Every file in the phase list passes or is restored, with each restore recorded | `validate.sh --strict` on the finished phase, then `measure-voice.py` on its list |
+| 005-sk-code-changelogs | 006-system-cli-orchestration-changelogs | Every file in the phase list passes or is restored, with each restore recorded | `validate.sh --strict` on the finished phase, then `measure-voice.py` on its list |
+| 006-system-cli-orchestration-changelogs | 007-system-deep-loop-changelogs | Every file in the phase list passes or is restored, with each restore recorded | `validate.sh --strict` on the finished phase, then `measure-voice.py` on its list |
 | 007-system-deep-loop-changelogs | 008-mcp-tooling-changelogs | Every file in the phase list passes or is restored, with each restore recorded | `validate.sh --strict` on the finished phase, then `measure-voice.py` on its list |
 | 008-mcp-tooling-changelogs | 009-system-skill-advisor-changelogs | Every file in the phase list passes or is restored, with each restore recorded | `validate.sh --strict` on the finished phase, then `measure-voice.py` on its list |
 | 009-system-skill-advisor-changelogs | 010-sk-design-changelogs | Every file in the phase list passes or is restored, with each restore recorded | `validate.sh --strict` on the finished phase, then `measure-voice.py` on its list |

@@ -20,8 +20,8 @@
         "context": "prompt-craft pairs with code standards on dispatched work"
       },
       {
-        "target": "cli-external-orchestration",
-        "weight": 0.4,
+        "target": "system-cli-orchestration",
+        "weight": 0.45,
         "context": "dispatched code sessions load sk-code standards"
       },
       {

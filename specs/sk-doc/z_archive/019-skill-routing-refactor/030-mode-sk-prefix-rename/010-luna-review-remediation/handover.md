@@ -33,7 +33,7 @@ workflow; carry out the code/doc changes with **cli-codex GPT-5.6-SOL, high reas
 
 ## EXECUTOR — cli-codex GPT-5.6-SOL high/fast (verbatim)
 
-First `Read .opencode/skills/cli-external-orchestration/cli-codex/SKILL.md`, then `command -v codex` and
+First `Read .opencode/skills/system-cli-orchestration/cli-codex/SKILL.md`, then `command -v codex` and
 `codex login status` (ChatGPT OAuth; if not logged in, stop and ask the operator to run `codex login`).
 Prefer `/speckit:implement`'s own executor flags if the command contract supports them
 (`--executor=cli-codex --model=gpt-5.6-sol --reasoning-effort=high`); otherwise dispatch each phase directly:

@@ -31,7 +31,7 @@ DOC RULES (all must hold in the target file)
   <!-- ANCHOR:x --> / <!-- /ANCHOR:x --> line exactly, in the same order. Fill the content between them.
 - Replace every bracketed template placeholder. No Table of Contents.
 - Frontmatter: title and description specific to this packet; 3 to 6 lower-case trigger_phrases that name this
-  work (for example "pi gate-3 live proof", "ci cleanup pi proof", "cli-jev run keyword").
+  work (for example "pi gate-3 live proof", "ci cleanup pi proof").
 - Prose: plain words, one idea per sentence, no em dash, no semicolon, no marketing words.
 - Use the REQ, AC and T ids exactly as listed in evidence.md.
 
@@ -45,7 +45,7 @@ Shape model (read-only): specs/system-speckit/031-system-speckit-v4/049-gate-3-d
   dependencies and deliverables drawn from evidence.md.
 - Problem and Purpose from evidence.md. Scope In: the six CI surfaces, both Pi proofs, the scorer fix, the parent
   records. Scope Out: the three out-of-scope items with their reasons. Files to Change: one row per group in
-  evidence.md "The six CI surfaces" plus the cli-jev rows and the packet docs.
+  evidence.md "The six CI surfaces" plus the packet docs.
 - Requirements: REQ-001, REQ-002, REQ-003 under P0. REQ-004 to REQ-007 under P1. One row each.
 - Success criteria: SC-001 the six surfaces pass on the worktree and again on the merged tree. SC-002 the Pi
   contract is proven live twice, headless and TUI.

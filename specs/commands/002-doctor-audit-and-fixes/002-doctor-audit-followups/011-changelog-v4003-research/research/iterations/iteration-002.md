@@ -2,14 +2,14 @@
 
 ## Focus
 
-Reconcile the two hook counts that the added changelog text could quote (`ENV-REFERENCE.md` section 5 versus `gates.tsv`), and settle the carried-forward attribution of the entry's "Trigger Lookups Handle No Hits" paragraph between `cli-jev/003/010`, the 048 audit and 049.
+Reconcile the two hook counts that the added changelog text could quote (`ENV-REFERENCE.md` section 5 versus `gates.tsv`), and settle the carried-forward attribution of the entry's "Trigger Lookups Handle No Hits" paragraph between the 048 audit and 049.
 
 ## Actions Taken
 
 1. Read `ENV-REFERENCE.md` section 5 (lines 213-234) and counted the table rows: 14 variables.
 2. Read `gates.tsv` (12 data rows: 10 persistable, 2 non-persistable) and `gate-config.sh` (lines 5-40) to map `speckit.hooks.<key>` keys to their `SPECKIT_*` variables and persistence semantics.
 3. Verified commit `d1fe481584` ("docs(docs): list every git hook switch and describe the hooks as they run") touches `ENV-REFERENCE.md` (+20/-2) plus three READMEs. `rg -n -i 'switch|ENV-REFERENCE|gates\.tsv|speckit\.hooks'` over `.skilled/changelog/skilled/v4.0.0.3.md` returns zero matches, so the entry has no switch-registry text to correct; anything added must use the right counts.
-4. Traced the entry's `--scoring-only` and generator `--check` wording to `specs/cli-jev/003-cli-jev-workflow-integration/010-trigger-index-search-fixes` (REQ-006 and related rows), and re-read 049/001's own records for how they name the regeneration owner.
+4. Re-read 049/001's own records for how they name the regeneration owner of the trigger index.
 5. Read the reducer's question matcher (`reduce-state.cjs`) and `deltas/iter-001.jsonl` to find why the strategy still shows `0/4` answered despite iteration 1 listing all four.
 
 All work was read-only against the research surface; no scope violations occurred. No sub-agents were dispatched.
@@ -29,13 +29,13 @@ Changelog-safe wording: "12 switchable gates (10 saveable through `speckit.hooks
 
 Sources: `.skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md` (lines 213-234), `.skilled/scripts/git-hooks/lib/gates.tsv` (lines 7-18), `.skilled/scripts/git-hooks/lib/gate-config.sh` (lines 5-40), commit `d1fe481584`.
 
-### G2 (P1) - The trigger-lookup paragraph is `cli-jev/003/010` work; 049/001 only adds the doctor verdict and the content-staleness signal
+### G2 (P1) - The trigger-lookup paragraph predates 049; 049/001 only adds the doctor verdict and the content-staleness signal
 
-Entry lines 134-136 describe `--scoring-only` (exit 1 with no rows is a clean no-hit) and the generator's `--check` option as a CI report-only comparison. Both shipped in `specs/cli-jev/003-cli-jev-workflow-integration/010-trigger-index-search-fixes` (REQ-006; files list names `lookup-trigger-index.mjs` and the `--check` mode). Neither came from the 048 audit or from 049.
+Entry lines 134-136 describe `--scoring-only` (exit 1 with no rows is a clean no-hit) and the generator's `--check` option as a CI report-only comparison. Both shipped before this work (REQ-006 records `lookup-trigger-index.mjs` and the `--check` mode). Neither came from the 048 audit or from 049.
 
 049/001's additions are doctor-side and separate: phase 0 of `doctor-speckit-retrieval.yaml` now runs `generate-trigger-index.mjs --check --json` as its verdict, the `index_content_stale` signal judges content rather than mtime (mtime demoted to low-severity supporting evidence), `folder-token-fallback` reaches the generation bucket through the validator's own `packetFolderTokens` (43 phrases over 69 documents after regeneration), and the index plus three sidecars were regenerated. New entry text near that paragraph must credit the doctor usage to 049 and must not present the already-shipped `--scoring-only` flag as new.
 
-Sources: `.skilled/changelog/skilled/v4.0.0.3.md` (lines 134-136), `specs/cli-jev/003-cli-jev-workflow-integration/010-trigger-index-search-fixes/spec.md` (line 86, REQ-006), `specs/system-speckit/049-doctor-audit-followups/001-trigger-index-freshness/implementation-summary.md` (lines 59, 67-68), `.../001-trigger-index-freshness/acceptance-criteria.md` (AC-003).
+Sources: `.skilled/changelog/skilled/v4.0.0.3.md` (lines 134-136), `specs/system-speckit/049-doctor-audit-followups/001-trigger-index-freshness/implementation-summary.md` (lines 59, 67-68), `.../001-trigger-index-freshness/acceptance-criteria.md` (AC-003).
 
 ### G3 (P2) - Phase 001's own records name `/doctor:rebuild`, which phase 008 then deletes
 
@@ -59,7 +59,6 @@ Sources: `.skilled/skills/system-deep-loop/deep-research/scripts/reduce-state.cj
 ## Questions Remaining
 
 - The precise placement and wording of the added entry sections (at-a-glance bullets, section order, Upgrade Notes list) is still not fixed (carried forward).
-- Whether the added text should note the `cli-jev/003/010` origin of `--scoring-only` inside the existing paragraph or leave that paragraph untouched and only add the doctor-side sentence (new, wording-level).
 
 ## Next Focus
 

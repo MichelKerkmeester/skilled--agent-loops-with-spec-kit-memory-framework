@@ -11,7 +11,7 @@ _memory:
     last_updated_at: "2026-11-17T23:27:27Z"
     last_updated_by: "generate-context"
     recent_action: "Phase 003 closed: 305 pass, 1 unchanged, 0 failures"
-    next_safe_action: "Run phase 004 on the 216 cli-external-orchestration changelogs"
+    next_safe_action: "Run phase 004 on the 216 system-cli-orchestration changelogs"
     packet_purpose: "Purpose: Every sk-doc changelog reads in the v4.1.0.0 layout and records exactly the facts it recorded before."
     blockers: []
     key_files:

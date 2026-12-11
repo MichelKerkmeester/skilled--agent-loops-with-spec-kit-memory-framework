@@ -43,8 +43,8 @@ _memory:
 ## Phase 1: Setup
 
 - [x] T001 [P0] Read the refined README template (`.opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md`) and the mcp-obsidian exemplar README (`.opencode/skills/mcp-tooling/mcp-obsidian/README.md`) and record the section model and required-section rule [evidence: `skill-readme-template.md` read; 9-section model with `OVERVIEW` required; exemplar pitch + capability-layer shape recorded]
-- [x] T002 [P0] [P] Read the current cli-pi README (`.opencode/skills/cli-external-orchestration/cli-pi/README.md`) and record the baseline: version field, validator output and link state [evidence: `version: 1.2.0.0`; validator exit `0` with `0` issues; links `20/20` OK; HVR baseline `0/1/17`]
-- [x] T003 [P1] [P] Inventory the cli-pi changelog folder (`.opencode/skills/cli-external-orchestration/cli-pi/changelog/`) and record the head version for the bump decision [evidence: changelog head `v1.3.0.0`; bump target `1.4.0.0`]
+- [x] T002 [P0] [P] Read the current cli-pi README (`.opencode/skills/system-cli-orchestration/cli-pi/README.md`) and record the baseline: version field, validator output and link state [evidence: `version: 1.2.0.0`; validator exit `0` with `0` issues; links `20/20` OK; HVR baseline `0/1/17`]
+- [x] T003 [P1] [P] Inventory the cli-pi changelog folder (`.opencode/skills/system-cli-orchestration/cli-pi/changelog/`) and record the head version for the bump decision [evidence: changelog head `v1.3.0.0`; bump target `1.4.0.0`]
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -87,5 +87,5 @@ The README is purpose-first with a one-line pitch and a problem-first OVERVIEW, 
 - Parent packet spec: `../spec.md`
 - Refined template: `.opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md`
 - Exemplar: `.opencode/skills/mcp-tooling/mcp-obsidian/README.md`
-- Target README: `.opencode/skills/cli-external-orchestration/cli-pi/README.md`
+- Target README: `.opencode/skills/system-cli-orchestration/cli-pi/README.md`
 <!-- /ANCHOR:cross-refs -->

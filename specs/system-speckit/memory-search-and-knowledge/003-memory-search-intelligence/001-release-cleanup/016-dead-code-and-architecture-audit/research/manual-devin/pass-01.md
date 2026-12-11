@@ -207,11 +207,11 @@ Read-only audit. No files were modified, moved, renamed, or deleted. Findings me
 
 **Path:** `.opencode/skills/sk-prompt/prompt-models/references/models/composer-2.5.md:17,45,141`
 **Evidence:**
-- `:17` "Executor MECHANICS … live in [`cli-cursor`](../../../../cli-external-orchestration/cli-cursor/SKILL.md) — not here."
+- `:17` "Executor MECHANICS … live in [`cli-cursor`](../../../../system-cli-orchestration/cli-cursor/SKILL.md) — not here."
 - `:45` "Primary executor: `cli-cursor` → `cursor-agent -p --model composer-2.5`"
-- `:141` "Full invocation wrappers stay in [`cli-cursor`](../../../../cli-external-orchestration/cli-cursor/SKILL.md)"
-- `cli-external-orchestration/` contains `cli-opencode/`, `cli-claude-code/`, etc. but NO `cli-cursor/` directory. The relative path resolves to a non-existent file.
-**Verify:** `ls .opencode/skills/cli-external-orchestration/cli-cursor 2>&1; find .opencode/skills/cli-external-orchestration -name "cli-cursor" -o -name "cursor"; rg "cli-cursor" .opencode/skills/sk-prompt/prompt-models/references/models/composer-2.5.md`
+- `:141` "Full invocation wrappers stay in [`cli-cursor`](../../../../system-cli-orchestration/cli-cursor/SKILL.md)"
+- `system-cli-orchestration/` contains `cli-opencode/`, `cli-claude-code/`, etc. but NO `cli-cursor/` directory. The relative path resolves to a non-existent file.
+**Verify:** `ls .opencode/skills/system-cli-orchestration/cli-cursor 2>&1; find .opencode/skills/system-cli-orchestration -name "cli-cursor" -o -name "cursor"; rg "cli-cursor" .opencode/skills/sk-prompt/prompt-models/references/models/composer-2.5.md`
 **Blast radius:** Medium — broken external contract; dispatch instructions are non-functional. Either create the `cli-cursor` packet or rewrite composer-2.5.md to drop the references and inline the executor mechanics.
 
 ---

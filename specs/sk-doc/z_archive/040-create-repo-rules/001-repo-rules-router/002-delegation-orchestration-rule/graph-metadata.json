@@ -45,10 +45,7 @@
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
-      "implementation-summary.md",
-      "repo-rules/delegation-and-orchestration.md",
-      "repo-rules/evidence-and-proof.md",
-      "repo-rules/scope-discipline.md"
+      "implementation-summary.md"
     ],
     "entities": [
       {
@@ -79,24 +76,6 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "delegation-and-orchestration.md",
-        "kind": "doc",
-        "path": "repo-rules/delegation-and-orchestration.md",
-        "source": "derived"
-      },
-      {
-        "name": "evidence-and-proof.md",
-        "kind": "doc",
-        "path": "repo-rules/evidence-and-proof.md",
-        "source": "derived"
-      },
-      {
-        "name": "scope-discipline.md",
-        "kind": "doc",
-        "path": "repo-rules/scope-discipline.md",
         "source": "derived"
       },
       {
@@ -194,11 +173,29 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Acceptance Criteria",
+        "kind": "proper_noun",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Verification",
+        "kind": "proper_noun",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "no",
+        "kind": "key_phrase",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The six shipped rule files govern the AI working alone: what to build, what to touch, what counts as proof, what can break, how to diagnose, what to admit",
     "created_at": "2026-08-31T05:37:22Z",
-    "last_save_at": "2026-10-08T19:30:13.796Z",
+    "last_save_at": "2026-12-11T15:09:02.756Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -208,12 +205,12 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:50cc494dde8df47e213533b452153ab37d314a11d58902ba00dd27e9069a98c3",
+    "source_fingerprint": "sha256:6afec64ab052829042bbefa8369742213286ea06082da47a430c41ec491a0ad5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "472e42685b216f7de928b77bfe6f51b369389034c0721515145050778347c0d7",
-      "plan.md": "bafa6e76fbc661d6911b2c8f9a747b763b9a82f9fa283a0a7600eb90d18f6f89",
-      "tasks.md": "9ec77357c6d476e5ebb577454e12ba5942400760e8d08863f48578c125fc7d80",
+      "spec.md": "b33aa06af8acba63e2e4b0d5ec977fd6dbd284b1be78213929b92d4b74efac92",
+      "plan.md": "d3b67936402938c165b6e90c131d693773317eac895f92be59df49604b0aa372",
+      "tasks.md": "d0b22ac10fffe4c67c555f54121d59e653069a31eabb07200a99d176db9a5b44",
       "implementation-summary.md": "d5768d18c1b9231e7ef9f00622c91fc2ba7e0009931509be7f7f9cb24d8af7e0"
     },
     "last_active_child_id": null,

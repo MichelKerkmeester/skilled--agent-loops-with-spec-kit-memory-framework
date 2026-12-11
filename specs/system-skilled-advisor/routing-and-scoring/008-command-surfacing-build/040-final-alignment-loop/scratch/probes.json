@@ -103,7 +103,7 @@
       "actual": "system-skill-advisor",
       "actualMode": null,
       "confidence": 0.8428,
-      "runnerUp": "cli-external-orchestration"
+      "runnerUp": "system-cli-orchestration"
     },
     {
       "id": "P08",
@@ -117,7 +117,7 @@
       "actual": "sk-doc",
       "actualMode": null,
       "confidence": 0.82,
-      "runnerUp": "cli-external-orchestration"
+      "runnerUp": "system-cli-orchestration"
     },
     {
       "id": "P09",
@@ -173,7 +173,7 @@
       "actual": "system-spec-kit",
       "actualMode": null,
       "confidence": 0.95,
-      "runnerUp": "cli-external-orchestration"
+      "runnerUp": "system-cli-orchestration"
     },
     {
       "id": "P13",

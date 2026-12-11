@@ -61,7 +61,7 @@ Reducer-generated observability surface for the active review packet.
 | # | Focus | Dimensions | Ratio | P0/P1/P2 | Status |
 |---|-------|------------|-------|----------|--------|
 | 1 | Angle 1 — routing artifact parity, system-deep-loop hub | traceability, correctness | 1.00 | 0/4/2 | complete |
-| 2 | Angle 2 — routing artifact parity, sk-code and cli-external-orchestration hubs | traceability | 1.00 | 1/2/1 | complete |
+| 2 | Angle 2 — routing artifact parity, sk-code and system-cli-orchestration hubs | traceability | 1.00 | 1/2/1 | complete |
 | 3 | Angle 3 — SKILL.md against references and assets, three hubs and every mode | traceability, maintainability | 1.00 | 0/2/1 | complete |
 | 4 | Angle 4 — feature catalogs against the runtime | traceability, maintainability | 1.00 | 0/2/2 | complete |
 | 5 | Angle 5 — playbooks and READMEs against the runtime | traceability, maintainability | 1.00 | 0/2/1 | complete |

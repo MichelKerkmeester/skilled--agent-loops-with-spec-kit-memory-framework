@@ -1,0 +1,27 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/002-cli-codex-creation",
+  "description": "The existing `cli-gemini` skill referenced multiple Gemini model variants, which created avoidable decision overhead",
+  "keywords": [
+    "existing",
+    "cli-gemini",
+    "skill",
+    "referenced",
+    "multiple",
+    "gemini",
+    "model",
+    "variants",
+    "avoidable",
+    "decision",
+    "overhead"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.273Z",
+  "specId": "002",
+  "folderSlug": "cli-codex-creation",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

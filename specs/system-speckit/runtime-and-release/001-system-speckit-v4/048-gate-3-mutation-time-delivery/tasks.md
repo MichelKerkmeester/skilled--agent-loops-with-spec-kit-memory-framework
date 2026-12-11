@@ -166,7 +166,7 @@ contextType: "implementation"
 
 - [x] CHK-040 [P1] Spec, plan and tasks are synchronized with what shipped, including the emission-marker default change — **Evidence**: `spec.md` REQ-001..REQ-008 describe the shipped behavior; the default-on suppression and the `=0` override are stated in `spec.md`, `plan.md` and the lib README's environment table.
 - [x] CHK-041 [P1] Hook docs updated: delivery tables, environment table, reframed texts — **Evidence**: the lib README §2/§3/§5/§6/§7/§8, the five per-runtime READMEs, `runtime/hooks/README.md` and `.skilled/hooks/README.md`.
-- [x] CHK-042 [P2] Playbook pages updated where they print the old expected output — **Evidence**: the mutation-gate page's classify expectation is now empty output, its enforce expectation carries the notice once, and its core counts are current. One out-of-spec page (`cli-external-orchestration/.../codex-hook-parity.md` step 2) still prints the old classify expectation and is recorded as a follow-up in the implementation summary rather than edited outside this packet's file list.
+- [x] CHK-042 [P2] Playbook pages updated where they print the old expected output — **Evidence**: the mutation-gate page's classify expectation is now empty output, its enforce expectation carries the notice once, and its core counts are current. One out-of-spec page (`system-cli-orchestration/.../codex-hook-parity.md` step 2) still prints the old classify expectation and is recorded as a follow-up in the implementation summary rather than edited outside this packet's file list.
 <!-- /ANCHOR:docs -->
 
 ---

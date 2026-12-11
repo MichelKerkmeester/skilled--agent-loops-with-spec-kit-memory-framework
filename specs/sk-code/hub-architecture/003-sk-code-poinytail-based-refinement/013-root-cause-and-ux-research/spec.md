@@ -58,7 +58,7 @@ This is **Phase 13** of the sk-code Ponytail 5 refinement.
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-The epic shipped, but its build hit repeated process errors: a helper's `String.replace` read a dollar-apostrophe sequence as a replacement pattern, the spec validator parsed link-shaped task text, a wildcard `rm` deleted scratch helpers, generated artifacts drifted and needed re-mints, and two branches minted the same changelog version. It also left open product issues, such as a deferred canary, a pinned corpus size, failing manifest tests and advisor false positives. Nobody has traced these to the mechanism that produced them, or asked what they cost a person who installs this framework into another repository.
+The epic shipped, but its build hit repeated process errors: a helper's `String.replace` read a dollar-apostrophe sequence as a replacement pattern, the spec validator parsed link-shaped task text, a wildcard `rm` deleted scratch helpers, generated artifacts drifted and needed re-mints, and two branches minted the same changelog version. It also left open product issues, such as a pinned corpus size, failing manifest tests and advisor false positives. Nobody has traced these to the mechanism that produced them, or asked what they cost a person who installs this framework into another repository.
 
 ### Purpose
 Name the root cause of each issue with evidence, and rank the smallest fixes by how much they improve the experience of external users.
@@ -68,9 +68,8 @@ Name the root cause of each issue with evidence, and rank the smallest fixes by 
 One ten-iteration lineage on DeepSeek V4.1 Flash (cli-pi, llmgateway, max effort) ran the research; the orchestrator re-checked every claim the phases depend on. Full synthesis: `research/research.md`.
 
 - **Common root cause:** two copies of one fact kept in step by hand, with no reader that fails when they part. Examples: a served runtime file and its authored source, three copies of the 500 ms stdin deadline, test pins on growing sets, and a changelog version chosen from the local branch only.
-- **Highest external-user impact:** the default compiled-route rebuild fails on main. `compiled-route-sync.cjs --check` exits 1 because the authored cli-classifier harness still names the removed `cli-deem` mode; the epic verified with `--verify`, which reads only the served copy. The same line causes 15 of the 16 manifest test failures.
-- **Other confirmed issues:** a pinned corpus size of 80 against 86, a stale canary case left in the wrong hub, an unactionable Pi denial, silent git hooks in untrusted clones, a three-way Node floor disagreement, silent loss of late hook payloads, and local-only version minting.
-- **Next phases:** nine single-file fixes ranked by external-user impact, led by deleting the stale harness line.
+- **Other confirmed issues:** a pinned corpus size of 80 against 86, an unactionable Pi denial, silent git hooks in untrusted clones, a three-way Node floor disagreement, silent loss of late hook payloads, and local-only version minting.
+- **Next phases:** seven single-file fixes ranked by external-user impact, led by de-pinning the hub count in the manifest test.
 <!-- END GENERATED: deep-research/spec-findings -->
 <!-- /ANCHOR:problem -->
 
@@ -154,14 +153,13 @@ One ten-iteration lineage on DeepSeek V4.1 Flash (cli-pi, llmgateway, max effort
 
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
-| 1 | 001-compiled-route-manifest-suite/ | Delete the stale cli-deem entry from the authored classifier harness; make the manifest test's hub count follow HUBS | Complete |
+| 1 | 001-compiled-route-manifest-suite/ | Delete the stale cli-deem entry from the authored harness; make the manifest test's hub count follow HUBS | Complete |
 | 2 | 002-admission-corpus-pin/ | Re-pin the admission test's live corpus size to the live count | Complete |
-| 3 | 003-stale-jev-canary/ | Remove the stale jev-transport-single canary case from the live fixture and its archive copy | Complete |
 | 4 | 004-pi-ambiguous-denial/ | Name what the Pi guard accepts in its ambiguous-command denial | Complete |
 | 5 | 005-readme-node-floor/ | State the Node floor the documented install actually needs in the README | Complete |
 | 6 | 006-hook-late-write-test/ | Pin a short-deadline hook's late-written payload with one test | Complete |
 | 7 | 007-remediation-deep-review/ | Review the six fixes and record the confirmed findings | Complete |
-| 8 | 008-authored-classifier-fixture/ | Make the authored cli-classifier canary fixture match the served copy | Complete |
+| 8 | 008-authored-classifier-fixture/ | Make the authored canary fixture match the served copy | Complete |
 | 9 | 009-pi-guard-classification/ | Pi guard: shell -c wrappers, benign -p commands, denial text and the wrapper docs | Complete |
 
 ### Phase Transition Rules
@@ -176,8 +174,6 @@ One ten-iteration lineage on DeepSeek V4.1 Flash (cli-pi, llmgateway, max effort
 | From | To | Criteria | Verification |
 |------|-----|----------|--------------|
 | 001-compiled-route-manifest-suite | 002-admission-corpus-pin | Previous phase committed | Its goal criteria rerun by the orchestrator |
-| 002-admission-corpus-pin | 003-stale-jev-canary | Previous phase committed | Its goal criteria rerun by the orchestrator |
-| 003-stale-jev-canary | 004-pi-ambiguous-denial | Previous phase committed | Its goal criteria rerun by the orchestrator |
 | 004-pi-ambiguous-denial | 005-readme-node-floor | Previous phase committed | Its goal criteria rerun by the orchestrator |
 | 005-readme-node-floor | 006-hook-late-write-test | Previous phase committed | Its goal criteria rerun by the orchestrator |
 | 006-hook-late-write-test | 007-remediation-deep-review | Previous phase committed | Its goal criteria rerun by the orchestrator |

@@ -1,0 +1,22 @@
+{
+  "level": "1",
+  "specFolder": "sk-doc/document-standards/003-changelog-system/010-changelog-layout-retrofit/004-system-cli-orchestration-changelogs",
+  "description": "Phase 4: system-cli-orchestration-changelogs",
+  "keywords": [
+    "phase",
+    "system-cli-orchestration-changelogs"
+  ],
+  "lastUpdated": "2026-11-18T00:23:33.175Z",
+  "specId": "004",
+  "folderSlug": "system-cli-orchestration-changelogs",
+  "parentChain": [
+    "sk-doc",
+    "document-standards",
+    "003-changelog-system",
+    "010-changelog-layout-retrofit"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "18-11-26_01-23__rewrote-all-216-system-cli-orchestration.md"
+  ]
+}

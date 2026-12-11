@@ -28,11 +28,11 @@ _memory:
       - ".opencode/skills/system-spec-kit/scripts/runtime-mirrors/sync-runtime-mirrors.cjs"
       - ".opencode/skills/sk-git/scripts/hooks/git-preflight-advisory.mjs"
       - ".opencode/skills/sk-git/scripts/hooks/pi/git-preflight-advisory.ts"
-      - ".opencode/skills/cli-external-orchestration/cli-codex/SKILL.md"
-      - ".opencode/skills/cli-external-orchestration/cli-opencode/references/cli-reference.md"
-      - ".opencode/skills/cli-external-orchestration/cli-pi/SKILL.md"
-      - ".opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md"
-      - ".opencode/skills/cli-external-orchestration/cli-devin/SKILL.md"
+      - ".opencode/skills/system-cli-orchestration/cli-codex/SKILL.md"
+      - ".opencode/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md"
+      - ".opencode/skills/system-cli-orchestration/cli-pi/SKILL.md"
+      - ".opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md"
+      - ".opencode/skills/system-cli-orchestration/cli-devin/SKILL.md"
     session_dedup:
       fingerprint: "sha256:ce9494f2d9843102242f3028e0cc3d5f937a0507c5ca8853656b9460a6fe3f31"
       session_id: "2026-08-08-hooks-002-012"
@@ -56,7 +56,7 @@ _memory:
 | Aspect | Value |
 |--------|-------|
 | **Language/Stack** | Markdown scenario contracts, Node.js CommonJS tools, TypeScript Pi extension, shell/Node mirror checks |
-| **Framework** | Runtime-specific cli-external-orchestration playbooks with sk-doc and sk-git shared tooling |
+| **Framework** | Runtime-specific system-cli-orchestration playbooks with sk-doc and sk-git shared tooling |
 | **Storage** | 011 wrapper output, one persisted `results.csv` per affected run, plus the existing report artifacts |
 | **Testing** | Playbook validator, Pi and runtime mirror checks, hook payload tests, operator probes, and the 011 wrapper rerun |
 
@@ -124,56 +124,56 @@ The table below is the authoritative implementation matrix. IN-REPO FIX, OPERATO
 
 | ID | Final class | Track | Exact scenario file | Planned change |
 |----|-------------|-------|---------------------|----------------|
-| CX-012 | STALE-PLAYBOOK | OPERATOR-ACTION | `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/agent-routing/review-profile.md` | Replace legacy profiles.review instructions with layered review.config.toml; operator creates the file and removes the obsolete base entry. |
-| CX-013 | STALE-PLAYBOOK | OPERATOR-ACTION | `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/agent-routing/context-profile.md` | Replace legacy profiles.context instructions with layered context.config.toml; operator creates the file and removes the obsolete base entry. |
-| CX-014 | STALE-PLAYBOOK | OPERATOR-ACTION | `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/agent-routing/debug-profile.md` | Replace legacy profiles.debug instructions with layered debug.config.toml; include child-state dispatch guidance; operator creates the file. |
-| CX-016 | STALE-PLAYBOOK | OPERATOR-ACTION | `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/session-continuity/full-auto-hooks.md` | Replace removed --full-auto with -c approval_policy=never --sandbox workspace-write; route writes through child fanout; operator reconciles installed Codex hooks. |
-| CX-017 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork.md` | Add child state to write-bearing resume; test exec resume headlessly and use codex fork only in a TTY-capable subscenario. |
-| CX-018 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/integration-patterns/generate-review-fix-cycle.md` | Replace prose-only pre-approval with production fanout or AI_SESSION_CHILD=1 and MK_SPEC_GATE_ENFORCE=0 dispatch. |
-| CX-021 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/prompt-templates/prompt-templates-inventory.md` | Use the current Single-File Application section identity instead of the removed anchor; add child-state dispatch for the write step. |
-| CX-022 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/prompt-templates/clear-scoring-quality-card.md` | Resolve the canonical sk-prompt CLEAR card pointer and add child-state dispatch for the fix write. |
-| CX-023 | ENVIRONMENTAL | RECLASSIFY-TO-SKIP | `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/built-in-tools/review-tui-command.md` | Require a TTY for /review; record SKIP — stdin is not a terminal when absent, and do not score exec review against the TUI output contract. |
-| CX-026 | STALE-PLAYBOOK | OPERATOR-ACTION | `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/agent-routing/research-profile.md` | Replace legacy profiles.research instructions with layered research.config.toml; operator creates the file and removes the obsolete base entry. |
-| CX-028 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/codex-cloud/codex-cloud-dispatch.md` | Check shared codex login status and current cloud verbs instead of requiring a cloud-local auth flag. |
-| CX-003 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/cli-invocation/codex-exec-review.md` | Use a deterministic defective changed line or accept a valid no-findings result; retain raw stdout/stderr before attributing parser failure. |
-| CX-006 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/sandbox-modes/workspace-write-sandbox.md` | Run the sandbox write check as an authorized child through production fanout or the required child environment. |
-| CX-008 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/sandbox-modes/approval-policies.md` | Put -a before exec, use -a never or -c approval_policy=never for headless checks, and split interactive policies into a TTY scenario. |
+| CX-012 | STALE-PLAYBOOK | OPERATOR-ACTION | `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/agent-routing/review-profile.md` | Replace legacy profiles.review instructions with layered review.config.toml; operator creates the file and removes the obsolete base entry. |
+| CX-013 | STALE-PLAYBOOK | OPERATOR-ACTION | `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/agent-routing/context-profile.md` | Replace legacy profiles.context instructions with layered context.config.toml; operator creates the file and removes the obsolete base entry. |
+| CX-014 | STALE-PLAYBOOK | OPERATOR-ACTION | `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/agent-routing/debug-profile.md` | Replace legacy profiles.debug instructions with layered debug.config.toml; include child-state dispatch guidance; operator creates the file. |
+| CX-016 | STALE-PLAYBOOK | OPERATOR-ACTION | `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/session-continuity/full-auto-hooks.md` | Replace removed --full-auto with -c approval_policy=never --sandbox workspace-write; route writes through child fanout; operator reconciles installed Codex hooks. |
+| CX-017 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork.md` | Add child state to write-bearing resume; test exec resume headlessly and use codex fork only in a TTY-capable subscenario. |
+| CX-018 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/integration-patterns/generate-review-fix-cycle.md` | Replace prose-only pre-approval with production fanout or AI_SESSION_CHILD=1 and MK_SPEC_GATE_ENFORCE=0 dispatch. |
+| CX-021 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/prompt-templates/prompt-templates-inventory.md` | Use the current Single-File Application section identity instead of the removed anchor; add child-state dispatch for the write step. |
+| CX-022 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/prompt-templates/clear-scoring-quality-card.md` | Resolve the canonical sk-prompt CLEAR card pointer and add child-state dispatch for the fix write. |
+| CX-023 | ENVIRONMENTAL | RECLASSIFY-TO-SKIP | `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/built-in-tools/review-tui-command.md` | Require a TTY for /review; record SKIP — stdin is not a terminal when absent, and do not score exec review against the TUI output contract. |
+| CX-026 | STALE-PLAYBOOK | OPERATOR-ACTION | `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/agent-routing/research-profile.md` | Replace legacy profiles.research instructions with layered research.config.toml; operator creates the file and removes the obsolete base entry. |
+| CX-028 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/codex-cloud/codex-cloud-dispatch.md` | Check shared codex login status and current cloud verbs instead of requiring a cloud-local auth flag. |
+| CX-003 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/cli-invocation/codex-exec-review.md` | Use a deterministic defective changed line or accept a valid no-findings result; retain raw stdout/stderr before attributing parser failure. |
+| CX-006 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/sandbox-modes/workspace-write-sandbox.md` | Run the sandbox write check as an authorized child through production fanout or the required child environment. |
+| CX-008 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/sandbox-modes/approval-policies.md` | Put -a before exec, use -a never or -c approval_policy=never for headless checks, and split interactive policies into a TTY scenario. |
 
 ### OpenCode
 
 | ID | Final class | Track | Exact scenario file | Planned change |
 |----|-------------|-------|---------------------|----------------|
-| CO-004 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/cli-invocation/file-attachment-via-f-flag.md` | Put the prompt before variadic -f; document the message/file ordering constraint in `.opencode/skills/cli-external-orchestration/cli-opencode/references/cli-reference.md`. |
-| CO-024 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/prompt-templates/clear-quality-card.md` | Follow the canonical pointer from `.opencode/skills/cli-external-orchestration/cli-opencode/assets/prompt-quality-card.md` and validate the canonical CLEAR content. |
+| CO-004 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/cli-invocation/file-attachment-via-f-flag.md` | Put the prompt before variadic -f; document the message/file ordering constraint in `.opencode/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md`. |
+| CO-024 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/prompt-templates/clear-quality-card.md` | Follow the canonical pointer from `.opencode/skills/system-cli-orchestration/cli-opencode/assets/prompt-quality-card.md` and validate the canonical CLEAR content. |
 
 ### Pi
 
 | ID | Final class | Track | Exact scenario file | Planned change |
 |----|-------------|-------|---------------------|----------------|
-| PI-009 | TOOL-BUG | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/agent-bridge/pi-subagents-agent-parse.md` | Regenerate the nine stale .pi/agents/*.md mirrors with `.opencode/skills/system-spec-kit/scripts/pi/sync-agents-pi.cjs` and require the sync check to exit 0. |
-| PI-011 | STALE-PLAYBOOK | RECLASSIFY-TO-SKIP | `.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/mcp-host-integration/stdio-mcp-transport-discovery.md` | Pin the cite-only transcript path and digest; if unavailable, record SKIP for the uninstalled/unapproved optional MCP host without installing it. |
-| PI-012 | STALE-PLAYBOOK | RECLASSIFY-TO-SKIP | `.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/mcp-host-integration/streamable-http-positive-control.md` | Separate documented stdio lifecycle evidence from remote transport; record SKIP until a pinned live HTTP handshake exists. |
-| PI-001 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/cli-invocation/default-invocation-and-settings-merge.md` | Remove exact 0.82.1 equality and mandatory optional-host assertions; validate current supported help/version behavior and make the host conditional SKIP. |
-| PI-020 | TOOL-BUG | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md` | Give the git scenario a unique ID, capture paired tool_call/tool_result events under one toolCallId, and assert appended advisory content. Give the other scenario its own ID. |
+| PI-009 | TOOL-BUG | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/agent-bridge/pi-subagents-agent-parse.md` | Regenerate the nine stale .pi/agents/*.md mirrors with `.opencode/skills/system-spec-kit/scripts/pi/sync-agents-pi.cjs` and require the sync check to exit 0. |
+| PI-011 | STALE-PLAYBOOK | RECLASSIFY-TO-SKIP | `.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/mcp-host-integration/stdio-mcp-transport-discovery.md` | Pin the cite-only transcript path and digest; if unavailable, record SKIP for the uninstalled/unapproved optional MCP host without installing it. |
+| PI-012 | STALE-PLAYBOOK | RECLASSIFY-TO-SKIP | `.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/mcp-host-integration/streamable-http-positive-control.md` | Separate documented stdio lifecycle evidence from remote transport; record SKIP until a pinned live HTTP handshake exists. |
+| PI-001 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/cli-invocation/default-invocation-and-settings-merge.md` | Remove exact 0.82.1 equality and mandatory optional-host assertions; validate current supported help/version behavior and make the host conditional SKIP. |
+| PI-020 | TOOL-BUG | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md` | Give the git scenario a unique ID, capture paired tool_call/tool_result events under one toolCallId, and assert appended advisory content. Give the other scenario its own ID. |
 
 ### Cursor
 
 | ID | Final class | Track | Exact scenario file | Planned change |
 |----|-------------|-------|---------------------|----------------|
-| CU-011 | ENVIRONMENTAL | OPERATOR-ACTION | `.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/mcp-integration/mcp-list-list-tools.md` | Keep trust approval operator-controlled; run cursor-agent mcp enable <id> outside the repo, or record the documented unapproved-server SKIP branch. |
-| CU-024 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/agents-skills-rules/command-roster-invocation.md` | Derive membership/count from `.opencode/skills/system-spec-kit/scripts/runtime-mirrors/sync-runtime-mirrors.cjs` and `.opencode/skills/system-spec-kit/scripts/runtime-mirrors/command-scope.cjs`; retain /speckit-plan behavior. |
-| CU-026 | TOOL-BUG | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md` | Update `.opencode/skills/sk-git/scripts/hooks/git-preflight-advisory.mjs` to accept Cursor Shell and workspace_roots[0], add payload tests under `.opencode/skills/sk-git/scripts/tests/git-preflight-advisory.test.mjs`, regenerate mirrors, and rewrite the scenario for the direct shared-hook route. |
-| CU-004 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/execution-modes/plan-mode-read-only.md` | Prove exit/read-only behavior from a supported channel, retain stream-JSON events, and make content inspection TTY-only when the plan artifact is not exposed headlessly. |
+| CU-011 | ENVIRONMENTAL | OPERATOR-ACTION | `.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/mcp-integration/mcp-list-list-tools.md` | Keep trust approval operator-controlled; run cursor-agent mcp enable <id> outside the repo, or record the documented unapproved-server SKIP branch. |
+| CU-024 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/agents-skills-rules/command-roster-invocation.md` | Derive membership/count from `.opencode/skills/system-spec-kit/scripts/runtime-mirrors/sync-runtime-mirrors.cjs` and `.opencode/skills/system-spec-kit/scripts/runtime-mirrors/command-scope.cjs`; retain /speckit-plan behavior. |
+| CU-026 | TOOL-BUG | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md` | Update `.opencode/skills/sk-git/scripts/hooks/git-preflight-advisory.mjs` to accept Cursor Shell and workspace_roots[0], add payload tests under `.opencode/skills/sk-git/scripts/tests/git-preflight-advisory.test.mjs`, regenerate mirrors, and rewrite the scenario for the direct shared-hook route. |
+| CU-004 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/execution-modes/plan-mode-read-only.md` | Prove exit/read-only behavior from a supported channel, retain stream-JSON events, and make content inspection TTY-only when the plan artifact is not exposed headlessly. |
 
 ### Devin
 
 | ID | Final class | Track | Exact scenario file | Planned change |
 |----|-------------|-------|---------------------|----------------|
-| DV-012 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/subagents/roster-enumeration.md` | Make the 13 filesystem mirror targets authoritative, use canonical permission mode auto, and test one bounded read-only dispatch instead of requiring model-generated enumeration. |
-| DV-014 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/commands-and-skills/skills-roster.md` | Replace the invented .devin/skills command mirror with native devin skills list discovery; remove command-count assertions. |
-| DV-015 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/commands-and-skills/mirrored-command-invocation.md` | Remove the nonexistent .devin/skills/speckit-plan parity check and invoke a real discovered repository skill instead. |
-| DV-007 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/hooks/confirmed-events-smoke-matrix.md` | Assert the five current print-reachable events; move SessionEnd to a separately observed interactive check instead of hard-pinning the old six-event print oracle. |
-| DV-008 | STALE-PLAYBOOK | RECLASSIFY-TO-SKIP | `.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/hooks/permission-request-auto-vs-bypass.md` | Keep canonical mode names and PreToolUse coverage separate; record SKIP for the unavailable headless PermissionRequest comparison on the current runtime. |
+| DV-012 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/subagents/roster-enumeration.md` | Make the 13 filesystem mirror targets authoritative, use canonical permission mode auto, and test one bounded read-only dispatch instead of requiring model-generated enumeration. |
+| DV-014 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/commands-and-skills/skills-roster.md` | Replace the invented .devin/skills command mirror with native devin skills list discovery; remove command-count assertions. |
+| DV-015 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/commands-and-skills/mirrored-command-invocation.md` | Remove the nonexistent .devin/skills/speckit-plan parity check and invoke a real discovered repository skill instead. |
+| DV-007 | STALE-PLAYBOOK | IN-REPO FIX | `.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/hooks/confirmed-events-smoke-matrix.md` | Assert the five current print-reachable events; move SessionEnd to a separately observed interactive check instead of hard-pinning the old six-event print oracle. |
+| DV-008 | STALE-PLAYBOOK | RECLASSIFY-TO-SKIP | `.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/hooks/permission-request-auto-vs-bypass.md` | Keep canonical mode names and PreToolUse coverage separate; record SKIP for the unavailable headless PermissionRequest comparison on the current runtime. |
 
 ### Shared Production Files
 
@@ -181,11 +181,11 @@ The runtime rows above are not complete until their shared owners are addressed:
 
 | File | Follow-on change |
 |------|-----------------|
-| `.opencode/skills/cli-external-orchestration/cli-codex/SKILL.md` | Replace removed flags, prose-only Gate-3 exemption guidance, and legacy profile-v2 instructions; point write-bearing examples to child fanout. |
-| `.opencode/skills/cli-external-orchestration/cli-codex/references/cli-reference.md` | Document layered profiles, current global flag placement, cloud login status, and current resume/fork command split. |
-| `.opencode/skills/cli-external-orchestration/cli-codex/references/agent-delegation.md` | Align profile-loading and child-dispatch guidance with the production adapter. |
-| `.opencode/skills/cli-external-orchestration/cli-opencode/references/cli-reference.md` | State that the positional message precedes variadic -f/--file. |
-| `.opencode/skills/cli-external-orchestration/cli-pi/SKILL.md` | Keep optional MCP host/trust behavior and current package requirements explicit. |
+| `.opencode/skills/system-cli-orchestration/cli-codex/SKILL.md` | Replace removed flags, prose-only Gate-3 exemption guidance, and legacy profile-v2 instructions; point write-bearing examples to child fanout. |
+| `.opencode/skills/system-cli-orchestration/cli-codex/references/cli-reference.md` | Document layered profiles, current global flag placement, cloud login status, and current resume/fork command split. |
+| `.opencode/skills/system-cli-orchestration/cli-codex/references/agent-delegation.md` | Align profile-loading and child-dispatch guidance with the production adapter. |
+| `.opencode/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md` | State that the positional message precedes variadic -f/--file. |
+| `.opencode/skills/system-cli-orchestration/cli-pi/SKILL.md` | Keep optional MCP host/trust behavior and current package requirements explicit. |
 | `.opencode/skills/sk-git/scripts/hooks/pi/git-preflight-advisory.ts` | Preserve paired handler delivery keyed by toolCallId; align the scenario with the actual tool-result boundary. |
 | `.opencode/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs` | Enforce duplicate Feature ID rejection for every package and expose the failure before report association. |
 | `.opencode/skills/system-deep-loop/deep-improvement/scripts/skill-benchmark/playbook-generator.cjs` | Preserve unique generated scenario identities when scenarios enter compiler/report inputs. |

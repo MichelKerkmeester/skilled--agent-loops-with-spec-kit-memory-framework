@@ -1,4 +1,4 @@
-.skilled/skills/cli-external-orchestration
+.skilled/skills/system-cli-orchestration
 .skilled/skills/mcp-code-mode
 .skilled/skills/mcp-tooling/mcp-obsidian
 .skilled/skills/sk-design/sk-design-chart

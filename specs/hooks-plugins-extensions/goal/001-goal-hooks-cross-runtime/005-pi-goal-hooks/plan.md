@@ -42,7 +42,7 @@ _memory:
 | Aspect | Value |
 |--------|-------|
 | **Workflow** | Standard spec-kit plan -> implement, phase child of `003-goal-hooks-cross-runtime` |
-| **Authority** | `cli-external-orchestration` |
+| **Authority** | `system-cli-orchestration` |
 | **Depends On** | Phase 001 (`.opencode/hooks/goal/lib/goal-core.cjs`), Phase 002 (capability matrix) |
 | **Verification** | Co-located `node --test` suite; live `pi --offline -p` (or `pi -p`) smoke proof |
 

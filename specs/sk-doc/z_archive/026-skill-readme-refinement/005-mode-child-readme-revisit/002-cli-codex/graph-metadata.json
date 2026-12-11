@@ -45,9 +45,8 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".opencode/skills/cli-external-orchestration/cli-codex/README.md",
-      ".opencode/skills/cli-external-orchestration/cli-codex/changelog/v1.9.0.0.md",
-      ".opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md",
+      ".opencode/skills/system-cli-orchestration/cli-codex/README.md",
+      ".opencode/skills/system-cli-orchestration/cli-codex/changelog/v1.9.0.0.md",
       ".opencode/skills/mcp-tooling/mcp-obsidian/README.md"
     ],
     "entities": [
@@ -78,19 +77,13 @@
       {
         "name": "README.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-codex/README.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-codex/README.md",
         "source": "derived"
       },
       {
         "name": "v1.9.0.0.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-codex/changelog/v1.9.0.0.md",
-        "source": "derived"
-      },
-      {
-        "name": "skill-readme-template.md",
-        "kind": "doc",
-        "path": ".opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-codex/changelog/v1.9.0.0.md",
         "source": "derived"
       },
       {
@@ -194,11 +187,17 @@
         "kind": "key_phrase",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
       }
     ],
-    "causal_summary": "The cli-codex README at `.opencode/skills/cli-external-orchestration/cli-codex/README.md` still carries the older tabular reference-card style and predates the mcp-obsidian pilot standard",
+    "causal_summary": "The cli-codex README at `.opencode/skills/system-cli-orchestration/cli-codex/README.md` still carries the older tabular reference-card style and predates the mcp-obsidian pilot standard",
     "created_at": "2026-08-04T08:34:39.453Z",
-    "last_save_at": "2026-10-07T18:14:17.167Z",
+    "last_save_at": "2026-12-11T15:09:02.339Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +206,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:1fdc7b34ca82b0480e2ca2a6b2976ebbd7e379b7aab4050051245c02b0bb0084",
+    "source_fingerprint": "sha256:81a78dbb40797028d65c3eab09e7fbd53972519d5833c8d3ac776d9717086229",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "091215f9d95db1343ce03f7ed45c93598c57ed445bd4da1f1437f68bbc5477a7",
-      "plan.md": "c00c17fed37c116d09c14d21fec6c252b6df70ae5f3e03c88aa575f1cc1cd406",
-      "tasks.md": "4e6c78cf85945483ecf24082e756f6990be3338aacd2b2a4989439d3b4dfb0b4",
-      "implementation-summary.md": "5892e8a34b85e2122201391033278bf05e2e32714d5dc5eece083246da5fb505"
+      "spec.md": "6e2eb8a2451ba2b78f77fa93f0374a80986fa069d7b71378021371ff57407730",
+      "plan.md": "72dfc753f23c241df9cd0a01b31c3d1c33395a4dc49310dd9aba9944cabbe1ba",
+      "tasks.md": "3c03119de36d53d0eeb95937573df271ef74d30f2b66f23cc76629a74236e3aa",
+      "implementation-summary.md": "9fe7cb7b93d5c3002ad72445691e9e352a6fe66c0a29043862c3e2ce1c4bb2c3"
     },
     "last_active_child_id": null,
     "last_active_at": null

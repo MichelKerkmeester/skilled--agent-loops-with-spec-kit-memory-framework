@@ -1,0 +1,23 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/z_archive/026-cli-external-parent/003-scaffold-hub",
+  "description": "No parent-hub skeleton exists yet for the approved `cli-external` merge",
+  "keywords": [
+    "parent-hub",
+    "skeleton",
+    "exists",
+    "approved",
+    "cli-external",
+    "merge"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.415Z",
+  "specId": "003",
+  "folderSlug": "scaffold-hub",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "026-cli-external-parent"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

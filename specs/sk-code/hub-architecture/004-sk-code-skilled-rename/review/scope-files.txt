@@ -218,7 +218,6 @@
 .skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json
 .skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/generation-diagnostics.json
 .skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/phrase-variants.json
-.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_cli-jev_003-cli-jev-workflow-integration_055-alignment-and-hook-parity_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_sk-doc_z_archive_025-skill-doc-currency_004-hub-surface-drift-sweep_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_036-deep-loop-innovation_005-blocker-closeout_001-completion-evidence-reconcile_spec.md
 .skilled/skills/system-spec-kit/runtime/data/trigger-index.json

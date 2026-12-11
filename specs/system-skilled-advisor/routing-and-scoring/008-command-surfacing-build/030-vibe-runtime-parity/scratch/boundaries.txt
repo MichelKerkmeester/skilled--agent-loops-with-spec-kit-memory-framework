@@ -2,7 +2,7 @@
 $ $G diff --quiet 70975514563 -- AGENTS.md
 exit=0
 
-$ $G diff --quiet 70975514563 -- specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation .vibe .skilled/hooks
+$ $G diff --quiet 70975514563 -- specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation .vibe .skilled/hooks
 exit=0
 
 $ test "$($G rev-parse 70975514563:.skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl)" = "$($G hash-object .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl)"

@@ -23,10 +23,10 @@ All four dimensions were revisited only for final adjudication: correctness, sec
 - .opencode/bin/git-live-follow.sh:38-121,183-255
 - specs/system-speckit/033-system-speckit-v4/014-daemon-and-test-harness-hardening/003-test-hang-containment/{goal.md,plan.md,tasks.md,implementation-summary.md,spec.md}
 - specs/system-speckit/033-system-speckit-v4/014-daemon-and-test-harness-hardening/004-live-follow-log-hygiene/{goal.md,plan.md,tasks.md,implementation-summary.md,spec.md}
-- .opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md:36-99,136-141
-- .opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md:106-134,599-605
-- .opencode/skills/cli-external-orchestration/SKILL.md:158-180
-- specs/cli-external-orchestration/058-flag-enum-authority/{spec.md,plan.md,tasks.md,implementation-summary.md}
+- .opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md:36-99,136-141
+- .opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md:106-134,599-605
+- .opencode/skills/system-cli-orchestration/SKILL.md:158-180
+- specs/system-cli-orchestration/058-flag-enum-authority/{spec.md,plan.md,tasks.md,implementation-summary.md}
 
 ## Findings by Severity
 
@@ -61,9 +61,9 @@ None.
 #### P1-003 [P1] cli-devin still exposes contradictory permission-mode authority
 
 - Status: Confirmed carry-forward; worth fixing: yes.
-- File: .opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md:42-50,91-99.
+- File: .opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md:42-50,91-99.
 - Claim: the root playbook says its audit was against 3000.6.7 and that `smart` is accepted, but its global precondition still says `smart` must not be treated as valid; the stale DV-004 row remains reachable. The reference's environment table also omits `autonomous` and keeps an incomplete old enum.
-- EvidenceRefs: `manual-testing-playbook.md:42-50,91-99,136-141`; `cli-reference.md:110-134,599-605`; `.opencode/skills/cli-external-orchestration/SKILL.md:169`.
+- EvidenceRefs: `manual-testing-playbook.md:42-50,91-99,136-141`; `cli-reference.md:110-134,599-605`; `.opencode/skills/system-cli-orchestration/SKILL.md:169`.
 - Counterevidence sought: a version-scoped qualifier that makes the old values historical only, or a narrower parser contract that excludes the audited runtime.
 - Alternative explanation: the old baseline may be intentionally preserved, but it is not clearly scoped and conflicts with the installed-binary authority rule.
 - Final severity: P1. Confidence: high. Downgrade trigger: version-scope every historical result and align the root precondition/table with the canonical probe.

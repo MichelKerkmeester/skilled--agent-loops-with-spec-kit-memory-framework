@@ -47,9 +47,6 @@
       ".skilled/skills/sk-doc/sk-create-skill/scripts/tests/generate-leaf-manifest-ignores.test.cjs",
       ".skilled/skills/sk-doc/sk-create-skill/scripts/tests/README.md",
       "tests/README.md",
-      ".skilled/repo-rules/prevent-overengineering.md",
-      ".skilled/repo-rules/scope-discipline.md",
-      ".skilled/repo-rules/evidence-and-proof.md",
       ".skilled/skills/sk-doc/sk-create-skill/scripts/ci-leaf-manifest-freshness.cjs",
       "scratch/repro-before.txt",
       "scratch/repro-after.txt",
@@ -104,24 +101,6 @@
         "name": "README.md",
         "kind": "doc",
         "path": ".skilled/skills/sk-doc/sk-create-skill/scripts/tests/README.md",
-        "source": "derived"
-      },
-      {
-        "name": "prevent-overengineering.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/prevent-overengineering.md",
-        "source": "derived"
-      },
-      {
-        "name": "scope-discipline.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/scope-discipline.md",
-        "source": "derived"
-      },
-      {
-        "name": "evidence-and-proof.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/evidence-and-proof.md",
         "source": "derived"
       },
       {
@@ -201,11 +180,29 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "First Write",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Filter",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "`walkLeafFiles` in `.skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs` (lines 96 to 130) lists every regular file under a packet's `references/` and `assets/` roots, including files git ignores",
     "created_at": "2026-10-10T05:26:26Z",
-    "last_save_at": "2026-11-10T05:20:13.703Z",
+    "last_save_at": "2026-12-11T15:11:17.847Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

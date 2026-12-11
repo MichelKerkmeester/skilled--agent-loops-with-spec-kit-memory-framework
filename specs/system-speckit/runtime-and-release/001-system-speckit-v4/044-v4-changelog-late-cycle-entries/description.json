@@ -1,7 +1,7 @@
 {
   "level": "1",
   "specFolder": "system-speckit/runtime-and-release/001-system-speckit-v4/044-v4-changelog-late-cycle-entries",
-  "description": "`../CHANGELOG-v4.0.0.0.md` was last edited 2026-09-16, and the two late-cycle skill moves that landed 2026-09-20 are absent from it: `cli-jev`",
+  "description": "",
   "keywords": [
     "changelog-v4",
     "last",
@@ -11,8 +11,7 @@
     "skill",
     "moves",
     "landed",
-    "absent",
-    "cli-jev"
+    "absent"
   ],
   "lastUpdated": "2026-11-13T10:05:21.495Z",
   "specId": "044",

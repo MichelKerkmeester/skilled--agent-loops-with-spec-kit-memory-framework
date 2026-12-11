@@ -85,6 +85,6 @@ No new P0/P1; F007 is the lead-sanctioned wording gap, evidenced at both exact l
 
 ## Next Focus
 
-Dimension: maintainability. Focus area: `cli-external-orchestration` and `cli-classifier` (Jev) mode registries and dispatch contracts, then `system-skill-advisor` surfaces; record which overlay protocols (`skill_agent`, `agent_cross_runtime`) each touch. Required evidence: registry/mode-table entries checked against the implementations they name. Rotations status: maintainability pass 1 of 2.
+Dimension: maintainability. Focus area: `system-cli-orchestration` mode registries and dispatch contracts, then `system-skill-advisor` surfaces; record which overlay protocols (`skill_agent`, `agent_cross_runtime`) each touch. Required evidence: registry/mode-table entries checked against the implementations they name. Rotations status: maintainability pass 1 of 2.
 
 Review verdict: CONDITIONAL

@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/014-cli-copilot-deprecation-due-to-price-hike",
+  "spec_folder": "system-cli-orchestration/z_archive/014-cli-copilot-deprecation-due-to-price-hike",
+  "parent_id": null,
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli-copilot deprecation",
+      "cli-copilot removal",
+      "delete cli-copilot",
+      "cli-copilot price hike",
+      "remove copilot cli",
+      "skill advisor copilot purge",
+      "cli-copilot deprecation plan",
+      "cli-codex deletion batches",
+      "skill advisor purge plan",
+      "cli-copilot resource map",
+      "cli-copilot tasks",
+      "deprecation task list"
+    ],
+    "key_topics": [
+      "cli-copilot",
+      "deprecation",
+      "removal",
+      "delete",
+      "price",
+      "hike",
+      "remove",
+      "copilot",
+      "cli",
+      "skill",
+      "advisor",
+      "purge"
+    ],
+    "importance_tier": "critical",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "resource-map.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "resource-map.md",
+        "kind": "doc",
+        "path": "resource-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Total Deprecation",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Authored Level",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Track",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Seven",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria All",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "other",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-copilot",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "evidence",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Was Built",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "How It Was Delivered",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Opus",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "GitHub announced a price increase that pushes `cli-copilot` (the external Copilot CLI executor) above the cost ceiling that justified keeping it as a peer to `cli-codex`, `cli-gemini`, `cli-claude-code`, and `cli-opencode`",
+    "created_at": "2026-05-06T10:28:50.690Z",
+    "last_save_at": "2026-12-11T15:09:09.737Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "resource-map.md"
+    ],
+    "source_fingerprint": "sha256:5be109a55587d9070ceb0d9d723fb1680cf0319379f12f6fcdeba2087152cad0",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "82122b9fc3e0afb03da517fceff2f3f1ec31947fc9852bf88d1e37bb48d06286",
+      "plan.md": "3992fcde577c88658ec99f81b97baeaf8c634819c2503612192315f1a3abd12a",
+      "tasks.md": "e8ca6451d8dbe5be7f61abf94216a78943bc9b8320b62652fff2147df76ff21d",
+      "implementation-summary.md": "df6c163ef35f30a526b14ef5a7c132aa933ae34b84c08e6288b9677911580965",
+      "resource-map.md": "41a02168b55a82b51e586dbbbf702ff7d4e0fb2adaaa184b297a7534629c1512"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

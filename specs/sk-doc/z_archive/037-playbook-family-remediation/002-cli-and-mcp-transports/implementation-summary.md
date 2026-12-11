@@ -18,7 +18,7 @@ _memory:
     next_safe_action: "None; phase complete"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration"
+      - ".opencode/skills/system-cli-orchestration"
       - ".opencode/skills/mcp-tooling"
       - ".opencode/skills/mcp-tooling/mcp-notion/manual-testing-playbook"
     session_dedup:

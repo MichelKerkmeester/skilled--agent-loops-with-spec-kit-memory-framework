@@ -37,15 +37,13 @@
       "048-cross-runtime-handover-parity-fixes"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "decision-record.md",
       ".skilled/hooks/session-handover/lib/relaunch-core.cjs",
-      ".skilled/hooks/session-handover/codex/stop-arm.mjs",
       ".skilled/hooks/session-handover/pi/session-handover.ts",
-      ".skilled/hooks/session-handover/lib/nudge.cjs",
-      ".skilled/hooks/session-handover/claude/context-nudge.mjs"
+      ".skilled/hooks/session-handover/lib/nudge.cjs"
     ],
     "entities": [
       {
@@ -67,12 +65,6 @@
         "source": "derived"
       },
       {
-        "name": "stop-arm.mjs",
-        "kind": "file",
-        "path": ".skilled/hooks/session-handover/codex/stop-arm.mjs",
-        "source": "derived"
-      },
-      {
         "name": "session-handover.ts",
         "kind": "code",
         "path": ".skilled/hooks/session-handover/pi/session-handover.ts",
@@ -82,12 +74,6 @@
         "name": "nudge.cjs",
         "kind": "file",
         "path": ".skilled/hooks/session-handover/lib/nudge.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "context-nudge.mjs",
-        "kind": "file",
-        "path": ".skilled/hooks/session-handover/claude/context-nudge.mjs",
         "source": "derived"
       },
       {
@@ -159,7 +145,7 @@
     ],
     "causal_summary": "Only Claude Code, Codex and Vibe senders mint a History Lookup at claim, so a Pi or OpenCode receiver cannot recover a detail the note left out",
     "created_at": "2026-11-15T19:49:03Z",
-    "last_save_at": "2026-11-15T21:25:54.143Z",
+    "last_save_at": "2026-12-11T15:11:17.435Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [

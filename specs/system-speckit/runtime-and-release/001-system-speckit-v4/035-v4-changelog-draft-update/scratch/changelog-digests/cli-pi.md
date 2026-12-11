@@ -1,6 +1,6 @@
 # cli-pi changelog digest
 
-Skill path: `.opencode/skills/cli-external-orchestration/cli-pi/`. Versions covered: v1.0.0.0 (oldest) through v1.5.0.0 (newest), 7 entries, the full changelog directory. Date range: none. No entry in `changelog/` carries a date, so no range can be stated.
+Skill path: `.opencode/skills/system-cli-orchestration/cli-pi/`. Versions covered: v1.0.0.0 (oldest) through v1.5.0.0 (newest), 7 entries, the full changelog directory. Date range: none. No entry in `changelog/` carries a date, so no range can be stated.
 
 ## Per version, newest first
 
@@ -46,5 +46,5 @@ First release, adding Pi as the sixth workflow mode in the external CLI orchestr
 ## Current version and identity
 
 - Version in `SKILL.md` frontmatter: `1.5.0.0` (line 5). `README.md` frontmatter carries the same `1.5.0.0`, so the drift that `v1.5.0.0.md` set out to fix is resolved.
-- Identity: a MODE, not a hub and not standalone. There is no `mode-registry.json` at the skill root, and `ls` of `cli-pi/` shows only `README.md`, `SKILL.md`, `assets`, `benchmark`, `changelog`, `manual-testing-playbook` and `references`, with no root JSON metadata at all. The parent `.opencode/skills/cli-external-orchestration/` holds `mode-registry.json`, `graph-metadata.json`, `description.json`, `hub-router.json` and `leaf-manifest.json`, which is the hub metadata set.
-- Registry entry: `cli-external-orchestration/mode-registry.json` lists `"workflowMode": "cli-pi"` with `packetKind: "workflow"`, `backendKind: "cli-dispatch"`, `packet` and `packetSkillName` both `cli-pi`, `mutatesWorkspace: true`, tool surface `Bash`, `Read`, `Glob`, `Grep` and `advisorRouting.routingClass: "metadata"`, meaning it is resolved by hub membership and has no advisor entry of its own.
+- Identity: a MODE, not a hub and not standalone. There is no `mode-registry.json` at the skill root, and `ls` of `cli-pi/` shows only `README.md`, `SKILL.md`, `assets`, `benchmark`, `changelog`, `manual-testing-playbook` and `references`, with no root JSON metadata at all. The parent `.opencode/skills/system-cli-orchestration/` holds `mode-registry.json`, `graph-metadata.json`, `description.json`, `hub-router.json` and `leaf-manifest.json`, which is the hub metadata set.
+- Registry entry: `system-cli-orchestration/mode-registry.json` lists `"workflowMode": "cli-pi"` with `packetKind: "workflow"`, `backendKind: "cli-dispatch"`, `packet` and `packetSkillName` both `cli-pi`, `mutatesWorkspace: true`, tool surface `Bash`, `Read`, `Glob`, `Grep` and `advisorRouting.routingClass: "metadata"`, meaning it is resolved by hub membership and has no advisor entry of its own.

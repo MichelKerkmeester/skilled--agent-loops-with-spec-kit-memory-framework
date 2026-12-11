@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/024-glm-5-2-support/002-framework-bakeoff",
+  "spec_folder": "system-cli-orchestration/z_archive/024-glm-5-2-support/002-framework-bakeoff",
+  "parent_id": "system-cli-orchestration/z_archive/024-glm-5-2-support",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "glm-5.2 framework bakeoff",
+      "prompt framework benchmark",
+      "model-benchmark glm-5.2",
+      "framework-bakeoff phase",
+      "glm-5.2 framework bakeoff plan",
+      "framework bakeoff strict validators",
+      "tasks",
+      "glm-5.2 framework bakeoff tasks",
+      "benchmark 008",
+      "glm-5.2 costar empirical"
+    ],
+    "key_topics": [
+      "glm-5",
+      "framework",
+      "bakeoff",
+      "prompt",
+      "benchmark",
+      "model-benchmark",
+      "framework-bakeoff",
+      "phase",
+      "plan",
+      "strict",
+      "validators",
+      "tasks"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Clone",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Consume",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 2: Implementation",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 3: Verification",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`glm-5.2` is registered in Phase 001 with a reasoned-but-unverified framework: `recommendedframeworks.primary` is `craft` and `status` is `default-unverified` (chosen from Z.AI prompting guidance, not a benchmark)",
+    "created_at": "2026-06-28T10:15:17.430Z",
+    "last_save_at": "2026-12-11T15:09:10.913Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:93a3acc7d47363e9c330059416ce57bd853d4ff88007d9a7cf1ecb96c25ae7ba",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "744d3f43f780471ac72fa686037f210b1d51150fce34bdb25576ba0dfce11b94",
+      "plan.md": "9f44e5ad5f1d2598f0c88133125fdb1ef07157d70f0cc7ed31492c396f458fdb",
+      "tasks.md": "f94ea047b0f87a2f5ecb3a768f4973a76254a677a9455dda72adac33d9536cb2",
+      "implementation-summary.md": "ef6415145138da3decf4d86d94b098113be47e998575427c12712ca702e08219"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

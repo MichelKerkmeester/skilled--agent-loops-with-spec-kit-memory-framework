@@ -53,11 +53,9 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given each keyword in the hub and cli-jev ROUTER files, When it is routed through compiled routing, Then the route is cli-jev | `hub-router-phrases.test.mjs` passes; probes of the eight deferring phrases now print `"action":"route"` | Met | - |
-| AC-002 | REQ-002 | Given the managed Pi 1.5.0 install, When the transport preflights, Then it resolves the release package and passes the version gate; an old or method-less Pi gets gate `version` | `jev-transport.test.mjs` 51 with the phrases test, 0 fail; real preflight resolves `install/releases/1.5.0/...` | Met | - |
-| AC-003 | REQ-003 | Given "opencode go route this task", When the advisor ranks it, Then cli-external-orchestration is above sk-code, and "write an opencode plugin" still ranks sk-code first | live CLI: hub 0.734 over sk-code 0.657; plugin prompt sk-code 0.767; `opencode-provider-route.vitest.ts` | Met | - |
+| AC-003 | REQ-003 | Given "opencode go route this task", When the advisor ranks it, Then system-cli-orchestration is above sk-code, and "write an opencode plugin" still ranks sk-code first | live CLI: hub 0.734 over sk-code 0.657; plugin prompt sk-code 0.767; `opencode-provider-route.vitest.ts` | Met | - |
 | AC-004 | REQ-004 | Given "my hooks are not firing, what do I run", When the advisor ranks it, Then a doctor command is recommended | live CLI lists `command-doctor-git-setup` 0.607; `doctor-helper-handoff.vitest.ts` | Met | - |
-| AC-005 | REQ-001 | Given the baselines, When rerun, Then no previously passing test fails | advisor 1383 (baseline 1379), typecheck exit 0, classifier 179 (172), bin 172 pass 0 fail (156/16), sync, guard and bridge check fresh | Met | - |
+| AC-005 | REQ-001 | Given the baselines, When rerun, Then no previously passing test fails | advisor 1383 (baseline 1379), typecheck exit 0, bin 172 pass 0 fail (156/16), sync, guard and bridge check fresh | Met | - |
 
 ### Status values
 

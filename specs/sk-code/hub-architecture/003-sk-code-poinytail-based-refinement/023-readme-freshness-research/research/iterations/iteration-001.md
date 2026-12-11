@@ -37,9 +37,9 @@ Linked non-README docs (same command): `LICENSE` (line 4), `.skilled/skills/sk-g
 
 ### B. Hub READMEs named in the research topic (existence find)
 
-`find_file_by_name` pattern `.skilled/{README.md,skills/sk-doc/README.md,skills/sk-code/README.md,skills/sk-git/README.md,skills/system-spec-kit/README.md,skills/system-skill-advisor/README.md,skills/system-deep-loop/README.md,skills/cli-external-orchestration/cli-pi/README.md}` returned 7 paths:
+`find_file_by_name` pattern `.skilled/{README.md,skills/sk-doc/README.md,skills/sk-code/README.md,skills/sk-git/README.md,skills/system-spec-kit/README.md,skills/system-skill-advisor/README.md,skills/system-deep-loop/README.md,skills/system-cli-orchestration/cli-pi/README.md}` returned 7 paths:
 
-- `.skilled/skills/cli-external-orchestration/cli-pi/README.md` -- exists
+- `.skilled/skills/system-cli-orchestration/cli-pi/README.md` -- exists
 - `.skilled/skills/sk-code/README.md` -- exists
 - `.skilled/skills/sk-doc/README.md` -- exists
 - `.skilled/skills/sk-git/README.md` -- exists

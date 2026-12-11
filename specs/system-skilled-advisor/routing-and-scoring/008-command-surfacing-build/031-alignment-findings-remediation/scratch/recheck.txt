@@ -20,7 +20,7 @@ B-S4-01 needs_review: resolved by T006 to T008, NC-012, CL-009 and CL-010 added,
 PRB-02 (P02) needs_review: resolved by T009, P02 kept: [["system-skill-advisor",null,0.8847,null,null],["sk-prompt",null,0.8357,null,null]] | paraphrase none
 PRB-03 (P04) needs_review: resolved by T011, P04 kept: [["system-skill-advisor",null,0.8591,null,null],["sk-prompt",null,0.82,null,null]] | paraphrase sk-prompt
 PRB-06 (P11) needs_review: resolved by T013, P11 kept: [["system-skill-advisor",null,0.82,null,null],["sk-doc","sk-create-quality-control",0.82,null,null]] | paraphr
-PRB-01 (P01) needs_review: declined, P01 declined: cli-mistral-vibe owns the Vibe hook wiring and the advisor already ranks second, see plan.md D5 | [["cli-external-orchestration","cli-mi
+PRB-01 (P01) needs_review: declined, P01 declined: cli-mistral-vibe owns the Vibe hook wiring and the advisor already ranks second, see plan.md D5 | [["system-cli-orchestration","cli-mi
 PRB-04 (P07) needs_review: declined, P07 declined: read-only explainer floor in the scorer pins confidence at 0.25, a scorer change is outside FILES. floor: {"correct":24,"total":44} {"co
 
 ## Other still_open ids, each in scratch/handback.md
@@ -90,7 +90,7 @@ None.
 - ENV-01 (P2) .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/score-command-transcripts.mjs: judgment finding: needs a reviewer
 - X-05 (P2) specs/system-skill-advisor/routing-and-scoring/008-command-surfacing-build/030-vibe-runtime-parity/spec.md: judgment finding: needs a reviewer
 - A-04 (P2) .skilled/skills/system-spec-kit/runtime/cli/evals/check-source-dist-alignment.ts: judgment finding: needs a reviewer
-- A-05 (P2) .skilled/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/source.md: judgment finding: needs a reviewer
+- A-05 (P2) .skilled/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/source.md: judgment finding: needs a reviewer
 - B-S2-02 (P2) .skilled/skills/system-skill-advisor/hooks/skill-advisor-hook.md: judgment finding: needs a reviewer
 - B-S2-03 (P2) .skilled/skills/system-skill-advisor/runtime/lib/README.md: judgment finding: needs a reviewer
 - B-S3-01 (P2) .skilled/skills/system-skill-advisor/feature-catalog/feature-catalog.md: judgment finding: needs a reviewer

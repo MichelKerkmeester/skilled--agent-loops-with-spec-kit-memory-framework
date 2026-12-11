@@ -3200,16 +3200,6 @@
     "updatedAt": "2026-10-24T14:58:50Z"
   },
   {
-    "conclusion": "failure",
-    "createdAt": "2026-10-24T14:55:09Z",
-    "databaseId": 40104625490,
-    "event": "dynamic",
-    "headSha": "78b171b00561131a00807549f9f3320ad5613452",
-    "name": "uv in /.opencode/skills/system-plugins/zvec-grep/benchmarks/browse-comp-plus, /.opencode/skills/system-plugins/zvec-grep/benchmarks/swe-qa-bench, /specs/cli-external-orchestration/074-cli-jev-creation/context/jev-cli-main, /specs/system-deep-loop/037-graph-engineering/context/GraphARC-main for aiohttp, aiohttp, aiohttp, aiohttp, aiohttp, aiohttp, aiohttp, aiohttp, certifi, certifi, certifi, filelock, filelock, filelock, filelock, filelock, filelock, langgraph-checkpoint-sqlite, mcp, opentelemetry-api, op...",
-    "startedAt": "2026-10-24T14:55:09Z",
-    "updatedAt": "2026-10-24T14:58:30Z"
-  },
-  {
     "conclusion": "success",
     "createdAt": "2026-10-24T14:54:29Z",
     "databaseId": 40104579823,
@@ -5000,16 +4990,6 @@
     "updatedAt": "2026-10-24T14:08:05Z"
   },
   {
-    "conclusion": "failure",
-    "createdAt": "2026-10-24T14:01:59Z",
-    "databaseId": 40100691804,
-    "event": "dynamic",
-    "headSha": "b2a1663ee97299a32fd4e68818850385ebf83435",
-    "name": "uv in /.opencode/skills/system-plugins/zvec-grep/benchmarks/browse-comp-plus, /.opencode/skills/system-plugins/zvec-grep/benchmarks/swe-qa-bench, /specs/cli-external-orchestration/074-cli-jev-creation/context/jev-cli-main, /specs/system-deep-loop/037-graph-engineering/context/GraphARC-main for aiohttp, aiohttp, aiohttp, aiohttp, aiohttp, aiohttp, aiohttp, aiohttp, certifi, certifi, certifi, filelock, filelock, filelock, filelock, filelock, filelock, langgraph-checkpoint-sqlite, mcp, opentelemetry-api, op...",
-    "startedAt": "2026-10-24T14:01:59Z",
-    "updatedAt": "2026-10-24T14:05:33Z"
-  },
-  {
     "conclusion": "success",
     "createdAt": "2026-10-24T13:58:00Z",
     "databaseId": 40100397260,
@@ -5908,16 +5888,6 @@
     "name": "npm_and_yarn in /.pi/extensions/pi-fast-mode-w-subagent-support, /.pi/extensions/pi-cache-optimizer for undici, undici, undici, undici - Update #1649968311",
     "startedAt": "2026-10-24T12:28:01Z",
     "updatedAt": "2026-10-24T12:31:49Z"
-  },
-  {
-    "conclusion": "failure",
-    "createdAt": "2026-10-24T12:28:01Z",
-    "databaseId": 40094038829,
-    "event": "dynamic",
-    "headSha": "b2a1663ee97299a32fd4e68818850385ebf83435",
-    "name": "uv in /.opencode/skills/system-plugins/zvec-grep/benchmarks/browse-comp-plus, /.opencode/skills/system-plugins/zvec-grep/benchmarks/swe-qa-bench, /specs/cli-external-orchestration/074-cli-jev-creation/context/jev-cli-main, /specs/system-deep-loop/037-graph-engineering/context/GraphARC-main for aiohttp, aiohttp, aiohttp, aiohttp, aiohttp, aiohttp, aiohttp, aiohttp, certifi, certifi, certifi, filelock, filelock, filelock, filelock, filelock, filelock, langgraph-checkpoint-sqlite, mcp, opentelemetry-api, op...",
-    "startedAt": "2026-10-24T12:28:01Z",
-    "updatedAt": "2026-10-24T12:31:22Z"
   },
   {
     "conclusion": "success",

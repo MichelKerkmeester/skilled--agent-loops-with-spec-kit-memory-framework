@@ -38,7 +38,7 @@ One row for each entry in this folder, whether it is a link, a directory or a fi
 | `scripts` | relative symlink | `../.skilled/scripts` | No. Nothing to keep in step |
 | `hooks` | relative symlink | `../.skilled/hooks` | No. The link holds no content of its own |
 | `repo-rules` | relative symlink | `../.skilled/repo-rules` | No. Nothing to keep in step |
-| `manual-testing-playbook` | relative symlink | `../.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook` | No. The link holds no content of its own |
+| `manual-testing-playbook` | relative symlink | `../.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook` | No. The link holds no content of its own |
 | `package.json` | authored | none | No. It sets the module type and the SDK version |
 | `package-lock.json` | authored | none | No. It pins what `npm ci` installs |
 | `.gitignore` | runtime-written | none | No. Written when the SDK is installed |

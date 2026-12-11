@@ -211,7 +211,7 @@
     ],
     "causal_summary": "Phase 1 measured a fresh Level 2 scaffold at 87 distinct hint strings and 97 occurrences, and strict validation passes it",
     "created_at": "2026-10-23T11:27:21Z",
-    "last_save_at": "2026-11-10T05:48:31.447Z",
+    "last_save_at": "2026-12-11T15:09:25.966Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,12 +222,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:90711ce86b7c1358a4c40416d40501a552f5aaf93480b5ff1fda81bb20d8de87",
+    "source_fingerprint": "sha256:f44291269d18253e9e5c528c235bbc6b5afe74509e6d0e03c5c3ca537cc65746",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "6715e0b13a1152106e341589bc447a1a47f3f7c8ab093e468af51be8f5c91386",
-      "plan.md": "d3f9c31edba145f1c16d035d0c718057876b9034fa1e958cbe166e390e2d4e62",
-      "tasks.md": "4c3577c639081b9163a26a6831ea5d342778e066f29ce099209351023e9508a6",
+      "plan.md": "b8ffbc6c6447eacae91143a6c086b138554719879ae15f332ebbf47728c9bf43",
+      "tasks.md": "d7667f5e45054250eb86e04bba72d57f250119a177288b580b8ced3103737b9c",
       "implementation-summary.md": "8b5a27712e7d9ee34cd214127564d08831df606320b68e77b80c947d48ca0310"
     },
     "last_active_at": null

@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "A Skilled Claude hook copied into the user settings now stays silent in a folder whose .skilled holds only data, such as a home folder with the Jev label store, and still reports drift inside a Skilled checkout."
+description: "A Skilled Claude hook copied into the user settings now stays silent in a folder whose .skilled holds only data, such as a home folder with a labels store, and still reports drift inside a Skilled checkout."
 trigger_phrases:
   - "claude hook tree guard implementation summary"
 importance_tier: "normal"
@@ -63,7 +63,7 @@ A Claude session started in your home folder no longer prints `mk claude hook co
 
 ### Phase 8: claude-hook-tree-guard
 
-The registry names the tree a Claude hook needs, and the generator writes that check in front of every Claude command. It named `.skilled`, which also exists in a home folder that keeps the Jev label store. The user-level copy of the hooks runs in every folder, so in the home folder each hook passed the check, found no adapter and printed the drift notice. It now names `.skilled/hooks`, which a Skilled checkout and a vendored install hold and a data folder does not.
+The registry names the tree a Claude hook needs, and the generator writes that check in front of every Claude command. It named `.skilled`, which also exists in a home folder that keeps a labels store. The user-level copy of the hooks runs in every folder, so in the home folder each hook passed the check, found no adapter and printed the drift notice. It now names `.skilled/hooks`, which a Skilled checkout and a vendored install hold and a data folder does not.
 
 ### Files Changed
 
@@ -95,7 +95,7 @@ The failure was reproduced first: the first Stop command from `.claude/settings.
 | Decision | Why |
 |----------|-----|
 | Check `.skilled/hooks`, not the adapter file | A check on the adapter file would also silence real drift inside a checkout, which is what the notice exists to report |
-| Leave `~/.skilled/.labels` where it is | It is the operator's Jev label store, kept outside the repository on purpose |
+| Leave `~/.skilled/.labels` where it is | It is the operator's label store, kept outside the repository on purpose |
 | Do not rewrite `~/.claude/settings.json` here | It lives outside the repository. The session-start sync or a manual sync run refreshes it from the project file |
 <!-- /ANCHOR:decisions -->
 

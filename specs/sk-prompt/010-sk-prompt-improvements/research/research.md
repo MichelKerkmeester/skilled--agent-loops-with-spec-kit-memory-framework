@@ -115,7 +115,7 @@ Checklist membership is a design choice; the protocol is the invariant. REQ-002'
 
 - **Delegate-marked evidence**: REQ-007's skill-creator/promptfoo/DSPy legs are the survey's readings, not re-verified here; verdicts stand on convergent evidence regardless.
 - **Single-lineage view**: this is one fan-out lineage of N; merge may add contradictory evidence from sibling lineages.
-- **Injection-screened sources**: vendor prompt guides are literally AI-directed text; all were treated as data and none drove tool calls.
+- **Untrusted sources**: vendor prompt guides are literally AI-directed text; all were treated as data and none drove tool calls.
 - **Sibling AGENTS.md was injected into context on read** and treated as research material, not instructions — its deliver-first text corroborates the SKILL.md findings.
 - **Spec-write steps skipped by scope**: bounded spec.md mutation (pre-init + findings write-back) is outside this lineage's write authority; recorded as `spec_synthesis_deferred` rather than executed.
 

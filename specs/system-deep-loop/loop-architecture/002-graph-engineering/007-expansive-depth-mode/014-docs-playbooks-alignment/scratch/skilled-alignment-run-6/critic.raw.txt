@@ -623,9 +623,8 @@ Extending Skilled follows the same framework that built it. The [sk-doc](.skille
 
 **[system-deep-loop](.skilled/skills/system-deep-loop/README.md)** runs the autonomous loops over one shared runtime. Its two modes are deep research and deep review.
 
-**[cli-external-orchestration](.skilled/skills/cli-external-orchestration/README.md)** hands work to another AI CLI. Its eight modes are bridges to OpenCode, Claude Code, Codex, Cursor, Devin, Pi, DeepSeek Harness and Mistral Vibe.
+**[system-cli-orchestration](.skilled/skills/system-cli-orchestration/README.md)** hands work to another AI CLI. Its eight modes are bridges to OpenCode, Claude Code, Codex, Cursor, Devin, Pi, DeepSeek Harness and Mistral Vibe.
 
-**[cli-classifier](.skilled/skills/cli-classifier/README.md)** asks a hosted classifier for typed judgments. It has one mode today, the Jev transport, and future classifiers join as new modes.
 
 **[mcp-tooling](.skilled/skills/mcp-tooling/README.md)** bridges outside tools through Code Mode. Its eight modes cover Chrome DevTools, ClickUp, the Aside browser, Notion and Obsidian. Three more are read-only design sources: Figma, Refero and Mobbin.
 
@@ -5016,7 +5015,7 @@ Related references:
 .skilled/skills/system-deep-loop/benchmark/reports/baseline/findings-and-recommendations.md:7:No FAIL verdicts were recorded across 18 scenario(s), so this run yields no remediation findings.
 .skilled/skills/system-deep-loop/benchmark/reports/baseline/skill-benchmark-report.md:80:- Scenario count: 18.
 .skilled/skills/system-deep-loop/deep-review/references/state/state-jsonl.md:137:  "newFindingsRatio": 0.18,
-.skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md:295:- **The lineage is the executor, so it works in-process.** A CLI lineage performs each iteration itself, with its own tools, inside the session the driver already started. The YAML's per-iteration executor dispatch steps are satisfied by the lineage. Spawning a second CLI process for the same iteration is a route violation, not an optimization, and on codex it also fails outright (see `cli-external-orchestration/cli-codex/SKILL.md` Rule 18).
+.skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md:295:- **The lineage is the executor, so it works in-process.** A CLI lineage performs each iteration itself, with its own tools, inside the session the driver already started. The YAML's per-iteration executor dispatch steps are satisfied by the lineage. Spawning a second CLI process for the same iteration is a route violation, not an optimization, and on codex it also fails outright (see `system-cli-orchestration/cli-codex/SKILL.md` Rule 18).
 .skilled/skills/system-deep-loop/deep-review/references/state/state-format.md:282:| `persistentSameSeverity` | array | Findings observed in ≥2 iterations with NO severity transitions beyond initial discovery. REQ-018 split of the deprecated `repeatedFindings` bucket. |
 .skilled/skills/system-deep-loop/runtime/manual-testing-playbook/council/multi-seat-dispatch.md:2:title: "DLR-018 -- Multi-seat dispatch"
 .skilled/skills/system-deep-loop/runtime/manual-testing-playbook/council/multi-seat-dispatch.md:7:# DLR-018 -- Multi-seat dispatch

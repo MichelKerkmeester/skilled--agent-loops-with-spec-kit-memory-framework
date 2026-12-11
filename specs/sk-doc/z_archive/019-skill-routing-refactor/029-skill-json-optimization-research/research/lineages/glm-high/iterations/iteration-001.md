@@ -12,7 +12,7 @@ Establish the baseline inventory: every skill/advisor JSON type across all 11 sk
 ### F1.1 — Fleet composition and class split
 11 skill roots under `.opencode/skills/`: 7 H-class hubs and 4 S-class standalones, matching the contract's "Current fleet" table.
 [SOURCE: .opencode/skills/sk-doc/create-skill/references/shared/skill-root-metadata-contract.md:49-52]
-Confirmed by directory enumeration: H = {cli-external-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, sk-prompt, system-deep-loop}; S = {mcp-code-mode, sk-git, system-skill-advisor, system-spec-kit}.
+Confirmed by directory enumeration: H = {system-cli-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, sk-prompt, system-deep-loop}; S = {mcp-code-mode, sk-git, system-skill-advisor, system-spec-kit}.
 
 ### F1.2 — Per-skill JSON presence matrix (observed)
 | File | H count | S count | Total | Contract says |

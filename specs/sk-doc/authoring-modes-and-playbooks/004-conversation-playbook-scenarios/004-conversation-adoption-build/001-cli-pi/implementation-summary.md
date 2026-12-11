@@ -62,9 +62,9 @@ The session-lifecycle scenario seeds a marker, compacts the session and checks t
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/session-lifecycle-bridges-conversation.md` | Created | Checks marker recall after compaction |
-| `.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook-conversation.md` | Created | Checks goal persistence across turns and restart |
-| `.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/manual-testing-playbook.md` | Modified | Indexes both conversation scenarios |
+| `.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/session-lifecycle-bridges-conversation.md` | Created | Checks marker recall after compaction |
+| `.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook-conversation.md` | Created | Checks goal persistence across turns and restart |
+| `.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/manual-testing-playbook.md` | Modified | Indexes both conversation scenarios |
 | `spec.md` | Modified | Records the completed phase status |
 | `tasks.md` | Modified | Records task and run evidence |
 <!-- /ANCHOR:what-built -->

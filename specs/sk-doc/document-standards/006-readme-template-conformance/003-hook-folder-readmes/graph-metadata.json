@@ -49,7 +49,6 @@
       "decision-record.md",
       "implementation-summary.md",
       ".skilled/skills/sk-git/scripts/hooks/README.md",
-      ".skilled/skills/system-skill-advisor/hooks/skill-advisor-hook.md",
       ".skilled/skills/system-spec-kit/runtime/hooks/lib/spec-gate/README.md",
       ".skilled/hooks/spec-gate/README.md",
       ".skilled/hooks/shared/README.md",
@@ -60,7 +59,8 @@
       ".codex/hooks.json",
       ".cursor/hooks.json",
       ".devin/hooks.v1.json",
-      ".vibe/hooks.toml"
+      ".vibe/hooks.toml",
+      ".opencode/plugins/tests/goal-doc-contract.test.cjs"
     ],
     "entities": [
       {
@@ -112,12 +112,6 @@
         "source": "derived"
       },
       {
-        "name": "skill-advisor-hook.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skill-advisor/hooks/skill-advisor-hook.md",
-        "source": "derived"
-      },
-      {
         "name": "hook-readme-template.md",
         "kind": "doc",
         "path": ".skilled/skills/sk-doc/sk-create-readme/assets/hook-readme-template.md",
@@ -157,6 +151,12 @@
         "name": "hooks.toml",
         "kind": "file",
         "path": ".vibe/hooks.toml",
+        "source": "derived"
+      },
+      {
+        "name": "goal-doc-contract.test.cjs",
+        "kind": "file",
+        "path": ".opencode/plugins/tests/goal-doc-contract.test.cjs",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A hook folder README tells a maintainer which runtimes run a concern and where each adapter really lives",
     "created_at": "2026-11-16T15:20:14Z",
-    "last_save_at": "2026-11-19T17:37:01.741Z",
+    "last_save_at": "2026-12-11T10:19:53.483Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:38f9d51ba1e2fa6fe95c798d4fbb1dc9feb0c518b76ce21a700d4927472a519c",
+    "source_fingerprint": "sha256:2d3c4cf1b4f0ef8d80fd5228f986a0b0703131e6eeb9c0707f903fe399c4441e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "b3137b4a5b67de572df0a6c71047a692fe683a2fe62943ac109d2e251dba6cfc",
-      "plan.md": "cb7c8c4d3e4a78672137bc008269fc1989b72a028724885a95fa715df5376206",
-      "tasks.md": "61ca63ad1d85ee73715eb66f8180af73f06c7e34ac338c137c856bb2a15a0602",
+      "plan.md": "888365b1f9ac949c7fc65d5a75c124a56b079523f585bc88830cfe1d4c416dc0",
+      "tasks.md": "0440bc7e0417c1823bd6c5530f3d455ddb2771f5b2d8529031e2484e65d131de",
       "decision-record.md": "130e52e41f7430e7bcc5e726a7dafd688848ca67c99f5fb3094ec1901657c4f1",
-      "implementation-summary.md": "6c6406b1d8cb06b17df899a09472a5e966e245877c486be669e97735d927c592"
+      "implementation-summary.md": "311fdf7f3f108832192f53a09266e9a33189f3e77e440d9a4c956db0078251c9"
     },
     "last_active_at": null
   }

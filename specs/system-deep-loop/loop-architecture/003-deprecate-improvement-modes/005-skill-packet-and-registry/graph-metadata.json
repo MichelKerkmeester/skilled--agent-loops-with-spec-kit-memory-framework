@@ -196,7 +196,7 @@
     ],
     "causal_summary": "`mode-registry.json` is the single source the advisor maps, the drift guard, the compiled-routing compiler and both plugin guards read",
     "created_at": "2026-10-10T18:23:51Z",
-    "last_save_at": "2026-11-10T05:41:02.367Z",
+    "last_save_at": "2026-12-11T10:20:32.274Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,13 +206,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8c1758a6b1c946bd24123727b2b43e6c2d788d88ea28bb78b9320f77ff703db1",
+    "source_fingerprint": "sha256:44031a8e033bf684be054ced9a55ffdea04464c22fa2257c7180516c3fb72a4b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "934cb0f04af021670efd1775dfbf360096b3987e042a0df79427405b9bd03dff",
       "plan.md": "960c5f292caae21f062527e9b0c14a3b6caa661ae479eaf6cd85103bd0bf6369",
       "tasks.md": "195490d2f9ee1f44d2c022fc33e04f4e66efc5179172e60d62ec357e05fc2e1c",
-      "implementation-summary.md": "3770d36435cc93bf01665543833043d3a20105ab95d46bcd80e9bf18f7462864"
+      "implementation-summary.md": "1f91fb5575b64bc1a5085f883e43b0c5823a22c751ffcfcdf5408d2e7349fee9"
     },
     "last_active_at": null
   }

@@ -40,8 +40,7 @@ const SKILLS_DIR = path.resolve(__dirname, '..', '..', '..', '..');
 
 /** The fleet's expected class map. A change here is a deliberate act. */
 const EXPECTED_CLASSES = {
-  'cli-classifier': contract.CLASS_HUB,
-  'cli-external-orchestration': contract.CLASS_HUB,
+  'system-cli-orchestration': contract.CLASS_HUB,
   'mcp-code-mode': contract.CLASS_STANDALONE,
   'mcp-browser-use': contract.CLASS_HUB,
   'mcp-tooling': contract.CLASS_HUB,

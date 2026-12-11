@@ -98,7 +98,7 @@ The builder reported its receipts, then the orchestrator checked the per-file di
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Hub bumps are pending a handoff.** cli-external-orchestration 1.7.2.0 to 1.7.3.0 and sk-code 2.2.8.0 to 2.2.9.0.
+1. **Hub bumps are pending a handoff.** system-cli-orchestration 1.7.2.0 to 1.7.3.0 and sk-code 2.2.8.0 to 2.2.9.0.
 <!-- /ANCHOR:limitations -->
 
 ---

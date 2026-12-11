@@ -71,7 +71,7 @@ $ find .skilled/changelog -type l ! -exec test -e {} \; -print
 ./mcp-tooling/mcp-chrome-devtools
 ./mcp-tooling/mcp-aside-devtools
 $ ls .skilled/changelog
-cli-classifier cli-external-orchestration cli-orca mcp-code-mode mcp-tooling sk-code sk-design
+system-cli-orchestration cli-orca mcp-code-mode mcp-tooling sk-code sk-design
 sk-doc sk-git sk-prompt skilled system-deep-loop system-skill-advisor system-skilled-doctor system-spec-kit
 ```
 <!-- /ANCHOR:measured-behavior -->

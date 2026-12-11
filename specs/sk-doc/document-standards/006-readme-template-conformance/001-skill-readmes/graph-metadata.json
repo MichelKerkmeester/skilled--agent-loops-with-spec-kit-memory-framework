@@ -53,14 +53,14 @@
       ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
       ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
       ".skilled/skills/sk-doc/sk-create-readme/assets/skill-readme-template.md",
-      ".skilled/skills/cli-classifier/README.md",
-      ".skilled/skills/cli-external-orchestration/README.md",
-      ".skilled/skills/cli-orca/README.md",
+      ".skilled/skills/system-cli-orchestration/README.md",
       ".skilled/skills/mcp-code-mode/README.md",
       ".skilled/skills/mcp-tooling/README.md",
       ".skilled/skills/sk-code/README.md",
       ".skilled/skills/sk-doc/README.md",
-      ".skilled/skills/sk-git/README.md"
+      ".skilled/skills/sk-git/README.md",
+      ".skilled/skills/sk-prompt/README.md",
+      ".skilled/skills/system-deep-loop/README.md"
     ],
     "entities": [
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The skill READMEs are the front door a person reads before opening a skill's `SKILL.md`",
     "created_at": "2026-11-16T15:20:12Z",
-    "last_save_at": "2026-11-16T19:08:31.422Z",
+    "last_save_at": "2026-12-11T15:08:57.537Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e760cf8695eab5ff4d782a0e59076c2b1322a74e7ea801209eceaf5e1f77eaa6",
+    "source_fingerprint": "sha256:90abf18dc3c1e7eac93b91a76e0e4275ee1e1815e48d2ad0782c39114959e9ee",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "c610f17c51d27ed0faf5fdf9ce8c4d8b8980089f1c82a69abde67c47c615b54b",
-      "plan.md": "cfae898e0fbc9a68f6e46f2b9951453cf2e4ca88e409a50afa92824979f05145",
-      "tasks.md": "5329607c485f9aafec2861d6faf9727f0a6e153edc19155cc74f5264ba2586ff",
+      "spec.md": "87881cebc641218320abdf63306042242a368dc7c8bec2cef0d5fb9cf66a3efc",
+      "plan.md": "f06f1fd99b7ac8e12b3e779ec8e7863add40053c93f89adc0fffab3ec235e4fc",
+      "tasks.md": "21d9a25a2dea827d7459a03c5b54b1a44c11de703e65e841fdba8088e3d78435",
       "decision-record.md": "519e86af06f0c26378ede7d32520692ecbfd27ecb2f6cad4b1e16672445e1ae6",
-      "implementation-summary.md": "c7a1ea73bca3481a05fc22e7f45bfa900e218c6f09bcbbf4298028a9ffadf158"
+      "implementation-summary.md": "3c85526af7295430a43b14447b675577fda59a515fdce28905e4c10f003ef381"
     },
     "last_active_at": null
   }

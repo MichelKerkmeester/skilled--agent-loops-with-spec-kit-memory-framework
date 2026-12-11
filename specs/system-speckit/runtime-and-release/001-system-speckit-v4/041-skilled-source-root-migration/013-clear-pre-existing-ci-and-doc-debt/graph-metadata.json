@@ -49,7 +49,7 @@
       "runtime/vitest.config.ts",
       ".skilled/skills/system-deep-loop/SKILL.md",
       ".skilled/skills/sk-design/ROUTER.md",
-      ".skilled/skills/cli-external-orchestration/graph-metadata.json",
+      ".skilled/skills/system-cli-orchestration/graph-metadata.json",
       ".github/workflows/command-tree-parity.yml",
       ".github/workflows/README.md",
       ".skilled/skills/system-deep-loop/deep-review/README.md",
@@ -109,7 +109,7 @@
       {
         "name": "graph-metadata.json",
         "kind": "config",
-        "path": ".skilled/skills/cli-external-orchestration/graph-metadata.json",
+        "path": ".skilled/skills/system-cli-orchestration/graph-metadata.json",
         "source": "derived"
       },
       {
@@ -205,7 +205,7 @@
     ],
     "causal_summary": "Two CI workflows have failed on every push for days, so a new failure in either one looks like the old one and nobody reads it",
     "created_at": "2026-09-18T11:43:38Z",
-    "last_save_at": "2026-11-10T05:48:21.208Z",
+    "last_save_at": "2026-12-11T15:09:23.642Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,13 +215,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2ff577d9d75595236a8551f54ed55c66352c945650b1728dcccd8615c9a7b6ae",
+    "source_fingerprint": "sha256:bd7e4f8bbe11232628007d3be181dddc62289fe90566f307cb6a82bac7112213",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "901e0b9eb61b4b713dbfba5c796fc22ba7002b1bccd726317495aa68b38576f4",
+      "spec.md": "7a2e0c599274fdafd8e68c991b976a4980148192d21d530b2824b686a4898206",
       "plan.md": "6076d9c165f88b3201af0124e8a6651ec8293cda1472603cd348739e8305b35b",
-      "tasks.md": "1994a11a3dca9662e9a51b1db7ca531af80611fc986346c8d237380224d4c6f7",
-      "implementation-summary.md": "885997ad75dcc9d65eecaa6bd4ccfcad93ee5b522fe1567ced7071ba793aeba4"
+      "tasks.md": "b93aa92603292a7f807afc48703a8fd0ff3d8e805b69eece4e350164b79663ad",
+      "implementation-summary.md": "860873ce93610d776dc90a8dabef460d3cd5841e5416706206f2892a97832751"
     },
     "last_active_at": null
   }

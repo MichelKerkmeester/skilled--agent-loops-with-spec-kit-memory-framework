@@ -19,8 +19,8 @@ Enumerate the requested manual-testing-playbook and feature-catalog surfaces, ru
 
 ### Provisional P1 — authoritative Cursor catalogs omit the changed delivery contract (must-fix candidate)
 
-- `.opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:28-36` describes confirmed event paths, Gate-3 prebinding, `spec-gate-enforce.mjs`, and the still-unconfirmed prompt-submit classifier, but does not state that delivery confirmation requires an observed receipt with `lifecycleEpoch >= 1`, that epoch 0 cannot confirm, that stdout adapters observe strictly after emission, or that `MK_SPEC_GATE_3_DELIVERY_SUPPRESSION` is default-off/fail-open.
-- `.opencode/skills/cli-external-orchestration/feature-catalog/feature-catalog.md:69-73` gives the root catalog's current-reality summary for the same Cursor surface and likewise omits those load-bearing constraints.
+- `.opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:28-36` describes confirmed event paths, Gate-3 prebinding, `spec-gate-enforce.mjs`, and the still-unconfirmed prompt-submit classifier, but does not state that delivery confirmation requires an observed receipt with `lifecycleEpoch >= 1`, that epoch 0 cannot confirm, that stdout adapters observe strictly after emission, or that `MK_SPEC_GATE_3_DELIVERY_SUPPRESSION` is default-off/fail-open.
+- `.opencode/skills/system-cli-orchestration/feature-catalog/feature-catalog.md:69-73` gives the root catalog's current-reality summary for the same Cursor surface and likewise omits those load-bearing constraints.
 
 This is an omission rather than a contradicted assertion. It remains provisional until the later iterations confirm that these entries are authoritative catalog contracts rather than deliberately high-level summaries.
 

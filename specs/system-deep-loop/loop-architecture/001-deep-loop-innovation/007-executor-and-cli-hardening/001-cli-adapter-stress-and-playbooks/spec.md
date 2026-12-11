@@ -91,7 +91,7 @@ The phase brief records these as real failures already hit by this program: 401/
 | `.opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:1310-1385` | Lineages are spawned asynchronously behind a concurrency cap and may be terminated by timeout or watchdog | A per-file, hang-safe stress runner is required; the full aggregate is not a safe default |
 | `.opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2090-2205,2225-2338` | Aggregate budgets fail before spawn; per-lineage budgets fail in the worker; child env carries spec-gate and recursion markers | Budget, gate, partial-run, and self-invocation cells must inspect both ledger and process outcomes |
 | `.opencode/skills/system-deep-loop/runtime/scripts/codex-dispatch.cjs:80-91,119-145` | Codex cleanup is scoped to a captured PID and prompts are delivered through stdin | All adapters need PID-scoped cleanup and an explicit stdin-hang regression check |
-| `.opencode/skills/cli-external-orchestration/{cli-*/SKILL.md,mode-registry.json}` | Each CLI packet owns native auth, transport, sandbox, and failure behavior | Adapter-specific snippets belong with the owning CLI skill; shared fan-out guidance belongs at the hub |
+| `.opencode/skills/system-cli-orchestration/{cli-*/SKILL.md,mode-registry.json}` | Each CLI packet owns native auth, transport, sandbox, and failure behavior | Adapter-specific snippets belong with the owning CLI skill; shared fan-out guidance belongs at the hub |
 
 ### Purpose
 
@@ -116,7 +116,7 @@ Maintain a deterministic, independently runnable stress and playbook program for
 
 ### In Scope
 
-- Reconcile the exact live adapter set from `runtime/lib/deep-loop/executor-config.ts` and the `cli-external-orchestration` roster before execution: `cli-codex`, `cli-opencode`, `cli-pi`, `cli-claude-code`, `cli-devin`, and `cli-cursor`.
+- Reconcile the exact live adapter set from `runtime/lib/deep-loop/executor-config.ts` and the `system-cli-orchestration` roster before execution: `cli-codex`, `cli-opencode`, `cli-pi`, `cli-claude-code`, `cli-devin`, and `cli-cursor`.
 - Stress the fan-out path in `runtime/scripts/fanout-run.cjs`: `executors[]`, `assignment_model: flat_pool`, `concurrency`, per-lineage `iterations` and `count`, `maxCostUnitsPerLineage`, `max_aggregate_cost_units`, convergence threshold, `max-iterations` stop-policy, partial-lineage aggregation, and `FANOUT_LINEAGE_COMPLETE`.
 - Enumerate the 14 edge-case rows below. Each row expands across seven subjects: the six adapters plus fan-out orchestration. Every resulting cell must have one automated stress test and one manual-testing-playbook snippet in the later execution pass.
 - Produce a success path and documented failure path for every adapter, with transport and live-dependency gating kept distinct from adapter assertions.
@@ -169,8 +169,8 @@ Subjects for every row: `cli-codex`, `cli-opencode`, `cli-pi`, `cli-claude-code`
 | `.opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` | Fan-out command builders, scheduler, budgets, cleanup, aggregation | Read-only behavior contract |
 | `.opencode/skills/system-deep-loop/runtime/scripts/codex-dispatch.cjs` | Single-shot Codex transport and PID cleanup reference | Read-only behavior contract |
 | `.opencode/skills/system-deep-loop/runtime/tests/stress/cli-adapter/` | Seven stress files, fixtures, shims, manifest, validator | Implemented and verified |
-| `.opencode/skills/cli-external-orchestration/cli-*/manual-testing-playbook/stress/` | 84 adapter snippets | Implemented and validated |
-| `.opencode/skills/cli-external-orchestration/manual-testing-playbook/fanout-stress/` | 14 fan-out snippets | Implemented and validated |
+| `.opencode/skills/system-cli-orchestration/cli-*/manual-testing-playbook/stress/` | 84 adapter snippets | Implemented and validated |
+| `.opencode/skills/system-cli-orchestration/manual-testing-playbook/fanout-stress/` | 14 fan-out snippets | Implemented and validated |
 | `.opencode/skills/system-spec-kit/templates/stress-test/` | Findings contract | Read-only; no final runtime defect triggered rendering |
 <!-- /ANCHOR:scope -->
 
@@ -370,5 +370,5 @@ No design questions remain. The frozen fan-out support probe demonstrates destru
 - **Decision Records**: See `decision-record.md`
 - **Live executor contract**: `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts`
 - **Fan-out runtime**: `.opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`
-- **CLI skill roster**: `.opencode/skills/cli-external-orchestration/mode-registry.json`
+- **CLI skill roster**: `.opencode/skills/system-cli-orchestration/mode-registry.json`
 <!-- /ANCHOR:related-docs -->

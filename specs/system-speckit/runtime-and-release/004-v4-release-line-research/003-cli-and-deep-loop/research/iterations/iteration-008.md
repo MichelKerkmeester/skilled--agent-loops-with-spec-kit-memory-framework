@@ -140,8 +140,8 @@ records that `fork` and `completed-continue` are "deferred and no longer runtime
 ### f-iter008-006 — P1 (canon contradiction) — persona injection is required by the hub, impossible in the pack, and rejected by the executor policy
 
 The hub mandates it twice: "Attach the resolved agent persona to every external-CLI dispatch"
-[SOURCE: .skilled/skills/cli-external-orchestration/SKILL.md:189] and names itself the canonical
-contract owner [SOURCE: .skilled/skills/cli-external-orchestration/SKILL.md:217]. But the prompt pack
+[SOURCE: .skilled/skills/system-cli-orchestration/SKILL.md:189] and names itself the canonical
+contract owner [SOURCE: .skilled/skills/system-cli-orchestration/SKILL.md:217]. But the prompt pack
 has no persona block (zero `persona` hits in
 [SOURCE: .skilled/skills/system-deep-loop/deep-research/assets/prompt-pack-iteration.md.tmpl:1] and
 zero in the 2,300-line dispatch YAML), and the executor schema *rejects* `agentPersona` for exactly

@@ -80,7 +80,7 @@ Status: Planned. No task is started.
 
 ### Lane B — stale rosters and counts
 
-- [ ] T009 [P] `cli-external-orchestration`: correct four executor packets to the six the registry declares, at all
+- [ ] T009 [P] `system-cli-orchestration`: correct four executor packets to the six the registry declares, at all
       four occurrences in the root. Covers `RC-005-01`.
 - [ ] T010 [P] `sk-prompt`: replace the retired `prompt-improve` and `prompt-models` identifiers with
       `sk-prompt-improve` and `sk-prompt-models`, matching both the registry keys and the on-disk directories. Covers
@@ -123,7 +123,7 @@ Status: Planned. No task is started.
       current adapter entry.
 - [ ] T023 Reshape the advisor root from two-column Feature/File tables to the governing
       H3/Description/Current-Reality/Source-Files form, **before** any parity rule is applied. Covers `RC-007-05`.
-- [ ] T024 [B] Apply description parity at the ruled strictness across `cli-external-orchestration`, `mcp-tooling`,
+- [ ] T024 [B] Apply description parity at the ruled strictness across `system-cli-orchestration`, `mcp-tooling`,
       `sk-git`, `sk-doc` and `sk-prompt`. Covers `RC-005-03`, `RC-005-04`, `RC-006-07`, `RC-006-08`, `RC-007-06`.
       **OPERATOR-DECISION (Q2).**
 - [ ] T025 [P] `sk-git` GitKraken: add the currently documented provider to the catalog scope. Covers `RC-006-04`.

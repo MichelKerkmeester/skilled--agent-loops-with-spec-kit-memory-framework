@@ -91,7 +91,7 @@ string, not these files.
 - [ ] `node .skilled/bin/sync-agent-roster.cjs --check` exits 0, and `rg -c '@design' .skilled/agents/orchestrate.md` prints 3 or more
 - [ ] `rg -l -i '^## [0-9]+\. ROUTING SCAN' .skilled/agents` prints no path
 - [ ] `wc -w .skilled/agents/*.md` prints a total of 50000 or lower
-- [ ] `rg -c -i 'tool mapping' .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` prints 1 or more
+- [ ] `rg -c -i 'tool mapping' .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` prints 1 or more
 - [ ] `node .skilled/bin/check-agent-mirror-sync.cjs` exits 0, and `validate.sh specs/agents/006-agent-contract-and-registry-alignment --recursive --strict` prints only `RESULT: PASSED` result lines
 <!-- /ANCHOR:completion -->
 

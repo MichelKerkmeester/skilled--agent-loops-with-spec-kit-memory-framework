@@ -67,7 +67,7 @@ Substantial fixes (fresh GPT-5.6 LUNA MAX per defect, orchestrator-verified):
 - [x] T010 [P] mcp-click-up config/auth/namespace corrected across SKILL.md + README + references [EVIDENCE: `6ff2546493`; 0 stale markers vs `.utcp_config.json`; gate PASS]
 - [x] T011 [P] system-deep-loop hub: 8th alignment mode added across SKILL.md/README/descriptor/graph [EVIDENCE: `6ff2546493`; parent-skill-check 0 warnings]
 - [x] T012 [P] sk-doc hub: create-diff + create-changelog added to layout/references/descriptor [EVIDENCE: `6ff2546493`; both present in SKILL.md + description.json]
-- [x] T013 [P] cli-external-orchestration: descriptor/graph/README synced with cli-codex [EVIDENCE: `6ff2546493`; parent-skill-check 0 warnings]
+- [x] T013 [P] system-cli-orchestration: descriptor/graph/README synced with cli-codex [EVIDENCE: `6ff2546493`; parent-skill-check 0 warnings]
 - [x] T014 Followup: `package_skill.py` branches on packetKind: surface [EVIDENCE: `c3352a176a`; both surface packets PASS `--strict`, non-surface unaffected]
 <!-- /ANCHOR:phase-2 -->
 

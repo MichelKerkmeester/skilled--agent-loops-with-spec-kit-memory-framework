@@ -28,8 +28,8 @@ Mode: review
 Dimension: correctness
 Review Target: The playbook path repair commits 41302e72be..HEAD on branch worktrees/118-playbook-paths: the validator change (symlink and .skilled/release/ rules plus tests) and the backticked path corrections across 223 manual-testing-playbook files
 Review Scope Files: Focus files this iteration (the full 234-file list is reviewScopeFiles in deep-review-config.json):
-- Every changed file under .skilled/skills/cli-external-orchestration/*/manual-testing-playbook/ (127 files across cli-claude-code, cli-codex, cli-cursor, cli-devin, cli-hermes, cli-opencode, cli-pi).
-Diff: git diff 41302e72be..HEAD -- .skilled/skills/cli-external-orchestration
+- Every changed file under .skilled/skills/system-cli-orchestration/*/manual-testing-playbook/ (127 files across cli-claude-code, cli-codex, cli-cursor, cli-devin, cli-hermes, cli-opencode, cli-pi).
+Diff: git diff 41302e72be..HEAD -- .skilled/skills/system-cli-orchestration
 Questions: does each rewritten backticked path name the file the scenario actually means (open the target and compare with the scenario's intent)? Did any rewrite change a scenario's commands or expected results beyond the path? Was any table row removed that the scenario still needs? Sample at least 25 files across all seven packages.
 Proof command: node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package <package-id>
 Prior Findings: P0=0 P1=1 P2=2

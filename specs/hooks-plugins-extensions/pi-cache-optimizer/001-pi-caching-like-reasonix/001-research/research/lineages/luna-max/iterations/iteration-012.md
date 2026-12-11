@@ -12,7 +12,7 @@ Verify whether MCP is a Pi core capability, how it relates to RPC, and whether e
 
 - Pi's official usage documentation explicitly describes the core as intentionally small and says it does not include built-in MCP, sub-agents, plan mode, to-dos, permission popups, or background bash. These workflows can be built or installed as extensions or packages. [SOURCE: https://pi.dev/docs/latest/usage]
 - Pi RPC is a headless JSON protocol over stdin/stdout for embedding Pi or building custom UIs. It is a process-control surface, not an MCP client/server implementation. [SOURCE: https://pi.dev/docs/latest/rpc]
-- The local cli-pi integration references preserve the same boundary: third-party MCP packages and Pi RPC should not be conflated with first-party core features. [SOURCE: .opencode/skills/cli-external-orchestration/cli-pi/references/mcp-and-third-party-packages.md]
+- The local cli-pi integration references preserve the same boundary: third-party MCP packages and Pi RPC should not be conflated with first-party core features. [SOURCE: .opencode/skills/system-cli-orchestration/cli-pi/references/mcp-and-third-party-packages.md]
 - MCP is not necessary for a prompt-cache optimizer. Adding it would enlarge the trust, lifecycle, and configuration surface without improving prefix stability or provider cache telemetry. It is a separate integration choice, not part of the minimal plugin contract. [INFERENCE: https://pi.dev/docs/latest/usage; https://pi.dev/docs/latest/rpc]
 
 ## Ruled Out
@@ -33,7 +33,7 @@ Verify whether MCP is a Pi core capability, how it relates to RPC, and whether e
 
 - `https://pi.dev/docs/latest/usage`
 - `https://pi.dev/docs/latest/rpc`
-- `.opencode/skills/cli-external-orchestration/cli-pi/references/mcp-and-third-party-packages.md`
+- `.opencode/skills/system-cli-orchestration/cli-pi/references/mcp-and-third-party-packages.md`
 - `.opencode/specs/hooks/008-pi-caching-like-reasonix/lumo.md:23-32`
 
 ## Assessment

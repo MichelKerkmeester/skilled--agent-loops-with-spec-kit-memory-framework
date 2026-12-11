@@ -23,7 +23,7 @@
 
 - Type: drift (docs vs code) plus an unenforced guard (bug class).
 - Release introduced: v4.0.2.0.
-- `hard-rules.json` contains exactly 13 entries [SOURCE: .skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json:1], and the packet calls them "the thirteen rules this shape satisfies" [SOURCE: .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/cli-reference.md:201].
+- `hard-rules.json` contains exactly 13 entries [SOURCE: .skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json:1], and the packet calls them "the thirteen rules this shape satisfies" [SOURCE: .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/cli-reference.md:201].
 - The builder enforces twelve of them. The mapping is:
 
 | Rule id | Enforced | Evidence |
@@ -42,18 +42,18 @@
 | `no-repo-root-dotenv` | **no** | `cwd` is `path.resolve(options.lineageDir)`; `repoRoot` is in scope but never compared [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:3005] [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:3056] |
 | `mcp-opt-in-only` | yes | only `code_mode` is allowed, and the MCP patch is added only when named [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:3034] |
 
-- The unenforced rule is the same cwd gap iteration 1 recorded as F1. This iteration ties it to the rule inventory: `no-repo-root-dotenv` [SOURCE: .skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json:69] has no corresponding check in the builder.
+- The unenforced rule is the same cwd gap iteration 1 recorded as F1. This iteration ties it to the rule inventory: `no-repo-root-dotenv` [SOURCE: .skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json:69] has no corresponding check in the builder.
 - Impact: the packet's "thirteen rules this shape satisfies" overstates enforcement by one. The normal fan-out caller passes a lineage directory under `specs/`, so the gap is defense-in-depth, not a demonstrated live failure.
 - Confidence: high. All 13 ids were checked against the builder body.
-- Verify: `node -e "console.log(require('./.skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json').length)"` prints 13; `rg -n "cwd: path.resolve\\(options.lineageDir\\)" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`.
+- Verify: `node -e "console.log(require('./.skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json').length)"` prints 13; `rg -n "cwd: path.resolve\\(options.lineageDir\\)" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`.
 
 ### F5 — P2 improvement: the DSH roster and version pin are split across the registry and the runner, and the registry predicate is test-only
 
 - Type: improvement (parity and maintainability).
 - Release introduced: v4.0.2.0.
-- `executor-config.ts` exports `DSH_SUPPORTED_MODELS` with exactly two ids and `DSH_DEFAULT_MODEL` [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:264] [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:270], plus `isDshModelAllowed` [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:272]. It exports no `DSH_VERSION`; the pin lives only in the runner [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2948] and the packet [SOURCE: .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/cli-reference.md:53].
+- `executor-config.ts` exports `DSH_SUPPORTED_MODELS` with exactly two ids and `DSH_DEFAULT_MODEL` [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:264] [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:270], plus `isDshModelAllowed` [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:272]. It exports no `DSH_VERSION`; the pin lives only in the runner [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2948] and the packet [SOURCE: .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/cli-reference.md:53].
 - The builder duplicates the roster in `DSH_ALLOWED_MODELS` and does not call the registry predicate [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2943]. `isDshModelAllowed` is exercised only by unit tests [SOURCE: .skilled/skills/system-deep-loop/runtime/tests/unit/executor-config.vitest.ts:1058]; a test does assert that the two rosters and defaults are equal [SOURCE: .skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts:1870].
-- The three sources agree today: packet roster `deepseek-v4.1-flash-1017` and `deepseek-v4.1-flash` [SOURCE: .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/providers-and-models.md:45], registry roster and default [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:264], runner roster and default [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2943]. The installed binary reports `0.2.2-rc.1`, matching the pin.
+- The three sources agree today: packet roster `deepseek-v4.1-flash-1017` and `deepseek-v4.1-flash` [SOURCE: .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/providers-and-models.md:45], registry roster and default [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:264], runner roster and default [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2943]. The installed binary reports `0.2.2-rc.1`, matching the pin.
 - Impact: no live behavior is wrong. A registry consumer cannot validate the binary pin without importing the 4,327-line runner, and a roster edit that misses the runner literal is caught only by the unit test.
 - Confidence: high that the constants agree; medium on how much the split matters operationally.
 - Verify: `rg -n "DSH_VERSION" .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts` returns no match; `rg -n "DSH_ALLOWED_MODELS|DSH_VERSION" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`.
@@ -63,11 +63,11 @@
 - Type: drift check; no defect found.
 - Release introduced: v4.0.0.13.
 - The note says the unpinned default is `llmgateway/deepseek-v4.1-flash-1017` at its `max` variant, with `#max` on OpenCode 2 and `--variant max` on OpenCode 1 [SOURCE: .skilled/changelog/skilled/v4.0.0.13.md:103].
-- `cli-opencode/SKILL.md` states the same default, variant and format for both versions [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:103].
+- `cli-opencode/SKILL.md` states the same default, variant and format for both versions [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:103].
 - The builder agrees: `OPENCODE_DEFAULT_MODEL` is `llmgateway/deepseek-v4.1-flash-1017` [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2604]; `pinReasoningEffortForModel` returns `max` for the V4.1 Flash regex [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2457] [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2462]; OpenCode 2 appends `#max` [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2522], and OpenCode 1 pushes `--variant max` [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2499].
 - The note also claims `opencode.json` sets the same default for both versions. That file was not opened this iteration, so the claim is UNKNOWN, not contradicted.
 - Confidence: high for the note/SKILL/builder parity.
-- Verify: `rg -n "OPENCODE_DEFAULT_MODEL" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`; `rg -n "llmgateway/deepseek-v4.1-flash-1017" .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md`.
+- Verify: `rg -n "OPENCODE_DEFAULT_MODEL" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`; `rg -n "llmgateway/deepseek-v4.1-flash-1017" .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md`.
 
 ## Questions Answered
 
@@ -84,7 +84,7 @@
 - Can any caller pass a `lineageDir` that resolves to the repository root, making F4's missing guard reachable?
 - Does the deep-loop prompt builder load the packet's `cli-reference.md` and `prompt-quality-card.md` as `SKILL.md` §2 says every run does?
 - Are there live Hermes references outside the three focus directories, e.g. in `.skilled/hooks/**`, runtime mirrors, root commands or generated `.dsh/` adapters?
-- Single-executor dispatch, mode retirement, convergence, write containment, cli-classifier/cli-jev, hub canon, over-engineering, UX and extension remain open from the strategy.
+- Single-executor dispatch, mode retirement, convergence, write containment, hub canon, over-engineering, UX and extension remain open from the strategy.
 
 ## Next Focus
 

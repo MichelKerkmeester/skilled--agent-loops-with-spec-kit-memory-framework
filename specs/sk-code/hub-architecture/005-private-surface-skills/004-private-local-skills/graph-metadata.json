@@ -50,18 +50,18 @@
       "decision-record.md",
       "implementation-summary.md",
       "scratch/orchestrator-steps.md",
-      ".skilled/bin/system-skill-advisor-launcher.cjs",
       ".skilled/bin/launcher-private-skill-roots.vitest.ts",
       "scratch/review-round-1.md",
       "scratch/link-audit-logical.sh",
       ".skilled/skills/sk-code/sk-code-skilled/references/shared/workflow-guardrails.md",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill_graph_compiler.py",
       ".skilled/skills/sk-git/graph-metadata.json",
       "specs/sk-code/hub-architecture/005-private-surface-skills/004-private-local-skills/decision-record.md",
       "scratch/commit-message-webflow.txt",
       "scratch/commit-message-obsidian.txt",
       "specs/sk-code/hub-architecture/005-private-surface-skills/004-private-local-skills/implementation-summary.md",
-      "specs/sk-code/hub-architecture/005-private-surface-skills/004-private-local-skills/scratch/review-round-1.md"
+      "specs/sk-code/hub-architecture/005-private-surface-skills/004-private-local-skills/scratch/review-round-1.md",
+      "specs/sk-code/hub-architecture/005-private-surface-skills/004-private-local-skills/acceptance-criteria.md",
+      "specs/sk-code/hub-architecture/005-private-surface-skills/004-private-local-skills/description.json"
     ],
     "entities": [
       {
@@ -85,7 +85,7 @@
       {
         "name": "acceptance-criteria.md",
         "kind": "doc",
-        "path": "acceptance-criteria.md",
+        "path": "specs/sk-code/hub-architecture/005-private-surface-skills/004-private-local-skills/acceptance-criteria.md",
         "source": "derived"
       },
       {
@@ -113,12 +113,6 @@
         "source": "derived"
       },
       {
-        "name": "system-skill-advisor-launcher.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/system-skill-advisor-launcher.cjs",
-        "source": "derived"
-      },
-      {
         "name": "launcher-private-skill-roots.vitest.ts",
         "kind": "test",
         "path": ".skilled/bin/launcher-private-skill-roots.vitest.ts",
@@ -143,12 +137,6 @@
         "source": "derived"
       },
       {
-        "name": "skill_graph_compiler.py",
-        "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill_graph_compiler.py",
-        "source": "derived"
-      },
-      {
         "name": "graph-metadata.json",
         "kind": "config",
         "path": ".skilled/skills/sk-git/graph-metadata.json",
@@ -164,6 +152,12 @@
         "name": "commit-message-obsidian.txt",
         "kind": "file",
         "path": "scratch/commit-message-obsidian.txt",
+        "source": "derived"
+      },
+      {
+        "name": "description.json",
+        "kind": "config",
+        "path": "specs/sk-code/hub-architecture/005-private-surface-skills/004-private-local-skills/description.json",
         "source": "derived"
       },
       {
@@ -207,11 +201,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The shipped sk-code hub carried two large evidence surfaces, `.skilled/skills/sk-code/sk-code-webflow/` (1.5M) and `.skilled/skills/sk-code/sk-code-obsidian/` (504K), 226 tracked files together",
     "created_at": "2026-10-23T07:03:40Z",
-    "last_save_at": "2026-11-10T05:20:39.493Z",
+    "last_save_at": "2026-12-11T15:08:52.348Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -223,13 +223,13 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:462adbecd519b2acb1eac6af42f6311a0b3c3dff726bb2f99282ae9853e54142",
+    "source_fingerprint": "sha256:07d2a25d58bd27ed382805207f74f8711bfd3134bf7ecae01b80ef1dab9816c9",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "cef89be0a7fc3ec1e15d2abc604dced2040fd182ed9a9909e55ab00facaae605",
+      "spec.md": "e846aff7b65d160dbd05c22997541aa4ac768c3c8b93e0d85f58b5fe2cd08886",
       "plan.md": "8a5c49207ee0445c237093e65846ca3b4f32af666d898b426c279980e4544950",
       "tasks.md": "f5d1cf865b9b6aa3d3d3bbac5f3f53184185f12ac30a3954ccd36c6d381792f9",
-      "decision-record.md": "a21069d7a9a1bcf43fe0990db74db8c5eb28a4f019bde70507c7188a61ca2c9d",
+      "decision-record.md": "628310c8d9f7c366305d977eda133a21d8c9e886cd831a3b2ee6957178e46fd5",
       "implementation-summary.md": "97a3afba7718fcfa8c7448ce319d96f981f4e68bab04bdf024a0767b1f89b589"
     },
     "last_active_at": null

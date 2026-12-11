@@ -7,7 +7,6 @@
 // credential and writes no file.
 //
 // Usage:
-//   node cite-drift-scan.mjs [--corpus <skills|specs|all>] [--draw --seed <n>] [--jev] [--out <dir>] [--labels <file>]
 //
 // Exit codes: 0 = report printed, a skipped or stopped arm included; 2 = bad
 // invocation or unreadable input, refused before any call.
@@ -20,7 +19,6 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { spawnClassifierCall } from '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/086-okf-adoption-research/.skilled/skills/cli-classifier/shared/scripts/jev-transport.mjs';
 
 // ───────────────────────────────────────────────────────────────────
 // 1. CONSTANTS
@@ -70,7 +68,6 @@ function hasClaim(claim) {
 }
 
 /** Usage line printed when an invocation misses an input. */
-export const USAGE = 'usage: node cite-drift-scan.mjs [--corpus <skills|specs|all>] [--moved] [--draw --seed <n>] [--jev] [--out <dir>] [--labels <file>]';
 
 /** Prefix redirect table beside the script, derived from the git rename record. */
 export const REDIRECTS_PATH = path.join(SCRIPT_DIR, 'cite-drift-redirects.json');
@@ -131,7 +128,6 @@ export const CALL_TIMEOUT_MS = 90000;
 export const MARGIN_LINE = 'margin: 0.10';
 
 /** Every keep-rule check in its order, restated for the report reader. */
-export const KEEP_RULE_LINE = 'keep rule: coverage 10*M >= 9*K, then precision 5*TP >= 4*(TP+FP) with TP+FP >= 1, then margin 10*(A-B) >= M, then sign test p < 0.05, then for jev flips 10*F <= 3*M';
 
 /** The fixed `-q` text every model call carries, printed before the first call. */
 export const INSTRUCTION = 'Does the cited code window still show what the citing sentence claims?';
@@ -1093,7 +1089,6 @@ export function binomialTail(k, n) {
 
 /**
  * A column's verdict, the first failed keep-rule check deciding, in this
- * order: coverage, precision, margin, the sign test, then flips for a Jev
  * column. The sign test's p rides on every outcome.
  * @param {{ backend: string, K: number, M: number, A: number, B: number, W: number, L: number, TP: number, FP: number, F: number }} counts
  * @returns {{ verdict: 'keep'|'kill (precision)'|'stop (coverage)'|'stop (margin)'|'stop (sign test)'|'stop (flips)', p: number }}
@@ -1104,13 +1099,11 @@ export function decideVerdict({ backend, K, M, A, B, W, L, TP, FP, F }) {
   if (!(TP + FP >= 1 && 5 * TP >= 4 * (TP + FP))) return { verdict: 'kill (precision)', p: sign.p };
   if (!(10 * (A - B) >= M)) return { verdict: 'stop (margin)', p: sign.p };
   if (!sign.below) return { verdict: 'stop (sign test)', p: sign.p };
-  if (backend === 'jev' && !(10 * F <= 3 * M)) return { verdict: 'stop (flips)', p: sign.p };
   return { verdict: 'keep', p: sign.p };
 }
 
 /**
  * The notice a column prints before its verdict when the report an earlier run
- * left behind names another identity: a changed Jev provider or model. Null
  * when no earlier column exists or it matches the identity this run used.
  * @param {string} backend
  * @param {object|null} stored Parsed report from an earlier run.
@@ -1120,17 +1113,13 @@ export function decideVerdict({ backend, K, M, A, B, W, L, TP, FP, F }) {
 function requalifyNotice(backend, stored, identity) {
   const prior = stored?.columns?.[backend];
   if (prior === undefined || prior === null) return null;
-  if (backend === 'jev' && (prior.provider !== identity.provider || prior.model !== identity.model)) {
     return 'requalify: model changed';
   }
   const previousMeasurement = stored?.measurement ?? {};
-  if (backend === 'jev' && previousMeasurement.instructionSha256 !== identity.instructionSha256) {
     return 'requalify: instruction changed';
   }
-  if (backend === 'jev' && previousMeasurement.keepRuleSha256 !== identity.keepRuleSha256) {
     return 'requalify: keep rule changed';
   }
-  if (backend === 'jev' && previousMeasurement.rowSetSha256 !== identity.rowSetSha256) {
     return 'requalify: row set changed';
   }
   return null;
@@ -1165,7 +1154,6 @@ function measurementIdentity(rows) {
 /**
  * One column's verdict line: the verdict, every count, the sign test's p at
  * four significant digits, the labels hash and the column's identity suffix.
- * The flips count is the Jev column's own. A stored report that names another
  * identity puts its requalify notice on the line ahead of the verdict.
  * @param {{ backend: string, verdict: string, K: number, M: number, A: number, B: number, W: number, L: number, TP: number, FP: number, F: number, p: number, stored?: object|null, model?: string, provider?: string, instructionSha256?: string, keepRuleSha256?: string, rowSetSha256?: string }} summary
  * @param {string} labelsSha Truncated hash of the labels the column measured.
@@ -1386,18 +1374,14 @@ export function buildReport({ census, labels, comparators, measurement = {}, col
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 7. JEV ARM
 // ───────────────────────────────────────────────────────────────────
 
 // The gate reads the pinned version and the credential the binary resolves
 // itself; the arm asks every row three times so a flip rate can be read from
 // the repeated answers, and every call carries the same provider.
 
-/** Pinned jev version the gate accepts. */
-export const JEV_VERSION = 'jev 0.6.2';
 
 /** Maximum calls per row; only a borderline screen uses all three. */
-export const JEV_RERUNS = 3;
 
 /** Wait behind the one retry an exit 4 earns. */
 export const BACKOFF_MS = 2000;
@@ -1408,12 +1392,7 @@ export const BACKOFF_MS = 2000;
  * @param {{ out: (line: string) => void, env: Record<string, string|undefined>, timeoutMs: number }} ctx Line writer, environment and per-call timeout.
  * @returns {{ passed: boolean, path: string|null, provider: string, reason?: string }} True when the gate passed; a failed gate carries the skip line it printed.
  */
-export function jevGate(ctx) {
-  const provider = ctx.env.JEV_PROVIDER || 'official';
-  const path = which('jev', ctx.env);
-  ctx.out(`jev: path=${path ?? 'none'} provider=${provider}`);
   if (path === null) {
-    const skipLine = 'jev arm skipped: jev not on PATH';
     ctx.out(skipLine);
     return { passed: false, path, provider, reason: skipLine };
   }
@@ -1427,16 +1406,12 @@ export function jevGate(ctx) {
   const version = spawnSync(path, ['--version'], opts);
   const trimmed = (version.stdout ?? '').trim();
   const found = trimmed === '' ? '' : trimmed.split('\n')[0];
-  if (found !== JEV_VERSION) {
-    const skipLine = 'jev arm skipped: version';
     ctx.out(skipLine);
-    ctx.out(`jev: found=${JSON.stringify(found)} path=${path}`);
     return { passed: false, path, provider, reason: skipLine };
   }
 
   const auth = spawnSync(path, ['auth', 'status', '--provider', provider], opts);
   if (auth.status !== 0) {
-    const skipLine = 'jev arm skipped: no credential';
     ctx.out(skipLine);
     return { passed: false, path, provider, reason: skipLine };
   }
@@ -1448,7 +1423,6 @@ export function jevGate(ctx) {
  * A row's flag uses its lowest probability while its modal flag and dissent
  * count remain available for reporting. A stop leaves the column unprinted.
  * @param {{ rows: Array<object>, windows: Map<string, { sentence: string, claim?: string, windowText: string }>, labelsSha: string }} plan
- * @param {{ path: string, provider: string }} gate Passing jevGate result.
  * @param {{ out: (line: string) => void, env: Record<string, string|undefined>, timeoutMs: number, backoffMs: number, callLog: { append: (record: object) => void }, stored: object|null }} ctx Line writer, environment, timeout, retry wait, the call log and an earlier run's report.
  * @returns {Promise<{ column: object, outcomes: Array<object> } | { stopped: string, partialRows: number }>}
  */
@@ -1467,15 +1441,12 @@ export async function runJevArm(plan, gate, ctx) {
   }
   const K = labeled.length;
   const identity = measurementIdentity(labeled);
-  const maxChars = chars * JEV_RERUNS;
-  ctx.out(`jev: payload: committed skill-doc claims and tracked-file windows; planned calls: ${ready.length} screening + up to ${ready.length * (JEV_RERUNS - 1)} adaptive + 1 auth; estimated input tokens (max): ${Math.ceil(maxChars / 4)}`);
 
   const wallTimes = [];
   let finished = 0;
 
   const stop = (line) => {
     ctx.out(line);
-    ctx.out(`jev: partial rows=${finished}`);
     return { stopped: line, partialRows: finished };
   };
 
@@ -1496,20 +1467,14 @@ export async function runJevArm(plan, gate, ctx) {
     rerun: null,
     wallMs: auth.wallMs,
     exitCode: auth.code,
-    backend: 'jev',
     probability: null,
     flag: null,
     status: auth.code === 0 ? 'measured' : 'unmeasured',
-    jevVersion: '0.6.2',
     provider: gate.provider,
     model,
   });
   if (auth.code !== 0) {
-    if (auth.code === 3) return stop('jev arm stopped: key rejected');
-    if (auth.code === 130) return stop('jev arm stopped: interrupted');
-    return stop('jev arm stopped: auth test failed');
   }
-  ctx.out(`jev: auth test provider=${gate.provider} model=${model}`);
 
   const answers = new Map();
   for (const { row, state } of ready) {
@@ -1535,12 +1500,10 @@ export async function runJevArm(plan, gate, ctx) {
           rerun,
           wallMs: call.wallMs,
           exitCode: call.code,
-          backend: 'jev',
           transport: call.transport,
           probability: null,
           flag: null,
           status: 'unmeasured',
-          jevVersion: '0.6.2',
           provider: gate.provider,
           model,
         });
@@ -1568,11 +1531,8 @@ export async function runJevArm(plan, gate, ctx) {
           status = 'measured';
         }
       } else if (call.code === 2) {
-        stopLine = 'jev arm stopped: usage error';
       } else if (call.code === 3) {
-        stopLine = 'jev arm stopped: key rejected';
       } else if (call.code === 130) {
-        stopLine = 'jev arm stopped: interrupted';
       }
 
       ctx.callLog.append({
@@ -1580,12 +1540,10 @@ export async function runJevArm(plan, gate, ctx) {
         rerun,
         wallMs: call.wallMs,
         exitCode: call.code,
-        backend: 'jev',
         transport: call.transport,
         probability,
         flag,
         status,
-        jevVersion: '0.6.2',
         provider: gate.provider,
         model,
       });
@@ -1593,7 +1551,6 @@ export async function runJevArm(plan, gate, ctx) {
       reruns.push({ probability, flag, measured: status === 'measured' });
       if (rerun === 0 && status === 'measured'
         && probability >= ADAPTIVE_RERUN_MIN && probability <= ADAPTIVE_RERUN_MAX) {
-        rerunLimit = JEV_RERUNS;
       }
     }
 
@@ -1668,20 +1625,14 @@ export async function runJevArm(plan, gate, ctx) {
   }
 
   const { M, A, B, W, L, TP, FP, F } = totals;
-  const { verdict, p } = decideVerdict({ backend: 'jev', K, M, A, B, W, L, TP, FP, F });
   const latency = { p50: nearestRank(wallTimes, 0.5), p95: nearestRank(wallTimes, 0.95) };
-  ctx.out(`column jev: rows=${K} measured=${M} unmeasured=${K - M} latency_p50_ms=${latency.p50 ?? 'none'} latency_p95_ms=${latency.p95 ?? 'none'}`);
   for (const [kind, counts] of Object.entries(kinds)) {
-    ctx.out(`column jev.${kind}: rows=${counts.K} measured=${counts.M} unmeasured=${counts.K - counts.M} A=${counts.A} B=${counts.B} W=${counts.W} L=${counts.L} TP=${counts.TP} FP=${counts.FP}`);
   }
   const liveSign = binomialTail(kinds.live.W, kinds.live.W + kinds.live.L);
-  ctx.out(`sign test jev.live: W=${kinds.live.W} L=${kinds.live.L} p=${liveSign.p.toPrecision(4)}`);
   const brier = brierScore(scored);
-  ctx.out(`brier jev: ${brier === null ? 'none' : brier.toFixed(4)}`);
 
   const line = verdictLine(
     {
-      backend: 'jev', verdict, K, M, A, B, W, L, TP, FP, F, p,
       stored: ctx.stored,
       provider: gate.provider,
       model,
@@ -1690,13 +1641,11 @@ export async function runJevArm(plan, gate, ctx) {
       rowSetSha256: identity.rowSetSha256,
     },
     plan.labelsSha,
-    `jev_version=0.6.2 provider=${gate.provider} model=${model}`,
   );
   for (const text of line.split('\n')) ctx.out(text);
 
   return {
     column: {
-      backend: 'jev',
       verdict,
       K,
       M,
@@ -1709,7 +1658,6 @@ export async function runJevArm(plan, gate, ctx) {
       F,
       p,
       latency,
-      jevVersion: '0.6.2',
       provider: gate.provider,
       model,
       instructionSha256: identity.instructionSha256,
@@ -1762,7 +1710,6 @@ export async function main(argv, deps = {}) {
       options: {
         draw: { type: 'boolean' },
         seed: { type: 'string' },
-        jev: { type: 'boolean' },
         out: { type: 'string' },
         labels: { type: 'string' },
         corpus: { type: 'string' },
@@ -1781,14 +1728,11 @@ export async function main(argv, deps = {}) {
     err(`--corpus needs one of ${CORPORA.join(', ')}`);
     return 2;
   }
-  // Draw pools and the Jev payload are built from skill docs only.
   if (values.draw === true && corpus !== 'skills') {
     err('--draw reads the skills corpus only');
     return 2;
   }
 
-  if (values.jev === true && (typeof values.out !== 'string' || values.out === '')) {
-    err('--jev needs --out <dir> so every call is recorded');
     return 2;
   }
 
@@ -1883,7 +1827,6 @@ export async function main(argv, deps = {}) {
     out(line);
   }
 
-  const armsRequested = values.jev === true;
   let callLog = null;
   let stored = null;
   if (armsRequested) {
@@ -1896,16 +1839,10 @@ export async function main(argv, deps = {}) {
   const skipped = {};
   let outcomes = [];
 
-  // The Jev arm runs on its own gate; a failed check prints its skip line and
   // leaves every earlier line as it was.
-  if (values.jev === true) {
-    const check = jevGate({ out, env, timeoutMs });
     if (!check.passed) {
-      skipped.jev = check.reason;
     } else if (summary.gate !== 'planned') {
-      const line = `jev arm skipped: ${summary.gate === 'stop' ? 'label gate' : summary.gate}`;
       out(line);
-      skipped.jev = line;
     } else {
       const labelsSha = labelsText === null ? 'none' : sha256Hex(labelsText).slice(0, 12);
       const result = await runJevArm(
@@ -1914,10 +1851,8 @@ export async function main(argv, deps = {}) {
         { out, env, timeoutMs, backoffMs, callLog, stored },
       );
       if (result.stopped === undefined) {
-        columns.jev = result.column;
         outcomes = result.outcomes;
       } else {
-        stopped.jev = { line: result.stopped, partialRows: result.partialRows };
       }
     }
   }

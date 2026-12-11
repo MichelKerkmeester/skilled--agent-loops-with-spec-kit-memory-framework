@@ -14,7 +14,7 @@ Recorded on 2026-10-28 from the alignment run over `ceb89382e4^..76585ec323`, wi
 
 | Row | Exit | Last output line |
 |-----|------|------------------|
-| `S2-skill-package` on `cli-external-orchestration/cli-devin` | 1 | `Result: FAIL`, because `SKILL.md` is over 5000 words |
+| `S2-skill-package` on `system-cli-orchestration/cli-devin` | 1 | `Result: FAIL`, because `SKILL.md` is over 5000 words |
 | `S2-validate-document` on `sk-create-skill/assets/parent-skill/scaffold/hub-skill-scaffold.md` | 1 | `Fix: Add section with name containing "overview"` |
 | `S2-validate-document` on `sk-create-skill/assets/parent-skill/scaffold/packet-skill-scaffold.md` | 1 | `Fix: Add section with name containing "overview"` |
 | `S2-validate-document` on `sk-create-skill/assets/skill/skill-scaffold-template.md` | 1 | `Fix: Add section with name containing "overview"` |

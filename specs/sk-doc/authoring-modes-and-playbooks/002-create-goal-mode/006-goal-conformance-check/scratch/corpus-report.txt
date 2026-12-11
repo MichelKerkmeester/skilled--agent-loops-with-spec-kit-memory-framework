@@ -4,41 +4,22 @@ missing-binding-row_findings=203
 placeholder_findings=83
 criteria-count_findings=35
 parent-budget_findings=4
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 001-deep-research/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 002-hermes-contract-pin/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 003-deep-loop-executor-support/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 004-cli-hermes-skill-packet/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 005-hermes-runtime-folder/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 006-hermes-hook-and-plugin-layer/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 007-hermes-model-registry-and-routing/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 008-hermes-playbook-and-catalog/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 009-docs-governance-and-closeout/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 011-dispatch-preflight-parity-research/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 012-runtime-surface-parity-research/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 013-close-silent-preflight-holes/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 014-extend-dispatch-coverage/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 015-wire-executor-builders/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-external-orchestration/071-cli-hermes-creation: no binding-table target row for 016-dispatch-enforcement-ci-guard/goal.md
-[check-goal] FINDING criteria-count specs/cli-external-orchestration/071-cli-hermes-creation: completion criteria count is 11; expected 3 through 7
-[check-goal] FINDING placeholder specs/cli-jev/001-cli-jev-creation/001-jev-contract-research-and-pin: decision table contains unfilled template text
-[check-goal] FINDING placeholder specs/cli-jev/001-cli-jev-creation/001-jev-contract-research-and-pin: completion criterion contains unfilled template text
-[check-goal] FINDING placeholder specs/cli-jev/001-cli-jev-creation/001-jev-contract-research-and-pin: completion criterion contains unfilled template text
-[check-goal] FINDING placeholder specs/cli-jev/001-cli-jev-creation/001-jev-contract-research-and-pin: completion criterion contains unfilled template text
-[check-goal] FINDING placeholder specs/cli-jev/001-cli-jev-creation/002-cli-jev-skill-packet: decision table contains unfilled template text
-[check-goal] FINDING placeholder specs/cli-jev/001-cli-jev-creation/002-cli-jev-skill-packet: completion criterion contains unfilled template text
-[check-goal] FINDING placeholder specs/cli-jev/001-cli-jev-creation/002-cli-jev-skill-packet: completion criterion contains unfilled template text
-[check-goal] FINDING placeholder specs/cli-jev/001-cli-jev-creation/002-cli-jev-skill-packet: completion criterion contains unfilled template text
-[check-goal] FINDING missing-binding-row specs/cli-jev/001-cli-jev-creation: no binding-table target row for 001-jev-contract-research-and-pin/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-jev/001-cli-jev-creation: no binding-table target row for 002-cli-jev-skill-packet/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-jev/001-cli-jev-creation: no binding-table target row for 003-hub-mode-registration/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-jev/001-cli-jev-creation: no binding-table target row for 004-catalog-and-playbook/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-jev/001-cli-jev-creation: no binding-table target row for 005-docs-governance-and-closeout/goal.md
-[check-goal] FINDING criteria-count specs/cli-jev/002-cli-jev-hub-migration/005-playbook-reverification-and-closeout: completion criteria count is 10; expected 3 through 7
-[check-goal] FINDING missing-binding-row specs/cli-jev/002-cli-jev-hub-migration: no binding-table target row for 001-track-and-packet-migration/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-jev/002-cli-jev-hub-migration: no binding-table target row for 002-hub-scaffold-and-mode-migration/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-jev/002-cli-jev-hub-migration: no binding-table target row for 003-decouple-and-rewire/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-jev/002-cli-jev-hub-migration: no binding-table target row for 004-compiled-fleet-onboarding/goal.md
-[check-goal] FINDING missing-binding-row specs/cli-jev/002-cli-jev-hub-migration: no binding-table target row for 005-playbook-reverification-and-closeout/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 001-deep-research/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 002-hermes-contract-pin/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 003-deep-loop-executor-support/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 004-cli-hermes-skill-packet/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 005-hermes-runtime-folder/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 006-hermes-hook-and-plugin-layer/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 007-hermes-model-registry-and-routing/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 008-hermes-playbook-and-catalog/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 009-docs-governance-and-closeout/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 011-dispatch-preflight-parity-research/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 012-runtime-surface-parity-research/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 013-close-silent-preflight-holes/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 014-extend-dispatch-coverage/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 015-wire-executor-builders/goal.md
+[check-goal] FINDING missing-binding-row specs/system-cli-orchestration/071-cli-hermes-creation: no binding-table target row for 016-dispatch-enforcement-ci-guard/goal.md
+[check-goal] FINDING criteria-count specs/system-cli-orchestration/071-cli-hermes-creation: completion criteria count is 11; expected 3 through 7
 [check-goal] FINDING missing-binding-row specs/hooks/011-pi-fast-mode-w-subagent-support: binding anchor is missing or malformed for 001-fork-and-package/goal.md
 [check-goal] FINDING missing-binding-row specs/hooks/011-pi-fast-mode-w-subagent-support: binding anchor is missing or malformed for 002-subagent-handoff/goal.md
 [check-goal] FINDING missing-binding-row specs/hooks/011-pi-fast-mode-w-subagent-support: binding anchor is missing or malformed for 003-integration-and-tests/goal.md

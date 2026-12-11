@@ -33,7 +33,7 @@ _memory:
 <!-- ANCHOR:summary -->
 ## 1. SUMMARY
 
-Rewrite `.opencode/skills/cli-external-orchestration/cli-cursor/README.md` as a narrative, purpose-first document on the refined README template from phase 001, using `.opencode/skills/mcp-tooling/mcp-obsidian/README.md` as the exemplar. The rewrite opens with a one-line pitch and a problem-first OVERVIEW, preserves every factual detail from the old README, bumps the version field and adds the matching changelog entry. Validation runs the sk-doc readme validator, the HVR grep, the link guard and `git diff --check`. No SKILL.md content and no other skill file is touched. Rollback is a git revert of the rewrite commit.
+Rewrite `.opencode/skills/system-cli-orchestration/cli-cursor/README.md` as a narrative, purpose-first document on the refined README template from phase 001, using `.opencode/skills/mcp-tooling/mcp-obsidian/README.md` as the exemplar. The rewrite opens with a one-line pitch and a problem-first OVERVIEW, preserves every factual detail from the old README, bumps the version field and adds the matching changelog entry. Validation runs the sk-doc readme validator, the HVR grep, the link guard and `git diff --check`. No SKILL.md content and no other skill file is touched. Rollback is a git revert of the rewrite commit.
 <!-- /ANCHOR:summary -->
 
 ---

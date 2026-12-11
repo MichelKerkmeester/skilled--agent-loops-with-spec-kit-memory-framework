@@ -33,7 +33,7 @@ OLD:     last_updated_at: "2026-09-23T06:00:00Z"
 NEW:     last_updated_at: "2026-09-23T12:30:00Z"
 
 EDIT 2
-OLD:     recent_action: "T001-T016 done: main merged, cli-jev re-minted, merged tree verified"
+OLD:     recent_action: "T001-T016 done: main merged, merged tree verified"
 NEW:     recent_action: "T001-T018 done: pushed 5b522489a2, CI green on both branches"
 
 EDIT 3

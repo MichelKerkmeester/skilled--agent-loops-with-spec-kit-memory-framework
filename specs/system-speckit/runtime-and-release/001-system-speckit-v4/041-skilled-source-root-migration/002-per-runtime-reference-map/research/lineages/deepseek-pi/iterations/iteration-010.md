@@ -11,7 +11,7 @@ The final pass: confirm that every seed area is accounted for by exactly one ite
 | Seed area | Files | Lines | Mapped in |
 |---|---:|---:|---|
 | `skill:system-deep-loop` | 787 | 3,497 | iteration 5 |
-| `skill:cli-external-orchestration` | 756 | 1,654 | iteration 6 |
+| `skill:system-cli-orchestration` | 756 | 1,654 | iteration 6 |
 | `skill:system-spec-kit` | 729 | 20,027 | iteration 5 |
 | `skill:system-skill-advisor` | 306 | 1,358 | iteration 6 |
 | `skill:sk-code` | 282 | 1,217 | iteration 6 |

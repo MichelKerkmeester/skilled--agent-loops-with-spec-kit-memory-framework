@@ -114,16 +114,16 @@
     ],
     "causal_summary": "Feature catalogs are the canonical inventory of what each skill does today, and agents read them to decide what",
     "created_at": "2026-07-30T19:29:15.340Z",
-    "last_save_at": "2026-11-13T13:16:29.170Z",
+    "last_save_at": "2026-12-11T15:09:01.691Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md"
     ],
-    "source_fingerprint": "sha256:a2eeea79ef960640bd40803eaba9405c8d8c5d1e4a779aa61bfa3ae4c58b8d18",
+    "source_fingerprint": "sha256:1ecfcb2ba61bab9c2c25f98699533e3cc880c72b007e158e8af159b496d97cdd",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "240bdc756f2826d81752ca1dd49b3b1b3ab0c48d9a38d58c8aff935b023ad701"
+      "spec.md": "8ddd969954a9aee20de68e94de0f2e6a4f1161b19b6672b58604de5c8591b6a0"
     },
     "last_active_child_id": "sk-doc/023-feature-catalog-integrity/003-large-surface-catalog-reconciliation",
     "last_active_at": null

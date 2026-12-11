@@ -68,7 +68,7 @@
     "R3": 3
    }
   },
-  "code-skills-cli-external-orchestration": {
+  "code-skills-system-cli-orchestration": {
    "files": 2,
    "occurrences": {
     "R1": 9,
@@ -225,7 +225,7 @@
     "R3": 1
    }
   },
-  "docs-skills-cli-external-orchestration": {
+  "docs-skills-system-cli-orchestration": {
    "files": 278,
    "occurrences": {
     "K": 3,

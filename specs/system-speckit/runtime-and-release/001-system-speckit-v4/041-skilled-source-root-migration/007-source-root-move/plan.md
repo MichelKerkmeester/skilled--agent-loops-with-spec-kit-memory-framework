@@ -281,7 +281,7 @@ A push whose range joins C2 with phase 008 or 009 edits is compared endpoint to 
 | Phase 005 independent check and hook changes | Internal | Green: the gate-input check passes, and the main checkout's `pre-commit` names `skilled` 16 times | T034 cannot run and green hooks prove nothing |
 | Phase 006 dual-root suites | Internal | Green: validated PASSED and published at `dadf2d19dd` | Mirror checks can block C2 |
 | Phase 003 probes on linked plugin directories and dangling hooks | Internal | Green: validated PASSED, dangling hooks are skipped silently and plugins load through the whole-directory link | Option B's `.opencode/node_modules` placement is open |
-| cli-pi with `llmgateway/deepseek-v4.1-flash` | External | Green: seven units returned on 2026-09-17, first live-verified 2026-09-10 (`.opencode/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md:113`) | The orchestrator runs the census commands itself and logs the deviation |
+| cli-pi with `llmgateway/deepseek-v4.1-flash` | External | Green: seven units returned on 2026-09-17, first live-verified 2026-09-10 (`.opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md:113`) | The orchestrator runs the census commands itself and logs the deviation |
 | `MAIN`'s toolchain | Internal | Green | Validation and metadata regeneration |
 <!-- /ANCHOR:dependencies -->
 
@@ -328,7 +328,7 @@ Parent decision D3 (`../goal.md:48`) splits the work. The move is ordering-criti
 **Dispatch rules**:
 - Read `cli-pi/SKILL.md` before the first brief (T009).
 - Dispatch with absolute paths in every command and the Pi agent directory outside the repository. The units ran from `WT` after C2, where `.pi/` resolves through the `.opencode` link.
-- Model `llmgateway/deepseek-v4.1-flash` at `--thinking max` (`.opencode/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md:103`, `:113`), print mode with `--offline` and stdin from `/dev/null` (`.opencode/skills/cli-external-orchestration/cli-pi/SKILL.md:189-195`), `AI_SESSION_CHILD=1` plus the child preamble (`SKILL.md:217`), and `GIT_OPTIONAL_LOCKS=0` so a status read never takes the index lock.
+- Model `llmgateway/deepseek-v4.1-flash` at `--thinking max` (`.opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md:103`, `:113`), print mode with `--offline` and stdin from `/dev/null` (`.opencode/skills/system-cli-orchestration/cli-pi/SKILL.md:189-195`), `AI_SESSION_CHILD=1` plus the child preamble (`SKILL.md:217`), and `GIT_OPTIONAL_LOCKS=0` so a status read never takes the index lock.
 - Units run in parallel, two per lane, only after C2 is committed and never while the orchestrator stages or commits. The runner compares HEAD, the index and `git status` before and after. Devin's `accept-edits` mode prompts for shell commands, so a Devin unit reads files only.
 - Brief shape, five lines at most: the literal commands, the kebab-case output path, "read-only, write nothing else" and "print DONE and the output's first line".
 - A unit that writes anywhere else, or whose number the orchestrator cannot reproduce, is discarded and run by the orchestrator, and the log records why.

@@ -1,7 +1,7 @@
 <!-- dispatch: devin CL-006; ledger: 2026-09-26T18:32:39Z 2026-09-26T18:33:43Z 0 64 -->
 
 I'll start by reading the scenario file.I've read the scenario file. CL-006 validates the skill-advisor CLI fallback surface: `list-tools` parity (`ok 9`), warm-only no-spawn (exit 75), untrusted mutation refusal (exit 64), and trusted pass-through (exit 75). Now I'll run the command block exactly as written, in a single shell so the env vars persist.All four exit/output signals match. One supplemental check: the expected signal for untrusted `advisor_rebuild` includes the specific trust-grant refusal message, which the block redirects to `/dev/null`. I'll capture it once in a fresh sandbox to confirm the message text.RESULT: PASS | scenario=CL-006 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | mktemp + export SPECKIT_IPC_SOCKET_DIR, SPECKIT_DAEMON_REELECTION=0 | 0 | sandbox `/tmp/cli-playbook.*` created, env set | sandbox socket dir, no host contact | yes |

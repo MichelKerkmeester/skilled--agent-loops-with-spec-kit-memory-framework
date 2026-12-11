@@ -17,7 +17,7 @@ trigger_phrases: []
 - Dispatched by `/deep:review:auto` iteration 2 of 4 on packet 045.
 - Spec folder: `specs/system-speckit/033-system-speckit-v4/014-daemon-and-test-harness-hardening`
 - Artifact directory: `specs/system-speckit/033-system-speckit-v4/014-daemon-and-test-harness-hardening/review`
-- Adjacent in scope: `specs/cli-external-orchestration/058-flag-enum-authority` (level 1, status Complete)
+- Adjacent in scope: `specs/system-cli-orchestration/058-flag-enum-authority` (level 1, status Complete)
 - Carry-forward mandate: confirm or refute P1-001 (library kill-switch bypass) and P1-002 (plan-time parent-pid gate) using the deferred file reads.
 
 ---
@@ -29,8 +29,8 @@ trigger_phrases: []
 | `session-cleanup.js` | `.opencode/plugins/session-cleanup.js` | 1–267 | D1, D2 |
 | `system-spec-memory-launcher.cjs` | `.opencode/bin/system-spec-memory-launcher.cjs` | 1–1093 (partial read 1–1093) | D1, D2 |
 | `model-server-supervision.cjs` | `.opencode/bin/lib/model-server-supervision.cjs` | 1–1190 (partial read 1–1190) | D1, D2 |
-| `packet 058 spec.md` | `specs/cli-external-orchestration/058-flag-enum-authority/spec.md` | 1–149 | D3 (cross-reference) |
-| cli-external-orchestration surface | grep across `.opencode/skills/cli-external-orchestration/**/*.md` | — | D3 (flag-enum drift check) |
+| `packet 058 spec.md` | `specs/system-cli-orchestration/058-flag-enum-authority/spec.md` | 1–149 | D3 (cross-reference) |
+| system-cli-orchestration surface | grep across `.opencode/skills/system-cli-orchestration/**/*.md` | — | D3 (flag-enum drift check) |
 
 Files queued for iteration 3 (still deferred): both `vitest.config.ts` files, the cli-devin `manual-testing-playbook/` deeper read, and the Phase 3 / Phase 4 test coverage gaps (EC-2, EC-3 from iter 1).
 
@@ -129,13 +129,13 @@ External surfaces checked (this iteration):
   - `assertSunPathLimit` (lines 510-520) rejects socket paths that exceed the macOS 104-byte sun_path limit (with a comment explaining the 103-byte usable ceiling).
   - `assertSocketDirOwnership` (lines 522-552) refuses symlinked SPECKIT_IPC_SOCKET_DIR (`ESOCKETDIRSYMLINK`) and foreign-uid directories (`ESOCKETDIRFOREIGN`).
   - `isRespawnLockStale` (lines 705-737) refuses to reclaim a lock from a live owner on age alone — only stale-by-liveness or stale-by-orphan-ppid-1 paths reclaim.
-- **`specs/cli-external-orchestration/058-flag-enum-authority/spec.md`** (149 lines): confirmed documentation-only scope (REQ-001 through REQ-006 are all about doc surface and probe recipes). The packet does NOT touch runtime code.
-- **`.opencode/skills/cli-external-orchestration/**`**: grep across the parent hub and child CLI skill SKILL.md files for `--permission-mode`, flag arrays, enum drift. Found the cross-CLI rule at `cli-external-orchestration/SKILL.md:169` (parent hub, hoisted correctly). Each child CLI's `prompt-quality-card.md` references `--permission-mode` or `--model` flags contextually but does not re-declare enums. **No drift.**
+- **`specs/system-cli-orchestration/058-flag-enum-authority/spec.md`** (149 lines): confirmed documentation-only scope (REQ-001 through REQ-006 are all about doc surface and probe recipes). The packet does NOT touch runtime code.
+- **`.opencode/skills/system-cli-orchestration/**`**: grep across the parent hub and child CLI skill SKILL.md files for `--permission-mode`, flag arrays, enum drift. Found the cross-CLI rule at `system-cli-orchestration/SKILL.md:169` (parent hub, hoisted correctly). Each child CLI's `prompt-quality-card.md` references `--permission-mode` or `--model` flags contextually but does not re-declare enums. **No drift.**
 
 External surfaces NOT yet checked (deferred to iter 3):
 - `.opencode/skills/system-spec-kit/vitest.config.ts` and `mcp-server/vitest.config.ts` — Phase 3 test-hang containment verification.
-- `.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md` and `cli-devin/references/cli-reference.md` — direct read to verify the enum row matches the spec.md REQ-001 acceptance criterion ("names all five canonical values and both alias groups").
-- `.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/` — deeper read for the DV-004 staleness banner.
+- `.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md` and `cli-devin/references/cli-reference.md` — direct read to verify the enum row matches the spec.md REQ-001 acceptance criterion ("names all five canonical values and both alias groups").
+- `.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/` — deeper read for the DV-004 staleness banner.
 
 ---
 
@@ -159,7 +159,7 @@ External surfaces NOT yet checked (deferred to iter 3):
 | EC-14 | run-tests.mjs 10-minute default | carries from iter 1 (P2-003) | Not re-checked this iteration. |
 | **EC-15** | Launcher self-healing + detached daemon survival | **new (P1-002 mechanism)** | system-spec-memory-launcher.cjs:233-237 spawns the daemon `detached: true` so the daemon is NOT signaled when the launcher SIGTERMs itself. The launcher correctly self-heals its parent-pid loss; the daemon inherits the orphaned state. process-sweep's plan-time ppid gate is the bottleneck for catching it. |
 | **EC-16** | Lock acquisition atomicity in model-server-supervision.cjs vs git-live-follow.sh | **new (positive — no finding)** | The atomic rename-before-open pattern at model-server-supervision.cjs:787-798 is the reference implementation for fixing git-live-follow.sh's P2-006 TOCTOU. |
-| **EC-17** | cli-external-orchestration cross-CLI rule scope | **new (ruled-out — no finding)** | The cross-CLI rule at cli-external-orchestration/SKILL.md:169 is correctly hoisted to the parent hub; each child CLI references the rule contextually but does not re-declare enums. |
+| **EC-17** | system-cli-orchestration cross-CLI rule scope | **new (ruled-out — no finding)** | The cross-CLI rule at system-cli-orchestration/SKILL.md:169 is correctly hoisted to the parent hub; each child CLI references the rule contextually but does not re-declare enums. |
 
 ---
 
@@ -168,8 +168,8 @@ External surfaces NOT yet checked (deferred to iter 3):
 - **`.opencode/plugins/session-cleanup.js`** — `isSweepDisabled` (lines 63-66) correctly mirrors the env-var kill switch; the spawn (lines 208-218) consults it before invoking the CLI; the cleanup at stop-hook (lines 223-231) explicitly disables the orphan sweep (`SPECKIT_STOP_HOOK_ORPHAN_SWEEP: 'off'`) — design choice, documented in code.
 - **`.opencode/bin/system-spec-memory-launcher.cjs`** — lease fencing on `leaseId` (not just `ownerPid`) at lines 510-577, 650-677; exclusive create with fsync at lines 419-450; heartbeat self-healing on parent-pid change at lines 586-616; stdin-close handler at lines 618-637; `acquireOwnerLeaseFile` re-reads the lease just before unlink (lines 533-540) to fence on the exact instance classified stale.
 - **`.opencode/bin/lib/model-server-supervision.cjs`** — `assertSunPathLimit` (lines 510-520) guards the macOS 104-byte sun_path limit; `assertSocketDirOwnership` (lines 522-552) refuses symlinked SPECKIT_IPC_SOCKET_DIR and foreign-uid dirs; `acquireRespawnLockFileAt` (lines 739-809) uses atomic rename-before-open for stale-lock reclaim; `isRespawnLockStale` (lines 705-737) refuses to reclaim a lock from a live owner on age alone.
-- **`specs/cli-external-orchestration/058-flag-enum-authority/spec.md`** — Level 1, status Complete. Documentation drift only; no runtime code change. Six REQs (REQ-001 through REQ-006) all satisfied at the doc level.
-- **`.opencode/skills/cli-external-orchestration/SKILL.md`** — cross-CLI rule at line 169 is correctly hoisted to the parent hub's §4 ALWAYS list; the rule is CLI-agnostic and applies to all six CLI children.
+- **`specs/system-cli-orchestration/058-flag-enum-authority/spec.md`** — Level 1, status Complete. Documentation drift only; no runtime code change. Six REQs (REQ-001 through REQ-006) all satisfied at the doc level.
+- **`.opencode/skills/system-cli-orchestration/SKILL.md`** — cross-CLI rule at line 169 is correctly hoisted to the parent hub's §4 ALWAYS list; the rule is CLI-agnostic and applies to all six CLI children.
 
 ---
 
@@ -183,7 +183,7 @@ External surfaces NOT yet checked (deferred to iter 3):
 - **model-server-supervision.cjs lock acquisition has TOCTOU race**: ruled out — `acquireRespawnLockFileAt` (lines 739-809) uses atomic rename-before-open (lines 787-798) for stale-lock reclaim. The pattern is the reference implementation that git-live-follow.sh's P2-006 should adopt.
 - **model-server-supervision.cjs sun_path or ownership guards are missing**: ruled out — both `assertSunPathLimit` (lines 510-520) and `assertSocketDirOwnership` (lines 522-552) are present and correctly throw named error codes (`ESUNPATHTOOLONG`, `ESOCKETDIRSYMLINK`, `ESOCKETDIRFOREIGN`).
 - **packet 058 introduces runtime safety drift**: ruled out — packet is Level 1 documentation drift correction; the spec.md (lines 62-64) describes the defect as the reference table listing only four `--permission-mode` values when the binary accepts eight; the consolidation publishes the corrected reference and a probe recipe. The skill's dispatch examples were correct (`spec.md:30` answered_questions); the reference table was the defect.
-- **cli-devin surface re-declares flag enums locally**: ruled out — `grep` across `cli-external-orchestration/**` shows the cross-CLI rule is hoisted to the parent hub SKILL.md:169; each child CLI's `prompt-quality-card.md` references flags contextually but does not re-declare enums.
+- **cli-devin surface re-declares flag enums locally**: ruled out — `grep` across `system-cli-orchestration/**` shows the cross-CLI rule is hoisted to the parent hub SKILL.md:169; each child CLI's `prompt-quality-card.md` references flags contextually but does not re-declare enums.
 
 ---
 

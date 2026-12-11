@@ -233,7 +233,7 @@
    "kind": "skill"
   },
   "third": {
-   "skill": "cli-external-orchestration",
+   "skill": "system-cli-orchestration",
    "conf": 0.82,
    "unc": 0.16,
    "lane": "lexical",

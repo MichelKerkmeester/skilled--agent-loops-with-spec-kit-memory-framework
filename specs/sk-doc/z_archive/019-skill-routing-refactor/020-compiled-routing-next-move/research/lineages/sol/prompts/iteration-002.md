@@ -18,7 +18,7 @@ Next focus: Q2 — exact authored/runtime closure-resolution mechanism.
 
 Research Topic: Decide the best next move for the compiled-routing subsystem.
 Iteration: 2 of 5
-Focus Area: Trace the exact code path and path/module identity that makes authored closure tracing fail for `cli-external-orchestration` and `sk-design` while runtime resolution succeeds.
+Focus Area: Trace the exact code path and path/module identity that makes authored closure tracing fail for `system-cli-orchestration` and `sk-design` while runtime resolution succeeds.
 Remaining Key Questions: Q2 through Q5.
 Carried-Forward Open Questions: explain any contradiction between current bytes and the supplied byte-identical verified state without guessing.
 Last Iteration Summary: iteration 1 recommended derived dual-location ownership.

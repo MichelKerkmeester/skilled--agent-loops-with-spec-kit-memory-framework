@@ -12,7 +12,6 @@
 /private/tmp/claude-501/-Users-michelkerkmeester-MEGA-Development-Skilled/8dafc84b-d965-4347-8887-f936e5033e76/scratchpad/vibe-home-78ac30ce-08/hooks.toml: Duplicate hook name: 'post-edit-quality'
 /private/tmp/claude-501/-Users-michelkerkmeester-MEGA-Development-Skilled/8dafc84b-d965-4347-8887-f936e5033e76/scratchpad/vibe-home-78ac30ce-08/hooks.toml: Duplicate hook name: 'dist-freshness-edit'
 /private/tmp/claude-501/-Users-michelkerkmeester-MEGA-Development-Skilled/8dafc84b-d965-4347-8887-f936e5033e76/scratchpad/vibe-home-78ac30ce-08/hooks.toml: Duplicate hook name: 'dist-freshness-shell'
-/private/tmp/claude-501/-Users-michelkerkmeester-MEGA-Development-Skilled/8dafc84b-d965-4347-8887-f936e5033e76/scratchpad/vibe-home-78ac30ce-08/hooks.toml: Duplicate hook name: 'classifier-injection-screen'
 /private/tmp/claude-501/-Users-michelkerkmeester-MEGA-Development-Skilled/8dafc84b-d965-4347-8887-f936e5033e76/scratchpad/vibe-home-78ac30ce-08/hooks.toml: Duplicate hook name: 'compaction-post-tool'
 /private/tmp/claude-501/-Users-michelkerkmeester-MEGA-Development-Skilled/8dafc84b-d965-4347-8887-f936e5033e76/scratchpad/vibe-home-78ac30ce-08/hooks.toml: Duplicate hook name: 'decision-capture-ask'
 /private/tmp/claude-501/-Users-michelkerkmeester-MEGA-Development-Skilled/8dafc84b-d965-4347-8887-f936e5033e76/scratchpad/vibe-home-78ac30ce-08/hooks.toml: Duplicate hook name: 'session-start'

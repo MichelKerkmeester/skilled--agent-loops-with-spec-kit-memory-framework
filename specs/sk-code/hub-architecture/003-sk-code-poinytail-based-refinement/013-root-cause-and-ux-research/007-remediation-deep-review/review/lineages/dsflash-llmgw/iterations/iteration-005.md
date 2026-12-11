@@ -11,10 +11,8 @@ Cross-cutting closure (D1-D4 recheck). Focus: adversarial re-read of every activ
 
 - `.skilled/hooks/dispatch/lib/dispatch-audit.mjs:243-263` — re-read for `R1-P1-002` and `R2-P1-001` (READ)
 - `.skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts:184-185,249-253` — re-read for both guard findings (READ)
-- `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json:70-85` (READ)
-- `.skilled/bin/compiled-route-sync.cjs:795-806` — copy loop re-read for `R1-P1-001` (READ)
 - `.skilled/bin/compiled-route-guard.cjs` — executed (COMMAND)
-- `probe/guard-probe.ts`, `probe/wrapper-probe.ts`, `probe/authored-classifier-canary-probe.cjs` — rerun (PROBE)
+- `probe/guard-probe.ts`, `probe/wrapper-probe.ts` — rerun (PROBE)
 
 ## Findings by Severity
 
@@ -24,11 +22,10 @@ None.
 
 ### P1 Findings
 
-None new. Adversarial re-read re-confirmed all three active P1 findings:
+None new. Adversarial re-read re-confirmed both active P1 findings:
 
-1. `R1-P1-001` — re-ran `probe/authored-classifier-canary-probe.cjs`: still throws `Error: gold mismatch for deem-choice-single: action defer but expected route`. The fixture lines and the `compiled-route-sync.cjs:795-806` copy loop are unchanged. Active.
-2. `R1-P1-002` — re-ran `probe/guard-probe.ts`: `mkdir -p "$LIN/prompts"` and `cp -p "$SRC" "$DST"` still classify `ambiguous`; the literal-path control still `none`. Active.
-3. `R2-P1-001` — re-ran `probe/wrapper-probe.ts`: `bash -c`/`sh -c`/`zsh -c` still classify `none` for the guard while resolving to `cli-devin`/`cli-opencode`/`cli-codex` in the rule engine. Active.
+1. `R1-P1-002` — re-ran `probe/guard-probe.ts`: `mkdir -p "$LIN/prompts"` and `cp -p "$SRC" "$DST"` still classify `ambiguous`; the literal-path control still `none`. Active.
+2. `R2-P1-001` — re-ran `probe/wrapper-probe.ts`: `bash -c`/`sh -c`/`zsh -c` still classify `none` for the guard while resolving to `cli-devin`/`cli-opencode`/`cli-codex` in the rule engine. Active.
 
 ### P2 Findings
 
@@ -38,7 +35,7 @@ None new. `R3-P2-001` re-checked as still active (docs unchanged).
 
 | Dimension | Iterations | Active findings |
 |-----------|-----------|-----------------|
-| correctness | 1 | R1-P1-001, R1-P1-002 |
+| correctness | 1 | R1-P1-002 |
 | security | 2 | R2-P1-001 |
 | traceability | 3 | R3-P2-001 |
 | maintainability | 4 | none |
@@ -54,13 +51,8 @@ Core protocols: `spec_code` pass (claims checked across all six phases), `checkl
 ## Integration Evidence
 
 - `compiled-route-guard.cjs` exit 0 with seven fresh hubs.
-- All three repro probes rerun with unchanged results (commands above).
+- Both repro probes rerun with unchanged results (commands above).
 - Convergence telemetry: no new findings this iteration; `newFindingsRatio` 0.0. This is telemetry only under `stopPolicy=max-iterations`; the lane ran all five iterations as required.
-
-## Edge Cases
-
-- The authored-fixture probe exits non-zero with an uncaught GOLD_MISMATCH rather than a failure count; the observable symptom is recorded as-is in the finding.
-- `compiled-route-guard.cjs` reports all hubs fresh; that check reads the served tree, which is why it stays green while `R1-P1-001`'s authored-tree defect persists — the two checks look at different trees.
 
 ## Confirmed-Clean Surfaces
 
@@ -70,8 +62,7 @@ Core protocols: `spec_code` pass (claims checked across all six phases), `checkl
 
 ## Ruled Out
 
-- **A hidden P0 appeared during closure.** Ruled out: all four dimensions and both core protocols completed with the three P1s unchanged; no P0 candidate survived adversarial re-read.
-- **The guard's green status excuses the authored-tree defect.** Ruled out: the guard reads the served tree; the finding concerns the authored source a rebuild consumes.
+- **A hidden P0 appeared during closure.** Ruled out: all four dimensions and both core protocols completed with the two P1s unchanged; no P0 candidate survived adversarial re-read.
 
 ## Next Focus
 

@@ -22,7 +22,7 @@ DON'T
 - If an OLD text is not found exactly once, skip that EDIT, do the rest, and report it under
   failures. Never guess a nearby match.
 
-TARGET: .skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md (1 file, 1 line)
+TARGET: .skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md (1 file, 1 line)
 
 WHY: the spec gate no longer exempts /tmp as a location, so the deny fixture's project dir may live
 anywhere. The step still says the core exempts /tmp.
@@ -32,7 +32,7 @@ OLD: The deny fixture plants an open gate-state under a project dir **outside `/
 NEW: The deny fixture plants an open gate-state under a disposable project dir (any location works, since the core exempts only paths outside the project), then pipes an `apply_patch` payload with `SYSTEM_SPEC_GATE_ENFORCE=1`:
 
 VERIFY - run these, paste each command with its result line
-  grep -c 'the core exempts `/tmp`' .skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md   # expect 0
+  grep -c 'the core exempts `/tmp`' .skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md   # expect 0
 
 HANDBACK - emit exactly this, last thing in your reply
 PI_HANDBACK

@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini/001-gpt-5-6-luna-max",
+  "spec_folder": "system-cli-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini/001-gpt-5-6-luna-max",
+  "parent_id": "system-cli-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "luna max roster",
+      "gpt-5.6 luna max cursor devin",
+      "luna max phase 001",
+      "luna max roster plan",
+      "luna max phase 001 plan",
+      "luna max roster tasks",
+      "luna max phase 001 tasks",
+      "luna max roster summary",
+      "luna max phase 001 summary"
+    ],
+    "key_topics": [
+      "luna",
+      "max",
+      "roster",
+      "gpt-5",
+      "cursor",
+      "devin",
+      "phase",
+      "plan",
+      "tasks",
+      "summary",
+      "live-available",
+      "external-cli"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
+      ".opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+      ".opencode/skills/system-deep-loop/runtime/tests/unit/executor-config.vitest.ts",
+      ".opencode/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "executor-config.ts",
+        "kind": "code",
+        "path": ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-run.cjs",
+        "kind": "file",
+        "path": ".opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "executor-config.vitest.ts",
+        "kind": "test",
+        "path": ".opencode/skills/system-deep-loop/runtime/tests/unit/executor-config.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-run.vitest.ts",
+        "kind": "test",
+        "path": ".opencode/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Luna Max Dispatch Support",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Luna Max",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Make",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Dual",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Shipped Luna Max",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "GPT-5.6 Luna Max is live-available for external-CLI dispatch but neither enforced roster carries a GPT-5.6 persona: cli-cursor's `CURSORSUPPORTEDMODELS` hard-rejects `gpt-5.6-luna-max` and cli-devin's `DEVINSUPPORTEDMODELS` hard-rejects `gpt-5-6-luna-max` / `gpt-5-6-luna-max-priority`",
+    "created_at": "2026-08-15T08:28:37.831Z",
+    "last_save_at": "2026-12-11T15:09:14.571Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:1d32a832f05fbc5617d042a19be46cdbe2eb6b14a91f35555b14034848af244b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b67e74e15b5de93434e78bd6f12c2cf711246034c7e94f3b73fb4517036fafc2",
+      "plan.md": "c7b04226867c7dd580385af9b91cc8659ebb186cab11e004774698fd3da18d09",
+      "tasks.md": "b1dbafd7726bb445dfbb85accf9db807279c06136604898e1d5227aae54fecdf",
+      "implementation-summary.md": "222a390cd44d897dbbaddb7d4bc3a6fd20694b27c55e406e845e819e28985744"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

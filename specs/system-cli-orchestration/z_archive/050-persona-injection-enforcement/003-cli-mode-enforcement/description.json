@@ -1,0 +1,29 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/050-persona-injection-enforcement/003-cli-mode-enforcement",
+  "description": "P2 produced the shared `persona-injection-contract.md`, but the six external-CLI mode SKILL.md files and the hub SKILL.md still document dispatch",
+  "keywords": [
+    "produced",
+    "shared",
+    "persona-injection-contract",
+    "six",
+    "external-cli",
+    "mode",
+    "skill",
+    "files",
+    "hub",
+    "still",
+    "document",
+    "dispatch"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.927Z",
+  "specId": "003",
+  "folderSlug": "cli-mode-enforcement",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "050-persona-injection-enforcement"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

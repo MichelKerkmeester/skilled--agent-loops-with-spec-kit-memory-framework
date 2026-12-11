@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/030-cli-cursor-creation/013-cursor-spec-gate-prebind",
+  "spec_folder": "system-cli-orchestration/z_archive/030-cli-cursor-creation/013-cursor-spec-gate-prebind",
+  "parent_id": "system-cli-orchestration/z_archive/030-cli-cursor-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "Cursor spec gate prebind",
+      "Cursor Gate-3 enforcement",
+      "sessionStart gate state",
+      "Cursor prebind implementation plan",
+      "sessionStart Gate-3 plan",
+      "Cursor prebind tasks",
+      "Cursor Gate-3 wiring tasks",
+      "Cursor prebind implementation",
+      "Cursor Gate-3 delivery",
+      "Cursor Gate-3 handover",
+      "analyze Cursor prebind",
+      "review autonomous child no-op"
+    ],
+    "key_topics": [
+      "cursor",
+      "spec",
+      "gate",
+      "prebind",
+      "gate-3",
+      "enforcement",
+      "sessionstart",
+      "state",
+      "implementation",
+      "plan",
+      "tasks",
+      "wiring"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "handover.md",
+      ".opencode/skills/system-spec-kit/runtime/hooks/cursor/spec-gate-prebind.mjs",
+      ".cursor/hooks.json",
+      ".cursor/hooks/spec-gate-prebind.mjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "handover.md",
+        "kind": "doc",
+        "path": "handover.md",
+        "source": "derived"
+      },
+      {
+        "name": "spec-gate-prebind.mjs",
+        "kind": "file",
+        "path": ".opencode/skills/system-spec-kit/runtime/hooks/cursor/spec-gate-prebind.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.json",
+        "kind": "config",
+        "path": ".cursor/hooks.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Activate Cursor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Cursor Gate",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Wire Cursor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Cursor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Treat",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Thin",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Update Cursor",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Activated Cursor",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Cursor's deny-capable `preToolUse` adapter is wired, but it only enforces when session gate state is already `open`",
+    "created_at": "2026-07-25T13:39:58Z",
+    "last_save_at": "2026-12-11T15:09:13.225Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "handover.md"
+    ],
+    "source_fingerprint": "sha256:e7a3bbd3c56d748213f5828a4871c73e668b2f2812f9f4c6fbc70b5bf956699f",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "747f208ca23f54337b41da7075a423a283e4655c64b36429a26278ce449c8885",
+      "plan.md": "a8d30c40086750db405a16acb1855041559d4d89726124014cfe0c994a5e6279",
+      "tasks.md": "4f2cf8265cf0de2eee337770e2abae52d808e6d1fdbf435d67537fb9d803d537",
+      "implementation-summary.md": "633528cfe94e41155eecc4bd5b2522f01a6b6a18fafff00f45b8d32d9b5cfa75",
+      "handover.md": "802813381967a7568402f45336a1160de36f64be33592eff4555a24604c067e3"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

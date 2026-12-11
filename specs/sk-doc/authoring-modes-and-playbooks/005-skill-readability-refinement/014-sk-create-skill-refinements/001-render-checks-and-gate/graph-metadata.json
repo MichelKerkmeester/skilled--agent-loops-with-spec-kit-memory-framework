@@ -54,7 +54,7 @@
       ".skilled/skills/sk-doc/sk-create-skill/references/skill/creation-workflow.md",
       ".skilled/skills/sk-doc/sk-create-skill/references/shared/common-pitfalls.md",
       "specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/010-sk-prompt/scratch/tools/rubric.md",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
       ".skilled/skills/sk-doc/sk-create-skill/scripts/render-known-debt.json"
     ],
     "entities": [
@@ -205,7 +205,7 @@
     ],
     "causal_summary": "The largest mechanical finding class in 066, overview without Purpose and When to Use, has no check because `template-rules.json` gives references only `requiredSections [\"overview\"]`",
     "created_at": "2026-11-05T06:39:42Z",
-    "last_save_at": "2026-11-10T05:26:18.358Z",
+    "last_save_at": "2026-12-11T15:08:55.383Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,11 +216,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:93b1c5d1c5b9c534b029d4baf2fce2756c489b73be5c462949202ae834e69a03",
+    "source_fingerprint": "sha256:3acb291f9e704fe9dbcfa8d37b90d971f820a9b261fb13794131340abcfd51e9",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d2f03e649a8aa1efcdda8fec11be8a789e57dd4312579dc43008422f6e11658b",
-      "plan.md": "952f28c23f8c0c71365844afe13a33ee81e155dce9c8eb12fb25c66aa0b0f5af",
+      "spec.md": "be1a964ce8f3b6571b1414e19f5a64b803219fbc2ea5518038d05c47b018127d",
+      "plan.md": "6cb0f27a9b75d7385bcf43a3628f1e1a70b53ce57fcf4b3fde626035fbc69ec6",
       "tasks.md": "57089ed705837dbbd5a5d240deaf1b49c61e09b888d199a43e7f21f9b52f64de",
       "implementation-summary.md": "6116c45b759e61feb6aab0f3546d91bf6e5ecf190432c06a7da4bf507693709c"
     },

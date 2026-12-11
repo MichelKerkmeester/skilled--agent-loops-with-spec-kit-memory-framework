@@ -1,0 +1,33 @@
+{
+  "level": "2",
+  "specFolder": "sk-doc/z_archive/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/001-hub-root-and-shared",
+  "description": "The live hub root has exact routing files, delegated component trees, a root manual-testing-playbook tree, and an empty shared boundary.",
+  "keywords": [
+    "live",
+    "hub",
+    "root",
+    "exact",
+    "routing",
+    "files",
+    "delegated",
+    "component",
+    "trees",
+    "manual-testing-playbook",
+    "tree",
+    "empty",
+    "shared",
+    "boundary"
+  ],
+  "lastUpdated": "2026-11-13T10:04:53.716Z",
+  "specId": "001",
+  "folderSlug": "hub-root-and-shared",
+  "parentChain": [
+    "sk-doc",
+    "z_archive",
+    "020-hyphen-naming-convention",
+    "008-component-migration",
+    "005-system-cli-orchestration"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

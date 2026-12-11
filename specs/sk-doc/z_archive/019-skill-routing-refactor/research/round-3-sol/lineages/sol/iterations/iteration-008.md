@@ -45,7 +45,7 @@ Reviewed every canonical, non-frozen hunk changed by commit `3c94775856` in the 
 - Novelty justification: zero new findings survived deduplication; the iteration contributed exhaustive negative knowledge over the commit's six-file changed-hunk surface.
 - Questions addressed: parent commit regression inventory, broken links, metrics, status/topology claims, fingerprints, child counts, and mandatory route proof
 - Questions answered: the line-by-line parent commit regression inventory is closed; no additional NEW P1/P2 defect was found
-- Mandatory exact route proof: `mode=research target_agent=deep-research`, skill definition loaded, no sub-dispatch; live `resolve.cjs` calls returned compiled decisions for `sk-code`, `system-deep-loop`, `mcp-tooling`, `cli-external-orchestration`, `sk-prompt`, `sk-design`, and `sk-doc`.
+- Mandatory exact route proof: `mode=research target_agent=deep-research`, skill definition loaded, no sub-dispatch; live `resolve.cjs` calls returned compiled decisions for `sk-code`, `system-deep-loop`, `mcp-tooling`, `system-cli-orchestration`, `sk-prompt`, `sk-design`, and `sk-doc`.
 - Convergence telemetry only: `0.0 < 0.05`, but max-iterations policy requires continuation through iteration 10.
 
 ## Reflection

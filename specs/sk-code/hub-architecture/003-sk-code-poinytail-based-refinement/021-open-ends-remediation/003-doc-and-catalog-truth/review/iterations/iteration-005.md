@@ -20,7 +20,7 @@ Core protocols: `spec_code`, `checklist_evidence`. Overlays: `skill_agent`, `age
 ## Verification Evidence
 
 - Touched skills: 14 under `.skilled/skills` in the range. SKILL.md diffs exist for five (sk-design 2.0.2.0, sk-doc 2.3.5.0, system-deep-loop 1.6.2.0, system-skill-advisor 0.15.4.0, system-spec-kit 2.7.11.0) and each equals its newest changelog entry.
-- The goal D5 gate replayed verbatim from `goal.md:61` prints GATE-FAIL for cli-classifier, cli-external-orchestration, cli-orca, mcp-code-mode, mcp-tooling, sk-code, sk-git, sk-prompt and sk-vision: 9 of 14 touched skills carry no added changelog entry and no `+version:` SKILL.md change. R3-P1-001 stands exactly as iteration 3 recorded it.
+- The goal D5 gate replayed verbatim from `goal.md:61` prints GATE-FAIL for system-cli-orchestration, cli-orca, mcp-code-mode, mcp-tooling, sk-code, sk-git, sk-prompt and sk-vision: 8 of 14 touched skills carry no added changelog entry and no `+version:` SKILL.md change. R3-P1-001 stands exactly as iteration 3 recorded it.
 - All 14 `.skilled/skills/*/SKILL.md` carry a `version:` line, so no bump lost a version.
 - Strip survivor census: 78 files under `.skilled/skills` outside SKILL.md and `changelog/` match `^version:`; a frontmatter classifier finds 54 true frontmatter fields. The 54 split into 7 ROUTER.md, 26 README.md, 14 benchmark reports, 1 test fixture and 6 other child docs (examples/, hooks/, procedures/, runtime/). The remaining 24 matches are example text inside fenced blocks, not frontmatter.
 - The strip commit declares "every .md under references/, assets/, feature-catalog/ or manual-testing-playbook/, and every README.md beside a SKILL.md" as its scope; the standard's out-of-scope sentence says every other document in a skill MUST NOT carry version, and its section 6 separately acknowledges ROUTER.md and the hub routing artifacts as convention-parity surfaces.
@@ -32,15 +32,15 @@ Core protocols: `spec_code`, `checklist_evidence`. Overlays: `skill_agent`, `age
 
 ### P1 - 1 carried, re-confirmed
 
-**R3-P1-001 - Goal D5 bump gate fails: 9 of 14 touched skills carry no bump or changelog entry** (carried from iteration 3)
+**R3-P1-001 - Goal D5 bump gate fails: 8 of 14 touched skills carry no bump or changelog entry** (carried from iteration 3)
 
-- Claim: frozen decision D5 ("Each touched skill is bumped once, with one changelog entry") and the goal's completion criterion remain unmet; the criterion command prints nine GATE-FAIL lines.
+- Claim: frozen decision D5 ("Each touched skill is bumped once, with one changelog entry") and the goal's completion criterion remain unmet; the criterion command prints eight GATE-FAIL lines.
 - Evidence refs: [SOURCE: specs/sk-code/011-sk-code-poinytail-based-refinement/021-open-ends-remediation/003-doc-and-catalog-truth/goal.md:48], [SOURCE: specs/sk-code/011-sk-code-poinytail-based-refinement/021-open-ends-remediation/003-doc-and-catalog-truth/goal.md:61], [SOURCE: specs/sk-code/011-sk-code-poinytail-based-refinement/021-open-ends-remediation/003-doc-and-catalog-truth/spec.md:107], plus the command replay above.
-- Counterevidence sought: a changelog entry for any of the nine under a directory spelling variant, and a SKILL.md version diff outside the five-skill bump commit; neither exists in the range.
-- Alternative explanation: the five bumped skills are the five whose SKILL.md or changelog shipped user-visible changes while the other nine were touched only through stripped child docs. That collision is what D5 and its gate exist to prevent, and the spec's risk row predicted it; it does not discharge the criterion.
-- Impact: the handoff criterion "Every criterion in goal.md passes" cannot be claimed; nine skills would ship a doc change with no edition record.
+- Counterevidence sought: a changelog entry for any of the eight under a directory spelling variant, and a SKILL.md version diff outside the five-skill bump commit; neither exists in the range.
+- Alternative explanation: the five bumped skills are the five whose SKILL.md or changelog shipped user-visible changes while the other eight were touched only through stripped child docs. That collision is what D5 and its gate exist to prevent, and the spec's risk row predicted it; it does not discharge the criterion.
+- Impact: the handoff criterion "Every criterion in goal.md passes" cannot be claimed; eight skills would ship a doc change with no edition record.
 - Final severity: P1 (unchanged). Confidence: high.
-- Downgrade trigger: the nine skills each get one changelog entry and one SKILL.md bump, and the criterion prints nothing.
+- Downgrade trigger: the eight skills each get one changelog entry and one SKILL.md bump, and the criterion prints nothing.
 
 ### P2 - 1 new, 7 carried
 
@@ -70,7 +70,7 @@ Carried open from prior iterations, unchanged by this sweep: R1-P2-001 (template
 |----------|-------|--------|----------|
 | `spec_code` | core | fail, carried | D5 gate prints 9 failures (R3-P1-001); the tree's version-line scope is narrower than the standard's MUST-NOT (R5-P2-001) |
 | `checklist_evidence` | core | not applicable this iteration | Packet ledger is traceability-owned (R3-P2-001) |
-| `skill_agent` | overlay | pass with carry | 14/14 SKILL.md carry a version; the five bumped agree with their changelogs; nine touched skills remain unbumped (R3-P1-001) |
+| `skill_agent` | overlay | pass with carry | 14/14 SKILL.md carry a version; the five bumped agree with their changelogs; eight touched skills remain unbumped (R3-P1-001) |
 | `agent_cross_runtime` | overlay | inherited pass (iterations 2, 4) | No consumer of the narrowed scope outside `.skilled`/`.opencode` |
 | `feature_catalog_code` | overlay | inherited pass (iterations 2, 4) | Two-column File-table path check implemented and regression-tested |
 | `playbook_capability` | overlay | inherited pass (iterations 2, 4) | Backtick warnings report-only; piped report preserved |

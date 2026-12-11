@@ -57,7 +57,6 @@
       "scratch/measurement.md",
       "scratch/generated-inventory.md",
       "scratch/provenance-input.md",
-      ".skilled/skills/system-skill-advisor/runtime/lib/derived/provenance.ts",
       ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh"
     ],
     "entities": [
@@ -164,12 +163,6 @@
         "source": "derived"
       },
       {
-        "name": "provenance.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skill-advisor/runtime/lib/derived/provenance.ts",
-        "source": "derived"
-      },
-      {
         "name": "validate.sh",
         "kind": "script",
         "path": ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
@@ -204,11 +197,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "`release-update.cjs` compares base, local and release blobs per file and derives a unit status from the resulting classes",
     "created_at": "2026-10-03T05:27:40Z",
-    "last_save_at": "2026-10-31T15:23:41.046Z",
+    "last_save_at": "2026-12-11T15:11:16.417Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

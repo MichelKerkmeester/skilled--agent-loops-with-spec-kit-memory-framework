@@ -48,7 +48,7 @@ None of this was hand-assembled. sk-doc's `create-skill-parent` tooling stamps o
 - **Gate 3 asks four options.** Existing, New, Related and Skip.
 - **Deep loops, one home.** Research, review, ai-council, agent-improvement and the benchmark run as one skill, on any executor you name, several in parallel, with every run replayable from a typed evidence ledger.
 - **Fan-outs never rewind your files.** A lane that writes outside its own directory leaves your tree exactly as it was and drops a copy of what it wrote into a quarantine you can read.
-- **Two hubs graduated.** `cli-jev` answers judgment questions through the `jev` CLI, and `cli-orca` bridges Orca's eight official skills. Both are standalone skills now.
+- **The Orca bridge graduated.** `cli-orca` bridges Orca's eight official skills and stands as its own skill now.
 - **Sign in, not API keys.** Codex and Claude Code dispatch through the account you are already signed in to. `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` are no longer read.
 - **One code skill, two axes.** Code guidance is scoped to what you are doing and to the stack you are doing it on, with review as a first-class mode and Rust as a first-class language.
 - **Every bridge, one hub.** The browser, ClickUp, Notion, design references, MagicPath and your Obsidian vault all hang off a single `mcp-tooling` skill with nine modes.
@@ -213,7 +213,7 @@ The way the framework talks to other AI coding tools settled into one honest sha
 
 #### One Hub for the External CLIs
 
-The seven CLI-orchestrator skills live under one `cli-external-orchestration` hub, renamed from `cli-external` during the cycle. The hub holds no logic of its own and routes to a mode per executor. The change is invisible where it counts, because the concrete executor names like `cli-opencode` keep working. Two of them stop being independently routable top-level identities, so anything that pointed at `cli-opencode` or `cli-claude-code` as standalone skills now resolves through the hub.
+The seven CLI-orchestrator skills live under one `system-cli-orchestration` hub, renamed from `cli-external` during the cycle. The hub holds no logic of its own and routes to a mode per executor. The change is invisible where it counts, because the concrete executor names like `cli-opencode` keep working. Two of them stop being independently routable top-level identities, so anything that pointed at `cli-opencode` or `cli-claude-code` as standalone skills now resolves through the hub.
 
 &nbsp;
 
@@ -258,7 +258,7 @@ The repo-root `.hermes/` folder carries:
 
 That plugin bridges eighteen of the twenty-two hook packages into a Hermes session: the skill advisor and spec gate at prompt time, the dispatch, task-dispatch, MCP-route, git and vision guards before a tool call, post-edit quality on a write result, the shared goal core at session start, the session-start advisories, and session cleanup. The four that stay out are runtime-specific by nature.
 
-Every bridge has a live playbook scenario. The packet is `cli-external-orchestration/071-cli-hermes-creation`.
+Every bridge has a live playbook scenario. The packet is `system-cli-orchestration/071-cli-hermes-creation`.
 
 &nbsp;
 
@@ -695,7 +695,7 @@ Projection is off for everyone until you opt in on your own machine, one of two 
 
 There is no single big migration. The common path still works, your spec paths resolve through a compatibility symlink while you catch up, and the new structural protections are on by default while flag-gated features stay off until you enable them. This release does close out a long chain of renames and removals, and each one is breaking wherever an old reference crosses the boundary. The concrete moves:
 
-- **Renames to adopt.** `@improve-prompt` to `@prompt-improver`. `/prompt` to `/prompt:improve`. `/interface:*` to `/design:extract`, `/design:chart` and `/design:diagram`. `/doc:quality` to the `sk-create-quality-control` packet (the old command is gone). `@create` to `@markdown`. The `/create` commands `sk-skill` to `skill` and `folder_readme` to `readme`. The Gate 3 letters: Update related and Extend phased packet are one option, C) Related, and Skip is D, so anything keyed to `E) Skip` or to five letters must follow. The repo rule `prose-mechanics.md` to `communication-prose.md`. `communication-handoff-and-questions.md` to `communication-handoff.md`, and `communication-presenting-decisions.md` to `communication-decisions.md`. The `create-*` packet directories to `sk-create-*`. The `ai-council/` packet to `deep-ai-council/`. The hub `cli-external` to `cli-external-orchestration`. `sk-prompt-improve` existed briefly as an intermediate name and is retired. The hook master switch `MK_HOOKS_DISABLED` to `SYSTEM_HOOKS_DISABLED`, with the old name still working.
+- **Renames to adopt.** `@improve-prompt` to `@prompt-improver`. `/prompt` to `/prompt:improve`. `/interface:*` to `/design:extract`, `/design:chart` and `/design:diagram`. `/doc:quality` to the `sk-create-quality-control` packet (the old command is gone). `@create` to `@markdown`. The `/create` commands `sk-skill` to `skill` and `folder_readme` to `readme`. The Gate 3 letters: Update related and Extend phased packet are one option, C) Related, and Skip is D, so anything keyed to `E) Skip` or to five letters must follow. The repo rule `prose-mechanics.md` to `communication-prose.md`. `communication-handoff-and-questions.md` to `communication-handoff.md`, and `communication-presenting-decisions.md` to `communication-decisions.md`. The `create-*` packet directories to `sk-create-*`. The `ai-council/` packet to `deep-ai-council/`. The hub `cli-external` to `system-cli-orchestration`. `sk-prompt-improve` existed briefly as an intermediate name and is retired. The hook master switch `MK_HOOKS_DISABLED` to `SYSTEM_HOOKS_DISABLED`, with the old name still working.
 
 - **Repoint what moved.** The tracked source root now lives under `.skilled/`. `specs` went from `.opencode/specs/` to a top-level `specs/`. The spec-kit engine went from `scripts/` and `mcp-server/` to `.skilled/skills/system-spec-kit/runtime/cli/`. `deep-loop-workflows` and `deep-loop-runtime` merged into `system-deep-loop` and the deep router agent was retired. `mcp-figma` moved under `mcp-tooling/`. The `sk-code` files and routing contract moved under its new mode and surface packets, so anything still pointing at the old flat paths must be updated. Several hubs moved their second-stage router from `shared/references/smart-routing.md` to a root `ROUTER.md`. The `sk-code-review` checklists moved from `references/` to `assets/`. The Human Voice Rules standard moved into `sk-create-with-human-voice/references/` and then split into `hvr-rules.md`, the base, and `hvr-publish-supplement.md`, the document-only half. The deep-loop runtime's `storage/` became `database/`. `deep-review`'s flat reference files regrouped into topic subfolders.
 

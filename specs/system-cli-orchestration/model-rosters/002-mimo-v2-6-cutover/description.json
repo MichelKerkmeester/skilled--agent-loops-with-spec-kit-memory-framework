@@ -1,0 +1,23 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/model-rosters/002-mimo-v2-6-cutover",
+  "description": "The operator directed that the MiMo model ids move from the v2.5 to the v2.6 generation",
+  "keywords": [
+    "operator",
+    "directed",
+    "mimo",
+    "model",
+    "ids",
+    "move",
+    "generation"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.054Z",
+  "specId": "002",
+  "folderSlug": "mimo-v2-6-cutover",
+  "parentChain": [
+    "system-cli-orchestration",
+    "model-rosters"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

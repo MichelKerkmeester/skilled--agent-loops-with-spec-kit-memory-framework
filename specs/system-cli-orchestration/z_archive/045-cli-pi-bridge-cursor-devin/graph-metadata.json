@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/045-cli-pi-bridge-cursor-devin",
+  "spec_folder": "system-cli-orchestration/z_archive/045-cli-pi-bridge-cursor-devin",
+  "parent_id": null,
+  "children_ids": [
+    "system-cli-orchestration/z_archive/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli pi bridge cursor devin",
+      "pi models cursor devin oauth",
+      "expose cursor devin models in pi",
+      "cli pi native model bridge",
+      "cli pi bridge phase parent 045"
+    ],
+    "key_topics": [
+      "cli",
+      "bridge",
+      "cursor",
+      "devin",
+      "models",
+      "oauth",
+      "expose",
+      "native",
+      "model",
+      "phase",
+      "parent",
+      "ships"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      ".opencode/skills/system-cli-orchestration/cli-pi/SKILL.md",
+      ".opencode/skills/system-cli-orchestration/cli-cursor/SKILL.md",
+      ".opencode/skills/system-cli-orchestration/cli-devin/SKILL.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-pi/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Native Bridge",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`cli pi` ships its own model picker (`/models`) backed by pi's own provider roster",
+    "created_at": "2026-08-17T09:56:22.539Z",
+    "last_save_at": "2026-12-11T15:09:14.801Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md"
+    ],
+    "source_fingerprint": "sha256:275ba3f02d2b9b99452e10863d55e1ba6074f83fb538dfb1086597ef54e2463f",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c7399c801683760fe663a5eb53ed2d2b07a171a5555cd548bc4a80e0885fd9dd"
+    },
+    "last_active_child_id": "system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities",
+    "last_active_at": null
+  }
+}

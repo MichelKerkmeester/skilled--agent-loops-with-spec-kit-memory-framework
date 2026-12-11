@@ -1,0 +1,353 @@
+[
+  {
+    "id": "L1-1",
+    "source_id": "L1-1",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/bin/README.md",
+    "line": "28",
+    "issue": "The text says the build and `--check` fail with a restore-folder path when authored source is missing; line 165 repeats this claim. In a recognized host repository, `--check` instead prints a host-skip message and returns before checking for the authored source (`.skilled/bin/compiled-route-sync.cjs:1112,1150-1157`).",
+    "evidence": {
+      "cmd": "rg -n 'HOST_SKIP_MESSAGE|if \\(authoredRootState|process\\.stdout\\.write\\(.*HOST_SKIP_MESSAGE|requireAuthoredRoot\\(\\)' .skilled/bin/compiled-route-sync.cjs",
+      "exit": 0,
+      "out": "1105:function requireAuthoredRoot() {\n1112:const HOST_SKIP_MESSAGE = \"SKIP: host repository; the authored compiled-routing source ships only in Skilled's own checkout\";\n1152:    if (authoredRootState(REPO_ROOT) === 'host-skip') {\n1153:      process.stdout.write(`${HOST_SKIP_MESSAGE}\\n`);\n1156:    requireAuthoredRoot();\n1181:  requireAuthoredRoot();"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-2",
+    "source_id": "L1-2",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/bin/README.md",
+    "line": "28",
+    "issue": "The claim `Each failure names the manifest to copy or restore` is repeated at line 164, but the guard has failure paths for invalid manifests and inputs that do not compile without a manifest fix path. For compile errors it prints only that routing inputs do not compile (`.skilled/bin/compiled-route-guard.cjs:171-179,240-243`).",
+    "evidence": {
+      "cmd": "rg -n 'if \\(!freshness\\.manifestValid\\)|reason === .stale-manifest.|reason\\)|Routing inputs do not compile|inputs-do-not-compile' .skilled/bin/compiled-route-guard.cjs",
+      "exit": 0,
+      "out": "136:const EXCUSABLE = 'inputs-do-not-compile';\n171:  if (!freshness.manifestValid) {\n177:    const reason = freshness.causeCode === 'compile-error' ? 'inputs-do-not-compile' : 'stale-manifest';\n178:    if (reason === 'stale-manifest') return { hubId, ok: false, reason, fix: staleFix(hubId) };\n213:      const state = r.excused ? `excused: ${r.reason} until ${r.expires}` : (r.ok ? 'fresh' : r.reason);\n225:      const stale = failures.filter((f) => f.reason === 'stale-manifest');\n240:      const broken = failures.filter((f) => f.reason === 'inputs-do-not-compile');\n242:        process.stdout.write(`Routing inputs do not compile, so these cannot be re-minted yet: ${broken.map((f) => f.hubId).join(', ')}\\n`);"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L1-3",
+    "source_id": "L1-3",
+    "lane": "L1",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/bin/README.md",
+    "line": "164",
+    "issue": "The row lists `--warn-only` but describes the guard as failing on these conditions without explaining that this flag makes it exit 0 even when failures are reported. The code sets the flag and uses it to determine the exit status (`.skilled/bin/compiled-route-guard.cjs:196,247`).",
+    "evidence": {
+      "cmd": "rg -n -C 1 'const warnOnly|process\\.exit\\(warnOnly' .skilled/bin/compiled-route-guard.cjs",
+      "exit": 0,
+      "out": "195-  }\n196:  const warnOnly = args.includes('--warn-only');\n197-  const asJson = args.includes('--json');\n--\n246-\n247:  process.exit(warnOnly || failures.length === 0 ? 0 : 1);"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L2-1",
+    "source_id": "L2-1",
+    "lane": "L2",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "literal",
+    "file": ".skilled/skills/sk-code/manual-testing-playbook/skill-advisor-integration/advisor-probe-battery.md",
+    "line": "47",
+    "issue": "The row says \"| N4 | sk-doc | doc structure | `Reorganize the cli-opencode README into Quick Start, Architecture, and Reference sections.` |\", but the same document's note says this prompt routes to `system-cli-orchestration`. The active registry defines `cli-opencode` as an executor (`mode-registry.json:33-42`); the advisor routes a direct executor alias (`executor-delegation.ts:465-468`) and lifts active executors to the `system-cli-orchestration` hub (`executor-delegation.ts:570, 622`). The expected top-1 should be the hub.",
+    "evidence": {
+      "cmd": "nl -ba .skilled/skills/system-cli-orchestration/mode-registry.json | sed -n '33,43p'; nl -ba .skilled/skills/system-skilled-advisor/runtime/lib/scorer/executor-delegation.ts | sed -n '200,213p;267,268p;346p;465,468p;564,570p;578,622p'",
+      "exit": 0,
+      "out": "33      \"packet\": \"cli-opencode\",\n34      \"packetSkillName\": \"cli-opencode\",\n37      \"aliases\": [\n42        \"cli-opencode\",\n200 // Reads system-cli-orchestration's mode-registry.json workflow-mode packets as the\n204 function loadCliHubExecutors(registryPath: string): HubExecutorEntry[] {\n210       for (const mode of modes) {\n211         if (mode.packetKind !== 'workflow' || typeof mode.packetSkillName !== 'string') continue;\n212         executors.push({ id: mode.packetSkillName, aliases: stringArray(mode.aliases) });\n267   const cliHubRegistryPath = join(skillsRoot, 'system-cli-orchestration', 'mode-registry.json');\n346   const activeExecutorIds = new Set(filesystem.hubExecutors.map((executor) => executor.id));\n465   // A direct, unambiguous alias routes without needing a separate cue.\n466   const directMatch = longestPhraseMatch(scoped, table.activeAliases.entries());\n467   if (directMatch) {\n468     return { executorSkillId: directMatch.value, action: 'route', evidence: `executor-alias:${directMatch.phrase}` };\n564   // A hub executor is a nested workflow mode, not an advisor identity: the hub\n570   const liftId = table.activeExecutorIds.has(executorId) ? CLI_HUB_SKILL_ID : executorId;\n578   const rest: AdvisorScoredRecommendation[] = [];\n579   let executorRec: AdvisorScoredRecommendation | null = null;\n580   for (const rec of ranked) {\n581     if (rec.skill === liftId) {\n582       executorRec = {\n583         ...rec,\n584         confidence: Math.max(rec.confidence, ROUTE_CONFIDENCE),\n585         uncertainty: Math.min(rec.uncertainty, ROUTE_UNCERTAINTY),\n586         passes_threshold: ROUTE_CONFIDENCE >= ctx.confidenceThreshold && ROUTE_UNCERTAINTY <= ctx.uncertaintyThreshold,\n587         reason: appendEvidence(rec.reason, decision.evidence),\n588       };\n600   if (executorRec === null) {\n603     executorRec = synthesizeExecutorRecommendation(liftId, ctx.projection, ranked, decision.evidence);\n610   if (workflowOwner !== null) {\n619     return [workflowOwner, hubBelowOwner, ...rest];\n622   return [executorRec, ...rest];"
+    },
+    "fix": {
+      "old": "| N4 | sk-doc | doc structure | `Reorganize the cli-opencode README into Quick Start, Architecture, and Reference sections.` |",
+      "new": "| N4 | system-cli-orchestration | doc structure | `Reorganize the cli-opencode README into Quick Start, Architecture, and Reference sections.` |"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L2-2",
+    "source_id": "L2-2",
+    "lane": "L2",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/sk-code/manual-testing-playbook/skill-advisor-integration/advisor-probe-battery.md",
+    "line": "23",
+    "issue": "The doc says positives should have `passes_threshold` true at `--threshold 0.8`, and its command at line 71 supplies only that threshold. The advisor requires both confidence at or above the confidence threshold and uncertainty at or below the uncertainty threshold (`fusion.ts:1458-1460`). The default uncertainty threshold is 0.35 and `SPECKIT_ADVISOR_UNCERTAINTY_THRESHOLD` can override it (`compat/contract.ts:9-11, 31-35`). The documented condition and command therefore do not fully specify when a positive passes.",
+    "evidence": {
+      "cmd": "nl -ba .skilled/skills/sk-code/manual-testing-playbook/skill-advisor-integration/advisor-probe-battery.md | sed -n '23p;71p'; nl -ba .skilled/skills/system-skilled-advisor/runtime/lib/scorer/fusion.ts | sed -n '1458,1460p'; nl -ba .skilled/skills/system-skilled-advisor/runtime/lib/compat/contract.ts | sed -n '9,12p;31,35p'; nl -ba .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py | sed -n '5785,5790p'",
+      "exit": 0,
+      "out": "23  **Positive controls (n=12)** — should win sk-code with `passes_threshold` true at the probe's `--threshold 0.8`:\n71     bash: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py \"<prompt>\" --threshold 0.8 | python3 -c 'import json,sys; rows=json.load(sys.stdin); top=rows[0] if rows else {}; print(json.dumps({\"prompt\": sys.argv[1], \"top\": top.get(\"skill\"), \"confidence\": top.get(\"confidence\"), \"score\": top.get(\"score\"), \"passes_threshold\": top.get(\"passes_threshold\"), \"candidates\": [r[\"skill\"] for r in rows]}))' \"<prompt>\" >> /tmp/skc-SA001-advisor-results.jsonl\n1458        passes_threshold: recommendation.confidence\n1459          >= (options.confidenceThreshold ?? DEFAULT_CONFIDENCE_THRESHOLD)\n1460          && uncertainty <= (options.uncertaintyThreshold ?? DEFAULT_UNCERTAINTY_THRESHOLD),\n9      defaults: {\n10       confidenceThreshold: 0.8,\n11       uncertaintyThreshold: 0.35,\n12     },\n31   export function resolvedUncertaintyThreshold(): number {\n32     const env = parseFloatEnv('SPECKIT_ADVISOR_UNCERTAINTY_THRESHOLD');\n33     if (env !== null && env >= 0 && env <= 1) return env;\n34     return SKILL_ADVISOR_COMPAT_CONTRACT.defaults.uncertaintyThreshold;\n35   }\n5785     parser.add_argument('--threshold', type=float, default=DEFAULT_CONFIDENCE_THRESHOLD,\n5786                         help='Confidence threshold for recommendations (default: 0.8).')\n5787     parser.add_argument('--uncertainty', type=float, default=DEFAULT_UNCERTAINTY_THRESHOLD,\n5788                         help='Maximum uncertainty threshold for recommendations in dual-threshold mode (default: 0.35).')\n5789     parser.add_argument('--confidence-only', action='store_true',\n5790                         help='Use confidence-only filtering and bypass uncertainty checks explicitly.')"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L3-1",
+    "source_id": "L3-1",
+    "lane": "L3",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "literal",
+    "file": ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/compiled-routing-architecture.md",
+    "line": "70",
+    "issue": "The resolver also requires the routed snapshot’s generation to match `manifest.selectedPolicy.generation`. A mismatch returns null and falls back to legacy routing. The later freshness note mentions the hash check but omits generation equality, leaving the listed resolver conditions incomplete.",
+    "evidence": {
+      "cmd": "rg -n -C 2 'route\\.effectivePolicyHash|route\\.generation' .skilled/bin/lib/compiled-routing/014-runtime-engine/lib/resolve.cjs",
+      "exit": 0,
+      "out": "110-    // unselected policy on the routing hot path.\n111-    const selected = manifest.selectedPolicy || {};\n112:    if (route.effectivePolicyHash !== selected.effectivePolicyHash\n113:      || route.generation !== selected.generation) {\n114-      return null;\n115-    }"
+    },
+    "fix": {
+      "old": "Serves the compiled decision for a hub only when **both** hold: the runtime flag `SPECKIT_COMPILED_ROUTING` permits it (forced to `1`, or unset/default with the hub listed in `DEFAULT_ON_HUBS`), **and** that hub's manifest reads `servingAuthority: \"compiled\"`.",
+      "new": "Serves the compiled decision for a hub only when all three hold: the runtime flag `SPECKIT_COMPILED_ROUTING` permits it (forced to `1`, or unset/default with the hub listed in `DEFAULT_ON_HUBS`), that hub's manifest reads `servingAuthority: \"compiled\"`, and the routed snapshot's `effectivePolicyHash` and `generation` both match the corresponding values in `manifest.selectedPolicy`."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L6-1",
+    "source_id": "L6-1",
+    "lane": "L6",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-advisor-uptake.md",
+    "line": "45",
+    "issue": "The failure triage says “Run the advisor on the prompt with `node .skilled/bin/skill-advisor.cjs advisor_recommend`.” That command supplies no prompt. The advisor tool requires `prompt` in its schema (`.skilled/skills/system-skilled-advisor/runtime/tools/advisor-recommend.ts:37`), and the CLI rejects a missing required key (`.skilled/skills/system-skilled-advisor/runtime/skill-advisor-cli.ts:705-708`).",
+    "evidence": {
+      "cmd": "rg -n -C 2 'Run the advisor on the prompt with|required:|is required' .skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-advisor-uptake.md .skilled/skills/system-skilled-advisor/runtime/tools/advisor-recommend.ts .skilled/skills/system-skilled-advisor/runtime/skill-advisor-cli.ts",
+      "exit": 0,
+      "out": "turn-start-advisor-uptake.md:45: ... Run the advisor on the prompt with `node .skilled/bin/skill-advisor.cjs advisor_recommend`.\nadvisor-recommend.ts:37:    required: ['prompt'],\nskill-advisor-cli.ts:707:        throw new ToolSchemaValidationError(`${location}.${key} is required`);"
+    },
+    "fix": {
+      "old": "3. Run the advisor on the prompt with `node .skilled/bin/skill-advisor.cjs advisor_recommend`.",
+      "new": "3. Run `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"Improve this prompt so a coding agent can act on it: make the build faster.\"}' --format json` and compare its top skill with the brief."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "critic_override": {
+      "verdict": "severity",
+      "note": "The command defect is confirmed: `advisor-recommend.ts:37` requires `prompt`, and `skill-advisor-cli.ts:705-708` rejects its absence. This is an invalid documented triage step, classified as P1 documentation drift by `review-core.md:58-60`, not a P0 blocker.",
+      "lane_severity": "P0"
+    }
+  },
+  {
+    "id": "L6-2",
+    "source_id": "L6-2",
+    "lane": "L6",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hub-routing/front-door-compiled-decision.md",
+    "line": "55",
+    "issue": "The table tells the reader to “run the sync with `--finalize`.” `compiled-route-sync.cjs` requires a rollback-root argument and exits with usage error when it is absent (`.skilled/bin/compiled-route-sync.cjs:1160-1163`). The publish step also retains that path and requires the post-publish gates before finalization (`.skilled/bin/compiled-route-sync.cjs:964-967`).",
+    "evidence": {
+      "cmd": "rg -n -C 2 'run status/parity/kill-switch/scorer gates|Usage: compiled-route-sync|if \\(!rollbackRoot\\)' .skilled/bin/compiled-route-sync.cjs",
+      "exit": 0,
+      "out": "964-    if (retainedRollback) {\n965-      process.stdout.write(`rollback retained at ${path.relative(REPO_ROOT, retainedRollback)}\\n`);\n966:      process.stdout.write(`run status/parity/kill-switch/scorer gates, then: --finalize ${retainedRollback}\\n`);\n1084:const USAGE = `Usage: compiled-route-sync.cjs [--verify|--check|--finalize <path>|--revert <path>|--help]\n1160:  if (finalizeIdx >= 0) {\n1161-    const rollbackRoot = args[finalizeIdx + 1];\n1162:    if (!rollbackRoot) { process.stderr.write('usage: compiled-route-sync.cjs --finalize <rollback-root>\\n'); process.exit(2); }"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "critic_override": {
+      "verdict": "severity",
+      "note": "The defect is confirmed: `compiled-route-sync.cjs:964-967` prints the retained rollback path and required gates, while `1161-1163` rejects `--finalize` without a rollback root. This is an incomplete documented procedure, P1 under `review-core.md:58-60`, not a P0 blocker.",
+      "lane_severity": "P0"
+    }
+  },
+  {
+    "id": "L6-4",
+    "source_id": "L6-4",
+    "lane": "L6",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hub-routing/front-door-compiled-decision.md",
+    "line": "61",
+    "issue": "The triage says “the manifest is stale” when `match=false`. The resolver only compares the snapshot hash and generation with the manifest’s selected policy, then falls back to legacy on mismatch (`.skilled/bin/lib/compiled-routing/014-runtime-engine/lib/resolve.cjs:111-115`). That check does not establish whether the manifest or snapshot is stale.",
+    "evidence": {
+      "cmd": "rg -n -C 3 'route\\.effectivePolicyHash !== selected\\.effectivePolicyHash|If the legacy sentinel appears with' .skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hub-routing/front-door-compiled-decision.md .skilled/bin/lib/compiled-routing/014-runtime-engine/lib/resolve.cjs",
+      "exit": 0,
+      "out": "front-door-compiled-decision.md:61:3. If the legacy sentinel appears with `match=false`, the gate is correct and the manifest is stale: rebuild the hub artifacts...\nresolve.cjs:111:    const selected = manifest.selectedPolicy || {};\nresolve.cjs:112:    if (route.effectivePolicyHash !== selected.effectivePolicyHash\nresolve.cjs:113:      || route.generation !== selected.generation) {\nresolve.cjs:114:      return null;"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L7-1",
+    "source_id": "L7-1",
+    "lane": "L7",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-cli-orchestration/feature-catalog/compiled-routing-and-legacy-fallback/compiled-routing-and-legacy-fallback.md",
+    "line": "26",
+    "issue": "The claim that `SPECKIT_COMPILED_ROUTING=0` is the only way to withhold compiled routing is wrong. The resolver also forces legacy for `false` and `off`, fails closed for unrecognized values, and requires the activation manifest to authorize compiled serving (`.skilled/bin/lib/compiled-routing/014-runtime-engine/lib/resolve.cjs:53-71, 101-104).",
+    "evidence": {
+      "cmd": "rg -n \"raw === undefined|raw === '1'|raw === '0'|mode === 'default'|mode === 'invalid'|manifest\\.servingAuthority|return false; // force-legacy\" .skilled/bin/lib/compiled-routing/014-runtime-engine/lib/resolve.cjs",
+      "exit": 0,
+      "out": "54:  if (raw === undefined || raw === '') return 'default';\n55:  if (raw === '1') return 'force-on';\n56:  if (raw === '0' || raw === 'false' || raw === 'off') return 'force-legacy';\n66:  if (mode === 'default') return DEFAULT_ON_HUBS.has(hubId);\n67:  if (mode === 'invalid') {\n71:  return false; // force-legacy\n92:  return (manifest && manifest.servingAuthority) || 'legacy';\n104:  if (!manifest || manifest.servingAuthority !== 'compiled') return null;"
+    },
+    "fix": {
+      "old": "; `SPECKIT_COMPILED_ROUTING=0` is the only way to withhold it.",
+      "new": "; `SPECKIT_COMPILED_ROUTING=0`, `false`, or `off` forces legacy; unrecognized nonempty values fail closed to legacy, and the activation manifest must still authorize compiled serving."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L7-2",
+    "source_id": "L7-2",
+    "lane": "L7",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P1",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-cli-orchestration/feature-catalog/compiled-routing-and-legacy-fallback/compiled-routing-and-legacy-fallback.md",
+    "line": "38",
+    "issue": "The `causeCode` mapping omits two current top-level outcomes: `stale-manifest` when the compiled manifest no longer matches policy, and `identity-mismatch` when the engine returns a different policy hash or generation than the manifest selected (`.skilled/bin/compiled-route-status.cjs:24-28, 238-267).",
+    "evidence": {
+      "cmd": "rg -n \"stale-manifest|identity-mismatch\" .skilled/bin/compiled-route-status.cjs",
+      "exit": 0,
+      "out": "24://   'stale-manifest'    manifest is compiled but no longer matches the current\n26://   'identity-mismatch' the engine routed a generation other than the one the\n242:    record.causeCode = 'stale-manifest';\n262:      record.causeCode = 'identity-mismatch';"
+    },
+    "fix": {
+      "old": "`missing-manifest` when no promoted manifest exists; `engine-throw` when the flag and manifest both authorize compiled serving but the engine itself fails (a genuine break, distinct from expected drift).",
+      "new": "`missing-manifest` when the status probe cannot load a valid promoted manifest; `stale-manifest` when the compiled manifest no longer matches current policy; `identity-mismatch` when the engine returns a different policy hash or generation than the manifest selected; `engine-throw` when the engine throws while the flag and manifest authorize compiled serving (a genuine break, distinct from expected drift)."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "BAT-01",
+    "source_id": "D2-old-names-absent",
+    "lane": "battery",
+    "surface": "D2",
+    "standard": "Every deterministic check listed for the topic in topics.json exits 0",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "D2-old-names-absent failed (exit 1).",
+    "evidence": {
+      "cmd": "! rg -l --hidden -g '!.git/**' -g '!node_modules/**' -e cli-external-orchestration -e cli-classifier -e cli-jev .",
+      "exit": 1,
+      "out": "./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/001-classifier-live-removal/tasks.md\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b019.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b031.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/001-classifier-live-removal/implementation-summary.md\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b025.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b042.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/001-classifier-live-removal/graph-metadata.json\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b043.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b041.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b040.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b045.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b046.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b028.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b014.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b015.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b001.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b029.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b003.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b002.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b012.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b006.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b007.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b013.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b005.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b011.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b039.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b010.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/logs/b004.out\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/runner.sh\n./specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/003-classifier-history-scrub/scratch/rules.txt",
+      "ci_gated": false,
+      "ci_workflows": []
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L3-2",
+    "source_id": "L3-2",
+    "lane": "L3",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/compiled-routing-architecture.md",
+    "line": "71",
+    "issue": "The front door outputs the legacy sentinel with a `hubId` field as well as `servingAuthority`. The documented JSON example omits `hubId`, so a reader expecting that exact payload would get a different object.",
+    "evidence": {
+      "cmd": "rg -n -F 'servingAuthority' .skilled/bin/compiled-route.cjs",
+      "exit": 0,
+      "out": "83:  process.stdout.write(`${JSON.stringify(route || { servingAuthority: 'legacy', hubId: hub })}\\n`);"
+    },
+    "fix": {
+      "old": "prints either the compiled decision or a `{\"servingAuthority\":\"legacy\"}` sentinel, never throwing into the routing path.",
+      "new": "prints either the compiled decision or a `{\"servingAuthority\":\"legacy\",\"hubId\":\"<hub>\"}` sentinel, never throwing into the routing path."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L6-5",
+    "source_id": "L6-5",
+    "lane": "L6",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md",
+    "line": "336",
+    "issue": "The current-execution summary gives policy hash `177d0511...` at generation 5. The current compiled route returns hash `c681fe21bdeffca3827f15c108253d163ee723a681e2f79cff6f307f43848012` at generation 5. The route engine reads the hash and generation from the active snapshot (`.skilled/bin/lib/compiled-routing/014-runtime-engine/lib/compiled-route.cjs:119-120`), and the selected activation manifest carries the current hash (`.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json:1`).",
+    "evidence": {
+      "cmd": "node .skilled/bin/compiled-route.cjs --hub system-cli-orchestration --prompt \"delegate to vibe\"",
+      "exit": 0,
+      "out": "{\"hubId\":\"system-cli-orchestration\",\"action\":\"route\",\"selectionKind\":\"single\",\"targets\":[{\"backendKind\":\"cli-dispatch\",\"packetId\":\"cli-mistral-vibe\",\"packetKind\":\"workflow\",\"skillId\":\"system-cli-orchestration\",\"workflowMode\":\"cli-mistral-vibe\"}],\"effectivePolicyHash\":\"c681fe21bdeffca3827f15c108253d163ee723a681e2f79cff6f307f43848012\",\"generation\":5}"
+    },
+    "fix": {
+      "old": "policy hash `177d0511...` at generation `5`",
+      "new": "policy hash `c681fe21bdeffca3827f15c108253d163ee723a681e2f79cff6f307f43848012` at generation `5`"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "L7-3",
+    "source_id": "L7-3",
+    "lane": "L7",
+    "surface": "D1",
+    "standard": "Every claim a doc makes about the topic (command, flag, environment variable, path, runtime, behavior, default) holds in the code under the topic's code roots",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-cli-orchestration/manual-testing-playbook/compiled-routing/ordered-bundle-cli-transport-compiled-routing.md",
+    "line": "63",
+    "issue": "The backticked failure label `resolver-missing` is not emitted by the current front door. It throws `no coherent compiled-routing layout` internally, catches the error, then prints the legacy sentinel (`.skilled/bin/compiled-route.cjs:72-83`).",
+    "evidence": {
+      "cmd": "rg -n \"no coherent compiled-routing layout|servingAuthority: 'legacy'\" .skilled/bin/compiled-route.cjs",
+      "exit": 0,
+      "out": "72:    if (!RESOLVER) throw new Error('no coherent compiled-routing layout');\n83:  process.stdout.write(`${JSON.stringify(route || { servingAuthority: 'legacy', hubId: hub })}\\n`);"
+    },
+    "fix": {
+      "old": "or the compiled path is structurally broken (`resolver-missing`).",
+      "new": ""
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  }
+]

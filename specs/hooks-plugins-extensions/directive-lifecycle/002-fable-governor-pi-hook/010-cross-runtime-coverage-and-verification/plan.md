@@ -111,8 +111,8 @@ deep-review-findings-registry.json (R1-P1-001) -> directExecutor() fix (read-onl
 | `.opencode/hooks/dispatch/pi/dispatch-preflight-lint.ts` | Pi `tool_call` preflight consumer of `inspectDispatch` | Read only; cite line 243 short-circuit on `kind === "none"` | `grep -n 'kind === "none"' .opencode/hooks/dispatch/pi/dispatch-preflight-lint.ts` |
 | `.opencode/hooks/dispatch/pi/dispatch-preflight-lint.test.ts` | Pi factory + deny-matrix tests | Read only; re-run to confirm pass | `npx vitest run .opencode/hooks/dispatch/pi/dispatch-preflight-lint.test.ts --reporter=dot` |
 | `.opencode/hooks/dispatch/lib/dispatch-rule-checks.test.mjs` | Node-native rule tests | Read only; re-run via `node --test` | `node --test .opencode/hooks/dispatch/lib/dispatch-rule-checks.test.mjs` |
-| `.opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md` | New cross-runtime manual-testing scenario | Read only; confirm existence | `ls -la <path>` |
-| `.opencode/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md` | New cross-runtime feature-catalog entry | Read only; confirm existence | `ls -la <path>` |
+| `.opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md` | New cross-runtime manual-testing scenario | Read only; confirm existence | `ls -la <path>` |
+| `.opencode/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md` | New cross-runtime feature-catalog entry | Read only; confirm existence | `ls -la <path>` |
 | `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/post-dispatch-validate.ts` | R2-P1-002 file (receipt MAC advisory) | Not touched; cited only for the deferral record | None (out of scope) |
 | `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/write-containment.ts` | R2-P1-003 file (dirty-path containment) | Not touched; cited only for the deferral record | None (out of scope) |
 
@@ -158,7 +158,7 @@ Required inventories:
 | Node rule | Hard-rule parsing, check-id mapping, fail-open behavior | `node --test .opencode/hooks/dispatch/lib/dispatch-rule-checks.test.mjs` |
 | Directory sweep | Every Vitest-collectible file under `.opencode/hooks/dispatch`, excluding worktree mirrors | `npx vitest run .opencode/hooks/dispatch --reporter=dot --exclude "**/.worktrees/**"` |
 | Claim scan | Confirm the quoted-guard removal in source | `grep -n "quoted" .opencode/hooks/dispatch/lib/dispatch-audit.mjs` |
-| Artifact existence | Cross-runtime docs | `ls -la .opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md .opencode/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md` |
+| Artifact existence | Cross-runtime docs | `ls -la .opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md .opencode/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md` |
 
 Each command's exit status and output are read before being cited in `implementation-summary.md`. The `dispatch-rule-checks.test.mjs` file uses `node:test` syntax and is not Vitest-collectible; it is run separately via `node --test`, consistent with how the whole-directory sweep is scoped.
 <!-- /ANCHOR:testing -->

@@ -26,7 +26,7 @@ Ground truth established first: `.skilled/agents/` holds eleven agent files (`ai
 
 ## Ruled Out
 
-- Counting the CLI bridges as an agent-inventory error: `README.md:69`'s "Eight CLI bridges" resolves correctly against `.skilled/skills/cli-external-orchestration/mode-registry.json`, which declares exactly eight `workflow` modes (`cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-deepseek-harness`, `cli-mistral-vibe`). Not a finding.
+- Counting the CLI bridges as an agent-inventory error: `README.md:69`'s "Eight CLI bridges" resolves correctly against `.skilled/skills/system-cli-orchestration/mode-registry.json`, which declares exactly eight `workflow` modes (`cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-deepseek-harness`, `cli-mistral-vibe`). Not a finding.
 - Treating `.claude/agents/Explore.md` as an undocumented twelfth agent: `.claude/README.md:41` documents it ("plus `Explore.md`, which only Claude has") and `check-agent-mirror-sync.cjs:40` carries it in `CLAUDE_ONLY_AGENTS`. Not a finding.
 - Treating `.skilled/agents/README.txt`'s model-pin claim as wrong: the claim that the Claude tree pins `context`, `markdown` and `Explore` to haiku and `prompt-improver` to sonnet matches `.claude/agents/*.md` exactly. Not a finding.
 
@@ -55,7 +55,7 @@ Ground truth established first: `.skilled/agents/` holds eleven agent files (`ai
 - .dsh/README.md, .dsh/agents/
 - .vibe/SYNC.md, .vibe/agents/*.toml
 - .opencode/agents/
-- .skilled/skills/cli-external-orchestration/mode-registry.json
+- .skilled/skills/system-cli-orchestration/mode-registry.json
 
 ## Assessment
 

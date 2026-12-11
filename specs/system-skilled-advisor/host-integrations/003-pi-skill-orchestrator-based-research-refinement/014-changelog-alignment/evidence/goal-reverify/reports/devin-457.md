@@ -5,7 +5,7 @@ I'll start by reading the scenario file, then execute its steps in order.Scenari
 Now let me verify the paths exist before running the test groups.Paths check out. Let me confirm the remaining test files exist, then run the vitest groups.All files present. Step 1 (builds) is skipped per the orchestrator's prebuilt confirmation. Running step 2 — the advisor-runtime vitest group.Step 2 passed: 4 files, 129 tests, exit 0. Running step 3 — the spec-kit runtime group.Tests are still running — waiting for completion.Step 3 passed: 3 files, 30 tests, exit 0. Running step 4 — the Pi suite from `.skilled`.Step 4 passed: 2 files, 50 tests, exit 0. Now step 5 — the registered-adapter cadence harness, writing to the named evidence directory.The target directory doesn't exist yet — good. Running the cadence harness from the repo root.Harness exited 0 with `passed: true`. Let me inspect the per-runtime summary.json files.All four runtimes report `passed: true`. Let me quickly confirm the per-runtime records carry the expected cadence/envelope evidence.Evidence structure matches the expected signals. Let me spot-verify the recorded SHA-256 hashes against the actual files.All six recorded SHA-256 values match the files on disk. Every executed step matched the scenario's expected signals.
 
 RESULT: PASS | scenario=457 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `npm run build` in advisor + spec-kit runtimes | — | skipped | both build | skipped: prebuilt by orchestrator |

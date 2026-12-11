@@ -181,7 +181,7 @@ Every parent completion criterion gets checked with evidence that could have com
 ## L2: NON-FUNCTIONAL REQUIREMENTS
 
 ### Performance
-- **NFR-P01**: Every live runtime dispatch runs under a 300-second alarm, the bound the Hermes playbook uses (`.opencode/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook/skills-and-plugins/project-skill-preload.md:32`). A hung dispatch counts as a failure.
+- **NFR-P01**: Every live runtime dispatch runs under a 300-second alarm, the bound the Hermes playbook uses (`.opencode/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook/skills-and-plugins/project-skill-preload.md:32`). A hung dispatch counts as a failure.
 - **NFR-P02**: Each gate log records its wall-clock time, so the next run of this matrix has a baseline to compare against.
 
 ### Security
@@ -235,7 +235,7 @@ Every parent completion criterion gets checked with evidence that could have com
 - UNKNOWN: the `.opencode/` set phase 004 keeps, its reference allowlist and its freeze policy for `specs/**`. The reconciled maps exclude `specs/` (`../002-per-runtime-reference-map/research/research.md:16`). Resolved by reading 004's frozen decisions (T002).
 - UNKNOWN: the name, command and breakage classes of phase 005's independent check. Resolved by 005's contract (T003).
 - UNKNOWN: whether `claude -p` and `codex exec` expand a project slash command in print mode. No repository file documents either. The canary cell answers it, and a failed expansion is recorded rather than worked around.
-- UNKNOWN: whether parent criterion 3 accepts non-native proof paths. Codex agent personas are TUI-only (`.opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:250`), `pi -p` has no persona surface (`.opencode/skills/cli-external-orchestration/cli-pi/SKILL.md:216`), Devin has no command surface (`.devin/SYNC.md:20`) and Claude Code, Cursor and Devin read agents from the `.claude/agents` fork rather than `.skilled/` (`.claude/SYNC.md:32`). If generated-copy and fork proofs are not enough, the criterion wording is a parent amendment, applied to the parent first.
+- UNKNOWN: whether parent criterion 3 accepts non-native proof paths. Codex agent personas are TUI-only (`.opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:250`), `pi -p` has no persona surface (`.opencode/skills/system-cli-orchestration/cli-pi/SKILL.md:216`), Devin has no command surface (`.devin/SYNC.md:20`) and Claude Code, Cursor and Devin read agents from the `.claude/agents` fork rather than `.skilled/` (`.claude/SYNC.md:32`). If generated-copy and fork proofs are not enough, the criterion wording is a parent amendment, applied to the parent first.
 - UNKNOWN: where phase 010 points the seven global hooks and whether they resolve before the primary checkout moves. Today all seven are absolute links into the primary checkout's `.opencode/scripts/git-hooks/`, observed 2026-09-16. Resolved by 010's record (T004).
 - UNKNOWN: whether phase 005 or 006 recorded the deep-loop suite baseline of 154 files and 2,681 tests. No packet file holds that figure today, so T007 re-captures it from the pre-move SHA if needed.
 <!-- /ANCHOR:questions -->

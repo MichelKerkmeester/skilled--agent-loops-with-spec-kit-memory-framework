@@ -1682,7 +1682,7 @@ exec
 .opencode/skills/sk-doc/SKILL.md:50:> **Compiled routing (opt-in, flag-gated, additive).** When `SPECKIT_COMPILED_ROUTING=1`, resolve the mode via the compiled router contract first:
 .opencode/skills/sk-prompt/SKILL.md:36:> **Compiled routing (opt-in, flag-gated, additive).** When `SPECKIT_COMPILED_ROUTING=1`, resolve the mode via the compiled router contract first:
 .opencode/skills/mcp-tooling/SKILL.md:44:> **Compiled routing (opt-in, flag-gated, additive).** When `SPECKIT_COMPILED_ROUTING=1`, resolve the mode via the compiled router contract first:
-.opencode/skills/cli-external-orchestration/SKILL.md:41:> **Compiled routing (opt-in, flag-gated, additive).** When `SPECKIT_COMPILED_ROUTING=1`, resolve the mode via the compiled router contract first:
+.opencode/skills/system-cli-orchestration/SKILL.md:41:> **Compiled routing (opt-in, flag-gated, additive).** When `SPECKIT_COMPILED_ROUTING=1`, resolve the mode via the compiled router contract first:
 .opencode/skills/sk-design/SKILL.md:56:> **Compiled routing (opt-in, flag-gated, additive).** When `SPECKIT_COMPILED_ROUTING=1`, resolve the mode via the compiled router contract first:
 .opencode/skills/sk-code/SKILL.md:52:> **Compiled routing (opt-in, flag-gated, additive).** When `SPECKIT_COMPILED_ROUTING=1`, resolve the mode via the compiled router contract first:
 .opencode/skills/system-deep-loop/SKILL.md:40:> **Compiled routing (opt-in, flag-gated, additive).** When `SPECKIT_COMPILED_ROUTING=1`, resolve the mode via the compiled router contract first:
@@ -6332,8 +6332,8 @@ exec
  succeeded in 1241ms:
 .opencode/bin/compiled-route.cjs:4:// Runtime front door for compiled routing.
 .opencode/bin/compiled-route.cjs:10:// the hub is compiled-serving and SPECKIT_COMPILED_ROUTING=1; otherwise a legacy
-.opencode/skills/cli-external-orchestration/SKILL.md:41:> **Compiled routing (opt-in, flag-gated, additive).** When `SPECKIT_COMPILED_ROUTING=1`, resolve the mode via the compiled router contract first:
-.opencode/skills/cli-external-orchestration/SKILL.md:45:> Follow the returned decision — `route` (use its `targets`), `clarify`/`defer` (disambiguate), `reject` (refuse). On a `{"servingAuthority":"legacy"}` sentinel or any error, use the routing below. The front door self-gates on serving-authority, and the flag is **off by default**, so this is inert until compiled routing is activated for `cli-external-orchestration`.
+.opencode/skills/system-cli-orchestration/SKILL.md:41:> **Compiled routing (opt-in, flag-gated, additive).** When `SPECKIT_COMPILED_ROUTING=1`, resolve the mode via the compiled router contract first:
+.opencode/skills/system-cli-orchestration/SKILL.md:45:> Follow the returned decision — `route` (use its `targets`), `clarify`/`defer` (disambiguate), `reject` (refuse). On a `{"servingAuthority":"legacy"}` sentinel or any error, use the routing below. The front door self-gates on serving-authority, and the flag is **off by default**, so this is inert until compiled routing is activated for `system-cli-orchestration`.
 .opencode/specs/sk-git/014-gitkraken-mcp-integration/004-advisor-routing-update/spec.md:108:Run `advisor_rebuild` (or the equivalent CLI) after the metadata edits so the compiled routing corpus reflects the new trigger phrases, then run `advisor_validate` to confirm no schema/consistency errors were introduced.
 .opencode/skills/mcp-tooling/SKILL.md:44:> **Compiled routing (opt-in, flag-gated, additive).** When `SPECKIT_COMPILED_ROUTING=1`, resolve the mode via the compiled router contract first:
 .opencode/skills/mcp-tooling/SKILL.md:48:> Follow the returned decision — `route` (use its `targets`), `clarify`/`defer` (disambiguate), `reject` (refuse). On a `{"servingAuthority":"legacy"}` sentinel or any error, use the routing below. The front door self-gates on serving-authority, and the flag is **off by default**, so this is inert until compiled routing is activated for `mcp-tooling`.

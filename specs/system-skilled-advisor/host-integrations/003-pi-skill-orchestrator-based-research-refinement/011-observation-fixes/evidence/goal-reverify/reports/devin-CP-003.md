@@ -1,7 +1,7 @@
 <!-- dispatch: devin CP-003; ledger: 2026-09-27T13:35:41Z 2026-09-27T13:36:29Z 0 48 -->
 
 I'll read the scenario file first.Running step 1 — native CLI in an isolated sandbox.Step 1 matches expectations. Step 2 — Python shim.Step 2 matches. Step 3 — OpenCode plugin test.Step 3 passes. Step 4 — hook adapter with diagnostics JSONL.RESULT: PASS | scenario=CP-003 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `skill-advisor.cjs advisor_recommend` under `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1` with sandboxed DB+socket | 0 | `recommendations: []`, `freshness: "unavailable"`, `trustState.reason: "ADVISOR_DISABLED"`, warnings `["ADVISOR_DISABLED"]` | `recommendations: []`, `freshness: "unavailable"`, `ADVISOR_DISABLED` | yes |

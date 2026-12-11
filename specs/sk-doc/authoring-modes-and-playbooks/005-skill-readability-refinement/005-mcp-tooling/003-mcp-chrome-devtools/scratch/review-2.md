@@ -7,6 +7,6 @@ VERDICT: PASS
 - Lost-line audit: all 12 LOST lines resolve to finding-mandated edits. ROUTER keyword runs now match `INTENT_SIGNALS` exactly (CLI 10, MCP 9, INSTALL 10, TROUBLESHOOT 19, AUTOMATION 9); the §1 signal split keeps all four signal families and all three resource families; the §2 closing paragraph keeps all five routing rules across three bullets; SKILL keeps all seven completion criteria and all eleven commands plus the trap sentence; `cdp-patterns` keeps the CDP documentation claim with the same URL.
 - Inbound anchors hold: H2 text and numbers unchanged for ROUTER, SKILL, `cdp-patterns`, `session-management`, `troubleshooting`; `#3-machine-router` still resolves; all `§N` citations still point at the same sections (`cdp-patterns` §4/§5/§7/§8, `session-management` §4/§6/§9, `SKILL.md` §1/§3/§7).
 - Frontmatter and intros untouched; no progress tokens or spec paths in the bodies.
-- Render checks: `JEV_FEATURES=0 validate_document.py --json` reports `valid: true`, `total_issues: 0` for all seven files; `scope-gate.py` → `files=7 render_warnings=0 invalid=0`; `git diff --check` clean.
+- Render checks: `validate_document.py --json` reports `valid: true`, `total_issues: 0` for all seven files; `scope-gate.py` → `files=7 render_warnings=0 invalid=0`; `git diff --check` clean.
 
 Nothing is the operator's to do for this leaf.

@@ -1,0 +1,19 @@
+All 20 files are clean: no classifier naming survives, and the half-finished edits from the interrupted attempt are now consistent.
+
+**What I found on arrival.** Every Jev or classifier mention in these 20 files was already gone, so the regex gate passed before I changed a line. The earlier attempt had left three classes of damage that the gate cannot see, and I fixed those.
+
+1. **Four release bodies lost the blank line after a heading.** `#### The Deep Loops Do What They Say` sat directly against its first bullet in `004-.../release-bodies-after/v4.0.0.2.md`, both `002-skilled-release-line` `v4.0.0.2.md` variants, and `scratch/failed/.skilled__changelog__skilled__v4.0.0.2.md`. The sibling `004-.../release-bodies-before/v4.0.0.2.md` kept its blank line, so I restored it in the four.
+
+2. **The `012-small-skill-changelogs` packet mixed two populations.** An earlier wave pruned `../scratch/lists/012.txt` from 98 to 69 lines by deleting exactly the 29 `cli-classifier` rows, then only partly updated the packet. `spec.md` said 69 in one place and 98 in six others, and still said five skills. I aligned the list-size claims to the file the doc points at: 69 listed, 68 queued after the one remaining pilot file, 48 modified, four skills. Where a figure came from the original run and cannot be re-derived (the captured `files=95` block, the wave records, `12.3` to `8.6`, `139` to `1`), I left the recorded value alone rather than invent a new measurement, and phrased the problem statement as a pointer to that block instead of restating a population it no longer matches.
+
+3. **A count regression in the same packet.** The Files to Change row kept `(69 files)` next to a breakdown of 22+13+9+4. It now reads 48.
+
+I did not touch version fields, and no added line says "removed", "retired", "deprecated" or "no longer" about the classifier. Anchors, frontmatter, tables and heading spacing all re-check clean, with the 12 heading-without-blank-line cases in the two `spec.md` files unchanged from HEAD because they are the packet's own template style.
+
+Residual risk you should know about: the `012` packet now describes a four-skill population while its verification table and `scratch/evidence.txt` still record run figures from the five-skill run, such as `95 files` and `keep 69`. I left those as recorded history. If you want them reconciled to the pruned set, that needs a re-measurement, not a hand edit.
+
+Your move: nothing is blocked. If you want the `012` verification figures to match the pruned list, say so and I will recompute them from `012.txt` and the recorded state, or run `measure-voice.py` over the surviving 69 files.
+
+FILES: specs/sk-doc/document-standards/003-changelog-system/004-changelog-section-spacing/scratch/release-bodies-after/v4.0.0.2.md, specs/sk-doc/document-standards/003-changelog-system/007-changelog-voice-rewrite/002-skilled-release-line/scratch/release-bodies-after/v4.0.0.2.md, specs/sk-doc/document-standards/003-changelog-system/007-changelog-voice-rewrite/002-skilled-release-line/scratch/release-bodies-before/v4.0.0.2.md, specs/sk-doc/document-standards/003-changelog-system/007-changelog-voice-rewrite/scratch/failed/.skilled__changelog__skilled__v4.0.0.2.md, specs/sk-doc/document-standards/003-changelog-system/007-changelog-voice-rewrite/012-small-skill-changelogs/spec.md, specs/sk-doc/document-standards/003-changelog-system/007-changelog-voice-rewrite/012-small-skill-changelogs/implementation-summary.md (the other 14 files in the list were already clean and are unchanged by me)
+
+LEFT: none

@@ -182,7 +182,7 @@ three sibling runtimes are covered.
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.opencode/skills/cli-external-orchestration/manual-testing-playbook/hub-routing/` | Create | 4 routed-workflow + 4 fail-closed scenarios |
+| `.opencode/skills/system-cli-orchestration/manual-testing-playbook/hub-routing/` | Create | 4 routed-workflow + 4 fail-closed scenarios |
 | `.opencode/skills/system-deep-loop/manual-testing-playbook/` | Create | Executor-kind and fan-out parity; one end-to-end research loop |
 | `.opencode/skills/system-spec-kit/manual-testing-playbook/{lifecycle,tooling-and-scripts,memory-quality-and-indexing}/` | Create | Successful closeout path; four public-tool lifecycles |
 | `.opencode/skills/sk-code/manual-testing-playbook/` | Create | Two workflow modes; Webflow and OpenCode secondary surfaces |

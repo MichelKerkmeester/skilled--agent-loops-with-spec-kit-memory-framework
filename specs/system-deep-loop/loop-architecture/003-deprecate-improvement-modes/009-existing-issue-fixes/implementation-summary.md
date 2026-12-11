@@ -53,9 +53,9 @@ Three defects that predate this program are fixed. Research citations whose path
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs` | Modified | `+` added to the path class and the lookbehind of `CITATION_RE` |
+| `.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs` | Modified | `+` added to the path class and the lookbehind of `CITATION_RE` |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/check-source-tags.vitest.ts` | Modified | New case: `src/a+b/real.ts:3` resolves with no warning |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md` | Modified | Line 77 names the `xhigh` pin and fan-out support |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md` | Modified | Line 77 names the `xhigh` pin and fan-out support |
 | `.github/workflows/agent-mirror-sync.yml` | Modified | Node setup and shared-package build before the checker |
 <!-- /ANCHOR:what-built -->
 

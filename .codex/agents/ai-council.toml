@@ -702,8 +702,8 @@ Operator recovery steps:
 
 - `.skilled/skills/system-spec-kit/SKILL.md` — context and decision preservation across council rounds.
 - `.skilled/skills/sk-code/SKILL.md` — coding guidance a council seat cites when a task needs implementation grounding.
-- `.skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md` — the `cli-opencode` external AI vantage for implementation realism.
-- `.skilled/skills/cli-external-orchestration/cli-claude-code/SKILL.md` — the `cli-claude-code` external AI vantage for deep decomposition.
+- `.skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md` — the `cli-opencode` external AI vantage for implementation realism.
+- `.skilled/skills/system-cli-orchestration/cli-claude-code/SKILL.md` — the `cli-claude-code` external AI vantage for deep decomposition.
 - `.skilled/agents/deep-research.md` — the evidence-first vantage this council seeks for requirements and unknowns.
 - `.skilled/agents/review.md` — the independent critique this council escalates to after a risky or high-impact plan.
 - `.skilled/commands/speckit/ai-council.md` — the `/speckit:ai-council` command, which binds the spec folder and dispatches this agent once.

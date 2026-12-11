@@ -168,9 +168,7 @@ cannot be attributed to drift because no code path could have produced a differe
   `deep-review-auto.yaml` carry placeholder, field-name or ordering defects?
 - Write containment and lane resume (v4.0.0.16): does `runtime/lib/deep-loop/write-containment.ts`
   and the fan-out resume path do what the note claims?
-- `cli-classifier` and `cli-jev` (v4.0.0.2, v4.0.0.3, v4.0.1.0): router phrases, Jev feature
-  switches, stored-key behaviour vs the notes and vs `hub-router.json` / `mode-registry.json`.
-- Hub canon (v4.0.1.0): parent-hub canon across `cli-external-orchestration` and `cli-classifier`.
+- Hub canon (v4.0.1.0): parent-hub canon across `system-cli-orchestration`.
 - Over-engineering: which runtime surfaces (divergent pivot, legacy projection, idea lifecycle,
   observability, wave planner) have no live caller or test.
 - UX: which steps of `deep-research-auto.yaml` are unclear, contradictory or impossible.

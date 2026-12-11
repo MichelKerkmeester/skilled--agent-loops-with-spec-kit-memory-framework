@@ -25,7 +25,7 @@ Review Iteration: 1 of 5
 Mode: review
 Dimension: traceability (primary), correctness (secondary) — Angle 6
 Review Target: specs/system-deep-loop/049-deep-loop-alignment-review/001-angle-driven-review
-Review Scope Files: .opencode/commands/deep/assets/deep-review-auto.yaml, .opencode/commands/deep/assets/deep-review-confirm.yaml, the presentation assets they render, the prompt packs and runtime counterparts they reference (see strategy §13 Angle 6 pointer); the four in-scope trees bound the blast radius (system-deep-loop, sk-code, cli-external-orchestration, sk-doc)
+Review Scope Files: .opencode/commands/deep/assets/deep-review-auto.yaml, .opencode/commands/deep/assets/deep-review-confirm.yaml, the presentation assets they render, the prompt packs and runtime counterparts they reference (see strategy §13 Angle 6 pointer); the four in-scope trees bound the blast radius (system-deep-loop, sk-code, system-cli-orchestration, sk-doc)
 Prior Findings: P0=0 P1=0 P2=0
 
 ## PIVOT LINEAGE

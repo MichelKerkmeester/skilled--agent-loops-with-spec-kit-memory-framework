@@ -18,7 +18,7 @@ Build the exact 12-skill by eight-file root-level presence census, counting only
 
    | Skill root | description | graph-metadata | leaf-manifest | leaf-manifest.config | leaf-aliases | mode-registry | hub-router | command-metadata |
    |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-   | `cli-external-orchestration` | Y | Y | Y | — | — | Y | Y | — |
+   | `system-cli-orchestration` | Y | Y | Y | — | — | Y | Y | — |
    | `mcp-code-mode` | — | Y | Y | Y | Y | — | — | — |
    | `mcp-tooling` | Y | Y | Y | — | — | Y | Y | — |
    | `sk-code` | Y | Y | Y | — | — | Y | Y | — |

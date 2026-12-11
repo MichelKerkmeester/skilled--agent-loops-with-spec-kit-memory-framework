@@ -57,7 +57,7 @@ So each report was rewritten in place: separators inserted, the Reading This Fol
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `*/benchmark/reports/*/README.md` | Modified | 235 reports: 181 under cli-external-orchestration, 30 under system-spec-kit, 10 under sk-vision, 9 under sk-design, 2 under mcp-tooling, 1 under sk-prompt, 2 under the Pi extensions |
+| `*/benchmark/reports/*/README.md` | Modified | 235 reports: 181 under system-cli-orchestration, 30 under system-spec-kit, 10 under sk-vision, 9 under sk-design, 2 under mcp-tooling, 1 under sk-prompt, 2 under the Pi extensions |
 | `.skilled/skills/sk-code/benchmark/reports/2026-06-02--d4r-live--live/README.md` | Modified | Names the removed benchmark runner in words |
 | 13 `*/changelog/v<next>.md` | Created | cli-claude-code 1.5.4.0, cli-codex 1.9.9.0, cli-cursor 1.5.4.0, cli-devin 1.4.8.0, cli-opencode 1.5.3.0, cli-pi 1.5.17.0, sk-design-diagram 1.2.4.0, sk-prompt 3.0.6.0, sk-vision 0.3.7.0, system-spec-kit 2.12.6.0, mcp-tooling 1.8.5.0, sk-code 3.9.4.0, sk-doc 2.3.17.0 |
 | `SKILL.md`, plus `description.json`, `mode-registry.json` and `hub-router.json` on sk-doc, mcp-tooling and sk-code | Modified | Version carriers |

@@ -1,7 +1,7 @@
 ---
 title: "466 -- Upgrade-legacy dry run"
 description: "This scenario validates the upgrade-legacy dry run for `466`. It focuses on the failing-packet report, the Downgrades section, the grouped detail, the repository era block and the guarantee that a dry run writes nothing."
-version: 1.0.0.0
+version: 1.0.1.0
 id: tooling-and-scripts-upgrade-legacy-dry-run
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -27,7 +27,7 @@ Operators run the dry run on a v4 fixture with one legacy packet and confirm tha
 - Playbook ID: 466.
 - Real user request: `Before I approve an upgrade of this spec tree, show me what would change and what would stay a warning.`
 - Prompt: `Before I approve an upgrade of this spec tree, show me what would change and what would stay a warning.`
-- Preconditions: A checkout that holds `.skilled/skills/system-spec-kit`, `.skilled/skills/sk-doc`, `.skilled/skills/cli-classifier`, `.skilled/skills/sk-code`, `.skilled/hooks` and `.skilled/scripts/git-hooks`, with Node, git, rsync and bash available. Nothing else is needed, and the fixture needs no network.
+- Preconditions: A checkout that holds `.skilled/skills/system-spec-kit`, `.skilled/skills/sk-doc`, `.skilled/skills/sk-code`, `.skilled/hooks` and `.skilled/scripts/git-hooks`, with Node, git, rsync and bash available. Nothing else is needed, and the fixture needs no network.
 - Expected execution process: Build the fixture, run the dry run, check the exit code and the written files, then check the supplemental refusal on a tree whose packets sit under the legacy `.opencode` spec root.
 - Expected signals: The dry run exits 1. Its first report line names `specs/legacy-track/001-old-packet` with the failing rules `ANCHORS_VALID, FILE_EXISTS, FRONTMATTER_VALID, GREP_CONVENTION, LEVEL_MATCH, TEMPLATE_SOURCE`. The grouped detail prints one heading per packet and rule. The Downgrades section lists nine findings as `packet | rule | error -> warning | detail`. The summary reads `inspected=1 active=1 archived=0` and `passing=0/1`. The repository era block reads `layout: v4 (v3=false, v4=true)`. The closing line starts with `--apply would run:`. No file changes and no `upgrade-baseline.json` appears.
 - Desired user-visible outcome: The operator sees each failing rule, each finding that would stay a warning and the layout the run judged, and nothing in the tree has changed.
@@ -57,7 +57,7 @@ mkdir -p "$FIXTURE" && cd "$FIXTURE"
 export GIT_CONFIG_GLOBAL="$FIXTURE.gitconfig" && : > "$GIT_CONFIG_GLOBAL"
 git init -q && git config user.name Fixture && git config user.email fixture@test.invalid
 mkdir -p .skilled/skills .skilled/scripts .opencode specs
-rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/cli-classifier" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
+rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
 ln -s "$CHECKOUT/.skilled/skills/system-spec-kit/node_modules" .skilled/skills/system-spec-kit/node_modules
 rsync -a "$CHECKOUT/.skilled/hooks" .skilled/
 rsync -a "$CHECKOUT/.skilled/scripts/git-hooks" .skilled/scripts/

@@ -189,7 +189,7 @@
     ],
     "causal_summary": "The 306 sk-doc changelogs were written before the v4.1.0.0 layout",
     "created_at": "2026-11-17T18:13:01Z",
-    "last_save_at": "2026-11-18T07:43:37.096Z",
+    "last_save_at": "2026-12-11T15:08:57.340Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -199,13 +199,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2e74cf84a5f353c4dc8705a6e69b5fb02f3ea45d88746ee9110fa1d7b19f06c5",
+    "source_fingerprint": "sha256:4c7f8df57b7dd863e993ca8f78e8c54a7fbe54323ec81b44e58c585502cf097b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "54e9e74d24eab9509350695efb8bd8f25123f9255a02c9e80c25b732e2d98999",
+      "spec.md": "e52cfa1cc3ea5d623bfe31a2a3f120f5bf46297f95faefb977318ec5e09c19cf",
       "plan.md": "92cf567db3e72ed21a275d573d2746fb534a542faac10bd2565917f0a55dc1bb",
       "tasks.md": "eaff9966c4033cc3706090b3d371d32e76afab8b1eea13f713fd4532cdba955a",
-      "implementation-summary.md": "eb9f40be1f131c97191e9202886cf74bbd8999fe22ce61a70ee7c1209099e6ff"
+      "implementation-summary.md": "59cd9ea1a5b61e4120851d1beeaef25f857603301d9f6b2638d47c863e1cf44e"
     },
     "last_active_at": null
   }

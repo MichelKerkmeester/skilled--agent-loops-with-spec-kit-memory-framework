@@ -90,7 +90,7 @@ None.
 - Counting the runtime catalog's 55 entries exactly: index says 55; summed category counts give 54 + shared backend contracts paragraph; the discrepancy is not material to any finding (the missing containment entry would be the 56th, reinforcing F005 rather than explaining the count).
 
 ## Recommended Next Focus
-- Dimension: Lane C (SKILL.md against references and assets) + overlay `skill_agent`. Files: `.opencode/skills/system-deep-loop/SKILL.md` claims vs its references/assets; `cli-external-orchestration` hub and cli-* mode SKILL.md vs their references; `sk-code` hub SKILL.md vs its references (partially covered in iter 1).
+- Dimension: Lane C (SKILL.md against references and assets) + overlay `skill_agent`. Files: `.opencode/skills/system-deep-loop/SKILL.md` claims vs its references/assets; `system-cli-orchestration` hub and cli-* mode SKILL.md vs their references; `sk-code` hub SKILL.md vs its references (partially covered in iter 1).
 - Reason: F006 showed a hub pointer that names only one of two protocols; lane C checks the same class of drift across the other skill hubs.
 
 Review verdict: CONDITIONAL

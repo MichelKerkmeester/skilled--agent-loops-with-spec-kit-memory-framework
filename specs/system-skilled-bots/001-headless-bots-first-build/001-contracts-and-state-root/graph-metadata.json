@@ -49,7 +49,6 @@
       "implementation-summary.md",
       ".skilled/skills/system-skilled-bots/runtime/package.json",
       ".skilled/skills/system-skilled-bots/runtime/tsconfig.json",
-      ".skilled/skills/system-skilled-bots/assets/bot-template.md",
       "scratch/skill-checks.txt",
       "scratch/vocabularies.md",
       "scratch/overlay-repin-state.md",
@@ -59,7 +58,8 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/identity.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/identity.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts"
     ],
     "entities": [
       {
@@ -117,12 +117,6 @@
         "source": "derived"
       },
       {
-        "name": "bot-template.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/assets/bot-template.md",
-        "source": "derived"
-      },
-      {
         "name": "skill-checks.txt",
         "kind": "file",
         "path": "scratch/skill-checks.txt",
@@ -177,6 +171,12 @@
         "source": "derived"
       },
       {
+        "name": "state-root.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -209,7 +209,7 @@
     ],
     "causal_summary": "No bot definition format, run record or state location exists in the repository today, so the runner, the checker, the installer and the status index have nothing to read or write (research.md §5, §10)",
     "created_at": "2026-11-22T10:48:26Z",
-    "last_save_at": "2026-11-23T20:54:27.738Z",
+    "last_save_at": "2026-12-11T15:11:22.385Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [

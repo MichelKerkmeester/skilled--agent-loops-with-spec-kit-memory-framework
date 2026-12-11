@@ -49,13 +49,13 @@
       ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md",
       ".skilled/skills/system-spec-kit/graph-metadata.json",
       ".skilled/skills/system-skilled-doctor/graph-metadata.json",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json",
       ".skilled/skills/system-skilled-doctor/README.md",
       "scripts/README.md",
       "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/goal.md",
       "scratch/red.txt",
       "scratch/red-2.txt",
-      "scratch/green-full.txt"
+      "scratch/green-full.txt",
+      "scratch/green-opencode.txt"
     ],
     "entities": [
       {
@@ -119,12 +119,6 @@
         "source": "derived"
       },
       {
-        "name": "skill-graph.json",
-        "kind": "config",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json",
-        "source": "derived"
-      },
-      {
         "name": "red.txt",
         "kind": "file",
         "path": "scratch/red.txt",
@@ -140,6 +134,12 @@
         "name": "green-full.txt",
         "kind": "file",
         "path": "scratch/green-full.txt",
+        "source": "derived"
+      },
+      {
+        "name": "green-opencode.txt",
+        "kind": "file",
+        "path": "scratch/green-opencode.txt",
         "source": "derived"
       },
       {
@@ -205,7 +205,7 @@
     ],
     "causal_summary": "`skilledlooprealpath` follows a symlink at the wrapper path with no hop bound, so a cyclic pair of links hangs the sourced shell with no output",
     "created_at": "2026-11-12T17:23:38Z",
-    "last_save_at": "2026-11-15T14:28:42.406Z",
+    "last_save_at": "2026-12-11T15:08:50.629Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +216,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:d3d9a2efa00d76861c376759a4ebcfca2f2a1a3b419a1020ff46087519b47f10",
+    "source_fingerprint": "sha256:a547e07f1537ae9dc13b3718f56e81acce6acd927da335acb17fde15da2c0568",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4f352d528c76286fdf03a7d92147787d6b205cd333a72d868788259ace4d88ed",
-      "plan.md": "f34b659c5e92ad833275aa19d14d9f408851d2c1191a34888b4d9ced622d9e8a",
-      "tasks.md": "fedc3ae4584e8378989b6c6b95f2989952aa972a9a27f70c5bd07b3110102773",
-      "implementation-summary.md": "586934dfcee100843227b279e9a3d5f099f8bdfe1867ff3af1213a72ab4e3fb3"
+      "spec.md": "86a77c83a7e7ee2a31d26d7537383dec7e373f74ca6b53c8b72bda8d43004d2b",
+      "plan.md": "8356b7165ceaa96e52fdd78600e26ddb39503afbcc35a4524730f9dd54b79d8f",
+      "tasks.md": "e5f14083b265d1e9393a63d58548de8773d8b551809c5320c0c2777c4f2331be",
+      "implementation-summary.md": "7d0b97eecdaeadc30f55e3eedc937f4d5c9c576f7d5debd0056dcd87f6caf070"
     },
     "last_active_at": null
   }

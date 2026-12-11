@@ -12,8 +12,8 @@ sealed P0-UNC-001 (words 3): 2 hits in 1 files
   code .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py line 4051 full
   code .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py line 5354 full
 sealed P1-ABSTAIN-001 (words 1): 41 hits in 8 files
-  data .skilled/skills/cli-external-orchestration/SKILL.md line 183 full
-  data .skilled/skills/cli-external-orchestration/SKILL.md line 184 full
+  data .skilled/skills/system-cli-orchestration/SKILL.md line 183 full
+  data .skilled/skills/system-cli-orchestration/SKILL.md line 184 full
   data .skilled/skills/cli-orca/SKILL.md line 93 full
   data .skilled/skills/cli-orca/SKILL.md line 165 full
   data .skilled/skills/cli-orca/SKILL.md line 185 full

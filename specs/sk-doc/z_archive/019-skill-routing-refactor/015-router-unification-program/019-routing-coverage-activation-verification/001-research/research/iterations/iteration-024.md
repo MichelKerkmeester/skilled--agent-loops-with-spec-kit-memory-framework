@@ -21,7 +21,7 @@ Ranked actions:
 3. Expand the P4 atomic update set to seven hub `SKILL.md` files, both create-skill parent templates, runtime predicates, `ENV-REFERENCE.md`, and compiled-router catalog entries.
 4. Give `ENV-REFERENCE.md` a cross-server flag section or broaden its generator; document unset, `1`, `0`, `false`, and invalid-value behavior explicitly.
 
-Ruled out: the seventh directive is not missing from `sk-git`; the eligibility set identifies `cli-external-orchestration` as the seventh hub (`.opencode/skills/system-skill-advisor/mcp-server/handlers/advisor-recommend.ts:41-49`).
+Ruled out: the seventh directive is not missing from `sk-git`; the eligibility set identifies `system-cli-orchestration` as the seventh hub (`.opencode/skills/system-skill-advisor/mcp-server/handlers/advisor-recommend.ts:41-49`).
 
 ===FINDINGS-JSON-START===
 [

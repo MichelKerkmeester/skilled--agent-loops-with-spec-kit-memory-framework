@@ -17,7 +17,7 @@ declared registries/manifests to the resources they name:
   changelog `v2.3.0.0.md`. Consistent.
 - `feature-catalog/document-validation/citation-drift-scan.md` — constants
   verified against code: `CONSTRUCT_OFFSET_LINES=60`, `LABEL_GATE=40`,
-  `margin: 0.10`, `winnable<5` → `underpowered`, `jev 0.6.2` pin, 20-citation/60 s
+  `margin: 0.10`, `winnable<5` → `underpowered`, 20-citation/60 s
   advisory bounds, in-range-only pool. All accurate.
 - `commands/deep/{review,research}.md` new footers — claim that SOURCE_TAGS runs
   in `/speckit:*` validation, not in-loop: verified (`validator-registry.json:225`
@@ -27,10 +27,7 @@ declared registries/manifests to the resources they name:
 - `gates.tsv` ↔ `pre-push` behavior — `prepushSkillGate` warns-only confirmed
   (lines 372-382 no exit); `remotePush` per-branch semantics (`=1` updates only,
   `=<branch>` for creation) matches intent; command-scope git-config filtered.
-- `cli-jev`→`cli-classifier` rename — leaf mode keeps name `cli-jev` inside the
-  new hub; `serving-closure.manifest.json` and `compiled-route-guard.cjs` HUBS
-  updated; remaining `cli-jev` mentions are in preserved benchmark reports and
-  `specs/cli-jev/` spec paths (which still exist — historical, correct).
+
 - `sk-doc/leaf-manifest.json` — 5 entries for `sk-create-quality-control` looked
   dangling but resolve via `leaf-aliases.json` `diskPath` (alias mechanism:
   `shared/references/*`, `sk-create-with-human-voice/references/hvr-rules.md`);

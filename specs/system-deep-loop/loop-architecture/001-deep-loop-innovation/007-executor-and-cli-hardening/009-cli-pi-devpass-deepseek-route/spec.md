@@ -67,7 +67,7 @@ The deep-loop fan-out reaches DeepSeek V4 Flash on the operator's flat-price pla
 | `.opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` | Modify | `PI_MODEL_PROVIDERS` maps the literal to `llmgateway`; four comment sites corrected |
 | `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts` | Modify | Comments only: the roster note, the default-model doc and the effort-pin doc |
 | `.opencode/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts` | Modify | Provider map pin and two selector expectations moved to `llmgateway` |
-| `.opencode/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md` | Modify | Three rows |
+| `.opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md` | Modify | Three rows |
 <!-- /ANCHOR:scope -->
 
 ---

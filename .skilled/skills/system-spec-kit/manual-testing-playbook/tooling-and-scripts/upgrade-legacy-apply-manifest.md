@@ -1,7 +1,7 @@
 ---
 title: "467 -- Upgrade-legacy apply with manifest"
 description: "This scenario validates the upgrade-legacy apply for `467` on a disposable repository with an uncommitted edit inside a failing packet. It focuses on the recorded findings, the reversibility manifest in the git directory and the baseline the apply writes."
-version: 1.0.0.0
+version: 1.0.1.0
 id: tooling-and-scripts-upgrade-legacy-apply-manifest
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -27,7 +27,7 @@ Operators apply the upgrade to a fixture with one legacy packet and an uncommitt
 - Playbook ID: 467.
 - Real user request: `Apply the upgrade to this spec tree and keep a record I can restore from if it goes wrong.`
 - Prompt: `Apply the upgrade to this spec tree and keep a record I can restore from if it goes wrong.`
-- Preconditions: A checkout that holds `.skilled/skills/system-spec-kit`, `.skilled/skills/sk-doc`, `.skilled/skills/cli-classifier`, `.skilled/skills/sk-code`, `.skilled/hooks` and `.skilled/scripts/git-hooks`, with Node, git, rsync and bash available. The apply runs only on the fixture, never on a real `specs/` tree.
+- Preconditions: A checkout that holds `.skilled/skills/system-spec-kit`, `.skilled/skills/sk-doc`, `.skilled/skills/sk-code`, `.skilled/hooks` and `.skilled/scripts/git-hooks`, with Node, git, rsync and bash available. The apply runs only on the fixture, never on a real `specs/` tree.
 - Expected execution process: Build the fixture, add the uncommitted note, run the apply, then read the manifest, its sidecar, the baseline and the git status.
 - Expected signals: The apply exits 0. Its output reports `recorded specs/legacy-track/001-old-packet (9 findings, 3 refusals)` and `passing before=0/1 after=1/1`. The manifest reads status `complete` with one before-image entry that names a sidecar under `upgrade-legacy.before-images/`, a `sha256` digest and a file mode, and it carries no `content` key. The sidecar holds the saved bytes and its digest matches the entry. The baseline holds nine findings and three refusals. `git status` lists `plan.md` and `spec.md` as modified and three new files, and it never lists the manifest or the sidecar directory.
 - Desired user-visible outcome: The operator sees what the apply changed, and a manifest and its sidecar record the pre-apply state of the uncommitted note.
@@ -59,7 +59,7 @@ mkdir -p "$FIXTURE" && cd "$FIXTURE"
 export GIT_CONFIG_GLOBAL="$FIXTURE.gitconfig" && : > "$GIT_CONFIG_GLOBAL"
 git init -q && git config user.name Fixture && git config user.email fixture@test.invalid
 mkdir -p .skilled/skills .skilled/scripts .opencode specs
-rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/cli-classifier" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
+rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
 ln -s "$CHECKOUT/.skilled/skills/system-spec-kit/node_modules" .skilled/skills/system-spec-kit/node_modules
 rsync -a "$CHECKOUT/.skilled/hooks" .skilled/
 rsync -a "$CHECKOUT/.skilled/scripts/git-hooks" .skilled/scripts/

@@ -112,7 +112,7 @@ GPT-6 Luna wrote the runtime change, and DeepSeek V4.1 Flash wrote the panel cha
 | `npm run build` (runtime) | PASS, exit 0 |
 | Live `advisor_status` after rebuild | `freshness: live`, `skillCount: 14`, `indexStaleness.state: fresh` 14/14 |
 | Live `skill_graph_status` | `totalSkills: 14`, `freshSourceFiles: 14`, `changedSourceFiles: 0` |
-| Panel, real artifact | exit 0; `STALE COMPILED ... 2026-09-29T07:49:34.068437+00:00 is older than ... 2026-09-29T09:00:00Z (cli-classifier)` |
+| Panel, real artifact | exit 0; `STALE COMPILED ... 2026-09-29T07:49:34.068437+00:00 is older than ... 2026-09-29T09:00:00Z` |
 | Panel, `SYSTEM_SKILL_ADVISOR_DB_DIR` at an empty dir | exit 0; `DEGRADED: SQLite skill-graph.sqlite absent at /tmp/advisor-db-absent-probe/skill-graph.sqlite; ...` |
 | `rg -n "z_archive" skill-graph-freshness.cjs` | no match, exit 1 |
 | `bash .skilled/commands/doctor/scripts/route-validate.sh` | `OK: route-validate - 9 routes validated, 2 warnings`, exit 0 |

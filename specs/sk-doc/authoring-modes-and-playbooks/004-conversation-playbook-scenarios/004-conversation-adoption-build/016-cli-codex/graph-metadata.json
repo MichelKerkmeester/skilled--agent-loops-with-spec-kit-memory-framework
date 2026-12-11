@@ -41,12 +41,12 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork-conversation.md",
-      ".skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md",
+      ".skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork-conversation.md",
+      ".skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md",
       ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/assets/manual-testing-playbook-conversation-snippet-template.md",
       ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs",
       "specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/003-conversation-adoption-research/research/research.md",
-      ".skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork.md",
+      ".skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork.md",
       "scratch/live-runs/session-continuity__session-resume-fork-conversation/codex/result.json"
     ],
     "entities": [
@@ -77,13 +77,13 @@
       {
         "name": "session-resume-fork-conversation.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork-conversation.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork-conversation.md",
         "source": "derived"
       },
       {
         "name": "manual-testing-playbook.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md",
         "source": "derived"
       },
       {
@@ -101,7 +101,7 @@
       {
         "name": "session-resume-fork.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork.md",
         "source": "derived"
       },
       {
@@ -197,7 +197,7 @@
     ],
     "causal_summary": "CX-017 checks the resume and fork flags, not the resumed session's memory of its earlier turn",
     "created_at": "2026-11-02T18:33:57Z",
-    "last_save_at": "2026-11-10T05:26:07.617Z",
+    "last_save_at": "2026-12-11T15:08:54.455Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,13 +206,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:320414763a25013ae9641bfdcc3aa0c13d897df7c13d83eed74d00424ca19b9d",
+    "source_fingerprint": "sha256:e6fcacb0bdf1c82be23af6cb16429ee3f0b7f583ad347bf5ef56fbd5c4e8e0f5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8ac20c30fabb055ea81af3ab5772765b52cd2886119522f1a414581a3350f125",
-      "plan.md": "3b9109b7871c6680503f141c267967d06599b4721335fe292dc8406641a92e9d",
-      "tasks.md": "e92ea54f009bf5244d372286f93d4d4d2af9f30d37668798576fe96c58a171dc",
-      "implementation-summary.md": "902776a37923a7666efaec3685af760145d65238334692ff4c31876478ba8f9b"
+      "spec.md": "30d33c3bdc9941af4104f612f4b605169f11deb135863d99629d28b1d2e75983",
+      "plan.md": "675a34911e41b8f6e2acb1ff12a465adc0739f1f5f3ea3dbbc096701184c77ff",
+      "tasks.md": "94717fe84083a289d4096ba0ee4c24de321e5b8bb1049c7f4fba0c9c2c513336",
+      "implementation-summary.md": "cdb649e3921826a0932d82d62556999aea6386ca0faa6d75cd0b689709ddc8d0"
     },
     "last_active_at": null
   }

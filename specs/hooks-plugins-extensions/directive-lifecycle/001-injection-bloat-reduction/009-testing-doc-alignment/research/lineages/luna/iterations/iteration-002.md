@@ -19,12 +19,12 @@ Audit every changed-subject root playbook match and the linked Cursor hook scena
 
 ### No stale authoritative playbook snippet found
 
-- `.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:456-464` and `hooks/confirmed-non-delivery-documentation.md:15-33,41-49` assert that Cursor `beforeSubmitPrompt` and `stop` never fire and that `spec-gate-classify.mjs` is dormant. The changed observer placement does not make those host events fire, so this is aligned.
+- `.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:456-464` and `hooks/confirmed-non-delivery-documentation.md:15-33,41-49` assert that Cursor `beforeSubmitPrompt` and `stop` never fire and that `spec-gate-classify.mjs` is dormant. The changed observer placement does not make those host events fire, so this is aligned.
 - `hooks/confirmed-fires-smoke-test.md:15-33,41-49` tests only `sessionStart`, `preToolUse`, and `sessionEnd` event delivery. Its “preToolUse fired before the requested shell command” wording is about the host event, not Gate-3 question emission, so it does not contradict post-emission observation.
 - `hooks/spec-gate-prebind-session-start.md:15-33,41-48` tests prebinding state and no-op rows. It does not treat prebinding as a delivery receipt and does not assert epoch 0 confirmation.
 - `hooks/task-dispatch-guard-live-fire.md:15-33,41-49` tests a `Task` matcher and an unmatched `preToolUse` entry. It is unrelated to Gate-3 question delivery.
-- `.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md:39,502-504` describes hook parity and the stdout shape of the Codex adapters. It does not assert that a bare/configured receipt confirms a Gate-3 question.
-- `.opencode/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md:280-281` uses “Gate 3” only as a pre-approved spec-folder setup condition.
+- `.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md:39,502-504` describes hook parity and the stdout shape of the Codex adapters. It does not assert that a bare/configured receipt confirms a Gate-3 question.
+- `.opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md:280-281` uses “Gate 3” only as a pre-approved spec-folder setup condition.
 
 ### Optional P2 hardening, not a stale assertion
 

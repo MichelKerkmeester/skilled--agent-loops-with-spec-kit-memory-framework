@@ -38,7 +38,7 @@ contextType: "implementation"
 
 This is **Phase 49** of the Gate-3 delivery residue: Hermes runtime fix and stale surfaces specification.
 
-**Scope Boundary**: Only the Gate-3 delivery residue of phase 048 may change. The shared `AGENTS.md` Gate-3 prose stays untouched (operator decision), the spec-gate core's delivery semantics stay as 048 shipped them, and pre-existing drift outside the Gate-3 surface (cli-jev benchmark scripts, spec quarantine copies) is reported, not repaired.
+**Scope Boundary**: Only the Gate-3 delivery residue of phase 048 may change. The shared `AGENTS.md` Gate-3 prose stays untouched (operator decision), the spec-gate core's delivery semantics stay as 048 shipped them, and pre-existing drift outside the Gate-3 surface (spec quarantine copies) is reported, not repaired.
 
 **Dependencies**:
 - Phase 048 (`8c63174469`) — the mutation-time delivery contract this phase completes.
@@ -83,7 +83,7 @@ Every runtime that owns a Gate-3 delivery path — Hermes included — delivers 
 - The shared `AGENTS.md` Gate-3 prose — the operator decided the static contract stays unchanged.
 - The spec-gate core's shipped delivery semantics and the six runtimes phase 048 completed — verified green, not revisited.
 - `dispatch-preflight-lint.ts`'s `SPEC_GATE_MARKER` — it still strips a pasted question from a dispatch prompt, which its own test pins as authorization hygiene.
-- Pre-existing drift outside the Gate-3 surface (cli-jev benchmark raw scripts, spec quarantine copies) — recorded as a known boundary.
+- Pre-existing drift outside the Gate-3 surface (spec quarantine copies) — recorded as a known boundary.
 - The parent tree's own recursive validation fails on `030-spec-kit-simplification-research`, whose `goal.md` durable slice is 6498 characters against a 4000-character ceiling. The phase measured it from the pre-change tree, where it fails identically, so it is recorded rather than repaired: the goal file belongs to another phase and trimming another packet's goal state is outside this phase's scope.
 - Any push to a remote — the branch stays local by standing operator constraint.
 
@@ -94,15 +94,15 @@ Every runtime that owns a Gate-3 delivery path — Hermes included — delivers 
 | `.hermes/plugins/repo-guards/__init__.py` | Modify | Mutation-time delivery in `pre_tool_call`; retire the prompt-time question read |
 | `.hermes/plugins/repo-guards/tests/test_repo_guards.py` | Modify | Rewrite the two gate tests to the mutation-time contract |
 | `.hermes/SYNC.md` | Modify | Hook-map rows for `pre_llm_call` and `pre_tool_call` |
-| `.skilled/skills/cli-external-orchestration/cli-hermes/references/hook-contract.md` | Modify | Hook map rows for the gate path |
-| `.skilled/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook/goal-hook/advisor-brief-and-gate-delivery.md` | Rename + Modify | Scenario contract and recorded result move to mutation-time delivery |
-| `.skilled/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook/manual-testing-playbook.md` | Modify | Both index rows for the renamed scenario |
-| `.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md` | Modify | Classify is silent; delivery moves to the first mutation |
-| `.skilled/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md` | Modify | Classify silence and the persisted-marker suppression contract |
+| `.skilled/skills/system-cli-orchestration/cli-hermes/references/hook-contract.md` | Modify | Hook map rows for the gate path |
+| `.skilled/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook/goal-hook/advisor-brief-and-gate-delivery.md` | Rename + Modify | Scenario contract and recorded result move to mutation-time delivery |
+| `.skilled/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook/manual-testing-playbook.md` | Modify | Both index rows for the renamed scenario |
+| `.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md` | Modify | Classify is silent; delivery moves to the first mutation |
+| `.skilled/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md` | Modify | Classify silence and the persisted-marker suppression contract |
 | `.skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md` | Modify | `SYSTEM_SPEC_GATE_3_DELIVERY_SUPPRESSION` semantics |
 | `.env.example` | Modify | Suppression variable description |
 | `.skilled/hooks/hook-flags.env.example` | None | Checked against the core: it never mentions the suppression variable, so nothing was stale |
-| `.skilled/skills/cli-external-orchestration/cli-codex/references/hook-contract.md` | Modify | Classify row wording, when stale |
+| `.skilled/skills/system-cli-orchestration/cli-codex/references/hook-contract.md` | Modify | Classify row wording, when stale |
 | `.skilled/plugins/README.md` | None | Checked: its classify rows describe the hook that runs, and the per-turn injection row still holds because the OpenCode plugin relays the deferral there |
 | `.pi/extensions/README.md` | Modify | Tree comment and handler rows for the classify extension |
 | `.skilled/skills/system-skill-advisor/hooks/pi/prompt-advisor.ts` | Modify | Comment describing the spec-gate classify extension |
@@ -111,10 +111,10 @@ Every runtime that owns a Gate-3 delivery path — Hermes included — delivers 
 | `.hermes/plugins/repo-guards/plugin.yaml` | Modify | Manifest description that still named a prompt-time question |
 | `.skilled/skills/system-spec-kit/manual-testing-playbook/plugins-and-hooks/spec-mutation-gate-enforce.md` | Modify | Classify emits nothing; corpus count |
 | `.skilled/skills/system-spec-kit/runtime/hooks/lib/spec-gate/spec-gate-core.mjs` | Modify | Suppression docstring; the concurrent-delivery window |
-| `.skilled/skills/system-spec-kit/runtime/hooks/devin/README.md`, `.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md` | Modify | Devin surfaces that still claimed classify delivered context |
+| `.skilled/skills/system-spec-kit/runtime/hooks/devin/README.md`, `.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md` | Modify | Devin surfaces that still claimed classify delivered context |
 | `.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` | Modify | Comment explaining why `SYSTEM_SPEC_GATE_DISABLED=1` accompanies the child env |
 | `.skilled/skills/.state/spec-gate/README.md`, `.skilled/skills/system-skill-advisor/runtime/lib/shadow/README.md` | Modify | State-field table and the default-on suppression naming note |
-| `.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md`, `.skilled/skills/cli-external-orchestration/cli-hermes/feature-catalog/runtime-surface/repo-guards-project-plugin.md` | Modify | Cursor's real boundary; the Hermes catalog rows |
+| `.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md`, `.skilled/skills/system-cli-orchestration/cli-hermes/feature-catalog/runtime-surface/repo-guards-project-plugin.md` | Modify | Cursor's real boundary; the Hermes catalog rows |
 | `specs/system-speckit/runtime-and-release/001-system-speckit-v4/048-gate-3-mutation-time-delivery/implementation-summary.md` | Modify | Phase 048's Cursor claim corrected against the adapter's own test |
 | `specs/system-speckit/runtime-and-release/001-system-speckit-v4/049-gate-3-delivery-residue/scratch/**` | Create | Sweep and review reports |
 | `specs/system-speckit/runtime-and-release/001-system-speckit-v4/spec.md`, `timeline.md` | Modify | Phase-map row, handoff row, timeline milestone |

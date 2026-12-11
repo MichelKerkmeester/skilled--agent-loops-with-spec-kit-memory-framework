@@ -9,7 +9,7 @@ This prompt pack renders the per-iteration context for the `@deep-research` LEAF
 
 STATE SUMMARY (auto-generated):
 Segment: 1 | Iteration: 5 of 10
-Questions: 2/5 answered | Last focus: Proceed to Q3: inspect the changed mcp-browser-use, mcp-tooling, cli-external-orchestration and cli-orca modes for broken paths, registry or hub-router drift and executor-builder bugs.
+Questions: 2/5 answered | Last focus: Proceed to Q3: inspect the changed mcp-browser-use, mcp-tooling, system-cli-orchestration and cli-orca modes for broken paths, registry or hub-router drift and executor-builder bugs.
 Last 2 ratios: 1 -> 0.5 | Stuck count: 0
 Resource map: resource-map.md not present; skipping coverage gate.
 Lineage context refresh: 4 iterations, 4 key findings, 3 open / 2 resolved questions.
@@ -18,7 +18,7 @@ Next focus: Q3 follow-up: inspect stage-one hub metadata and the executor-regist
 Research Topic: Find bugs, drift and issues in all logic, skills and work changed since v4.1.0.0 (git range v4.1.0.0..HEAD)
 Iteration: 5 of 10
 Focus Area: Q3 follow-up: inspect stage-one hub metadata and the executor-registry consumer, then confirm every declared hub-router resource path resolves. Keep Q4 and Q5 for later iterations.
-Remaining Key Questions: - [ ] Q3: Do the changed mcp-browser-use, mcp-tooling, cli-external-orchestration and cli-orca modes hold broken paths, registry or hub-router drift, or executor builder bugs?
+Remaining Key Questions: - [ ] Q3: Do the changed mcp-browser-use, mcp-tooling, system-cli-orchestration and cli-orca modes hold broken paths, registry or hub-router drift, or executor builder bugs?
 - [ ] Q4: Do the changed system-spec-kit runtime and hooks (decision-capture, session-handover, cli-dispatch, overlay-guard, git hooks) hold logic bugs or doc drift against what v4.2.0.0 claims?
 - [ ] Q5: Do the doctor commands and skill, sk-doc, sk-code, sk-git, runtime mirrors, CI workflows and the v4.2.0.0 changelog agree with the code they describe?
 Carried-Forward Open Questions:

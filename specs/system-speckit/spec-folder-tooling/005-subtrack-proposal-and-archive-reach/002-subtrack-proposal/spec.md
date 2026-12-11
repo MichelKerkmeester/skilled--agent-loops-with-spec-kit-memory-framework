@@ -151,7 +151,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
 
-- **SC-001**: On a flat track with 8 or more live packets, `suggest-subtracks.mjs --track <track>` exits 0 and its map passes `relocate.mjs --map` preflight. No real flat track is that large, the largest being `cli-classifier` with 6, so the track is a 10-packet fixture named `demo` in a throwaway clone.
+- **SC-001**: On a flat track with 8 or more live packets, `suggest-subtracks.mjs --track <track>` exits 0 and its map passes `relocate.mjs --map` preflight. No real flat track is that large, so the track is a 10-packet fixture named `demo` in a throwaway clone.
 - **SC-002**: `git status --porcelain` prints the same lines before and after every `suggest-subtracks.mjs` run.
 <!-- /ANCHOR:success-criteria -->
 
@@ -216,7 +216,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 - Answered: `speckit-implement.yaml` line 71 gained the clause. The operator decided during the build that option C changes on every surface that carries it, not only the five files this spec first listed.
 - Answered: the flags are `--threshold <n>` and `--describe "<text>"`, as built.
-- Answered: no real flat track holds 8 or more live packets. The largest is `cli-classifier` with 6. The whole-track proof ran on a 10-packet fixture track in a throwaway clone.
+- Answered: no real flat track holds 8 or more live packets. The whole-track proof ran on a 10-packet fixture track in a throwaway clone.
 - Answered: the `create.sh --json --skip-branch` run for AC-007 is on record. In a throwaway clone with the 10-packet track `demo` it exited 0, its stdout parsed as JSON and the advisory line was line 1 of stderr.
 <!-- /ANCHOR:questions -->
 

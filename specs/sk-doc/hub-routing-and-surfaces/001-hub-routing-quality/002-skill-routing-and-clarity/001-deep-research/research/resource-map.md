@@ -62,19 +62,15 @@ description: "Auto-generated research resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .skilled/skills/cli-classifier/cli-jev/SKILL.md | Cited | OK | Citations=2; Iterations=2 |
-| .skilled/skills/cli-classifier/graph-metadata.json | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-classifier/hub-router.json | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-classifier/ROUTER.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/benchmark/README.md | Cited | OK | Citations=2; Iterations=2 |
-| .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md | Cited | OK | Citations=2; Iterations=2 |
-| .skilled/skills/cli-external-orchestration/cli-hermes/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/graph-metadata.json | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/hub-router.json | Cited | OK | Citations=2; Iterations=2 |
-| .skilled/skills/cli-external-orchestration/leaf-manifest.json | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/mode-registry.json | Cited | OK | Citations=2; Iterations=2 |
-| .skilled/skills/cli-external-orchestration/ROUTER.md | Cited | OK | Citations=2; Iterations=2 |
-| .skilled/skills/cli-external-orchestration/SKILL.md | Cited | OK | Citations=3; Iterations=3 |
+| .skilled/skills/system-cli-orchestration/benchmark/README.md | Cited | OK | Citations=2; Iterations=2 |
+| .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md | Cited | OK | Citations=2; Iterations=2 |
+| .skilled/skills/system-cli-orchestration/cli-hermes/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/graph-metadata.json | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/hub-router.json | Cited | OK | Citations=2; Iterations=2 |
+| .skilled/skills/system-cli-orchestration/leaf-manifest.json | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/mode-registry.json | Cited | OK | Citations=2; Iterations=2 |
+| .skilled/skills/system-cli-orchestration/ROUTER.md | Cited | OK | Citations=2; Iterations=2 |
+| .skilled/skills/system-cli-orchestration/SKILL.md | Cited | OK | Citations=3; Iterations=3 |
 | .skilled/skills/cli-orca/graph-metadata.json | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/cli-orca/SKILL.md | Cited | OK | Citations=2; Iterations=2 |
 | .skilled/skills/mcp-code-mode/leaf-manifest.config.json | Cited | OK | Citations=1; Iterations=1 |

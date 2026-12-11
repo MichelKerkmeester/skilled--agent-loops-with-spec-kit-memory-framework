@@ -1,0 +1,23 @@
+The classifier scrub is complete across all 20 files: the verify command prints `LEFT: none`.
+
+What changed, by group:
+
+1. **v4.0.0.3** — the whole `## Jev Classifier` section became a short `## Model Benchmark` section holding the four non-Jev grader notes, plus the TOC rows and the upgrade `<details>` block that named Jev. The `--grader noop` upgrade note survived under a renamed summary.
+2. **v4.0.0.7, v4.0.1.0, v4.0.2.0, v4.2.0.0** — deleted the two Jev switch bullets, the two "other changelog entries" list rows, the two Jev phrase bullets, and rewrote the two sibling-entry paragraphs so they name cli-external-orchestration and mcp-code-mode only.
+3. **cli-external-orchestration v1.6.0.0 and v1.7.0.0** — both entries existed only for the transport mode, so each is now frontmatter, one neutral sentence and the standard `## Upgrade` section. Versions untouched.
+4. **cli-pi v1.5.13.0, sk-create-goal v1.3.0.0/v1.4.0.0/v1.4.1.0, sk-create-skill v1.4.0.0, sk-create-with-human-voice v1.2.0.0** — removed only the trailing `> Spec folder:` line that pointed at the deleted `specs/cli-jev/` packets, and the `&nbsp;` separator that led to it. Pi's own `models.classify` content is untouched.
+5. **cli-mistral-vibe v1.0.0.0** — the guard bundle sentence no longer lists the injection screen.
+6. **sk-doc v2.2.4.0** — dropped the Jev/Deem measurement sentence and the backend-switch and label-gate bullet blocks; the dead-citation census and its zero-call default remain.
+7. **sk-doc v2.2.6.0 and sk-create-skill v1.5.1.0** — both existed only to retire the Deem arm in favor of Jev, so each is now a single neutral sentence about the scan's zero-call default, with the `## Upgrade` section kept.
+
+Checks I ran: the verify regex over all 20 files, `package_skill.py --check` on `cli-external-orchestration` and `sk-doc` (both PASS), `check_changelog_shape.py` per file, plus a structural pass confirming YAML frontmatter parses, anchors balance, no dangling `#anchor` links, no triple blank lines and no `&nbsp;` left dangling at a file end.
+
+Residual risk, both outside my file authority:
+
+- `.skilled/skills/system-spec-kit/runtime/data/trigger-index.json` and `retrieval/fixtures/phrase-variants.json` are generated and still carry `cli-classifier` paths and the phrase "Jev Joins as a Transport", which my rewrite of the v1.6.0.0 trigger phrases makes stale. `node .skilled/skills/system-spec-kit/runtime/cli/retrieval/generate-trigger-index.mjs` clears it.
+- `specs/sk-doc/document-standards/003-changelog-system/010-changelog-layout-retrofit/scratch/release-bodies-after/v4.0.0.3.md` is a spec scratch snapshot that still has the Jev table rows.
+- `check_changelog_shape.py` fails v4.0.0.3, v4.0.0.7 and v4.0.2.0 for a missing "How It Was Checked" section. That failure is identical at `HEAD`, so my edits introduced no new shape failure.
+
+FILES: .skilled/changelog/skilled/v4.0.0.3.md, .skilled/changelog/skilled/v4.0.0.7.md, .skilled/changelog/skilled/v4.0.1.0.md, .skilled/changelog/skilled/v4.0.2.0.md, .skilled/changelog/skilled/v4.2.0.0.md, .skilled/skills/cli-external-orchestration/changelog/v1.6.0.0.md, .skilled/skills/cli-external-orchestration/changelog/v1.7.0.0.md, .skilled/skills/cli-external-orchestration/cli-mistral-vibe/changelog/v1.0.0.0.md, .skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.13.0.md, .skilled/skills/sk-doc/changelog/v2.2.4.0.md, .skilled/skills/sk-doc/changelog/v2.2.6.0.md, .skilled/skills/sk-doc/sk-create-goal/changelog/v1.3.0.0.md, .skilled/skills/sk-doc/sk-create-goal/changelog/v1.4.0.0.md, .skilled/skills/sk-doc/sk-create-goal/changelog/v1.4.1.0.md, .skilled/skills/sk-doc/sk-create-skill/changelog/v1.4.0.0.md, .skilled/skills/sk-doc/sk-create-skill/changelog/v1.5.0.0.md, .skilled/skills/sk-doc/sk-create-skill/changelog/v1.5.1.0.md, .skilled/skills/sk-doc/sk-create-with-human-voice/changelog/v1.2.0.0.md (v4.0.0.0 and v4.0.0.2 were already clean from the earlier attempt and were left as they were)
+
+LEFT: none

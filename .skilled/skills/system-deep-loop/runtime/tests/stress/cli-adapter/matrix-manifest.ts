@@ -45,9 +45,9 @@ export interface MatrixCell {
 
 function playbookPath(subject: CliAdapterSubject, slug: string): string {
   if (subject === 'fanout-run') {
-    return `cli-external-orchestration/manual-testing-playbook/fanout-stress/${slug}.md`;
+    return `system-cli-orchestration/manual-testing-playbook/fanout-stress/${slug}.md`;
   }
-  return `cli-external-orchestration/${subject}/manual-testing-playbook/stress/${slug}.md`;
+  return `system-cli-orchestration/${subject}/manual-testing-playbook/stress/${slug}.md`;
 }
 
 export const CLI_ADAPTER_STRESS_MATRIX: readonly MatrixCell[] = EDGE_CASE_ROWS.flatMap((row) => (

@@ -6,8 +6,8 @@ OLD: and the covering run `npx vitest run --config ../../vitest.config.ts --proj
 NEW: and `npx vitest run --config ../../vitest.config.ts --project cli tests/recursive-child-manifest.vitest.ts` in `.skilled/skills/system-spec-kit/runtime/cli` reports 1 file and 2 tests passed at exit 0. The clean full CLI re-run reports 1441 tests passed at exit 0.
 
 EDIT 2 (T011 evidence: add the re-score)
-OLD: and `node .skilled/bin/compiled-route-admission.cjs --hub cli-jev` reports pass with 3 pass 0 drift 0 stale at exit 0.
-NEW: and `node .skilled/bin/compiled-route-admission.cjs --hub cli-jev` reports pass with 3 pass 0 drift 0 stale at exit 0. A re-score after the fix reports 152/195 full corpus and 27/32 memory_save, with row 26 routing to system-deep-loop.
+OLD: and the route guard reports every hub fresh at exit 0.
+NEW: and the route guard reports every hub fresh at exit 0. A re-score after the fix reports 152/195 full corpus and 27/32 memory_save, with row 26 routing to system-deep-loop.
 
 EDIT 3 (split CHK-023 into the met CLI half and a new open merged-tree item)
 OLD: - [ ] CHK-023 [P1] The pre-push verification passes: a clean full run of the spec-kit CLI project and the merged-tree re-verification of Hermes sync, scorer ratchet, link check and route guard

@@ -170,7 +170,7 @@ Two independent verifiers then read the wave 1 diff. `scratch/verify-wg1-4.md` a
 1. **The g2 run-line `fixture` write has no suite test.** `runArm` and `runTurn` are covered only by `probe-arm-fixture.mjs`, so a regression there would pass `VALL`.
 2. **An arena built as a linked worktree reads untrusted.** `trustedCheckout` looks for the marker at a literal `<checkout>/.git/skilled-behaviour-arena`, while the runner's live check resolves it through `git rev-parse --git-path`. Such a line keeps null offer fields.
 3. **A split extended busy code counts as busy.** A chunk ending `SQLITE_BUSY` followed by `_SNAPSHOT` in the next write triggers the one retry.
-4. **Four catalog pages outside this skill still name `metadata.compiledRouteSummary`.** They sit under `sk-code`, `sk-doc`, `system-deep-loop` and `cli-external-orchestration`.
+4. **Four catalog pages outside this skill still name `metadata.compiledRouteSummary`.** They sit under `sk-code`, `sk-doc`, `system-deep-loop` and `system-cli-orchestration`.
 5. **A prompt that only limits scope keeps its skill and loses its command.** This is the known limit the operator kept.
 6. **Parent map row 9 was corrected after the reproductions ran.** `scratch/repro-after.txt` prints `map=In Progress child=Complete` for row 9, because phase 009 closed during this phase. The coordinator set row 9 to `Complete` afterwards, so the recorded probe line is older than the map.
 7. **The `sh` shell has no hook-wiring case of its own.** `bash` and `zsh` have cases, and the reader checks all three names from one list.

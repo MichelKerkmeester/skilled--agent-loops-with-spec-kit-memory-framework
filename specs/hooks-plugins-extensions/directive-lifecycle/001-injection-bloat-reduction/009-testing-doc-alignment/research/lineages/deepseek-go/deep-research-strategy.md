@@ -61,7 +61,7 @@ COMPLETE — all 10 iterations run (max-iterations stop policy). Synthesis in re
 - Changed exports in spec-gate-core.mjs: observeGate3QuestionDelivery, buildGate3ObservedReceipt, currentGate3LifecycleEpoch, shouldSuppressGate3Delivery (plus advanceGate3LifecycleEpoch, clearGate3SessionDelivery, resetGate3DeliveryShadow, getGate3ShadowReceipts).
 - Surface counts: ~41 manual-testing-playbook.md files, ~1498 feature-catalog files (many under z_archive / specs / review lineages — exclude those).
 - grep hits on the live surface (playbooks): cli-codex, cli-cursor (hooks: CU-014, CU-020, confirmed-fires, task-dispatch-guard), cli-opencode (memory_health test, Gate-3 skip reference only).
-- grep hits on live feature-catalogs: cli-external-orchestration (cli-dispatch-authorization, cursor-hooks-and-spec-gate, feature-catalog.md), sk-git (launch-wrapper-session-isolation), system-spec-kit governance (session-resume-caller-binding-and-unicode-sanitization).
+- grep hits on live feature-catalogs: system-cli-orchestration (cli-dispatch-authorization, cursor-hooks-and-spec-gate, feature-catalog.md), sk-git (launch-wrapper-session-isolation), system-spec-kit governance (session-resume-caller-binding-and-unicode-sanitization).
 - Bounded Context Snapshot: source pointers = spec-gate-core.mjs, the five spec-gate-classify adapters (claude/codex/cursor/devin/pi), mk-spec-gate.js, mk-skill-advisor.js, policy-plan.ts, render.ts, activation-matrix-evidence.mjs. Playbook surface = .opencode/skills/*/manual-testing-playbook/manual-testing-playbook.md. Catalog surface = .opencode/skills/*/feature-catalog/**.md.
 - resource-map.md not present; skipping coverage gate.
 

@@ -139,7 +139,7 @@
 |----------|--------|----------|
 | `skill_agent` | notApplicable | No skill/agent contract changed in the range beyond version bumps. |
 | `agent_cross_runtime` | pass | Hermes copies matched the canonical versions at each release commit and today; `package_skill.py --check --strict` passes for sk-code, system-deep-loop, system-skill-advisor and system-spec-kit. |
-| `feature_catalog_code` | notApplicable | Catalog hand-off entries only (`cli-classifier v0.8.1.0`, `mcp-tooling v1.8.1.0`), verified present. |
+| `feature_catalog_code` | notApplicable | Catalog hand-off entries only (`mcp-tooling v1.8.1.0`), verified present. |
 | `playbook_capability` | pass | `validate-playbook-topology.cjs` verdict PASS (26 valid, 0 blocked); the model-benchmark alias decision is consistent with contract drift OK. |
 
 **AC_COVERAGE**: exempt — Level 1 target folder (no `checklist.md` lifecycle).

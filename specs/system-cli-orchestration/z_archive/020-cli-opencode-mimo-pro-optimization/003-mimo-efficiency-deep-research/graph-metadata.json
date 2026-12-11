@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/020-cli-opencode-mimo-pro-optimization/003-mimo-efficiency-deep-research",
+  "spec_folder": "system-cli-orchestration/z_archive/020-cli-opencode-mimo-pro-optimization/003-mimo-efficiency-deep-research",
+  "parent_id": "system-cli-orchestration/z_archive/020-cli-opencode-mimo-pro-optimization",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "mimo efficiency deep-research",
+      "mimo-v2.5-pro context budget",
+      "mimo variant behavior research",
+      "mimo efficiency research plan",
+      "mimo deep-research loop",
+      "mimo-v2.5-pro research executor",
+      "mimo research tasks",
+      "mimo deep-research tasks",
+      "mimo-v2.5-pro task list",
+      "mimo deep-research summary",
+      "mimo efficiency research outcome",
+      "mimo delta list"
+    ],
+    "key_topics": [
+      "mimo",
+      "efficiency",
+      "deep-research",
+      "mimo-v2",
+      "5-pro",
+      "context",
+      "budget",
+      "variant",
+      "behavior",
+      "research",
+      "plan",
+      "loop"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "research/deltas/deltas.jsonl"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "deltas.jsonl",
+        "kind": "file",
+        "path": "research/deltas/deltas.jsonl",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Phase",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Run",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Determine",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Focused",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Prioritized Deltas",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "WebSearch",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "HIGH",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Phase 001 registered `mimo-v2.5-pro` with placeholder capability metadata (`contextlength: null`, `--variant` unverified)",
+    "created_at": "2026-06-01T20:21:29.319Z",
+    "last_save_at": "2026-12-11T15:09:10.287Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:69ca11669ada94cf19952a2cef2b831b2fb636751aa312664cda7654ceb873d3",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5c042336bb1f7346922aa5a019880dbcc8e4ceea2c5fe426c4fb6a03c94613f0",
+      "plan.md": "a9a00d2f95a538acdbb868f20e86df0c3d4808035792321a6fad3333ba60f46b",
+      "tasks.md": "bee0cf7bdcd3debacf37d6514c4b93ce583877588525b153046ee3d678bcf3cb",
+      "implementation-summary.md": "838e1126c9fd9f2c7c0a1f6c580a8cf2a0da95d29ee2515e183ebab1a3e095c2",
+      "research/research.md": "5621057c4eedc7afafcfb95dff66e1012a09f0dd45ceda21a1964b602b1d522f"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

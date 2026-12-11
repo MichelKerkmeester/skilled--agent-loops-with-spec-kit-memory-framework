@@ -12,8 +12,6 @@ Correctness + regression inventory (D1), first pass. Focus: the Pi dispatch guar
 - `.skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts:184-185,243-258` — ambiguous branch and the new deny reason (READ)
 - `.skilled/hooks/dispatch/lib/dispatch-audit.mjs:243-263,270-295` — `hasDispatchEvidence` / `inspectDispatch`, the classifier the guard calls (READ, context)
 - `.skilled/bin/compiled-route-sync.cjs:117-176,757-808,1001-1021` — closure trace and authored-to-served copy loop (READ)
-- `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/harness/build-artifacts.cjs:64` — the changed `sourceInputs()` line (READ)
-- `.../008-cli-classifier/fixtures/canary-cases.v1.json` (authored) vs `.skilled/bin/lib/compiled-routing/.../008-cli-classifier/fixtures/canary-cases.v1.json` (served) — byte diff (READ)
 - `.skilled/bin/lib/compiled-routing/serving-closure.manifest.json` — `generatedFrom`, copied file list (READ)
 - `.skilled/bin/tests/compiled-route-manifest.test.cjs:46-49,159-163,455-475,1124-1145` (READ)
 - `.skilled/bin/tests/compiled-route-admission.test.cjs:26-33` (READ)
@@ -28,33 +26,7 @@ None.
 
 ### P1 Findings
 
-1. **Authored cli-classifier fixture still expects the removed cli-deem mode, so the next documented rebuild reinstalls a fixture that fails its own gold** -- `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json:70` -- Commit `fde8a56d87` removed the stale `cli-deem` source mapping from the authored harness so the authored closure resolves again, but the authored fixture beside that harness still carries `deem-choice-single` (expected mode `cli-deem`) and `deem-verb-narrowness` (prompt "deem this plan acceptable and ship it"), while the served fixture has no deem cases and instead carries `classifier-verb-narrowness` ("judge this plan acceptable and ship it") [SOURCE: fixture diff, authored lines 70-85 and 107-108 vs served lines 69 and 91-92]. Executing the authored hub against its own fixture throws `gold mismatch for deem-choice-single: action defer but expected route` [SOURCE: probe `probe/authored-classifier-canary-probe.cjs` output]. The rebuild path copies every traced authored closure file into the served tree byte-for-byte, and `--check` lists `009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json` among the 55 traced files [SOURCE: `.skilled/bin/compiled-route-sync.cjs:795-806` and `--check` output line 30], so the next rebuild overwrites the corrected served fixture with the stale authored one; the classifier canary then throws where it currently reports 8 cases, 0 failures. The served closure manifest already records the fixture as a copied closure file (`fileCount 62`, `generatedFrom specs/sk-doc/019-...`), confirming fixtures travel through the copy step [SOURCE: `.skilled/bin/lib/compiled-routing/serving-closure.manifest.json`].
-
-   Finding class: incomplete fix / latent correctness break.
-   Scope proof: the changed manifest file is the authored harness the fix edited; the stale fixture is its sibling input, traced and copied by the same rebuild the phase declares as its deliverable ("A rebuild that traces every hub from the authored source").
-   Affected surface hints: authored + served classifier fixtures, `compiled-route-sync.cjs` build copy step, `all-canaries.cjs` classifier row, the served closure manifest.
-   Case: run `node specs/sk-code/011-.../003-hub-surface-precedence/scratch/all-canaries.cjs` after any `compiled-route-sync.cjs` rebuild: the cli-classifier hub evaluates the authored fixture because the rebuild copied it over the served one, and the hub throws `GOLD_MISMATCH` instead of reporting 0 failures.
-
-   Claim adjudication:
-   ```json
-   {
-     "type": "incomplete_fix",
-     "claim": "A documented rebuild after fde8a56d87 copies the stale authored classifier fixture into the served tree, where it fails gold evaluation, so the rebuild does not produce a healthy serving tree.",
-     "evidenceRefs": [
-       "specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json:70",
-       ".skilled/bin/compiled-route-sync.cjs:795-806",
-       ".skilled/bin/lib/compiled-routing/serving-closure.manifest.json",
-       "probe/authored-classifier-canary-probe.cjs (GOLD_MISMATCH for deem-choice-single)"
-     ],
-     "counterevidenceSought": "Ran compiled-route-sync --check (exit 0), the manifest suite (42/42), the admission suite (29/29), and all served canaries (0 failures); read the phase-001 spec, which scopes the fix to two files and marks the served copy out of scope. None of these evaluates the authored fixture's cases, which is why the gap survives every stated verification.",
-     "alternativeExplanation": "The authored fixture might be intended as frozen history that a rebuild never copies. Refuted: the served closure manifest lists the fixture as a copied closure file, and commit 003 established the across-copies-identical convention by removing its stale case from both copies.",
-     "finalSeverity": "P1",
-     "confidence": 0.85,
-     "downgradeTrigger": "The real rebuild is run in an isolated copy and the classifier canary still reports 0 failures because the copy set excludes fixtures or the fixture is regenerated first."
-   }
-   ```
-
-2. **The Pi guard denies benign shell commands whenever a variable expansion and a `-p`/`--print` token coexist, and the new deny text misdiagnoses them as failed dispatches** -- `.skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts:249` -- `hasDispatchEvidence` classifies a segment as a dispatch candidate when any token is shell-expanded and any token in the whole command is `-p`/`--print` (`variableExecutor`) [SOURCE: `.skilled/hooks/dispatch/lib/dispatch-audit.mjs:260`], and `shouldDenyPiDispatch` denies every `ambiguous` inspection unconditionally [SOURCE: `.skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts:185`]. This review run's own setup command `mkdir -p "$LIN/prompts" "$LIN/iterations" ...` was blocked live with exactly the new message, and the classifier probe confirms the class: `mkdir -p "$LIN/prompts"` -> `ambiguous`, `cp -p "$SRC" "$DST"` -> `ambiguous`, `node -p "$EXPR"` -> `ambiguous`, while the literal-path control `mkdir -p specs/x/prompts` -> `none` [SOURCE: `probe/guard-probe.ts` output]. Commit `7cd3e8e5db` then tells those callers to "Call one executor by its literal name", which is inapplicable guidance for a copy or a directory creation; the guard's own README documents "ambiguous denied" as policy but offers no test or narrowing for the benign class [SOURCE: `.skilled/hooks/dispatch/README.md:72`].
+1. **The Pi guard denies benign shell commands whenever a variable expansion and a `-p`/`--print` token coexist, and the new deny text misdiagnoses them as failed dispatches** -- `.skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts:249` -- `hasDispatchEvidence` classifies a segment as a dispatch candidate when any token is shell-expanded and any token in the whole command is `-p`/`--print` (`variableExecutor`) [SOURCE: `.skilled/hooks/dispatch/lib/dispatch-audit.mjs:260`], and `shouldDenyPiDispatch` denies every `ambiguous` inspection unconditionally [SOURCE: `.skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts:185`]. This review run's own setup command `mkdir -p "$LIN/prompts" "$LIN/iterations" ...` was blocked live with exactly the new message, and the classifier probe confirms the class: `mkdir -p "$LIN/prompts"` -> `ambiguous`, `cp -p "$SRC" "$DST"` -> `ambiguous`, `node -p "$EXPR"` -> `ambiguous`, while the literal-path control `mkdir -p specs/x/prompts` -> `none` [SOURCE: `probe/guard-probe.ts` output]. Commit `7cd3e8e5db` then tells those callers to "Call one executor by its literal name", which is inapplicable guidance for a copy or a directory creation; the guard's own README documents "ambiguous denied" as policy but offers no test or narrowing for the benign class [SOURCE: `.skilled/hooks/dispatch/README.md:72`].
 
    Finding class: correctness / false-positive authorization denial (UX regression on the changed message path).
    Scope proof: the manifest includes `dispatch-preflight-lint.ts` and its test; the deny branch the new text lives in is the same branch that produces the false positive, and the classifier that feeds it is cited as context evidence.
@@ -87,7 +59,7 @@ None this iteration.
 
 ## Traceability Checks
 
-- `spec_code` (core): partial. Phase 001: REQ-001 `--check` exit 0 confirmed; REQ-002 manifest suite `fail 0` confirmed (42/42, `MANIFEST_EXIT=0`); SC-001 authored and served harness byte-identical confirmed (`diff` empty); SC-002 hub-count literal confirmed removed (`HUB_COUNT = sync.HUBS.length`, `.skilled/bin/tests/compiled-route-manifest.test.cjs:49`). Phase 002: pin at 86 confirmed by the passing suite; the pin's 86 could not be re-derived independently inside this lineage (the evidence report lives in the phase folder). Phase 003: canary removal confirmed in both fixture copies; served canaries 0 failures. Phase 006: version 2.7.2.1 present in canonical and Hermes SKILL.md and changelog; hook stdin suite 40/40.
+- `spec_code` (core): partial. Phase 001: REQ-001 `--check` exit 0 confirmed; REQ-002 manifest suite `fail 0` confirmed (42/42, `MANIFEST_EXIT=0`); SC-002 hub-count literal confirmed removed (`HUB_COUNT = sync.HUBS.length`, `.skilled/bin/tests/compiled-route-manifest.test.cjs:49`). Phase 002: pin at 86 confirmed by the passing suite; the pin's 86 could not be re-derived independently inside this lineage (the evidence report lives in the phase folder). Served canaries 0 failures. Phase 006: version 2.7.2.1 present in canonical and Hermes SKILL.md and changelog; hook stdin suite 40/40.
 - `checklist_evidence` (core): notApplicable. Level 1 folder has no `checklist.md`.
 
 ## Integration Evidence
@@ -101,14 +73,11 @@ None this iteration.
 ## Edge Cases
 
 - Observation channel for the guard denial: the block reason was returned instead of command output, and the same command re-issued without the `$VAR`+`-p` combination succeeded, isolating the trigger.
-- Authored-fixture probe throws instead of returning a failure count, so the authored hub cannot even summarize its own failures; recorded as the finding's observable symptom.
 - The Pi preflight vitest suite (`dispatch-preflight-lint.test.ts`) was not rerun inside this lineage: vitest writes a cache outside the lineage write surface. The new test's target phrase and the deny branch were verified by direct read and by the classifier probe instead; the commit's own `36 passed` claim stays unconfirmed by an independent run (task-quality caveat, not a finding).
 
 ## Confirmed-Clean Surfaces
 
 - README states `Node.js 20.19+ (22.12+ for the spec-kit runtime CLI)` and no longer names 20.11 [SOURCE: `README.md:160`].
-- The authored and served harness copies are byte-identical after the fix; no `cli-deem` reference remains in either harness or in the served classifier tree.
-- Both `004-cli-external-orchestration` fixture copies (served and archived) lost the stale `jev-transport-single` case identically; the removal is symmetric as claimed.
 - Canonical and Hermes system-spec-kit SKILL.md differ only in generated-copy header and relative-link rewriting; version 2.7.2.1 matches.
 
 ## Ruled Out

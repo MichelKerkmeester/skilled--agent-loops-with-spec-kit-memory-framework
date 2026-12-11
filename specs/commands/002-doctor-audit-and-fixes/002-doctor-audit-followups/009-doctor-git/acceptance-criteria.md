@@ -87,5 +87,5 @@ waiver is treated as an unmet criterion rather than as a pass.
 
 **Closeable:** Yes
 
-The hook suites and the two script suites carried the packet, and the installed-hook case was shown to fail without the wiring. Left out on purpose: an off switch for `commit-msg` and saved push approvals, both refused by design, and any edit to the sk-git skill, which the operator chose to leave untouched. The Hermes skill check still reports the `cli-jev` copy drifting; that drift predates this phase and touches no file it changed.
+The hook suites and the two script suites carried the packet, and the installed-hook case was shown to fail without the wiring. Left out on purpose: an off switch for `commit-msg` and saved push approvals, both refused by design, and any edit to the sk-git skill, which the operator chose to leave untouched.
 <!-- /ANCHOR:closure -->

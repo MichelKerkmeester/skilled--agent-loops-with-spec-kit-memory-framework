@@ -2759,7 +2759,7 @@ def test_route_exclusions_in_fallback():
             os.environ["SPECKIT_ADVISOR_ROUTE_EXCLUSIONS_DIR"] = config_dir
             after = [row.get("skill") for row in advisor.analyze_request(prompt)]
             with open(os.path.join(config_dir, "route-exclusions.json"), "w", encoding="utf-8") as handle:
-                json.dump({"excludedSkillIds": ["sk-git", "cli-external-orchestration"]}, handle)
+                json.dump({"excludedSkillIds": ["sk-git", "system-cli-orchestration"]}, handle)
             injected = [row.get("skill") for row in advisor.analyze_request(executor_prompt)]
             with open(os.path.join(config_dir, "route-exclusions.local.json"), "w", encoding="utf-8") as handle:
                 json.dump({"excludedSkillIds": []}, handle)
@@ -2774,7 +2774,7 @@ def test_route_exclusions_in_fallback():
             os.environ["SPECKIT_ADVISOR_ROUTE_EXCLUSIONS_DIR"] = previous
     if (
         before[:1] == ["sk-git"] and "sk-git" not in after and "sk-git" in local_empty
-        and executor_before[:1] == ["cli-external-orchestration"] and "cli-external-orchestration" not in injected
+        and executor_before[:1] == ["system-cli-orchestration"] and "system-cli-orchestration" not in injected
     ):
         ok(name, f"before={before[:2]} after={after[:2]} executor_before={executor_before[:2]}")
     else:
@@ -2957,6 +2957,28 @@ def test_deep_loop_doctor_naming_reading():
         ok(name)
     else:
         fail_test(name, f"typed={typed} untyped={untyped} doc_path={doc_path}")
+
+
+def test_iteration_tiebreaker_demotes_cli_hub():
+    """The CLI hub's id lacks the cli- prefix, and the loop tiebreaker must still demote it."""
+    name = "ITERATION-TIEBREAKER: an iteration prompt demotes the CLI hub below the loop command"
+    try:
+        advisor = load_module("skill_advisor", "skill_advisor.py")
+        bridge = sorted(advisor.ITERATION_LOOP_COMMAND_BRIDGES)[0]
+        phrase = sorted(advisor.ITERATION_LOOP_PHRASES)[0]
+        recs = [
+            {"skill": bridge, "confidence": 0.95, "reason": ""},
+            {"skill": "system-cli-orchestration", "confidence": 0.85, "reason": ""},
+        ]
+        advisor._apply_iteration_loop_tiebreaker(recs, f"start the research loop, {phrase}")
+    except Exception as exc:
+        fail_test(name, str(exc))
+        return
+    hub = recs[1]
+    if hub["confidence"] == 0.65 and "iteration-loop tiebreaker" in hub["reason"]:
+        ok(name, f"phrase={phrase!r}")
+    else:
+        fail_test(name, f"hub={hub}")
 
 
 def test_deep_loop_typed_run_row_marked():
@@ -3146,6 +3168,7 @@ def main():
     test_scorer_predicate_parity()
     test_prompt_policy_missing_degrades()
     test_deep_loop_doctor_naming_reading()
+    test_iteration_tiebreaker_demotes_cli_hub()
     test_deep_loop_typed_run_row_marked()
 
     test_deep_loop_gate_reads_prompt_head()

@@ -107,7 +107,7 @@ The gate's first real run, pushing the skill doc changes from a linked worktree,
 | The gate reads the pushed commit | The shared working tree holds other sessions' unfinished packets, which are not being pushed |
 | Only numbered real folders are packets, so `z_archive` entries leave three lists | The packet deriver uses the same rule, and a commit holds a linked packet as a link, not a folder, so both views count the same packets |
 | Unreadable metadata is reported and left alone | Rewriting one field of a record that cannot be read means inventing the rest of it |
-| Write `anobel.com`'s record by hand from cli-jev's shape | The file was empty, and the writer only changes `children_ids` of a record it can read |
+| Write `anobel.com`'s record by hand | The file was empty, and the writer only changes `children_ids` of a record it can read |
 <!-- /ANCHOR:decisions -->
 
 ---

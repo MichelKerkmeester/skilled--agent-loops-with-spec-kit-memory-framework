@@ -88,7 +88,7 @@ repairs land on a corpus that can no longer silently re-rot.
 - The catalog validator, its discovery rule, its check roster, its exit-code contract, and its gate wiring (`001`).
 - Four rulings the standard leaves ambiguous: covered set, feature-leaf definition, description-parity strictness, and
   `mcp-code-mode` applicability (`001`).
-- The ten researched hub-root catalogs: `cli-external-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`,
+- The ten researched hub-root catalogs: `system-cli-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`,
   `sk-git`, `sk-prompt`, `system-deep-loop`, `system-skill-advisor`, `system-spec-kit` (`002`, plus `003` for the
   spec-kit surface).
 - The two large surfaces outside every gate: `system-spec-kit/feature-catalog` (348 leaves) and the

@@ -141,11 +141,10 @@ description: "Auto-generated research resource map from convergence evidence."
 | Path | Action | Status | Note |
 |------|--------|--------|------|
 | .skilled/skills/ | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-classifier/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/changelog/v2.0.0.0.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-deepseek-harness/hard-rules.json | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/mode-registry.json | Cited | OK | Citations=2; Iterations=2 |
+| .skilled/skills/system-cli-orchestration/changelog/v2.0.0.0.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/mode-registry.json | Cited | OK | Citations=2; Iterations=2 |
 | .skilled/skills/local-webflow | Cited | OK | Citations=2; Iterations=2 |
 | .skilled/skills/local-webflow/SKILL.md | Cited | OK | Citations=3; Iterations=3 |
 | .skilled/skills/mcp-code-mode/mcp-server/index.ts | Cited | OK | Citations=1; Iterations=1 |

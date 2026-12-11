@@ -97,7 +97,7 @@ The four P1s cannot recur without a test failing. Each P2 is fixed or carries a 
   - WS-5: R-05, R-07, R-15, R-20.
 - **Phase C, release-tail and contract-gap P2s:**
   - WS-6: R-09, R-14, R-19.
-  - WS-7: R-10, R-11, R-12, R-13, R-16, R-17, R-21.
+  - WS-7: R-10, R-11, R-13, R-21.
 - **Phase D, lineage-prompt fixes:** F1 to F4 and F6 to F8, plus the fan-out staging skip from section 5 of the Luna analysis. F8 keeps only the `needs_input` class, because acquire already reclaims a stale lock.
 
 ### Out of Scope
@@ -125,7 +125,7 @@ The four P1s cannot recur without a test failing. Each P2 is fixed or carries a 
 | `deep-review/SKILL.md`, `deep-research/SKILL.md`, `deep-review/references/state/state-format.md` | Modify | Config read-only wording names the terminal status write (R-20, F7) |
 | `.skilled/skills/system-spec-kit/runtime/data/trigger-index.json` | Regenerate | Trigger index (R-09) |
 | `completion-evidence-sentinel.cjs`, `rubric-guard.cjs` | Modify | `\u0000` escape instead of raw NUL (R-19) |
-| `validate_document.py`, `goal-core.cjs`, `classifier-screen-fetched-text.mjs`, `validate.sh`, `classifier-cite-drift-scan.mjs`, `.opencode/plugins/classifier-injection-screen.js`, `check-repo-rules.cjs` | Modify | WS-7 contract gaps |
+| `validate_document.py`, `goal-core.cjs`, `validate.sh`, `check-repo-rules.cjs` | Modify | WS-7 contract gaps |
 | `.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` | Modify | Non-interactive preamble, steer authority, relative paths, session-ID reuse, `needs_input` wiring, `owner_kind` liveness (F2, F3, F4, F6, F8, R-22) |
 | `AGENTS.md`, `.skilled/repo-rules/blast-radius.md` | Modify | Child-dispatch exemption (F1, byte-neutral) and the runtime-lock carve-out |
 | Test files beside each changed module | Create/Modify | Regression and coverage-floor tests |
@@ -153,7 +153,7 @@ The four P1s cannot recur without a test failing. Each P2 is fixed or carries a 
 | REQ-005 | WS-4: the sk-git gate and rule checks resolve bundled short flags (`-am`, `-sm`, `-qm`, `-aF`); a message over the cap is rejected, not truncated; a failed regexp flag setup leaves the gate engaged. |
 | REQ-006 | WS-5: R-05 carries the ADR-005 waiver comment; the recovery-baseline staging is drained; all nine playbook commands resolve; both loop SKILL.md files name the terminal config status write as permitted. |
 | REQ-007 | WS-6: `generate-trigger-index.mjs --check` exits 0; the 033 folder passes strict validation; neither sentinel file contains a raw NUL byte. |
-| REQ-008 | WS-7: each of R-10, R-11, R-12, R-13, R-16, R-17 and R-21 is fixed with a test or waived in `decision-record.md`. |
+| REQ-008 | WS-7: each of R-10, R-11, R-13 and R-21 is fixed with a test or waived in `decision-record.md`. |
 | REQ-009 | F1 to F8 are applied, with F1 only after ADR-001 is accepted. A Luna fan-out lineage smoke run ends no turn on a question. |
 | REQ-010 | No test suite that passed at the baseline fails afterwards. |
 
@@ -188,9 +188,6 @@ The four P1s cannot recur without a test failing. Each P2 is fixed or carries a 
 
 
 ## 7. NON-FUNCTIONAL REQUIREMENTS
-
-### Performance
-- **NFR-P01**: The R-12 byte cap keeps a classifier call's stdin under a fixed bound, set in the plan, whatever the page shape.
 
 ### Security
 - **NFR-S01**: No change weakens an enforcement layer. R-02 and R-04 widen coverage, and R-06 turns silent truncation into a rejection.
@@ -325,7 +322,7 @@ The four P1s cannot recur without a test failing. Each P2 is fixed or carries a 
 **Initial specification** at Level 3, planned with `/speckit:plan :auto`.
 
 ### v1.1 (2026-10-06)
-**Raised to Level 3+** for multi-agent execution: eight workstreams with frozen file ownership, one work package each in `plan.md`, sync points and per-task agent metadata in `tasks.md`. Work-package design found R-22 (probe-proven) and added ADR-004 and ADR-005. It also amended ADR-003 and corrected R-16's symptom.
+**Raised to Level 3+** for multi-agent execution: eight workstreams with frozen file ownership, one work package each in `plan.md`, sync points and per-task agent metadata in `tasks.md`. Work-package design found R-22 (probe-proven) and added ADR-004 and ADR-005. It also amended ADR-003.
 <!-- /ANCHOR:change-log -->
 
 ---

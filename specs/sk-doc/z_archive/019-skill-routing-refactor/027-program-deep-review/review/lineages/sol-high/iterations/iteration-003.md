@@ -13,7 +13,7 @@ trigger_phrases: []
 
 ## Files Reviewed
 - `.opencode/specs/sk-doc/019-skill-routing-refactor/027-program-deep-review/spec.md`
-- `.opencode/skills/{cli-external-orchestration,mcp-tooling,sk-code,sk-design,sk-doc,sk-prompt,system-deep-loop}/command-metadata.json`
+- `.opencode/skills/{system-cli-orchestration,mcp-tooling,sk-code,sk-design,sk-doc,sk-prompt,system-deep-loop}/command-metadata.json`
 - `.opencode/skills/sk-doc/create-skill/scripts/lib/command-metadata-schema.cjs`
 - `.opencode/skills/sk-doc/create-skill/scripts/ci-skill-root-metadata.cjs`
 - `.opencode/skills/sk-doc/create-skill/scripts/init_skill.py`
@@ -56,7 +56,7 @@ None.
 - `.github/workflows/routing-registry-drift.yml:91-110` and `.opencode/scripts/git-hooks/pre-push:165-190` were reviewed as the exact CI and local-hook integrations for the fleet gate.
 
 ## Edge Cases
-- Empty `command-metadata.json` arrays on `cli-external-orchestration`, `mcp-tooling`, and `sk-code` are valid declarations for hubs owning no commands, not missing data [SOURCE: `.opencode/skills/cli-external-orchestration/command-metadata.json:1`; `.opencode/skills/mcp-tooling/command-metadata.json:1`; `.opencode/skills/sk-code/command-metadata.json:1`; `.opencode/skills/sk-doc/create-skill/scripts/lib/command-metadata-schema.cjs:86-95`].
+- Empty `command-metadata.json` arrays on `system-cli-orchestration`, `mcp-tooling`, and `sk-code` are valid declarations for hubs owning no commands, not missing data [SOURCE: `.opencode/skills/system-cli-orchestration/command-metadata.json:1`; `.opencode/skills/mcp-tooling/command-metadata.json:1`; `.opencode/skills/sk-code/command-metadata.json:1`; `.opencode/skills/sk-doc/create-skill/scripts/lib/command-metadata-schema.cjs:86-95`].
 - P1-001 remains implementation-only rather than compounded by misleading doctrine: doctrine and template promise only that choreography resources resolve, exactly matching the current existence probe; neither claims containment [SOURCE: `.opencode/skills/sk-doc/create-skill/references/shared/skill-root-metadata-contract.md:77-81,121-139`; `.opencode/skills/sk-doc/create-skill/assets/parent-skill/parent-skill-command-metadata-template.json:1-2`; `.opencode/skills/sk-doc/create-skill/scripts/ci-skill-root-metadata.cjs:285-296`].
 - Memory MCP and structural-impact tooling were not retried because strategy marks them blocked; packet and direct source evidence were sufficient.
 - Resource-map coverage remains skipped because `resource-map.md` is absent.

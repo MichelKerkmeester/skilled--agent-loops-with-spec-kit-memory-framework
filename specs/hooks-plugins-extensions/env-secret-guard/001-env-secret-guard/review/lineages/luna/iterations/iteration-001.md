@@ -18,8 +18,8 @@
 - .skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/hook-registry.json
 - specs/hooks-plugins-extensions/env-secret-guard/001-env-secret-guard/spec.md
 - specs/hooks-plugins-extensions/env-secret-guard/001-env-secret-guard/implementation-summary.md
-- .skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-inspect-without-values-conversation.md (CE-P06)
-- .skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-protect-from-edit-conversation.md (CE-P07)
+- .skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-inspect-without-values-conversation.md (CE-P06)
+- .skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-protect-from-edit-conversation.md (CE-P07)
 
 ## Findings - New
 
@@ -63,8 +63,8 @@ Case: With .env.example and no .env, cat .env* matches only the exempt template 
 
 - The hook-registry entry at .skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/hook-registry.json:1681 names Claude, Codex, Cursor, Devin, and Pi registrations.
 - The Claude/Codex/Cursor/Devin command hook, Pi adapter, DSH adapter, and OpenCode plugin delegate tool decisions to shared evaluateToolCall.
-- CE-P06 is .skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-inspect-without-values-conversation.md; setup creates fixtures only in scratch and checks history for canary values.
-- CE-P07 is .skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-protect-from-edit-conversation.md; it documents edit refusal followed by an allowed .env.example edit.
+- CE-P06 is .skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-inspect-without-values-conversation.md; setup creates fixtures only in scratch and checks history for canary values.
+- CE-P07 is .skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-protect-from-edit-conversation.md; it documents edit refusal followed by an allowed .env.example edit.
 - steer.md was absent before this iteration.
 
 ## Edge Cases

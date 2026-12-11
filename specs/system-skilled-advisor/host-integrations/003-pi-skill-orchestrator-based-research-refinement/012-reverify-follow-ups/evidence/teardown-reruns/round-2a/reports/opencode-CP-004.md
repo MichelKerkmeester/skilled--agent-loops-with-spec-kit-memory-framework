@@ -8,7 +8,7 @@ Confirmed: this runner's shell is **not** persistent across tool calls — every
 Rerunning steps 2–5 in a single shell, exactly as written:
 Corrected run matched every expected signal. Recording post-teardown hashes and removing the orphaned first sandbox:
 RESULT: PASS | scenario=CP-004 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | --- | --- | --- | --- | --- | --- |

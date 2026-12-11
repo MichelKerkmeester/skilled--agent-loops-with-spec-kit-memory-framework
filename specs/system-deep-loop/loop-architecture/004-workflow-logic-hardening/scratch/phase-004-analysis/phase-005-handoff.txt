@@ -4,8 +4,8 @@
 .pi/agents/deep-review.md
 .skilled/agents/deep-review.md
 .skilled/commands/speckit/README.txt
-.skilled/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json
-.skilled/skills/cli-external-orchestration/cli-opencode/references/destructive-scope-violations.md
+.skilled/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json
+.skilled/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md
 .skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--acceptance--luna-high/skill-benchmark-report.json
 .skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json
 .skilled/skills/sk-code/sk-code-skilled/assets/checklists/command-authoring.md

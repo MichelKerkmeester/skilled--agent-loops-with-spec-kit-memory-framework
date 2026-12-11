@@ -8,7 +8,7 @@ trigger_phrases: []
 
 The advisory should not mirror every sk-git rule. It should ship a small command-only core immediately, place stateful candidates behind shadow measurement, and reject broad family warnings. The five briefing incidents remain represented, but the highest-value additions are destructive local recovery loss, force/delete/tag refspecs, forced worktree/branch deletion, ignored-file staging, and deterministic wrapper/linked-worktree coordination facts.
 
-The research retained 23 exact command/state candidates and rejected 14 broad or non-pre-evaluable classes. The current evaluator receives only command text, so only direct branch creation and `--no-verify` are implementable without adding a bounded state-probe layer. [SOURCE: .opencode/skills/cli-external-orchestration/cli-opencode/scripts/lib/dispatch-rule-checks.mjs:68-125] [SOURCE: iterations/iteration-005.md:19-66]
+The research retained 23 exact command/state candidates and rejected 14 broad or non-pre-evaluable classes. The current evaluator receives only command text, so only direct branch creation and `--no-verify` are implementable without adding a bounded state-probe layer. [SOURCE: .opencode/skills/system-cli-orchestration/cli-opencode/scripts/lib/dispatch-rule-checks.mjs:68-125] [SOURCE: iterations/iteration-005.md:19-66]
 
 The proposed attention budget is a shadow-mode target, not a measured historical rate: below `0.5` emitted advisories per 100 eligible direct Git invocations per rule, hard ceiling `1/100`; below `2/100` aggregate, hard ceiling `3/100`, measured for at least 500 eligible invocations or 30 days. Emit at most one 180-character line per Bash invocation. [SOURCE: iterations/iteration-005.md:13-17]
 
@@ -183,8 +183,8 @@ Record only normalized rule id, eligible operation class, predicate match, emitt
 - `.opencode/skills/sk-git/references/worktree-workflows.md`
 - `.opencode/skills/sk-git/references/continuous-integration.md`
 - `.opencode/skills/sk-git/references/remote-branch-policy.md`
-- `.opencode/skills/cli-external-orchestration/cli-opencode/scripts/lib/dispatch-rule-checks.mjs`
-- `.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md`
+- `.opencode/skills/system-cli-orchestration/cli-opencode/scripts/lib/dispatch-rule-checks.mjs`
+- `.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md`
 - `.opencode/scripts/git-hooks/pre-commit`
 - `.opencode/scripts/git-hooks/commit-msg`
 - `.opencode/scripts/git-hooks/pre-push`

@@ -53,7 +53,7 @@ This phase restores each catalog to a current-state inventory supported by live,
 
 ### In Scope
 
-- Correct the three `cli-external-orchestration` catalog defects while removing mutable phase-history evidence.
+- Correct the three `system-cli-orchestration` catalog defects while removing mutable phase-history evidence.
 - Correct the `sk-code` shared workflow-doctrine path.
 - Reconcile the `sk-design` catalog defects with live command, playbook, and filesystem evidence.
 - Synchronize four descriptive `command-metadata.json` argument hints to the already-live command frontmatter.
@@ -69,7 +69,7 @@ This phase restores each catalog to a current-state inventory supported by live,
 
 | File Group | Change |
 |------------|--------|
-| `cli-external-orchestration/feature-catalog/**` | Correct four-packet and live hook claims; remove phase/spec evidence |
+| `system-cli-orchestration/feature-catalog/**` | Correct four-packet and live hook claims; remove phase/spec evidence |
 | `sk-code/feature-catalog/two-axis-registry-driven-routing/**` | Correct durable workflow paths |
 | `sk-design/feature-catalog/**` | Align command, validation, and styles-library claims to live evidence |
 | `sk-design/command-metadata.json` | Align four descriptive argument hints to live command frontmatter |

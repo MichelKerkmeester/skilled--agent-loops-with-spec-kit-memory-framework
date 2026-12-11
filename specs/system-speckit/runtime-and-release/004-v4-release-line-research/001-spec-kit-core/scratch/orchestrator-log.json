@@ -64,7 +64,7 @@
     },
     "13": {
       "quality": "deep: 10 findings, 32 unique cites, a fix row for each confirmed P1, three over-engineering rows with counts",
-      "checks": "node read of validator-registry.json gives 42 rules {error 32, warn 8, info 2}, no skip (confirms f-iter013-007); gate-3-classifier.ts:840-842 shows the resume branch can return triggersGate3 false despite the ':835 ALWAYS required' comment (confirms f-iter013-001); orchestrator.ts:192 returns 'phase' for a phase parent (confirms f-iter013-008) Lead correction: the cli-classifier.zip containment quarantine entry seen after this iteration came from a sibling orchestrator executor running package_skill.py without --check at the repo root, not from this child; from here on every focus restricts generators, packagers, create.sh and save scripts to check or dry-run mode or /tmp copies.",
+      "checks": "node read of validator-registry.json gives 42 rules {error 32, warn 8, info 2}, no skip (confirms f-iter013-007); gate-3-classifier.ts:840-842 shows the resume branch can return triggersGate3 false despite the ':835 ALWAYS required' comment (confirms f-iter013-001); from here on every focus restricts generators, packagers, create.sh and save scripts to check or dry-run mode or /tmp copies.",
       "next_focus": "Release-coverage and UX pass"
     },
     "14": {

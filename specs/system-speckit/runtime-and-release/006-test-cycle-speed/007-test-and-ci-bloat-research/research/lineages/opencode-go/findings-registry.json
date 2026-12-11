@@ -597,111 +597,6 @@
       ]
     },
     {
-      "id": "finding-5-2-86-of-those-94-files-91-sit-under-a-scratch-directory-2-under-fixtures-and-4-und",
-      "text": "86 of those 94 files (91%) sit under a `scratch/` directory, 2 under `fixtures/`, and 4 under `z_archive/`. Only 4 tracked files are tests in a live packet location, and those 4 are measurement harnesses under `specs/system-speckit/memory-search-and-knowledge/`. [SOURCE: specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/007-guardrail-controls-and-activation/activation-matrix.test.mjs:1][SOURCE: specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/005-stress-test/003-fix-mcp-runtime-stress-findings/021-stress-test-enterprise-wiring-expansion/measurements/phase-h-stress.test.ts:1]",
-      "addedAtIteration": 5,
-      "sources": [
-        "`specs/system-speckit/runtime-and-release/006-test-cycle-speed/007-test-and-ci-bloat-research/spec.md:111`",
-        "`specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/14.pre.vitest.ts:1`",
-        "`specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/15.pre.vitest.ts:1`",
-        "`specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/007-guardrail-controls-and-activation/activation-matrix.test.mjs:1`",
-        "`specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/005-stress-test/003-fix-mcp-runtime-stress-findings/021-stress-test-enterprise-wiring-expansion/measurements/phase-h-stress.test.ts:1`",
-        "`.skilled/vitest.config.bin.ts:7`",
-        "`.skilled/skills/system-spec-kit/runtime/vitest.config.ts:18`",
-        "Measured: 94 tracked specs test-suffixed files / 53,629 lines; 86 under `scratch/`, 2 under `fixtures/`, 4 under `z_archive/`, 4 elsewhere; 9,869 files and 292 MB in the untracked orca context tree."
-      ]
-    },
-    {
-      "id": "finding-5-3-all-77-files-in-specs-cli-classifier-003-cli-jev-workflow-integration-are-scratc",
-      "text": "All 77 files in `specs/cli-classifier/003-cli-jev-workflow-integration` are scratch artifacts, not tests: they are numbered build logs such as `14.pre.vitest.ts` and `15.pre.vitest.ts` under `scratch/w3-build/logs/`. The census counted file suffixes, so a build log with a test-like name became a test. [SOURCE: specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/15.pre.vitest.ts:1]",
-      "addedAtIteration": 5,
-      "sources": [
-        "`specs/system-speckit/runtime-and-release/006-test-cycle-speed/007-test-and-ci-bloat-research/spec.md:111`",
-        "`specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/14.pre.vitest.ts:1`",
-        "`specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/15.pre.vitest.ts:1`",
-        "`specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/007-guardrail-controls-and-activation/activation-matrix.test.mjs:1`",
-        "`specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/005-stress-test/003-fix-mcp-runtime-stress-findings/021-stress-test-enterprise-wiring-expansion/measurements/phase-h-stress.test.ts:1`",
-        "`.skilled/vitest.config.bin.ts:7`",
-        "`.skilled/skills/system-spec-kit/runtime/vitest.config.ts:18`",
-        "Measured: 94 tracked specs test-suffixed files / 53,629 lines; 86 under `scratch/`, 2 under `fixtures/`, 4 under `z_archive/`, 4 elsewhere; 9,869 files and 292 MB in the untracked orca context tree."
-      ]
-    },
-    {
-      "id": "finding-5-5-because-nothing-runs-them-deleting-them-saves-no-run-time-the-correct-correction",
-      "text": "Because nothing runs them, deleting them saves no run time. The correct correction is to the census: `spec.md`'s \"about 110 under specs/\" should read 4 real test files, and the phase's test-surface total should drop by the 90 scratch and fixture entries. [SOURCE: specs/system-speckit/runtime-and-release/006-test-cycle-speed/007-test-and-ci-bloat-research/spec.md:111]",
-      "addedAtIteration": 5,
-      "sources": [
-        "`specs/system-speckit/runtime-and-release/006-test-cycle-speed/007-test-and-ci-bloat-research/spec.md:111`",
-        "`specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/14.pre.vitest.ts:1`",
-        "`specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/15.pre.vitest.ts:1`",
-        "`specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/007-guardrail-controls-and-activation/activation-matrix.test.mjs:1`",
-        "`specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/005-stress-test/003-fix-mcp-runtime-stress-findings/021-stress-test-enterprise-wiring-expansion/measurements/phase-h-stress.test.ts:1`",
-        "`.skilled/vitest.config.bin.ts:7`",
-        "`.skilled/skills/system-spec-kit/runtime/vitest.config.ts:18`",
-        "Measured: 94 tracked specs test-suffixed files / 53,629 lines; 86 under `scratch/`, 2 under `fixtures/`, 4 under `z_archive/`, 4 elsewhere; 9,869 files and 292 MB in the untracked orca context tree."
-      ]
-    },
-    {
-      "id": "finding-5-4-no-runner-collects-any-of-them-no-vitest-config-in-the-repository-roots-an-inclu",
-      "text": "No runner collects any of them: no `vitest.config.*` in the repository roots an include at `specs/`, and no workflow runs a `specs/` test path. They cost zero CI minutes and zero commit minutes. [SOURCE: .skilled/vitest.config.bin.ts:7][SOURCE: .skilled/skills/system-spec-kit/runtime/vitest.config.ts:18]",
-      "addedAtIteration": 5,
-      "sources": [
-        "`specs/system-speckit/runtime-and-release/006-test-cycle-speed/007-test-and-ci-bloat-research/spec.md:111`",
-        "`specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/14.pre.vitest.ts:1`",
-        "`specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/15.pre.vitest.ts:1`",
-        "`specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/007-guardrail-controls-and-activation/activation-matrix.test.mjs:1`",
-        "`specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/005-stress-test/003-fix-mcp-runtime-stress-findings/021-stress-test-enterprise-wiring-expansion/measurements/phase-h-stress.test.ts:1`",
-        "`.skilled/vitest.config.bin.ts:7`",
-        "`.skilled/skills/system-spec-kit/runtime/vitest.config.ts:18`",
-        "Measured: 94 tracked specs test-suffixed files / 53,629 lines; 86 under `scratch/`, 2 under `fixtures/`, 4 under `z_archive/`, 4 elsewhere; 9,869 files and 292 MB in the untracked orca context tree."
-      ]
-    },
-    {
-      "id": "finding-5-7-the-largest-untracked-context-tree-specs-cli-orca-002-consolidate-official-orca-",
-      "text": "The largest untracked context tree, `specs/cli-orca/002-consolidate-official-orca-skills/context/orca-main`, is 292 MB and holds 9,869 test files, none tracked by git. It costs disk and editor indexing, never CI time, so it belongs in a workspace-weight finding rather than a run-time one. [INFERENCE: based on `git ls-files` returning 0 paths for that directory and `du -sh` reporting 292M]",
-      "addedAtIteration": 5,
-      "sources": [
-        "`specs/system-speckit/runtime-and-release/006-test-cycle-speed/007-test-and-ci-bloat-research/spec.md:111`",
-        "`specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/14.pre.vitest.ts:1`",
-        "`specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/15.pre.vitest.ts:1`",
-        "`specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/007-guardrail-controls-and-activation/activation-matrix.test.mjs:1`",
-        "`specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/005-stress-test/003-fix-mcp-runtime-stress-findings/021-stress-test-enterprise-wiring-expansion/measurements/phase-h-stress.test.ts:1`",
-        "`.skilled/vitest.config.bin.ts:7`",
-        "`.skilled/skills/system-spec-kit/runtime/vitest.config.ts:18`",
-        "Measured: 94 tracked specs test-suffixed files / 53,629 lines; 86 under `scratch/`, 2 under `fixtures/`, 4 under `z_archive/`, 4 elsewhere; 9,869 files and 292 MB in the untracked orca context tree."
-      ]
-    },
-    {
-      "id": "finding-5-1-the-tracked-test-suffixed-surface-under-specs-is-94-files-and-53-629-lines-sourc",
-      "text": "The tracked test-suffixed surface under `specs/` is 94 files and 53,629 lines. [SOURCE: specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/14.pre.vitest.ts:1]",
-      "addedAtIteration": 5,
-      "sources": [
-        "`specs/system-speckit/runtime-and-release/006-test-cycle-speed/007-test-and-ci-bloat-research/spec.md:111`",
-        "`specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/14.pre.vitest.ts:1`",
-        "`specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/15.pre.vitest.ts:1`",
-        "`specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/007-guardrail-controls-and-activation/activation-matrix.test.mjs:1`",
-        "`specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/005-stress-test/003-fix-mcp-runtime-stress-findings/021-stress-test-enterprise-wiring-expansion/measurements/phase-h-stress.test.ts:1`",
-        "`.skilled/vitest.config.bin.ts:7`",
-        "`.skilled/skills/system-spec-kit/runtime/vitest.config.ts:18`",
-        "Measured: 94 tracked specs test-suffixed files / 53,629 lines; 86 under `scratch/`, 2 under `fixtures/`, 4 under `z_archive/`, 4 elsewhere; 9,869 files and 292 MB in the untracked orca context tree."
-      ]
-    },
-    {
-      "id": "finding-5-6-there-is-a-latent-collection-hazard-in-the-naming-the-repository-s-own-configs-c",
-      "text": "There is a latent collection hazard in the naming: the repository's own configs collect `{vitest,test}.ts`, so a future config rooted at the repository root with a `**/*.vitest.ts` include would collect 86 numbered log files as tests and fail. The hazard is latent, not live. [INFERENCE: based on the include globs in the two runtime configs and the `.pre.vitest.ts` filenames in finding 3]",
-      "addedAtIteration": 5,
-      "sources": [
-        "`specs/system-speckit/runtime-and-release/006-test-cycle-speed/007-test-and-ci-bloat-research/spec.md:111`",
-        "`specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/14.pre.vitest.ts:1`",
-        "`specs/cli-classifier/003-cli-jev-workflow-integration/002-advisor-jev-tiebreak-arm/scratch/w3-build/logs/15.pre.vitest.ts:1`",
-        "`specs/hooks-plugins-extensions/directive-lifecycle/001-injection-bloat-reduction/007-guardrail-controls-and-activation/activation-matrix.test.mjs:1`",
-        "`specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/005-stress-test/003-fix-mcp-runtime-stress-findings/021-stress-test-enterprise-wiring-expansion/measurements/phase-h-stress.test.ts:1`",
-        "`.skilled/vitest.config.bin.ts:7`",
-        "`.skilled/skills/system-spec-kit/runtime/vitest.config.ts:18`",
-        "Measured: 94 tracked specs test-suffixed files / 53,629 lines; 86 under `scratch/`, 2 under `fixtures/`, 4 under `z_archive/`, 4 elsewhere; 9,869 files and 292 MB in the untracked orca context tree."
-      ]
-    },
-    {
       "id": "finding-6-7-helper-sprawl-is-confined-to-two-small-files-the-deep-loop-runtime-carries-its-o",
       "text": "Helper sprawl is confined to two small files: the deep-loop runtime carries its own 71-line hermetic path helper while the advisor loads the spec-kit setup, so there is no duplicated helper layer to delete. The \"shared helper layer is overengineered\" hypothesis is rejected on measurement. [SOURCE: .skilled/skills/system-deep-loop/runtime/vitest.config.ts:27][SOURCE: .skilled/skills/system-deep-loop/runtime/tests/_support/hermetic-opencode-path.ts:1]",
       "addedAtIteration": 6,
@@ -1339,12 +1234,6 @@
       "id": "ruled-out-ed2e52f3e8dd",
       "text": "Recommending that these files be wired into CI so they \"earn their keep\": that would add run time to a packet whose purpose is to remove it.",
       "contentHash": "ed2e52f3e8dd",
-      "addedAtIteration": 5
-    },
-    {
-      "id": "ruled-out-c170b3d3fb80",
-      "text": "Searching for a hidden runner by packet name (`cli-jev-workflow-integration`) found only benchmark scripts and fixture indices that reference packet paths as data, never a test command.",
-      "contentHash": "c170b3d3fb80",
       "addedAtIteration": 5
     },
     {

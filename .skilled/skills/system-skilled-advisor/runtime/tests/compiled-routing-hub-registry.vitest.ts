@@ -55,7 +55,7 @@ describe('advisor compiled-routing hub sets come from the registry', () => {
     };
     expect([...flag.COMPILED_ROUTING_HUBS]).toEqual(registry.hubs.map((h) => h.id));
     expect([...flag.DEFAULT_ON_HUBS]).toEqual(registry.hubs.filter((h) => h.defaultOn).map((h) => h.id));
-    expect(flag.COMPILED_ROUTING_HUBS.size).toBe(9);
+    expect(flag.COMPILED_ROUTING_HUBS.size).toBe(8);
   });
 
   it('a registry found by walking up yields its eligible and default-on sets', () => {
@@ -71,7 +71,7 @@ describe('advisor compiled-routing hub sets come from the registry', () => {
     const sets = flag.compiledRoutingHubSetsFrom(repoWithRegistry(`${JSON.stringify(live, null, 2)}\n`));
     expect(sets.eligible.has('sk-git')).toBe(true);
     expect(sets.defaultOn.has('sk-git')).toBe(true);
-    expect(sets.eligible.size).toBe(10);
+    expect(sets.eligible.size).toBe(9);
   });
 
   it('fails closed to empty sets when no registry is found', () => {

@@ -16,7 +16,6 @@ for r in roots:
     out = subprocess.run(['git', 'ls-files', '--', f'{r}/*.md', f'{r}/**/*.md'], cwd=ROOT, capture_output=True, text=True).stdout.split()
     files += [f for f in out if not any(s in '/' + f for s in SKIP) and '/node_modules/' not in f and os.path.isfile(os.path.join(ROOT, f)) and not os.path.islink(os.path.join(ROOT, f))]
 files = sorted(set(files))
-env = dict(os.environ, JEV_FEATURES='0')
 def run(f):
     p = subprocess.run([sys.executable, '-B', VALIDATOR, f, '--json'], cwd=ROOT, capture_output=True, text=True, env=env)
     try:

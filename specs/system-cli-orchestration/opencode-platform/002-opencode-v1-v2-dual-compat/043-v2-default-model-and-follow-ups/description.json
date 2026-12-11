@@ -1,0 +1,28 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/043-v2-default-model-and-follow-ups",
+  "description": "cli-opencode names `opencode-go/deepseek-v4.1-flash` as its default on both versions, but OpenCode 2 on this machine lists no `opencode-go` provider,",
+  "keywords": [
+    "cli-opencode",
+    "names",
+    "opencode-go",
+    "deepseek-v4",
+    "1-flash",
+    "default",
+    "versions",
+    "opencode",
+    "machine",
+    "lists",
+    "provider"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.583Z",
+  "specId": "043",
+  "folderSlug": "v2-default-model-and-follow-ups",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

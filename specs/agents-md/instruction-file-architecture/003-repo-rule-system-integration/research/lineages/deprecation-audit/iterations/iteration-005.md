@@ -77,5 +77,5 @@
 - **No shell in this session**: every "fails/exits" statement is code-path or load-path analysis, not an observed run — loop-host fallback (P1-1), gate behaviors, and the vitest suites were traced, not executed.
 - **Git history is unreadable**: I cannot date or attribute the deletion of the mcp-tooling run folder (P0-1). The only git evidence available is the `git ls-files` transcript embedded in the F5 worker log; whether the seven files were deleted in a committed change, which commit, and by which packet/lineage remains unverified.
 - **Byte-level generated-pair equivalence** (e.g., regenerating `sk-doc/leaf-manifest.json` via `buildManifestBytes`) needs node execution; content-level consistency was checked instead.
-- **The 300-match `Lane C` sweep truncated inside preserved `cli-external-orchestration` report fixtures** — live-file coverage of that spelling is complete for the directories I enumerated, but the tail of that sweep was report-corpus noise I did not exhaust.
+- **The 300-match `Lane C` sweep truncated inside preserved `system-cli-orchestration` report fixtures** — live-file coverage of that spelling is complete for the directories I enumerated, but the tail of that sweep was report-corpus noise I did not exhaust.
 - **Gitignored trees** (`node_modules/`, caches) remain outside the search tools' reach.

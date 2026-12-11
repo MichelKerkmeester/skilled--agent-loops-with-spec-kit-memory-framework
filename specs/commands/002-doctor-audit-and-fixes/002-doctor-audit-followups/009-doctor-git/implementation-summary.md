@@ -126,8 +126,7 @@ The operator chose the shape before work began: one `/doctor:git` command with `
 
 1. **The installed hooks on this machine link to the primary checkout.** Saved settings take effect there only after this branch is merged and that checkout is updated. `install-git-hooks.sh --status` shows each hook as shadowed until then.
 2. **The workflows themselves have no automated run.** Their scripts are fully tested, and the route validator checks that each workflow invokes every script its route names. The interactive flow, approvals and prose follow-up have not been exercised end to end.
-3. **The Hermes skill copy of `cli-jev` still drifts.** `sync-skills-hermes.cjs --check` reports it. The drift predates this phase and touches no file it changed.
-4. **sk-git's own docs do not mention `/doctor:git`.** They describe `.sk-git/` and `skgit.contractDir`, but the operator chose to leave sk-git untouched, so no pointer was added.
+3. **sk-git's own docs do not mention `/doctor:git`.** They describe `.sk-git/` and `skgit.contractDir`, but the operator chose to leave sk-git untouched, so no pointer was added.
 <!-- /ANCHOR:limitations -->
 
 ---

@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/009-sk-code-opencode-alignment",
+  "spec_folder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/009-sk-code-opencode-alignment",
+  "parent_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "sk code opencode alignment",
+      "phase 9 sk code opencode alignment",
+      "sk code opencode alignment plan",
+      "sk code opencode alignment tasks",
+      "sk code opencode alignment acceptance criteria",
+      "sk code opencode alignment goal",
+      "sk code opencode alignment implementation summary"
+    ],
+    "key_topics": [
+      "code",
+      "opencode",
+      "alignment",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "implementation",
+      "summary",
+      "phases"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".opencode/plugins/cli-dispatch-audit.js",
+      ".opencode/plugins/tests/source-root-consumers.test.cjs",
+      ".opencode/plugins/system-dist-freshness-guard.js",
+      ".skilled/commands/doctor/scripts/opencode-version-battery.cjs",
+      ".skilled/skills/system-deep-loop/runtime/scripts/render-command-contract.cjs",
+      ".skilled/skills/system-deep-loop/runtime/lib/legacy-projections/legacy-projection-manifest.ts",
+      "specs/system-deep-loop/loop-architecture/001-deep-loop-innovation/001-research-inputs-and-architecture/003-baseline-taxonomy-and-state-census/state-backend-census.json",
+      "scratch/gates/hygiene-after.txt",
+      "scratch/gates/hostile-env.txt",
+      "scratch/gates/battery-both.json",
+      "scratch/probes/v2-vision-live.txt",
+      "scratch/gates/render-manifest-live.txt",
+      "scratch/review-fix-verify-luna.txt",
+      ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-dispatch-audit.js",
+        "kind": "code",
+        "path": ".opencode/plugins/cli-dispatch-audit.js",
+        "source": "derived"
+      },
+      {
+        "name": "source-root-consumers.test.cjs",
+        "kind": "file",
+        "path": ".opencode/plugins/tests/source-root-consumers.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "system-dist-freshness-guard.js",
+        "kind": "code",
+        "path": ".opencode/plugins/system-dist-freshness-guard.js",
+        "source": "derived"
+      },
+      {
+        "name": "opencode-version-battery.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/opencode-version-battery.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "render-command-contract.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/render-command-contract.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "legacy-projection-manifest.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-deep-loop/runtime/lib/legacy-projections/legacy-projection-manifest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "state-backend-census.json",
+        "kind": "config",
+        "path": "specs/system-deep-loop/loop-architecture/001-deep-loop-innovation/001-research-inputs-and-architecture/003-baseline-taxonomy-and-state-census/state-backend-census.json",
+        "source": "derived"
+      },
+      {
+        "name": "hygiene-after.txt",
+        "kind": "file",
+        "path": "scratch/gates/hygiene-after.txt",
+        "source": "derived"
+      },
+      {
+        "name": "hostile-env.txt",
+        "kind": "file",
+        "path": "scratch/gates/hostile-env.txt",
+        "source": "derived"
+      },
+      {
+        "name": "battery-both.json",
+        "kind": "config",
+        "path": "scratch/gates/battery-both.json",
+        "source": "derived"
+      },
+      {
+        "name": "v2-vision-live.txt",
+        "kind": "file",
+        "path": "scratch/probes/v2-vision-live.txt",
+        "source": "derived"
+      },
+      {
+        "name": "render-manifest-live.txt",
+        "kind": "file",
+        "path": "scratch/gates/render-manifest-live.txt",
+        "source": "derived"
+      },
+      {
+        "name": "review-fix-verify-luna.txt",
+        "kind": "file",
+        "path": "scratch/review-fix-verify-luna.txt",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-run.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Phases 002 to 008 add and change plugin, guard, runtime and install code for two OpenCode versions",
+    "created_at": "2026-10-18T12:45:08Z",
+    "last_save_at": "2026-12-11T15:09:04.759Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:fba42af4f8133ef95a738409eaea4c0f1227278a27caff327a210faa7841d4b0",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "e78bbe715bee54908a185b6e8abc202eb1f0d0b16ab4e504397e744927e9d5e6",
+      "plan.md": "fe2c6e4936922ad5e095e1cc12500ea22e5d34bc46f9058d39a5295dfc82339e",
+      "tasks.md": "f059c0157363e8c462d68053aef650c7083dc628ef03f6fd608e2dcc64ab3e95",
+      "implementation-summary.md": "c634439ad5738374fa48d4a281ec2c509ad18fbd77676ab5ee14036576517a6c"
+    },
+    "last_active_at": null
+  }
+}

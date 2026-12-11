@@ -54,7 +54,7 @@ _memory:
 
 Update tasks — dispatched in waves of >=5 (fresh LUNA MAX per file):
 
-- [x] T003 [P] LUNA MAX update `cli-external-orchestration` SKILL.md to parent canon (`.opencode/skills/cli-external-orchestration/SKILL.md`) [EVIDENCE: already conformant at baseline; no edit]
+- [x] T003 [P] LUNA MAX update `system-cli-orchestration` SKILL.md to parent canon (`.opencode/skills/system-cli-orchestration/SKILL.md`) [EVIDENCE: already conformant at baseline; no edit]
 - [x] T004 [P] LUNA MAX update `mcp-tooling` SKILL.md to parent canon (`.opencode/skills/mcp-tooling/SKILL.md`) [EVIDENCE: already conformant at baseline; no edit]
 - [x] T005 [P] LUNA MAX update `sk-code` SKILL.md to parent canon (`.opencode/skills/sk-code/SKILL.md`) [EVIDENCE: already conformant at baseline; no edit]
 - [x] T006 [P] LUNA MAX update `sk-design` SKILL.md to parent canon (`.opencode/skills/sk-design/SKILL.md`) [EVIDENCE: already conformant at baseline; no edit]
@@ -70,7 +70,7 @@ Update tasks — dispatched in waves of >=5 (fresh LUNA MAX per file):
 
 Verify + gate tasks — a fresh Sonnet-5 xhigh agent per file, then the validator:
 
-- [x] T010 [P] fresh Sonnet-5 xhigh verify `cli-external-orchestration` + validator gate (`.opencode/skills/cli-external-orchestration/`) [EVIDENCE: already conformant at baseline; no edit]
+- [x] T010 [P] fresh Sonnet-5 xhigh verify `system-cli-orchestration` + validator gate (`.opencode/skills/system-cli-orchestration/`) [EVIDENCE: already conformant at baseline; no edit]
 - [x] T011 [P] fresh Sonnet-5 xhigh verify `mcp-tooling` + validator gate (`.opencode/skills/mcp-tooling/`) [EVIDENCE: already conformant at baseline; no edit]
 - [x] T012 [P] fresh Sonnet-5 xhigh verify `sk-code` + validator gate (`.opencode/skills/sk-code/`) [EVIDENCE: already conformant at baseline; no edit]
 - [x] T013 [P] fresh Sonnet-5 xhigh verify `sk-design` + validator gate (`.opencode/skills/sk-design/`) [EVIDENCE: already conformant at baseline; no edit]

@@ -320,8 +320,8 @@ operator approved.
   unchanged.
 - **Correction, parent spec.** `../spec.md`'s Files to Change row for phase 004 says each private skill
   carries "its own frontmatter, `graph-metadata.json` and `description.json`". That is wrong on the
-  third item: the seven `description.json` files in the fleet belong to hubs and parents
-  (`cli-classifier`, `cli-external-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`,
+  third item: the six `description.json` files in the fleet belong to hubs and parents
+  (`system-cli-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`,
   `system-deep-loop`), no leaf skill carries one, and no consumer reads a leaf one. This phase writes
   none. The parent is outside this phase's write scope, so the correction is recorded here and ADR-006
   carries the decision.

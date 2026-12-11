@@ -94,11 +94,11 @@
     "standard": "sk-doc/sk-create-skill",
     "severity": "P2",
     "fix_class": "literal",
-    "file": ".skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/guards-and-hooks.md",
+    "file": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/guards-and-hooks.md",
     "line": "61",
     "issue": "The harness reference presents the model-facing tool list as complete: `bash`, `write`, `edit` and `subagent`. The phase 2 control run in this change called a `read` tool, recorded as the one `tool_call` in `scratch/dsh-control-events.jsonl`. The phase 2 implementation summary calls this a documentation defect and hands it to a harness owner, but no lane reported it and the change files no follow-up packet for it. A reader takes the list as exhaustive, which is how the predecessor packet concluded the harness had no read tool without a run. Add `read` to the list, or reword the sentence so the four names are examples rather than the full set.",
     "evidence": {
-      "cmd": "rg -n 'Harness tool names are lowercase' .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/guards-and-hooks.md && rg -n -o '\"tool\":\"read\"' specs/agents/007-agent-alignment-follow-ups/002-deepseek-harness-persona-probe/scratch/dsh-control-events.jsonl",
+      "cmd": "rg -n 'Harness tool names are lowercase' .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/guards-and-hooks.md && rg -n -o '\"tool\":\"read\"' specs/agents/007-agent-alignment-follow-ups/002-deepseek-harness-persona-probe/scratch/dsh-control-events.jsonl",
       "exit": 0,
       "out": "61:Harness tool names are lowercase (`bash`, `write`, `edit`, `subagent`), so a matcher written for capitalized tool names selects nothing.\n5:\"tool\":\"read\""
     },

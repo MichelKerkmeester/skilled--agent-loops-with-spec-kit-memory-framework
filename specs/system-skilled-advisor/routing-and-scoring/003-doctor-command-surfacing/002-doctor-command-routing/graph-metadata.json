@@ -213,7 +213,7 @@
     ],
     "causal_summary": "The skill advisor has no path to the `/doctor:` commands",
     "created_at": "2026-10-15T15:39:09Z",
-    "last_save_at": "2026-11-29T20:03:33.869Z",
+    "last_save_at": "2026-12-11T15:09:18.563Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -223,12 +223,12 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:cd706a378900868a11042ffa4761f9bc0643e0a8e237075e013be1e159d1f368",
+    "source_fingerprint": "sha256:0b10314a2a5cd7f5653131020acaec5c7d6313463862e77b0cd0c675dd75c54f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2f998c902f11790bd9c237567b48ecbb77a78801e74d2dacb93b250bac83f3b1",
-      "plan.md": "ff8c40927c60b0dceff388de42023d27fede14b0909b695c04858bd674a0ad53",
-      "tasks.md": "da4776e2f5d7b727e2ee02132e96c60ca79bf157a1507fbc1cd1782e8e565d1c",
+      "spec.md": "530b73d887324b385c53372345aa8b007c6c30ad790904d55d79c797b52ad628",
+      "plan.md": "faa8222072a3ce2a442f147fb2b49379ddae7b7522ab43000dad4fe980582709",
+      "tasks.md": "92986bfe26fcca5cc76ba0cfe822706cac17c688de68b7d894cb872cffdeebaf",
       "implementation-summary.md": "560515134d30edea32a4cb48e140633e7a753eda785fef425d439d2232173af4"
     },
     "last_active_at": null

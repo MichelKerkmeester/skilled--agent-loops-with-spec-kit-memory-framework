@@ -38,7 +38,7 @@ trigger_phrases: []
 | `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/iteration-findings.cjs` | Read | OK | One-shape parser and left-margin rule |
 | `.skilled/bin/tests/compiled-route-{admission,manifest,front-door,surface-hint}.test.cjs` | Read; admission run | OK | The three red-suite mechanisms; hint test surface |
 | `.skilled/bin/compiled-route{,-guard,-sync,-admission,-manifest}.cjs` | Read | OK | Front-door flags, guard message, 7-entry HUBS, admission loader |
-| `.skilled/bin/lib/compiled-routing/**` (fixtures, harnesses, engine) | Read; evaluation re-run in memory | OK | jev case defer; route-gold case counts; applySurfaceHint |
+| `.skilled/bin/lib/compiled-routing/**` (fixtures, harnesses, engine) | Read | OK | route-gold case counts; applySurfaceHint |
 | `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-recommend.ts` | Read | OK | Unpassed `--surface-hint` at the spawn |
 | `.skilled/skills/sk-code/manual-testing-playbook/skill-advisor-integration/advisor-probe-battery.md` | Read | OK | Pass rule; triage naming the path-owner pull |
 | `.skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts` | Read; refusal observed live | OK | Ambiguous-branch message gap |
@@ -52,7 +52,6 @@ trigger_phrases: []
 |---|---|
 | `node .skilled/bin/.../append-mode-event.cjs --mode research ...` (11 calls) | Every iteration and init recorded; `deep-research-state.jsonl` refreshed from the ledger |
 | `node --test .skilled/bin/tests/compiled-route-admission.test.cjs` | `tests 29`, `pass 28`, `fail 1` (`actual: 86, expected: 80`) |
-| In-memory `compileRegistry` + `evaluateRoute` on the cli-external fixture | `jev-transport-single` -> action defer, expected route |
 | `python3 hvr_scan.py .skilled/skills/sk-code/SKILL.md` | `x27` semicolons, `x9` em dashes, `hard blockers: 36` |
 | Admission gold-corpus count per hub via its own loader | 86 total across `DEFAULT_ON_HUBS` |
 | Case counts: archived `route-gold.typed.json` vs live fixture | 9 vs 18 |

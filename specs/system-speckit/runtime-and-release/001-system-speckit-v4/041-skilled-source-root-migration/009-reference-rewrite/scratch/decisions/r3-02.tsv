@@ -4,12 +4,12 @@
 .skilled/scripts/run-node-tests.mjs	114	114	561115f34352804e	rewrite	install instruction names the tree; npm install runs in .skilled
 .skilled/scripts/run-node-tests.mjs	140	107	f52a36975c0f22ef	rewrite	quoted segment builds the vitest cwd path; tree is .skilled
 .skilled/scripts/run-node-tests.mjs	141	33	13a22028d184ca12	rewrite	quoted segment builds the vitest cwd; the tree is .skilled
-.skilled/skills/cli-external-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json	3	28	cb24492f546aa0a8	rewrite	description names the authored tree, which is now .skilled
-.skilled/skills/cli-external-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json	3	73	cb24492f546aa0a8	rewrite	authored writes land inside the tree; real directory is .skilled
-.skilled/skills/cli-external-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json	76	22	5c6718491d78b489	rewrite	write target glob scopes the authored tree; now .skilled/**
-.skilled/skills/cli-external-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json	80	63	cfe94e414f1a0fac	rewrite	rationale names authored writes across the tree, now .skilled
-.skilled/skills/cli-external-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json	83	22	5c6718491d78b489	rewrite	edit target glob scopes the authored tree; now .skilled/**
-.skilled/skills/cli-external-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json	87	62	f4ec467afa8457e5	rewrite	rationale names authored edits across the tree, now .skilled
+.skilled/skills/system-cli-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json	3	28	cb24492f546aa0a8	rewrite	description names the authored tree, which is now .skilled
+.skilled/skills/system-cli-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json	3	73	cb24492f546aa0a8	rewrite	authored writes land inside the tree; real directory is .skilled
+.skilled/skills/system-cli-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json	76	22	5c6718491d78b489	rewrite	write target glob scopes the authored tree; now .skilled/**
+.skilled/skills/system-cli-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json	80	63	cfe94e414f1a0fac	rewrite	rationale names authored writes across the tree, now .skilled
+.skilled/skills/system-cli-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json	83	22	5c6718491d78b489	rewrite	edit target glob scopes the authored tree; now .skilled/**
+.skilled/skills/system-cli-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json	87	62	f4ec467afa8457e5	rewrite	rationale names authored edits across the tree, now .skilled
 .skilled/skills/sk-code/mode-registry.json	50	85	740d95dcbbc299d6	rewrite	untracked review cache is an output directory inside the tree
 .skilled/skills/sk-code/sk-code-mobile-cli/scripts/run-source-gates.sh	26	42	4ae93f062e4ec422	keep	compat-link: the app repo's own .opencode symlink; consumer project
 .skilled/skills/sk-code/sk-code-obsidian/scripts/run-source-gates.sh	27	36	371a6e48aee43367	keep	compat-link: consumer plugin repo reaches this SKILL.md through .opencode

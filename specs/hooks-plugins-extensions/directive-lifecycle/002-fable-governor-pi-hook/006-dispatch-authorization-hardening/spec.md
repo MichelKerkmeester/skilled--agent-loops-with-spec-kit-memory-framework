@@ -235,7 +235,7 @@ command -v pi && pi --offline --approve -p "list available tools; do not modify 
 ## RELATED DOCUMENTS
 
 - Parent packet: [../spec.md](../spec.md)
-- Pi skill prohibition: `.opencode/skills/cli-external-orchestration/cli-pi/SKILL.md`
+- Pi skill prohibition: `.opencode/skills/system-cli-orchestration/cli-pi/SKILL.md`
 - Shared matcher: `.opencode/hooks/dispatch/lib/dispatch-audit.mjs`
 - Pi adapter: `.opencode/hooks/dispatch/pi/dispatch-preflight-lint.ts`
 - Validation and evidence phase: [../007-dispatch-validation-evidence/spec.md](../007-dispatch-validation-evidence/spec.md)

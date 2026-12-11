@@ -68,7 +68,7 @@ Sonnet-5 xhigh** agent independently verifies it before the validator gate runs.
 
 **In scope:** the 7 files below, plus each file's own resource-doc frontmatter where the validator requires it.
 
-| `.opencode/skills/cli-external-orchestration/SKILL.md` | Modify | Conform to parent canon |
+| `.opencode/skills/system-cli-orchestration/SKILL.md` | Modify | Conform to parent canon |
 | `.opencode/skills/mcp-tooling/SKILL.md` | Modify | Conform to parent canon |
 | `.opencode/skills/sk-code/SKILL.md` | Modify | Conform to parent canon |
 | `.opencode/skills/sk-design/SKILL.md` | Modify | Conform to parent canon |
@@ -97,7 +97,7 @@ Each file must satisfy (per the target):
 
 | ID | Requirement | Priority |
 |----|-------------|----------|
-| REQ-001 | `.opencode/skills/cli-external-orchestration/SKILL.md` conforms to parent canon and passes its validator | P0 |
+| REQ-001 | `.opencode/skills/system-cli-orchestration/SKILL.md` conforms to parent canon and passes its validator | P0 |
 | REQ-002 | `.opencode/skills/mcp-tooling/SKILL.md` conforms to parent canon and passes its validator | P0 |
 | REQ-003 | `.opencode/skills/sk-code/SKILL.md` conforms to parent canon and passes its validator | P0 |
 | REQ-004 | `.opencode/skills/sk-design/SKILL.md` conforms to parent canon and passes its validator | P0 |

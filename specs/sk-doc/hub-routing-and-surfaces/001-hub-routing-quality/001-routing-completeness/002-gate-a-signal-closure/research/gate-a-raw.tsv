@@ -298,121 +298,121 @@ magicpath ai	mcp-tooling	NO_RECOMMENDATION
 magicpath component	mcp-tooling	RESOLVED	mcp-tooling	0.82	0.29549	mcp-magicpath
 magicpath canvas	mcp-tooling	NO_RECOMMENDATION				
 magicpath design system	mcp-tooling	WRONG_HUB	sk-design-md-generator	0.8556	0.624284	
-opencode cli	cli-external-orchestration	WRONG_HUB	cli-opencode	0.95	0.850652	
-opencode run	cli-external-orchestration	WRONG_HUB	cli-opencode	0.95	0.732528	
-delegate to opencode	cli-external-orchestration	WRONG_HUB	cli-opencode	0.95	0.788743	
-parallel detached session	cli-external-orchestration	WRONG_HUB	cli-opencode	0.95	0.798864	
-spec kit runtime	cli-external-orchestration	RESOLVED	cli-external-orchestration	0.95	0.837388	cli-opencode
-claude code	cli-external-orchestration	WRONG_HUB	cli-claude-code	0.95	0.701631	
-claude cli	cli-external-orchestration	WRONG_HUB	cli-claude-code	0.95	0.708749	
-delegate to claude	cli-external-orchestration	WRONG_HUB	cli-claude-code	0.95	0.703938	
-codex cli	cli-external-orchestration	WRONG_HUB	cli-codex	0.95	0.705228	
-codex exec	cli-external-orchestration	WRONG_HUB	cli-codex	0.95	0.696431	
-delegate to codex	cli-external-orchestration	WRONG_HUB	cli-codex	0.95	0.703938	
-openai cli second opinion	cli-external-orchestration	WRONG_HUB	cli-codex	0.95	0.789764	
-cli-codex	cli-external-orchestration	WRONG_HUB	cli-codex	0.95	0.705228	
-cursor cli	cli-external-orchestration	WRONG_HUB	cli-cursor	0.95	0.696431	
-cursor agent	cli-external-orchestration	WRONG_HUB	cli-cursor	0.95	0.603098	
-delegate to cursor	cli-external-orchestration	WRONG_HUB	cli-cursor	0.95	0.703938	
-composer	cli-external-orchestration	RESOLVED	cli-external-orchestration	0.8442	0.603098	cli-cursor
-cli-cursor	cli-external-orchestration	WRONG_HUB	cli-cursor	0.95	0.696431	
-devin cli	cli-external-orchestration	WRONG_HUB	cli-devin	0.95	0.696431	
-delegate to devin	cli-external-orchestration	WRONG_HUB	cli-devin	0.95	0.703938	
-cognition cli second opinion	cli-external-orchestration	WRONG_HUB	cli-devin	0.95	0.789764	
-devin handoff	cli-external-orchestration	WRONG_HUB	cli-devin	0.95	0.638491	
-cli-devin	cli-external-orchestration	WRONG_HUB	cli-devin	0.95	0.696431	
-pi cli	cli-external-orchestration	WRONG_HUB	cli-pi	0.95	0.603097	
-pi agent	cli-external-orchestration	WRONG_HUB	cli-pi	0.95	0.509764	
-delegate to pi	cli-external-orchestration	WRONG_HUB	cli-pi	0.95	0.59714	
-pi.dev cli	cli-external-orchestration	WRONG_HUB	cli-pi	0.95	0.708564	
-pi coding agent	cli-external-orchestration	WRONG_HUB	cli-pi	0.95	0.589633	
-cli-pi	cli-external-orchestration	WRONG_HUB	cli-pi	0.95	0.603097	
-cli-external-orchestration	cli-external-orchestration	DEFERRED	cli-external-orchestration	0.95	0.801897	
-cli dispatch	cli-external-orchestration	DEFERRED	cli-external-orchestration	0.82	0.285227	
-cross-ai delegation	cli-external-orchestration	DEFERRED	cli-external-orchestration	0.8762	0.662714	
-executor delegation	cli-external-orchestration	DEFERRED	cli-external-orchestration	0.8672	0.646031	
-opencode cli orchestration	cli-external-orchestration	WRONG_HUB	cli-opencode	0.95	0.850649	
-full plugin runtime dispatch	cli-external-orchestration	NO_RECOMMENDATION				
-in-opencode parallel session	cli-external-orchestration	WRONG_HUB	sk-code	0.9189	0.742091	
-cross-ai handback opencode	cli-external-orchestration	WRONG_HUB	sk-code	0.95	0.840286	
-ablation suite opencode	cli-external-orchestration	WRONG_HUB	sk-code	0.9088	0.723304	
-worker farm opencode	cli-external-orchestration	WRONG_HUB	sk-code	0.9414	0.783962	
-cli-opencode	cli-external-orchestration	WRONG_HUB	cli-opencode	0.95	0.848465	
-cli opencode	cli-external-orchestration	WRONG_HUB	cli-opencode	0.95	0.848465	
-minimax	cli-external-orchestration	NO_RECOMMENDATION				
-minimax-coding-plan	cli-external-orchestration	NO_RECOMMENDATION				
-minimax token plan	cli-external-orchestration	NO_RECOMMENDATION				
-minimax-m3	cli-external-orchestration	NO_RECOMMENDATION				
-minimax-coding-plan/MiniMax-M3	cli-external-orchestration	NO_RECOMMENDATION				
-minimax m3	cli-external-orchestration	NO_RECOMMENDATION				
-MiniMax-M3	cli-external-orchestration	NO_RECOMMENDATION				
-minimax dispatch	cli-external-orchestration	NO_RECOMMENDATION				
-tidd-ec framework	cli-external-orchestration	WRONG_HUB	sk-prompt	0.8951	0.69786	
-xiaomi	cli-external-orchestration	NO_RECOMMENDATION				
-xiaomi token plan	cli-external-orchestration	NO_RECOMMENDATION				
-xiaomi-token-plan-ams	cli-external-orchestration	NO_RECOMMENDATION				
-xiaomi-api	cli-external-orchestration	NO_RECOMMENDATION				
-xiaomi api	cli-external-orchestration	NO_RECOMMENDATION				
-xiaomi direct	cli-external-orchestration	NO_RECOMMENDATION				
-xiaomi/mimo-v2.5-pro	cli-external-orchestration	NO_RECOMMENDATION				
-mimo	cli-external-orchestration	NO_RECOMMENDATION				
-mimo-v2.5-pro	cli-external-orchestration	NO_RECOMMENDATION				
-mimo pro	cli-external-orchestration	NO_RECOMMENDATION				
-xiaomi-token-plan-ams/mimo-v2.5-pro	cli-external-orchestration	NO_RECOMMENDATION				
-deepseek-v4-pro	cli-external-orchestration	NO_RECOMMENDATION				
-deepseek-v4	cli-external-orchestration	NO_RECOMMENDATION				
-deepseek dispatch	cli-external-orchestration	NO_RECOMMENDATION				
-kimi-k2.7-code	cli-external-orchestration	WRONG_HUB	sk-code	0.82	0.488087	
-kimi-k2.7	cli-external-orchestration	NO_RECOMMENDATION				
-kimi k2.7 code	cli-external-orchestration	WRONG_HUB	sk-code	0.82	0.488087	
-kimi-for-coding	cli-external-orchestration	NO_RECOMMENDATION				
-kimi for coding	cli-external-orchestration	NO_RECOMMENDATION				
-kimi-for-coding/k2p7	cli-external-orchestration	NO_RECOMMENDATION				
-kimi-k2.6	cli-external-orchestration	NO_RECOMMENDATION				
-kimi	cli-external-orchestration	NO_RECOMMENDATION				
-kimi dispatch	cli-external-orchestration	NO_RECOMMENDATION				
-qwen3.6	cli-external-orchestration	NO_RECOMMENDATION				
-qwen	cli-external-orchestration	NO_RECOMMENDATION				
-qwen dispatch	cli-external-orchestration	NO_RECOMMENDATION				
-glm-5.2	cli-external-orchestration	NO_RECOMMENDATION				
-glm	cli-external-orchestration	NO_RECOMMENDATION				
-glm dispatch	cli-external-orchestration	NO_RECOMMENDATION				
-zai-coding-plan	cli-external-orchestration	NO_RECOMMENDATION				
-z.ai coding plan	cli-external-orchestration	NO_RECOMMENDATION				
-glm coding plan	cli-external-orchestration	NO_RECOMMENDATION				
-zai-coding-plan/glm-5.2	cli-external-orchestration	NO_RECOMMENDATION				
-claude code cli orchestration	cli-external-orchestration	WRONG_HUB	cli-claude-code	0.95	0.821633	
-delegate to claude code	cli-external-orchestration	WRONG_HUB	cli-claude-code	0.95	0.810011	
-anthropic cli second opinion	cli-external-orchestration	WRONG_HUB	cli-claude-code	0.95	0.299764	
-structured claude code output	cli-external-orchestration	WRONG_HUB	cli-claude-code	0.95	0.673229	
-cli-claude-code	cli-external-orchestration	WRONG_HUB	cli-claude-code	0.95	0.816164	
-cli claude code	cli-external-orchestration	WRONG_HUB	cli-claude-code	0.95	0.816164	
-claude-code	cli-external-orchestration	NO_RECOMMENDATION				
-claude-cli	cli-external-orchestration	DEFERRED	cli-external-orchestration	0.8739	0.658348	
-anthropic	cli-external-orchestration	NO_RECOMMENDATION				
-cli codex	cli-external-orchestration	WRONG_HUB	cli-codex	0.95	0.705227	
-codex cli orchestration	cli-external-orchestration	WRONG_HUB	cli-codex	0.95	0.808342	
-openai coding agent	cli-external-orchestration	RESOLVED	cli-external-orchestration	0.82	0.27643	cli-codex
-codex web search	cli-external-orchestration	RESOLVED	cli-external-orchestration	0.82	0.33663	cli-codex
-codex diff review	cli-external-orchestration	WRONG_HUB	sk-code	0.9444	0.789661	
-codex sandbox	cli-external-orchestration	NO_RECOMMENDATION				
-gpt codex dispatch	cli-external-orchestration	WRONG_HUB	cli-codex	0.95	0.27643	
-cli cursor	cli-external-orchestration	WRONG_HUB	cli-cursor	0.95	0.696431	
-cursor composer	cli-external-orchestration	WRONG_HUB	cli-cursor	0.95	0.69643	
-cursor plan mode	cli-external-orchestration	WRONG_HUB	cli-cursor	0.95	0.295601	
-cursor ask mode	cli-external-orchestration	WRONG_HUB	cli-cursor	0.95	0.27643	
-cursor worktree	cli-external-orchestration	WRONG_HUB	cli-cursor	0.95	0.598679	
-cursor cloud worker	cli-external-orchestration	WRONG_HUB	cli-cursor	0.95	0.183097	
-cli devin	cli-external-orchestration	WRONG_HUB	cli-devin	0.95	0.69643	
-devin-handoff	cli-external-orchestration	RESOLVED	cli-external-orchestration	0.82	0.26889	cli-devin
-cognition-cli	cli-external-orchestration	DEFERRED	cli-external-orchestration	0.82	0.27643	
-delegate-to-devin	cli-external-orchestration	RESOLVED	cli-external-orchestration	0.82	0.283938	cli-devin
-devin subagent	cli-external-orchestration	NO_RECOMMENDATION				
-devin cloud handoff	cli-external-orchestration	RESOLVED	cli-external-orchestration	0.82	0.27643	cli-devin
-swe-1.6 dispatch	cli-external-orchestration	NO_RECOMMENDATION				
-pi json event stream	cli-external-orchestration	WRONG_HUB	sk-code	0.8268	0.570794	
-pi rpc integration	cli-external-orchestration	NO_RECOMMENDATION				
-pi community package	cli-external-orchestration	NO_RECOMMENDATION				
+opencode cli	system-cli-orchestration	WRONG_HUB	cli-opencode	0.95	0.850652	
+opencode run	system-cli-orchestration	WRONG_HUB	cli-opencode	0.95	0.732528	
+delegate to opencode	system-cli-orchestration	WRONG_HUB	cli-opencode	0.95	0.788743	
+parallel detached session	system-cli-orchestration	WRONG_HUB	cli-opencode	0.95	0.798864	
+spec kit runtime	system-cli-orchestration	RESOLVED	system-cli-orchestration	0.95	0.837388	cli-opencode
+claude code	system-cli-orchestration	WRONG_HUB	cli-claude-code	0.95	0.701631	
+claude cli	system-cli-orchestration	WRONG_HUB	cli-claude-code	0.95	0.708749	
+delegate to claude	system-cli-orchestration	WRONG_HUB	cli-claude-code	0.95	0.703938	
+codex cli	system-cli-orchestration	WRONG_HUB	cli-codex	0.95	0.705228	
+codex exec	system-cli-orchestration	WRONG_HUB	cli-codex	0.95	0.696431	
+delegate to codex	system-cli-orchestration	WRONG_HUB	cli-codex	0.95	0.703938	
+openai cli second opinion	system-cli-orchestration	WRONG_HUB	cli-codex	0.95	0.789764	
+cli-codex	system-cli-orchestration	WRONG_HUB	cli-codex	0.95	0.705228	
+cursor cli	system-cli-orchestration	WRONG_HUB	cli-cursor	0.95	0.696431	
+cursor agent	system-cli-orchestration	WRONG_HUB	cli-cursor	0.95	0.603098	
+delegate to cursor	system-cli-orchestration	WRONG_HUB	cli-cursor	0.95	0.703938	
+composer	system-cli-orchestration	RESOLVED	system-cli-orchestration	0.8442	0.603098	cli-cursor
+cli-cursor	system-cli-orchestration	WRONG_HUB	cli-cursor	0.95	0.696431	
+devin cli	system-cli-orchestration	WRONG_HUB	cli-devin	0.95	0.696431	
+delegate to devin	system-cli-orchestration	WRONG_HUB	cli-devin	0.95	0.703938	
+cognition cli second opinion	system-cli-orchestration	WRONG_HUB	cli-devin	0.95	0.789764	
+devin handoff	system-cli-orchestration	WRONG_HUB	cli-devin	0.95	0.638491	
+cli-devin	system-cli-orchestration	WRONG_HUB	cli-devin	0.95	0.696431	
+pi cli	system-cli-orchestration	WRONG_HUB	cli-pi	0.95	0.603097	
+pi agent	system-cli-orchestration	WRONG_HUB	cli-pi	0.95	0.509764	
+delegate to pi	system-cli-orchestration	WRONG_HUB	cli-pi	0.95	0.59714	
+pi.dev cli	system-cli-orchestration	WRONG_HUB	cli-pi	0.95	0.708564	
+pi coding agent	system-cli-orchestration	WRONG_HUB	cli-pi	0.95	0.589633	
+cli-pi	system-cli-orchestration	WRONG_HUB	cli-pi	0.95	0.603097	
+system-cli-orchestration	system-cli-orchestration	DEFERRED	system-cli-orchestration	0.95	0.801897	
+cli dispatch	system-cli-orchestration	DEFERRED	system-cli-orchestration	0.82	0.285227	
+cross-ai delegation	system-cli-orchestration	DEFERRED	system-cli-orchestration	0.8762	0.662714	
+executor delegation	system-cli-orchestration	DEFERRED	system-cli-orchestration	0.8672	0.646031	
+opencode cli orchestration	system-cli-orchestration	WRONG_HUB	cli-opencode	0.95	0.850649	
+full plugin runtime dispatch	system-cli-orchestration	NO_RECOMMENDATION				
+in-opencode parallel session	system-cli-orchestration	WRONG_HUB	sk-code	0.9189	0.742091	
+cross-ai handback opencode	system-cli-orchestration	WRONG_HUB	sk-code	0.95	0.840286	
+ablation suite opencode	system-cli-orchestration	WRONG_HUB	sk-code	0.9088	0.723304	
+worker farm opencode	system-cli-orchestration	WRONG_HUB	sk-code	0.9414	0.783962	
+cli-opencode	system-cli-orchestration	WRONG_HUB	cli-opencode	0.95	0.848465	
+cli opencode	system-cli-orchestration	WRONG_HUB	cli-opencode	0.95	0.848465	
+minimax	system-cli-orchestration	NO_RECOMMENDATION				
+minimax-coding-plan	system-cli-orchestration	NO_RECOMMENDATION				
+minimax token plan	system-cli-orchestration	NO_RECOMMENDATION				
+minimax-m3	system-cli-orchestration	NO_RECOMMENDATION				
+minimax-coding-plan/MiniMax-M3	system-cli-orchestration	NO_RECOMMENDATION				
+minimax m3	system-cli-orchestration	NO_RECOMMENDATION				
+MiniMax-M3	system-cli-orchestration	NO_RECOMMENDATION				
+minimax dispatch	system-cli-orchestration	NO_RECOMMENDATION				
+tidd-ec framework	system-cli-orchestration	WRONG_HUB	sk-prompt	0.8951	0.69786	
+xiaomi	system-cli-orchestration	NO_RECOMMENDATION				
+xiaomi token plan	system-cli-orchestration	NO_RECOMMENDATION				
+xiaomi-token-plan-ams	system-cli-orchestration	NO_RECOMMENDATION				
+xiaomi-api	system-cli-orchestration	NO_RECOMMENDATION				
+xiaomi api	system-cli-orchestration	NO_RECOMMENDATION				
+xiaomi direct	system-cli-orchestration	NO_RECOMMENDATION				
+xiaomi/mimo-v2.5-pro	system-cli-orchestration	NO_RECOMMENDATION				
+mimo	system-cli-orchestration	NO_RECOMMENDATION				
+mimo-v2.5-pro	system-cli-orchestration	NO_RECOMMENDATION				
+mimo pro	system-cli-orchestration	NO_RECOMMENDATION				
+xiaomi-token-plan-ams/mimo-v2.5-pro	system-cli-orchestration	NO_RECOMMENDATION				
+deepseek-v4-pro	system-cli-orchestration	NO_RECOMMENDATION				
+deepseek-v4	system-cli-orchestration	NO_RECOMMENDATION				
+deepseek dispatch	system-cli-orchestration	NO_RECOMMENDATION				
+kimi-k2.7-code	system-cli-orchestration	WRONG_HUB	sk-code	0.82	0.488087	
+kimi-k2.7	system-cli-orchestration	NO_RECOMMENDATION				
+kimi k2.7 code	system-cli-orchestration	WRONG_HUB	sk-code	0.82	0.488087	
+kimi-for-coding	system-cli-orchestration	NO_RECOMMENDATION				
+kimi for coding	system-cli-orchestration	NO_RECOMMENDATION				
+kimi-for-coding/k2p7	system-cli-orchestration	NO_RECOMMENDATION				
+kimi-k2.6	system-cli-orchestration	NO_RECOMMENDATION				
+kimi	system-cli-orchestration	NO_RECOMMENDATION				
+kimi dispatch	system-cli-orchestration	NO_RECOMMENDATION				
+qwen3.6	system-cli-orchestration	NO_RECOMMENDATION				
+qwen	system-cli-orchestration	NO_RECOMMENDATION				
+qwen dispatch	system-cli-orchestration	NO_RECOMMENDATION				
+glm-5.2	system-cli-orchestration	NO_RECOMMENDATION				
+glm	system-cli-orchestration	NO_RECOMMENDATION				
+glm dispatch	system-cli-orchestration	NO_RECOMMENDATION				
+zai-coding-plan	system-cli-orchestration	NO_RECOMMENDATION				
+z.ai coding plan	system-cli-orchestration	NO_RECOMMENDATION				
+glm coding plan	system-cli-orchestration	NO_RECOMMENDATION				
+zai-coding-plan/glm-5.2	system-cli-orchestration	NO_RECOMMENDATION				
+claude code cli orchestration	system-cli-orchestration	WRONG_HUB	cli-claude-code	0.95	0.821633	
+delegate to claude code	system-cli-orchestration	WRONG_HUB	cli-claude-code	0.95	0.810011	
+anthropic cli second opinion	system-cli-orchestration	WRONG_HUB	cli-claude-code	0.95	0.299764	
+structured claude code output	system-cli-orchestration	WRONG_HUB	cli-claude-code	0.95	0.673229	
+cli-claude-code	system-cli-orchestration	WRONG_HUB	cli-claude-code	0.95	0.816164	
+cli claude code	system-cli-orchestration	WRONG_HUB	cli-claude-code	0.95	0.816164	
+claude-code	system-cli-orchestration	NO_RECOMMENDATION				
+claude-cli	system-cli-orchestration	DEFERRED	system-cli-orchestration	0.8739	0.658348	
+anthropic	system-cli-orchestration	NO_RECOMMENDATION				
+cli codex	system-cli-orchestration	WRONG_HUB	cli-codex	0.95	0.705227	
+codex cli orchestration	system-cli-orchestration	WRONG_HUB	cli-codex	0.95	0.808342	
+openai coding agent	system-cli-orchestration	RESOLVED	system-cli-orchestration	0.82	0.27643	cli-codex
+codex web search	system-cli-orchestration	RESOLVED	system-cli-orchestration	0.82	0.33663	cli-codex
+codex diff review	system-cli-orchestration	WRONG_HUB	sk-code	0.9444	0.789661	
+codex sandbox	system-cli-orchestration	NO_RECOMMENDATION				
+gpt codex dispatch	system-cli-orchestration	WRONG_HUB	cli-codex	0.95	0.27643	
+cli cursor	system-cli-orchestration	WRONG_HUB	cli-cursor	0.95	0.696431	
+cursor composer	system-cli-orchestration	WRONG_HUB	cli-cursor	0.95	0.69643	
+cursor plan mode	system-cli-orchestration	WRONG_HUB	cli-cursor	0.95	0.295601	
+cursor ask mode	system-cli-orchestration	WRONG_HUB	cli-cursor	0.95	0.27643	
+cursor worktree	system-cli-orchestration	WRONG_HUB	cli-cursor	0.95	0.598679	
+cursor cloud worker	system-cli-orchestration	WRONG_HUB	cli-cursor	0.95	0.183097	
+cli devin	system-cli-orchestration	WRONG_HUB	cli-devin	0.95	0.69643	
+devin-handoff	system-cli-orchestration	RESOLVED	system-cli-orchestration	0.82	0.26889	cli-devin
+cognition-cli	system-cli-orchestration	DEFERRED	system-cli-orchestration	0.82	0.27643	
+delegate-to-devin	system-cli-orchestration	RESOLVED	system-cli-orchestration	0.82	0.283938	cli-devin
+devin subagent	system-cli-orchestration	NO_RECOMMENDATION				
+devin cloud handoff	system-cli-orchestration	RESOLVED	system-cli-orchestration	0.82	0.27643	cli-devin
+swe-1.6 dispatch	system-cli-orchestration	NO_RECOMMENDATION				
+pi json event stream	system-cli-orchestration	WRONG_HUB	sk-code	0.8268	0.570794	
+pi rpc integration	system-cli-orchestration	NO_RECOMMENDATION				
+pi community package	system-cli-orchestration	NO_RECOMMENDATION				
 deep loop workflow	system-deep-loop	DEFERRED	system-deep-loop	0.9264	0.756045	
 deep-research	system-deep-loop	RESOLVED	system-deep-loop	0.8861	0.681057	research
 deep-review	system-deep-loop	WRONG_HUB	sk-design	0.82	0.297255	

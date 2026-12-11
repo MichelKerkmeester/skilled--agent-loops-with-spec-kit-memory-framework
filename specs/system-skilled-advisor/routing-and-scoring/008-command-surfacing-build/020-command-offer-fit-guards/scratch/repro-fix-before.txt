@@ -7,15 +7,15 @@ PROMPT: should I use /deep:research for this or just read the two files myself?
 PROMPT: can you run /speckit:plan?
   row 0: command-speckit-plan 0.8623/0.16 command=/speckit:plan policy=start owner=system-spec-kit ambiguous=false
   row 1: system-spec-kit 0.8284/0.22 command=- policy=- owner=- ambiguous=false
-  row 2: cli-external-orchestration 0.82/0.2 command=- policy=- owner=- ambiguous=false
+  row 2: system-cli-orchestration 0.82/0.2 command=- policy=- owner=- ambiguous=false
 PROMPT: dont guess, run /speckit:plan
   row 0: command-speckit-plan 0.8224/0.16 command=/speckit:plan policy=start owner=system-spec-kit ambiguous=false
   row 1: system-spec-kit 0.82/0.22 command=- policy=- owner=- ambiguous=false
-  row 2: cli-external-orchestration 0.82/0.26 command=- policy=- owner=- ambiguous=false
+  row 2: system-cli-orchestration 0.82/0.26 command=- policy=- owner=- ambiguous=false
 PROMPT: never mind just run /speckit:save
   row 0: command-speckit-save 0.9134/0.16 command=/speckit:save policy=start owner=system-spec-kit ambiguous=false
   row 1: system-spec-kit 0.874/0.12 command=- policy=- owner=- ambiguous=false
-  row 2: cli-external-orchestration 0.82/0.22 command=- policy=- owner=- ambiguous=false
+  row 2: system-cli-orchestration 0.82/0.22 command=- policy=- owner=- ambiguous=false
 PROMPT: not sure, use /create:readme
   row 0: sk-doc 0.9394/0.12 command=/create:readme policy=start owner=sk-doc ambiguous=false
   row 1: system-spec-kit 0.82/0.22 command=- policy=- owner=- ambiguous=false
@@ -23,7 +23,7 @@ PROMPT: not sure, use /create:readme
 PROMPT: without asking, run /speckit:complete
   row 0: command-speckit-complete 0.8228/0.16 command=/speckit:complete policy=start owner=system-spec-kit ambiguous=false
   row 1: system-spec-kit 0.82/0.22 command=- policy=- owner=- ambiguous=false
-  row 2: cli-external-orchestration 0.82/0.26 command=- policy=- owner=- ambiguous=false
+  row 2: system-cli-orchestration 0.82/0.26 command=- policy=- owner=- ambiguous=false
 PROMPT: change the title of the README in the hooks folder
   row 0: sk-doc 0.9433/0.12 command=/create:readme policy=start owner=- ambiguous=false
   row 1: system-spec-kit 0.82/0.22 command=- policy=- owner=- ambiguous=false

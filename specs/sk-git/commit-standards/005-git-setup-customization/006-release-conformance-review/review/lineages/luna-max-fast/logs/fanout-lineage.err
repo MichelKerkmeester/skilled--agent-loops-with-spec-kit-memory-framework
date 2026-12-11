@@ -2156,8 +2156,8 @@ exec
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/README.md
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/failed-runs.md
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/findings-and-recommendations.md
-.skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/cli-external-orchestration.json
-.skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/cli-external-orchestration.md
+.skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.json
+.skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.md
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/compiled-route-status-all.json
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/mcp-tooling.json
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/mcp-tooling.md
@@ -2398,7 +2398,6 @@ exec
 .skilled/skills/sk-doc/shared/scripts/cite-drift-labels.jsonl
 .skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json
 .skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs
-.skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs
 .skilled/skills/sk-doc/shared/scripts/extract_structure.py
 .skilled/skills/sk-doc/shared/scripts/frontmatter-version.mjs
 .skilled/skills/sk-doc/shared/scripts/git_env.py

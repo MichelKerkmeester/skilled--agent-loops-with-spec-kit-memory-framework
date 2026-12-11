@@ -5,7 +5,7 @@ status: "complete"
 completion_pct: 100
 trigger_phrases:
   - "cli and mcp transport playbook remediation"
-  - "cli-external-orchestration playbook violations"
+  - "system-cli-orchestration playbook violations"
   - "mcp-tooling playbook violations"
   - "code mode call syntax false positive"
 importance_tier: "high"
@@ -20,7 +20,7 @@ _memory:
     next_safe_action: "None; phase complete"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration"
+      - ".opencode/skills/system-cli-orchestration"
       - ".opencode/skills/mcp-tooling"
       - ".opencode/skills/mcp-tooling/mcp-notion/manual-testing-playbook"
     session_dedup:
@@ -59,7 +59,7 @@ _memory:
 <!-- ANCHOR:problem -->
 ## 2. PROBLEM & PURPOSE
 
-The two transport families are the largest block of dirty roots in the fleet. Six `cli-external-orchestration` packages carried 1,321 operator-scenario violations between them — `cli-opencode` at 306, `cli-claude-code` at 301, `cli-devin` at 226, `cli-cursor` at 168, `cli-codex` at 163, and `cli-pi` at 157. Eight `mcp-tooling` packages carried 837 more — `mcp-figma` and `mcp-mobbin` at 126 each, `mcp-chrome-devtools` at 117, `mcp-refero` at 115, `mcp-click-up` at 112, `mcp-aside-devtools` at 105, `mcp-notion` at 103, and `mcp-obsidian` at 33. Fourteen roots, 2,158 violations, and a green build over all of it.
+The two transport families are the largest block of dirty roots in the fleet. Six `system-cli-orchestration` packages carried 1,321 operator-scenario violations between them — `cli-opencode` at 306, `cli-claude-code` at 301, `cli-devin` at 226, `cli-cursor` at 168, `cli-codex` at 163, and `cli-pi` at 157. Eight `mcp-tooling` packages carried 837 more — `mcp-figma` and `mcp-mobbin` at 126 each, `mcp-chrome-devtools` at 117, `mcp-refero` at 115, `mcp-click-up` at 112, `mcp-aside-devtools` at 105, `mcp-notion` at 103, and `mcp-obsidian` at 33. Fourteen roots, 2,158 violations, and a green build over all of it.
 
 One of those counts was not a document defect. In `mcp-notion`, the real Code Mode call syntax `notion["notion_tool"]({...})` was being read by the grader as a markdown link, because the scan for links did not exclude fenced code. The syntax is correct — it is how a Code Mode tool is actually invoked — and it appeared across 34 files, so the grader was reporting a large number of missing paths that were never paths. This is the failure mode that makes a false positive expensive: it does not merely waste a reading, it invites the reader to change correct source until the pattern stops firing.
 
@@ -72,9 +72,9 @@ The purpose of this phase is to take all fourteen roots to zero under their own 
 <!-- ANCHOR:scope -->
 ## 3. SCOPE
 
-In scope: the six `cli-external-orchestration` mode packages and the eight `mcp-tooling` mode packages, each remediated to zero violations and verified with its own `--package <root> --strict` run; and the identification of the `mcp-notion` count as a grader defect rather than a document defect.
+In scope: the six `system-cli-orchestration` mode packages and the eight `mcp-tooling` mode packages, each remediated to zero violations and verified with its own `--package <root> --strict` run; and the identification of the `mcp-notion` count as a grader defect rather than a document defect.
 
-Out of scope: the fix to the grader itself, which is `038-authoring-hardening` phase `002-validator-false-positives`; the two family parent roots `cli-external-orchestration` and `mcp-tooling`, both registered in `routingGoldRoots` and therefore outside the operator-scenario contract; and any change to the Code Mode call syntax the playbooks document, which is real invocation syntax and not a formatting choice.
+Out of scope: the fix to the grader itself, which is `038-authoring-hardening` phase `002-validator-false-positives`; the two family parent roots `system-cli-orchestration` and `mcp-tooling`, both registered in `routingGoldRoots` and therefore outside the operator-scenario contract; and any change to the Code Mode call syntax the playbooks document, which is real invocation syntax and not a formatting choice.
 
 <!-- /ANCHOR:scope -->
 

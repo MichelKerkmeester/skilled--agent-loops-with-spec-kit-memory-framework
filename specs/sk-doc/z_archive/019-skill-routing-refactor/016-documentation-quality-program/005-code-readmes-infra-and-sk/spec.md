@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Code READMEs (Infra and SK Batch)"
-description: "Author lean per-folder code READMEs for the thirty-three code and script folders across sk-doc, sk-code, system-code-graph, system-skill-advisor, mcp-code-mode, mcp-tooling and cli-external-orchestration that currently have none, using the code-folder README template."
+description: "Author lean per-folder code READMEs for the thirty-three code and script folders across sk-doc, sk-code, system-code-graph, system-skill-advisor, mcp-code-mode, mcp-tooling and system-cli-orchestration that currently have none, using the code-folder README template."
 trigger_phrases:
   - "code readmes infra batch"
   - "per-folder code readme"
@@ -48,7 +48,7 @@ _memory:
 
 ### Problem Statement
 
-A repo-wide scan found one hundred thirty-one code and script folders under `.opencode/skills` that contain source files but no `README.md`, so a developer opening one gets no orientation before reading the code. This phase covers the first thirty-three: the smaller infrastructure hubs (`system-code-graph`, `system-skill-advisor`, `mcp-code-mode`, `mcp-tooling`, `cli-external-orchestration`) plus the sk-doc and sk-code families. Several are the sk-doc validators and generators the rest of this program depends on, so their folders should be self-describing.
+A repo-wide scan found one hundred thirty-one code and script folders under `.opencode/skills` that contain source files but no `README.md`, so a developer opening one gets no orientation before reading the code. This phase covers the first thirty-three: the smaller infrastructure hubs (`system-code-graph`, `system-skill-advisor`, `mcp-code-mode`, `mcp-tooling`, `system-cli-orchestration`) plus the sk-doc and sk-code families. Several are the sk-doc validators and generators the rest of this program depends on, so their folders should be self-describing.
 
 ### Purpose
 
@@ -62,7 +62,7 @@ Author a lean per-folder code README for each of the thirty-three folders, sourc
 
 ### In Scope
 
-- A `README.md` in each of the thirty-three Phase-005 folders (8 sk-doc, 6 sk-code, 6 system-code-graph, 5 system-skill-advisor, 4 mcp-code-mode, 3 mcp-tooling, 1 cli-external-orchestration).
+- A `README.md` in each of the thirty-three Phase-005 folders (8 sk-doc, 6 sk-code, 6 system-code-graph, 5 system-skill-advisor, 4 mcp-code-mode, 3 mcp-tooling, 1 system-cli-orchestration).
 - Each README sourced from the folder's real files with an accurate CONTENTS table and a resolving RELATED link to the owning skill.
 - The floor validator (`validate_document.py --type readme`) reports zero issues on every new README.
 

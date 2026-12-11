@@ -1,0 +1,18 @@
+All 20 files are scrubbed and the verification command prints `LEFT: none`.
+
+**What changed, by shape of mention**
+
+- Frontmatter and continuity quotes (`merge-body-impl`, `merge-body-tasks`, `rev-body-ac`, `rev-body-impl`, `wu10-merge-ac`, `wu10-merge-impl`, `wu14-final-ac`, `wu14-final-impl`): the re-mint clause and the hub name dropped, the merged-tree and CI facts kept.
+- Verification and AC rows (`rev-body-ac`, `wu10-merge-ac`, `rev-body-spec`, `merge-body-impl`, `wu10-merge-impl`): "guard reporting the hub fresh" became "every hub fresh". The one row that existed only to prove that hub's compiled routing (`--hub ...` plus the CJ-001 prompt row) was deleted whole, and the "add four rows" instruction became "add three rows" so it still matches the block.
+- Whole blocks deleted, because nothing but that hub remained in them: the compiled-manifest edit pair in `rev-body-spec`, the T015 re-mint half in `merge-body-tasks` and `wu10-merge-tasks`, CHK-013, the AC-008 row edit, the Known Limitations re-mint note in two briefs, the stale-manifest row pair in `wu10-merge-handover`, and the REQ-005 checklist item.
+- Mixed sentences rewritten with the claim intact: the clean-base scorer experiment in `rev-body-impl` now reads "the base with this phase's edge" and "the base without that edge", the dependency row in `rev-body-spec` now reads "merged main before the merged-tree re-verification", and `wu5-doc-plan` keeps the rollback and addendum rows with "the skill manifest" in place of the skill name.
+- Dispatch file names `wu2-jev-run-topic` and `wu3-jev-run-keyword` were dropped from the brief lists in `rev-body-handover` and `rev-body-impl`. Both files are already deleted in git, so the lists now name only files that exist.
+- Trigger-phrase example in all four `wu5-doc-*` briefs is now "routing keyword drop".
+
+**Residual risk you should know about.** Six briefs now have gap-free but non-contiguous EDIT numbering, since a deleted block took its own header with it (`merge-body-impl` skips 4 and 7, `rev-body-spec` skips 2, `wu14-final-handover` now starts at EDIT 2, and similar gaps in three more). I left the numbers alone rather than renumber, because renumbering would rewrite labels that record edits already applied to the target docs. The `edits_applied` handback field tolerates the gaps.
+
+I also normalised the blank-line runs my block deletions left behind, and confirmed no file outside the 20 was touched by any of my calls.
+
+FILES: specs/system-speckit/runtime-and-release/001-system-speckit-v4/050-ci-cleanup-pi-proof/evidence/dispatch/merge-body-impl.md, merge-body-tasks.md, rev-body-ac.md, rev-body-handover.md, rev-body-impl.md, rev-body-spec.md, rev-body-tasks.md, wu10-merge-ac.md, wu10-merge-handover.md, wu10-merge-impl.md, wu10-merge-tasks.md, wu14-final-ac.md, wu14-final-handover.md, wu14-final-impl.md, wu14-final-parent-row.md, wu14-final-timeline.md, wu5-doc-ac.md, wu5-doc-handover.md, wu5-doc-impl.md, wu5-doc-plan.md (20 files)
+
+LEFT: none

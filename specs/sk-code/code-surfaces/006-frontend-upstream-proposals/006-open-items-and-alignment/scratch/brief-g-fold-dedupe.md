@@ -24,15 +24,15 @@ ROLE: Stop the hyphen/space fold from counting one mention twice, and fold the o
 
 Context: every compiled matcher now folds hyphen runs to a space (the `spaced()` helper) on both the text and the keyword.
 Some vocabularies list both spellings of one phrase ("code quality" and "code-quality" in sk-code; "deep-research" and
-"deep research" in system-deep-loop; 16 such pairs across sk-code, system-deep-loop, mcp-tooling, cli-classifier and
-cli-external-orchestration), so a prompt that names the phrase once now matches two keywords and scores double.
+"deep research" in system-deep-loop; 16 such pairs across sk-code, system-deep-loop, mcp-tooling and
+system-cli-orchestration), so a prompt that names the phrase once now matches two keywords and scores double.
 
 ACTION:
 1. In R = `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/`, wherever a matcher scores by
    counting matched keywords or detectors, count each folded form once (for example a `Set` of `spaced(...)` values of the
    keywords that hit, then its size). Find them with `rg -n "containsSignal|detectorMatches|includes\(spaced" R` and read
    each scorer: `scoreModes` and `scoreIntents` in `009-parent-hub-rollout/{001-sk-code,002-system-deep-loop,009-sk-design}/lib/canary-router.cjs`,
-   the scorers in `009-parent-hub-rollout/{003-mcp-tooling,004-cli-external-orchestration,007-sk-doc,008-cli-classifier}/lib/router.cjs`
+   the scorers in `009-parent-hub-rollout/{003-mcp-tooling,004-system-cli-orchestration,007-sk-doc}/lib/router.cjs`
    (for detector routers, two detectors whose values fold to the same text count once), `scoreSelectors` in
    `004-compiler-n1-shadow/compiler/evaluator.cjs` and the keyword count in `replayPolicyCard` in `004-compiler-n1-shadow/compiler/projections.cjs`.
    Do not change which keywords match, only how many times a folded form counts.

@@ -51,8 +51,8 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given the router, skill file, protocols and catalog, When each roster is read, Then it names the kinds the executor config registers | `.opencode/skills/cli-external-orchestration/ROUTER.md:24`; six cli-hermes mentions against three before | Met | - |
-| AC-002 | REQ-002 | Given every count statement, When compared with its registry, Then none contradicts it | `.opencode/skills/cli-external-orchestration/SKILL.md:74`; no 'all six modes' remains | Met | - |
+| AC-001 | REQ-001 | Given the router, skill file, protocols and catalog, When each roster is read, Then it names the kinds the executor config registers | `.opencode/skills/system-cli-orchestration/ROUTER.md:24`; six cli-hermes mentions against three before | Met | - |
+| AC-002 | REQ-002 | Given every count statement, When compared with its registry, Then none contradicts it | `.opencode/skills/system-cli-orchestration/SKILL.md:74`; no 'all six modes' remains | Met | - |
 | AC-003 | REQ-003 | Given the edited protocols, When the drift test runs, Then both contracts are fresh | `check-contract-drift.vitest.ts:1`, 32 tests green | Met | - |
 
 ### Status values

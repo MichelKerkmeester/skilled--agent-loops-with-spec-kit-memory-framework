@@ -322,10 +322,10 @@ Current reality of the Skilled repository for a root README rewrite — everythi
 - Why blocked: Repeated iteration evidence ruled this direction out.
 - Do NOT retry: **Grepping `runtime/cli/rules` for quoted uppercase rule ids.** Returns loose matches over `check-*.sh` entry points and `.cjs` helpers, not a rule count. This is the dead end that left "42 rules" unverified since iteration 6.
 
-### **Listing Hermes as a supported runtime.** `.hermes` is absent and the CLI mode was removed in `cli-external-orchestration` v2.0.0.0. -- BLOCKED (iteration 20, 1 attempts)
-- What was tried: **Listing Hermes as a supported runtime.** `.hermes` is absent and the CLI mode was removed in `cli-external-orchestration` v2.0.0.0.
+### **Listing Hermes as a supported runtime.** `.hermes` is absent and the CLI mode was removed in `system-cli-orchestration` v2.0.0.0. -- BLOCKED (iteration 20, 1 attempts)
+- What was tried: **Listing Hermes as a supported runtime.** `.hermes` is absent and the CLI mode was removed in `system-cli-orchestration` v2.0.0.0.
 - Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: **Listing Hermes as a supported runtime.** `.hermes` is absent and the CLI mode was removed in `cli-external-orchestration` v2.0.0.0.
+- Do NOT retry: **Listing Hermes as a supported runtime.** `.hermes` is absent and the CLI mode was removed in `system-cli-orchestration` v2.0.0.0.
 
 ### **Quoting the post-tag `--shortstat` as a measure of change.** 576,916 insertions collapses to roughly 177,000 once the two scratch patches are excluded, and to a few tens of thousands once spec packets are excluded. The raw figure is a scaffolding count. -- BLOCKED (iteration 3, 1 attempts)
 - What was tried: **Quoting the post-tag `--shortstat` as a measure of change.** 576,916 insertions collapses to roughly 177,000 once the two scratch patches are excluded, and to a few tens of thousands once spec packets are excluded. The raw figure is a scaffolding count.
@@ -586,7 +586,7 @@ Current reality of the Skilled repository for a root README rewrite — everythi
 - **`ls -1A <runtime-dir> | wc -l` as a runtime-support oracle.** It reports shallow folder layout (8-21 entries) and says nothing about whether the runtime's adapters ship. The tracked-file count and the `runtimeFolders` manifest are the oracles. (iteration 20)
 - **A broad Q4 re-audit.** Blocked in strategy §9 since iteration 10; this iteration read only the runtime claim set. (iteration 20)
 - **Editing `research.md` to fold the roster correction.** Outside this dispatch's allowed write paths; recorded under SCOPE VIOLATIONS. (iteration 20)
-- **Listing Hermes as a supported runtime.** `.hermes` is absent and the CLI mode was removed in `cli-external-orchestration` v2.0.0.0. (iteration 20)
+- **Listing Hermes as a supported runtime.** `.hermes` is absent and the CLI mode was removed in `system-cli-orchestration` v2.0.0.0. (iteration 20)
 - **Searching the current README for a Hermes claim to correct.** There is none; the only trace of Hermes is historical changelog prose and the strategy question text. The correction belongs in the brief, not in a README claim row. (iteration 20)
 - **Treating `README.md:16`'s six-name list as the current roster.** It omits DSH and Mistral Vibe, both shipped and tracked (148 and 203 files). (iteration 20)
 - **Using top-level directory entry counts as a support measure.** `.dsh` has 8 entries and 148 tracked files, `.vibe` 8 entries and 203 tracked files; entry count measures layout, not support. (iteration 20)

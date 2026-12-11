@@ -42,7 +42,7 @@
       ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
       ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
       ".skilled/skills/system-deep-loop/runtime/tests/unit/executor-config.vitest.ts",
-      ".skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md"
+      ".skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md"
     ],
     "entities": [
       {
@@ -96,7 +96,7 @@
       {
         "name": "providers-and-models.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
         "source": "derived"
       },
       {
@@ -192,7 +192,7 @@
     ],
     "causal_summary": "`PIMODELPROVIDERS` maps the bare `deepseek-v4.1-flash` literal to `llmgateway`, and one literal maps to one provider, so `/deep:review` and `/deep:research` with `--executor=cli-pi` can only reach DeepSeek V4.1 Flash through DevPass",
     "created_at": "2026-10-02T18:36:37Z",
-    "last_save_at": "2026-11-10T05:41:04.435Z",
+    "last_save_at": "2026-12-11T15:09:17.505Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -201,10 +201,10 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b40c68692beb9955f3f8e0dc7c1225cd0652dc169a4460026454bb77899601d4",
+    "source_fingerprint": "sha256:b73fc441a85dd8442e00b7a55a2d02cd3a83ca6df4d75f2c219053579a018041",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "ab2de21ba5c286381b360e4180d323131099a25ae5391eefb2b8b134432050da",
+      "spec.md": "a80470ade64e19fb3df7510f7e9e54eb26eb2d72c5a914f07c5748d16634fb86",
       "plan.md": "eee4d8b3d4533178878ad7ddbc8194ec0dfecb8ca7ff5a12ef81ded4e35d1316",
       "tasks.md": "1b159d7f8ab1e8bceff89d6ce13584d5d3398c66a1a15cad93a9da09a9dfb15c",
       "implementation-summary.md": "e672791fabc9566fc48bf19e97afa3708a7459712f146e711ab707bf31e4d1ff"

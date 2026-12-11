@@ -35,7 +35,7 @@ Read `.skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md`
    - Line 114: replace the first cell `Outbound hook install` with `User-global hook hygiene`; keep the rest of the row.
    - Leave line 117 (the orphaned-entries paragraph) unchanged.
 
-2. `.skilled/skills/cli-external-orchestration/cli-codex/references/hook-contract.md`
+2. `.skilled/skills/system-cli-orchestration/cli-codex/references/hook-contract.md`
    - Lines 45-46: replace
      ```
      Codex reads hook entries from `~/.codex/hooks.json` using the Claude-style
@@ -85,7 +85,7 @@ Read `.skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md`
      `Codex loads the repo's `.codex/hooks.json` for a trusted checkout, but the user-global `~/.codex/hooks.json` can still carry a copy of those hooks, which makes each one run twice, or an entry whose adapter was renamed. Claude and OpenCode hooks are repo-local and cannot drift. The watchdog surfaces that drift: on each OpenCode session start it runs the Codex hook installer's non-mutating `--check` and records drift for the operator.`
    - Line 29: replace only the closing clause `it exits 0 when the user-global Codex hooks match the repo, non-zero on drift.` with `it exits 0 when the user-global Codex hook file holds no repo-owned or orphaned entry, non-zero on drift.`
 
-6. `.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md`
+6. `.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md`
    - Line 41: replace `and the idempotent installer merging the repo hook set into `~/.codex/hooks.json` while preserving pre-existing (Superset `notify.sh`) entries.` with `and the idempotent installer removing copies of the repo hook set from `~/.codex/hooks.json` while preserving third-party (Superset `notify.sh`) entries.`
    - Line 47: replace `the repo `.codex/hooks.json` registers every adapter; `install-codex-hooks.mjs` has merged the set into `~/.codex/hooks.json`. A trusted checkout already loads the project `.codex/hooks.json`, so the global copy runs each hook twice.` with `the repo `.codex/hooks.json` registers every adapter, and `~/.codex/config.toml` marks the checkout `trust_level = "trusted"` so Codex loads it.` Keep the rest of the line.
    - Line 50: replace `and the installer preserves pre-existing entries idempotently.` with `and the installer removes every repo copy from the user-global file while preserving third-party entries, idempotently.`, and replace `or the installer overwrites a pre-existing hook entry.` with `or the installer removes or rewrites a third-party hook entry.`
@@ -109,7 +109,7 @@ Read `.skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md`
    - Line 233: replace the whole line with `- Installer (removes repo copies from user-global `~/.codex/hooks.json`): `.skilled/bin/install-codex-hooks.mjs`. A trusted checkout already loads the project file, so a global copy would register each hook a second time.`
    - Leave line 25 and the whole Evidence section (section 4, a dated record of an earlier run) unchanged.
 
-7. `.skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/session-continuity/full-auto-hooks.md` (scenario CX-016)
+7. `.skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/session-continuity/full-auto-hooks.md` (scenario CX-016)
    - Lines 29 and 49 (the prompt, which appears in both): replace `FIRST verify ~/.codex/hooks.json contains entries for SessionStart and UserPromptSubmit` with `FIRST verify the checkout's .codex/hooks.json contains entries for SessionStart and UserPromptSubmit`.
    - Line 30: replace `Operator inspects `~/.codex/hooks.json` and reconciles it separately if needed` with `Operator inspects the checkout's `.codex/hooks.json` and confirms `~/.codex/config.toml` marks the checkout trusted`.
    - Line 31: replace `` `~/.codex/hooks.json` lists both hooks at the documented paths.`` with `` `.codex/hooks.json` lists both hooks at the documented paths.``
@@ -118,11 +118,11 @@ Read `.skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md`
    - Line 49 (table row), command step 1: replace `` `bash: cat ~/.codex/hooks.json \| jq '.hooks.SessionStart, .hooks.UserPromptSubmit' > /tmp/cli-codex-cx016-hooks.json` `` with `` `bash: jq '.hooks.SessionStart, .hooks.UserPromptSubmit' .codex/hooks.json > /tmp/cli-codex-cx016-hooks.json` ``. In the same row's Failure Triage cell, replace `(4) inspect smoke-check stderr for missing-script errors` with `(4) inspect smoke-check stderr for missing-script errors; (5) confirm `~/.codex/config.toml` marks this checkout `trust_level = "trusted"``. Keep the row's column count.
    - Line 74: replace the row `| `~/.codex/hooks.json` | Operator-side hook registration |` with `| `.codex/hooks.json` | Project hook registration Codex loads for a trusted checkout |`.
 
-8. `.skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md`
+8. `.skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md`
    - Line 511: replace `FIRST verify ~/.codex/hooks.json contains entries for SessionStart and UserPromptSubmit` with `FIRST verify the checkout's .codex/hooks.json contains entries for SessionStart and UserPromptSubmit`.
    - Line 513: replace `` Expected signals: `~/.codex/hooks.json` lists both hooks`` with `` Expected signals: `.codex/hooks.json` lists both hooks``.
 
-9. `.skilled/skills/cli-external-orchestration/cli-codex/README.md`
+9. `.skilled/skills/system-cli-orchestration/cli-codex/README.md`
    - Line 241: replace the last cell `Set `[features].codex_hooks = true` and verify `~/.codex/hooks.json`` with `Set `[features].codex_hooks = true`, trust the checkout in `~/.codex/config.toml`, and verify `.codex/hooks.json``.
 
 10. `.codex/hooks/README.md`
@@ -140,7 +140,7 @@ VERIFY
 From the repository root `/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public`:
 
 ```bash
-FILES=".codex/SYNC.md .skilled/skills/cli-external-orchestration/cli-codex/references/hook-contract.md .skilled/bin/README.md .skilled/hooks/hook-install/README.md .skilled/hooks/codex-watchdog/README.md .skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md .skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/session-continuity/full-auto-hooks.md .skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md .skilled/skills/cli-external-orchestration/cli-codex/README.md .codex/hooks/README.md .skilled/hooks/README.md"
+FILES=".codex/SYNC.md .skilled/skills/system-cli-orchestration/cli-codex/references/hook-contract.md .skilled/bin/README.md .skilled/hooks/hook-install/README.md .skilled/hooks/codex-watchdog/README.md .skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md .skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/session-continuity/full-auto-hooks.md .skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md .skilled/skills/system-cli-orchestration/cli-codex/README.md .codex/hooks/README.md .skilled/hooks/README.md"
 for f in $FILES; do printf '%s: ' "$f"; python3 .skilled/skills/sk-doc/scripts/validate_document.py "$f" | tail -1; done
 grep -n "outbound\|push it to\|Push repo hook\|Merges the versioned\|merges the versioned\|Merge the repo's\|Appends\*\*\|reads hooks only from\|installed outbound\|append canonical\|reconciles into\|install target\|verify ~/.codex/hooks.json\|cat ~/.codex/hooks.json\|added/skipped\|added: 0\|merging the repo hook set\|has merged the set\|merge into user-global\|Operator-side hook registration" $FILES; echo "stale_grep_exit=$?"
 ```

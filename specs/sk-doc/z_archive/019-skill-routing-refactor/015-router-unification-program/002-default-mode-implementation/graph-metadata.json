@@ -194,7 +194,7 @@
     ],
     "causal_summary": "Implement the vetted defaultMode recommendations from research child 001-research/007-default-mode-policy-research: keep sk-prompt, flip system-deep-loop / mcp-tooling / sk-design / cli-external to defaultMode null with a routing-helper fallback, and fix sk-design's hub-identity over-emission. Reversible, gated on route-gold, one hub at a time. Executor: GPT-5.6-SOL high fast.",
     "created_at": "2026-07-18T14:47:45.777Z",
-    "last_save_at": "2026-10-07T18:13:17.883Z",
+    "last_save_at": "2026-12-11T15:08:59.253Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -203,13 +203,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3a46d074a7c6c5e88bc4085692abdbc8072d419f718501b0ab17f00aaee738e7",
+    "source_fingerprint": "sha256:722ca39f4e6d2bb3ac2556a52e5ee913f785dc0b4d4511945767add0fb633292",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "fa3c07422862ea54a942c0cbdc9c1af72d0f95b6ec25cd6544ef71ea101d4634",
-      "plan.md": "963a547bf86e067555e97dba8180c481cd4485893591af088b5b0a224a61a86e",
+      "spec.md": "45e4f1c651c26a93e3dc31ddc7d7c6f0c631441f69be88e9e38029f90edda303",
+      "plan.md": "941e7fe41ce25da54afa088ded3f605c386fcca1feaacd5046ee71d4b88328d7",
       "tasks.md": "d51190a071062dee51f18d8343f436775404f5074871f77b11b3a374bdd115a1",
-      "implementation-summary.md": "e7f6159699cd4a1e5e721e5153d054859f2dcc70f825830104a68cb342cdee8d"
+      "implementation-summary.md": "b3d95343c5f70236d851cd53573ceaa6610dad09bc2e03a0363ff528836661ad"
     },
     "last_active_child_id": null,
     "last_active_at": null

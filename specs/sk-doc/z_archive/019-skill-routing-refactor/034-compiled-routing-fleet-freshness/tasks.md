@@ -41,7 +41,7 @@ _memory:
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [x] T-01 Record the pre-change guard verdict (which hubs, which cause codes) and confirm it is identical in worktree, main tree, and the live CI step [evidence: 4x stale-manifest (mcp-tooling, sk-code, sk-design, system-deep-loop) + 3x inputs-do-not-compile (cli-external-orchestration, sk-doc, sk-prompt), byte-identical verdict in worktree, main, and the CI step log]
+- [x] T-01 Record the pre-change guard verdict (which hubs, which cause codes) and confirm it is identical in worktree, main tree, and the live CI step [evidence: 4x stale-manifest (mcp-tooling, sk-code, sk-design, system-deep-loop) + 3x inputs-do-not-compile (system-cli-orchestration, sk-doc, sk-prompt), byte-identical verdict in worktree, main, and the CI step log]
 - [x] T-02 Capture the full routing-gate baseline (scorer-eval capture pins, corpus gate, golden prompts, ratchet) so post-mint zero-movement is provable [evidence: baseline = the post-cutover green set — capture pins exact, corpus gate pass at floors, 53/53 suites — recorded in the sibling ingestion phase within the hour before this packet]
 <!-- /ANCHOR:phase-1 -->
 
@@ -51,7 +51,7 @@ _memory:
 ## Phase 2: Implementation
 
 - [x] T-03 Re-mint the four stale-manifest hubs (`mcp-tooling`, `sk-code`, `sk-design`, `system-deep-loop`) through the shipped refresh verb [evidence: all four refreshed fresh:true via compiled-route-manifest refresh; the guard then surfaced the next layer — authored-drift (promoted runtime differs from authored source)]
-- [x] T-04 Surface the real compile exception for each non-compiling hub (`cli-external-orchestration`, `sk-doc`, `sk-prompt`) beneath the swallowed cause code [evidence: loaded each hub through the authored engine directly — cli: undefined read of cli-pi/SKILL.md missing from the harness fixture map; sk-prompt: ENOENT on the pre-rename prompt-improve/SKILL.md path; sk-doc: bundleRules[1] references pre-rename mode create-quality-control]
+- [x] T-04 Surface the real compile exception for each non-compiling hub (`system-cli-orchestration`, `sk-doc`, `sk-prompt`) beneath the swallowed cause code [evidence: loaded each hub through the authored engine directly — cli: undefined read of cli-pi/SKILL.md missing from the harness fixture map; sk-prompt: ENOENT on the pre-rename prompt-improve/SKILL.md path; sk-doc: bundleRules[1] references pre-rename mode create-quality-control]
 - [x] T-05 Fix each hub's routing inputs to the minimum that restores compilability, or record an engine-defect escalation with evidence [evidence: three minimal authored-source fixes — cli-pi entry added to the cli harness fixture map; sk-prompt harness paths renamed to the sk-prefixed packet dirs; the sk-doc supplemental bundle rules re-keyed to the live sk-create-* mode ids. All seven hubs now load through the authored engine (7/7 OK)]
 - [x] T-06 Re-mint the three repaired hubs through the same tooling [evidence: `compiled-route-sync.cjs` rebuilt the promoted mirror (62 closure files) from the fixed authored tree after the seven serving manifests were synced to the regenerated policy identities (the precedent lane from `5372f4d032c`, not the shadow-era 013 activate-hub driver, whose CAS correctly refused already-graduated hubs); `--verify` reports all 7 hubs resolve with 0 reads under .opencode/specs; `--finalize` completed and removed the rollback]
 <!-- /ANCHOR:phase-2 -->

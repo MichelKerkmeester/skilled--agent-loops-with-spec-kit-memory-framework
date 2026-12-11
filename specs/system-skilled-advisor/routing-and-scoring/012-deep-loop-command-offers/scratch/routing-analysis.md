@@ -188,7 +188,7 @@ Confidence and uncertainty are shown as `c/u`. "floored" means the row passed on
 | A8 | look into why the tests are flaky, in depth | none | - | - | - | wrong | no recommendation |
 | E5 | run 5 deep research iterations with cli-opencode on caching strategies | system-deep-loop 0.91/0.12 | route/research | /deep:research | ask | right | |
 | E6 | run 5 iterations of deep review with cli-codex gpt-5.5 high on skill:sk-code | system-deep-loop 0.95/0.16 | route/review | /deep:review | ask | right | |
-| E7 | use cli-opencode to run 5 iterations | cli-external-orchestration 0.95/0.12 | route/cli-opencode | - | - | right | |
+| E7 | use cli-opencode to run 5 iterations | system-cli-orchestration 0.95/0.12 | route/cli-opencode | - | - | right | |
 | F8 | continue the deep research for 5 more iterations | system-deep-loop 0.94/0.12 | route/research | /deep:research | ask | right | |
 | F9 | deep loop convergence check | system-deep-loop 0.87/0.12 | defer | - | - | partial | doctor row listed second behind the hub. Lower row: /doctor:deep-loop (run). |
 | F10 | is my deep-loop graph empty or stale? | system-deep-loop 0.83/0.12 | defer | - | - | partial | doctor row listed second behind the hub. Lower row: /doctor:deep-loop (run). |
@@ -315,7 +315,7 @@ When the hub tops with no command row (10 of the 26 plain loop requests), `AGENT
 
 - **Review requests leave for other skills.** "release readiness review of the sk-doc skill" got `/create:manual-testing-playbook (start)` with the hub third (V7). "do an exhaustive audit of the sk-doc skill across every dimension and give me a final verdict" went to `sk-doc` (H6).
 - **The hub tops where it should not.** "review my PR" (A3, floored), "convene several models to stress-test the architecture decision" (H3b, floored), and a code task that mentions `--depth-mode` (N15).
-- **Iteration phrasing with an executor.** Gate 4 holds where the row exists: in E2, E4, E5 and E6 the hub led `cli-external-orchestration` by 0.001 and carried the command. In E1 and E3 the hub led by the same margin with no row, so Gate 4's second sentence has nothing to apply to.
+- **Iteration phrasing with an executor.** Gate 4 holds where the row exists: in E2, E4, E5 and E6 the hub led `system-cli-orchestration` by 0.001 and carried the command. In E1 and E3 the hub led by the same margin with no row, so Gate 4's second sentence has nothing to apply to.
 
 ### G8. Drift between the skill, the command documents and the advisor. Confirmed.
 

@@ -57,7 +57,7 @@ A code task now gets the discipline that fits it. Implementation loads scope dis
 |------|--------|---------|
 | `.skilled/skills/sk-code/ROUTER.md` | Modified | Four references in their intents and in the shared controls |
 | `.skilled/skills/sk-code/SKILL.md`, `README.md`, `shared/README.md` | Modified | List the four references |
-| `.skilled/skills/cli-external-orchestration/SKILL.md`, `README.md` | Modified | ALWAYS rule and rows for the delegation reference |
+| `.skilled/skills/system-cli-orchestration/SKILL.md`, `README.md` | Modified | ALWAYS rule and rows for the delegation reference |
 | `.skilled/skills/sk-git/ROUTER.md`, `SKILL.md`, `README.md` | Modified | FINISH loads blast-radius |
 | `.skilled/skills/sk-doc/ROUTER.md`, `sk-create-skill/ROUTER.md`, `manual-testing-playbook/token-cost-baseline/max-load.md` | Modified | PARENT_HUB and full-inventory lists |
 | Six moved references | Modified | Framing line, heading and version |

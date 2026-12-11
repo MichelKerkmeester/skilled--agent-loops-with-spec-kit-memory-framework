@@ -44,4 +44,4 @@ Inventory sk-doc's shipped surface: the sk-create-* leaves and registry modes, t
 - Ruled out: reading sk-create-* leaf internals — registry + command surface suffices for this angle.
 
 ## Recommended Next Focus
-Angle 6: CLI-EXTERNAL-ORCHESTRATION — the six executor packets' model rosters, auth model, sandbox/permission flags, child-dispatch preamble, self-invocation rules, pi native bridges, fan-out reachability.
+Angle 6: SYSTEM-CLI-ORCHESTRATION — the six executor packets' model rosters, auth model, sandbox/permission flags, child-dispatch preamble, self-invocation rules, pi native bridges, fan-out reachability.

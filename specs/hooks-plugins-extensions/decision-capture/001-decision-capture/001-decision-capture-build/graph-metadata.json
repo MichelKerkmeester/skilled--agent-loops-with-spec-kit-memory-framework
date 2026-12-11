@@ -52,9 +52,7 @@
       ".claude/settings.json",
       "dist/hooks/claude/session-stop.js",
       ".claude/hooks/README.md",
-      ".skilled/hooks/session-relaunch/lib/nudge.cjs",
       ".skilled/skills/.state/decision-capture/README.md",
-      ".skilled/hooks/decision-capture/claude/ask-capture-posttooluse.mjs",
       "api/index.ts",
       ".skilled/hooks/README.md"
     ],
@@ -126,18 +124,6 @@
         "source": "derived"
       },
       {
-        "name": "nudge.cjs",
-        "kind": "file",
-        "path": ".skilled/hooks/session-relaunch/lib/nudge.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "ask-capture-posttooluse.mjs",
-        "kind": "file",
-        "path": ".skilled/hooks/decision-capture/claude/ask-capture-posttooluse.mjs",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -202,11 +188,23 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Data Flow The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Operator answers to AI questions are not captured in a consistent decision record",
     "created_at": "2026-11-01T07:16:09Z",
-    "last_save_at": "2026-11-15T07:18:26.019Z",
+    "last_save_at": "2026-12-11T15:11:16.540Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [

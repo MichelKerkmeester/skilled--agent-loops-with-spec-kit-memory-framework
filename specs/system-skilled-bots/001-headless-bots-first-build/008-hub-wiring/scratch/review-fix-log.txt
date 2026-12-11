@@ -161,8 +161,7 @@ RESULT: PASSED
 
 === [router-intent-signals check after regen] 2026-11-23 15:52:09
 $ node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-router-intent-signals.cjs --check
-OK    cli-classifier               declared= 40 signals= 44 missing=  0 orphans=  0
-OK    cli-external-orchestration   declared=107 signals=114 missing=  0 orphans=  0
+OK    system-cli-orchestration   declared=107 signals=114 missing=  0 orphans=  0
 OK    cli-orca                     declared=  9 signals= 17 missing=  0 orphans=  0
 OK    mcp-browser-use              declared= 50 signals= 75 missing=  0 orphans=  0
 OK    mcp-code-mode                declared=  9 signals= 15 missing=  0 orphans=  0
@@ -275,8 +274,7 @@ all 67 served copies match their authored files
 
 === [gate: guard] 2026-11-23 15:52:52
 $ node .skilled/bin/compiled-route-guard.cjs
-  cli-classifier              fresh
-  cli-external-orchestration  fresh
+  system-cli-orchestration  fresh
   mcp-browser-use             fresh
   mcp-tooling                 fresh
   sk-code                     fresh
@@ -318,14 +316,6 @@ OK: parent-skill-check — all hard invariants passed, 0 warnings
 
 === [gate: hub vocabulary source (all hubs)] 2026-11-23 15:53:17
 $ node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-hub-vocabulary-source.cjs 2>&1 | grep -vE '^OK' 
-  stage-two-reverse cli-jev: "shape a jev question" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
-  stage-two-reverse cli-jev: "several jev questions" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
-  stage-two-reverse cli-jev: "jev question card" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
-  stage-two-reverse cli-jev: "jev model id" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
-  stage-two-reverse cli-jev: "jev official provider" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
-  stage-two-reverse cli-jev: "jev auth status" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
-  stage-two-reverse cli-jev: "jev mcp host" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
-  stage-two-reverse cli-jev: "jev mcp server" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
   stage-two-reverse cli-opencode: "full plugin runtime" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
   stage-two-reverse cli-opencode: "ablation suite" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
   stage-two-reverse cli-claude-code: "anthropic cli" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
@@ -407,8 +397,6 @@ DRIFT mcp-browser-use              alias=0 stage-two=2 triggers=0 packets=0 stag
   stage-two-reverse sk-create-readme: "hook's readme" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
   stage-two-reverse sk-create-readme: "readme for the ask-surface-guard hook" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
   stage-two-reverse sk-create-readme: "ask-surface-guard hook readme" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
-  stage-two-reverse sk-create-readme: "readme for the classifier-injection-screen hook" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
-  stage-two-reverse sk-create-readme: "classifier-injection-screen hook readme" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
   stage-two-reverse sk-create-readme: "readme for the cli-dispatch hook" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
   stage-two-reverse sk-create-readme: "cli-dispatch hook readme" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
   stage-two-reverse sk-create-readme: "readme for the codex-global-hooks-check hook" is an intent keyword in ROUTER.md that hub-router.json vocabulary does not route
@@ -565,8 +553,7 @@ RESULT: PASSED
 
 === [gate: hub vocabulary source (all hubs), hub verdict lines and real exit] 2026-11-23 15:53:32
 $ node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-hub-vocabulary-source.cjs > /private/tmp/claude-501/-Users-michelkerkmeester-MEGA-Development-Skilled/b45d76ec-5de0-4fa3-8716-74ef78beca38/scratchpad/vs.txt 2>&1; rc=$?; grep -E '^(OK|DRIFT|FAIL|STALE)|checked=|RESULT' /private/tmp/claude-501/-Users-michelkerkmeester-MEGA-Development-Skilled/b45d76ec-5de0-4fa3-8716-74ef78beca38/scratchpad/vs.txt; echo node-exit=$rc; git stash list >/dev/null; exit $rc
-OK    cli-classifier               alias=0 stage-two=0 triggers=0 packets=0 stage-two-reverse=8
-OK    cli-external-orchestration   alias=0 stage-two=0 triggers=0 packets=0 stage-two-reverse=31
+OK    system-cli-orchestration   alias=0 stage-two=0 triggers=0 packets=0 stage-two-reverse=31
 DRIFT mcp-browser-use              alias=0 stage-two=2 triggers=0 packets=0 stage-two-reverse=1
 OK    mcp-tooling                  alias=0 stage-two=0 triggers=0 packets=0 stage-two-reverse=1
 OK    sk-code                      alias=0 stage-two=0 triggers=0 packets=0 stage-two-reverse=0
@@ -580,7 +567,7 @@ node-exit=1
 (exit 1)
 
 === [baseline for vocabulary source on HEAD hub files: is the drift pre-existing] 2026-11-23 15:53:32
-$ git diff --quiet HEAD -- .skilled/skills/cli-external-orchestration .skilled/skills/mcp-tooling && echo 'drift hubs have no working-tree edits'
+$ git diff --quiet HEAD -- .skilled/skills/system-cli-orchestration .skilled/skills/mcp-tooling && echo 'drift hubs have no working-tree edits'
 drift hubs have no working-tree edits
 (exit 0)
 
@@ -646,8 +633,7 @@ $ set -o pipefail; node --test .skilled/bin/tests/compiled-route-*.test.cjs 2>&1
 
 === [gate: admission --all] 2026-11-23 15:54:03
 $ node .skilled/bin/compiled-route-admission.cjs --all
-  cli-classifier              pass                    4 pass, 0 drift, 0 stale, 0 n/a
-  cli-external-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold
+  system-cli-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold
   mcp-browser-use             pass                    7 pass, 0 drift, 0 stale, 0 n/a
   mcp-tooling                 pass                    12 pass, 0 drift, 0 stale, 0 n/a
   sk-code                     pass                    9 pass, 0 drift, 0 stale, 0 n/a
@@ -684,19 +670,19 @@ $ bash specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/sc
 for l in open(sys.argv[1]):
     r=json.loads(l); print(r["kind"],"|",r["prompt"],"| exit",r["exit"],"| bots pos",r["bots_position"],"conf",r["bots_confidence"],"| top3",r["top3"])' specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/scratch/stage-one-after-review-fix.jsonl; exit $rc
 gate | write a new BOT.md for a nightly dependency check bot | exit 0 | bots pos 1 conf 0.929 | top3 [['system-skilled-bots', 0.929, True], ['sk-doc', 0.82, True], ['system-spec-kit', 0.82, True]]
-gate | run the nightly-digest bot by hand | exit 0 | bots pos 1 conf 0.928 | top3 [['system-skilled-bots', 0.928, True], ['cli-external-orchestration', 0.82, True], ['system-deep-loop', 0.82, True]]
+gate | run the nightly-digest bot by hand | exit 0 | bots pos 1 conf 0.928 | top3 [['system-skilled-bots', 0.928, True], ['system-cli-orchestration', 0.82, True], ['system-deep-loop', 0.82, True]]
 gate | install the launchd schedule for my nightly-digest bot | exit 0 | bots pos 1 conf 0.95 | top3 [['system-skilled-bots', 0.95, True]]
 gate | show me the status of my bots and their last runs | exit 0 | bots pos None conf None | top3 []
 gate | what is waiting in my bots inbox | exit 0 | bots pos 1 conf 0.855 | top3 [['system-skilled-bots', 0.855, True]]
 gate | answer the open needs-you question for the release bot | exit 0 | bots pos 1 conf 0.91 | top3 [['system-skilled-bots', 0.91, True], ['system-deep-loop', 0.591, True], ['system-spec-kit', 0.56, True]]
-new | run my nightly bot | exit 0 | bots pos 1 conf 0.942 | top3 [['system-skilled-bots', 0.942, True], ['mcp-code-mode', 0.82, True], ['cli-external-orchestration', 0.82, True]]
+new | run my nightly bot | exit 0 | bots pos 1 conf 0.942 | top3 [['system-skilled-bots', 0.942, True], ['mcp-code-mode', 0.82, True], ['system-cli-orchestration', 0.82, True]]
 new | kick off the nightly-digest bot | exit 0 | bots pos 1 conf 0.922 | top3 [['system-skilled-bots', 0.922, True]]
-new | run the nightly bot now | exit 0 | bots pos 1 conf 0.942 | top3 [['system-skilled-bots', 0.942, True], ['mcp-code-mode', 0.82, True], ['cli-external-orchestration', 0.82, True]]
+new | run the nightly bot now | exit 0 | bots pos 1 conf 0.942 | top3 [['system-skilled-bots', 0.942, True], ['mcp-code-mode', 0.82, True], ['system-cli-orchestration', 0.82, True]]
 new | pause the nightly-digest bot | exit 0 | bots pos 1 conf 0.924 | top3 [['system-skilled-bots', 0.924, True]]
 new | install the schedule for the nightly-digest bot | exit 0 | bots pos 1 conf 0.916 | top3 [['system-skilled-bots', 0.916, True]]
 ood | run the tests | exit 0 | bots pos 5 conf 0.82 | top3 [['sk-code', 0.82, True], ['sk-doc', 0.82, True], ['mcp-code-mode', 0.82, True]]
 ood | status of the build | exit 0 | bots pos 3 conf 0.82 | top3 [['sk-code', 0.82, True], ['system-skill-advisor', 0.82, True], ['system-skilled-bots', 0.82, True]]
-ood | author a skill | exit 0 | bots pos 6 conf 0.621 | top3 [['sk-doc', 0.845, True], ['cli-external-orchestration', 0.72, True], ['mcp-code-mode', 0.72, True]]
+ood | author a skill | exit 0 | bots pos 6 conf 0.621 | top3 [['sk-doc', 0.845, True], ['system-cli-orchestration', 0.72, True], ['mcp-code-mode', 0.72, True]]
 ood | schedule a meeting for tomorrow | exit 0 | bots pos None conf None | top3 []
 ood | update skilled now | exit 0 | bots pos 1 conf 0.82 | top3 [['system-skilled-bots', 0.82, True], ['system-skilled-doctor', 0.82, True], ['sk-git', 0.82, True]]
 ood | is my skilled install healthy | exit 0 | bots pos 2 conf 0.614 | top3 [['system-skilled-doctor', 0.648, True], ['system-skilled-bots', 0.614, True], ['command-doctor-setup', 0.916, True]]
@@ -734,19 +720,19 @@ $ bash specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/sc
 for l in open(sys.argv[1]):
     r=json.loads(l); print(r["kind"],"|",r["prompt"],"| exit",r["exit"],"| bots pos",r["bots_position"],"conf",r["bots_confidence"],"| top3",r["top3"])' specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/scratch/stage-one-after-review-fix.jsonl; exit $rc
 gate | write a new BOT.md for a nightly dependency check bot | exit 0 | bots pos 1 conf 0.929 | top3 [['system-skilled-bots', 0.929, True], ['sk-doc', 0.82, True], ['system-spec-kit', 0.82, True]]
-gate | run the nightly-digest bot by hand | exit 0 | bots pos 1 conf 0.928 | top3 [['system-skilled-bots', 0.928, True], ['cli-external-orchestration', 0.82, True], ['system-deep-loop', 0.82, True]]
+gate | run the nightly-digest bot by hand | exit 0 | bots pos 1 conf 0.928 | top3 [['system-skilled-bots', 0.928, True], ['system-cli-orchestration', 0.82, True], ['system-deep-loop', 0.82, True]]
 gate | install the launchd schedule for my nightly-digest bot | exit 0 | bots pos 1 conf 0.95 | top3 [['system-skilled-bots', 0.95, True]]
 gate | show me the status of my bots and their last runs | exit 0 | bots pos None conf None | top3 []
 gate | what is waiting in my bots inbox | exit 0 | bots pos 1 conf 0.855 | top3 [['system-skilled-bots', 0.855, True]]
 gate | answer the open needs-you question for the release bot | exit 0 | bots pos 1 conf 0.91 | top3 [['system-skilled-bots', 0.91, True], ['system-deep-loop', 0.591, True], ['system-spec-kit', 0.56, True]]
-new | run my nightly bot | exit 0 | bots pos 1 conf 0.942 | top3 [['system-skilled-bots', 0.942, True], ['mcp-code-mode', 0.82, True], ['cli-external-orchestration', 0.82, True]]
+new | run my nightly bot | exit 0 | bots pos 1 conf 0.942 | top3 [['system-skilled-bots', 0.942, True], ['mcp-code-mode', 0.82, True], ['system-cli-orchestration', 0.82, True]]
 new | kick off the nightly-digest bot | exit 0 | bots pos 1 conf 0.922 | top3 [['system-skilled-bots', 0.922, True]]
-new | run the nightly bot now | exit 0 | bots pos 1 conf 0.942 | top3 [['system-skilled-bots', 0.942, True], ['mcp-code-mode', 0.82, True], ['cli-external-orchestration', 0.82, True]]
+new | run the nightly bot now | exit 0 | bots pos 1 conf 0.942 | top3 [['system-skilled-bots', 0.942, True], ['mcp-code-mode', 0.82, True], ['system-cli-orchestration', 0.82, True]]
 new | pause the nightly-digest bot | exit 0 | bots pos 1 conf 0.924 | top3 [['system-skilled-bots', 0.924, True]]
 new | install the schedule for the nightly-digest bot | exit 0 | bots pos 1 conf 0.916 | top3 [['system-skilled-bots', 0.916, True]]
 ood | run the tests | exit 0 | bots pos 5 conf 0.82 | top3 [['sk-code', 0.82, True], ['sk-doc', 0.82, True], ['mcp-code-mode', 0.82, True]]
 ood | status of the build | exit 0 | bots pos 3 conf 0.82 | top3 [['sk-code', 0.82, True], ['system-skill-advisor', 0.82, True], ['system-skilled-bots', 0.82, True]]
-ood | author a skill | exit 0 | bots pos 6 conf 0.621 | top3 [['sk-doc', 0.845, True], ['cli-external-orchestration', 0.72, True], ['mcp-code-mode', 0.72, True]]
+ood | author a skill | exit 0 | bots pos 6 conf 0.621 | top3 [['sk-doc', 0.845, True], ['system-cli-orchestration', 0.72, True], ['mcp-code-mode', 0.72, True]]
 ood | schedule a meeting for tomorrow | exit 0 | bots pos None conf None | top3 []
 ood | update skilled now | exit 0 | bots pos 1 conf 0.82 | top3 [['system-skilled-bots', 0.82, True], ['system-skilled-doctor', 0.82, True], ['sk-git', 0.82, True]]
 ood | is my skilled install healthy | exit 0 | bots pos 2 conf 0.614 | top3 [['system-skilled-doctor', 0.648, True], ['system-skilled-bots', 0.614, True], ['command-doctor-setup', 0.916, True]]

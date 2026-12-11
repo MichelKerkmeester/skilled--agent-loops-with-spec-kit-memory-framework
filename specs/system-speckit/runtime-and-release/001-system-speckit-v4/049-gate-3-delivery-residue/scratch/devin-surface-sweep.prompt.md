@@ -78,7 +78,7 @@ by vocabulary: `SPEC FOLDER QUESTION`, `GATE_3_QUESTION`, `Gate-3 question`, `ga
 Sweep groups (one `subagent_explore` per group):
 1. `**/feature-catalog/**` and `**/manual-testing-playbook/**` across all skills.
 2. Skill docs: `**/SKILL.md`, `**/README.md`, `**/references/**` (especially under
-   `.skilled/skills/system-spec-kit/`, `.skilled/skills/cli-external-orchestration/`,
+   `.skilled/skills/system-spec-kit/`, `.skilled/skills/system-cli-orchestration/`,
    `.skilled/skills/sk-code/`, `.skilled/skills/system-skill-advisor/`,
    `.skilled/skills/system-deep-loop/`).
 3. Runtime trees: `.skilled/hooks/**`, `.skilled/plugins/**`, `.opencode/plugins/**`,

@@ -52,7 +52,6 @@
       "runtime/lib/validation/orchestrator.ts",
       "runtime/cli/graph/backfill-graph-metadata.ts",
       "runtime/tests/upgrade-baseline.vitest.ts",
-      "runtime/cli/tests/upgrade-legacy.vitest.ts",
       "runtime/cli/tests/graph-metadata-backfill.vitest.ts",
       "runtime/cli/spec/README.md",
       ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
@@ -60,7 +59,8 @@
       ".skilled/skills/system-spec-kit/runtime/cli/spec/upgrade-legacy.mjs",
       ".skilled/skills/system-spec-kit/runtime/lib/validation/orchestrator.ts",
       ".skilled/skills/system-spec-kit/runtime/tests/upgrade-baseline.vitest.ts",
-      ".skilled/skills/system-spec-kit/runtime/cli/tests/upgrade-legacy.vitest.ts"
+      ".skilled/skills/system-spec-kit/runtime/cli/tests/graph-metadata-backfill.vitest.ts",
+      ".skilled/skills/system-spec-kit/runtime/cli/spec/README.md"
     ],
     "entities": [
       {
@@ -127,12 +127,6 @@
         "name": "upgrade-baseline.vitest.ts",
         "kind": "test",
         "path": "runtime/tests/upgrade-baseline.vitest.ts",
-        "source": "derived"
-      },
-      {
-        "name": "upgrade-legacy.vitest.ts",
-        "kind": "test",
-        "path": "runtime/cli/tests/upgrade-legacy.vitest.ts",
         "source": "derived"
       },
       {
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Spec folders written under v3.x fail the v4 `validate.sh --strict` almost without exception",
     "created_at": "2026-09-24T09:28:01Z",
-    "last_save_at": "2026-11-10T05:48:26.519Z",
+    "last_save_at": "2026-12-11T15:11:23.561Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [

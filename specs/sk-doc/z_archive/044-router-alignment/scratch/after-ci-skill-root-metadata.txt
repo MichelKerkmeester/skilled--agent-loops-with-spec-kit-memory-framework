@@ -1,4 +1,4 @@
-OK   [H] cli-external-orchestration
+OK   [H] system-cli-orchestration
 OK   [S] mcp-code-mode
 OK   [H] mcp-tooling
 OK   [H] sk-code

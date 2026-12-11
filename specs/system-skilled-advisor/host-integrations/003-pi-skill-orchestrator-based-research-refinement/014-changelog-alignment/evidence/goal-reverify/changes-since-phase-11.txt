@@ -92,7 +92,7 @@ d73d5b161d 2026-09-27T17:19+0200 docs(specs): close the Skilled release-line pac
 .skilled/skills/system-spec-kit/runtime/hooks/claude/README.md
 
 ## compiled-route front door and route manifests
- .../activation/cli-external-orchestration/manifest.json                 | 2 +-
+ .../activation/system-cli-orchestration/manifest.json                 | 2 +-
  .../013-live-activation/activation/sk-doc/manifest.json                 | 2 +-
  2 files changed, 2 insertions(+), 2 deletions(-)
 

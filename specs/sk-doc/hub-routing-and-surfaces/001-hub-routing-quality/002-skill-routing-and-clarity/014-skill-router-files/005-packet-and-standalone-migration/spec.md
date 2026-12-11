@@ -111,7 +111,7 @@ total gold=64 scored=56 tied=3 mean_f1=0.9161 exact=49
 |-----------|-------------|-------------|
 | `.skilled/skills/sk-doc/sk-create-*/SKILL.md` (14 files) and one `ROUTER.md` per folder | Modify/Create | Batch 1, the `sk-doc` mode packets |
 | `.skilled/skills/mcp-tooling/mcp-*/SKILL.md` (8 files) and one `ROUTER.md` per folder | Modify/Create | Batch 2, the `mcp-tooling` mode packets |
-| `.skilled/skills/cli-external-orchestration/cli-*/SKILL.md` (7 files), `.skilled/skills/cli-classifier/cli-jev/SKILL.md` and one `ROUTER.md` per folder | Modify/Create | Batch 3, the CLI mode packets |
+| `.skilled/skills/system-cli-orchestration/cli-*/SKILL.md` (7 files) and one `ROUTER.md` per folder | Modify/Create | Batch 3, the CLI mode packets |
 | `.skilled/skills/sk-code/sk-code-*/SKILL.md` (4 files) | Modify/Create | Batch 4, the `sk-code` mode packets |
 | `.skilled/skills/sk-design/sk-design-*/SKILL.md` (4 files) | Modify/Create | Batch 4, the `sk-design` mode packets |
 | `.skilled/skills/system-deep-loop/deep-*/SKILL.md` (3 files) | Modify/Create | Batch 4, the `system-deep-loop` mode packets |

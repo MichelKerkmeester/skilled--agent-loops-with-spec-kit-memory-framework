@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin",
+  "parent_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "vibe 3 2 1 repin",
+      "phase 25 vibe 3 2 1 repin",
+      "vibe thinking flag max",
+      "vibe 3.2.1 pin",
+      "vibe 3 2 1 repin plan",
+      "vibe 3 2 1 repin tasks",
+      "vibe 3 2 1 repin acceptance criteria",
+      "vibe 3 2 1 repin goal",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "vibe 3 2 1 repin implementation summary"
+    ],
+    "key_topics": [
+      "vibe",
+      "repin",
+      "phase",
+      "thinking",
+      "flag",
+      "max",
+      "pin",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/sk-prompt/SKILL.md",
+      ".skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs",
+      ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/references/conversation-scenarios.md",
+      ".skilled/hooks/session-handover/tests/skilled-loop-wrapper-launch-arguments.test.cjs",
+      ".vibe/README.md",
+      ".vibe/SYNC.md",
+      ".vibe/config.toml",
+      ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/hard-rules.json",
+      ".skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.test.mjs",
+      ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor/vibe-stub.cjs",
+      ".vibe/hooks.toml",
+      "evidence/export-vib-cli-001.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-prompt/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "dispatch-rule-checks.mjs",
+        "kind": "file",
+        "path": ".skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "conversation-scenarios.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/references/conversation-scenarios.md",
+        "source": "derived"
+      },
+      {
+        "name": "skilled-loop-wrapper-launch-arguments.test.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/session-handover/tests/skilled-loop-wrapper-launch-arguments.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".vibe/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "SYNC.md",
+        "kind": "doc",
+        "path": ".vibe/SYNC.md",
+        "source": "derived"
+      },
+      {
+        "name": "config.toml",
+        "kind": "file",
+        "path": ".vibe/config.toml",
+        "source": "derived"
+      },
+      {
+        "name": "hard-rules.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/hard-rules.json",
+        "source": "derived"
+      },
+      {
+        "name": "dispatch-rule-checks.test.mjs",
+        "kind": "file",
+        "path": ".skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.test.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-run.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "vibe-stub.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor/vibe-stub.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.toml",
+        "kind": "file",
+        "path": ".vibe/hooks.toml",
+        "source": "derived"
+      },
+      {
+        "name": "export-vib-cli-001.json",
+        "kind": "config",
+        "path": "evidence/export-vib-cli-001.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Mistral Vibe",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`vibe --version` prints 3.2.1, and the packet's preflight and the deep-loop runner refuse any version but 3.1.2, so no Vibe dispatch can start",
+    "created_at": "2026-12-05T12:41:57Z",
+    "last_save_at": "2026-12-11T15:09:09.390Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:224cfa65526b23b1552b181316d1efbac0ece4dd3b3c87ce0fe1fc0da66218b4",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "195da7e22ac42fc67494d1924b0b4656535598adaf436e3538afec19d1b9d82f",
+      "plan.md": "543dc42c24a1081c3814dd12be269e4b12aa61f972db172fb9c9060bee8b970c",
+      "tasks.md": "5b004886fefaf447023f5e115ee810c7f5dd4eb3d4dc8548569c116b0c07c315",
+      "implementation-summary.md": "94454b5696e0ce2aca4f64468d66a997aa08c8ef5120aeb3b5ec9de1a4f6d2c1"
+    },
+    "last_active_at": null
+  }
+}

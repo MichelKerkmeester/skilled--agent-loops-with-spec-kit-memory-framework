@@ -1,7 +1,7 @@
 <!-- dispatch: pi CP-003; ledger: 2026-09-26T22:16:00Z 2026-09-26T22:18:16Z 0 136 -->
 
 RESULT: PASS | scenario=CP-003 | runtime=pi
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | sandboxed `skill-advisor.cjs advisor_recommend` with `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1` (DB+socket isolated) | 0 | `recommendations: []`, `freshness: "unavailable"`, `trustState.reason: "ADVISOR_DISABLED"`, warnings `["ADVISOR_DISABLED"]` | `recommendations: []`, `freshness: "unavailable"`, `ADVISOR_DISABLED` | yes |

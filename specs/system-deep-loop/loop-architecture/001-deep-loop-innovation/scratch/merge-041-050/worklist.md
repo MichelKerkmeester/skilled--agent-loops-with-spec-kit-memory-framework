@@ -43,7 +43,7 @@ and `049` (17) keep their numbers; only the parent path changes. The 036 parent 
   inside other packets' fan-out research trees and the ten moved trees themselves.
 - Precise-slug census outside the moved trees (excluding `containment` paths): 30 files
   (`baseline-census-external.txt`), of which the live referrers needing a decision are the
-  `.skilled` generated artifacts, `specs/cli-external-orchestration/073-…` (narrative mention),
+  `.skilled` generated artifacts, `specs/system-cli-orchestration/073-…` (narrative mention),
   `specs/agents/009-…` live docs, `specs/sk-doc/049-…` (one row), `specs/system-speckit/033-…`
   live docs, and `specs/descriptions.json`.
 - The 036-scoped sweep pre-move returns 19 hits, all in

@@ -18,7 +18,7 @@ _memory:
     key_files:
       - ".opencode/skills/sk-doc/graph-metadata.json"
       - ".opencode/skills/sk-doc/hub-router.json"
-      - ".opencode/skills/cli-external-orchestration/hub-router.json"
+      - ".opencode/skills/system-cli-orchestration/hub-router.json"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "2026-09-02-052-004-cross-hub-vocabulary"
@@ -110,8 +110,8 @@ routing improved.
 | `.opencode/skills/sk-code/graph-metadata.json` | Modified (`e96760aa3b`) | The three bare tokens qualified to the code sense they meant |
 | `.opencode/skills/sk-doc/graph-metadata.json` | Modified (`e96760aa3b`, 21 lines) | The documentation hub given the phrasings people use rather than the labels it had |
 | `.opencode/skills/sk-doc/hub-router.json` | Modified (`add6602050`, `aa11c2b622`) | Stage-two classes for phrases that reached the hub and dropped |
-| `.opencode/skills/cli-external-orchestration/hub-router.json` | Modified (`aa11c2b622`, 47 lines) | Executor routing rebuilt around the compiled route |
-| `.opencode/skills/cli-external-orchestration/mode-registry.json` | Modified (`aa11c2b622`) | Mode declarations aligned with the router |
+| `.opencode/skills/system-cli-orchestration/hub-router.json` | Modified (`aa11c2b622`, 47 lines) | Executor routing rebuilt around the compiled route |
+| `.opencode/skills/system-cli-orchestration/mode-registry.json` | Modified (`aa11c2b622`) | Mode declarations aligned with the router |
 | `.../mcp-server/lib/scorer/executor-delegation.ts` | Modified (`aa11c2b622`) | The override lifts the hub instead of inserting a routeless rank-one entry |
 | `.../scripts/routing-accuracy/holdout-prompts.jsonl` and `scorer-eval-baseline.json` | Modified (`aa11c2b622`) | Gold labels re-captured, accuracy metrics byte-identical to baseline |
 | `.../013-live-activation/activation/*/manifest.json` | Modified (`e96760aa3b`, `add6602050`, `aa11c2b622`) | Compiled-route manifests regenerated in the same commit as each routing edit |

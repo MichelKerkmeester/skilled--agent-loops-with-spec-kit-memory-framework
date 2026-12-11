@@ -83,7 +83,7 @@
     },
     "51": {
       "label": "intended",
-      "path": "specs/cli-jev/003-cli-jev-workflow-integration/007-classifier-deep-research/spec.md",
+      "path": "",
       "votes": {
         "swe": "intended",
         "glm": "intended",

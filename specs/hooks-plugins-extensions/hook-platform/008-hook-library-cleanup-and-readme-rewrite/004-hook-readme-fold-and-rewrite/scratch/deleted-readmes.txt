@@ -1,4 +1,3 @@
-hooks/classifier-injection-screen/opencode/README.md
 hooks/cli-dispatch/opencode/README.md
 hooks/codex-global-hooks-check/claude/README.md
 hooks/codex-global-hooks-check/cursor/README.md

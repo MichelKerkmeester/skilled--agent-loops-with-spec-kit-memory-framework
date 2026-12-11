@@ -104,7 +104,6 @@ Flags can be set as environment variables **or** in a config file: copy `.skille
 | `SYSTEM_SESSION_CLEANUP_DISABLED` | unset (enabled) | truthy disable flag | Disables session cleanup and teardown. No aliases. | `.skilled/scripts/session-cleanup.sh`, `.opencode/plugins/session-cleanup.js` |
 | `SYSTEM_HOOK_INSTALL_DISABLED` | unset (enabled) | truthy disable flag | Disables Codex hook installation and check mode. No aliases. | `.skilled/bin/install-codex-hooks.mjs`, `hooks/pi/session-start-advisories.ts` |
 | `SYSTEM_GIT_COMMIT_HOOKS_DISABLED` | unset (enabled) | truthy disable flag | Emergency-off switch for the pre-commit chain. No aliases. Unset keeps every pre-commit gate active. The mass-deletion gate belongs to pre-push and has its own switch. | `.skilled/scripts/git-hooks/pre-commit` |
-| `SYSTEM_INJECTION_SCREEN_DISABLED` | unset (enabled when a Jev credential is stored) | truthy disable flag | Disables the injection-screen advisory on the runtimes that wire it (Claude Code, Devin, OpenCode, Pi). The Jev feature switches also turn it off: `JEV_FEATURE_INJECTION_SCREEN=0` and `JEV_FEATURES=0`. | `.skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs` |
 | `SYSTEM_LIVE_SYNC_DISABLED` | unset (enabled) | truthy disable flag | Master switch for the whole live-sync loop: post-commit autosync publish, SessionStart primary reconcile, IDE follower auto-start, and self-heal hook auto-install. No aliases. | `.skilled/scripts/git-hooks/post-commit`, `.skilled/bin/check-git-hooks.sh`, `.skilled/bin/git-primary-reconcile.sh`, `.skilled/bin/git-live-follow.sh` |
 | `SYSTEM_PRIMARY_RECONCILE_DISABLED` | unset (enabled) | truthy disable flag | Disables SessionStart reconciliation of the clean primary live checkout only. Publish, follower, and self-heal legs keep running. No aliases. | `.skilled/bin/git-primary-reconcile.sh` |
 | `SYSTEM_LIVE_FOLLOW_DISABLED` | unset (enabled) | truthy disable flag | Disables the IDE checkout follower auto-start only. The publish and self-heal legs keep running. No aliases. | `.skilled/bin/git-live-follow.sh` |
@@ -443,18 +442,6 @@ Mistral Vibe configuration names are listed here without values. The dispatch ru
 A Vibe lineage also receives `SPECKIT_DIST_AUTO_REBUILD=0`. Every lineage runs the session-start dist check, and that check's default self-heal compiles into the checkout, so sibling lineages starting together would race one build. With the switch off, the lineage keeps the staleness warning and the parent session keeps the rebuild. The switch never disables the check itself; [the hook kill-switches](#hook-kill-switches) carry its general meaning.
 
 ---
-
-## JEV CLASSIFIER FEATURES
-
-Features that ask Typesafe's Jev classifier one measured question each. Every one runs by default once `jev` is on PATH and `jev auth status --provider <JEV_PROVIDER>` passes, and none runs without that credential. A switch set to `0`, `false`, `no` or `off` turns its feature off. The environment is read first, then `.skilled/hooks/hook-flags.env`. No feature ever blocks work: each one advises or scores.
-
-| Variable | Default | Type | Description | Source |
-|----------|---------|------|-------------|--------|
-| `JEV_FEATURES` | unset (on) | boolean (off `0`/`false`/`no`/`off`) | Master switch. Off stops every feature below. | `.skilled/skills/cli-classifier/shared/scripts/jev-features.mjs` |
-| `JEV_FEATURE_CITE_DRIFT` | unset (on) | boolean (off `0`/`false`/`no`/`off`) | Citation drift advisory at the end of `validate_document.py`'s human report. `SKDOC_CITE_DRIFT_CHECK=0` still turns it off. | `.skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs`, `.skilled/skills/sk-doc/shared/scripts/validate_document.py` |
-| `JEV_FEATURE_INJECTION_SCREEN` | unset (on) | boolean (off `0`/`false`/`no`/`off`) | PostToolUse screen of fetched web text on Claude Code, Devin, OpenCode and Pi. Adds one advisory line when a section reads as instructions aimed at an AI agent. | `.skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.mjs` |
-| `JEV_PROVIDER` | `official` | string | Jev provider every feature asks and checks the credential for. | `.skilled/skills/cli-classifier/shared/scripts/jev-features.mjs` |
-| `JEV_TRANSPORT` | unset (Pi first) | string (`jev` or `pi`) | `jev` skips Pi's classifier and always uses the jev CLI. | `.skilled/skills/cli-classifier/shared/scripts/jev-transport.mjs` |
 
 ## ENV SECRET GUARD
 

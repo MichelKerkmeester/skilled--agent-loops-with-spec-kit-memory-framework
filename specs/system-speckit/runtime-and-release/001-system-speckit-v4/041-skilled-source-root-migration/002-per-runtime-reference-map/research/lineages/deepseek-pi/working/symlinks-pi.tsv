@@ -15,5 +15,5 @@
 .pi/extensions/spec-gate-classify.ts	../../.opencode/skills/system-spec-kit/runtime/hooks/pi/spec-gate-classify.ts	yes	no	.opencode/skills/system-spec-kit/runtime/hooks/pi/spec-gate-classify.ts
 .pi/extensions/spec-gate-enforce.ts	../../.opencode/skills/system-spec-kit/runtime/hooks/pi/spec-gate-enforce.ts	yes	no	.opencode/skills/system-spec-kit/runtime/hooks/pi/spec-gate-enforce.ts
 .pi/extensions/task-dispatch-guard.ts	../../.opencode/hooks/task-dispatch/pi/task-dispatch-guard.ts	yes	no	.opencode/hooks/task-dispatch/pi/task-dispatch-guard.ts
-.pi/manual-testing-playbook	../.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook	yes	no	.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook
+.pi/manual-testing-playbook	../.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook	yes	no	.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook
 .pi/skills	../.opencode/skills	yes	no	.opencode/skills

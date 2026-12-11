@@ -216,8 +216,6 @@ I'll start by reading the code sources and docs.
 [0m→ [0mRead .skilled/commands/deep/assets/deep-research.yaml [90m[limit=120, offset=460][0m
 > build · deepseek-v4.1-flash
 [0m$ [0mcd /Users/michelkerkmeester/worktrees/public/455-expansive-depth-integration && rg -n "not required for severity|severity coverage" --glob '!**/node_modules/**' . | head -20
-./specs/cli-classifier/003-cli-jev-workflow-integration/029-p0-reread-order/scratch/w4-build/design.md:9:| `.skilled/skills/system-deep-loop/deep-review/references/protocol/completion-criteria.md:61-63` | ok — severity coverage, advisory `riskScore`, adversarial replay |
-./specs/cli-classifier/003-cli-jev-workflow-integration/029-p0-reread-order/goal.md:103:| Seam check (2026-09-29) | Every R10 citation resolves with no drift: `deep-review/references/protocol/completion-criteria.md:61-63` (severity coverage, `riskScore`, adversarial replay), `:75` (verdict logic) and `runtime/lib/blinded-adjudication/mode-adapters.ts:59` (`legacy-canonical-shadow-only`), `:63-72` (`createDeepReviewAdjudicationRequest`) |
 ./.skilled/agents/deep-review.md:343:| **Custom (configured)** | A configured custom dimension such as `performance`: the property its name states, judged under the shared P0/P1/P2 doctrine. It follows the canonical four and is not required for severity coverage |
 ./.skilled/commands/deep/assets/deep-review.yaml:2598:      - { priority: 5, name: "<custom>", checks: "A configured custom dimension: review the target for the property its name states, under the shared P0-P2 doctrine. It follows the canonical four in configured order and is not required for severity coverage." }
 ./.skilled/skills/system-deep-loop/deep-review/README.md:45:The four canonical dimensions are configured by default. Every configured dimension is required for coverage, so the loop can stop clean only after each one has been audited. A custom dimension you configure, such as `performance`, is reviewed after the canonical four. Correctness and security are the two the mode contract marks as required for severity coverage.
@@ -404,7 +402,7 @@ dbeddaf20ba fix(system-deep-loop): carry research leaf fields to the state log
 18d9cccb4d4 feat(system-deep-loop): partition the review frontier across fan-out lineages
 aa30dc28f77 feat(system-deep-loop): partition the research frontier across fan-out lineages
 1e6742548a2 Merge remote-tracking branch 'origin/main' into worktrees/383-mistral-vibe-runtime
-36ddad5062d feat(cli-external-orchestration): add Mistral Vibe as a runtime mode
+36ddad5062d feat(system-cli-orchestration): add Mistral Vibe as a runtime mode
 == .skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs
 9e0b02c49a6 fix(system-deep-loop): repair expansive review frontier defects from the pilot
 0ed468b7659 feat(deep): wire the expansive review frontier into the review workflow

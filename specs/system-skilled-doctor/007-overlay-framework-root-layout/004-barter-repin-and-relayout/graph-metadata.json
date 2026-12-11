@@ -49,8 +49,7 @@
       ".opencode/package-lock.json",
       ".skilled/commands/doctor/scripts/overlay-engine.cjs",
       ".skilled/commands/doctor/_routes.yaml",
-      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json",
       ".skilled/commands/doctor/overlay.md"
     ],
     "entities": [
@@ -105,13 +104,7 @@
       {
         "name": "manifest.json",
         "kind": "config",
-        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json",
-        "source": "derived"
-      },
-      {
-        "name": "skill-graph.json",
-        "kind": "config",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json",
         "source": "derived"
       },
       {
@@ -197,11 +190,17 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Barter's vendored tree is pinned to Skilled `b0a3b9f2edbf0dde902929b69c6db5afd051f418` (`BO/overlay-manifest.json:6`), whose engine refuses any `overlayDir` that climbs out of the tree (`names a folder outside the tree root`, vendored `overlay-engine.cjs:443`)",
     "created_at": "2026-11-20T10:11:41Z",
-    "last_save_at": "2026-11-20T15:28:00.964Z",
+    "last_save_at": "2026-12-11T15:09:20.408Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,12 +210,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8441cb555d50baf6ae8a490f26859a28a19ada4ca5ab99d32c81b3640fc7af69",
+    "source_fingerprint": "sha256:dbaa15661b33a86c617c87820947ee90c3d592cd1084ab6171542d35029cc6d6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "c82e08112242e4cae89da10d8540971165a76b3a711cf3b83cb14d038973d9bf",
       "plan.md": "bb1a6f950cddfac8ff19a790cc635a6087973ab12b242a09bbd5dcd6fd420ac8",
-      "tasks.md": "cda10bc62745d5c012c5380da75cb7c574d8214241526949da49ee26454609d4",
+      "tasks.md": "5027d7d7829aec424fa6601d0941b24ff92f4df81c0cf8810c310377686c025c",
       "implementation-summary.md": "ac3b1aff263115500acaa8122ca1ce700aef3fb23514731a5d74cdba7e03d4d0"
     },
     "last_active_at": null

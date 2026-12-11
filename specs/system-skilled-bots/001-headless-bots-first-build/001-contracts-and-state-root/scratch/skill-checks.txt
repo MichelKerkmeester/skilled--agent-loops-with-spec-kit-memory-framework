@@ -3,8 +3,7 @@
 # Folder contents: .skilled/skills/system-skilled-bots/runtime/package-lock.json .skilled/skills/system-skilled-bots/runtime/package.json .skilled/skills/system-skilled-bots/runtime/tsconfig.json .skilled/skills/system-skilled-bots/runtime/vitest.config.ts 
 
 $ node .skilled/bin/compiled-route-guard.cjs
-  cli-classifier              fresh
-  cli-external-orchestration  fresh
+  system-cli-orchestration  fresh
   mcp-browser-use             fresh
   mcp-tooling                 fresh
   sk-code                     fresh
@@ -16,8 +15,7 @@ All hubs fresh or excused: serving matches inputs, and the runtime matches its s
 exit=0
 
 $ node .skilled/bin/compiled-route-admission.cjs --all --warn-only
-  cli-classifier              pass                    4 pass, 0 drift, 0 stale, 0 n/a
-  cli-external-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold
+  system-cli-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold
   mcp-browser-use             pass                    7 pass, 0 drift, 0 stale, 0 n/a
   mcp-tooling                 pass                    12 pass, 0 drift, 0 stale, 0 n/a
   sk-code                     pass                    9 pass, 0 drift, 0 stale, 0 n/a
@@ -90,7 +88,7 @@ $ printf '{"prompt":"run a scheduled bot"}' | node .skilled/bin/skill-advisor.cj
         "confidenceFloored": true
       },
       {
-        "skillId": "cli-external-orchestration",
+        "skillId": "system-cli-orchestration",
      
 exit=0 (rerun on its own: the first capture lost the status)
 

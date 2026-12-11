@@ -48,8 +48,8 @@
       "scratch/dsh-control-events.jsonl",
       "scratch/dsh-probe-events.jsonl",
       "scratch/verdict.md",
-      ".skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md",
-      ".skilled/skills/cli-external-orchestration/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/SKILL.md",
       ".skilled/agents/README.txt"
     ],
     "entities": [
@@ -134,7 +134,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md",
         "source": "derived"
       },
       {
@@ -200,7 +200,7 @@
     ],
     "causal_summary": "Rule 7 of `cli-deepseek-harness/SKILL.md` requires every dispatch to inline the agent persona, and the personas name Read, Grep and Glob",
     "created_at": "2026-11-14T15:48:57Z",
-    "last_save_at": "2026-11-19T17:35:08.485Z",
+    "last_save_at": "2026-12-11T15:08:49.134Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,12 +210,12 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c28c66166ab3b489f51c06556eb39d03e6f04c26832e913342d2b5cc0ae701c0",
+    "source_fingerprint": "sha256:312863c5f893f0574628c786089a4b2cabc9afdc22860411f3aed8c1bd3dc8d2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "f4c50145059d385ad513e3171e8b824344492e2c2bb6bb62fb2bf8232cb0ca5d",
-      "plan.md": "88cbc3c747a090712e98e2e9de4b4e75270cda2afd9b75d22a71537d61a21d8f",
-      "tasks.md": "36b3b299386cd4432015db0a868398dfd54c3cf86a66702e78fd6a69d26b9fd3",
+      "spec.md": "3955463ed87c659268496dbbb4025f02438c850f77a47c70df2244f499976589",
+      "plan.md": "404244460b42d159aa9f1e3f3196106fe2c22ce749f375225b753353db0f5f2d",
+      "tasks.md": "7387819d8ce468beb571d69e80667d80ff4515faba911b2edf9edd271b006405",
       "decision-record.md": "a1e9f88a87b7b04e1c46b297e5e0a0d60e6ddb72aba58780e6e47427a7db051e",
       "implementation-summary.md": "680e73510f13fc72f842f5952fca361b96dcd604f5b70be68893f18fb4ec22ce"
     },

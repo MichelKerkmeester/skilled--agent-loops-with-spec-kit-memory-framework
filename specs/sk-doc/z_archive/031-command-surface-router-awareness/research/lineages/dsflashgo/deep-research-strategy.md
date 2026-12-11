@@ -199,7 +199,7 @@ ROUTER.md validation, then GAP-3 fleet doctor sweep.
   (RRC-001..RRC-008; LEGACY_ROUTER_PATHS at lines 73-76). Template:
   `sk-create-skill/assets/parent-skill/parent-skill-smart-routing-template.md`.
 - **Seven hubs with root ROUTER.md:** `.opencode/skills/{sk-prompt, mcp-tooling,
-  system-deep-loop, sk-code, sk-design, sk-doc, cli-external-orchestration}/ROUTER.md`.
+  system-deep-loop, sk-code, sk-design, sk-doc, system-cli-orchestration}/ROUTER.md`.
   sk-doc ROUTER.md has `router_state: active` (line 12) and frontmatter noting relocation
   from shared/references/smart-routing.md (line 3).
 - **Grep tool confirms** smart-routing string present in `.opencode/commands` (20 hits,

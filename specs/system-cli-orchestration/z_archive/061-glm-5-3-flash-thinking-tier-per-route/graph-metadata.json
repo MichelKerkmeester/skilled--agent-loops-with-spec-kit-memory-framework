@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/061-glm-5-3-flash-thinking-tier-per-route",
+  "spec_folder": "system-cli-orchestration/z_archive/061-glm-5-3-flash-thinking-tier-per-route",
+  "parent_id": null,
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "glm-5.3-flash max not xhigh",
+      "glm thinking tier per route",
+      "fanout glm pin regression",
+      "isGlmFlashXhighPinnedModel",
+      "glm thinking tier plan",
+      "remove xhigh override",
+      "implementation",
+      "plan",
+      "tasks",
+      "glm thinking tier",
+      "glm max restored",
+      "xhigh override removed"
+    ],
+    "key_topics": [
+      "glm-5",
+      "3-flash",
+      "max",
+      "xhigh",
+      "glm",
+      "thinking",
+      "tier",
+      "per",
+      "route",
+      "fanout",
+      "pin",
+      "regression"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
+      ".opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+      ".pi/models.json",
+      ".opencode/skills/system-deep-loop/runtime/tests/unit/executor-config.vitest.ts",
+      ".opencode/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
+      ".opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "executor-config.ts",
+        "kind": "code",
+        "path": ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-run.cjs",
+        "kind": "file",
+        "path": ".opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "models.json",
+        "kind": "config",
+        "path": ".pi/models.json",
+        "source": "derived"
+      },
+      {
+        "name": "executor-config.vitest.ts",
+        "kind": "test",
+        "path": ".opencode/skills/system-deep-loop/runtime/tests/unit/executor-config.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "providers-and-models.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Commit",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Restore",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Change Type",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "The August",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow Fan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Test Files",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Commit `c523722c38` (2026-08-29), \"fix(deep-loop): pin GLM-5.3-Flash to xhigh, its real top tier, not max\", added `isGlmFlashXhighPinnedModel` to `executor-config.ts` and its mirror in `fanout-run.cjs`, forcing every model literal matching `glm-5.3-flash` to dispatch at `--thinking xhigh`",
+    "created_at": "2026-09-04T13:36:21.999Z",
+    "last_save_at": "2026-12-11T15:09:15.885Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:bc9c5c940a5ef19413fb4ec1dcd73588d716d0fa23547b758110ea51d179df64",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "fbb73724e52593905b18deadd498d9f186888df0fdc0ab01522b9cbe022818ca",
+      "plan.md": "191043c0487bc01934647587006f0b3807918476dcb98df8b2d515525f29cc17",
+      "tasks.md": "f06e73cb02646519cd3878ba70d30884e6844a1de9dd347811e43d5167a9f4a7",
+      "implementation-summary.md": "ec6f6a76cdd077f6f75500092d6a0d000408d39b6701681441c70d674e3548a3"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

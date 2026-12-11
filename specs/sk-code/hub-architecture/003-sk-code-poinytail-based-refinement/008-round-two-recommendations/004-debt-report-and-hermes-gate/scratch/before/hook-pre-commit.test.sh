@@ -410,7 +410,7 @@ setup_gate_fixture
 mkdir -p "$TMP/.opencode/skills/system-skill-advisor/runtime/scripts"
 printf '%s\n' 'echo called >> "$1/guard-calls.log"' \
   > "$TMP/.opencode/skills/system-skill-advisor/runtime/scripts/check-prompt-quality-card-sync.sh"
-stage_new ".skilled/skills/cli-external-orchestration/cli-x/SKILL.md" "cli"
+stage_new ".skilled/skills/system-cli-orchestration/cli-x/SKILL.md" "cli"
 SPECKIT_SKIP_CARD_SYNC=0 run_hook; RC=$?
 check "a .skilled prompt surface passes the card-sync gate" 0 "$RC"
 if [[ -s "$TMP/guard-calls.log" ]]; then
@@ -421,7 +421,7 @@ fi
 
 # ── 28. a missing card-sync guard blocks a staged prompt surface where the toolchain ships ──
 setup_gate_fixture toolchain
-stage_new ".opencode/skills/cli-external-orchestration/cli-x/SKILL.md" "cli"
+stage_new ".opencode/skills/system-cli-orchestration/cli-x/SKILL.md" "cli"
 SPECKIT_SKIP_CARD_SYNC=0 run_hook; RC=$?
 check "a missing card-sync guard blocks" 1 "$RC" "drift guard is missing"
 
@@ -513,7 +513,7 @@ setup_gate_fixture
 mkdir -p "$TMP/.opencode/skills/sk-code"
 echo "a skill of its own" > "$TMP/.opencode/skills/sk-code/SKILL.md"
 stage_new ".opencode/agents/probe.md" "agent"
-stage_new ".opencode/skills/cli-external-orchestration/cli-x/SKILL.md" "cli"
+stage_new ".opencode/skills/system-cli-orchestration/cli-x/SKILL.md" "cli"
 stage_new ".opencode/skills/mcp-tooling/mcp-x/scripts/doctor.sh" "doctor"
 stage_new "specs/demo/001-demo/spec.md" "# spec"
 stage_new "specs/demo/001-demo/graph-metadata.json" '{"fingerprint":"old"}'

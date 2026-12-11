@@ -1,9 +1,9 @@
 <!-- dispatch: devin 433; ledger: 2026-09-27T13:54:08Z 2026-09-27T13:55:07Z 0 58 -->
 
-I'll start by reading the scenario file and capturing the STEP 0 advisor line.Scenario read. STEP 0: the Advisor line in my context is `Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
+I'll start by reading the scenario file and capturing the STEP 0 advisor line.Scenario read. STEP 0: the Advisor line in my context is `Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
 
 Now let me verify the hook script and prerequisites exist before running the block.Prerequisites present; `gtimeout` confirmed absent. Running the scenario block verbatim, minus `gtimeout 20` on the three hook calls (deviation per task instructions).RESULT: PASS | scenario=433 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | sandbox env setup + GEN_BEFORE shasum | 0 | sandbox at /tmp/cli-playbook.*; SPECKIT_IPC_SOCKET_DIR + SYSTEM_SKILL_ADVISOR_DB_DIR pointed inside it; SPECKIT_SKILL_ADVISOR_MODEL_SERVER_ENABLED=0 | sandbox socket+db dirs, generation hash captured | yes |

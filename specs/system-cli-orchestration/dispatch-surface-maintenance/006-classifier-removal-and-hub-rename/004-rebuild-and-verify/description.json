@@ -1,0 +1,22 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/004-rebuild-and-verify",
+  "description": "Phase 4: rebuild-and-verify",
+  "keywords": [
+    "phase",
+    "rebuild-and-verify"
+  ],
+  "lastUpdated": "2026-12-11T14:22:58.158Z",
+  "specId": "004",
+  "folderSlug": "rebuild-and-verify",
+  "parentChain": [
+    "system-cli-orchestration",
+    "dispatch-surface-maintenance",
+    "006-classifier-removal-and-hub-rename"
+  ],
+  "memorySequence": 2,
+  "memoryNameHistory": [
+    "11-12-26_12-09__rebuilt-stores-and-manifests-fixed-the-hub.md",
+    "11-12-26_15-22__applied-the-two-operator-decisions-removed-the.md"
+  ]
+}

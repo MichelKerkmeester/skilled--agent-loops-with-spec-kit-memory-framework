@@ -43,7 +43,7 @@ contextType: "implementation"
 
 - [x] T003 Start scaffolded skills at `1.0.0.0` and fix the scaffolded reports index (`.skilled/skills/sk-doc/sk-create-skill/scripts/init_skill.py`)
 - [x] T004 Refresh the durable-directory manifest, drop the deleted README from the verdict baseline, follow the renamed directive heading, and bring four validator fixtures up to the current rules (`.skilled/skills/sk-doc/scripts/tests/`)
-- [x] T005 Move the cli-cursor README paragraph out of its frontmatter (`.skilled/skills/cli-external-orchestration/cli-cursor/benchmark/README.md`)
+- [x] T005 Move the cli-cursor README paragraph out of its frontmatter (`.skilled/skills/system-cli-orchestration/cli-cursor/benchmark/README.md`)
 - [x] T006 Send test runs' council graph writes to a scratch directory, with a guard test (`.skilled/skills/system-deep-loop/runtime/`)
 - [x] T007 Back up and reinstall the Codex hooks from the main checkout (`~/.codex/hooks.json`)
 - [x] T008 Rewrite 22 hook-flags imports to stay inside their own source root, and resolve each from its run location

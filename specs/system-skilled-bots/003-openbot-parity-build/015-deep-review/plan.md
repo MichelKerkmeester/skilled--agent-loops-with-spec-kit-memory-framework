@@ -154,7 +154,7 @@ The scenario re-run is the second proof. A unit suite proves the module, and a s
 
 ## 8. External orchestration
 
-This phase dispatches every review lineage and every fix worker to an external CLI. The hub owns routing and the per-mode contracts. This section names the roster, the effort policy, the fallback order and the guards. Read the hub's `SKILL.md` and the target mode's `SKILL.md` before composing any dispatch prompt, because the advisor recommendation alone does not waive that rule [SOURCE: .skilled/skills/cli-external-orchestration/SKILL.md:198]. The executor CLI is the HOW and never overrides this packet's workflow, which is the WHAT [SOURCE: .skilled/skills/cli-external-orchestration/SKILL.md:206].
+This phase dispatches every review lineage and every fix worker to an external CLI. The hub owns routing and the per-mode contracts. This section names the roster, the effort policy, the fallback order and the guards. Read the hub's `SKILL.md` and the target mode's `SKILL.md` before composing any dispatch prompt, because the advisor recommendation alone does not waive that rule [SOURCE: .skilled/skills/system-cli-orchestration/SKILL.md:198]. The executor CLI is the HOW and never overrides this packet's workflow, which is the WHAT [SOURCE: .skilled/skills/system-cli-orchestration/SKILL.md:206].
 
 ### 8.1 The roster
 
@@ -162,16 +162,16 @@ The five executors are the roster the packet's build already uses, so a review l
 
 | Label | Kind | Model | Effort | How effort reaches the model |
 |-------|------|-------|--------|------------------------------|
-| `vibe` | `cli-mistral-vibe` | `deepseek-flash` | `max` | Baked into the roster row. No reasoning flag exists, so a dispatch cannot raise or lower it [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:89] |
-| `pi` | `cli-pi` | `deepseek-v4.1-flash-1017` (provider `llmgateway`) | `high` or `max` | `--thinking`, a first-class flag independent of the model id [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md:163] |
-| `opencode` | `cli-opencode` | `opencode-go/deepseek-v4.1-flash` | `high` or `max` | The `#high` or `#max` suffix on the model id, as `-m opencode-go/deepseek-v4.1-flash#max` [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md:78] |
-| `devin` | `cli-devin` | `deepseek-v4-1-flash-max` | `max` | Baked into the model uid. There is no headless reasoning-effort flag [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:156] |
-| `codex` | `cli-codex` | `gpt-6-luna` | `xhigh` | `-c model_reasoning_effort="xhigh"` plus `-c service_tier="fast"` [SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md:125] |
+| `vibe` | `cli-mistral-vibe` | `deepseek-flash` | `max` | Baked into the roster row. No reasoning flag exists, so a dispatch cannot raise or lower it [SOURCE: .skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md:89] |
+| `pi` | `cli-pi` | `deepseek-v4.1-flash-1017` (provider `llmgateway`) | `high` or `max` | `--thinking`, a first-class flag independent of the model id [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md:163] |
+| `opencode` | `cli-opencode` | `opencode-go/deepseek-v4.1-flash` | `high` or `max` | The `#high` or `#max` suffix on the model id, as `-m opencode-go/deepseek-v4.1-flash#max` [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md:78] |
+| `devin` | `cli-devin` | `deepseek-v4-1-flash-max` | `max` | Baked into the model uid. There is no headless reasoning-effort flag [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md:156] |
+| `codex` | `cli-codex` | `gpt-6-luna` | `xhigh` | `-c model_reasoning_effort="xhigh"` plus `-c service_tier="fast"` [SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md:125] |
 
 Three roster rules follow from those rows and are not negotiable:
 
 - **GPT models go through `cli-codex` only.** `gpt-6-luna` is a Codex model, and its effort ceiling is `max` in the executor table [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:33]. No other kind in this roster carries a GPT id.
-- **Each kind's model must be on its enforced allowlist.** Vibe closes to two aliases, `deepseek-flash` and `glm-flash` [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:67]. Pi closes to its own roster, where the bare `deepseek-v4.1-flash-1017` literal is the DevPass route [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:68]. Devin closes to its own list, which carries `deepseek-v4-1-flash-max` [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:638]. An off-allowlist id fails closed. A requested CLI executor never degrades to native.
+- **Each kind's model must be on its enforced allowlist.** Vibe closes to two aliases, `deepseek-flash` and `glm-flash` [SOURCE: .skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md:67]. Pi closes to its own roster, where the bare `deepseek-v4.1-flash-1017` literal is the DevPass route [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:68]. Devin closes to its own list, which carries `deepseek-v4-1-flash-max` [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:638]. An off-allowlist id fails closed. A requested CLI executor never degrades to native.
 - **A kind receives only the flags it supports.** `cli-mistral-vibe` and `cli-devin` take no `reasoningEffort` and no `serviceTier`. `cli-pi` and `cli-opencode` take `reasoningEffort` and no `serviceTier`. `cli-codex` takes both [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:112]. Passing an unsupported field is a config error, not a silent no-op.
 
 ### 8.2 The effort policy
@@ -179,7 +179,7 @@ Three roster rules follow from those rows and are not negotiable:
 | Task shape | Effort | Why |
 |---|---|---|
 | Small and mechanical: a one-line doc correction, a rename, a test that mirrors an existing one | DeepSeek Flash `high` | The change is legible from the finding. `max` buys nothing |
-| Design or tricky: a shared record two phases both write, a seam between phases, a fix whose blast radius crosses modules | DeepSeek Flash `max` | The fix has to reconcile two contracts, and a broad brief at the cheaper tier has already been observed to read a subsystem and write nothing [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:169] |
+| Design or tricky: a shared record two phases both write, a seam between phases, a fix whose blast radius crosses modules | DeepSeek Flash `max` | The fix has to reconcile two contracts, and a broad brief at the cheaper tier has already been observed to read a subsystem and write nothing [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:169] |
 | The hardest task: a P0 whose cause is not yet located, or a fix two DeepSeek attempts failed | `gpt-6-luna` `xhigh` `fast` | The last resort, and the only route for a GPT model |
 
 Every fix worker's primary is `cli-mistral-vibe` at `deepseek-flash`, which runs at its fixed `max`, so the two DeepSeek tiers above set only the fallback tier a worker takes on `cli-pi` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/spec.md, section "EXTERNAL ORCHESTRATION"].
@@ -191,10 +191,10 @@ When a CLI runs out of usage, or Vibe answers `429` or `402`, the next executor 
 1. `vibe`, the primary for every fix worker since 2026-11-27. It bills the plan's Vibe budget, which is separate from the API budget.
 2. `pi`, the rotation default for DeepSeek Flash on DevPass and the route the roster's `lanes` preset already uses [SOURCE: .skilled/commands/assets/local-skilled-alignment/executors.json:191].
 3. `opencode`, the Go gateway's subsidized 2x usage rate.
-4. `devin`, a weekly quota, so probe it with a trivial read-only call before spending it. A quota banner alone is not proof of exhaustion, because a free-tier model still dispatches at 0% [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:237].
+4. `devin`, a weekly quota, so probe it with a trivial read-only call before spending it. A quota banner alone is not proof of exhaustion, because a free-tier model still dispatches at 0% [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md:237].
 5. `codex`, the last fallback and the only route for a GPT model.
 
-A dropped review lineage is replaced by `--count=2` on the first executor in the order that is still up, so the fan-out keeps five lineages and the review keeps five independent reads. Vibe runs in a deep loop only as a fan-out lineage beside a second executor group, and the runner refuses a single-executor run [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:190]. The fan-out therefore always holds at least one group that is not Vibe, and if only Vibe would remain, Wave 1 stops and reports rather than running Vibe alone. A dropped fix worker is replaced by the next executor at the same fallback tier.
+A dropped review lineage is replaced by `--count=2` on the first executor in the order that is still up, so the fan-out keeps five lineages and the review keeps five independent reads. Vibe runs in a deep loop only as a fan-out lineage beside a second executor group, and the runner refuses a single-executor run [SOURCE: .skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md:190]. The fan-out therefore always holds at least one group that is not Vibe, and if only Vibe would remain, Wave 1 stops and reports rather than running Vibe alone. A dropped fix worker is replaced by the next executor at the same fallback tier.
 
 ### 8.4 The dispatch shape
 
@@ -218,7 +218,7 @@ The review is one command. The caps stay at their defaults, because a fan-out ru
 
 ### 8.5 The guards
 
-- **No self-invocation.** A Vibe session refuses to dispatch a `vibe` lineage [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:131], and an OpenCode session refuses to dispatch `opencode` except as an explicit parallel-detached session, which is what a fan-out lineage is. Pi is the one exemption and may be dispatched from inside Pi [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:175]. The orchestrator therefore runs from a surface that is none of the five, or drops the kind it is running inside.
+- **No self-invocation.** A Vibe session refuses to dispatch a `vibe` lineage [SOURCE: .skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md:131], and an OpenCode session refuses to dispatch `opencode` except as an explicit parallel-detached session, which is what a fan-out lineage is. Pi is the one exemption and may be dispatched from inside Pi [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:175]. The orchestrator therefore runs from a surface that is none of the five, or drops the kind it is running inside.
 - **No nested dispatch.** A lineage never dispatches its own kind again, and a fix worker never dispatches from inside a fan-out lineage. The runner refuses both.
 - **No credential in a prompt.** A prompt names the environment variable, never its value, and no key is written into the checkout.
 - **Every child is a child.** Each dispatch sets `AI_SESSION_CHILD=1` and carries the child-dispatch preamble, because the variable makes the documentation-scope waiver true and the preamble makes it observable to a model that cannot read the environment.

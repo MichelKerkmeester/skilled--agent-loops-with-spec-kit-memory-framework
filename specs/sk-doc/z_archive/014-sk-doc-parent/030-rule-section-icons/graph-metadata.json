@@ -192,7 +192,7 @@
     ],
     "causal_summary": "SKILL.md rule sections carried an inconsistent icon convention: 13 files used `✅ ALWAYS / ❌ NEVER / ⚠️ ESCALATE IF` while the remaining rule sections were plain text",
     "created_at": "2026-07-14T17:23:02.116Z",
-    "last_save_at": "2026-10-07T18:12:27.203Z",
+    "last_save_at": "2026-12-11T15:08:59.008Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -201,13 +201,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8a1d5e129325b6d1ee1752f1e0892f19ceea3e5201bbc435ec09252281d60267",
+    "source_fingerprint": "sha256:5657736a65a1a92af957a763f4611d4ce5ff0490dbd9feb98545e9d8ff859fd2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "b564d29a47e693d7aa4b5c6cbd8ce4a601022694731f57f850c6703595218ac4",
       "plan.md": "66c0fdc06d35e179eedfa289cc77a19611e905e6e61283e8e039fae2e5257bee",
       "tasks.md": "17e8c37c045e44110b41e72a71278678ed24f601f8f4991a35e63bdf9b961ee0",
-      "implementation-summary.md": "95d616cd240356225d620fd02b5d731d8874453640c9cd8c049328b3736ddef4"
+      "implementation-summary.md": "e06b35cc1a480c016037802c48eb3675f5c33b4c820e5927863a83dfa134adc6"
     },
     "last_active_child_id": null,
     "last_active_at": null

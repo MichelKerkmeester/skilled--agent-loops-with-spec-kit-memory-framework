@@ -38,9 +38,9 @@ _memory:
 <!-- ANCHOR:executive-summary -->
 ## EXECUTIVE SUMMARY
 
-Phase 003 migrates the six class-H hubs that still serve their second-stage router from `shared/references/smart-routing.md` to a root `ROUTER.md` with `router_state: active`, then verifies the mcp-tooling pilot root idempotently, in one fixed serial order: mcp-tooling golden check, cli-external-orchestration, sk-design, sk-prompt, sk-doc, system-deep-loop, and sk-code last. Four migrations preserve the machine block byte-for-byte; sk-prompt replaces one deleted leaf with its live generic patterns reference, and sk-code applies the approved root-location/shared-control repair. Every checkpoint preserves zero-signal fallback semantics, regenerates derived metadata only through owner tooling, adds a version/changelog entry, deletes the legacy file only after its validator, doctor, package, replay/benchmark, and canary gates pass, and closes with zero live legacy references.
+Phase 003 migrates the six class-H hubs that still serve their second-stage router from `shared/references/smart-routing.md` to a root `ROUTER.md` with `router_state: active`, then verifies the mcp-tooling pilot root idempotently, in one fixed serial order: mcp-tooling golden check, system-cli-orchestration, sk-design, sk-prompt, sk-doc, system-deep-loop, and sk-code last. Four migrations preserve the machine block byte-for-byte; sk-prompt replaces one deleted leaf with its live generic patterns reference, and sk-code applies the approved root-location/shared-control repair. Every checkpoint preserves zero-signal fallback semantics, regenerates derived metadata only through owner tooling, adds a version/changelog entry, deletes the legacy file only after its validator, doctor, package, replay/benchmark, and canary gates pass, and closes with zero live legacy references.
 
-**Key Decisions**: serial adoption with mcp-tooling first and sk-code last; four byte-equal moves plus bounded sk-prompt and sk-code repairs; literal-legacy stage-one repoints only for cli-external-orchestration, sk-design, and system-deep-loop; gated legacy deletion; advisor index rebuild only after files are final.
+**Key Decisions**: serial adoption with mcp-tooling first and sk-code last; four byte-equal moves plus bounded sk-prompt and sk-code repairs; literal-legacy stage-one repoints only for system-cli-orchestration, sk-design, and system-deep-loop; gated legacy deletion; advisor index rebuild only after files are final.
 
 **Critical Dependencies**: ratified Phase 001 contract and frozen fleet matrix, Phase 002 validator/doctor/package fixtures, the frozen replay and scorer trio, per-hub canary owners, owner-tool metadata generators, hub changelogs, and a clean scoped Git baseline in the isolated 010 worktree.
 <!-- /ANCHOR:executive-summary -->
@@ -85,11 +85,11 @@ Adopt root `ROUTER.md` across all seven canonical hubs serially with per-hub rec
 
 ### In Scope
 
-- Execute the fixed serial checkpoint order: mcp-tooling golden/idempotent verification, then cli-external-orchestration, sk-design, sk-prompt, sk-doc, system-deep-loop, and sk-code last.
+- Execute the fixed serial checkpoint order: mcp-tooling golden/idempotent verification, then system-cli-orchestration, sk-design, sk-prompt, sk-doc, system-deep-loop, and sk-code last.
 - Move six live `shared/references/smart-routing.md` files to root `ROUTER.md` with `router_state: active`; preserve four machine blocks byte-for-byte, apply only the recorded sk-prompt stale-leaf replacement and sk-code root-location/shared-control repair, and keep mcp-tooling idempotent.
 - Rebase document-relative links and provenance for the root location without changing map semantics outside the two recorded routing-specific repairs.
 - Update each hub's root `SKILL.md` two-stage pointer, layout, rules, references, README, graph key-file/path references, and other live source docs.
-- Repoint literal legacy `defaultResource` entries to `ROUTER.md` only for cli-external-orchestration, sk-design, and system-deep-loop; preserve all other fallback behavior.
+- Repoint literal legacy `defaultResource` entries to `ROUTER.md` only for system-cli-orchestration, sk-design, and system-deep-loop; preserve all other fallback behavior.
 - Regenerate derived leaf metadata through owner tooling and inspect the exact delta.
 - Add per-hub release/version alignment and a new changelog entry; keep historical entries untouched.
 - Run the root-router validator, parent doctor, package gate, replay/benchmark checks, and hub canary per hub with child-local receipts.
@@ -133,12 +133,12 @@ Authoring-pass paths are relative to this child folder. Live hub packages are mi
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-001 | Fix the serial checkpoint order. | Exactly seven checkpoints run in order: mcp-tooling golden, cli-external-orchestration, sk-design, sk-prompt, sk-doc, system-deep-loop, sk-code. No hub starts before its predecessor's checkpoint receipt passes. |
+| REQ-001 | Fix the serial checkpoint order. | Exactly seven checkpoints run in order: mcp-tooling golden, system-cli-orchestration, sk-design, sk-prompt, sk-doc, system-deep-loop, sk-code. No hub starts before its predecessor's checkpoint receipt passes. |
 | REQ-002 | Reach exactly seven active root routers. | At exit, every canonical hub has root `ROUTER.md` with `router_state: active`; zero live legacy router files remain. |
-| REQ-003 | Preserve policy bytes except adjudicated repairs. | cli-external-orchestration, sk-design, sk-doc, and system-deep-loop inner machine fences are byte-identical; mcp-tooling is unchanged. sk-prompt replaces only its deleted design-pattern leaf with `patterns-evaluation.md`. sk-code removes the router self-reference, normalizes ten shared paths, and declares eight mapped shared controls. |
+| REQ-003 | Preserve policy bytes except adjudicated repairs. | system-cli-orchestration, sk-design, sk-doc, and system-deep-loop inner machine fences are byte-identical; mcp-tooling is unchanged. sk-prompt replaces only its deleted design-pattern leaf with `patterns-evaluation.md`. sk-code removes the router self-reference, normalizes ten shared paths, and declares eight mapped shared controls. |
 | REQ-004 | Rebase links and shared control paths for the root location. | Prose links and provenance are rebased to root-relative targets; sk-code's legacy-file-relative shared resources become explicit contained `shared/...` control paths; every rebased path resolves on disk. |
 | REQ-005 | Update root `SKILL.md` and live source docs. | The root `SKILL.md` two-stage pointer, layout, rules, references, README, and graph key-file/path references match the new root location; no leaf map is duplicated into `SKILL.md` or `hub-router.json`. |
-| REQ-006 | Preserve `defaultResource` semantics. | The literal legacy path is replaced by `ROUTER.md` only in cli-external-orchestration, sk-design, and system-deep-loop stage-one defaults; sk-prompt, sk-doc, and sk-code stage-one defaults are preserved byte-for-byte; mcp-tooling is unchanged. |
+| REQ-006 | Preserve `defaultResource` semantics. | The literal legacy path is replaced by `ROUTER.md` only in system-cli-orchestration, sk-design, and system-deep-loop stage-one defaults; sk-prompt, sk-doc, and sk-code stage-one defaults are preserved byte-for-byte; mcp-tooling is unchanged. |
 | REQ-007 | Regenerate derived metadata through owner tooling. | Leaf manifests and other derived metadata are regenerated only by their owning tools; the exact delta is captured and adjudicated before the checkpoint closes. |
 | REQ-008 | Align versions and changelogs additively. | Each hub gains release/version alignment and one new changelog entry; no historical changelog line is rewritten. |
 | REQ-009 | Gate each hub with receipts. | Root-router validator, parent doctor, package gate, replay/benchmark route-gold, and hub canary each exit 0 with a child-local receipt before the checkpoint closes. |
@@ -161,7 +161,7 @@ Authoring-pass paths are relative to this child folder. Live hub packages are mi
 
 ```text
 CP1 mcp-tooling (golden/idempotent verification)
-CP2 cli-external-orchestration
+CP2 system-cli-orchestration
 CP3 sk-design
 CP4 sk-prompt
 CP5 sk-doc
@@ -172,7 +172,7 @@ CP7 sk-code (last; only intentional machine-block delta)
 | Checkpoint | Hub | Pre-State | Post-State | Legacy Action |
 |------------|-----|-----------|------------|---------------|
 | CP1 | mcp-tooling | root `ROUTER.md`, 7/7 keys | root `ROUTER.md` active, unchanged bytes | None (golden; must be idempotent) |
-| CP2 | cli-external-orchestration | legacy `shared/references/smart-routing.md`, 6/6 keys | root `ROUTER.md` active, byte-equal machine block | Delete legacy after gates |
+| CP2 | system-cli-orchestration | legacy `shared/references/smart-routing.md`, 6/6 keys | root `ROUTER.md` active, byte-equal machine block | Delete legacy after gates |
 | CP3 | sk-design | legacy, 4/4 keys | root active, byte-equal machine block | Delete legacy after gates |
 | CP4 | sk-prompt | legacy, 13/13 keys | root active; one adjudicated stale-leaf replacement (`patterns-evaluation.md`) | Delete legacy after gates |
 | CP5 | sk-doc | legacy, 14/14 keys | root active, byte-equal machine block | Delete legacy after gates |

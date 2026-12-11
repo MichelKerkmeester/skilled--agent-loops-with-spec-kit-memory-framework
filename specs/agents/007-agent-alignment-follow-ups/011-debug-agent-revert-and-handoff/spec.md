@@ -159,7 +159,7 @@ Classification of each owned finding against this output:
 ### Out of Scope
 - The "Max 5 tool calls" clause at `:153`, the pre-ticked lines at `:419-421`, the untrusted-content rule, the "Daemon-free retrieval" paragraph and the "Skip the Layer 1" line - phase 6 owns them (debug-3, across-1, across-2, across-4, across-5)
 - The code agent's quality gate step and its status words - phase 7 owns `code.md`
-- The consumers that name @debug as the only agent writer: `.skilled/skills/system-spec-kit/SKILL.md:72`, `README.md:339`, `.skilled/agents/orchestrate.md:466` and `.skilled/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:154`, `:183` and `:402` - the new rule keeps each of them true, and `orchestrate.md` is phase 8's file
+- The consumers that name @debug as the only agent writer: `.skilled/skills/system-spec-kit/SKILL.md:72`, `README.md:339`, `.skilled/agents/orchestrate.md:466` and `.skilled/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:154`, `:183` and `:402` - the new rule keeps each of them true, and `orchestrate.md` is phase 8's file
 - The stale `lines 60-89` pointer at `scaffold-debug-delegation.sh:352` - no finding owns it, and the script parses nothing from `debug.md`
 
 ### Files to Change

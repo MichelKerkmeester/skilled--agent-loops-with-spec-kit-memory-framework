@@ -2,15 +2,14 @@
 
 | Hub | Cohort | Verdict | Pass | Drift | Stale gold | n/a | Fitted | Holdout | Uncovered modes |
 |-----|--------|---------|------|-------|------------|-----|--------|---------|-----------------|
-| `cli-classifier` | admitted | pass | 4 | 0 | 0 | 0 | 3/3 | 0/0 | none |
-| `cli-external-orchestration` | admitted | pass | 7 | 0 | 0 | 3 | 5/5 | 2/2 | `cli-codex`, `cli-cursor`, `cli-deepseek-harness`, `cli-devin`, `cli-mistral-vibe`, `cli-pi` |
+| `system-cli-orchestration` | admitted | pass | 7 | 0 | 0 | 3 | 5/5 | 2/2 | `cli-codex`, `cli-cursor`, `cli-deepseek-harness`, `cli-devin`, `cli-mistral-vibe`, `cli-pi` |
 | `mcp-tooling` | admitted | pass | 12 | 0 | 0 | 0 | 7/7 | 5/5 | none |
 | `sk-code` | admitted | pass | 9 | 0 | 0 | 0 | 9/9 | 0/0 | none |
 | `sk-design` | admitted | pass | 4 | 0 | 0 | 0 | 2/2 | 2/2 | `sk-design-chart`, `sk-design-md-generator` |
 | `sk-doc` | admitted | pass | 24 | 0 | 0 | 2 | 13/13 | 9/9 | `sk-create-benchmark`, `sk-create-diff`, `sk-create-frontmatter`, `sk-create-goal`, `sk-create-repo-rule`, `sk-create-skill-parent` |
 | `system-deep-loop` | admitted | pass | 13 | 0 | 0 | 0 | 11/11 | 0/0 | none |
 
-## cli-external-orchestration
+## system-cli-orchestration
 
 | Scenario | Stage | Status | Reason | Detail |
 |----------|-------|--------|--------|--------|

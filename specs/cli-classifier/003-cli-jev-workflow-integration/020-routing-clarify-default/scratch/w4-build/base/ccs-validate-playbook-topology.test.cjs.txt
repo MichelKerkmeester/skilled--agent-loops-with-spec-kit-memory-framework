@@ -1,1 +1,0 @@
-[sk-doc] validate-playbook-topology quote-tolerance coverage passed

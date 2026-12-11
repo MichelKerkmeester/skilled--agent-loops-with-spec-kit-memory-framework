@@ -106,15 +106,15 @@ description: "Auto-generated research resource map from convergence evidence."
 | Path | Action | Status | Note |
 |------|--------|--------|------|
 | .skilled/skills/.state/authority/README.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-claude-code/README.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-claude-code/references/agent-delegation.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-opencode/assets/prompt-templates.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-opencode/references/cli-reference.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-claude-code/README.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-claude-code/references/agent-delegation.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-opencode/assets/prompt-templates.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/mcp-tooling/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-code/sk-code-skilled/assets/checklists/agent-authoring.md | Cited | OK | Citations=1; Iterations=1 |

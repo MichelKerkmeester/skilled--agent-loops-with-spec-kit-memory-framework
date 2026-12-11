@@ -46,9 +46,9 @@
       "tasks.md",
       "goal.md",
       "implementation-summary.md",
-      ".skilled/skills/cli-external-orchestration/cli-devin/SKILL.md",
-      ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.5.0.md",
-      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json",
+      ".skilled/skills/system-cli-orchestration/cli-devin/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.5.0.md",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json",
       ".skilled/skills/system-spec-kit/benchmark/reports/README.md",
       "evidence/routing-after-remint.txt",
       "evidence/cp003-negative-control-3-idle.txt",
@@ -96,19 +96,19 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-devin/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-devin/SKILL.md",
         "source": "derived"
       },
       {
         "name": "v1.4.5.0.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.5.0.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.5.0.md",
         "source": "derived"
       },
       {
         "name": "manifest.json",
         "kind": "config",
-        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The goal re-verification after phase 11 proved all six criteria but left four things for the operator",
     "created_at": "2026-09-27T15:20:08Z",
-    "last_save_at": "2026-11-29T20:03:14.075Z",
+    "last_save_at": "2026-12-11T15:09:18.003Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,13 +220,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5446ae107f5664c714df2efbcb6688839cffef855258c2a586a574906122117c",
+    "source_fingerprint": "sha256:0abcba091ce931247f8ca199fc266b553130d19ab0c9628f37819eb1959c3c6a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b5716c9b6114a7a21f9ccd3422652fa8151f50248b6ce7fa58008c7b533dbb8d",
-      "plan.md": "44a731ae4a7d545a18f988d1b4589e90063c41907d1027d344f6ea2655914f0e",
-      "tasks.md": "57585e7ca5337b0bf333389cae0997702ab687f2036ad7e67cf527edb3875642",
-      "implementation-summary.md": "be34cd5e6117c5aba7c98a75c7880dd16d026f2e1cb5245a266df110bc83e7da"
+      "spec.md": "b1865fe420edc864f6e390d36d69a378464938cc935116d2d29f15e8007b092c",
+      "plan.md": "dd5243a4abacf7b291adde4e146ed34046b277dd6f2c8ffd9814505272e01288",
+      "tasks.md": "f3c0ccaee431b95c1e8df0828a51dcbefdb4c07c04b8f8aa53b4289aad3deba8",
+      "implementation-summary.md": "8df38faf4a91390cf71c24e4f15faa80b927f632464977eac357be8d53a38cc8"
     },
     "last_active_at": null
   }

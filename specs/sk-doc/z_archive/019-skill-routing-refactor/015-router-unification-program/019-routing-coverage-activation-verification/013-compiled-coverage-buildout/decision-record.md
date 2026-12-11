@@ -51,7 +51,7 @@ status: "complete"
 <!-- ANCHOR:adr-001-context -->
 ### Context
 
-A real route-gold parity run showed the compiled router mechanism is byte-identical to legacy where it has coverage, but coverage was only built out for sk-design (36 matches, 0 defers, 1 over-detection bug). The other six hubs are thin (sk-code 3 matches, cli-external-orchestration 3, mcp-tooling 1, sk-prompt 0) or stale (sk-doc, system-deep-loop manifests unevaluable). The program's own flip gate is `compiled-serving`: compiled routes must match legacy on every scenario in the hub's route-gold set. No hub meets that gate today except sk-design.
+A real route-gold parity run showed the compiled router mechanism is byte-identical to legacy where it has coverage, but coverage was only built out for sk-design (36 matches, 0 defers, 1 over-detection bug). The other six hubs are thin (sk-code 3 matches, system-cli-orchestration 3, mcp-tooling 1, sk-prompt 0) or stale (sk-doc, system-deep-loop manifests unevaluable). The program's own flip gate is `compiled-serving`: compiled routes must match legacy on every scenario in the hub's route-gold set. No hub meets that gate today except sk-design.
 
 ### Constraints
 
@@ -127,7 +127,7 @@ A real route-gold parity run showed the compiled router mechanism is byte-identi
 ### Implementation
 
 **What changes**:
-- sk-code, cli-external-orchestration, mcp-tooling, sk-prompt: compiled policy grown to legacy parity.
+- sk-code, system-cli-orchestration, mcp-tooling, sk-prompt: compiled policy grown to legacy parity.
 - sk-design: TV-003 over-detection fixed; coverage otherwise unchanged.
 - mcp-tooling: MT-008 over-detection fixed alongside its coverage build-out.
 - sk-doc, system-deep-loop: manifests re-minted, then compiled policy grown to legacy parity.

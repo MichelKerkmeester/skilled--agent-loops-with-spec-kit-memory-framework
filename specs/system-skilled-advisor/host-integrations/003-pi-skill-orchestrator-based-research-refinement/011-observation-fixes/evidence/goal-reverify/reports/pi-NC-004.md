@@ -3,7 +3,7 @@
 All three steps have run. Step 3 (inspect `data.ambiguous`) reads from step 2's JSON: `"ambiguous": true`, top two `sk-code` (score 0.87181, confidence 0.95) and `sk-prompt` (score 0.800093, confidence 0.95) — confidence gap 0.00 ≤ 0.05 with both candidates passing (confidence 0.95 ≥ 0.8 threshold, uncertainty 0.16/0.12 ≤ 0.35), so ambiguity is correctly flagged. Lane fields carry only lane names, scores and evidence-type tokens — no prompt literal appears anywhere in the attribution.
 
 RESULT: PASS | scenario=NC-004 | runtime=pi
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

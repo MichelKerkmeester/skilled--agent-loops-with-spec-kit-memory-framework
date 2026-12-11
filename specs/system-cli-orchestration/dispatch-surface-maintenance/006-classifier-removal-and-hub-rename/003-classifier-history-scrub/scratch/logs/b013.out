@@ -1,0 +1,28 @@
+All twenty files are clean and the run of removed items is gone.
+
+**What I removed, by shape of the item**
+
+1. `run3-report.md`: ten rows and bullets that existed only for the deleted skill, seven battery table rows plus three list items. All four tables and lists stay well formed.
+2. `brief-g-fold-dedupe.md`: dropped the skill from the pair-count sentence and from the `009-parent-hub-rollout/{...}` brace path.
+3. `spec.md`: removed `cli-classifier=4` from the captured command output inside the measured-behavior fence.
+4. `iteration-007.md`: dropped the env switch from the "Ran the validator" step, and deleted the two bullets that existed only for that switch and its advisory (one Ruled Out, one Edge Cases).
+5. `tasks.md`: dropped the switch prefix from the T010 verify line and deleted the one CHK-FIX item whose whole content was that switch.
+6. Eleven files with `JEV_FEATURES=0 python3 -B` in a verify command: prefix removed, command unchanged otherwise.
+7. `iteration-005.md`: removed the deleted hook suite from the per-runtime hook list.
+8. `004-hook-stdin-deadline/plan.md`: removed the two deleted hook paths and corrected "Fourteen" to "Twelve", which I recounted from the enumerated list itself.
+9. `001-restraint-routing/goal.md` and `plan.md`: removed the skill from the parent-skill-check loop ("six lines") and from the list of hubs that drift nothing.
+
+**Judgment calls you should know about**
+
+Recorded measurements that merely included the skill are untouched, because rewriting them would invent numbers no one measured: the "pass 181" battery total in `run3-report.md`, "16 such pairs" and "177 test files", and the dated progress and probe rows that say "seven hubs". Only counts my own edit contradicted inside the same sentence were corrected.
+
+Four hits that carry the word but not the subject stay: the `advisory-checks.yml` workflow, the two references to the `render_intro_restates_purpose` advisory check, and "without any advisory" in the post-execution hook note.
+
+**Residual, reported not hidden**
+
+`validate.sh --strict` fails on the four packets whose source docs I edited, all with `SOURCE_FINGERPRINT_MISMATCH` in `graph-metadata.json`, which any source-doc edit causes. `SOURCE_TAGS` also fails on untouched packets in this worktree, so it is environmental. The fix is `repair-derived.cjs --apply`, which rewrites `description.json`, `graph-metadata.json` and frontmatter pointers, all outside my file authority. My sibling workers in this packet hit the same wall and logged it the same way.
+
+FILES: specs/sk-code/code-surfaces/006-frontend-upstream-proposals/006-open-items-and-alignment/scratch/alignment-runs/run3-report.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/006-open-items-and-alignment/scratch/brief-g-fold-dedupe.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/006-open-items-and-alignment/spec.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/010-reference-readability-research/research/lineages/deepseek/iterations/iteration-007.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/010-reference-readability-research/research/lineages/deepseek/research.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/010-reference-readability-research/research/research.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/010-reference-readability-research/scratch/brief-changelogs.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/010-reference-readability-research/scratch/brief-frontend-quality.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/010-reference-readability-research/scratch/brief-guidance.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/010-reference-readability-research/scratch/brief-hub-ci.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/010-reference-readability-research/scratch/brief-review.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/010-reference-readability-research/scratch/brief-skilled.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/010-reference-readability-research/scratch/brief-templates-a.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/010-reference-readability-research/scratch/brief-templates-b.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/010-reference-readability-research/scratch/brief-validator.md, specs/sk-code/code-surfaces/006-frontend-upstream-proposals/010-reference-readability-research/tasks.md, specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/001-ponytail-deep-research/research/lineages/deepseek-flash-cline/iterations/iteration-005.md, specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/007-follow-up-fixes/004-hook-stdin-deadline/plan.md, specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/008-round-two-recommendations/001-restraint-routing/goal.md, specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/008-round-two-recommendations/001-restraint-routing/plan.md
+LEFT: none
+
+Operator's to do: run `node .skilled/skills/system-spec-kit/runtime/cli/spec/repair-derived.cjs --folder <packet> --apply` on the four edited packets once doc edits stop landing, since that write is outside my authority.

@@ -428,7 +428,6 @@ stderr | ../system-deep-loop/runtime/tests/unit/deep-research-reduce-state.vites
  ✓ ../system-deep-loop/runtime/tests/unit/stopping-clocks.vitest.ts (29 tests) 602ms
      ✓ authorizes one terminal event, accepts exact retry, and rejects a conflict  457ms
  ✓ ../system-deep-loop/runtime/tests/unit/score-fanout-pairs.vitest.ts (42 tests) 1491ms
-     ✓ writes one Jev report and one call record per arm request  471ms
  ✓ ../system-deep-loop/runtime/tests/unit/mode-append-gateway.vitest.ts (22 tests) 7726ms
      ✓ happy path: append and read the event back through the ledger  379ms
      ✓ concurrency: two racing appends both succeed with total order  737ms

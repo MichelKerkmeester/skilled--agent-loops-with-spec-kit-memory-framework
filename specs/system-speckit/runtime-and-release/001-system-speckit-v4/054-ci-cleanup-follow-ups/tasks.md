@@ -1,10 +1,9 @@
 ---
 title: "Tasks: CI Cleanup Follow-ups"
-description: "Task list and verification checklist for phase 054, the spec-gate /tmp exemption removal, the CI TMPDIR workaround removal and the cli-jev pipefail fixes"
+description: "Task list and verification checklist for phase 054, the spec-gate /tmp exemption removal, the CI TMPDIR workaround removal and the probe script pipefail fixes"
 trigger_phrases:
   - "ci cleanup follow-ups"
   - "spec gate tmp exemption"
-  - "cli-jev pipefail"
   - "tmpdir workaround removal"
   - "drift guard errors"
 importance_tier: "normal"
@@ -50,7 +49,7 @@ contextType: "general"
 - [x] T006 CI workaround removal - **Evidence**: `grep -c TMPDIR` on `.github/workflows/spec-kit-check.yml` returns 0 after the 4-line TMPDIR workaround was removed from the Runtime vitest project step (wu3).
 - [x] T007 Playbook wording - **Evidence**: recorded in wu4 and wu5: step 3 of `spec-mutation-gate-enforce.md` now says any fixture location works, /tmp included, and step 1 of `codex-hook-parity.md` no longer says the core exempts /tmp.
 - [x] T008 Playbook count - **Evidence**: recorded in wu7: step 2 of `spec-mutation-gate-enforce.md` now expects 108 tests instead of 107, and the repo-wide search found no other text describing the /tmp exemption or the old 107 count.
-- [x] T009 cli-jev pipefail - **Evidence**: `bash -n` on the six cli-jev probe scripts reports all ok after `set -u` became `set -uo pipefail` in each (wu6).
+- [x] T009 Probe pipefail - **Evidence**: `bash -n` on the six probe scripts reports all ok after `set -u` became `set -uo pipefail` in each (wu6).
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -59,7 +58,7 @@ contextType: "general"
 ## Phase 3: Verification
 
 - [x] T010 Drift guards - **Evidence**: `run-all-drift-guards.sh` reports all 2 guards passed and Errors 0, down from the 6 errors the six probe scripts carried before.
-- [x] T011 Commit - **Evidence**: recorded in the commit list: branch `worktrees/066-ci-cleanup-follow-ups` carries `7bde922cba` fix(system-spec-kit): gate a repository under /tmp like any other and `a06dba0800` fix(cli-jev): run the recorded probe scripts under pipefail.
+- [x] T011 Commit - **Evidence**: recorded in the commit list: branch `worktrees/066-ci-cleanup-follow-ups` carries `7bde922cba` fix(system-spec-kit): gate a repository under /tmp like any other and `a06dba0800` fix: run the recorded probe scripts under pipefail.
 - [x] T012 Packet docs and parent rows - **Evidence**: recorded in the identity section: this packet is phase 54 of 55 under `specs/system-speckit/runtime-and-release/001-system-speckit-v4` with predecessor `050-ci-cleanup-pi-proof`, and the evidence pack records all tasks done with status Complete.
 <!-- /ANCHOR:phase-3 -->
 
@@ -101,7 +100,7 @@ contextType: "general"
 <!-- ANCHOR:pre-impl -->
 ## Pre-Implementation
 
-- [x] CHK-001 [P0] The problem is stated before any change, the gate exempts writes under /tmp and /private/tmp by location and six cli-jev scripts carry only `set -u` - **Evidence**: the problem section of `evidence/dispatch/evidence.md` records both facts with the measured failures of 16 core tests, 6 devin tests and 8 cursor tests under TMPDIR=/tmp.
+- [x] CHK-001 [P0] The problem is stated before any change, the gate exempts writes under /tmp and /private/tmp by location and six probe scripts carry only `set -u` - **Evidence**: the problem section of `evidence/dispatch/evidence.md` records both facts with the measured failures of 16 core tests, 6 devin tests and 8 cursor tests under TMPDIR=/tmp.
 - [x] CHK-002 [P0] A pre-change baseline is captured before the first edit - **Evidence**: with TMPDIR=/tmp the core spec-gate suite failed 16 tests, the devin suite 6 and the cursor suite 8, and the six probe scripts were the sk-code drift guard's 6 remaining errors (command N/A - insufficient source context).
 - [x] CHK-003 [P1] The scope decision is recorded before the fix - **Evidence**: the decisions section of `evidence/dispatch/evidence.md` records the operator choice on 2026-09-23 to remove the location rule and keep the out-of-repo exemption.
 <!-- /ANCHOR:pre-impl -->
@@ -124,7 +123,7 @@ contextType: "general"
 
 - [x] CHK-020 [P0] All acceptance criteria are met, REQ-001 with AC-001, REQ-002 with AC-002, REQ-003 with AC-003, REQ-004 with AC-004 and REQ-005 with AC-005 - **Evidence**: the requirement and acceptance ids section of `evidence/dispatch/evidence.md` records every one of REQ-001 to REQ-005 as Met with its own evidence.
 - [x] CHK-021 [P0] The CI workflow runs the runtime vitest step on the runner's default temp dir - **Evidence**: `grep -c TMPDIR` on `.github/workflows/spec-kit-check.yml` returns 0 after the 4-line workaround was removed (wu3).
-- [x] CHK-022 [P1] The six cli-jev probe scripts parse and run under pipefail - **Evidence**: `bash -n` on the six scripts reports all ok and each now sets `set -uo pipefail` (wu6).
+- [x] CHK-022 [P1] The six probe scripts parse and run under pipefail - **Evidence**: `bash -n` on the six scripts reports all ok and each now sets `set -uo pipefail` (wu6).
 - [x] CHK-023 [P1] The drift guards report zero errors after the script change - **Evidence**: `run-all-drift-guards.sh` reports 2 guards passed and Errors 0, down from 6.
 <!-- /ANCHOR:testing -->
 

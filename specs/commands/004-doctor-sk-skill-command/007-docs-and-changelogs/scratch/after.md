@@ -16,8 +16,7 @@ checked=1 passed=1 failed=0 fixed=0
 EXIT=0
 
 $ node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-leaf-manifest-freshness.cjs
-OK    cli-classifier  a24927396214ab841312a00a75e03ae22c74b0002f3b1edbd2925288a5002197
-OK    cli-external-orchestration  6cd87adea8cbe4a8e64c8b18880ce8373305abb3453f1cf7b5efcda115576035
+OK    system-cli-orchestration  6cd87adea8cbe4a8e64c8b18880ce8373305abb3453f1cf7b5efcda115576035
 OK    cli-orca  9193b5032798148726de1eaabf59627d5834ecbadb9592eec7f24247818d7600
 OK    mcp-code-mode  e8614e5a111ea5e51370589f56929693242c8a71496af4f9d6914526dfc79b11
 OK    mcp-tooling  ae46caf44c544357cb42c1db8fe59f16f8c8c36d208762a044641533713d7d6c
@@ -39,8 +38,7 @@ checked=13 fresh=13 stale=0 errored=0
 EXIT=0
 
 $ node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-router-intent-signals.cjs --check
-OK    cli-classifier               declared= 40 signals= 44 missing=  0
-OK    cli-external-orchestration   declared= 89 signals= 96 missing=  0
+OK    system-cli-orchestration   declared= 89 signals= 96 missing=  0
 OK    mcp-tooling                  declared=115 signals=130 missing=  0
 OK    sk-code                      declared= 70 signals=108 missing=  0
 OK    sk-design                    declared=120 signals=219 missing=  0
@@ -79,28 +77,22 @@ $ node .skilled/bin/compiled-route-sync.cjs --check
   009-parent-hub-rollout/003-mcp-tooling/lib/policy-card.cjs
   009-parent-hub-rollout/003-mcp-tooling/lib/registry-compiler.cjs
   009-parent-hub-rollout/003-mcp-tooling/lib/router.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/fixtures/canary-cases.v1.json
-  009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/policy-card.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/registry-compiler.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/router.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/fixtures/canary-cases.v1.json
+  009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/policy-card.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/registry-compiler.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/router.cjs
   009-parent-hub-rollout/007-sk-doc/fixtures/canary-cases.v1.json
   009-parent-hub-rollout/007-sk-doc/harness/build-artifacts.cjs
   009-parent-hub-rollout/007-sk-doc/lib/policy-card.cjs
   009-parent-hub-rollout/007-sk-doc/lib/registry-compiler.cjs
   009-parent-hub-rollout/007-sk-doc/lib/router.cjs
-  009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json
-  009-parent-hub-rollout/008-cli-classifier/harness/build-artifacts.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/policy-card.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/registry-compiler.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/router.cjs
   009-parent-hub-rollout/009-sk-design/fixtures/canary-cases.v1.json
   009-parent-hub-rollout/009-sk-design/harness/build-artifacts.cjs
   009-parent-hub-rollout/009-sk-design/lib/canary-router.cjs
   009-parent-hub-rollout/009-sk-design/lib/policy-card.cjs
   009-parent-hub-rollout/009-sk-design/lib/registry-compiler.cjs
-  013-live-activation/activation/cli-classifier/manifest.json
-  013-live-activation/activation/cli-external-orchestration/manifest.json
+  013-live-activation/activation/system-cli-orchestration/manifest.json
   013-live-activation/activation/mcp-tooling/manifest.json
   013-live-activation/activation/sk-code/manifest.json
   013-live-activation/activation/sk-design/manifest.json

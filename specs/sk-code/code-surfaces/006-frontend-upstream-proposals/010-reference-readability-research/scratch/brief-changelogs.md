@@ -43,6 +43,6 @@ ENTRIES (new file, and the SKILL.md version line):
 ALLOWED WRITE PATHS: exactly the sixteen files above.
 
 VERIFY (paste output):
-  for f in <each new changelog>; do JEV_FEATURES=0 python3 -B .skilled/skills/sk-doc/scripts/validate_document.py $f --type changelog --json | head -3; done
+  for f in <each new changelog>; do python3 -B .skilled/skills/sk-doc/scripts/validate_document.py $f --type changelog --json | head -3; done
   python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/render-gate.py | tail -1
 Expected: each valid true; render_warnings=0.

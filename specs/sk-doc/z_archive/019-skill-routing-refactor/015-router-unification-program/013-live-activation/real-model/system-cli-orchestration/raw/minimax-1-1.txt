@@ -1,0 +1,4 @@
+[0m
+> build · MiniMax-M3
+[0m
+{"skill":"system-cli-orchestration","reason":"user requested delegation to OpenCode CLI"}

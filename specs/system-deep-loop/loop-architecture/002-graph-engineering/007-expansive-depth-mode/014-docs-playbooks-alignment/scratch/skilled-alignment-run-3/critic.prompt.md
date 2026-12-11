@@ -407,7 +407,7 @@ PROBES
    "actual": "system-deep-loop",
    "actualMode": "research",
    "confidence": 0.9205,
-   "runnerUp": "cli-external-orchestration"
+   "runnerUp": "system-cli-orchestration"
   },
   {
    "id": "P02",
@@ -547,7 +547,7 @@ PROBES
    "actual": "system-deep-loop",
    "actualMode": "research",
    "confidence": 0.8737,
-   "runnerUp": "cli-external-orchestration"
+   "runnerUp": "system-cli-orchestration"
   },
   {
    "id": "P12",

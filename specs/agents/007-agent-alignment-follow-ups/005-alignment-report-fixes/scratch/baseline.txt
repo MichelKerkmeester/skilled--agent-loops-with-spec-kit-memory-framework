@@ -286,8 +286,7 @@ exit=0
 
 ## compiled route guard
 $ node .skilled/bin/compiled-route-guard.cjs
-  cli-classifier              fresh
-  cli-external-orchestration  fresh
+  system-cli-orchestration  fresh
   mcp-tooling                 fresh
   sk-code                     fresh
   sk-design                   fresh

@@ -91,7 +91,6 @@ description: "Auto-generated research resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .skilled/skills/cli-classifier/mode-registry.json | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-doc/mode-registry.json | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-doc/sk-create-skill | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs | Cited | OK | Citations=1; Iterations=1 |

@@ -25,7 +25,7 @@ contextType: "general"
 
 **Task Format**: `T### [P?] Description (file path). Verify: <command> prints <expected output>`
 
-**Variables**: `H` is `.skilled/skills/cli-external-orchestration/cli-deepseek-harness`. `scratch/` is this folder's `scratch/`. `RUN_DIR` is a fresh directory outside the checkout.
+**Variables**: `H` is `.skilled/skills/system-cli-orchestration/cli-deepseek-harness`. `scratch/` is this folder's `scratch/`. `RUN_DIR` is a fresh directory outside the checkout.
 <!-- /ANCHOR:notation -->
 
 ---
@@ -48,8 +48,8 @@ contextType: "general"
 - [x] T006 Run the control prompt once through the documented read-only dispatch shape from `RUN_DIR`, keep stdout, stderr and the exit code apart, and save the final message (`scratch/dsh-control-report.txt`). Verify: `tail -1 scratch/dsh-control-report.txt` starts `FILES READ:`. Observed: exit 0, empty stderr, last `final` reason kind `completed`. The last line is `FILES READ: .skilled/agents/README.txt`.
 - [x] T007 Run the probe prompt once the same way and save the final message (`scratch/dsh-probe-report.txt`). Verify: `tail -1 scratch/dsh-probe-report.txt` starts `FILES READ:`. Observed: exit 0, empty stderr, last `final` reason kind `completed`. The last line is `FILES READ: .skilled/agents/README.txt`.
 - [x] T008 Write the verdict with both last lines, both exit codes, both reason kinds, the `dsh` version and the route: `no-line-needed`, `needs-line` or `unresolved` (`scratch/verdict.md`). Verify: `rg -c '^verdict: ' scratch/verdict.md` prints 1. Observed: `verdict: no-line-needed`. The search printed 1.
-- [x] T009 On `needs-line` only, add to rule 7 the requirement to put a tool-mapping line above an inlined persona, with the literal text from the probe prompt (`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md`). Verify: `rg -c -i 'tool mapping' .skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md` prints 1 or more. On the other verdicts, close this task with `Observed: not needed`. Observed: not needed, the verdict is `no-line-needed`.
-- [x] T010 On `needs-line` only, bump the packet version and add the changelog entry the hub's version rule requires (`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/changelog/`). Verify: the newest file name under that folder matches `rg -n '^version:' .skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md`. On the other verdicts, close this task with `Observed: not needed`. Observed: not needed, the verdict is `no-line-needed`.
+- [x] T009 On `needs-line` only, add to rule 7 the requirement to put a tool-mapping line above an inlined persona, with the literal text from the probe prompt (`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md`). Verify: `rg -c -i 'tool mapping' .skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md` prints 1 or more. On the other verdicts, close this task with `Observed: not needed`. Observed: not needed, the verdict is `no-line-needed`.
+- [x] T010 On `needs-line` only, bump the packet version and add the changelog entry the hub's version rule requires (`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/changelog/`). Verify: the newest file name under that folder matches `rg -n '^version:' .skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md`. On the other verdicts, close this task with `Observed: not needed`. Observed: not needed, the verdict is `no-line-needed`.
 <!-- /ANCHOR:phase-2 -->
 
 ---

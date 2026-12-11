@@ -1,13 +1,12 @@
 {
   "level": "1",
   "specFolder": "sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/014-skill-authoring-ux-research/009-advisor-vocabulary-freshness",
-  "description": "generate-router-intent-signals --check fails today: cli-classifier is missing 23 declared phrases",
+  "description": "",
   "keywords": [
     "generate-router-intent-signals",
     "check",
     "fails",
     "today",
-    "cli-classifier",
     "missing",
     "declared",
     "phrases"

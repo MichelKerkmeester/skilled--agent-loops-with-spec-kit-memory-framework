@@ -610,7 +610,7 @@ MD
   echo "CRITERIA_LOGGED passes=$PASSES"
   ```
 
-- [ ] T016 Frontier review of the closeout diff (`scratch/review/T016.txt`). Read `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` first. Save the block below as `$SC/review/T016-brief.txt`, then run the command. Verify: the file exists and every line matches `^(P0|P1|P2) ` or the single line `NO FINDINGS`. Apply each finding or record it in `goal.md` section 4 as `T016-APPLIED <finding>` or `T016-RECORDED <finding> <reason>`, and check `test "$(grep -cE '^(P0|P1|P2) ' "$SC/review/T016.txt")" -eq "$(grep -cE '^T016-(APPLIED|RECORDED) ' "$PHASE/goal.md")" && echo T016_COUNTS_MATCH` prints `T016_COUNTS_MATCH`.
+- [ ] T016 Frontier review of the closeout diff (`scratch/review/T016.txt`). Read `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` first. Save the block below as `$SC/review/T016-brief.txt`, then run the command. Verify: the file exists and every line matches `^(P0|P1|P2) ` or the single line `NO FINDINGS`. Apply each finding or record it in `goal.md` section 4 as `T016-APPLIED <finding>` or `T016-RECORDED <finding> <reason>`, and check `test "$(grep -cE '^(P0|P1|P2) ' "$SC/review/T016.txt")" -eq "$(grep -cE '^T016-(APPLIED|RECORDED) ' "$PHASE/goal.md")" && echo T016_COUNTS_MATCH` prints `T016_COUNTS_MATCH`.
 
   ```bash
   mkdir -p "$PHASE/scratch/review"

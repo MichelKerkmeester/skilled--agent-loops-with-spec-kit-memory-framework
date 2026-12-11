@@ -225,7 +225,7 @@ first `RESULT:` line of the parent run is the parent's own verdict, since a phas
    the tree, and 22 reference and asset files under nested packets lack part of the five-field
    block. The contract now says so. Extending the walk is the checker owner's decision.
 3. **Four other descriptions remain over the soft target.** `mcp-tooling` at 643, `sk-code` at 424,
-   `cli-external-orchestration` and `system-spec-kit` at 147, and the `design` agent at 172. Other
+   `system-cli-orchestration` and `system-spec-kit` at 147, and the `design` agent at 172. Other
    owners. The project total still exceeds the 5,600 soft ceiling.
 4. **The spec-kit scaffolder emits empty child bodies.** `create.sh --phase --parent` twice and the
    standard `--level 3` path once produced one-line or absent markdown at exit 0 with a

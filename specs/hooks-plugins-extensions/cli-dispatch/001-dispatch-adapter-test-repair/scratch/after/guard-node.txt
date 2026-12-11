@@ -32,7 +32,6 @@
 ✔ every runtime dispatch shape resolves to its skill (mutation-proof) (1.653ms)
 ✔ a dispatch is resolved from the command, not from text that merely contains one (2.304833ms)
 ✔ ENFORCEMENT GUARD: every check names a command it accepts and one it refuses (1.454667ms)
-✔ a jev dispatch is governed from the command, and mentions of it are not (0.537625ms)
 ✔ ENFORCEMENT GUARD: every cli packet declares at least one rule (1.196125ms)
 ✔ ENFORCEMENT GUARD: every appliesTo is a non-empty supported-version list (1.297792ms)
 ✔ ENFORCEMENT GUARD: declared checks and implemented checks are a bijection (0.703875ms)

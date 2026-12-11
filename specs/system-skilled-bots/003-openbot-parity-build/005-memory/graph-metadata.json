@@ -57,8 +57,8 @@
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/assets/bot-template.txt",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-      ".skilled/skills/system-skilled-bots/bots-run/SKILL.md",
-      ".skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md"
+      "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+      ".skilled/skills/system-skilled-bots/runtime/tests/memory.vitest.ts"
     ],
     "entities": [
       {
@@ -170,15 +170,15 @@
         "source": "derived"
       },
       {
-        "name": "SKILL.md",
+        "name": "records.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-run/SKILL.md",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
         "source": "derived"
       },
       {
-        "name": "run-queue-and-answer.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md",
+        "name": "memory.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/memory.vitest.ts",
         "source": "derived"
       },
       {
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "A bot starts every run with its BOT.md body, the bound spec folder and the decision rule, and nothing else [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:315]",
     "created_at": "2026-11-25T07:13:40Z",
-    "last_save_at": "2026-11-28T11:12:00.793Z",
+    "last_save_at": "2026-12-11T15:09:19.464Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,11 +219,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9a111997d7468313a7ab511fadd2d1f54d47fcbb68761e3e7557bda4fbaa535c",
+    "source_fingerprint": "sha256:70305ab5981f1d98c1976d0da0e2fb6e801791b55e23ec18ea14712207d62797",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "fcff74ac6754ff8f0b6e8660e4e0f01c1b2c7d6971b5a6582206f48a5bcde73c",
-      "plan.md": "5ae05dd79bbf9678b0512d5b5cb0a3c79224de954d9011a84b899c287c4edf42",
+      "plan.md": "cfee9181fd930a72f801ff188eed2f9db110e13e9ff253bd6ff1f40288bbb441",
       "tasks.md": "24959d9723f7f21155ce86ceedc8bb5f1ad50bf1262a2861c9f61659fb43a0ff",
       "implementation-summary.md": "7e61d27b89a2333fff0bbdc421bee28717b4e8bef9dc1f4ac2b1bf6250dccedb"
     },

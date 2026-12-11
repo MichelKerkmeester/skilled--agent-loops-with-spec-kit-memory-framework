@@ -88,8 +88,8 @@ Make the Pi guard and the audit trail classify wrapped dispatches the way the ho
 | `.skilled/hooks/dispatch/lib/dispatch-audit.test.mjs` | Modify | Two negative rows and three wrapper rows |
 | `.skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts` | Modify | Deny text |
 | `.skilled/hooks/dispatch/pi/dispatch-preflight-lint.test.ts` | Modify | Wrapped dispatch blocked at the boundary; deny text has no path |
-| `.skilled/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md` | Modify | Wrapper paragraph |
-| `.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md` | Modify | Wrapper sentence |
+| `.skilled/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md` | Modify | Wrapper paragraph |
+| `.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md` | Modify | Wrapper sentence |
 <!-- /ANCHOR:scope -->
 
 ---

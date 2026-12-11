@@ -174,9 +174,9 @@
     {
       "priority": 11,
       "taskType": "External CLI execution — ONLY when the user names an executor; never auto-selected",
-      "agent": "`cli-<mode>` via the `cli-external-orchestration` hub",
+      "agent": "`cli-<mode>` via the `system-cli-orchestration` hub",
       "tier": "LEAF",
-      "skills": "`cli-external-orchestration` → the named `cli-X` packet",
+      "skills": "`system-cli-orchestration` → the named `cli-X` packet",
       "subagentType": "n/a (external process)"
     }
   ]

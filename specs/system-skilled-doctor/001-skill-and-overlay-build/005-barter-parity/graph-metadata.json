@@ -52,12 +52,12 @@
       ".skilled/commands/doctor/assets/doctor-overlay-presentation.txt",
       ".skilled/commands/doctor/assets/doctor-install-presentation.txt",
       ".skilled/commands/doctor/_routes.yaml",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json",
-      ".skilled/skills/system-skill-advisor/runtime/lib/scorer/projection.ts",
       ".skilled/skills/system-skilled-doctor/references/overlays.md",
       ".skilled/commands/doctor/assets/doctor-overlay-apply.yaml",
       ".skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/adopt-with-protected-file.md",
-      ".skilled/skills/system-skilled-doctor/manual-testing-playbook/manual-testing-playbook.md"
+      ".skilled/skills/system-skilled-doctor/manual-testing-playbook/manual-testing-playbook.md",
+      "scratch/morning-decisions.md",
+      ".skilled/hooks/overlay-guard/lib/overlay-guard.cjs"
     ],
     "entities": [
       {
@@ -145,18 +145,6 @@
         "source": "derived"
       },
       {
-        "name": "command-bridges.generated.json",
-        "kind": "config",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json",
-        "source": "derived"
-      },
-      {
-        "name": "projection.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skill-advisor/runtime/lib/scorer/projection.ts",
-        "source": "derived"
-      },
-      {
         "name": "overlays.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-doctor/references/overlays.md",
@@ -178,6 +166,18 @@
         "name": "manual-testing-playbook.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-doctor/manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "morning-decisions.md",
+        "kind": "doc",
+        "path": "scratch/morning-decisions.md",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-guard.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/overlay-guard/lib/overlay-guard.cjs",
         "source": "derived"
       },
       {
@@ -207,7 +207,7 @@
     ],
     "causal_summary": "Barter vendors Skilled with 130 overlays, and the upstream `/doctor:overlay` could not read them",
     "created_at": "2026-11-07T21:36:40Z",
-    "last_save_at": "2026-11-10T05:40:09.022Z",
+    "last_save_at": "2026-12-11T15:09:20.207Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,13 +218,13 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:c4cb91883b4ad18ccb69aea02e955ac54b7015fafe601525c5488471afb2e667",
+    "source_fingerprint": "sha256:5eb033a43bdd5670bbfe80101d8adf356b50f0c74b56c0ede5c096fb4ebc60bb",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "28f00fdc329b0a46be794ef062e2b93fae1612ea0ea4ccd37e834e1b7a62b09b",
       "plan.md": "0a000d9f3a10befd29d1bf0239ae4978e7a7d42fb5e3f26a7d6c9897f9c646d4",
-      "tasks.md": "823ee5fc625dff17f7ff0c9d5c3f74e343f52cc65ff8c0bb7442f9fb5016a421",
-      "implementation-summary.md": "79c7893669710dc52afb8706112c6acede1f5979d9cad9ddee007dae94c88268",
+      "tasks.md": "73a22c2f80d351764960d88dfca9a4cb2f07582259cf18716f761bb8721cdbfc",
+      "implementation-summary.md": "77e3c65c0a7abbc898d177be2b99477e37b302b4bed1c9de5fd2097bedc5fc65",
       "research/research.md": "356f1257cbe395f7e83cdd586ce84ee039bd27d1f9603c658281ff7b796e9e71"
     },
     "last_active_at": null

@@ -42,7 +42,7 @@
    "R1": 14,
    "R3": 3
   },
-  "code-skills-cli-external-orchestration": {
+  "code-skills-system-cli-orchestration": {
    "R1": 9,
    "R2": 2,
    "R3": 6
@@ -133,7 +133,7 @@
    "R1": 5,
    "R3": 1
   },
-  "docs-skills-cli-external-orchestration": {
+  "docs-skills-system-cli-orchestration": {
    "K": 3,
    "R1": 777,
    "R2": 10,

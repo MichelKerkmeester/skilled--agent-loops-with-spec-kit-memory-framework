@@ -55,7 +55,7 @@ trigger_phrases:
 - [x] T004 [P] Author READMEs for the 6 sk-code folders (`code-skilled/scripts`, `code-quality/scripts` and its `hooks`, `hooks/codex`, `lib`, `code-review/scripts`).
 - [x] T005 [P] Author READMEs for the 6 system-code-graph folders (`mcp-server/lib/graph`, `mcp-server/scripts/eval`, `runtime/hooks/claude`, `runtime/hooks/codex`, `runtime/lib/code-graph`, `scripts`).
 - [x] T006 [P] Author READMEs for the 9 `system-skill-advisor` and `mcp-code-mode` folders.
-- [x] T007 [P] Author READMEs for the 4 `mcp-tooling` and `cli-external-orchestration` folders.
+- [x] T007 [P] Author READMEs for the 4 `mcp-tooling` and `system-cli-orchestration` folders.
 
 <!-- /ANCHOR:phase-2 -->
 ---

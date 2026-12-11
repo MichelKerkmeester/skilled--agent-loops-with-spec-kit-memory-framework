@@ -51,14 +51,14 @@
       ".skilled/hooks/decision-capture/pi/decision-capture.ts",
       ".pi/extensions/decision-capture.ts",
       ".skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/hook-registry.json",
-      ".skilled/hooks/decision-capture/claude/ask-capture-posttooluse.mjs",
       ".skilled/hooks/decision-capture/bin/fixtures/pi-ask-user-question.json",
       ".skilled/hooks/README.md",
       ".skilled/commands/speckit/save.md",
       "feature-catalog/ux-hooks/operator-decision-capture.md",
       ".pi/settings.json",
       ".skilled/hooks/decision-capture/lib/capture-core.mjs",
-      ".pi/extensions/dispatch-audit.ts"
+      ".pi/extensions/dispatch-audit.ts",
+      "scratch/measure-answer-surfaces.sh"
     ],
     "entities": [
       {
@@ -128,12 +128,6 @@
         "source": "derived"
       },
       {
-        "name": "ask-capture-posttooluse.mjs",
-        "kind": "file",
-        "path": ".skilled/hooks/decision-capture/claude/ask-capture-posttooluse.mjs",
-        "source": "derived"
-      },
-      {
         "name": "pi-ask-user-question.json",
         "kind": "config",
         "path": ".skilled/hooks/decision-capture/bin/fixtures/pi-ask-user-question.json",
@@ -176,6 +170,12 @@
         "source": "derived"
       },
       {
+        "name": "measure-answer-surfaces.sh",
+        "kind": "script",
+        "path": "scratch/measure-answer-surfaces.sh",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "An operator who answers a question in Codex or Pi gets no decision entry at save time, because 001 left both runtimes `UNKNOWN` and disabled",
     "created_at": "2026-11-01T20:53:16Z",
-    "last_save_at": "2026-11-15T07:18:26.055Z",
+    "last_save_at": "2026-12-11T15:11:16.658Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [

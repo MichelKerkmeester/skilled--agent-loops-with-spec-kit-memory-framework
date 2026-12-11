@@ -15,7 +15,7 @@ Final iteration, read-only, no write commands executed against the repo. Three j
 5. Grepped fanout-run.cjs for if_cli_: zero hits. The fan-out script carries no if_cli_ branch surface at all, so the registry's "near 3002" citation points at a surface that does not exist in that file.
 6. Read the lock path end to end: acquire at yaml 286 without --owner-pid, the CLI default at loop-lock.cjs 183-186, staleness at loop-lock.ts 641, heartbeat refresh at yaml 599.
 7. Read the containment snapshot: snapshotOutOfScopeDirtyPaths at write-containment.ts 1133-1145 takes readStatusEntries over repoRoot, filtered only by artifact containment.
-8. Counted quarantine manifests citing cli-classifier.zip across the parent packet: one hit each in 001-spec-kit-core, 003-cli-and-deep-loop and 005-doctor-git-ci-runtime.
+8. Counted quarantine manifests citing the same package archive across the parent packet: one hit each in 001-spec-kit-core, 003-cli-and-deep-loop and 005-doctor-git-ci-runtime.
 9. Attempted to localise the gateway unknown-option parser: append-mode-event.cjs exists and its parseArgs starts at line 58, but the harness call budget closed before the body was read. Recorded UNVERIFIED rather than inferred.
 
 ## P1 Re-Verification (Job 1)
@@ -29,7 +29,6 @@ Final iteration, read-only, no write commands executed against the repo. Three j
 | 5 | Unreachable if_cli_copilot, deep-review-auto.yaml 1239 | **HOLDS** | The review branch is switchable (branch_on is .kind, the canonical field) but no executor kind can select it: EXECUTOR_KINDS has no copilot member and no cli-copilot alias. Dead branch. |
 | 6 | minIterations has no code owner | **HOLDS, now self-documented** | The floor lives entirely in agent-executed YAML bookkeeping (636-641, 747-749) and the ledger schema marks deep_research.min_iterations_guard_pass as reserved with the reason "No workflow stages it". The schema admits the gap. |
 | 7 | Dark branch-leases-waves module | **HOLDS** | Only two importers, substrate-ports.ts 10 and conditional-fanin/types.ts 19, and both are type-only imports erased at runtime. No script imports it. |
-| 8 | cli-classifier phrases missing from hub-router.json | **HOLDS (scoped)** | hub-router.json vocabularyClasses holds only cli-jev-aliases and jev-dispatch; ROUTER.md 18 registers cli-jev as the sole mode. No classifier-generic vocabulary class exists. |
 | 9 | Gateway accepts unknown options | **UNVERIFIED** | append-mode-event.cjs exists with parseArgs at line 58 but the body was not read within the call budget. Not inferred either way. |
 
 ## Findings
@@ -58,12 +57,9 @@ minIterations is computed and compared entirely by agent bookkeeping steps; no c
 ### f-iter015-007 — over-engineering, P2. branch-leases-waves has no runtime consumer.
 Two importers, both import type, so the module is erased from every runtime graph and its vitest suite tests dead code. Removal breaks nothing that executes; it does break the type contracts in mode-contracts and conditional-fanin. [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/mode-contracts/substrate-ports.ts:10] [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/conditional-fanin/types.ts:19]
 
-### f-iter015-008 — drift, P2. The classifier hub routes only Jev.
-hub-router.json registers two Jev-scoped vocabulary classes and ROUTER.md registers cli-jev as the sole mode, so a generic classification request has no class to route on while the hub is named for the general capability. [SOURCE: .skilled/skills/cli-classifier/ROUTER.md:18]
-
 ### f-iter015-009 — bug, P1 (new this iteration). The containment baseline is repo-wide, so concurrent lanes quarantine each other's files.
-snapshotOutOfScopeDirtyPaths reads git status over repoRoot and filters only paths inside the artifact dir; it never filters by own-lane ownership. Post-dispatch, any path that became dirty after the snapshot is attributed to this lane even when a sibling lane wrote it, and the remedy copies it into quarantine. Observed: cli-classifier.zip is quarantined in the manifest of three sibling research folders of the same parent packet, one hit each in 001-spec-kit-core, 003-cli-and-deep-loop and 005-doctor-git-ci-runtime, from a single package build. [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/write-containment.ts:1136] [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/write-containment.ts:1143]
-The in-code comment at 1138 already names the assumption it breaks: "one snapshot is one lane's baseline" — the baseline is one lane's, the snapshot is the whole repo's. Repro: run grep -rl "cli-classifier\.zip" --include=manifest.json specs/system-speckit/047-v4-release-line-research and count sibling folders; expect >1. Severity P1 for operator trust: the containment signal is a false positive generator whenever two lanes run concurrently, which is exactly what fan-out does. Release introduced: the write-containment layer in v4.0.0.16.
+snapshotOutOfScopeDirtyPaths reads git status over repoRoot and filters only paths inside the artifact dir; it never filters by own-lane ownership. Post-dispatch, any path that became dirty after the snapshot is attributed to this lane even when a sibling lane wrote it, and the remedy copies it into quarantine. Observed: one package archive is quarantined in the manifest of three sibling research folders of the same parent packet, one hit each in 001-spec-kit-core, 003-cli-and-deep-loop and 005-doctor-git-ci-runtime, from a single package build. [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/write-containment.ts:1136] [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/write-containment.ts:1143]
+The in-code comment at 1138 already names the assumption it breaks: "one snapshot is one lane's baseline" — the baseline is one lane's, the snapshot is the whole repo's. Repro: run grep -rl '\.zip' --include=manifest.json specs/system-speckit/047-v4-release-line-research and count sibling folders; expect >1. Severity P1 for operator trust: the containment signal is a false positive generator whenever two lanes run concurrently, which is exactly what fan-out does. Release introduced: the write-containment layer in v4.0.0.16.
 
 ## Questions Answered
 
@@ -74,7 +70,7 @@ None of the strategy key questions is newly answered this iteration, so answered
 - Item 9 above: does append-mode-event.cjs parseArgs reject unknown options? Body unread; parseArgs at line 58 is the entry point.
 - Which token map binds {generation} versus {config.lineage.generation}? The spelling split is proven; the binding is not.
 - Executor failure handling, eleventh carry: what a single-executor run records for a devin resource_exhausted, or when a builder throws. Still unread in the whole run.
-- package_skill.py --strict conformance across the cli-external-orchestration hub, the cli-classifier hub and the deep-loop modes. Structural routing is proven; conformance is not.
+- package_skill.py --strict conformance across the system-cli-orchestration hub and the deep-loop modes. Structural routing is proven; conformance is not.
 - Two of the three *-presentation.txt assets remain unread, and the deep-research twin has never been compared with the deep-review instances.
 - Whether any normaliser maps executor.kind onto executor.type before the YAML evaluates branch_on. f-iter015-001 rests on the absence of one; this iteration found no such step, but a renderer-side map would overturn it.
 

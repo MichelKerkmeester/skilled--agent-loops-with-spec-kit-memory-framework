@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Per-Runtime Cheapest-Model Standardization of the CLI Manual-Testing Playbooks"
-description: "Plan for the documentation-only standardization of the six cli-external-orchestration per-runtime manual-testing-playbooks onto their cheapest dispatch models, with model-under-test scenarios preserved and each written model string verified against its runtime SKILL.md."
+description: "Plan for the documentation-only standardization of the six system-cli-orchestration per-runtime manual-testing-playbooks onto their cheapest dispatch models, with model-under-test scenarios preserved and each written model string verified against its runtime SKILL.md."
 trigger_phrases:
   - "playbook cheapest model plan"
   - "cli playbook model swap plan"
@@ -16,7 +16,7 @@ _memory:
     next_safe_action: "Port the delta to skilled/v4.0.0.0 on operator approval"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/"
+      - ".opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/"
     session_dedup:
       fingerprint: "sha256:48f89a05bcb4592754da34bd01679f8e76ed38ffbe9fbbf4d52e46883b1c5a24"
       session_id: "2026-08-08-hooks-002-010"
@@ -40,7 +40,7 @@ _memory:
 | Aspect | Value |
 |--------|-------|
 | **Language/Stack** | Markdown manual-testing-playbooks (RCAF prompts, command lines, verdict tables) |
-| **Framework** | Six `cli-external-orchestration` per-runtime playbook trees |
+| **Framework** | Six `system-cli-orchestration` per-runtime playbook trees |
 | **Storage** | Flat markdown scenario files; no database |
 | **Testing** | Post-edit grep asserts target-model presence, zero residual, and zero over-reach into preserved scenarios |
 

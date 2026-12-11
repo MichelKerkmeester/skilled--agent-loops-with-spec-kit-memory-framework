@@ -1,10 +1,9 @@
 ---
 title: "Acceptance Criteria: CI Cleanup Follow-ups"
-description: "The criteria this packet must satisfy before it may be closed, each one met, waived by a decision record, or superseded by one, covering the tmp gate change, the CI workaround removal, the playbook fixes and the cli-jev pipefail scripts."
+description: "The criteria this packet must satisfy before it may be closed, each one met, waived by a decision record, or superseded by one, covering the tmp gate change, the CI workaround removal and the playbook fixes."
 trigger_phrases:
   - "ci cleanup follow-ups"
   - "spec gate tmp exemption"
-  - "cli-jev pipefail"
   - "tmpdir ci workaround"
   - "drift guard errors"
 importance_tier: "important"
@@ -59,7 +58,7 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 | AC-002 | REQ-002 | Given the four spec-gate suites and the runtime root vitest project, When each runs with TMPDIR=/tmp and with the default temp dir, Then no suite regresses and the root project passes | The core suite reported 108 of 108, devin 15 of 15, cursor 17 of 17 and Pi 9 of 9 under both temp dirs, and the runtime root vitest project stood at 1,292 passed, 0 failed, 13 skipped after the communication-projection dist was built. Anchor: .skilled/skills/system-spec-kit/runtime/hooks/lib/spec-gate/spec-gate-core.mjs:1538. | Met | - |
 | AC-003 | REQ-003 | Given the runtime vitest step in .github/workflows/spec-kit-check.yml without the 4-line TMPDIR workaround, When the step runs on the runner, Then it runs with the runner's default temp dir and passes | grep -c TMPDIR on .github/workflows/spec-kit-check.yml reported 0, and on the tree rebased onto origin/main the runtime root vitest project passed 1,294 tests with 0 failed under TMPDIR=/tmp and again under the default temp dir (wu3). Anchor: .github/workflows/spec-kit-check.yml:124. | Met | - |
 | AC-004 | REQ-004 | Given the two manual-testing playbooks corrected in wording and expected count, When a repo-wide search looks for text that describes the /tmp exemption or the old 107 count, Then no such text remains anywhere | A repo-wide search found no other text describing the /tmp exemption or the old 107 count, and the playbooks were fixed in wu4, wu5 and wu7. Anchor: .skilled/skills/system-spec-kit/manual-testing-playbook/plugins-and-hooks/spec-mutation-gate-enforce.md:75. | Met | - |
-| AC-005 | REQ-005 | Given the six cli-jev probe scripts moved from set -u to set -uo pipefail, When bash -n parses each script and the sk-code drift guards run, Then every script parses and the drift guard reports 0 errors | bash -n on the six scripts reported all ok, and run-all-drift-guards.sh reported all 2 guards passed with Errors 0 against 6 before the change (wu6). Anchor: .skilled/skills/cli-jev/benchmark/reports/2026-09-20-hub-routing-baseline/raw/hub-routing-run.sh:5. | Met | - |
+| AC-005 | REQ-005 | Given the six probe scripts moved from set -u to set -uo pipefail, When bash -n parses each script and the sk-code drift guards run, Then every script parses and the drift guard reports 0 errors | bash -n on the six scripts reported all ok, and run-all-drift-guards.sh reported all 2 guards passed with Errors 0 against 6 before the change (wu6). Anchor: evidence/dispatch/evidence.md:80. | Met | - |
 
 ### Status values
 

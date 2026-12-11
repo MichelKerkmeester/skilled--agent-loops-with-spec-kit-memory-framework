@@ -196,7 +196,7 @@
     ],
     "causal_summary": "Phase 006 proved that the changed README surfaces have no broken links, but the repository-wide guard still reports 96 failures across older documents",
     "created_at": "2026-08-05T05:58:53Z",
-    "last_save_at": "2026-10-08T19:30:12.337Z",
+    "last_save_at": "2026-12-11T15:09:02.519Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,14 +206,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:27630384e1904e8e4f6b2ffd124a3a1bedab50c95f1f7ba8fb3c282afc77b824",
+    "source_fingerprint": "sha256:4a272a73458d4ba785e10588b6ee0b82abfb21335b5cd21171a4ac0406aa5595",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "68c820aabdac92d5e754272c312a13e46b46cb20152febd2faefa0c4b0921b5f",
+      "spec.md": "b9d89032638a4122f119868c7f4dd02fb791033e18bb0817559b82ceb1d90752",
       "plan.md": "07d77bc76bc8c16d69ca446a8c8f8adbcbd7f5a991086c323ee65e3fc6497c48",
-      "tasks.md": "2ffd41469fcb64cb77b841f7208c5ae9ac6f50d11f897b450003bb98a01a9487",
+      "tasks.md": "6b342ee6c707d0f1944145b0ecafb220c0dbc402e1041b96a7bf806eb2ce6529",
       "decision-record.md": "bd5fe24c1a8ad447b65156d4b8d02844079847a9a4f0cb845293f47891209b6f",
-      "implementation-summary.md": "fc12408bab18c253fbcf2fdabd657fc4cac2251c8d675fde59e54234f1bb5c91"
+      "implementation-summary.md": "7ffdd4dfdf76b06ee277633e842a0f73c3f1f3a596d3f81502ef0e83051cc7a4"
     },
     "last_active_child_id": null,
     "last_active_at": null

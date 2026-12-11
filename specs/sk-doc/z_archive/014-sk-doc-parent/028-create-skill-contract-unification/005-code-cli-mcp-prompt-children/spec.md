@@ -72,9 +72,9 @@ Sonnet-5 xhigh** agent independently verifies it before the validator gate runs.
 | `.opencode/skills/sk-code/code-quality/SKILL.md` | Modify | Conform to contract |
 | `.opencode/skills/sk-code/code-review/SKILL.md` | Modify | Conform to contract |
 | `.opencode/skills/sk-code/code-webflow/SKILL.md` | Modify | Conform to contract |
-| `.opencode/skills/cli-external-orchestration/cli-claude-code/SKILL.md` | Modify | Conform to contract |
-| `.opencode/skills/cli-external-orchestration/cli-codex/SKILL.md` | Modify | Conform to contract |
-| `.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md` | Modify | Conform to contract |
+| `.opencode/skills/system-cli-orchestration/cli-claude-code/SKILL.md` | Modify | Conform to contract |
+| `.opencode/skills/system-cli-orchestration/cli-codex/SKILL.md` | Modify | Conform to contract |
+| `.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md` | Modify | Conform to contract |
 | `.opencode/skills/mcp-tooling/mcp-chrome-devtools/SKILL.md` | Modify | Conform to contract |
 | `.opencode/skills/mcp-tooling/mcp-click-up/SKILL.md` | Modify | Conform to contract |
 | `.opencode/skills/mcp-tooling/mcp-figma/SKILL.md` | Modify | Conform to contract |
@@ -107,9 +107,9 @@ Each file must satisfy (per the target):
 | REQ-002 | `.opencode/skills/sk-code/code-quality/SKILL.md` conforms to the contract and passes its validator | P0 |
 | REQ-003 | `.opencode/skills/sk-code/code-review/SKILL.md` conforms to the contract and passes its validator | P0 |
 | REQ-004 | `.opencode/skills/sk-code/code-webflow/SKILL.md` conforms to the contract and passes its validator | P0 |
-| REQ-005 | `.opencode/skills/cli-external-orchestration/cli-claude-code/SKILL.md` conforms to the contract and passes its validator | P0 |
-| REQ-006 | `.opencode/skills/cli-external-orchestration/cli-codex/SKILL.md` conforms to the contract and passes its validator | P0 |
-| REQ-007 | `.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md` conforms to the contract and passes its validator | P0 |
+| REQ-005 | `.opencode/skills/system-cli-orchestration/cli-claude-code/SKILL.md` conforms to the contract and passes its validator | P0 |
+| REQ-006 | `.opencode/skills/system-cli-orchestration/cli-codex/SKILL.md` conforms to the contract and passes its validator | P0 |
+| REQ-007 | `.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md` conforms to the contract and passes its validator | P0 |
 | REQ-008 | `.opencode/skills/mcp-tooling/mcp-chrome-devtools/SKILL.md` conforms to the contract and passes its validator | P0 |
 | REQ-009 | `.opencode/skills/mcp-tooling/mcp-click-up/SKILL.md` conforms to the contract and passes its validator | P0 |
 | REQ-010 | `.opencode/skills/mcp-tooling/mcp-figma/SKILL.md` conforms to the contract and passes its validator | P0 |

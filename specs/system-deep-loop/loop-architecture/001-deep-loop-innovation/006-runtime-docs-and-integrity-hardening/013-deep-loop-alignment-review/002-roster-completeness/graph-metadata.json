@@ -45,8 +45,8 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
-      ".opencode/skills/cli-external-orchestration/ROUTER.md",
-      ".opencode/skills/cli-external-orchestration/SKILL.md",
+      ".opencode/skills/system-cli-orchestration/ROUTER.md",
+      ".opencode/skills/system-cli-orchestration/SKILL.md",
       ".opencode/skills/system-deep-loop/runtime/feature-catalog/fanout/fanout-run.md"
     ],
     "entities": [
@@ -89,13 +89,13 @@
       {
         "name": "ROUTER.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/ROUTER.md",
+        "path": ".opencode/skills/system-cli-orchestration/ROUTER.md",
         "source": "derived"
       },
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/SKILL.md",
+        "path": ".opencode/skills/system-cli-orchestration/SKILL.md",
         "source": "derived"
       },
       {
@@ -197,7 +197,7 @@
     ],
     "causal_summary": "The external orchestration router listed six CLI kinds in its opening parenthetical, its leaf-set bullets and its disambiguation rule while its own machine block and the registry carried seven; its skill file said six modes in one line and seven in four others",
     "created_at": "2026-09-20T08:33:43.947Z",
-    "last_save_at": "2026-11-10T05:40:45.564Z",
+    "last_save_at": "2026-12-11T15:09:16.280Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -208,13 +208,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:0fbd81ce4ba99d4a7934cf7cae9564790eb97b3f63eb218ae5ecdc1810f23925",
+    "source_fingerprint": "sha256:d9b0f22fbf3e4372dd8958152d70bf5fae60ff8c7a7b5cdd525d91b30243b846",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9e6366a7ac3b5c4a823123e8a301221f0440af641f2b705ef4e324517cc93f2e",
+      "spec.md": "a57c910003a3dd7b1ccb9170145e77294980d59f8218ca65a01f9e2632698cd2",
       "plan.md": "36ad4598fd31c2b9611f7a3fed592641783b67410e95030e5306c22476100559",
       "tasks.md": "5f361dd032ea1eb45f144aefcbd58708beba0aff14d9e36589b3559c6e15e4fa",
-      "implementation-summary.md": "7ea7356d4e563ef329f1e9500bbdac297340170676a920d9802f6ba73be6cc2f"
+      "implementation-summary.md": "00af200702c8f7dbebfe64e78498a03a70a555bd01e9aef49361ed1920c32be8"
     },
     "last_active_child_id": null,
     "last_active_at": null

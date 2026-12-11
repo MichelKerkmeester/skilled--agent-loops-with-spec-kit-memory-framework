@@ -9,15 +9,13 @@
 == dsh/sync-skills-dsh.cjs
 [dsh-skill-sync] LINKS: 62
 [dsh-skill-sync] EXCLUDED .skilled/skills/.state: excluded directory name: .state
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-classifier/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-classifier/cli-jev/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-claude-code/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-codex/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-cursor/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-devin/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-opencode/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-pi/benchmark: excluded directory name: benchmark
+[dsh-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/benchmark: excluded directory name: benchmark
+[dsh-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-claude-code/benchmark: excluded directory name: benchmark
+[dsh-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-codex/benchmark: excluded directory name: benchmark
+[dsh-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-cursor/benchmark: excluded directory name: benchmark
+[dsh-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-devin/benchmark: excluded directory name: benchmark
+[dsh-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-opencode/benchmark: excluded directory name: benchmark
+[dsh-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-pi/benchmark: excluded directory name: benchmark
 [dsh-skill-sync] EXCLUDED .skilled/skills/cli-orca/benchmark: excluded directory name: benchmark
 [dsh-skill-sync] EXCLUDED .skilled/skills/mcp-browser-use/benchmark: excluded directory name: benchmark
 [dsh-skill-sync] EXCLUDED .skilled/skills/mcp-browser-use/mcp-aside-devtools/benchmark: excluded directory name: benchmark
@@ -85,15 +83,13 @@
 == vibe/sync-skills-vibe.cjs
 [vibe-skill-sync] LINKS: 62
 [vibe-skill-sync] EXCLUDED .skilled/skills/.state: excluded directory name: .state
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-classifier/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-classifier/cli-jev/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-claude-code/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-codex/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-cursor/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-devin/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-opencode/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-pi/benchmark: excluded directory name: benchmark
+[vibe-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/benchmark: excluded directory name: benchmark
+[vibe-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-claude-code/benchmark: excluded directory name: benchmark
+[vibe-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-codex/benchmark: excluded directory name: benchmark
+[vibe-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-cursor/benchmark: excluded directory name: benchmark
+[vibe-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-devin/benchmark: excluded directory name: benchmark
+[vibe-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-opencode/benchmark: excluded directory name: benchmark
+[vibe-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-pi/benchmark: excluded directory name: benchmark
 [vibe-skill-sync] EXCLUDED .skilled/skills/cli-orca/benchmark: excluded directory name: benchmark
 [vibe-skill-sync] EXCLUDED .skilled/skills/mcp-browser-use/benchmark: excluded directory name: benchmark
 [vibe-skill-sync] EXCLUDED .skilled/skills/mcp-browser-use/mcp-aside-devtools/benchmark: excluded directory name: benchmark
@@ -163,15 +159,13 @@
 [dsh-prompt-sync] PASS: 51 prompt stubs are in sync.
 [dsh-skill-sync] LINKS: 62
 [dsh-skill-sync] EXCLUDED .skilled/skills/.state: excluded directory name: .state
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-classifier/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-classifier/cli-jev/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-claude-code/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-codex/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-cursor/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-devin/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-opencode/benchmark: excluded directory name: benchmark
-[dsh-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-pi/benchmark: excluded directory name: benchmark
+[dsh-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/benchmark: excluded directory name: benchmark
+[dsh-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-claude-code/benchmark: excluded directory name: benchmark
+[dsh-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-codex/benchmark: excluded directory name: benchmark
+[dsh-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-cursor/benchmark: excluded directory name: benchmark
+[dsh-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-devin/benchmark: excluded directory name: benchmark
+[dsh-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-opencode/benchmark: excluded directory name: benchmark
+[dsh-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-pi/benchmark: excluded directory name: benchmark
 [dsh-skill-sync] EXCLUDED .skilled/skills/cli-orca/benchmark: excluded directory name: benchmark
 [dsh-skill-sync] EXCLUDED .skilled/skills/mcp-browser-use/benchmark: excluded directory name: benchmark
 [dsh-skill-sync] EXCLUDED .skilled/skills/mcp-browser-use/mcp-aside-devtools/benchmark: excluded directory name: benchmark
@@ -237,15 +231,13 @@
 [vibe-prompt-sync] PASS: 51 prompt stubs are in sync.
 [vibe-skill-sync] LINKS: 62
 [vibe-skill-sync] EXCLUDED .skilled/skills/.state: excluded directory name: .state
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-classifier/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-classifier/cli-jev/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-claude-code/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-codex/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-cursor/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-devin/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-opencode/benchmark: excluded directory name: benchmark
-[vibe-skill-sync] EXCLUDED .skilled/skills/cli-external-orchestration/cli-pi/benchmark: excluded directory name: benchmark
+[vibe-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/benchmark: excluded directory name: benchmark
+[vibe-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-claude-code/benchmark: excluded directory name: benchmark
+[vibe-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-codex/benchmark: excluded directory name: benchmark
+[vibe-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-cursor/benchmark: excluded directory name: benchmark
+[vibe-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-devin/benchmark: excluded directory name: benchmark
+[vibe-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-opencode/benchmark: excluded directory name: benchmark
+[vibe-skill-sync] EXCLUDED .skilled/skills/system-cli-orchestration/cli-pi/benchmark: excluded directory name: benchmark
 [vibe-skill-sync] EXCLUDED .skilled/skills/cli-orca/benchmark: excluded directory name: benchmark
 [vibe-skill-sync] EXCLUDED .skilled/skills/mcp-browser-use/benchmark: excluded directory name: benchmark
 [vibe-skill-sync] EXCLUDED .skilled/skills/mcp-browser-use/mcp-aside-devtools/benchmark: excluded directory name: benchmark

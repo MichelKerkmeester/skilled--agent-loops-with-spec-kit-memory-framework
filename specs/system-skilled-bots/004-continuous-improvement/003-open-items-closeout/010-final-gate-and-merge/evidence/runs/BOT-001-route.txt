@@ -155,7 +155,7 @@ PROMPT: author a bot that summarizes open pull requests every morning
     }
   },
   {
-    "skill": "cli-external-orchestration",
+    "skill": "system-cli-orchestration",
     "kind": "skill",
     "confidence": 0.5387,
     "uncertainty": 0.34,
@@ -166,7 +166,7 @@ PROMPT: author a bot that summarizes open pull requests every morning
     "dominant_lane": "graph_causal",
     "status": "active",
     "_shadow": {
-      "skillId": "cli-external-orchestration",
+      "skillId": "system-cli-orchestration",
       "liveScore": 0.033012,
       "shadowScore": 0.040619,
       "delta": 0.007607,

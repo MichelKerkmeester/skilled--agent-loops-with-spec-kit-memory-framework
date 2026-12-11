@@ -952,7 +952,7 @@
         ".skilled/hooks/decision-capture",
         ".skilled/hooks/completion-evidence",
         ".skilled/hooks/subagent-dispatch-guard",
-        ".skilled/skills/cli-external-orchestration"
+        ".skilled/skills/system-cli-orchestration"
       ],
       "bugClass": "comment_hygiene",
       "disposition": "ruled_out",
@@ -1189,7 +1189,7 @@
         ".skilled/hooks/decision-capture",
         ".skilled/hooks/completion-evidence",
         ".skilled/hooks/subagent-dispatch-guard",
-        ".skilled/skills/cli-external-orchestration"
+        ".skilled/skills/system-cli-orchestration"
       ],
       "bugClass": "comment_hygiene",
       "disposition": "ruled_out",

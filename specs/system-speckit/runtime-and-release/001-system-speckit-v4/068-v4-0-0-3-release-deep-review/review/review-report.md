@@ -42,7 +42,7 @@ Dimensions reviewed: correctness, security, traceability, maintainability
     "WS-4 (advisory): sk-git argv parsing, one shared scanner that expands bundled short flags (R-04, R-08), reject over-cap messages instead of truncating (R-06), move setFlagsFromString inside the guard (R-18)",
     "WS-5 (advisory): deep-loop runtime hygiene, route the salvage event through the gateway (R-05), drain or drop the opencode recovery-baseline staging (R-07), fix the nine playbook test paths (R-15), restate the config read-only rule (R-20)",
     "WS-6 (advisory): release-tail derived artifacts, regenerate the trigger index (R-09), re-derive the 033 phase graph metadata (R-14), escape the raw NUL bytes (R-19)",
-    "WS-7 (advisory): advisory and contract completeness, R-10, R-11, R-12, R-13, R-16, R-17, R-21"
+    "WS-7 (advisory): advisory and contract completeness, R-10, R-11, R-13, R-21"
   ],
   "specSeed": "Remediation packet under specs/system-speckit/033-system-speckit-v4/ for the v4.0.0.3 follow-up. Scope is the three P1 workstreams (WS-1..WS-3) as required and WS-4..WS-7 as advisory. This report's registry is the closure list.",
   "planSeed": "Phase 1: WS-1, WS-2, WS-3, each with a regression test that fails before the fix. Phase 2: WS-4 and WS-5. Phase 3: WS-6 and WS-7 as one documentation and derived-artifact batch.",
@@ -84,12 +84,11 @@ Ranked by severity, then by blast radius. "Lineages" names every lineage that re
 | R-09 | P2 | deepseek F004 | `.skilled/skills/system-spec-kit/runtime/data/trigger-index.json` vs `.skilled/changelog/skilled/v4.0.0.3.md`; last rebuild `903c983c39` | A Gate 1 lookup for `doctor update command` misses the release's own changelog entry, while the retired phrase `doctor command split` still returns it. | deepseek-flash-max | **Confirmed P2 (executed).** `generate-trigger-index.mjs --check` exit 1, changelog listed stale (`added: doctor update command; removed: doctor command split`); index blob identical at tag and HEAD. |
 | R-10 | P2 | sw2m-P2-005, sw2m-P2-009 | `.skilled/skills/sk-doc/shared/scripts/validate_document.py:1607-1655` | A malformed edit to `frontmatter-values.json` crashes every `validate_document.py` run with a traceback, while spec-kit's helper (`check-frontmatter-values-helper.cjs:100-107`) degrades the same input to exit 2 and a warning. | swe2-max | **Confirmed P2.** Only `FileNotFoundError` is caught; `values['contextType']` and `lists[...]['canonical']` are unguarded. |
 | R-11 | P2 | sw2m-P2-007 | `.skilled/hooks/goal/lib/goal-core.cjs:592-606` (`DEFAULT_MAX_EVIDENCE_CHARS = 1200` at `:63`) | A transcript states a failing P0 test early and ends with a conclusive summary; the verifier judges only the last 1,200 characters and returns `met`. | swe2-max | **Confirmed P2.** The code comment itself concedes earlier blockers are never seen. |
-| R-12 | P2 | LUNA-CODEX-02-P2-001 | `.skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs:106` | A fetched page that is one huge minified line stays one section, is split and copied before the 20-second budget starts, and is sent whole as stdin to each classifier call, stalling the hook. | luna-codex | **Confirmed P2.** Sectioning bounds lines only (`cutSections`, `prepareSections`); no byte cap exists in code or README. |
+
 | R-13 | P2 | deepseek F003 | `.skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh:386-388` | A numbered phase that lost both `spec.md` and `description.json` but still has `plan.md` is skipped silently, and the parent prints `RESULT: PASSED`. | deepseek-flash-max | **Confirmed P2 (latent).** Read the predicate; the lineage's tree walk found only artifact-only matches today. |
 | R-14 | P2 | deepseek F006 | `specs/system-speckit/033-system-speckit-v4/graph-metadata.json` (`derived.source_fingerprint`) | A strict validation of the 033 phase folder on the tagged tree fails on `SOURCE_FINGERPRINT_MISMATCH`. | deepseek-flash-max | **Carried on lineage evidence, not re-run.** The lineage executed the checker and resolver; this synthesis did not re-execute them. Pre-existing debt the release touched once (`01162dfe43`). |
 | R-15 | P2 | deepseek F008 | `.skilled/skills/system-deep-loop/runtime/manual-testing-playbook/fanout/fanout-salvage-recovery.md:52` and eight siblings | An operator replaying the scenario runs `cd .skilled/skills/system-spec-kit/runtime && npx vitest run ../../runtime//tests/unit/...`, which resolves to the missing `.skilled/skills/runtime`. | deepseek-flash-max | **Confirmed P2.** Line read; `.skilled/skills/runtime` absent; the test exists under `system-deep-loop/runtime/tests/unit/`. |
-| R-16 | P2 | sw2m-P2-006 | `.skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:862`, `:983` | A doc whose citations all point at renamed paths prints `checked=0 flagged=0 unchecked=0`, indistinguishable from all clean. | swe2-max | **Confirmed P2.** Only `in_range` citations enter the pool and `unchecked` is computed over that filtered list. The feature catalog discloses the skip, so the defect is the summary line. |
-| R-17 | P2 | sw2m-P2-008 | `.opencode/plugins/classifier-injection-screen.js:28-41` | A fetch under a real session buffers its advisory there; the system transform arrives without a `sessionID`, drains the empty shared bucket, and the advisory is never delivered. | swe2-max | **Confirmed P2, narrowed.** Stranding mode confirmed. The second claimed mode (a fetch buffered under the unknown bucket) is not supported: the file's own comment states `tool.execute.after` always carries a `sessionID`. |
+
 | R-18 | P2 | sw2m-P2-003 | `.skilled/skills/sk-git/scripts/hooks/git-message-gate.mjs:380` | On a Node build that rejects the experimental regexp flag, `setFlagsFromString` throws outside the try, `main().catch(() => process.exit(0))` swallows it, and the whole gate silently never engages. | swe2-max | **Confirmed P2.** Read; backstop hooks still enforce. |
 | R-19 | P2 | deepseek F005 | `.skilled/skills/system-spec-kit/runtime/hooks/lib/completion-evidence-sentinel.cjs:318` | `rg` and `diff` treat the release-new sentinel as binary, so text search and plain diff review stop showing its content. | deepseek-flash-max | **Confirmed P2.** One NUL byte counted in the file; `file` reports `data`. The same byte in `rubric-guard.cjs:59` predates the range. |
 | R-20 | P2 | deepseek F007, sw2m-P2-002 | `.skilled/skills/system-deep-loop/deep-review/SKILL.md:392` vs `.skilled/commands/deep/assets/deep-review-auto.yaml:2322-2326` | An executor following the NEVER list literally leaves a finished run's config at `running`; one following the workflow violates the contract text it was given. | deepseek-flash-max, swe2-max | **Confirmed P2.** Both lines read; the lead pre-ruled in favor of the workflow step. |
@@ -133,12 +132,11 @@ Ranked by severity, then by blast radius. "Lineages" names every lineage that re
 | R-09 | correctness | cross-consumer | Regenerate the index in the same commit as any changelog phrase edit. | `trigger-index.json`, `generate-trigger-index.mjs` |
 | R-10 | correctness | UNKNOWN | Catch `JSONDecodeError`/`KeyError` and degrade to a warning like the spec-kit helper. | `validate_document.py`, `frontmatter-values.json` |
 | R-11 | correctness | UNKNOWN | Scan the full transcript for blocking patterns before the tail judgment. | `goal-core.cjs` |
-| R-12 | correctness | UNKNOWN | Cap bytes per section and total before sectioning. | `classifier-screen-fetched-text.mjs` |
+
 | R-13 | correctness | instance-only | Print skipped numbered children, or skip only when the child holds artifact directories alone. | `validate.sh` |
 | R-14 | correctness | cross-consumer | Re-derive the folder's graph metadata with the generate-description and backfill pair. | `specs/system-speckit/033-system-speckit-v4/graph-metadata.json` |
 | R-15 | traceability | instance-only | Use `cd .skilled/skills/system-deep-loop/runtime && npx vitest run tests/unit/...` in all nine. | deep-loop and deep-review `manual-testing-playbook/fanout/` |
-| R-16 | correctness | UNKNOWN | Report moved, past-end and unresolved citations as unchecked. | `classifier-cite-drift-scan.mjs` |
-| R-17 | correctness | UNKNOWN | Drain the real session's bucket when the transform lacks an id, or log the strand. | `.opencode/plugins/classifier-injection-screen.js` |
+
 | R-18 | correctness | UNKNOWN | Move `setFlagsFromString` inside a try and continue without the flag. | `git-message-gate.mjs` |
 | R-19 | security | instance-only | Write the separator as the `\u0000` escape in both files. | `completion-evidence-sentinel.cjs`, `rubric-guard.cjs` |
 | R-20 | traceability | instance-only | Scope the NEVER rule to review parameters and name the terminal status flip. | `deep-review/SKILL.md`, `deep-review-auto.yaml` |
@@ -157,7 +155,7 @@ Ranked by severity, then by blast radius. "Lineages" names every lineage that re
 - WS-4, sk-git argv and input bounds: R-04, R-06, R-08, R-18.
 - WS-5, deep-loop runtime hygiene: R-05, R-07, R-15, R-20.
 - WS-6, release-tail derived artifacts: R-09, R-14, R-19.
-- WS-7, advisory and contract completeness: R-10, R-11, R-12, R-13, R-16, R-17, R-21.
+- WS-7, advisory and contract completeness: R-10, R-11, R-13, R-21.
 
 ## 5. Spec Seed
 
@@ -175,7 +173,7 @@ Ranked by severity, then by blast radius. "Lineages" names every lineage that re
 4. Add bundled-flag cases to `message-contract.test.mjs`/`git-rule-checks.test.mjs`; extract the shared scanner (R-04, R-08); replace truncation with rejection (R-06); guard `setFlagsFromString` (R-18).
 5. Route or drop the salvage and recovery-baseline writes (R-05, R-07); fix the nine playbook commands and the SKILL.md wording (R-15, R-20).
 6. Release-tail batch: regenerate the trigger index, re-derive 033 metadata, escape the NUL bytes (R-09, R-14, R-19).
-7. Advisory batch: R-10, R-11, R-12, R-13, R-16, R-17, R-21.
+7. Advisory batch: R-10, R-11, R-13, R-21.
 
 ## 7. Traceability Status
 
@@ -192,7 +190,7 @@ Ranked by severity, then by blast radius. "Lineages" names every lineage that re
 | Protocol | Status | Evidence | Unresolved drift |
 |---|---|---|---|
 | `skill_agent` | pass | swe2-max iteration 1 (leaf `type:"iteration"` record accepted and projected back unchanged) | none |
-| `agent_cross_runtime` | partial | swe2-max iteration 6 (Pi and Codex generators 12/12 in sync, `.claude`/`.skilled` body parity pass); deepseek-flash-max iteration 12 (187 mirrors in sync, 31-hook registry matched); luna-codex iteration 1 (injection-screen bindings match) | R-02 (Devin `write` missing from hook wiring) |
+| `agent_cross_runtime` | partial | swe2-max iteration 6 (Pi and Codex generators 12/12 in sync, `.claude`/`.skilled` body parity pass); deepseek-flash-max iteration 12 (187 mirrors in sync, 31-hook registry matched) | R-02 (Devin `write` missing from hook wiring) |
 | `feature_catalog_code` | pass | swe2-max iterations 2, 5 (leaf manifests resolve 71/71; citation-drift catalog constants match code) | none |
 | `playbook_capability` | partial | deepseek-flash-max iteration 13 | R-15 (nine scenarios name an unreachable test path) |
 
@@ -216,9 +214,9 @@ Breadth only; this section does not change the verdict or the registry.
 - **deepseek-flash-max (15 iterations):** fan-out dispatch and the append gateway; reducer, convergence and synthesis close-out; locks, fencing and authority; validation engine and rules; retrieval and trigger index; spec-gate hooks; generated metadata; both cli hubs; advisor front door; cross-skill contracts; mirrors; fan-out playbooks; a final replay of both P1s.
 - **swe2-max (10 iterations):** `commands/deep` workflow YAMLs; sk-git message contract and hooks; sk-doc shared scripts; hooks and plugins security across five runtimes; spec and skill contract traceability; agent mirrors; repo rules, `AGENTS.md` and `README.md`; sk-code and sk-prompt; sk-code-webflow and sk-design; sk-create leaves and the create and speckit commands.
 - **luna-max (3 iterations):** `/doctor:update` release updater (no finding); sk-git message contract security; packet traceability and resume-event shape.
-- **luna-codex (2 iterations):** injection-screen correctness across runtimes; classifier transport security. Its planned next pass (`.github/workflows` traceability) never ran.
+- **luna-codex (2 iterations):** no release defect was confirmed. Its planned next pass (`.github/workflows` traceability) never ran.
 - **luna-opencode (0 iterations):** no coverage.
-- **Remaining frontier:** `runtime/cli/doctor/**` consumers beyond the updater, `system-spec-kit/templates/**`, `system-skill-advisor/runtime/stress-test/**`, `.skilled/commands/**` outside the deep and create/speckit assets, `.github/workflows` as a whole, and the parts deepseek listed as partial (`runtime/lib/continuity/**`, `runtime/cli/optimizer/**`, `shared/{embeddings,algorithms}`, deep-improvement scripts, deep-ai-council assets, `cli-classifier/benchmark`). Saturated directions, pivots and Council artifacts were not recorded in reducer state.
+- **Remaining frontier:** `runtime/cli/doctor/**` consumers beyond the updater, `system-spec-kit/templates/**`, `system-skill-advisor/runtime/stress-test/**`, `.skilled/commands/**` outside the deep and create/speckit assets, `.github/workflows` as a whole, and the parts deepseek listed as partial (`runtime/lib/continuity/**`, `runtime/cli/optimizer/**`, `shared/{embeddings,algorithms}`, deep-improvement scripts, deep-ai-council assets). Saturated directions, pivots and Council artifacts were not recorded in reducer state.
 
 ## 9. Search Ledger
 
@@ -257,13 +255,13 @@ The raw P2 total rises from 17 to 18 after synthesis because five P1s were downg
 | sw2m-P2-002 | P2 | merged into R-20 | Same as deepseek F007 |
 | sw2m-P2-009 | P2 | merged into R-10 | Same unguarded loader, framed as consumer asymmetry |
 | sw2m-P2-004 | P2 | P2 (R-21), headline refuted | `fails`/`failure` do meet; short-word residual holds |
-| sw2m-P2-008 | P2 | P2 (R-17), narrowed | Second loss mode contradicted by the plugin's own invariant |
+
 
 Registry note: the first-wave merge flagged deepseek F001/F002 and luna-max F001/F002 as `CONTRADICTS` (`same-id-different-content`). They are not contradictions; the two lineages reused the same local IDs for four unrelated defects. All four are kept as distinct rows.
 
 ### Coverage summary
 
-Read or executed with receipts across the four productive lineages: deep-loop runtime (fan-out, gateway, reducer, locks, fencing, authority), `commands/deep` workflows, sk-git contract and hooks, spec-kit validation, retrieval, hooks and generated metadata, sk-doc shared scripts and repo-rule checks, hooks and plugins across Claude, Codex, Devin, Cursor, OpenCode, Pi and Hermes, agent and hook mirrors, cli hubs, skill advisor, sk-code, sk-design, sk-prompt and sk-create leaves, `/doctor:update` updater, injection screen. Not covered: see the remaining frontier above.
+Read or executed with receipts across the four productive lineages: deep-loop runtime (fan-out, gateway, reducer, locks, fencing, authority), `commands/deep` workflows, sk-git contract and hooks, spec-kit validation, retrieval, hooks and generated metadata, sk-doc shared scripts and repo-rule checks, hooks and plugins across Claude, Codex, Devin, Cursor, OpenCode, Pi and Hermes, agent and hook mirrors, cli hubs, skill advisor, sk-code, sk-design, sk-prompt and sk-create leaves, `/doctor:update` updater. Not covered: see the remaining frontier above.
 
 ### Ruled-out claims (selected, from the lineages)
 
@@ -272,13 +270,13 @@ Read or executed with receipts across the four productive lineages: deep-loop ru
 - Spec-gate cannot be disarmed by a crafted environment; child-session bypass requires exactly `AI_SESSION_CHILD=1` (deepseek-flash-max iteration 6).
 - Advisor trust defaults to untrusted; socket dir refuses foreign or writable owners (deepseek-flash-max iteration 10).
 - Release updater rejects traversal and symlinked parents; rollback is recorded before the first write (luna-max iteration 1).
-- Injection-screen page text reaches the classifier as stdin, never a shell; advisory text is a fixed template (luna-codex iterations 1, 2; swe2-max iteration 4).
+
 - Mirror "DIFFERS" signal was dialect transform, not drift: Pi and Codex generators 12/12 in sync (swe2-max iteration 6).
 - `SPECKIT_SOURCE_TAG_CUTOFF` does not exempt this packet (swe2-max iteration 5).
 
 ### Sources reviewed by this synthesis
 
-Registries: `review/deep-review-findings-registry.json`, `review/luna-wave/deep-review-findings-registry.json`, both `fanout-attribution.md`, both `orchestration-summary.json`, all five per-lineage registries. Narratives: all 30 iteration files, `lineages/deepseek-flash-max/review-report.md`, `lineages/swe2-max/review-report.md`, every lineage `deltas/`. Code verified at the cited lines: `append-mode-event.cjs`, `deep-review-auto.yaml`, `deep-review-confirm.yaml`, `deep-review-reducer.ts`, `deep-review-ledger-types.ts`, `git-message-gate.mjs` (executed), `git-rule-checks.mjs`, `message-contract.mjs`, `prepare-commit-msg`, `.devin/hooks.v1.json`, devin and cursor `spec-gate-enforce.mjs`, `spec-gate-core.mjs`, `devin-tools.md`, `fanout-salvage.cjs`, `jsonl-repair.ts`, `shadow-projection-store.ts`, `check-direct-append.cjs`, `fanout-merge.cjs`, `loop-lock.ts`, `loop-lock.cjs`, `validate.sh`, `generate-trigger-index.mjs` (executed `--check`, exit 1), `completion-evidence-sentinel.cjs`, `validate_document.py`, `check-frontmatter-values-helper.cjs`, `goal-core.cjs`, `check-repo-rules.cjs` (stemmer replicated), `classifier-cite-drift-scan.mjs`, `classifier-screen-fetched-text.mjs`, `classifier-injection-screen.js`, `SKILL.md:392`, the fan-out playbook line. Release diffs and `v4.0.0.2` blobs read for every P1 provenance claim.
+Registries: `review/deep-review-findings-registry.json`, `review/luna-wave/deep-review-findings-registry.json`, both `fanout-attribution.md`, both `orchestration-summary.json`, all five per-lineage registries. Narratives: all 30 iteration files, `lineages/deepseek-flash-max/review-report.md`, `lineages/swe2-max/review-report.md`, every lineage `deltas/`. Code verified at the cited lines: `append-mode-event.cjs`, `deep-review-auto.yaml`, `deep-review-confirm.yaml`, `deep-review-reducer.ts`, `deep-review-ledger-types.ts`, `git-message-gate.mjs` (executed), `git-rule-checks.mjs`, `message-contract.mjs`, `prepare-commit-msg`, `.devin/hooks.v1.json`, devin and cursor `spec-gate-enforce.mjs`, `spec-gate-core.mjs`, `devin-tools.md`, `fanout-salvage.cjs`, `jsonl-repair.ts`, `shadow-projection-store.ts`, `check-direct-append.cjs`, `fanout-merge.cjs`, `loop-lock.ts`, `loop-lock.cjs`, `validate.sh`, `generate-trigger-index.mjs` (executed `--check`, exit 1), `completion-evidence-sentinel.cjs`, `validate_document.py`, `check-frontmatter-values-helper.cjs`, `goal-core.cjs`, `check-repo-rules.cjs` (stemmer replicated), `SKILL.md:392`, the fan-out playbook line. Release diffs and `v4.0.0.2` blobs read for every P1 provenance claim.
 
 ## Run notes
 

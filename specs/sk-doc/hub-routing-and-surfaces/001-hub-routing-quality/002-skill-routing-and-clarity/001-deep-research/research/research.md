@@ -20,7 +20,7 @@ Two lineages, working on disjoint halves of the fleet, reached the same verdict 
 
 - **Question:** which routing shape fits each skill type, what pins the current shape, where the docs read poorly, and in what order to change them.
 - **Scope:** all 14 roots under `.skilled/skills/`, plus the command and agent docs that teach routing.
-- **Split:** `pi` took sk-code, sk-doc, sk-design, system-deep-loop and their checks. `devin` took cli-external-orchestration, mcp-tooling, cli-classifier, the seven standalone skills, the commands, agents and mirrors.
+- **Split:** `pi` took sk-code, sk-doc, sk-design, system-deep-loop and their checks. `devin` took system-cli-orchestration, mcp-tooling, the seven standalone skills, the commands, agents and mirrors.
 - **Non-goal:** no change outside `specs/` in this phase.
 
 ---
@@ -35,7 +35,7 @@ Each lineage read the files and cited `path:line`. Neither lineage ran the enfor
 
 | Class | Discriminator | Roots |
 |---|---|---|
-| H, packet hub | declares both `mode-registry.json` and `hub-router.json` | cli-classifier, cli-external-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, system-deep-loop |
+| H, packet hub | declares both `mode-registry.json` and `hub-router.json` | system-cli-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, system-deep-loop |
 | S, standalone | declares neither | cli-orca, mcp-code-mode, sk-git, sk-prompt, sk-vision, system-skill-advisor, system-spec-kit |
 
 The class contract defines H and S by those two files and keeps `ROUTER.md` outside classification as a hub-root companion. **Confirmed** at `.skilled/skills/sk-doc/sk-create-skill/references/shared/skill-root-metadata-contract.md:38-48` and `:60`. Every hub root carries one `ROUTER.md`, and no packet carries one. **Confirmed** by `find .skilled/skills -name ROUTER.md`, which lists only the seven hub roots.
@@ -59,9 +59,9 @@ The class contract defines H and S by those two files and keeps `ROUTER.md` outs
 3. **The advisor report undercounted sk-code aliases.** The registry holds 83 aliases (quality 13, review 10, skilled 5, ci 55), not about 59. **Confirmed** by parsing `.skilled/skills/sk-code/mode-registry.json`.
 4. **sk-doc declares a source of truth that no code reads.** `sk-doc/SKILL.md:53` makes each packet's `Keyword triggers:` line the source and the two JSON files "synchronized projections". **Confirmed** at that line. A code search for `Keyword triggers` across `.cjs`, `.js`, `.mjs`, `.ts` and `.py` files returns nothing. **Confirmed.** The lineage's count of 17 trigger terms missing from `hub-router.json` is **unconfirmed**.
 5. **sk-doc already runs most packets with no machine router.** Nine of 14 packets carry no `INTENT_SIGNALS` or `RESOURCE_MAP` (agent, changelog, command, diff, feature-catalog, goal, manual-testing-playbook, quality-control, readme). The hub `ROUTER.md` names their leaves, and the hub passes. **Confirmed** by grep across `.skilled/skills/sk-doc/*/SKILL.md`. The advisor report missed this. It is the strongest evidence that a per-packet machine block is optional where the hub names the leaves.
-6. **The "machine block stays out of SKILL.md" rationale is copied into several hubs.** **Confirmed** at `.skilled/skills/sk-doc/SKILL.md:65`. The verbatim copies at `system-deep-loop/SKILL.md:50`, `cli-external-orchestration/SKILL.md:78` and the paraphrase at `sk-design/SKILL.md:74` are **unconfirmed**.
+6. **The "machine block stays out of SKILL.md" rationale is copied into several hubs.** **Confirmed** at `.skilled/skills/sk-doc/SKILL.md:65`. The verbatim copies at `system-deep-loop/SKILL.md:50`, `system-cli-orchestration/SKILL.md:78` and the paraphrase at `sk-design/SKILL.md:74` are **unconfirmed**.
 7. **The no-match outcome has three names:** `defer`, `UNKNOWN_FALLBACK` and "UNKNOWN fallback". **Unconfirmed** beyond the sk-code `UNKNOWN_FALLBACK` marker, which `package_skill.py` requires.
-8. **Executor vocabulary drifts between registry and `ROUTER.md` in cli-external-orchestration and mcp-tooling.** For example, `mcp-tooling/hub-router.json` class `obsidian-aliases` routes `health` and `health-md` to `mcp-obsidian`, while the `ROUTER.md` `OBSIDIAN` intent carries neither, so stage one can select a mode that stage two cannot serve. **Confirmed** for the health terms (`.skilled/skills/mcp-tooling/ROUTER.md:97`, `hub-router.json` `obsidian-aliases`). The per-executor drift counts are **unconfirmed**.
+8. **Executor vocabulary drifts between registry and `ROUTER.md` in system-cli-orchestration and mcp-tooling.** For example, `mcp-tooling/hub-router.json` class `obsidian-aliases` routes `health` and `health-md` to `mcp-obsidian`, while the `ROUTER.md` `OBSIDIAN` intent carries neither, so stage one can select a mode that stage two cannot serve. **Confirmed** for the health terms (`.skilled/skills/mcp-tooling/ROUTER.md:97`, `hub-router.json` `obsidian-aliases`). The per-executor drift counts are **unconfirmed**.
 9. **cli-devin's first leaf slice is stated three ways** (hub `ROUTER.md`, the packet ALWAYS table, the packet GENERATION map). **Unconfirmed.**
 
 ### Correctness defects found along the way
@@ -69,7 +69,7 @@ The class contract defines H and S by those two files and keeps `ROUTER.md` outs
 10. **system-skill-advisor's resource discovery roots do not match its directories.** `RESOURCE_BASES` lists `feature_catalog` and `manual_testing_playbook` with underscores and omits `hooks`. The directories are `feature-catalog/`, `manual-testing-playbook/` and `hooks/`. **Confirmed** at `.skilled/skills/system-skill-advisor/SKILL.md:105-108` and by `ls`.
 11. **system-skill-advisor maps an intent to a leaf missing from its own manifest.** `"HOOK": ["hooks/skill-advisor-hook.md"]` at `SKILL.md:183`, while the comment at `:163-164` promises every value is in `leaf-manifest.json`. `leaf-manifest.json` has no `hooks/` entry. **Confirmed.**
 12. **`shared-smart-router.md` still says six cli siblings** and omits cli-hermes. **Confirmed** at `.skilled/skills/system-spec-kit/references/cli/shared-smart-router.md:17`.
-13. **cli-external-orchestration advertises a retired benchmark.** Its `benchmark/README.md:16` records that the Lane C harness, runner and scoring contract were removed. **Confirmed.** The cited advertising sentence at `SKILL.md:76` is **unconfirmed**.
+13. **system-cli-orchestration advertises a retired benchmark.** Its `benchmark/README.md:16` records that the Lane C harness, runner and scoring contract were removed. **Confirmed.** The cited advertising sentence at `SKILL.md:76` is **unconfirmed**.
 
 ---
 
@@ -116,7 +116,7 @@ JSON-only is already the operative shape for leaf identity everywhere, through `
 
 ## 8. Readability (question d)
 
-Routing share of each file, as measured by the lineages (**unconfirmed** counts): sk-code-review about 50 percent, sk-code-skilled 54, sk-code-quality 37, system-spec-kit 60, system-skill-advisor 59, sk-prompt 41, cli-orca 38, mcp-code-mode 33, sk-git 29, sk-vision 25, cli-classifier 23, cli-external-orchestration 20, mcp-tooling 11. mcp-tooling's two-stage statement at `SKILL.md:50-53` is the model to copy.
+Routing share of each file, as measured by the lineages (**unconfirmed** counts): sk-code-review about 50 percent, sk-code-skilled 54, sk-code-quality 37, system-spec-kit 60, system-skill-advisor 59, sk-prompt 41, cli-orca 38, mcp-code-mode 33, sk-git 29, sk-vision 25, system-cli-orchestration 20, mcp-tooling 11. mcp-tooling's two-stage statement at `SKILL.md:50-53` is the model to copy.
 
 Quoted passages (each read by a lineage, and spot-checked by the orchestrator where marked):
 - "`quality` is the author-side quality gate MODE child of the `sk-code` family. It runs after the acting agent applying `workflow-implement.md` changes the code…" (`sk-code/sk-code-quality/SKILL.md:15`). **Confirmed** by the advisor report and lineage pi.
@@ -140,13 +140,13 @@ The two lineages proposed the same order with different labels. Merged:
 
 | Phase | Work | Risk | Rollback |
 |---|---|---|---|
-| 002 | Baseline every gate. Fix the correctness defects with no shape change: system-skill-advisor roots and HOOK leaf, sk-code ROUTER.md §2/§9 drift, the mcp-obsidian stage gap, cli-jev default semantics, `shared-smart-router.md` six to seven, the retired benchmark claim | Low | Revert per file, regenerate the leaf manifest |
+| 002 | Baseline every gate. Fix the correctness defects with no shape change: system-skill-advisor roots and HOOK leaf, sk-code ROUTER.md §2/§9 drift, the mcp-obsidian stage gap, `shared-smart-router.md` six to seven, the retired benchmark claim | Low | Revert per file, regenerate the leaf manifest |
 | 003 | Canon and tooling: the packet §2 plus `## MACHINE ROUTER` appendix in the create-skill and parent-skill templates; prove on one packet that `parseRouter`, `verify-router-sync`, `package_skill.py` and `parent-skill-check` stay green; one no-match name; one glossary per hub | Medium | Revert templates and tooling together |
 | 004 | One authored vocabulary per hub: `hub-router.json` authored, registry aliases and `ROUTER.md` keywords generated or checked; decide sk-doc's `Keyword triggers:` authority; graph a superset of advertised `ROUTER.md` phrases | High (changes live routing) | Revert the generator commit and re-mint the compiled route |
 | 005 | sk-code hub and its four packets, review last; Extension Floors lines byte-identical | Medium | Revert per packet; re-mint if the hub SKILL.md changed |
 | 006 | sk-doc hub and 14 packets | Medium | Same |
 | 007 | sk-design and system-deep-loop | Medium | Same |
-| 008 | cli-external-orchestration, cli-classifier, mcp-tooling | Medium | Same |
+| 008 | system-cli-orchestration, mcp-tooling | Medium | Same |
 | 009 | The seven standalone skills | Low to medium | Revert per skill; regenerate manifest and aliases |
 | 010 | Prose-clarity pass over every skill doc and the command and agent docs that teach routing, with the clarity rules from the advisor report | Low | Revert per file |
 | 011 | Regenerate every mirror (Hermes, prompt stubs, leaf manifests, compiled routes), run the full gate against the 002 baseline, bump versions and changelogs | Medium | Revert the regeneration commit |

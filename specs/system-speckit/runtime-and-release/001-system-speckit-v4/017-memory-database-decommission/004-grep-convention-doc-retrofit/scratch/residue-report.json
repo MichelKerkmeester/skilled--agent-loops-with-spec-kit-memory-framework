@@ -38,8 +38,8 @@
     "refused-partial-canonical-block": {
       "count": 55,
       "paths": [
-        "specs/cli-external-orchestration/042-pi-remote-experience-parity/plan.md",
-        "specs/cli-external-orchestration/042-pi-remote-experience-parity/tasks.md",
+        "specs/system-cli-orchestration/042-pi-remote-experience-parity/plan.md",
+        "specs/system-cli-orchestration/042-pi-remote-experience-parity/tasks.md",
         "specs/mcp-tooling/013-mcp-obsidian/025-plugin-coverage-review/implementation-summary.md",
         "specs/mcp-tooling/013-mcp-obsidian/025-plugin-coverage-review/plan.md",
         "specs/mcp-tooling/013-mcp-obsidian/025-plugin-coverage-review/spec.md",

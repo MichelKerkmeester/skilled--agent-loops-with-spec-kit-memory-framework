@@ -62,7 +62,7 @@ None new. Prior active P1 `R1-P1-001` (startup claim emitted under an inferred w
 | `skill_agent` | overlay | deferred | No skill or agent file is in the changed-code path for security; `commands/speckit/handoff.md` is a command doc still unread. |
 | `agent_cross_runtime` | overlay | notApplicable | No agent definition is in the review scope; the cross-runtime comparison that did run (Pi vs OpenCode bind cleanup) is recorded under `spec_code`. |
 | `feature_catalog_code` | overlay | deferred | Not reached; no catalog entry was named in the dispatch. |
-| `playbook_capability` | overlay | deferred | `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md` was not read; its capability claims stay unverified. |
+| `playbook_capability` | overlay | deferred | `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md` was not read; its capability claims stay unverified. |
 
 Success-criterion notes (code reading only, no suite executed):
 

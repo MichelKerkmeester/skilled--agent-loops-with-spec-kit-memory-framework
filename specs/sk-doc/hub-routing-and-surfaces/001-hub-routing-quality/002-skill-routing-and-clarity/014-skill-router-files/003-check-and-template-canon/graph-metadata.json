@@ -209,7 +209,7 @@
     ],
     "causal_summary": "The canon keeps the machine router inside `SKILL.md`",
     "created_at": "2026-10-29T07:52:42Z",
-    "last_save_at": "2026-11-10T05:26:32.572Z",
+    "last_save_at": "2026-12-11T15:08:58.567Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,13 +220,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:00c4a292bf8b8a6e38d58be49eab2706cea786900389ac53e85e394ad8e9903d",
+    "source_fingerprint": "sha256:46334d5a366260cd6c6753475e6b0e77f2098c0ab586e602196fa94807dff0a1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "50f4510e2734909b01e22c1fc91935efd91b4ad7c56d7384874d68092f684a1d",
       "plan.md": "35bd2e95e4995d2aa4fb8536d069ad59ae350f093093bca68d389debce23e427",
-      "tasks.md": "6c0fe689f8a80803b119f48f1e51f92e3973e9d264b89ff97113925ee1517103",
-      "implementation-summary.md": "8f76bdb03bf703f35f3d8b2f544a5c4da2345ab5c2d723c4dba8e66289e445de"
+      "tasks.md": "94e3659b5f45f8da7f634f05645059290a98af2c3ad7e1944112e8f1faa9f2a0",
+      "implementation-summary.md": "8234b841e895ae5fb6842588182af5adc496d5b6bcfa8697d1edb98d5821c7e3"
     },
     "last_active_at": null
   }

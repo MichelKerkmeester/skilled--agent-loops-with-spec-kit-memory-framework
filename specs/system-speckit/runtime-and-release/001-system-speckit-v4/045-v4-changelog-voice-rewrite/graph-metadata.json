@@ -206,7 +206,7 @@
     ],
     "causal_summary": "`../CHANGELOG-v4.0.0.0.md` tells the v4 story in the shape of the draft it grew from, and that shape costs the reader",
     "created_at": "2026-09-21T05:52:03Z",
-    "last_save_at": "2026-11-10T05:48:23.532Z",
+    "last_save_at": "2026-12-11T10:21:20.890Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,14 +216,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:941170144db48f35b7a7ed5ffbe2f3a092cd8ddaa67e64599df0e5b0c1a5e5fe",
+    "source_fingerprint": "sha256:8dfc598e81ec6fbbe8815e0f8b118fe87b6ab72e79cdcfff5160fd4a52c605ca",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "207947581f9c6e5e293c36d577630a2383183e47efe87dffc66aa03dcb5f5e16",
+      "spec.md": "fca3a7e4ba42a9f6ea74d12019ff6d53098298c02397642ebd8de35b3856d472",
       "plan.md": "dea40e85a6cd449b85b381477f9e5aa17ea309fd1d11bdce60734d618906906b",
-      "tasks.md": "17461312fcc72f7b6cec48ee11336c0cfdd4c4bf48e2b58108f6f65b67d8c129",
-      "implementation-summary.md": "2fb3f1825f281ba3f4b2b6443e6bd79b787e57f281221f607c3a6657b53aebb9",
-      "research/research.md": "4fe5dde4864a0046832760b6c25e8386de891a8ec2e3d3e05e1270254380cf74"
+      "tasks.md": "a769d8a0d53ef464649a35eea9edb2c583545ccebb035a8724564b5480913f2a",
+      "implementation-summary.md": "72fa91ca7f4fe3ed901303e5718db9709cd70e008651c7f88d2a1fbb5af87666",
+      "research/research.md": "a4afe3f4af7676dfe0b7fd3d560b9489906c8d482a83a45986d65c1b48c11918"
     },
     "last_active_at": null
   }

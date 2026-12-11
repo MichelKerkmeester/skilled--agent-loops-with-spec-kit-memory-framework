@@ -50,6 +50,7 @@
       "scratch/evidence/lane-01-router-sync-ignored.txt",
       "scratch/evidence/lane-02-baseline-recapture.txt",
       "scratch/evidence/decision-ledger.txt",
+      ".pytest_cache/README.md",
       "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/013-drift-guard-repairs/scripts/capture-top3.mjs",
       "scratch/files.txt"
     ],
@@ -201,7 +202,7 @@
     ],
     "causal_summary": "The drift workflow still checks a corpus hash from before four retired-mode rows were removed, so its pin check stops before scoring",
     "created_at": "2026-10-11T13:05:52Z",
-    "last_save_at": "2026-11-10T05:41:04.499Z",
+    "last_save_at": "2026-12-11T15:11:21.444Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [

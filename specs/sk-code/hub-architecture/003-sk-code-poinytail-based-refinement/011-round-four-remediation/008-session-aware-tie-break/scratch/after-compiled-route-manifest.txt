@@ -50,7 +50,6 @@ TAP version 13
       location: '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:433:3'
       failureType: 'testCodeFailure'
       error: |-
-        SYNC FAILED: authored closure failed to resolve hubs: cli-classifier
         
         
         1 !== 0
@@ -73,7 +72,6 @@ TAP version 13
       type: 'test'
       location: '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:479:3'
       failureType: 'testCodeFailure'
-      error: 'authored closure failed to resolve hubs: cli-classifier'
       code: 'ERR_TEST_FAILURE'
       stack: |-
         Object.build (/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/compiled-route-sync.cjs:775:11)
@@ -99,13 +97,11 @@ TAP version 13
       error: |-
         The input did not match the regular expression /promoted resolver missing at no coherent layout/. Input:
         
-        'Error: authored closure failed to resolve hubs: cli-classifier'
         
       code: 'ERR_ASSERTION'
       name: 'AssertionError'
       expected:
       actual:
-      error: 'authored closure failed to resolve hubs: cli-classifier'
       stack: |-
         Object.build (/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/compiled-route-sync.cjs:775:11)
         /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:543:20
@@ -129,7 +125,6 @@ TAP version 13
       type: 'test'
       location: '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:553:3'
       failureType: 'testCodeFailure'
-      error: 'authored closure failed to resolve hubs: cli-classifier'
       code: 'ERR_TEST_FAILURE'
       stack: |-
         Object.build (/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/compiled-route-sync.cjs:775:11)
@@ -146,7 +141,6 @@ TAP version 13
       type: 'test'
       location: '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:573:3'
       failureType: 'testCodeFailure'
-      error: 'authored closure failed to resolve hubs: cli-classifier'
       code: 'ERR_TEST_FAILURE'
       stack: |-
         Object.build (/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/compiled-route-sync.cjs:775:11)
@@ -163,7 +157,6 @@ TAP version 13
       type: 'test'
       location: '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:596:3'
       failureType: 'testCodeFailure'
-      error: 'authored closure failed to resolve hubs: cli-classifier'
       code: 'ERR_TEST_FAILURE'
       stack: |-
         Object.build (/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/compiled-route-sync.cjs:775:11)
@@ -180,7 +173,6 @@ TAP version 13
       type: 'test'
       location: '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:627:3'
       failureType: 'testCodeFailure'
-      error: 'authored closure failed to resolve hubs: cli-classifier'
       code: 'ERR_TEST_FAILURE'
       stack: |-
         Object.build (/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/compiled-route-sync.cjs:775:11)
@@ -196,7 +188,6 @@ TAP version 13
       type: 'test'
       location: '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:658:3'
       failureType: 'testCodeFailure'
-      error: 'authored closure failed to resolve hubs: cli-classifier'
       code: 'ERR_TEST_FAILURE'
       stack: |-
         Object.build (/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/compiled-route-sync.cjs:775:11)
@@ -214,7 +205,6 @@ TAP version 13
       type: 'test'
       location: '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:691:3'
       failureType: 'testCodeFailure'
-      error: 'authored closure failed to resolve hubs: cli-classifier'
       code: 'ERR_TEST_FAILURE'
       stack: |-
         Object.build (/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/compiled-route-sync.cjs:775:11)
@@ -231,7 +221,6 @@ TAP version 13
       type: 'test'
       location: '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:712:3'
       failureType: 'testCodeFailure'
-      error: 'authored closure failed to resolve hubs: cli-classifier'
       code: 'ERR_TEST_FAILURE'
       stack: |-
         Object.build (/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/compiled-route-sync.cjs:775:11)
@@ -249,7 +238,6 @@ TAP version 13
       type: 'test'
       location: '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:738:3'
       failureType: 'testCodeFailure'
-      error: 'authored closure failed to resolve hubs: cli-classifier'
       code: 'ERR_TEST_FAILURE'
       stack: |-
         Object.build (/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/compiled-route-sync.cjs:775:11)
@@ -267,7 +255,6 @@ TAP version 13
       type: 'test'
       location: '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:757:3'
       failureType: 'testCodeFailure'
-      error: 'authored closure failed to resolve hubs: cli-classifier'
       code: 'ERR_TEST_FAILURE'
       stack: |-
         Object.build (/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/compiled-route-sync.cjs:775:11)
@@ -285,7 +272,6 @@ TAP version 13
       type: 'test'
       location: '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:813:3'
       failureType: 'testCodeFailure'
-      error: 'authored closure failed to resolve hubs: cli-classifier'
       code: 'ERR_TEST_FAILURE'
       stack: |-
         Object.build (/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/compiled-route-sync.cjs:775:11)
@@ -303,7 +289,6 @@ TAP version 13
       type: 'test'
       location: '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:865:3'
       failureType: 'testCodeFailure'
-      error: 'authored closure failed to resolve hubs: cli-classifier'
       code: 'ERR_TEST_FAILURE'
       stack: |-
         Object.build (/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/compiled-route-sync.cjs:775:11)
@@ -320,7 +305,6 @@ TAP version 13
       type: 'test'
       location: '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/tests/compiled-route-manifest.test.cjs:916:3'
       failureType: 'testCodeFailure'
-      error: 'authored closure failed to resolve hubs: cli-classifier'
       code: 'ERR_TEST_FAILURE'
       stack: |-
         Object.build (/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/092-sk-code-ponytail-refinement/.skilled/bin/compiled-route-sync.cjs:775:11)

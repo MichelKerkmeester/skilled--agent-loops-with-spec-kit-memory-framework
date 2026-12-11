@@ -119,7 +119,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 The implement step runs as one orchestrator and one executor.
 
-1. **Executor.** DeepSeek V4.1 Flash at max effort, dispatched through cli-pi, makes edits one at a time. The orchestrator reads `.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md` before composing the first brief, because that contract owns the invocation. Its rule 12 at `SKILL.md:218` sets the brief size: one change per brief, naming the file, the edit and the check that proves it.
+1. **Executor.** DeepSeek V4.1 Flash at max effort, dispatched through cli-pi, makes edits one at a time. The orchestrator reads `.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md` before composing the first brief, because that contract owns the invocation. Its rule 12 at `SKILL.md:218` sets the brief size: one change per brief, naming the file, the edit and the check that proves it.
 2. **Brief.** The orchestrator writes each brief from one task row in `tasks.md`. It quotes the current lines the edit replaces and names the test the edit must make pass.
 3. **Verify.** After each brief the orchestrator reads the diff, and the diff must touch only the files the brief named. It then runs the task's test and the whole `run-all.sh`.
 4. **Mutation check.** For each code fix the orchestrator reverts the fix alone, confirms the new test fails for the reason it was written for, then restores the fix and confirms the test passes. The result goes in the task's evidence.

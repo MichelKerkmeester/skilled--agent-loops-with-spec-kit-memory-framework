@@ -250,7 +250,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/README.md",
       "phrases": [
         "deep reasoning"
       ],
@@ -258,7 +258,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/assets/prompt-templates.md",
       "phrases": [
         "claude code review prompt template"
       ],
@@ -266,7 +266,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/integration-patterns.md",
       "phrases": [
         "claude code deep reasoning delegation",
         "generate review fix cycle"
@@ -275,7 +275,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/README.md",
       "phrases": [
         "code review"
       ],
@@ -283,7 +283,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/assets/prompt-templates.md",
       "phrases": [
         "codex review prompt template"
       ],
@@ -291,7 +291,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/codex-tools.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/codex-tools.md",
       "phrases": [
         "codex review command"
       ],
@@ -299,7 +299,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/integration-patterns.md",
       "phrases": [
         "codex generate review fix cycle"
       ],
@@ -307,7 +307,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-cursor/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-cursor/references/integration-patterns.md",
       "phrases": [
         "cursor generate review fix cycle"
       ],
@@ -315,7 +315,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-cursor/references/shared-editor-config.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-cursor/references/shared-editor-config.md",
       "phrases": [
         "cursor shared config"
       ],
@@ -323,7 +323,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/assets/prompt-templates.md",
       "phrases": [
         "devin review prompt template"
       ],
@@ -331,7 +331,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/cloud-handoff.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/cloud-handoff.md",
       "phrases": [
         "devin browser workflow"
       ],
@@ -339,7 +339,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/integration-patterns.md",
       "phrases": [
         "devin generate review fix cycle"
       ],
@@ -347,7 +347,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/providers-and-models.md",
       "phrases": [
         "devin glm swe grok deepseek dispatch"
       ],
@@ -355,7 +355,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/README.md",
       "phrases": [
         "share url"
       ],
@@ -363,7 +363,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md",
       "phrases": [
         "opencode multi agent workflow"
       ],
@@ -371,7 +371,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/destructive-scope-violations.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md",
       "phrases": [
         "opencode deep loop dispatch safety"
       ],
@@ -1696,7 +1696,7 @@ It is not. It has no memory of this session, and no access to what you already r
 Five things, in order. None is optional, and the first is a hard rule elsewhere.
 
 1. **Read the executor's own contract.** `AGENTS.md` Dispatch Rules require reading
-   `cli-external-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
+   `system-cli-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
    This file does not repeat what those documents say, and neither should you, a
    dispatch flag copied into prose goes stale the next time the CLI changes.
 2. **Bind the write authority.** Say where the delegate may write before it starts.
@@ -2591,7 +2591,7 @@ It is not. It has no memory of this session, and no access to what you already r
 Five things, in order. None is optional, and the first is a hard rule elsewhere.
 
 1. **Read the executor's own contract.** `AGENTS.md` Dispatch Rules require reading
-   `cli-external-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
+   `system-cli-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
    This file does not repeat what those documents say, and neither should you, a
    dispatch flag copied into prose goes stale the next time the CLI changes.
 2. **Bind the write authority.** Say where the delegate may write before it starts.

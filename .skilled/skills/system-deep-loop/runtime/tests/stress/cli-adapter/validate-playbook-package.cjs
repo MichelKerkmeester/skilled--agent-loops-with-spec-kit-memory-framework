@@ -270,7 +270,7 @@ async function validate() {
     .filter((subject) => subject !== 'fanout-run')
     .map((subject) => path.join(
       SKILLS_ROOT,
-      'cli-external-orchestration',
+      'system-cli-orchestration',
       subject,
       'manual-testing-playbook',
       'stress',
@@ -279,7 +279,7 @@ async function validate() {
     ...adapterStressRoots,
     path.join(
       SKILLS_ROOT,
-      'cli-external-orchestration',
+      'system-cli-orchestration',
       'manual-testing-playbook',
       'fanout-stress',
     ),

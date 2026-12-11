@@ -56,7 +56,7 @@ Exact equality. The top recommendation on that prompt remains sk-code `0.636349`
 | suggest sub-tracks for the sk-git track | **sk-git 0.571667** · system-spec-kit 0.221973 |
 | suggest sub-tracks for the sk-doc track | **sk-doc 0.656556** · system-spec-kit 0.310170 |
 | look up a phrase in the archived spec packets | **system-spec-kit 0.430304** · sk-code 0.259677 · sk-doc 0.245581 |
-| refactor the sk-code skill router so it loads faster | **sk-code 0.760755** · cli-external-orchestration 0.279360 · sk-doc 0.224590 |
+| refactor the sk-code skill router so it loads faster | **sk-code 0.760755** · system-cli-orchestration 0.279360 · sk-doc 0.224590 |
 | track down why a vitest suite is flaky | **sk-code 0.527400** |
 | keep track of the open review comments | **sk-code 0.570962** |
 | Review the routing packet and create a follow-up task list only if the evidence is weak. | **sk-code 0.636349** · system-spec-kit 0.613602 · mcp-tooling 0.582270 |

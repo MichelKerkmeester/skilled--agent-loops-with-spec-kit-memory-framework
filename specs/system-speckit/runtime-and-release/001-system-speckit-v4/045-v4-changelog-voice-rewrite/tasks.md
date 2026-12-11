@@ -43,7 +43,7 @@ contextType: "implementation"
 
 - [x] T004 Rewrite the census paragraphs into benefit-led bullets or 2-3 sentence paragraphs, fresh-anchored (`../CHANGELOG-v4.0.0.0.md`)
 - [x] T005 Correct the four counts: six hubs to seven, ten modes to nine twice, five other hubs to six (`../CHANGELOG-v4.0.0.0.md`)
-- [x] T006 Add the two "What's New at a Glance" bullets for the jev hub and the orca promotion (`../CHANGELOG-v4.0.0.0.md`)
+- [x] T006 Add the "What's New at a Glance" bullet for the orca promotion (`../CHANGELOG-v4.0.0.0.md`)
 - [x] T007 Record the phase map row 45, the timeline milestone and the parent metadata (`../spec.md`, `../timeline.md`, `../graph-metadata.json`)
 <!-- /ANCHOR:phase-2 -->
 

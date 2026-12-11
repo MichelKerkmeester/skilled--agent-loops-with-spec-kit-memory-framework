@@ -109,7 +109,7 @@ Every skill and release changelog, and every GitHub release body, reads in the v
 | 1 | 001-layout-tooling-and-pilot/ | Adapt the driver and fact lock, then pilot on 20 entries across every family | Complete |
 | 2 | 002-skilled-release-line/ | 62 Skilled release entries | Complete |
 | 3 | 003-sk-doc-changelogs/ | 306 sk-doc changelogs | Complete |
-| 4 | 004-cli-external-orchestration-changelogs/ | 216 cli-external-orchestration changelogs | Complete |
+| 4 | 004-system-cli-orchestration-changelogs/ | 216 system-cli-orchestration changelogs | Complete |
 | 5 | 005-sk-code-changelogs/ | 205 sk-code changelogs | Complete |
 | 6 | 006-mcp-tooling-changelogs/ | 171 mcp-tooling changelogs | Complete |
 | 7 | 007-system-spec-kit-changelogs/ | 169 system-spec-kit changelogs | Complete |
@@ -117,7 +117,7 @@ Every skill and release changelog, and every GitHub release body, reads in the v
 | 9 | 009-system-skill-advisor-changelogs/ | 75 system-skill-advisor changelogs | Complete |
 | 10 | 010-sk-design-changelogs/ | 71 sk-design changelogs | Complete |
 | 11 | 011-sk-git-changelogs/ | 54 sk-git changelogs | Complete |
-| 12 | 012-small-skill-changelogs/ | 99 changelogs: sk-prompt, cli-classifier, mcp-code-mode, cli-orca and system-skilled-doctor | Complete |
+| 12 | 012-small-skill-changelogs/ | 99 changelogs: sk-prompt, mcp-code-mode, cli-orca and system-skilled-doctor | Complete |
 | 13 | 013-github-release-notes-sync/ | Rebuild 60 release bodies from entries and rewrite the 92 without one | Complete |
 
 ### Phase Transition Rules
@@ -133,8 +133,8 @@ Every skill and release changelog, and every GitHub release body, reads in the v
 |------|-----|----------|--------------|
 | 001-layout-tooling-and-pilot | 002-skilled-release-line | The phase validates and its list shows no failed file | `validate.sh --strict` on the phase, then the driver state file |
 | 002-skilled-release-line | 003-sk-doc-changelogs | The phase validates and its list shows no failed file | `validate.sh --strict` on the phase, then the driver state file |
-| 003-sk-doc-changelogs | 004-cli-external-orchestration-changelogs | The phase validates and its list shows no failed file | `validate.sh --strict` on the phase, then the driver state file |
-| 004-cli-external-orchestration-changelogs | 005-sk-code-changelogs | The phase validates and its list shows no failed file | `validate.sh --strict` on the phase, then the driver state file |
+| 003-sk-doc-changelogs | 004-system-cli-orchestration-changelogs | The phase validates and its list shows no failed file | `validate.sh --strict` on the phase, then the driver state file |
+| 004-system-cli-orchestration-changelogs | 005-sk-code-changelogs | The phase validates and its list shows no failed file | `validate.sh --strict` on the phase, then the driver state file |
 | 005-sk-code-changelogs | 006-mcp-tooling-changelogs | The phase validates and its list shows no failed file | `validate.sh --strict` on the phase, then the driver state file |
 | 006-mcp-tooling-changelogs | 007-system-spec-kit-changelogs | The phase validates and its list shows no failed file | `validate.sh --strict` on the phase, then the driver state file |
 | 007-system-spec-kit-changelogs | 008-system-deep-loop-changelogs | The phase validates and its list shows no failed file | `validate.sh --strict` on the phase, then the driver state file |

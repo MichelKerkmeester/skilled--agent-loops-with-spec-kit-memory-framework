@@ -184,7 +184,7 @@
     ],
     "causal_summary": "Sweep live surfaces outside the four hubs — runtime mirrors, agent definitions, commands, workflows, cli-orchestration docs, metadata — to the sk- names, leaving history untouched.",
     "created_at": "2026-07-28T05:34:11.431Z",
-    "last_save_at": "2026-10-07T18:13:23.600Z",
+    "last_save_at": "2026-12-11T15:09:00.238Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -193,13 +193,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:025884e4ff858aa33f1c0cf68729345c79261b55d29ae84bee5f3132f3098c21",
+    "source_fingerprint": "sha256:f7b2d70265ca555bee3c8680eef7a5e45b98eccfae16e623758f0a7333e68c95",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "3c04cc24fef9ec61816745304bba63358432761171e957e83edc4c5d72ba4f7b",
       "plan.md": "62b20cb823b63ebee9d329e369d3b74ed26e95c4bfd2894aa22efa66a9fad055",
       "tasks.md": "2caabeaac5c3f565a6b61abc7de0405769564939121d7fbe5dd68a3ad381e801",
-      "implementation-summary.md": "ee7bdf4f719aec9b699810fa999fd12f30171f77ff13a18e2cae75de3f936dc3"
+      "implementation-summary.md": "7b0aca26bfbf808db8149058c32f97e03e4c56be7b544f56839fd8e86d9a67aa"
     },
     "last_active_child_id": null,
     "last_active_at": null

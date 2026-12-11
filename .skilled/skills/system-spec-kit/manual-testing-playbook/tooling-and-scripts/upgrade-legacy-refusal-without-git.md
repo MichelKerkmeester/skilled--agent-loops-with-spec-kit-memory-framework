@@ -1,7 +1,7 @@
 ---
 title: "468 -- Upgrade-legacy refusal without git"
 description: "This scenario validates that upgrade-legacy refuses an apply when the tree is not a git repository, while the dry run still reports the failing packet. It focuses on the stderr message, the exit code and the guarantee that a refused apply writes nothing."
-version: 1.0.0.0
+version: 1.0.1.0
 id: tooling-and-scripts-upgrade-legacy-refusal-without-git
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
@@ -27,7 +27,7 @@ Operators run an apply on a copy of the toolchain that has no `.git` directory, 
 - Playbook ID: 468.
 - Real user request: `Upgrade this spec tree that I copied out of git without a history.`
 - Prompt: `Upgrade this spec tree that I copied out of git without a history.`
-- Preconditions: A checkout that holds `.skilled/skills/system-spec-kit`, `.skilled/skills/sk-doc`, `.skilled/skills/cli-classifier`, `.skilled/skills/sk-code`, `.skilled/hooks` and `.skilled/scripts/git-hooks`, with Node, rsync and bash available. The fixture is built outside any git repository.
+- Preconditions: A checkout that holds `.skilled/skills/system-spec-kit`, `.skilled/skills/sk-doc`, `.skilled/skills/sk-code`, `.skilled/hooks` and `.skilled/scripts/git-hooks`, with Node, rsync and bash available. The fixture is built outside any git repository.
 - Expected execution process: Build a non-git fixture, confirm the directory is not a repository, run the dry run, run the apply, then check that no file changed.
 - Expected signals: The dry run exits 1 and names `specs/legacy-track/001-old-packet` as failing. The apply exits 2. Its stderr reads `upgrade-legacy: --apply requires REPO to be a git repository`. Its stdout is empty. No `upgrade-baseline.json` appears, and `spec.md` is unchanged.
 - Desired user-visible outcome: The operator sees the findings and the reason the apply will not run, and no file changes.
@@ -55,7 +55,7 @@ FIXTURE="$(mktemp -d)/repo"
 OUT="$(mktemp -d)"
 mkdir -p "$FIXTURE" && cd "$FIXTURE"
 mkdir -p .skilled/skills .skilled/scripts .opencode specs
-rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/cli-classifier" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
+rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
 ln -s "$CHECKOUT/.skilled/skills/system-spec-kit/node_modules" .skilled/skills/system-spec-kit/node_modules
 rsync -a "$CHECKOUT/.skilled/hooks" .skilled/
 rsync -a "$CHECKOUT/.skilled/scripts/git-hooks" .skilled/scripts/

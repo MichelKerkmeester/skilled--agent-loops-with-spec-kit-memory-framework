@@ -22,11 +22,11 @@
       "reason": "It names Ollama as a future ClickUp note provider. Not the advisor lane."
     },
     {
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/references/cli-reference.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/references/cli-reference.md",
       "reason": "Codex's own --oss mode runs local models through Ollama. Not the advisor lane."
     },
     {
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/references/providers-and-models.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/references/providers-and-models.md",
       "reason": "It describes Codex's own --oss mode with local Ollama models. Not the advisor lane."
     },
     {

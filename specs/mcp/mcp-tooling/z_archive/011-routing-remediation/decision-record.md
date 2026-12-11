@@ -161,7 +161,7 @@ The hub's original ADR lineage was checked (`.opencode/specs/mcp-tooling/007-mcp
 <!-- ANCHOR:adr-002-context -->
 ### Context
 
-F008 (P0): the committed baseline benchmark reports PASS with `routeGoldRows: 0` while its own telemetry shows seven route-contract violations - the scenario loader parses `expected_intent`/`expected_resources` (`load-playbook-scenarios.cjs:313-316`), but the Mode A path never consumes them as pass/fail gold. Route-declaration checks (`hasRouteGold`) exist only on the Mode B live/codex executor paths. The scoring change must decide its scope: the harness at `system-deep-loop/deep-improvement/scripts/skill-benchmark/` is shared - sk-code, sk-design, sk-git, cli-external-orchestration, and system-deep-loop itself hold frozen benchmark baselines produced by it, and a silent harness-wide behavior change would invalidate those baselines retroactively.
+F008 (P0): the committed baseline benchmark reports PASS with `routeGoldRows: 0` while its own telemetry shows seven route-contract violations - the scenario loader parses `expected_intent`/`expected_resources` (`load-playbook-scenarios.cjs:313-316`), but the Mode A path never consumes them as pass/fail gold. Route-declaration checks (`hasRouteGold`) exist only on the Mode B live/codex executor paths. The scoring change must decide its scope: the harness at `system-deep-loop/deep-improvement/scripts/skill-benchmark/` is shared - sk-code, sk-design, sk-git, system-cli-orchestration, and system-deep-loop itself hold frozen benchmark baselines produced by it, and a silent harness-wide behavior change would invalidate those baselines retroactively.
 
 ### Constraints
 

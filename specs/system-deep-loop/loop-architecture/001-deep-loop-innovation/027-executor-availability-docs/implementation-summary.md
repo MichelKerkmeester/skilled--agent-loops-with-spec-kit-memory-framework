@@ -67,7 +67,7 @@ The single most useful thing this change gives you is the knowledge that there i
 | `/deep:model-benchmark` (`grader=llm`) | `cli-opencode` (default), `cli-claude-code`, `cli-cursor`, `cli-devin`, `cli-pi` | `KNOWN_EXECUTORS` in `deep-improvement/scripts/model-benchmark/dispatch-model.cjs` - no `native`, no `cli-codex` |
 | `/deep:skill-benchmark` (`--trace-mode live`) | `cli-opencode` (default), `codex` via `--executor=codex`; browser scenarios to `bdg` | `dispatchScenario` in `deep-improvement/scripts/skill-benchmark/executor-dispatch.cjs` |
 
-All six `cli-external-orchestration` packets are wired fan-out adapters - none is dispatch-only. The narrowing is per command, not per CLI.
+All six `system-cli-orchestration` packets are wired fan-out adapters - none is dispatch-only. The narrowing is per command, not per CLI.
 
 ### Narrow sets are now labeled deliberate
 

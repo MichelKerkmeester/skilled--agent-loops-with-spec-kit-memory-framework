@@ -70,7 +70,7 @@ This packet makes the in-document routers and the routing JSON artifacts **consi
 
 Routing config is inconsistent across the fleet, in ways that make it hard to trust and test uniformly:
 
-1. **Typed surface uneven.** `leaf-manifest.json` + a resolvable surface router exist on 6 units (sk-code, sk-doc, sk-design, sk-prompt, system-deep-loop, system-code-graph). Missing on 2 parent hubs (cli-external-orchestration, mcp-tooling) and 4 normal skills (mcp-code-mode, sk-git, system-skill-advisor, system-spec-kit).
+1. **Typed surface uneven.** `leaf-manifest.json` + a resolvable surface router exist on 6 units (sk-code, sk-doc, sk-design, sk-prompt, system-deep-loop, system-code-graph). Missing on 2 parent hubs (system-cli-orchestration, mcp-tooling) and 4 normal skills (mcp-code-mode, sk-git, system-skill-advisor, system-spec-kit).
 2. **Two playbook shapes.** Index-table (body-gold) vs frontmatter (typed-gold) coexist, so cross-skill scores are not comparable and gold provenance differs per skill.
 3. **Skill-specific shared harness.** `classifyKind` hardcodes the `MR-` prefix to browser tests (an sk-code convention); `extractPaths` only preserves sk-code-style folder prefixes. The test harness therefore treats tiers unequally, and per-skill workarounds (renames) mask latent collisions.
 4. **Uneven artifacts.** `leaf-aliases.json` on only 2 units; advisor `skill-graph.json` coverage unverified.
@@ -121,7 +121,7 @@ Fleet-wide: per-unit `SKILL.md` routers, `leaf-manifest.json`/`leaf-manifest.con
 |----|-------------|---------------------|
 | REQ-001 | De-skill-specific the shared harness | `classifyKind` no longer keys behaviour off a hardcoded skill prefix; the gold path works for any unit; the 6 already-typed skills re-verify with zero regression (byte-stable manifests, unchanged benchmarks) |
 | REQ-002 | Every unit meets the universal base | Each of the 49 units has the canonical in-document router + frontmatter typed-gold playbook; a fleet scan shows one shape, no glob RESOURCE_DOMAINS |
-| REQ-003 | Fill the 6 missing typed surfaces | cli-external-orchestration, mcp-tooling, mcp-code-mode, sk-git, system-skill-advisor, system-spec-kit each carry a resolvable typed surface per their tier; topology blocked=0 |
+| REQ-003 | Fill the 6 missing typed surfaces | system-cli-orchestration, mcp-tooling, mcp-code-mode, sk-git, system-skill-advisor, system-spec-kit each carry a resolvable typed surface per their tier; topology blocked=0 |
 | REQ-004 | Per-tier delta is exactly as ratified | Parents differ only by the two hub JSONs + rollup; children only by a registry entry; normals only by a registry-less manifest config; a validator enforces the tier shape |
 
 ### P1 - Required

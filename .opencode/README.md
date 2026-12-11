@@ -106,5 +106,5 @@ The suite prints a pass line per inventory row. It reports `ℹ fail 0` and exit
 - [`plugins/README.md`](./plugins/README.md): each plugin entry and the core it calls
 - [`plugins/ARCHITECTURE.md`](./plugins/ARCHITECTURE.md): the export shape and the bridge limits
 - [`.skilled/hooks/README.md`](../.skilled/hooks/README.md): the hook cores and the coverage matrix
-- [`cli-opencode`](../.skilled/skills/cli-external-orchestration/cli-opencode/README.md): dispatching OpenCode from another runtime
+- [`cli-opencode`](../.skilled/skills/system-cli-orchestration/cli-opencode/README.md): dispatching OpenCode from another runtime
 - [`AGENTS.md`](../AGENTS.md): the shared instruction file

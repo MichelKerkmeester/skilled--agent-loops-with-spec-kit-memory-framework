@@ -52,7 +52,7 @@ This is **Phase 8** of the skill routing and clarity program. Its plan comes fro
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-cli-external-orchestration, cli-classifier and mcp-tooling carry executor vocabulary that drifts between the registry and `ROUTER.md`, and the seven cli packets repeat the same six-step call sequence. cli packets also restate the hub's first leaf slice in a way that disagrees with `ROUTER.md`.
+system-cli-orchestration and mcp-tooling carry executor vocabulary that drifts between the registry and `ROUTER.md`, and the seven cli packets repeat the same six-step call sequence. cli packets also restate the hub's first leaf slice in a way that disagrees with `ROUTER.md`.
 
 ### Purpose
 Bring the three hubs and their packets to the canon shape while keeping each packet's task-intent map.
@@ -61,11 +61,8 @@ Bring the three hubs and their packets to the canon shape while keeping each pac
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 ```text
-$ node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/cli-external-orchestration
+$ node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/system-cli-orchestration
 PASS: 12b-routing-shape: hub and 7 packet(s) follow the routing canon (8 known debt)
-
-$ node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/cli-classifier
-PASS: 12b-routing-shape: hub and 1 packet(s) follow the routing canon (2 known debt)
 
 $ node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/mcp-tooling
 PASS: 12b-routing-shape: hub and 9 packet(s) follow the routing canon (9 known debt)
@@ -80,7 +77,7 @@ Those nineteen known-debt entries are the shape this phase closes, eighteen of t
 ## 3. SCOPE
 
 ### In Scope
-- Apply the canon packet shape to the seven cli packets, cli-jev and the nine mcp packets.
+- Apply the canon packet shape to the seven cli packets and the nine mcp packets.
 - Keep each packet's task-intent map, and delete only the copies that restate the hub's first leaf slice.
 - State the shared call sequence once in `shared-smart-router.md` and link to it.
 
@@ -92,8 +89,7 @@ Those nineteen known-debt entries are the shape this phase closes, eighteen of t
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.skilled/skills/cli-external-orchestration/` | Modify | Hub and packets |
-| `.skilled/skills/cli-classifier/` | Modify | Hub and packet |
+| `.skilled/skills/system-cli-orchestration/` | Modify | Hub and packets |
 | `.skilled/skills/mcp-tooling/` | Modify | Hub and packets |
 <!-- /ANCHOR:scope -->
 

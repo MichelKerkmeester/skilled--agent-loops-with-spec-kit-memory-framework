@@ -194,7 +194,7 @@
     ],
     "causal_summary": "235 benchmark report READMEs, under 13 skills and 2 Pi extensions, were written in an older layout: a title, sometimes a derived-record line, a `>` line, a verdict line, then `## Run`, `## Files` and `## Reading This Folder`",
     "created_at": "2026-10-27T08:26:07Z",
-    "last_save_at": "2026-11-10T05:26:19.363Z",
+    "last_save_at": "2026-12-11T15:08:56.187Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -204,13 +204,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:043bdfa7aef0e100b44685f02994d20068f8aa273f1acf18f61c69eb16100df7",
+    "source_fingerprint": "sha256:fffe0944dc6ff0581cde80eed494a78dbb77b147398c4efb1614a7191c726684",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "ce2cc0bcbd8ff2c335446b3eb5a09ec7fa56c809a34c447737cf2c70a7d1e0b9",
       "plan.md": "f929575ec270779456934af9677b82df975176aed9de7fa1345922f07b4751dc",
       "tasks.md": "76197b8aa35c3f2423913758b3a343120875bd017365a1df80a29804b77407db",
-      "implementation-summary.md": "df695606eea71fd87ed698172bbf52d3e2099cc2527ea255b98cc2628dad073f"
+      "implementation-summary.md": "001bb45e09c50a7aced2af5017811107fc2c2f2555af6fd289dcf28bfd40f82f"
     },
     "last_active_at": null
   }

@@ -46,7 +46,7 @@
       "sk-code",
       "system-deep-loop",
       "mcp-tooling",
-      "cli-external-orchestration",
+      "system-cli-orchestration",
       "sk-prompt",
       "sk-design",
       "sk-doc"

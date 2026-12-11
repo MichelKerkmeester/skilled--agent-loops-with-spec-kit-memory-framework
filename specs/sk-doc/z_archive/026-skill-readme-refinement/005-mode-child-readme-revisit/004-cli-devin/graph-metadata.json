@@ -13,7 +13,7 @@
     "trigger_phrases": [
       "cli devin readme",
       "devin mode readme rewrite",
-      "cli-external-orchestration devin",
+      "system-cli-orchestration devin",
       "devin readme revisit",
       "mode readme rewrite cli-devin",
       "phase 004 plan",
@@ -30,7 +30,7 @@
       "readme",
       "mode",
       "rewrite",
-      "cli-external-orchestration",
+      "system-cli-orchestration",
       "revisit",
       "cli-devin",
       "phase",
@@ -45,9 +45,8 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".opencode/skills/cli-external-orchestration/cli-devin/README.md",
-      ".opencode/skills/cli-external-orchestration/cli-devin/changelog/v1.2.0.0.md",
-      ".opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md",
+      ".opencode/skills/system-cli-orchestration/cli-devin/README.md",
+      ".opencode/skills/system-cli-orchestration/cli-devin/changelog/v1.2.0.0.md",
       ".opencode/skills/mcp-tooling/mcp-obsidian/README.md"
     ],
     "entities": [
@@ -78,19 +77,13 @@
       {
         "name": "README.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-devin/README.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-devin/README.md",
         "source": "derived"
       },
       {
         "name": "v1.2.0.0.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-devin/changelog/v1.2.0.0.md",
-        "source": "derived"
-      },
-      {
-        "name": "skill-readme-template.md",
-        "kind": "doc",
-        "path": ".opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-devin/changelog/v1.2.0.0.md",
         "source": "derived"
       },
       {
@@ -194,11 +187,17 @@
         "kind": "proper_noun",
         "path": "implementation-summary.md",
         "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
       }
     ],
-    "causal_summary": "The cli-devin mode README at `.opencode/skills/cli-external-orchestration/cli-devin/README.md` still carries the older tabular reference-card style with an aspect table and feature-list sections",
+    "causal_summary": "The cli-devin mode README at `.opencode/skills/system-cli-orchestration/cli-devin/README.md` still carries the older tabular reference-card style with an aspect table and feature-list sections",
     "created_at": "2026-08-04T08:34:40.125Z",
-    "last_save_at": "2026-10-07T18:14:21.388Z",
+    "last_save_at": "2026-12-11T15:09:02.493Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +206,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2270f4a2d87e9212dd0bcf895094e962ef817580c9787ab3bff5e76a381e456e",
+    "source_fingerprint": "sha256:39c793c35efdd7b4049b4edc8642921a74fb47165bc500306760062e48582132",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "78c6d4abf1f7b5e1b7a5d7361920737d3096509f07fa5805e42d283c704fb54d",
-      "plan.md": "09ab0c3660d1a1c76eff664797d7f8f74a198896616f69874a32fbb593614714",
-      "tasks.md": "bb2fc455c4d5c747a543b8d36fcc6607ff141a4916df73525776b5b001005556",
-      "implementation-summary.md": "de2b5806224f35b1d2798386f6cee68ca4097ca1965e118a518bd0e42ec69a3b"
+      "spec.md": "1f9a7526fcda31d31b889c0b294a28c4d79ad9e7fbd88ad4438fa265be0837f4",
+      "plan.md": "0892e7b11ac7df2107197867b0c68a2e1e04aba433f18dd6965a681d75f60b5c",
+      "tasks.md": "4c4eb2be4ba5ceb8f4619a574954f5997563c976cb43ca97184c72b1095b1265",
+      "implementation-summary.md": "08e0ed9182d43e3b4a669657e72b514c7ecafb5a80343a065bd72997cacd06a3"
     },
     "last_active_child_id": null,
     "last_active_at": null

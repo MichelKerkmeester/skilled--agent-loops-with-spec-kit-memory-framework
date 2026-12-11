@@ -135,8 +135,6 @@ Before numbers come from `baseline-007-before.tsv`, taken before the canary ran.
 One line per README. Every reviewer session was separate from the writer of the file it checked, and every finding was confirmed against the code before it was applied.
 
 - **`.skilled/hooks/session-handover/lib/README.md`:** 144 claims. Applied 3, rejected 0. CLI entry calls only four of the listed functions, history writes one line per event not per hop, three modules export no constants.
-- **`.skilled/hooks/classifier-injection-screen/lib/README.md`:** 90 claims. Applied 1, rejected 0. The Vibe adapter checks the switch after it reads the payload.
-- **`.skilled/hooks/classifier-injection-screen/tests/README.md`:** 52 claims. Applied 1, rejected 0. The adapter's fail-open catch would swallow the notice factory's assert.fail.
 - **`.skilled/hooks/cli-dispatch/lib/README.md`:** 86 claims. Applied 2, rejected 0. The vitest command runs from the repository root, the concern README holds no rule list.
 - **`.skilled/hooks/cli-dispatch/tests/README.md`:** 84 claims. No findings.
 - **`.skilled/hooks/completion-evidence/tests/README.md`:** 61 claims. No findings.

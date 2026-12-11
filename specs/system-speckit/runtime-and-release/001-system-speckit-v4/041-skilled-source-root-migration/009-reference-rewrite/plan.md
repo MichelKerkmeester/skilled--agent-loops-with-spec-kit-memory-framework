@@ -136,7 +136,7 @@ Partition rule, applied by T008 and reproducible from the map:
 | B41-B43 | system-skill-advisor | docs | 158 | 871 | 79, 48, 31 | no |
 | B44-B46 | sk-doc | docs | 184 | 750 | 75, 70, 39 | no |
 | B47-B49 | sk-code | docs | 203 | 988 | 71, 68, 64 | no |
-| B50-B54 | cli-external-orchestration | docs | 283 | 764 | 70, 64, 61, 58, 30 | no |
+| B50-B54 | system-cli-orchestration | docs | 283 | 764 | 70, 64, 61, 58, 30 | no |
 | B55-B56 | mcp-tooling | docs | 145 | 372 | 79, 66 | no |
 | B57-B62 | sk-design, sk-git, sk-vision, mcp-code-mode, sk-prompt, sk-communication | docs | 235 | 762 | 69, 43, 32, 30, 32, 29 | no |
 | **Total** | **62 batches: 22 code, 2 mixed, 38 docs** | | **2,963** | **14,956** | | **19** |
@@ -263,7 +263,7 @@ Parent D3 assigns execution to DeepSeek V4.1 Flash and verification of every ret
 | 39 manual rows (T032-T036) | Orchestrator | None | The suite of each fixture's assertion plus the disposition logged in `goal.md` |
 | Entry checks, manifests, generator closeout and rescan (T001-T002, T005-T010, T037-T043) | Orchestrator | None | Output and exit status read. GPT-5.6 recounts the rescan (T039) |
 
-**Dispatch.** `pi -p --model llmgateway/deepseek-v4.1-flash --thinking max`. The gateway route and its `max` pin come from `.opencode/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md:113`. `--model` must carry its provider (`cli-pi/SKILL.md:21`). Set `AI_SESSION_CHILD=1` and paste the child-dispatch preamble at the top of every brief (`cli-pi/SKILL.md:217`). The orchestrator sends each brief from its own session, never from inside a fan-out lineage, which the runtime refuses (`cli-pi/SKILL.md:222`). Reviews run `codex exec` in a read-only sandbox with stdin closed (`cli-codex/SKILL.md:9`). Both `SKILL.md` files are read before the first brief.
+**Dispatch.** `pi -p --model llmgateway/deepseek-v4.1-flash --thinking max`. The gateway route and its `max` pin come from `.opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md:113`. `--model` must carry its provider (`cli-pi/SKILL.md:21`). Set `AI_SESSION_CHILD=1` and paste the child-dispatch preamble at the top of every brief (`cli-pi/SKILL.md:217`). The orchestrator sends each brief from its own session, never from inside a fan-out lineage, which the runtime refuses (`cli-pi/SKILL.md:222`). Reviews run `codex exec` in a read-only sandbox with stdin closed (`cli-codex/SKILL.md:9`). Both `SKILL.md` files are read before the first brief.
 
 **Brief shape.** Short and literal, one change per brief, in the RCAF skeleton: role, context, action, format. The manifest lists exact post-move paths. Write authority is those paths plus `scratch/batch-reports/batch-NN-report.md`. Every output name is kebab-case. The executor adds no comments, renames nothing, never commits and never runs `git add`.
 

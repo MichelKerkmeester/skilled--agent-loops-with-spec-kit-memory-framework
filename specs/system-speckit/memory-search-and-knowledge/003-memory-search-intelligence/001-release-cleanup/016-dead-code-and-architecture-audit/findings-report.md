@@ -190,7 +190,7 @@ rg -l 'detector-regression-floor' .opencode/skills/system-spec-kit --glob '*.vit
 
 ### C-002 — CAT-5: `cli-devin` documents a runtime capability that does not exist
 
-**Path**: `.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md:171,277`
+**Path**: `.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md:171,277`
 
 **Claim**: the skill states that orchestrated execution delegates to `fanout-run.cjs` "using executor kind `cli-devin`", and makes it a hard rule. That executor kind is not in `EXECUTOR_KINDS` (`executor-config.ts:11`, which lists exactly `native`, `cli-codex`, `cli-claude-code`, `cli-opencode`, `cli-cursor`), and the string `cli-devin` appears nowhere in `fanout-run.cjs`.
 

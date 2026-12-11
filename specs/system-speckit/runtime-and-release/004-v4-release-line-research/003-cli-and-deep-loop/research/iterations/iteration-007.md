@@ -34,7 +34,7 @@ No executor can ever reach them. The registered vocabulary is
 `cli-deepseek-harness` — and `copilot` is not in it. Config is validated against that enum at
 `[SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts:82]`, so a config
 naming `copilot` is rejected at parse time rather than merely unsupported downstream. Consistently, no
-`cli-copilot` skill directory exists under `cli-external-orchestration/` (only the seven kinds above).
+`cli-copilot` skill directory exists under `system-cli-orchestration/` (only the seven kinds above).
 
 **What breaks if removed:** nothing. The branches cannot be selected; removing them changes no
 dispatch. Conditional on the kind being added later, the branch would need re-authoring from the other

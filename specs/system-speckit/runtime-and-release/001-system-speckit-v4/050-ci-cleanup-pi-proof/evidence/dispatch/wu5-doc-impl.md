@@ -31,7 +31,7 @@ DOC RULES (all must hold in the target file)
   <!-- ANCHOR:x --> / <!-- /ANCHOR:x --> line exactly, in the same order. Fill the content between them.
 - Replace every bracketed template placeholder. No Table of Contents.
 - Frontmatter: title and description specific to this packet; 3 to 6 lower-case trigger_phrases that name this
-  work (for example "pi gate-3 live proof", "ci cleanup pi proof", "cli-jev run keyword").
+  work (for example "pi gate-3 live proof", "ci cleanup pi proof", "routing keyword drop").
 - Prose: plain words, one idea per sentence, no em dash, no semicolon, no marketing words.
 - Use the REQ, AC and T ids exactly as listed in evidence.md.
 
@@ -47,7 +47,7 @@ Shape model (read-only): specs/system-speckit/031-system-speckit-v4/049-gate-3-d
 - How It Was Delivered: the delivery model in evidence.md, the experiments on base-tree copies, the environment note.
 - Key Decisions: one row per operator decision in evidence.md, plus the decision to restore the committed baseline.
 - Verification table: one row per command in evidence.md "Verification observed", including the stale guard row.
-- Known Limitations: the cli-jev re-mint pending, the full deep-loop suite not run, the nine drift-guard errors.
+- Known Limitations: the merged-tree re-verification pending, the full deep-loop suite not run, the nine drift-guard errors.
 Accept when: only P/implementation-summary.md changed and every rule above holds.
 
 VERIFY - run these three, paste each command with its result line

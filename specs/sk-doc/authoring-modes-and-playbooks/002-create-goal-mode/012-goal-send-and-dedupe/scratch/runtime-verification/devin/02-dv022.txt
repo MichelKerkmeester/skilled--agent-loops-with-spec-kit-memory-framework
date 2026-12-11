@@ -83,7 +83,7 @@ reminder lines starting with marker: 0
 SessionStart | has printf %s "{}" fallback: False | fallback: { printf "%s\n" "mk-hook-drift host=devin event=SessionStart adapter=goal-inject.mjs" >&2; printf %s "{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"mk devin hook 
 UserPromptSubmit | has printf %s "{}" fallback: False | fallback: { printf "%s\n" "mk-hook-drift host=devin event=UserPromptSubmit adapter=goal-inject.mjs" >&2; printf %s "{\"hookSpecificOutput\":{\"hookEventName\":\"UserPromptSubmit\",\"additionalContext\":\"mk dev
 
-$ grep -n 'printf %s "{}"' .skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md
+$ grep -n 'printf %s "{}"' .skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md
 31:- Expected signals: the packet-rendered brief carries the `criteria:` field with one line per completion criterion; b
 EXIT=0
 $ grep -n goal-inject .devin/hooks.v1.json

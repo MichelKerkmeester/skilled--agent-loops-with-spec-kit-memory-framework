@@ -29,11 +29,9 @@ maintainability. Scope: the phase scratch scripts (plus the shared bump_units.py
 - [SOURCE: specs/sk-doc/066-feature-catalog-template-anchor-deprecation/007-sk-code-script-kebab-names/implementation-summary.md:104]
 - [SOURCE: specs/sk-doc/066-feature-catalog-template-anchor-deprecation/003-feature-catalog-findings/spec.md:108]
 - [SOURCE: .skilled/skills/sk-doc/SKILL.md:5]
-- [SOURCE: .skilled/skills/cli-classifier/changelog/v0.8.1.0.md:1]
 - [SOURCE: .skilled/skills/sk-create-feature-catalog/changelog/v1.0.2.0.md:1]
 - [SOURCE: .skilled/skills/system-deep-loop/changelog/v1.5.1.0.md:1]
 - [SOURCE: .skilled/skills/system-spec-kit/runtime/data/trigger-index.json:1]
-- [SOURCE: .skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-classifier/manifest.json:1]
 - 13 added changelog entries sampled across all seven entry-adding commits (e6b0297bcf, 45cb464be8, caafc08377, 99c133fd5a, 837c8e1629, cc1e6baba1, ccf25fdd56), each checked against its commit diff and previous latest.
 
 ## Findings by Severity
@@ -47,9 +45,9 @@ None.
 ### P2 Findings
 
 **R4-P2-001 -- The phase-3 six-hub handoff names no target versions; sk-doc's pending target is stated nowhere in phases 003-007**
-- Case: the owner of the hub JSON version fields works from the handoff records. Five hubs carry an exact target (cli-classifier 0.8.2.0, cli-external-orchestration 1.7.3.0, mcp-tooling 1.8.2.0, sk-code 2.2.9.0, system-deep-loop 1.5.5.0), but the sk-doc handoff exists only as a name in a six-hub list with no version, so its bump (2.3.1.0 to 2.3.2.0 by the one-patch rule) can be skipped or applied at an arbitrary version.
+- Case: the owner of the hub JSON version fields works from the handoff records. Four hubs carry an exact target (system-cli-orchestration 1.7.3.0, mcp-tooling 1.8.2.0, sk-code 2.2.9.0, system-deep-loop 1.5.5.0), but the sk-doc handoff exists only as a name in a five-hub list with no version, so its bump (2.3.1.0 to 2.3.2.0 by the one-patch rule) can be skipped or applied at an arbitrary version.
 - File: [SOURCE: specs/sk-doc/066-feature-catalog-template-anchor-deprecation/003-feature-catalog-findings/implementation-summary.md:105]
-- Evidence: phase 3 records "Hub bumps handed off. cli-classifier, cli-external-orchestration, mcp-tooling, sk-code, sk-doc and system-deep-loop." with no versions; phases 4, 5 and 7 later restate exact targets for five of the six [SOURCE: specs/sk-doc/066-feature-catalog-template-anchor-deprecation/004-leftover-template-comments/implementation-summary.md:101], [SOURCE: specs/sk-doc/066-feature-catalog-template-anchor-deprecation/005-changelog-version-keys/implementation-summary.md:102], [SOURCE: specs/sk-doc/066-feature-catalog-template-anchor-deprecation/007-sk-code-script-kebab-names/implementation-summary.md:104]; a grep for 2.3.2.0 and the other declared target versions across phases 003-007 returns no sk-doc target anywhere; HEAD sk-doc is 2.3.1.0 [SOURCE: .skilled/skills/sk-doc/SKILL.md:5] and no range commit bumped it. REQ-003 requires each hub bump recorded as a handoff [SOURCE: specs/sk-doc/066-feature-catalog-template-anchor-deprecation/003-feature-catalog-findings/spec.md:108].
+- Evidence: phase 3 records "Hub bumps handed off. system-cli-orchestration, mcp-tooling, sk-code, sk-doc and system-deep-loop." with no versions; phases 4, 5 and 7 later restate exact targets for four of the five [SOURCE: specs/sk-doc/066-feature-catalog-template-anchor-deprecation/004-leftover-template-comments/implementation-summary.md:101], [SOURCE: specs/sk-doc/066-feature-catalog-template-anchor-deprecation/005-changelog-version-keys/implementation-summary.md:102], [SOURCE: specs/sk-doc/066-feature-catalog-template-anchor-deprecation/007-sk-code-script-kebab-names/implementation-summary.md:104]; a grep for 2.3.2.0 and the other declared target versions across phases 003-007 returns no sk-doc target anywhere; HEAD sk-doc is 2.3.1.0 [SOURCE: .skilled/skills/sk-doc/SKILL.md:5] and no range commit bumped it. REQ-003 requires each hub bump recorded as a handoff [SOURCE: specs/sk-doc/066-feature-catalog-template-anchor-deprecation/003-feature-catalog-findings/spec.md:108].
 - User impact: a consumer of the handoff list cannot action the sk-doc bump from the records; hub SKILL.md vs JSON version parity can drift when the consolidated bump lands.
 - Finding class: cross-consumer
 - Scope proof: all six hubs enumerated; exact-version grep over phases 003-007; only phase 3's record lacks versions and only sk-doc's target is absent from every phase.

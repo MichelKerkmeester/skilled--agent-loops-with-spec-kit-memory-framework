@@ -40,7 +40,7 @@
         ".skilled/skills/sk-doc/ROUTER.md",
         ".skilled/skills/sk-doc/graph-metadata.json",
         ".skilled/skills/system-spec-kit/graph-metadata.json",
-        ".skilled/skills/cli-external-orchestration/graph-metadata.json"
+        ".skilled/skills/system-cli-orchestration/graph-metadata.json"
       ]
     },
     {

@@ -196,7 +196,7 @@
     ],
     "causal_summary": "Deleting the constitutional folder naively breaks dangling `See …md` links in CLAUDE.md/AGENTS.md/BARTER.md and any skill doc that cites a rule as its authority",
     "created_at": "2026-08-26T05:34:13Z",
-    "last_save_at": "2026-11-10T05:48:01.284Z",
+    "last_save_at": "2026-12-11T15:11:23.124Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,14 +206,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:bcd1dc1bb8eff09f2d3d647c402717c0618e84cea3277f4d09b232c35cea2867",
+    "source_fingerprint": "sha256:c89d0d8b62af40b23a7544d2da508f051fa4c104ba6e0252e4350a6be895b37e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "9befd237d65e83984c073e484ba3c2d67601d910347f690902f58afe16c0d94f",
       "plan.md": "83fe04f463aa628ccaa3c13ca0dacf2d4c0f806c430650beec17ee89eaa20e00",
       "tasks.md": "1635eca09c1c72e0095d519c9ac61a95ab5f5899db8cd1fbbc04e40f1060f0a5",
       "implementation-summary.md": "eb45ad2e53ad2024eafe19c747eea3ffa786f3dcd8eece8668d6ea5272d7118d",
-      "research/research.md": "cf3b5c2c0ccabc06c1a0e51f269b025dc2c006344f35188721249658dc50d35e"
+      "research/research.md": "a7d68762e46cf9944087b68c50c06b8a129808f622bedfaff20624f82c394edf"
     },
     "last_active_child_id": null,
     "last_active_at": null

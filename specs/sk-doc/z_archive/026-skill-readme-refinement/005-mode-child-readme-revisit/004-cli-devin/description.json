@@ -1,14 +1,14 @@
 {
   "level": "2",
   "specFolder": "sk-doc/z_archive/026-skill-readme-refinement/005-mode-child-readme-revisit/004-cli-devin",
-  "description": "The cli-devin mode README at `.opencode/skills/cli-external-orchestration/cli-devin/README.md` still carries the older tabular reference-card style",
+  "description": "The cli-devin mode README at `.opencode/skills/system-cli-orchestration/cli-devin/README.md` still carries the older tabular reference-card style",
   "keywords": [
     "cli-devin",
     "mode",
     "readme",
     "opencode",
     "skills",
-    "cli-external-orchestration",
+    "system-cli-orchestration",
     "still",
     "carries",
     "older",

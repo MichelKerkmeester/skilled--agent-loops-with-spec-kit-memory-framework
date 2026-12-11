@@ -2193,7 +2193,6 @@ for (const f of arr) {
 768:### Fan-out cross-lineage merge
 772:Cross-lineage merge: research (dedup by `findingId` + cross-model attribution) or review
 802:Adds an opt-in fan-out stall watchdog that aborts and requeues lineages when pending lag crosses a configured ceiling.
-838:`score-fanout-pairs.cjs` walks the tracked `{research,review}/lineages/` registries of every deep-research and deep-review run that holds at least two lineages, then prints the pair census and the merge's own decision on each pair with near-duplicate deduplication on and off. `--write-pair-sheet <path>` writes at most 60 pairs per class ordered by the SHA-256 of the pair key for the operator to label `same` or `different`, and `--labels <file>` reads the filled sheet back. The label gate then prints one line: `stop: fewer than 40 labeled pairs`, `stop: fewer than 10 labeled cross-body pairs`, `no headroom` or `planned calls: jev <3K+1>`. Behind `--jev` one arm scores that backend on the labeled pairs, and the Keep Rule then decides in order: coverage `10*M >= 9*K` else `stop (coverage)`, kill when the exact `P(X>=L)` is below 0.05, margin `10*(A-B) >= M` else `stop (margin)`, the sign test `P(X>=W)` below 0.05 with `p = 1` at `W+L = 0` else `stop (sign test)`, flips `10*F <= C` else `stop (flips)`, else `keep`. Every verdict line it builds carries `reader=none named`.
 850:A merged review fan-out keeps the candidate, dimension and search coverage surfaces from its lineages instead of dropping them.
 > build · deepseek-v4.1-flash
 [0m$ [0mnode -e '

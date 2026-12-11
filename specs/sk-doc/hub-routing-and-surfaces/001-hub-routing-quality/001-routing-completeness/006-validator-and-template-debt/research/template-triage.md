@@ -127,7 +127,7 @@ Mix column: `P` prose, `E` emitted, `X` exempt, `G` gap. First offender gives th
 
 | Path | Blockers | Dominant | Mix | First offender | Proposed action |
 |---|---|---|---|---|---|
-| `.opencode/skills/cli-external-orchestration/cli-opencode/assets/prompt-templates.md` | 62 | PROSE | P53 E9 | 21 `;` | Split fix. Guidance now, emitted spans by decision |
+| `.opencode/skills/system-cli-orchestration/cli-opencode/assets/prompt-templates.md` | 62 | PROSE | P53 E9 | 21 `;` | Split fix. Guidance now, emitted spans by decision |
 | `.opencode/skills/sk-doc/sk-create-benchmark/assets/model-benchmark/model-benchmark-profile-template.md` | 38 | PROSE | P38 | 35 `—` | Rewrite guidance prose. No output change |
 | `.opencode/skills/sk-doc/sk-create-frontmatter/assets/frontmatter-templates.md` | 35 | PROSE | P27 E7 X1 | 125 `—` | Split fix. Guidance now, emitted spans by decision |
 | `.opencode/skills/sk-doc/sk-create-skill/assets/parent-skill/parent-skill-hub-template.md` | 31 | PROSE | P14 E11 G6 | 20 `;` | Split fix. Guidance now, emitted spans by decision |
@@ -146,9 +146,9 @@ Mix column: `P` prose, `E` emitted, `X` exempt, `G` gap. First offender gives th
 | `.opencode/skills/sk-doc/sk-create-command/assets/command-router-template.md` | 12 | PROSE | P11 E1 | 34 `;` | Split fix. Guidance now, emitted spans by decision |
 | `.opencode/skills/sk-doc/sk-create-repo-rule/assets/repo-rule-template.md` | 12 | PROSE | P8 G3 E1 | 41 `—` | Split fix. Guidance now, emitted spans by decision |
 | `.opencode/skills/sk-doc/sk-create-skill/assets/parent-skill/parent-skill-root-router-template.md` | 12 | PAYLOAD-EMITTED | E12 | 17 `—` | Split fix. Guidance now, emitted spans by decision |
-| `.opencode/skills/cli-external-orchestration/cli-cursor/assets/prompt-templates.md` | 11 | PROSE | P11 | 36 `—` | Rewrite guidance prose. No output change |
-| `.opencode/skills/cli-external-orchestration/cli-codex/assets/prompt-templates.md` | 10 | PROSE | P10 | 39 `;` | Rewrite guidance prose. No output change |
-| `.opencode/skills/cli-external-orchestration/cli-pi/assets/prompt-templates.md` | 10 | PROSE | P10 | 36 `;` | Rewrite guidance prose. No output change |
+| `.opencode/skills/system-cli-orchestration/cli-cursor/assets/prompt-templates.md` | 11 | PROSE | P11 | 36 `—` | Rewrite guidance prose. No output change |
+| `.opencode/skills/system-cli-orchestration/cli-codex/assets/prompt-templates.md` | 10 | PROSE | P10 | 39 `;` | Rewrite guidance prose. No output change |
+| `.opencode/skills/system-cli-orchestration/cli-pi/assets/prompt-templates.md` | 10 | PROSE | P10 | 36 `;` | Rewrite guidance prose. No output change |
 | `.opencode/skills/sk-doc/sk-create-benchmark/assets/behavior-benchmark/behavior-benchmark-baseline-template.md` | 8 | PAYLOAD-EMITTED | E7 P1 | 34 `—` | Split fix. Guidance now, emitted spans by decision |
 | `.opencode/skills/sk-doc/sk-create-feature-catalog/assets/feature-catalog-template.md` | 7 | PROSE | P4 E3 | 34 `;` | Split fix. Guidance now, emitted spans by decision |
 | `.opencode/skills/sk-doc/sk-create-readme/assets/install-guide-template.md` | 6 | PAYLOAD-EXEMPT | X5 P1 | 136 `;` | Record the exemption |
@@ -158,11 +158,11 @@ Mix column: `P` prose, `E` emitted, `X` exempt, `G` gap. First offender gives th
 | `.opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-asset-template.md` | 3 | PROSE | P3 | 172 `;` | Rewrite guidance prose. No output change |
 | `.opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-reference-template.md` | 3 | PROSE | P3 | 84 `;` | Rewrite guidance prose. No output change |
 | `.opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-scaffold-template.md` | 3 | PAYLOAD-EMITTED | E3 | 41 `—` | Split fix. Guidance now, emitted spans by decision |
-| `.opencode/skills/cli-external-orchestration/cli-claude-code/assets/prompt-templates.md` | 2 | PROSE | P2 | 602 `;` | Rewrite guidance prose. No output change |
+| `.opencode/skills/system-cli-orchestration/cli-claude-code/assets/prompt-templates.md` | 2 | PROSE | P2 | 602 `;` | Rewrite guidance prose. No output change |
 | `.opencode/skills/sk-doc/shared/assets/llmstxt-templates.md` | 2 | PROSE | P2 | 223 `journey` | Rewrite guidance prose. No output change |
 | `.opencode/skills/sk-doc/sk-create-benchmark/assets/shared/benchmark-report-template.md` | 2 | PAYLOAD-EMITTED | E1 P1 | 191 `journey` | Split fix. Guidance now, emitted spans by decision |
 | `.opencode/skills/sk-doc/sk-create-command/assets/command-presentation-template.md` | 2 | PAYLOAD-EMITTED | E2 | 45 `;` | Split fix. Guidance now, emitted spans by decision |
-| `.opencode/skills/cli-external-orchestration/cli-devin/assets/prompt-templates.md` | 1 | PROSE | P1 | 530 `;` | Rewrite guidance prose. No output change |
+| `.opencode/skills/system-cli-orchestration/cli-devin/assets/prompt-templates.md` | 1 | PROSE | P1 | 530 `;` | Rewrite guidance prose. No output change |
 | `.opencode/skills/sk-doc/sk-create-changelog/assets/changelog-template.md` | 1 | PAYLOAD-EMITTED | E1 | 92 `;` | Split fix. Guidance now, emitted spans by decision |
 | `.opencode/skills/sk-git/assets/commit-message-template.md` | 1 | PROSE | P1 | 125 `—` | Rewrite guidance prose. No output change |
 
@@ -202,16 +202,16 @@ downstream check. 136 occurrences.
 | `sk-doc/sk-create-benchmark/assets/model-benchmark/model-benchmark-profile-template.md` | 38 | all guidance |
 | `sk-doc/sk-create-benchmark/assets/model-benchmark/model-benchmark-pattern-fixture-template.md` | 29 | all guidance |
 | `sk-doc/sk-create-benchmark/assets/model-benchmark/model-benchmark-code-task-fixture-template.md` | 20 | all guidance |
-| `cli-external-orchestration/cli-cursor/assets/prompt-templates.md` | 11 | all guidance |
-| `cli-external-orchestration/cli-codex/assets/prompt-templates.md` | 10 | all guidance |
-| `cli-external-orchestration/cli-pi/assets/prompt-templates.md` | 10 | all guidance |
+| `system-cli-orchestration/cli-cursor/assets/prompt-templates.md` | 11 | all guidance |
+| `system-cli-orchestration/cli-codex/assets/prompt-templates.md` | 10 | all guidance |
+| `system-cli-orchestration/cli-pi/assets/prompt-templates.md` | 10 | all guidance |
 | `sk-doc/sk-create-readme/assets/install-guide-template.md` | 1 | 5 exempt alongside |
 | `sk-doc/sk-create-skill/assets/skill/skill-md-template.md` | 5 | all guidance |
 | `sk-doc/sk-create-skill/assets/skill/skill-asset-template.md` | 3 | all guidance |
 | `sk-doc/sk-create-skill/assets/skill/skill-reference-template.md` | 3 | all guidance |
-| `cli-external-orchestration/cli-claude-code/assets/prompt-templates.md` | 2 | all guidance |
+| `system-cli-orchestration/cli-claude-code/assets/prompt-templates.md` | 2 | all guidance |
 | `sk-doc/shared/assets/llmstxt-templates.md` | 2 | all guidance |
-| `cli-external-orchestration/cli-devin/assets/prompt-templates.md` | 1 | all guidance |
+| `system-cli-orchestration/cli-devin/assets/prompt-templates.md` | 1 | all guidance |
 | `sk-git/assets/commit-message-template.md` | 1 | all guidance |
 
 The three `model-benchmark` scaffolds hold 87 of the 136 between them, and every one of those sits
@@ -231,7 +231,7 @@ decision, because the rewrite changes what the next authored document contains.
 | `sk-doc/sk-create-benchmark/assets/skill-benchmark/skill-benchmark-readme-template.md` | 12 | `sk-create-benchmark/SKILL.md`. Copied to `<skill-hub>/benchmark/README.md` |
 | `sk-doc/sk-create-skill/assets/parent-skill/parent-skill-root-router-template.md` | 12 | `/create:skill-parent`, `sk-create-skill/SKILL.md`, `references/parent-skill/parent-skills-nested-packets.md`. Becomes a hub `ROUTER.md` |
 | `sk-doc/sk-create-skill/assets/parent-skill/parent-skill-hub-template.md` | 11 | `.opencode/commands/create/skill-parent.md` and `sk-doc/ROUTER.md`. Becomes a hub `SKILL.md` |
-| `cli-external-orchestration/cli-opencode/assets/prompt-templates.md` | 9 | `cli-opencode` references. Emitted as dispatch prompt text, never as a file |
+| `system-cli-orchestration/cli-opencode/assets/prompt-templates.md` | 9 | `cli-opencode` references. Emitted as dispatch prompt text, never as a file |
 | `sk-design-md-generator/assets/design-md-prompt-template.md` | 9 | `sk-design-md-generator/SKILL.md` and its feature catalog. Emitted as a prompt |
 | `sk-doc/sk-create-frontmatter/assets/frontmatter-templates.md` | 7 | `sk-create-frontmatter` and every skill that copies a frontmatter block |
 | `sk-doc/sk-create-benchmark/assets/behavior-benchmark/behavior-benchmark-baseline-template.md` | 7 | Same guide. Copied to `<mode>/behavior-benchmark/baselines/claude-baseline.md` |
@@ -420,7 +420,7 @@ discarded markdown shell counts as guidance, because nothing carries it into a n
 
 | Template | Before | After | Guidance | Emitted | What it emits |
 |---|---:|---:|---:|---:|---|
-| `cli-external-orchestration/cli-opencode/assets/prompt-templates.md` | 62 | 0 | 53 | 9 | Dispatch prompt text, never a file |
+| `system-cli-orchestration/cli-opencode/assets/prompt-templates.md` | 62 | 0 | 53 | 9 | Dispatch prompt text, never a file |
 | `sk-doc/sk-create-benchmark/assets/model-benchmark/model-benchmark-profile-template.md` | 38 | 0 | 38 | 0 | A benchmark profile `.json`, markdown shell discarded |
 | `sk-doc/sk-create-frontmatter/assets/frontmatter-templates.md` | 35 | 2 | 28 | 7 | Frontmatter blocks copied into new docs |
 | `sk-doc/sk-create-benchmark/assets/model-benchmark/model-benchmark-pattern-fixture-template.md` | 29 | 0 | 29 | 0 | A fixture `.json`, markdown shell discarded |
@@ -437,10 +437,10 @@ discarded markdown shell counts as guidance, because nothing carries it into a n
 | `sk-doc/sk-create-feature-catalog/assets/feature-catalog-snippet-template.md` | 13 | 0 | 10 | 3 | One catalog entry |
 | `sk-doc/sk-create-command/assets/command-router-template.md` | 12 | 0 | 9 | 3 | A command router |
 | `sk-doc/sk-create-skill/assets/parent-skill/parent-skill-root-router-template.md` | 12 | 0 | 0 | 12 | A hub `ROUTER.md` |
-| `cli-external-orchestration/cli-cursor/assets/prompt-templates.md` | 11 | 0 | 11 | 0 | Dispatch prompt text, never a file |
+| `system-cli-orchestration/cli-cursor/assets/prompt-templates.md` | 11 | 0 | 11 | 0 | Dispatch prompt text, never a file |
 | `sk-doc/sk-create-manual-testing-playbook/assets/manual-testing-playbook-snippet-template.md` | 11 | 0 | 6 | 5 | One playbook scenario |
-| `cli-external-orchestration/cli-codex/assets/prompt-templates.md` | 10 | 0 | 10 | 0 | Dispatch prompt text, never a file |
-| `cli-external-orchestration/cli-pi/assets/prompt-templates.md` | 10 | 0 | 10 | 0 | Dispatch prompt text, never a file |
+| `system-cli-orchestration/cli-codex/assets/prompt-templates.md` | 10 | 0 | 10 | 0 | Dispatch prompt text, never a file |
+| `system-cli-orchestration/cli-pi/assets/prompt-templates.md` | 10 | 0 | 10 | 0 | Dispatch prompt text, never a file |
 | `sk-doc/sk-create-repo-rule/assets/repo-rule-template.md` | 9 | 0 | 8 | 1 | A `repo-rules/*.md` |
 | `sk-doc/sk-create-benchmark/assets/behavior-benchmark/behavior-benchmark-baseline-template.md` | 8 | 0 | 1 | 7 | `baselines/claude-baseline.md` |
 | `sk-doc/sk-create-feature-catalog/assets/feature-catalog-template.md` | 7 | 0 | 4 | 3 | `feature-catalog.md` |
@@ -451,11 +451,11 @@ discarded markdown shell counts as guidance, because nothing carries it into a n
 | `sk-doc/sk-create-skill/assets/skill/skill-asset-template.md` | 3 | 0 | 3 | 0 | Guidance only |
 | `sk-doc/sk-create-skill/assets/skill/skill-reference-template.md` | 3 | 0 | 3 | 0 | Guidance only |
 | `sk-doc/sk-create-skill/assets/skill/skill-scaffold-template.md` | 3 | 0 | 0 | 3 | A skill `SKILL.md`, written by `init_skill.py` |
-| `cli-external-orchestration/cli-claude-code/assets/prompt-templates.md` | 2 | 0 | 2 | 0 | Dispatch prompt text, never a file |
+| `system-cli-orchestration/cli-claude-code/assets/prompt-templates.md` | 2 | 0 | 2 | 0 | Dispatch prompt text, never a file |
 | `sk-doc/shared/assets/llmstxt-templates.md` | 2 | 0 | 2 | 0 | An `llms.txt` |
 | `sk-doc/sk-create-benchmark/assets/shared/benchmark-report-template.md` | 2 | 0 | 1 | 1 | `benchmarks/<date>/benchmark-report.md` |
 | `sk-doc/sk-create-command/assets/command-presentation-template.md` | 2 | 0 | 0 | 2 | A presentation asset |
-| `cli-external-orchestration/cli-devin/assets/prompt-templates.md` | 1 | 0 | 1 | 0 | Dispatch prompt text, never a file |
+| `system-cli-orchestration/cli-devin/assets/prompt-templates.md` | 1 | 0 | 1 | 0 | Dispatch prompt text, never a file |
 | `sk-doc/sk-create-changelog/assets/changelog-template.md` | 1 | 1 | 0 | 1 | A versioned changelog entry |
 | `sk-git/assets/commit-message-template.md` | 1 | 0 | 1 | 0 | A commit message |
 

@@ -56,11 +56,11 @@
       ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
       ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
       ".skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts",
-      ".skilled/commands/deep/assets/deep-research-auto.yaml",
       ".skilled/bin/lib/compiled-routing/014-runtime-engine/lib/compiled-route.cjs",
       ".skilled/skills/mcp-tooling/mode-registry.json",
       ".skilled/skills/system-spec-kit/runtime/cli/lib/validator-registry.json",
-      ".opencode/README.md"
+      ".opencode/README.md",
+      ".skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md"
     ],
     "entities": [
       {
@@ -148,12 +148,6 @@
         "source": "derived"
       },
       {
-        "name": "deep-research-auto.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/deep/assets/deep-research-auto.yaml",
-        "source": "derived"
-      },
-      {
         "name": "compiled-route.cjs",
         "kind": "file",
         "path": ".skilled/bin/lib/compiled-routing/014-runtime-engine/lib/compiled-route.cjs",
@@ -175,6 +169,12 @@
         "name": "README.md",
         "kind": "doc",
         "path": ".opencode/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "hvr-rules.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Both release documents were written to describe a tree that has since moved",
     "created_at": "2026-09-19T18:39:04Z",
-    "last_save_at": "2026-11-10T05:48:23.200Z",
+    "last_save_at": "2026-12-11T15:11:23.502Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:e0271abbd1c28f783a10da9101841fe87739c1740b091fa1d52b1244ea9fe498",
+    "source_fingerprint": "sha256:b1946673beebe96a8c17acb24355b0f8be0330a38e8ca937c67b293ec5b2cfc0",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "1301a2dce6873e42b27c2ad0c084c9926067f549bedd2493d4ecf92551a82d86",
       "plan.md": "cd4bacc0a448773660222cb5ec41d42d339daacdd5bf09ced915884ccdc6af24",
       "tasks.md": "f24a2600b2486e771c54b9e0fc9f8d465bdb37bd459b6deddbac5eacd58dd021",
       "implementation-summary.md": "29a0d3480c49f993e70ed82cf9b7bb50edf9a6e6ec53f27f22d25206db6d2481",
-      "research/research.md": "415216e164af59f25cea64e80992b1cb64e0a878346c9d1338d2060cf02e050e"
+      "research/research.md": "83e0cae829f6acedb676deaa0c67fb8f54748fdc5615c0bb9ede371c1f18ee5c"
     },
     "last_active_at": null
   }

@@ -59,7 +59,7 @@ mode:
   42 validation rules (validator-registry keys = 42), 13 repo-rules files
   (= 13), 13 plugins on the shared kill-switch (grep `hook-flags` = 13;
   `sk-git-message-gate` has none, `sk-vision`/`system-speckit-completion` own
-  switches — all as documented), 6 mandatory gates, `cli-classifier` rename.
+  switches — all as documented), 6 mandatory gates.
 - `steer.md` — re-read; unchanged since iteration 5.
 
 ## Adjudication of the pre-iteration signal

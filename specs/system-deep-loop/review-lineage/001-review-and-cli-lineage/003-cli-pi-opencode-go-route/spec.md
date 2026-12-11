@@ -58,7 +58,7 @@ contextType: "general"
 | `.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` | Modify | Allowlist, provider map, selector |
 | `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts` | Modify | `PI_SUPPORTED_MODELS` |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/executor-config.vitest.ts`, `fanout-run.vitest.ts` | Modify | Roster and command tests |
-| `.skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md`, `manual-testing-playbook/model-dispatch/supported-model-allowlist-smoke.md` | Modify | Route row, roster count |
+| `.skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md`, `manual-testing-playbook/model-dispatch/supported-model-allowlist-smoke.md` | Modify | Route row, roster count |
 <!-- /ANCHOR:scope -->
 
 ---

@@ -288,7 +288,7 @@ Written for the executing swarm. Follow each rule as written. Where a rule and y
 
 ### Pre-Task Checklist
 - [ ] Read this phase's `spec.md`, this plan and `tasks.md` before the first command
-- [ ] Read `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` section 3 before T009
+- [ ] Read `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` section 3 before T009
 - [ ] Confirm the working directory is the build worktree recorded in `../../054-weak-model-spec-authoring/goal.md` section 4, never the main checkout
 - [ ] Confirm `python3 -I`, `jq` and `rg` are on PATH
 - [ ] Save the reviewer brief to `scratch/briefs/T009.txt` before dispatching it

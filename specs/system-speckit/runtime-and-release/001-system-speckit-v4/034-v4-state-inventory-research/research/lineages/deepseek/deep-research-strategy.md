@@ -14,7 +14,7 @@ Repository state auditor and release-notes fact-checker: inventory the shipped s
 - [ ] Q3: What is the real system-deep-loop mode roster, executor allowlists and fan-out machinery? (angle 3)
 - [ ] Q4: What is the skill advisor's shipped surface (daemon, CLI, scorer, MCP ids)? (angle 4)
 - [ ] Q5: Which sk-doc create modes and /create:* commands exist today, with naming guards and quality gates? (angle 5)
-- [ ] Q6: What are the six cli-external-orchestration executor packets' model rosters and dispatch contracts? (angle 6)
+- [ ] Q6: What are the six system-cli-orchestration executor packets' model rosters and dispatch contracts? (angle 6)
 - [ ] Q7: What do the other hubs (sk-code, sk-design, sk-git, sk-prompt, mcp-tooling, mcp-code-mode, sk-communication, sk-vision) ship? (angle 7)
 - [ ] Q8: What do the runtime mirrors (.claude/.codex/.cursor/.devin/.pi), hooks, CI workflows and goal system contain? (angle 8)
 - [ ] Q9: Which breaking changes and upgrade notes are confirmed by code since v3.6.0.0? (angle 9)

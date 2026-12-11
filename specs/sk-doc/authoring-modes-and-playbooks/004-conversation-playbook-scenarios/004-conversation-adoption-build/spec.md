@@ -73,12 +73,12 @@ Build those scenarios as `json conversation` scenarios the shared runner replays
 
 | File Path | Change Type | Phase | Description |
 |-----------|-------------|-------|-------------|
-| `.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/session-lifecycle-bridges-conversation.md` | Create | 001-cli-pi | PI-020 |
-| `.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook-conversation.md` | Create | 001-cli-pi | Pi goal hook |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-relaunch.md` | Modify | 002-cli-opencode | CO-046 |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id-conversation.md` | Create | 002-cli-opencode | CO-019 |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session-conversation.md` | Create | 002-cli-opencode | CO-018 |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook-conversation.md` | Create | 002-cli-opencode | OpenCode goal hook |
+| `.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/session-lifecycle-bridges-conversation.md` | Create | 001-cli-pi | PI-020 |
+| `.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook-conversation.md` | Create | 001-cli-pi | Pi goal hook |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-relaunch.md` | Modify | 002-cli-opencode | CO-046 |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id-conversation.md` | Create | 002-cli-opencode | CO-019 |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/continue-last-session-conversation.md` | Create | 002-cli-opencode | CO-018 |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook-conversation.md` | Create | 002-cli-opencode | OpenCode goal hook |
 | `.skilled/skills/system-spec-kit/manual-testing-playbook/ux-hooks/directive-lifecycle-dedup.md` | Modify | 003-system-spec-kit | directive-lifecycle dedup |
 | `.skilled/skills/system-spec-kit/manual-testing-playbook/ux-hooks/goal-opencode-plugin-conversation.md` | Create | 003-system-spec-kit | goal-opencode-plugin |
 | `.skilled/skills/system-spec-kit/manual-testing-playbook/plugins-and-hooks/session-cleanup-plugin-conversation.md` | Create | 003-system-spec-kit | session-cleanup-plugin |
@@ -96,13 +96,13 @@ Build those scenarios as `json conversation` scenarios the shared runner replays
 | `.skilled/skills/sk-doc/sk-create-goal/manual-testing-playbook/goal-authoring/refuse-leftover-placeholder-conversation.md` | Create | 010-sk-create-goal | SCG-005 |
 | `.skilled/skills/sk-doc/sk-create-repo-rule/manual-testing-playbook/rule-decision/no-observed-failure-refusal-conversation.md` | Create | 011-sk-create-repo-rule | RRD-004 |
 | `.skilled/skills/mcp-code-mode/manual-testing-playbook/plugins-and-hooks/mcp-route-guard-conversation.md` | Create | 012-mcp-code-mode | mcp-route-guard |
-| `.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization-conversation.md` | Create | 013-cli-external-orchestration | dispatch-preflight authorization |
+| `.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization-conversation.md` | Create | 013-system-cli-orchestration | dispatch-preflight authorization |
 | `.skilled/skills/system-skill-advisor/manual-testing-playbook/cli-hooks-and-plugin/goal-opencode-plugin-conversation.md` | Create | 014-system-skill-advisor | CL-007 |
-| `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/resume-specific-session-by-id-conversation.md` | Create | 015-cli-claude-code | CC-016 |
-| `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/continue-previous-conversation-conversation.md` | Create | 015-cli-claude-code | CC-015 |
-| `.skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork-conversation.md` | Create | 016-cli-codex | CX-017 |
-| `.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/session-continuity/resume-continue-conversation.md` | Create | 017-cli-devin | resume-continue |
-| `.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook-conversation.md` | Create | 017-cli-devin | Devin goal hook |
+| `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/resume-specific-session-by-id-conversation.md` | Create | 015-cli-claude-code | CC-016 |
+| `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/continue-previous-conversation-conversation.md` | Create | 015-cli-claude-code | CC-015 |
+| `.skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork-conversation.md` | Create | 016-cli-codex | CX-017 |
+| `.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/session-continuity/resume-continue-conversation.md` | Create | 017-cli-devin | resume-continue |
+| `.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook-conversation.md` | Create | 017-cli-devin | Devin goal hook |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -126,7 +126,7 @@ Build those scenarios as `json conversation` scenarios the shared runner replays
 | 10 | 010-sk-create-goal/ | P2: SCG-005 on claude-code; SCG-010 also on opencode | Built; SCG-010 PASS on OpenCode, Pi dropped; Claude runs wait for the weekly reset |
 | 11 | 011-sk-create-repo-rule/ | P2: RRD-004 on claude-code; RRD-005 also on opencode, pi | Built; RRD-005 PASS on OpenCode and Pi; Claude runs wait for the weekly reset |
 | 12 | 012-mcp-code-mode/ | P2: mcp-route-guard on claude-code, opencode, pi | Built; OpenCode and Pi SKIP (no native ClickUp server); Claude run waits for the weekly reset |
-| 13 | 013-cli-external-orchestration/ | P2: dispatch-preflight authorization on pi | Complete |
+| 13 | 013-system-cli-orchestration/ | P2: dispatch-preflight authorization on pi | Complete |
 | 14 | 014-system-skill-advisor/ | P3: CL-007 on opencode | Complete |
 | 15 | 015-cli-claude-code/ | P3: CC-016, CC-015 on claude-code | Built; live run waits for the Claude weekly reset |
 | 16 | 016-cli-codex/ | P3: CX-017 on codex | Complete |
@@ -156,8 +156,8 @@ Build those scenarios as `json conversation` scenarios the shared runner replays
 | 009-sk-create-changelog | 010-sk-create-goal | Independent: the next phase does not need this one. Each needs only the conversation snippet template | The finishing phase's `validate.sh --strict` prints `RESULT: PASSED` |
 | 010-sk-create-goal | 011-sk-create-repo-rule | Independent: the next phase does not need this one. Each needs only the conversation snippet template | The finishing phase's `validate.sh --strict` prints `RESULT: PASSED` |
 | 011-sk-create-repo-rule | 012-mcp-code-mode | Independent: the next phase does not need this one. Each needs only the conversation snippet template | The finishing phase's `validate.sh --strict` prints `RESULT: PASSED` |
-| 012-mcp-code-mode | 013-cli-external-orchestration | Independent: the next phase does not need this one. Each needs only the conversation snippet template | The finishing phase's `validate.sh --strict` prints `RESULT: PASSED` |
-| 013-cli-external-orchestration | 014-system-skill-advisor | Independent: the next phase does not need this one. Each needs only the conversation snippet template | The finishing phase's `validate.sh --strict` prints `RESULT: PASSED` |
+| 012-mcp-code-mode | 013-system-cli-orchestration | Independent: the next phase does not need this one. Each needs only the conversation snippet template | The finishing phase's `validate.sh --strict` prints `RESULT: PASSED` |
+| 013-system-cli-orchestration | 014-system-skill-advisor | Independent: the next phase does not need this one. Each needs only the conversation snippet template | The finishing phase's `validate.sh --strict` prints `RESULT: PASSED` |
 | 014-system-skill-advisor | 015-cli-claude-code | Independent: the next phase does not need this one. Each needs only the conversation snippet template | The finishing phase's `validate.sh --strict` prints `RESULT: PASSED` |
 | 015-cli-claude-code | 016-cli-codex | Independent: the next phase does not need this one. Each needs only the conversation snippet template | The finishing phase's `validate.sh --strict` prints `RESULT: PASSED` |
 | 016-cli-codex | 017-cli-devin | Independent: the next phase does not need this one. Each needs only the conversation snippet template | The finishing phase's `validate.sh --strict` prints `RESULT: PASSED` |

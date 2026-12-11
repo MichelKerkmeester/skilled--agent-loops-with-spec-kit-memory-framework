@@ -31,7 +31,7 @@ MAPPING (old -> new, same commit subject)
   162a3bd816 -> 1c6f97a004   fix(deep-loop): keep containment captures out of the snapshot and detection
   b7648ec0b0 -> 8a932df0ab   chore(specs): untrack the containment capture output and ignore it
   9b95bd06b1 -> 7bde922cba   fix(system-spec-kit): gate a repository under /tmp like any other
-  9ace27983c -> a06dba0800   fix(cli-jev): run the recorded probe scripts under pipefail
+  9ace27983c -> a06dba0800   fix: run the recorded probe scripts under pipefail
 
 EDIT: in each file below, replace EVERY occurrence of each old id with its new id. Change nothing else.
   specs/system-deep-loop/036-deep-loop-innovation/007-executor-and-cli-hardening/010-fanout-write-containment-hardening/021-capture-folders-out-of-snapshot/implementation-summary.md

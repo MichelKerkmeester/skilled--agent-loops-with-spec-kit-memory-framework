@@ -78,7 +78,7 @@ You get four layers, each covering a gap the incident went through. AGENTS.md na
 | `.skilled/skills/sk-git/scripts/hooks/README.md`, `.skilled/skills/sk-git/scripts/lib/README.md` | Modified | Describe the pattern rule, the `gh` shape and the loader |
 | `.skilled/skills/sk-git/SKILL.md` | Modified | `OPERATOR DECISIONS` subsection, NEVER #3 points at it |
 | `.skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-md-template.md` | Modified | Optional `OPERATOR DECISIONS` subsection |
-| `.skilled/skills/sk-git/manual-testing-playbook/git-preflight-advisory/advisory-fires-on-silent-scope-drop.md`, `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md` | Modified | Rule count 17 to 18, which this change made stale |
+| `.skilled/skills/sk-git/manual-testing-playbook/git-preflight-advisory/advisory-fires-on-silent-scope-drop.md`, `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md` | Modified | Rule count 17 to 18, which this change made stale |
 <!-- /ANCHOR:what-built -->
 
 ---

@@ -479,10 +479,6 @@
       "source": "/private/tmp/claude-501/-Users-michelkerkmeester-MEGA-Development-Skilled/8dafc84b-d965-4347-8887-f936e5033e76/scratchpad/vibe-home-78ac30ce-03/hooks.toml"
     },
     {
-      "message": "Duplicate hook name: 'classifier-injection-screen'",
-      "source": "/private/tmp/claude-501/-Users-michelkerkmeester-MEGA-Development-Skilled/8dafc84b-d965-4347-8887-f936e5033e76/scratchpad/vibe-home-78ac30ce-03/hooks.toml"
-    },
-    {
       "message": "Duplicate hook name: 'compaction-post-tool'",
       "source": "/private/tmp/claude-501/-Users-michelkerkmeester-MEGA-Development-Skilled/8dafc84b-d965-4347-8887-f936e5033e76/scratchpad/vibe-home-78ac30ce-03/hooks.toml"
     },

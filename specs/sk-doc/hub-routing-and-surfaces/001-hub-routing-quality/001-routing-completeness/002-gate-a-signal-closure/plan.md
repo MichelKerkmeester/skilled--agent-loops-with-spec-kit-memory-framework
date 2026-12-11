@@ -112,9 +112,9 @@ The measurement changed nothing. The follow-up fix in `aa11c2b622` changed the s
 
 | Surface | Current Role | Action | Verification |
 |---------|--------------|--------|--------------|
-| `cli-external-orchestration/hub-router.json` | Stage-two routing for the executor hub | Updated with classes for signals that reached the hub and dropped | Executor hub moved from 7 of 115 to 66 |
-| `cli-external-orchestration/mode-registry.json` | Mode declarations | Aligned with the router | Re-swept in the same run |
-| `cli-external-orchestration/graph-metadata.json` | The advisor projection of declared vocabulary | Retired vocabulary removed, 68 lines touched | 67 signals retired, each audited first |
+| `system-cli-orchestration/hub-router.json` | Stage-two routing for the executor hub | Updated with classes for signals that reached the hub and dropped | Executor hub moved from 7 of 115 to 66 |
+| `system-cli-orchestration/mode-registry.json` | Mode declarations | Aligned with the router | Re-swept in the same run |
+| `system-cli-orchestration/graph-metadata.json` | The advisor projection of declared vocabulary | Retired vocabulary removed, 68 lines touched | 67 signals retired, each audited first |
 | `lib/scorer/executor-delegation.ts` | Run-time override for bare executor names | Now lifts the hub instead of inserting a routeless entry at rank one | Accuracy metrics byte-identical to the committed baseline |
 | `scripts/routing-accuracy/scorer-eval-baseline.json` and the holdout corpus | Gold labels | Re-captured to match the override change | Three suites re-run with no hub losing a prompt it owned |
 

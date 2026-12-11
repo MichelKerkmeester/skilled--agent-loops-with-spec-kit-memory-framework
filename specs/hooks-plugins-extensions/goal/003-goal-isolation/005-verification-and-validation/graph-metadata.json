@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The final integrated checks now prove that native Pi management, scoped persistence, adapter injection, legacy cutover, registrations, and operator documentation use the same session-isolated contract",
     "created_at": "2026-08-10T11:33:32Z",
-    "last_save_at": "2026-11-15T07:08:31.940Z",
+    "last_save_at": "2026-12-11T15:08:50.240Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,14 +220,14 @@
       "implementation-summary.md",
       "handover.md"
     ],
-    "source_fingerprint": "sha256:2c1fb814f89006d79035a9fb65d4d1db6ad6b0c83583ac32e3b9e3505c988584",
+    "source_fingerprint": "sha256:1c9e99036dab49e9b88dc26fb360ad5dbbec55fbd68f82ec1ea5943f5604a9b6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "e0365334c4918180aa1d07968910cbb5b0b6fd9a40f4364add955a5051270fac",
       "plan.md": "c0682bcb6396650ce09b5b74abfa56ef1b3b01eee18a996122c7ccdb29cd18cc",
       "tasks.md": "c18afc836ff94491b8d819280565deca90c880cce0d6031cce713fd0be81457e",
       "implementation-summary.md": "e342b2184dfcad57479776882fe8524693b41a3752e37d069046059641215522",
-      "handover.md": "25a6fb7cc5a1b08661e74c26d70b9eed6e87522ea90333226904573dec34acc0"
+      "handover.md": "abde9be1549474202567714c391bcdb5fb10974bc436f14a557bf5caa03136e3"
     },
     "last_active_child_id": null,
     "last_active_at": null

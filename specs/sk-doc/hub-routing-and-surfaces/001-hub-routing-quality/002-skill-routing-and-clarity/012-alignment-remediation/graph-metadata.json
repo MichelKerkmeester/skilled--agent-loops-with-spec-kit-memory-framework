@@ -49,14 +49,14 @@
       "scratch/after.md",
       ".skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-runtime-mirrors.cjs",
       ".skilled/skills/system-spec-kit/runtime/cli/tests/sync-runtime-mirrors.test.mjs",
-      ".skilled/skills/cli-external-orchestration/cli-claude-code/SKILL.md",
-      ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
-      ".skilled/skills/cli-external-orchestration/cli-devin/SKILL.md",
-      ".skilled/skills/cli-orca/SKILL.md",
-      ".skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts",
+      ".skilled/skills/system-cli-orchestration/cli-claude-code/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-devin/SKILL.md",
       ".skilled/skills/sk-doc/sk-create-skill/SKILL.md",
       ".skilled/skills/sk-doc/sk-create-skill/references/shared/skill-root-metadata-contract.md",
-      ".skilled/skills/sk-doc/sk-create-skill/manual-testing-playbook/standalone-skill/classify-standalone-root-metadata.md"
+      ".skilled/skills/sk-doc/sk-create-skill/manual-testing-playbook/standalone-skill/classify-standalone-root-metadata.md",
+      ".skilled/skills/sk-doc/sk-create-skill/manual-testing-playbook/manual-testing-playbook.md",
+      ".skilled/skills/sk-doc/sk-create-readme/scripts/check_readme_references.py"
     ],
     "entities": [
       {
@@ -134,13 +134,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/SKILL.md",
-        "source": "derived"
-      },
-      {
-        "name": "fusion.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts",
+        "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/SKILL.md",
         "source": "derived"
       },
       {
@@ -153,6 +147,18 @@
         "name": "classify-standalone-root-metadata.md",
         "kind": "doc",
         "path": ".skilled/skills/sk-doc/sk-create-skill/manual-testing-playbook/standalone-skill/classify-standalone-root-metadata.md",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-doc/sk-create-skill/manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "check_readme_references.py",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/sk-create-readme/scripts/check_readme_references.py",
         "source": "derived"
       },
       {
@@ -196,17 +202,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The routing program landed 18 first-parent commits across 507 files",
     "created_at": "2026-10-28T20:35:55Z",
-    "last_save_at": "2026-11-10T05:26:30.538Z",
+    "last_save_at": "2026-12-11T15:08:58.528Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,14 +217,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:604a915535062bca1959101d566b2969120256b5cd7e3bce964b65ec3bf08529",
+    "source_fingerprint": "sha256:31664a4a2bc998162820779a85c383ab8ee33263b2c12cedc88eb0749f00f5f2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "1c3ae2bfaddf6451db1f46cccb7edf444a4d8f484adbf6f34c8cf730ac4222f9",
-      "plan.md": "a648e867fe6ab724dc8dca0d9245a62349f58169dcd37d2c78b870a19f6f43dd",
-      "tasks.md": "240e4c8d347134c1cf8f22eac05670d5050db0b410571e55115d627a9dc8090e",
+      "spec.md": "7527708a306e4ce84b9cd45e7ffc626f1e7671380994c13d9a50914de8ef2bab",
+      "plan.md": "1dfc611a88b3c064f2885b029b660e0b4d5dea66ca9f6fe3108d2339337c6dfe",
+      "tasks.md": "4df2447116ca104581e0ed01cb201cdc995e1e2d3bff6f6eb7e0380346122628",
       "decision-record.md": "3f99ec90e9c861c3906332fa227bb12bd69862c347968cd7dacb13c2651de0ba",
-      "implementation-summary.md": "e078a535f0f5ebd7017151e76216348482ef27c0e5453bef39b3a6e317705bd7"
+      "implementation-summary.md": "36bf1dd9e54fa487862d8b4e1568cb8e0d4a5347f7a3173c5bb16e388cd48661"
     },
     "last_active_at": null
   }

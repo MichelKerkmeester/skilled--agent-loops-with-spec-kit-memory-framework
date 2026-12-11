@@ -182,7 +182,6 @@ AC_COVERAGE: exempt — the review target folder has no `checklist.md` (review-p
 - **Security dimension:** no dedicated iteration; folded checks only (argv-array exec for `surfaceHint`, trust-boundary notice in the hook, negative guard). A follow-up pass should exercise the hook's untrusted path and the advisor's input surfaces against a hostile prompt corpus.
 - **Generator execution:** suites were not run by this lineage (write containment); the consuming phases' own verification rows report `85/0`, `5 passed`, `3 passed`, `14 passed`, `pass 1`, `module checks pass` respectively, and the fail-without-fix behavior was verified by inspection of the pre-change sources.
 - **Python fallback:** I3-P2-001 overlaps the lead-ruled-out battery ratio only in spirit; the ruling covered the metric, not the mirror gap.
-- **cli-jev dangling changelog links:** pre-existing, outside this range; the changelog workflow stops cleanly on them.
 
 ## Dimension Expansion Map
 
@@ -196,7 +195,7 @@ No divergent pivots were taken (stop policy `max-iterations`; convergence signal
 | 4 | freshness + validators (827e44abc8, 03e31f902b) | 2 P2 |
 | 5 | cross-cutting pass (all commits) | 0 new |
 
-Swept directions: Python battery ratio (lead-ruled), upstream regex depth asymmetry, `description.json` scoring, cli-jev dangling links, exec-bit change, fixture-path exemption abuse. Remaining frontier: security dimension.
+Swept directions: Python battery ratio (lead-ruled), upstream regex depth asymmetry, `description.json` scoring, exec-bit change, fixture-path exemption abuse. Remaining frontier: security dimension.
 
 ## Search Ledger
 

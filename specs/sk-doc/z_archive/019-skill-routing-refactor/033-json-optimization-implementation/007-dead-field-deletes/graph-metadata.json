@@ -177,7 +177,7 @@
     ],
     "causal_summary": "Delete confirmed-orphan skill-metadata fields that do not affect routing (description.json extras, sk-code derived-block orphans, causal_summary disposition) and resolve two duplicate-authority fields (routerPolicy.tieBreak, advisorRouting.packetSkillName) found by the 029 skill/advisor JSON optimization research.",
     "created_at": "2026-07-29T08:00:22.136Z",
-    "last_save_at": "2026-10-07T18:13:30.448Z",
+    "last_save_at": "2026-12-11T15:09:00.588Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -186,10 +186,10 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:823ba050914277082434adda037263949d920f7a8796221805b53d540d6c619b",
+    "source_fingerprint": "sha256:af223094c6d25ce29348b4a67e0683a2bc6c2cc4dd3860a3ab9f651424412c0a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "31e1567913c1f06f6d31a593d531521d4a48ee50b7542bcf5e44d6a45787459e",
+      "spec.md": "b41e59c25e96ae5412d3ea2545f69b26fdb6a308fca4d9d5e4856522e0844ed8",
       "plan.md": "b2f10e9e022032ae6d93bf4f721e496607f69d0cce37378385ac8206036cd9e0",
       "tasks.md": "1a842f9ba2815c7f02988e815dbe64d73f4e8e889ad1360f08c97e56edcce147",
       "implementation-summary.md": "646485cfcf1eecf91ddc97bd1971b19c950113bdcc688e5afa2e695b88c4d539"

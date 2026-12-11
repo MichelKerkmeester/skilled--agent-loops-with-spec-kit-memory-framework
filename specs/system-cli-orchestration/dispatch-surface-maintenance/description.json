@@ -1,0 +1,18 @@
+{
+  "level": "sub-track",
+  "specFolder": "system-cli-orchestration/dispatch-surface-maintenance",
+  "description": "Keep the dispatch surfaces accurate and safe: runtime READMEs, skill guidance for dispatchers and Pi extension dependencies.",
+  "keywords": [
+    "dispatch",
+    "surface",
+    "maintenance"
+  ],
+  "lastUpdated": "2026-11-10T05:38:17.645Z",
+  "specId": "system-cli-orchestration/dispatch-surface-maintenance",
+  "folderSlug": "dispatch-surface-maintenance",
+  "parentChain": [
+    "system-cli-orchestration"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

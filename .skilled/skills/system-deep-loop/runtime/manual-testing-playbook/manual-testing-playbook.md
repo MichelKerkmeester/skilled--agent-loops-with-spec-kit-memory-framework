@@ -1,7 +1,7 @@
 ---
 title: "runtime/: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory, integrated review protocol, execution expectations, and per-feature validation files for the runtime/ skill."
-version: 1.4.16.0
+version: 1.4.17.0
 ---
 
 # runtime/: Manual Testing Playbook
@@ -809,15 +809,15 @@ Expected signals: Wait checkpoint persistence, resume-waiting startup branch, nu
 #### Test Execution
 > **Feature File:** [DLR-047](../manual-testing-playbook/fanout/persisted-wait-crash-resume.md)
 
-### DLR-059 | Fan-out pair replay: census, label gate and stub-backend skip
+### DLR-059 | Fan-out pair replay: census and label gate
 
 #### Description
-Adds `scripts/score-fanout-pairs.cjs`, an offline replay that reads the recorded fan-out lineage registries of the deep-research and deep-review runs holding at least two lineages and prints the near-line and cross-body pair census with the merge's own decision on each pair with deduplication on and off. The merge is unchanged and the default run makes no model call and writes no file. `--write-pair-sheet <path>` writes at most 60 pairs per class with an empty `label` for the operator to fill `same` or `different`, `--labels <file>` reads the filled sheet back, and `--jev` opens one arm behind its own gate and requires `--out <dir>`.
+Adds `scripts/score-fanout-pairs.cjs`, an offline replay that reads the recorded fan-out lineage registries of the deep-research and deep-review runs holding at least two lineages and prints the near-line and cross-body pair census with the merge's own decision on each pair with deduplication on and off. The merge is unchanged and the run makes no model call and writes no file unless the pair sheet is asked for. `--write-pair-sheet <path>` writes at most 60 pairs per class with an empty `label` for the operator to fill `same` or `different`, `--labels <file>` reads the filled sheet back, and the run then ends on one gate line: `stop: fewer than 40 labeled pairs`, `stop: fewer than 10 labeled cross-body pairs`, `no headroom` or `open: <n> labeled pairs`.
 
 #### Scenario Contract
-Prompt: `Run the fan-out pair replay census and confirm it stops at the label gate without calling a backend, then show the test suite skipping a stub Jev backend.`
+Prompt: `Run the fan-out pair replay census and confirm it stops at the label gate without calling a backend.`
 
-Expected signals: The census prefixes `runs:`, `pairs:`, `class near-line:`, `class cross-body:` and `merge decisions:` print on stdout with exit 0 and no stub call, the run ends `stop: fewer than 40 labeled pairs`, the suite asserts `jev arm skipped: no credential` in `jev gate skips on exit 3`, `git status --porcelain` is unchanged, and 37 passing tests.
+Expected signals: The census prefixes `runs:`, `pairs:`, `class near-line:`, `class cross-body:` and `merge decisions:` print on stdout with exit 0, the run ends `stop: fewer than 40 labeled pairs`, `git status --porcelain` is unchanged, and 27 passing tests.
 
 #### Test Execution
 > **Feature File:** [DLR-059](../manual-testing-playbook/fanout/fanout-pair-replay.md)

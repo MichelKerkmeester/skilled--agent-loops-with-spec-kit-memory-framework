@@ -52,15 +52,15 @@
       ".skilled/hooks/session-handover/tests/fixtures/README.md",
       "shared/tests/README.md",
       ".skilled/hooks/session-handover/lib/README.md",
-      ".skilled/hooks/classifier-injection-screen/lib/README.md",
-      ".skilled/hooks/classifier-injection-screen/tests/README.md",
       ".skilled/hooks/cli-dispatch/lib/README.md",
       ".skilled/hooks/cli-dispatch/tests/README.md",
       ".skilled/hooks/completion-evidence/tests/README.md",
       ".skilled/hooks/decision-capture/bin/README.md",
       ".skilled/hooks/decision-capture/lib/README.md",
       ".skilled/hooks/decision-capture/tests/README.md",
-      ".skilled/hooks/git-message-gate/tests/README.md"
+      ".skilled/hooks/git-message-gate/tests/README.md",
+      ".skilled/hooks/git-preflight/tests/README.md",
+      ".skilled/hooks/goal/bin/README.md"
     ],
     "entities": [
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A code folder README orients a developer before they open the source",
     "created_at": "2026-11-16T15:20:18Z",
-    "last_save_at": "2026-11-17T21:51:24.467Z",
+    "last_save_at": "2026-12-11T10:19:56.651Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c85e541e00fbba55226f6200e3b2599c286e0ec9d9c36a1cfc705cd5dd85ce8e",
+    "source_fingerprint": "sha256:c0c1aa8132797be23126249f2dacfd2a8d3073f5fee52bc7463c0525ea2fb446",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "9b1a29b60d0dbff572fa04404f42d0ff8f89fb77f194c40d0d270c33bb5b6452",
       "plan.md": "f51e98076c32ec5246b738ff3a9b6ab54830205939f50399855126395fd1b830",
       "tasks.md": "edd666be55c48b63239b2caee71e4b0a7518138a232106985477ec6cf88858ff",
-      "implementation-summary.md": "9da8e74299f8c30f0706099326aa9146b2cf460243e79cc45df4c3ecc0dcb96d"
+      "implementation-summary.md": "8ee9cd5cbd55ae38151ee36701238a2f0fe4d3e3f89917e8612fa25ed18b3317"
     },
     "last_active_at": null
   }

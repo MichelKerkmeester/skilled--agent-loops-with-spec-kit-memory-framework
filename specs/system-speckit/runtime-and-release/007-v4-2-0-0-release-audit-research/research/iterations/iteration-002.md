@@ -25,7 +25,7 @@ None. This pass did not answer the broader Q1 question.
 
 - Q1 closure provenance is ambiguous across the current registry, strategy, iteration record, and narrative.
 - Q2: Does the changed system-skill-advisor (scorer, hooks, brief policy, embedding-lane removal) hold routing bugs or drift between code, hook docs and AGENTS.md Gate 2?
-- Q3: Do the changed mcp-browser-use, mcp-tooling, cli-external-orchestration and cli-orca modes hold broken paths, registry or hub-router drift, or executor builder bugs?
+- Q3: Do the changed mcp-browser-use, mcp-tooling, system-cli-orchestration and cli-orca modes hold broken paths, registry or hub-router drift, or executor builder bugs?
 - Q4: Do the changed system-spec-kit runtime and hooks (decision-capture, session-handover, cli-dispatch, overlay-guard, git hooks) hold logic bugs or doc drift against what v4.2.0.0 claims?
 - Q5: Do the doctor commands and skill, sk-doc, sk-code, sk-git, runtime mirrors, CI workflows and the v4.2.0.0 changelog agree with the code they describe?
 

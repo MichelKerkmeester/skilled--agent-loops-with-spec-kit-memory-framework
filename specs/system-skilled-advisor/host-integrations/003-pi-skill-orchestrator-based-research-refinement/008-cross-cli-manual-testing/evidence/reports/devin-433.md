@@ -1,7 +1,7 @@
 <!-- dispatch: devin 433; ledger: 2026-09-26T18:50:28Z 2026-09-26T18:51:13Z 0 45 -->
 
 STEP 0 captured. Now reading the scenario file.Scenario 433: run the compiled Claude `user-prompt-submit` hook three times against an absent sandbox socket, check exit 0 and the first `additionalContext` line each time. First verifying the hook script exists.Hook exists. Running the scenario's command block verbatim, minus `gtimeout` per instructions.RESULT: PASS | scenario=433 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

@@ -67,9 +67,9 @@ Mistral bills two budgets, and the key decides which one pays. The key the Vibe 
 | `.skilled/skills/system-deep-loop/runtime/scripts/lib/cli-guards.cjs` | Modified | Budget-exhausted quota pattern |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/executor-audit.vitest.ts` | Modified | Stubbed keychain reader, three env cases, one marker row |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/cli-guards-needs-input.vitest.ts` | Modified | Quota case for the 402 body |
-| `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md`, `references/providers-and-models.md` | Modified | Sign-in key first, two billing budgets |
-| `.skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md` | Modified | Mistral billing paragraph |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md` | Modified | Mistral billing note |
+| `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md`, `references/providers-and-models.md` | Modified | Sign-in key first, two billing budgets |
+| `.skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md` | Modified | Mistral billing paragraph |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md` | Modified | Mistral billing note |
 | `.skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md`, `.env.example` | Modified | `MISTRAL_API_KEY` note |
 <!-- /ANCHOR:what-built -->
 

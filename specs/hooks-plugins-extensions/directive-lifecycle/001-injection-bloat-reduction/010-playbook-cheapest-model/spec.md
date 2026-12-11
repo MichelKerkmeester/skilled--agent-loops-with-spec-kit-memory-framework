@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Per-Runtime Cheapest-Model Standardization of the CLI Manual-Testing Playbooks"
-description: "Standardize every cli-external-orchestration per-runtime manual-testing-playbook scenario onto that runtime's cheapest capable dispatch model, so running the playbooks to validate the injection-bloat hooks in each host is cheap and consistent, while preserving scenarios whose explicit purpose is testing a specific model or reasoning tier."
+description: "Standardize every system-cli-orchestration per-runtime manual-testing-playbook scenario onto that runtime's cheapest capable dispatch model, so running the playbooks to validate the injection-bloat hooks in each host is cheap and consistent, while preserving scenarios whose explicit purpose is testing a specific model or reasoning tier."
 status: complete
 completion_pct: 100
 trigger_phrases:
@@ -19,9 +19,9 @@ _memory:
     next_safe_action: "Port the delta to skilled/v4.0.0.0 on operator approval"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/"
-      - ".opencode/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/"
-      - ".opencode/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/"
+      - ".opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/"
+      - ".opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/"
+      - ".opencode/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/"
     session_dedup:
       fingerprint: "sha256:fd7f1b5d0c69ce0c8c6208868fa272416c8fab748d4352b5294db0bae3382a85"
       session_id: "2026-08-08-hooks-002-010"
@@ -59,7 +59,7 @@ _memory:
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-Phase 009 established that the injection-bloat hooks were never exercised live inside their host runtimes and that the manual-testing-playbooks were never run. The per-runtime `cli-external-orchestration` playbooks are the natural vehicle for those live runs, but each names a mix of models — often the more expensive tier (`gpt-5.6-sol`, `deepseek/deepseek-v4-pro`), and in the claude-code case stale Claude 4.6 ids (`claude-sonnet-4-6`, `claude-opus-4-6`). Running them as-is to validate the hooks in each host is needlessly costly and inconsistent across runtimes.
+Phase 009 established that the injection-bloat hooks were never exercised live inside their host runtimes and that the manual-testing-playbooks were never run. The per-runtime `system-cli-orchestration` playbooks are the natural vehicle for those live runs, but each names a mix of models — often the more expensive tier (`gpt-5.6-sol`, `deepseek/deepseek-v4-pro`), and in the claude-code case stale Claude 4.6 ids (`claude-sonnet-4-6`, `claude-opus-4-6`). Running them as-is to validate the hooks in each host is needlessly costly and inconsistent across runtimes.
 
 ### Purpose
 Standardize each runtime's playbook scenarios onto that runtime's cheapest capable dispatch model, per operator direction, so a full per-runtime playbook pass is cheap and uniform. The change is documentation-only (it edits playbook scenario text and command lines); it does not alter any hook, code path, or the frozen shadow-delivery behavior. Scenarios whose explicit purpose is testing a specific model or reasoning tier keep their original model.
@@ -71,7 +71,7 @@ Standardize each runtime's playbook scenarios onto that runtime's cheapest capab
 ## 3. SCOPE
 
 ### In Scope
-- The six per-runtime manual-testing-playbook trees under `.opencode/skills/cli-external-orchestration/cli-<runtime>/manual-testing-playbook/`
+- The six per-runtime manual-testing-playbook trees under `.opencode/skills/system-cli-orchestration/cli-<runtime>/manual-testing-playbook/`
 - Re-pointing the dispatch model token in scenarios where the model is a vehicle, per the per-runtime mapping below
 - For codex, aligning the default `model_reasoning_effort` to `high` to match the operator-chosen `LUNA HIGH` combination
 

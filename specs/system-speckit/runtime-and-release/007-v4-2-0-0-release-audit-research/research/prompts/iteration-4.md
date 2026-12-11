@@ -13,13 +13,13 @@ Questions: 1/5 answered | Last focus: Proceed to Q2, the system-skill-advisor au
 Last 2 ratios: 1 -> 1 | Stuck count: 0
 Resource map: resource-map.md not present; skipping coverage gate.
 Lineage context refresh: 3 iterations, 3 key findings, 4 open / 1 resolved questions.
-Next focus: Proceed to Q3: inspect the changed mcp-browser-use, mcp-tooling, cli-external-orchestration and cli-orca modes for broken paths, registry or hub-router drift and executor-builder bugs.
+Next focus: Proceed to Q3: inspect the changed mcp-browser-use, mcp-tooling, system-cli-orchestration and cli-orca modes for broken paths, registry or hub-router drift and executor-builder bugs.
 
 Research Topic: Find bugs, drift and issues in all logic, skills and work changed since v4.1.0.0 (git range v4.1.0.0..HEAD)
 Iteration: 4 of 10
-Focus Area: Proceed to Q3: inspect the changed mcp-browser-use, mcp-tooling, cli-external-orchestration and cli-orca modes for broken paths, registry or hub-router drift and executor-builder bugs.
+Focus Area: Proceed to Q3: inspect the changed mcp-browser-use, mcp-tooling, system-cli-orchestration and cli-orca modes for broken paths, registry or hub-router drift and executor-builder bugs.
 Remaining Key Questions: - [ ] Q2: Does the changed system-skill-advisor (scorer, hooks, brief policy, embedding-lane removal) hold routing bugs or drift between code, hook docs and AGENTS.md Gate 2?
-- [ ] Q3: Do the changed mcp-browser-use, mcp-tooling, cli-external-orchestration and cli-orca modes hold broken paths, registry or hub-router drift, or executor builder bugs?
+- [ ] Q3: Do the changed mcp-browser-use, mcp-tooling, system-cli-orchestration and cli-orca modes hold broken paths, registry or hub-router drift, or executor builder bugs?
 - [ ] Q4: Do the changed system-spec-kit runtime and hooks (decision-capture, session-handover, cli-dispatch, overlay-guard, git hooks) hold logic bugs or doc drift against what v4.2.0.0 claims?
 - [ ] Q5: Do the doctor commands and skill, sk-doc, sk-code, sk-git, runtime mirrors, CI workflows and the v4.2.0.0 changelog agree with the code they describe?
 Carried-Forward Open Questions:

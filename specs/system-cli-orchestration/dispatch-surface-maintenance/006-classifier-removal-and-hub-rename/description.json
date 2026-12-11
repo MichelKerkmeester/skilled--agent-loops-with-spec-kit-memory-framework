@@ -1,0 +1,27 @@
+{
+  "specFolder": "system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename",
+  "description": "Deprecate and delete the cli-classifier skill everywhere, and rename the system-cli-orchestration hub and spec track to system-cli-orchestration",
+  "keywords": [
+    "deprecate",
+    "delete",
+    "cli-classifier",
+    "skill",
+    "everywhere",
+    "rename",
+    "system-cli-orchestration",
+    "hub",
+    "spec",
+    "track",
+    "system-cli-orchestration"
+  ],
+  "lastUpdated": "2026-12-11T06:44:03.010Z",
+  "specId": "006",
+  "folderSlug": "classifier-removal-and-hub-rename",
+  "parentChain": [
+    "system-cli-orchestration",
+    "dispatch-surface-maintenance"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

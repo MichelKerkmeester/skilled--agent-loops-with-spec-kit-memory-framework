@@ -55,7 +55,7 @@
       ".opencode/skills/sk-doc/hub-router.json",
       ".opencode/skills/sk-doc/mode-registry.json",
       ".opencode/skills/sk-doc/graph-metadata.json",
-      ".opencode/skills/cli-external-orchestration/hub-router.json",
+      ".opencode/skills/system-cli-orchestration/hub-router.json",
       ".opencode/commands/doctor/scripts/parent-skill-check.cjs",
       "research/resource-map.md",
       "research/iterations/iteration-001.md"
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "The Tier-2 gpt-5.6-luna skill-benchmark found routing quality is strongly skill-specific, and system-skill-advisor is the front-line router that decides which skill fires",
     "created_at": "2026-07-16T07:57:26.719Z",
-    "last_save_at": "2026-10-07T18:12:26.803Z",
+    "last_save_at": "2026-12-11T15:11:20.520Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,14 +218,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:65013c848c29c428ff95d9ce9159cdedfda6a69cd7b46a9e0580b9334416b46c",
+    "source_fingerprint": "sha256:bccb5a583ca620e22dffdb5f73eb5a2bcd65b66acf1e3e9164cb93035b6bc0a7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "561747429e58d4af17862d16bc8eba8afc734242fec9bb6ba16927dd740bf1fc",
       "plan.md": "720e30fccf7caaa7a779b6d65b5e22ec65fe63322c4809f4d517ab7296190b69",
       "tasks.md": "569656d840fc9a1690b8081a83090f714844480e4b25d062bd86d1ed3a2f6357",
       "implementation-summary.md": "e08b22c403d88a09dec75a5d7d3cb3d6283cdcf91bc81423852733fe2f8e7ea2",
-      "research/research.md": "f54dc4d7ed3cf5a5a83d406529ac23fb52efb49cfb884127a6ece7282bb62093"
+      "research/research.md": "896451b761b9c007444a1d352faf2efc79339045e56029d0cd4e44309f9e47ba"
     },
     "last_active_child_id": null,
     "last_active_at": null

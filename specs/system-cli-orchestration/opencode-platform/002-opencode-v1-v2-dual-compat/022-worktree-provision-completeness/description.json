@@ -1,0 +1,30 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/022-worktree-provision-completeness",
+  "description": "Five tracked package trees were missing from the worktree provision list, so a fresh worktree installed a subset of what the repo needs",
+  "keywords": [
+    "five",
+    "tracked",
+    "package",
+    "trees",
+    "missing",
+    "worktree",
+    "provision",
+    "list",
+    "fresh",
+    "installed",
+    "subset",
+    "repo",
+    "needs"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.456Z",
+  "specId": "022",
+  "folderSlug": "worktree-provision-completeness",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

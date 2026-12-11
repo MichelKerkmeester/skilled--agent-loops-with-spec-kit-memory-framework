@@ -43,7 +43,6 @@ contextType: "general"
 
 - [x] T004 Run the script once: files_changed=548 markers_removed=548 inline_copies_left=0 (scratch/remove-template-anchor-report.json)
 - [x] T005 Patch-bump the 27 owning units and write their changelog entries
-- [x] T006 Point the cli-classifier README release table and SKILL.md hub-changelog link at v0.8.1.0
 - [x] T007 Re-mint the six hub activation manifests and copy each to the authored root
 - [x] T008 Regenerate Hermes copies and the trigger index
 <!-- /ANCHOR:phase-2 -->
@@ -155,7 +154,7 @@ contextType: "general"
 
 - [x] CHK-040 [P1] Spec/plan/tasks synchronized
 - [x] CHK-041 [P1] Code comments adequate
-- [x] CHK-042 [P2] README updated (if applicable): cli-classifier release table
+- [x] CHK-042 [P2] README updated (if applicable)
 <!-- /ANCHOR:docs -->
 
 ---

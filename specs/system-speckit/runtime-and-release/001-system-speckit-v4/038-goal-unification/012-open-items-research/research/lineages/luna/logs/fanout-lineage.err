@@ -257,17 +257,17 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/ROUTER.md",
+      "path": ".opencode/skills/system-cli-orchestration/ROUTER.md",
       "phrases": [
         "cli dispatch surface router",
         "cli executor leaf routing",
-        "cli external orchestration smart routing"
+        "system cli orchestration smart routing"
       ],
       "score": 0
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/benchmark/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/benchmark/README.md",
       "phrases": [
         "cli orchestration routing benchmark"
       ],
@@ -275,7 +275,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/README.md",
       "phrases": [
         "deep reasoning"
       ],
@@ -283,7 +283,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/agent-delegation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/agent-delegation.md",
       "phrases": [
         "claude code agent flag routing"
       ],
@@ -291,7 +291,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md",
       "phrases": [
         "claude code structured output schema"
       ],
@@ -299,7 +299,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/cli-reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/cli-reference.md",
       "phrases": [
         "claude code json schema output"
       ],
@@ -307,7 +307,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/integration-patterns.md",
       "phrases": [
         "claude code deep reasoning delegation"
       ],
@@ -315,7 +315,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/README.md",
       "phrases": [
         "second opinion"
       ],
@@ -323,7 +323,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/assets/prompt-templates.md",
       "phrases": [
         "codex web research template"
       ],
@@ -2475,7 +2475,7 @@ It is not. It has no memory of this session, and no access to what you already r
 Five things, in order. None is optional, and the first is a hard rule elsewhere.
 
 1. **Read the executor's own contract.** `AGENTS.md` Dispatch Rules require reading
-   `cli-external-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt. This
+   `system-cli-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt. This
    file does not repeat them, and a dispatch flag copied into prose goes stale.
 2. **Bind the write authority.** Say where the delegate may write before it starts.
    A delegate given the repository is a delegate that will eventually edit something
@@ -4049,7 +4049,7 @@ Cross-CLI delegation (a running executor invoking other CLIs via its shell) is d
 
 Two containment rules bind every CLI lineage (any `cli-*` executor kind):
 
-- **The lineage is the executor, so it works in-process.** A CLI lineage performs each iteration itself, with its own tools, inside the session the driver already started. The YAML's per-iteration executor dispatch steps are satisfied by the lineage. Spawning a second CLI process for the same iteration is a route violation, not an optimization, and on codex it also fails outright (see `cli-external-orchestration/cli-codex/SKILL.md` Rule 18).
+- **The lineage is the executor, so it works in-process.** A CLI lineage performs each iteration itself, with its own tools, inside the session the driver already started. The YAML's per-iteration executor dispatch steps are satisfied by the lineage. Spawning a second CLI process for the same iteration is a route violation, not an optimization, and on codex it also fails outright (see `system-cli-orchestration/cli-codex/SKILL.md` Rule 18).
 - **Write containment attributes every new dirty path outside the lineage directory to the lineage, and reports it rather than undoing it.** Attribution on a shared checkout is a guess: a tracked file changed anywhere in the same checkout during a lineage window looks identical whether the lineage, an operator, or another session wrote it. So the default remedy is preserve. The file is left byte-for-byte as it stands, the finding is recorded on the status ledger and the observability stream, and a lane that produced its artifacts still settles as complete, carrying `completed_with_containment_advisory`. Restoring is opt-in and safe only on a checkout with a single writer; under it a path that was already dirty when the lineage started is put back to its pre-dispatch bytes, never to HEAD, and a path whose baseline could not be captured is preserved regardless. Untracked files are never deleted in either mode. One exemption still applies to attribution: another run's lineage directory under the same top-level packet is treated as that run's own write surface while its loop lock is live, so two lineages can run in sibling phases of one packet at the same time; a directory with no lock, or a stale one, is still attributed here. The runtime writes each finding's diff to `<lineage dir>/containment-reverted/*.patch`, and the pre-dispatch baseline bytes to `<lineage dir>/containment/baseline/`, so an out-of-scope change stays recoverable either way.
 
 Failure handling remains unchanged from spec 018: `schema_mismatch` → conflict event → 3 consecutive failures → `stuck_recovery`.
@@ -4869,7 +4869,7 @@ specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-r
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/deep-research-state.jsonl:3:{"type":"iteration","iteration":2,"newInfoRatio":0.85,"status":"complete","focus":"ring 2 — the unowned surfaces","ring":"unowned surfaces","recordedAt":"2026-09-12T08:42:00Z","findings":8,"artifacts":["iterations/iteration-002.md","deltas/iter-002.jsonl"],"novelty":"Verified each register item against today's tree: most duplications are now consistent; the live drift is the two-parser contract divergence, the packet-resident test dependency, and the undocumented RUNTIME_LABEL.","recommendation":"Keep both duplications as derived restatements under named owners; repair the two drifted surfaces (one doc line, one checker relocation) in one small change."}
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/deep-research-state.jsonl:4:{"type":"iteration","iteration":3,"newInfoRatio":0.9,"status":"complete","focus":"ring 3 — the root README goal section","ring":"the root README goal section","recordedAt":"2026-09-12T08:52:00Z","findings":5,"artifacts":["iterations/iteration-003.md","deltas/iter-003.jsonl"],"novelty":"Measured the cost of each disposition: the README passes the contract test's citation scan as-is, while joining a retrieval lane would require frontmatter on an 87 KB marketing file and reverse a documented exclusion.","recommendation":"Cover the section with the goal-document contract test (path scan plus command and cadence pins); keep it out of both retrieval lanes."}
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/deep-research-state.jsonl:6:{"type":"iteration","iteration":5,"newInfoRatio":0.9,"status":"complete","focus":"ring 5 — machine checks","ring":"machine checks","recordedAt":"2026-09-12T09:12:00Z","findings":5,"artifacts":["iterations/iteration-005.md","deltas/iter-005.jsonl"],"novelty":"Prototyped each candidate check: the env-var scan found three undocumented variables, the roster scan passes clean, and four adjacent facts were explicitly declined.","recommendation":"Add three checks (undocumented env vars, roster names, README goal-section facts) plus the manifest-name agreement assertion as one blocking vitest file; add no line-length or prose-copy checks."}
-specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/review/lineages/deepseek-v4-1-flash-max/iterations/iteration-001.md:36:- **F007**: Duplicated closure paragraph in the acceptance criteria (maintainability) — `specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/acceptance-criteria.md:135` — The paragraph beginning "One thing is left open rather than closed" appears at `:126-129` and again at `:135` in the same section, with no cross-reference and no distinct content, so one open item reads as two.
+specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/review/lineages/deepseek-v4-1-flash-max/iterations/iteration-001.md:36:- **F007**: Duplicated closure paragraph in the acceptance criteria (maintainability) — `specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/acceptance-criteria.md:135` — The paragraph beginning "One thing is left open rather than closed" appears at `:126-129` and again at `:135` in the same section, with no cross-reference and no distinct content, so one open item reads as two.
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/iterations/iteration-005.md:1:# Iteration 5: Which facts earn a machine check
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/iterations/iteration-005.md:32:**F3. The README goal section's checkable half is exactly the half ring 3 named, and the path scan
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/iterations/iteration-005.md:48:**F5. Four adjacent facts do not earn a check.** (a) Prose line width: ring 1 measured that no
@@ -4888,7 +4888,7 @@ specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-r
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/iterations/iteration-003.md:91:put the goal section in results for queries where a canonical document is the better hit. The
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/iterations/iteration-003.md:106:**Cover the root README goal section with the goal-document contract test; keep it out of both
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/iterations/iteration-003.md:121:- **Blast radius.** One test file, and from then on any edit to the README goal section that
-specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/review/lineages/deepseek-v4-1-flash-max/deep-review-findings-registry.json:164:      "description": "The paragraph beginning \"One thing is left open rather than closed\" appears at `:126-129` and again at `:135` in the same section, with no cross-reference and no distinct content, so one open item reads as two.",
+specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/review/lineages/deepseek-v4-1-flash-max/deep-review-findings-registry.json:164:      "description": "The paragraph beginning \"One thing is left open rather than closed\" appears at `:126-129` and again at `:135` in the same section, with no cross-reference and no distinct content, so one open item reads as two.",
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/deltas/iter-003.jsonl:1:{"type":"iteration","iteration":3,"ring":"the root README goal section","status":"complete","newInfoRatio":0.9,"focus":"Whether the root README goal section should be covered by the contract test, joined to a retrieval lane, or left outside both","recordedAt":"2026-09-12T08:52:00Z","sourcesRead":["goal-doc-contract.test.cjs","README.md:859-866","goal-opencode.md","pi/goal-context.ts:181",".cursor/hooks.json",".devin/hooks.v1.json:2,39","corpus.mjs:14-31","retrieval-conventions.md:282","markdown-link-integrity.yml","replayed citation regex over README.md"],"novelty":"Measured the cost of each option instead of choosing between them rhetorically: the README already passes the contract test's citation scan, while joining a lane would need frontmatter on an 87 KB marketing file and reverse a documented exclusion."}
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/deltas/iter-003.jsonl:2:{"type":"finding","id":"R3-F1","iteration":3,"severity":"medium","class":"unowned","label":"The goal-document contract test does not cover the root README goal section","sources":[".opencode/plugins/tests/goal-doc-contract.test.cjs:20-28,68-80"],"detail":"Seven documents are pinned; README.md is not among them. Nothing in the file reads it.","novelty":"confirms the coverage gap with the file's own document list"}
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/deltas/iter-003.jsonl:5:{"type":"finding","id":"R3-F4","iteration":3,"severity":"low","class":"deliberate-exclusion","label":"Both retrieval lanes exclude the root README deliberately, with a written reason and a structural blocker","sources":[".opencode/skills/system-spec-kit/runtime/cli/retrieval/lib/corpus.mjs:24-30",".opencode/skills/system-spec-kit/references/retrieval/retrieval-conventions.md:282","README.md:1-2"],"detail":"The walker comment names root README among documents deliberately excluded from both lanes; the coverage table says marketing content with no trigger_phrases convention. The file has no frontmatter at all, so the trigger index cannot admit it without adding frontmatter to 87 KB.","novelty":"classifies the exclusion as a documented decision, not a gap"}
@@ -4899,7 +4899,7 @@ specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-r
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/deltas/iter-003.jsonl:6:{"type":"finding","id":"R3-F5","iteration":3,"severity":"low","class":"coverage-gap","label":"Link integrity covers the section's links, not its claims","sources":[".github/workflows/markdown-link-integrity.yml:17,26-27"],"detail":"A whole-repo markdown link check already fails on a broken link in the goal section. Link resolution says nothing about whether a command name or cadence claim is still true.","novelty":"separates the weaker property already covered from the uncovered one"}
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/iterations/iteration-001.md:134:Ring 2 — the unowned surfaces: verify the eight-item inventory from the prior synthesis against
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/deepseek/iterations/iteration-001.md:134:Ring 2 — the unowned surfaces: verify the eight-item inventory from the prior synthesis against
-specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/review/lineages/deepseek-v4-1-flash-max/review-report.md:58:- **`implementation-summary.md` §6 (Known Limitations):** add the Pi default-resolution question as a named open item if Lane 3's check cannot be run before closure, so the next reader inherits the question rather than the assumption that the default is settled.
+specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/review/lineages/deepseek-v4-1-flash-max/review-report.md:58:- **`implementation-summary.md` §6 (Known Limitations):** add the Pi default-resolution question as a named open item if Lane 3's check cannot be run before closure, so the next reader inherits the question rather than the assumption that the default is settled.
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/deep-research-strategy.md:5:Five iterations, no early convergence, one open item per iteration. Every claim about current
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/deep-research-strategy.md:19:| 3 | Untested and unreachable prose | The root README goal section is covered by no test and sits outside both retrieval lanes. |
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/deep-research-strategy.md:31:3. **Untested and unreachable prose.** Decide whether the root README goal section should be
@@ -4942,9 +4942,9 @@ specs/system-speckit/033-system-speckit-v4/036-goal-unification/010-repo-wide-go
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/007-retirement-docs-and-verification/goal.md:96:| Catalogs, playbooks, hook contracts | Done | Three catalog entries, eight playbooks (one new for Devin), hooks README matrix, injection contract, coverage rationale, hook-system transport paragraph, plugin READMEs, root README |
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/010-repo-wide-goal-research/research/lineages/deepseek/deep-research-state.jsonl:6:{"type":"iteration","iteration":4,"newInfoRatio":0.80,"status":"complete","focus":"ring 4 — everything else that touches a goal","ring":"everything else that touches a goal","recordedAt":"2026-09-12T09:20:00Z","findings":11,"contradictions":4,"precisionGaps":3,"resolvedQuestions":4,"corrections":1,"artifacts":["iterations/iteration-004.md","deltas/iter-004.jsonl"],"novelty":"Ring 4 resolves all four ring-3 questions: the hub flag row is hand-maintained in three agreeing rosters; dist is in step and freshness-gated so ring 3 describes shipped behaviour; root rules restate posture only and contain zero goal mentions; the catalogues/playbooks do not describe the budget at all and carry six other defects. New findings include the three-way resume divergence, two incompatible status vocabularies, a dead constitutional citation behind CC-029 and its benchmark JSON, a stale command filename in CL-007, stale suite/test counts in CO-039 (observed 8 suites / 137 pass), a plugins-README rule that computes to the dead SYSTEM_GOAL_DISABLED, the root README's every-turn claim vs Cursor sessionStart-only, the legacy pi-<sha256>.json filename expectation in PI-021, the four-way goal vocabulary collision, and CE-P03's misplaced injection-only reason. R1-F1 is downgraded to local drift plus the misleading rule statement.","openQuestionsForRing5":["which contradictions are defects to fix versus deliberate surface differences needing a documented mapping (flag naming, resume, status vocabularies, budget scope, injection-only wording)","which single surface should own each fact after unification: the flag pair, the budget numbers, the status vocabulary, the runtime support matrix","should the rot-prone playbook paths and counts get a machine check, and which surfaces should it cover","does the public README budget sentence belong there at all given both retrieval lanes exclude it","is the goal vocabulary collision worth a naming note in the deep-review reference"]}
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/007-retirement-docs-and-verification/implementation-summary.md:122:2. **`hook-system.md` carries no goal section** although the spec-kit SKILL points at it for goal details; the pointer resolves to the hook README instead.
-specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/review/lineages/deepseek-v4-1-flash-max/iterations/iteration-001.md:36:- **F007**: Duplicated closure paragraph in the acceptance criteria (maintainability) — `specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/acceptance-criteria.md:135` — The paragraph beginning "One thing is left open rather than closed" appears at `:126-129` and again at `:135` in the same section, with no cross-reference and no distinct content, so one open item reads as two.
-specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/review/lineages/deepseek-v4-1-flash-max/deep-review-findings-registry.json:164:      "description": "The paragraph beginning \"One thing is left open rather than closed\" appears at `:126-129` and again at `:135` in the same section, with no cross-reference and no distinct content, so one open item reads as two.",
-specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/review/lineages/deepseek-v4-1-flash-max/review-report.md:58:- **`implementation-summary.md` §6 (Known Limitations):** add the Pi default-resolution question as a named open item if Lane 3's check cannot be run before closure, so the next reader inherits the question rather than the assumption that the default is settled.
+specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/review/lineages/deepseek-v4-1-flash-max/iterations/iteration-001.md:36:- **F007**: Duplicated closure paragraph in the acceptance criteria (maintainability) — `specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/acceptance-criteria.md:135` — The paragraph beginning "One thing is left open rather than closed" appears at `:126-129` and again at `:135` in the same section, with no cross-reference and no distinct content, so one open item reads as two.
+specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/review/lineages/deepseek-v4-1-flash-max/deep-review-findings-registry.json:164:      "description": "The paragraph beginning \"One thing is left open rather than closed\" appears at `:126-129` and again at `:135` in the same section, with no cross-reference and no distinct content, so one open item reads as two.",
+specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/lineages/luna/containment/baseline/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/review/lineages/deepseek-v4-1-flash-max/review-report.md:58:- **`implementation-summary.md` §6 (Known Limitations):** add the Pi default-resolution question as a named open item if Lane 3's check cannot be run before closure, so the next reader inherits the question rather than the assumption that the default is settled.
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/research.md:3:description: "Five rings over the items remediation left open: line width, unowned surfaces, the untested README section, the naming collision, and which facts earn a machine check."
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/research.md:5:  - "goal open items research"
 specs/system-speckit/033-system-speckit-v4/036-goal-unification/012-open-items-research/research/research.md:7:  - "goal unowned surfaces"

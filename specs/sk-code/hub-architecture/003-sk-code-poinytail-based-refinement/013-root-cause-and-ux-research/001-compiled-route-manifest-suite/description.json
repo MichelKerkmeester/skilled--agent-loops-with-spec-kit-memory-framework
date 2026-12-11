@@ -1,7 +1,7 @@
 {
   "level": "1",
   "specFolder": "sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/001-compiled-route-manifest-suite",
-  "description": "`compiled-route-sync.cjs --check` exited 1 with `authored closure failed to resolve hubs: cli-classifier`",
+  "description": "",
   "keywords": [
     "compiled-route-sync",
     "cjs",
@@ -11,8 +11,7 @@
     "closure",
     "failed",
     "resolve",
-    "hubs",
-    "cli-classifier"
+    "hubs"
   ],
   "lastUpdated": "2026-11-13T10:04:45.956Z",
   "specId": "001",

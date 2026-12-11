@@ -1850,7 +1850,7 @@ describe('fanout-run.cjs — executor model mirror parity with the TS source', (
 describe('fanout-run.cjs — unpinned lineage fallbacks match their packets', () => {
   const runner = requireCjs(fanoutRunScript) as Record<string, string>;
   const packetDir = resolve(
-    dirname(fanoutRunScript), '../../../../skills/cli-external-orchestration',
+    dirname(fanoutRunScript), '../../../../skills/system-cli-orchestration',
   );
   const cases: Array<[string, string, string, RegExp]> = [
     ['CODEX_DEFAULT_MODEL', 'cli-codex', 'GPT Luna', /gpt-[\d.]+-luna/],

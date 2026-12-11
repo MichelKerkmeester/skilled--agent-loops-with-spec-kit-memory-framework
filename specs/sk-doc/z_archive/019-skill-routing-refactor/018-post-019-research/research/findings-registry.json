@@ -283,12 +283,12 @@
         "`.opencode/skills/*/mode-registry.json`",
         "`.opencode/skills/*/leaf-manifest.json`",
         "`.opencode/skills/mcp-tooling/SKILL.md`",
-        "`.opencode/skills/cli-external-orchestration/SKILL.md`"
+        "`.opencode/skills/system-cli-orchestration/SKILL.md`"
       ]
     },
     {
       "id": "finding-1-4-provenance-needs-typed-sub-kinds-to-avoid-absorbing-authority-by-accident-route-",
-      "text": "**Provenance needs typed sub-kinds to avoid absorbing authority by accident.** Route-signal provenance answers “why was this destination selected?” Serving provenance answers “which compiled or legacy policy is active?” Neither answers “may this destination act?” The live front doors self-gate on serving authority, while `mcp-tooling` explicitly says its transports are not the design-taste authority. Treating all three as one `P` value would recreate the conflation the decomposition is meant to remove. [SOURCE: .opencode/skills/cli-external-orchestration/SKILL.md:46] [SOURCE: .opencode/skills/mcp-tooling/SKILL.md:35] [SOURCE: .opencode/skills/mcp-tooling/SKILL.md:48]",
+      "text": "**Provenance needs typed sub-kinds to avoid absorbing authority by accident.** Route-signal provenance answers “why was this destination selected?” Serving provenance answers “which compiled or legacy policy is active?” Neither answers “may this destination act?” The live front doors self-gate on serving authority, while `mcp-tooling` explicitly says its transports are not the design-taste authority. Treating all three as one `P` value would recreate the conflation the decomposition is meant to remove. [SOURCE: .opencode/skills/system-cli-orchestration/SKILL.md:46] [SOURCE: .opencode/skills/mcp-tooling/SKILL.md:35] [SOURCE: .opencode/skills/mcp-tooling/SKILL.md:48]",
       "addedAtIteration": 1,
       "sources": [
         "`.opencode/specs/sk-doc/019-skill-routing-refactor/001-research/009-oob-idea-deep-dives/008-trp-decomposition/spec.md`",
@@ -299,12 +299,12 @@
         "`.opencode/skills/*/mode-registry.json`",
         "`.opencode/skills/*/leaf-manifest.json`",
         "`.opencode/skills/mcp-tooling/SKILL.md`",
-        "`.opencode/skills/cli-external-orchestration/SKILL.md`"
+        "`.opencode/skills/system-cli-orchestration/SKILL.md`"
       ]
     },
     {
       "id": "finding-1-1-the-live-fleet-is-seven-multi-mode-routers-plus-five-singular-hubs-the-multi-mod",
-      "text": "**The live fleet is seven multi-mode routers plus five singular hubs.** The multi-mode set is `cli-external-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`, `sk-prompt`, and `system-deep-loop`; the singular set is `mcp-code-mode`, `sk-git`, `system-code-graph`, `system-skill-advisor`, and `system-spec-kit`. This yields the twelve hubs named by the research charter. The singular shape is not an exception to the contract family: the compiled-contract packet requires the `N=1` shape to differ from multi-mode routing only by cardinality and empty collections. [INFERENCE: bounded inventory of `.opencode/skills/*/graph-metadata.json`, `hub-router.json`, `mode-registry.json`, and `leaf-manifest.json`] [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-contract-schemas/spec.md:55]",
+      "text": "**The live fleet is seven multi-mode routers plus five singular hubs.** The multi-mode set is `system-cli-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`, `sk-prompt`, and `system-deep-loop`; the singular set is `mcp-code-mode`, `sk-git`, `system-code-graph`, `system-skill-advisor`, and `system-spec-kit`. This yields the twelve hubs named by the research charter. The singular shape is not an exception to the contract family: the compiled-contract packet requires the `N=1` shape to differ from multi-mode routing only by cardinality and empty collections. [INFERENCE: bounded inventory of `.opencode/skills/*/graph-metadata.json`, `hub-router.json`, `mode-registry.json`, and `leaf-manifest.json`] [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-contract-schemas/spec.md:55]",
       "addedAtIteration": 1,
       "sources": [
         "`.opencode/specs/sk-doc/019-skill-routing-refactor/001-research/009-oob-idea-deep-dives/008-trp-decomposition/spec.md`",
@@ -315,7 +315,7 @@
         "`.opencode/skills/*/mode-registry.json`",
         "`.opencode/skills/*/leaf-manifest.json`",
         "`.opencode/skills/mcp-tooling/SKILL.md`",
-        "`.opencode/skills/cli-external-orchestration/SKILL.md`"
+        "`.opencode/skills/system-cli-orchestration/SKILL.md`"
       ]
     },
     {
@@ -331,7 +331,7 @@
         "`.opencode/skills/*/mode-registry.json`",
         "`.opencode/skills/*/leaf-manifest.json`",
         "`.opencode/skills/mcp-tooling/SKILL.md`",
-        "`.opencode/skills/cli-external-orchestration/SKILL.md`"
+        "`.opencode/skills/system-cli-orchestration/SKILL.md`"
       ]
     },
     {

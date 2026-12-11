@@ -1,0 +1,31 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/024-glm-5-2-support",
+  "description": "The small-model rotation needs GLM-5.2 (the Zhipu/Z.AI coding-plan model, served through the Z.AI GLM Coding Plan provider — shown in opencode's auth",
+  "keywords": [
+    "small-model",
+    "rotation",
+    "needs",
+    "glm-5",
+    "zhipu",
+    "coding-plan",
+    "model",
+    "served",
+    "glm",
+    "coding",
+    "plan",
+    "provider",
+    "shown",
+    "opencode",
+    "auth"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.408Z",
+  "specId": "024",
+  "folderSlug": "glm-5-2-support",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

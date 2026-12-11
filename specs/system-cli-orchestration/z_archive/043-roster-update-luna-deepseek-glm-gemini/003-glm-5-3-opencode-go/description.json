@@ -1,0 +1,31 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini/003-glm-5-3-opencode-go",
+  "description": "cli-opencode already serves `opencode-go/glm-5.3` live, but its catalog documents only DeepSeek Flash and Qwen under that gateway — the model is",
+  "keywords": [
+    "cli-opencode",
+    "already",
+    "serves",
+    "opencode-go",
+    "glm-5",
+    "live",
+    "catalog",
+    "documents",
+    "only",
+    "deepseek",
+    "flash",
+    "qwen",
+    "gateway",
+    "model"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.865Z",
+  "specId": "003",
+  "folderSlug": "glm-5-3-opencode-go",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "043-roster-update-luna-deepseek-glm-gemini"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

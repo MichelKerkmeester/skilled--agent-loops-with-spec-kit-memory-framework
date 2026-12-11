@@ -204,7 +204,7 @@
     ],
     "causal_summary": "Two doctor test suites failed in CI because their fixture routers did not open with OVERVIEW, and `/doctor:sk-skill` converted references whose description restated the intro, which the strict render check fails",
     "created_at": "2026-11-05T16:15:37Z",
-    "last_save_at": "2026-11-19T17:36:49.522Z",
+    "last_save_at": "2026-12-11T15:08:55.928Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,14 +215,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:1ddb6a7d331304012906fc4c7165c9a31d485faf8e9e9c12b4d67679440848be",
+    "source_fingerprint": "sha256:c57b7a2a298f96ad07f7ec0bba92c77e39d5a79260aac18510bf3d168e14e456",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "f0d6cd390db62e7eab12a279cc702496cfe039599c5c8cabd2705b1a23251fe0",
       "plan.md": "d9e9a7bdf4ece31df84b2d23f315c0fe48d034beeb4cc4b06f5df5d7cdd67418",
-      "tasks.md": "de0dd2ca1cbf4dba84faf213e93359fe1341f61db7cdf125f28523f3dd5be771",
-      "decision-record.md": "f3de6a272eae40605cff0fab125c58e17197330a3d191a70dd0e2fbf354a450f",
-      "implementation-summary.md": "670445da662f9ab92ffa581bf406d43ef2f35416f77a2af4eb5edf376dbdf426"
+      "tasks.md": "0d9e301f552eca6288b25ef3d0f49683e1b46bef8d2651297e05bbd93511241d",
+      "decision-record.md": "192c578cb9e14dcd82266fdf94b5e9db5b079b667b4476517ae90e1dbabf5f63",
+      "implementation-summary.md": "dbb8ddffa7b540c870ba12dc63221c9dbbbb39e4f8d0fd2e337561f945a31a90"
     },
     "last_active_at": null
   }

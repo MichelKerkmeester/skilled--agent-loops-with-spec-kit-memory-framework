@@ -44,7 +44,7 @@ Stage-2 routers claim `review bar`/`pass review`/`review the documentation` in `
 
 1. Stage-2-specific phrases collide with generic explicit token boosts, because `hub-router.json`/`ROUTER.md` ownership is not a cross-hub advisor input. [SOURCE: `.opencode/skills/sk-design/ROUTER.md:63-68`; `.opencode/skills/sk-doc/ROUTER.md:148-150`; `.opencode/skills/system-deep-loop/ROUTER.md:71-75`; `.opencode/skills/system-skill-advisor/mcp-server/lib/scorer/lanes/explicit.ts:18-21,62-65`]
 2. Existing `primaryIntentBonus` handles selected phrases (`deep-review`, `code audit`, colon review commands, and review-plus-classifier vocabulary) but has no general stage-2 ownership rule. [SOURCE: `.opencode/skills/system-skill-advisor/mcp-server/lib/scorer/fusion.ts:542-620`]
-3. Hub-local router separation is intentional: the hub selects a workflow mode and its `ROUTER.md` selects leaves, so local tie-breaks cannot fix a cross-hub advisor rank. [SOURCE: `.opencode/skills/sk-doc/ROUTER.md:20-35`; `.opencode/skills/mcp-tooling/ROUTER.md:20-33`; `.opencode/skills/cli-external-orchestration/ROUTER.md:21-34`]
+3. Hub-local router separation is intentional: the hub selects a workflow mode and its `ROUTER.md` selects leaves, so local tie-breaks cannot fix a cross-hub advisor rank. [SOURCE: `.opencode/skills/sk-doc/ROUTER.md:20-35`; `.opencode/skills/mcp-tooling/ROUTER.md:20-33`; `.opencode/skills/system-cli-orchestration/ROUTER.md:21-34`]
 4. `decision branch` proves phrase length alone is not enough; the first-class `branch` token boost can still capture a design-owned phrase. [SOURCE: `.opencode/skills/sk-design/ROUTER.md:63-68`; `.opencode/skills/system-skill-advisor/mcp-server/lib/scorer/lanes/explicit.ts:18-21`]
 5. The built projection and supplied daemon baseline differ on two collision ranks, so the shared mechanism is safer to generalize than the unavailable live rank. [SOURCE: `.opencode/skills/system-skill-advisor/mcp-server/dist/mcp-server/skill-advisor-cli.js:1105-1124`]
 
@@ -67,7 +67,7 @@ All six hub contract quartets, the router reach checker, scorer projection/text 
 
 ### What was measured
 
-Using the checker’s multi-word declaration filter, the read-only stage-2-to-stage-1 join returned: `sk-design` 77 declared / 54 exact / 54 canonical; `sk-doc` 169 / 46 / 46; `sk-code` 41 / 6 / 6; `mcp-tooling` 76 / 53 / 53; `system-deep-loop` 25 / 3 / 4; and `cli-external-orchestration` 51 / 17 / 17. Missing examples included `review this screen`, `review the documentation`, `audit the diff`, `create note`, and `codex diff review`.
+Using the checker’s multi-word declaration filter, the read-only stage-2-to-stage-1 join returned: `sk-design` 77 declared / 54 exact / 54 canonical; `sk-doc` 169 / 46 / 46; `sk-code` 41 / 6 / 6; `mcp-tooling` 76 / 53 / 53; `system-deep-loop` 25 / 3 / 4; and `system-cli-orchestration` 51 / 17 / 17. Missing examples included `review this screen`, `review the documentation`, `audit the diff`, `create note`, and `codex diff review`.
 
 ### Findings
 

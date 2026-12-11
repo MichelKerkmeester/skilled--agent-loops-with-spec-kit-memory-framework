@@ -12,27 +12,25 @@
   "derived": {
     "trigger_phrases": [
       "v4 changelog late cycle entries",
-      "cli-jev changelog entry",
       "cli-orca changelog entry",
       "after this draft update",
       "v4 changelog late cycle plan",
       "v4 changelog late cycle tasks",
-      "v4 changelog late cycle summary",
-      "cli-jev changelog evidence"
+      "v4 changelog late cycle summary"
     ],
     "key_topics": [
       "changelog",
       "late",
       "cycle",
       "entries",
-      "cli-jev",
-      "entry",
       "cli-orca",
+      "entry",
       "draft",
       "plan",
       "tasks",
       "summary",
-      "evidence"
+      "changelog-v4",
+      "last"
     ],
     "importance_tier": "normal",
     "status": "complete",
@@ -189,9 +187,9 @@
         "source": "derived"
       }
     ],
-    "causal_summary": "`../CHANGELOG-v4.0.0.0.md` was last edited 2026-09-16, and the two late-cycle skill moves that landed 2026-09-20 are absent from it: `cli-jev` becoming its own transport hub, and `mcp-orca-cli` being promoted to the standalone `cli-orca` class-S skill",
+    "causal_summary": "`../CHANGELOG-v4.0.0.0.md` was last edited 2026-09-16, and the late-cycle skill move that landed 2026-09-20 is absent from it: `mcp-orca-cli` being promoted to the standalone `cli-orca` class-S skill",
     "created_at": "2026-09-20T20:52:56.613Z",
-    "last_save_at": "2026-11-10T05:48:23.244Z",
+    "last_save_at": "2026-12-11T10:21:19.418Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -200,13 +198,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:1b13aabb32719a40f40de2fad079b46b1409367ab068a5e245ea6793f164881b",
+    "source_fingerprint": "sha256:5c862e937b902a4ae26b77063f9c55a4d7533c57bedadb7d1045b4ceb4f66539",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9d0af7040b5556bab95992f8fb8d41a4f00f4023e6a0eb575098b07bbbc00d33",
-      "plan.md": "91f8832f5c33ab45a36ab8c2215192609ee15e02527d31d10de922e5fa3c0527",
-      "tasks.md": "92269e81544fba2ad00079af2f7c80559ff2ebd3fa39eee30170dd60758f9cf7",
-      "implementation-summary.md": "4a39288f14fa570d8ef168fe2db9a046ac5f0826e10e08f70f5ed5e72486ca09"
+      "spec.md": "95ba48ed12de36b3955109cb18f892c74076865a8986c082a757c82e9e03b7ae",
+      "plan.md": "f32951d401786cc4d6603b81ff11e0eccaedffac2de3b285b652740e477c1479",
+      "tasks.md": "0b5bf71485867c1b6272b1ef26e01d09565dab2e8b89a5dd2c0d7aa86c51fc4c",
+      "implementation-summary.md": "fa0f36529dfae90ff1580fe15fa7969fec61ded9badfbb20eed2ad98300c702c"
     },
     "last_active_child_id": null,
     "last_active_at": null

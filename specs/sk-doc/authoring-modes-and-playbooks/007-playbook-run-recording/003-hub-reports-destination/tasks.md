@@ -32,8 +32,8 @@ contextType: "general"
 ## Phase 1: Setup
 
 - [x] T001 Read the recorder's default destination and refusal rules (`.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/record-playbook-run.cjs`). Verify: `rg -n 'function resolveReports' <file>` prints one line.
-- [x] T002 Confirm the three packets with no benchmark folder of their own (`.skilled/skills/sk-code/sk-code-ci`, `.skilled/skills/sk-code/sk-code-frontend`, `.skilled/skills/cli-external-orchestration/cli-mistral-vibe`). Verify: `ls -d <packet>/benchmark` prints `No such file or directory` for each.
-- [x] T003 Count the cli-mistral-vibe playbook files this phase changed (`.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/`). Verify: `git -c core.fsmonitor=false diff --name-only -- <folder> | wc -l` prints 26, the root plus 25 scenario files.
+- [x] T002 Confirm the three packets with no benchmark folder of their own (`.skilled/skills/sk-code/sk-code-ci`, `.skilled/skills/sk-code/sk-code-frontend`, `.skilled/skills/system-cli-orchestration/cli-mistral-vibe`). Verify: `ls -d <packet>/benchmark` prints `No such file or directory` for each.
+- [x] T003 Count the cli-mistral-vibe playbook files this phase changed (`.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/`). Verify: `git -c core.fsmonitor=false diff --name-only -- <folder> | wc -l` prints 26, the root plus 25 scenario files.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -45,9 +45,9 @@ contextType: "general"
 - [x] T005 Forward `--reports` from the runner into the printed `save results:` command (`scripts/run-conversation-scenario.cjs`). Verify: `rg -n -- '--reports' <file>` prints the argument parse and the printed destination.
 - [x] T006 Add the hub-reports test and the runner assertion (`scripts/tests/record-playbook-run.test.cjs`, `scripts/tests/run-conversation-scenario.test.cjs`). Verify: `node scripts/tests/record-playbook-run.test.cjs` prints `recorder hub reports: PASS (8 assertions)`.
 - [x] T007 Name `--reports` in the sk-code-ci and sk-code-frontend result blocks, bumping 1.1.3.0 to 1.1.4.0 and 1.0.3.0 to 1.0.4.0 (`.skilled/skills/sk-code/sk-code-ci/manual-testing-playbook/manual-testing-playbook.md`, `.skilled/skills/sk-code/sk-code-frontend/manual-testing-playbook/manual-testing-playbook.md`). Verify: `rg -n -- '--reports .skilled' <file>` prints one line in each root.
-- [x] T008 Move the 25 cli-mistral-vibe `Recorded Result` blocks into the two recorder-written report folders and remove them from the scenario files (`.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/`). Verify: `rg -l 'Recorded Result' <folder>` prints nothing.
-- [x] T009 Name `--reports` in the cli-mistral-vibe root block, bumping 1.0.11.0 to 1.0.12.0 (`.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md`). Verify: `rg -n -- '--reports .skilled' <file>` prints one line.
-- [x] T010 Add the `Skip blocker:` line to the live-probe scenario contract (`.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/fanout/adapter-stress-cells.md`). Verify: `rg -n 'Skip blocker' <file>` prints one line.
+- [x] T008 Move the 25 cli-mistral-vibe `Recorded Result` blocks into the two recorder-written report folders and remove them from the scenario files (`.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/`). Verify: `rg -l 'Recorded Result' <folder>` prints nothing.
+- [x] T009 Name `--reports` in the cli-mistral-vibe root block, bumping 1.0.11.0 to 1.0.12.0 (`.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md`). Verify: `rg -n -- '--reports .skilled' <file>` prints one line.
+- [x] T010 Add the `Skip blocker:` line to the live-probe scenario contract (`.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/fanout/adapter-stress-cells.md`). Verify: `rg -n 'Skip blocker' <file>` prints one line.
 - [x] T011 Document `--reports` in the mode SKILL.md (version 1.3.0.0), its template (version 1.0.3.0) and changelog `v1.3.0.0.md` (`.skilled/skills/sk-doc/sk-create-manual-testing-playbook/`). Verify: `rg -n '^version: 1.3.0.0' SKILL.md` prints one line, and `rg -n -- '--reports' SKILL.md` prints the paragraph.
 <!-- /ANCHOR:phase-2 -->
 

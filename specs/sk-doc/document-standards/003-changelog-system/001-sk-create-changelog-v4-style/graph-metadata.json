@@ -205,7 +205,7 @@
     ],
     "causal_summary": "The sk-create-changelog template still models the machine-era changelog format",
     "created_at": "2026-09-22T07:43:08Z",
-    "last_save_at": "2026-11-10T05:26:22.654Z",
+    "last_save_at": "2026-12-11T15:08:56.777Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,13 +214,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2753b7d7df8ac487f4e228aa43dbd479ce0e1ba6f8985edf2be0aa281d1c1329",
+    "source_fingerprint": "sha256:29f4ebfb14897f5f4317b5e0ffb2ae082c8fc19fe1ebf6a7f2efcfb0212e06db",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "8f35fcba1fe7526f54485004d83a17435de169ef50d810eb73544b34a9a0d522",
       "plan.md": "b0160786161dd175db9fb01f02f9d921292eb3e33687dee13aaf7eb515784dae",
       "tasks.md": "eefdd93ca8045defb1662d4d10160b570da56a43fd1e7fe37cc19de75fcdf95a",
-      "implementation-summary.md": "10bcee8bbfa1b6504e8edf193a2a4afdf94a77d231781f2a7872c7d54b3f76e8"
+      "implementation-summary.md": "13b98fbee3d65b0b73ddac02f321a42de22439502b3e570636754d48fbb4919f"
     },
     "last_active_at": null
   }

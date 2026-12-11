@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation",
+  "spec_folder": "system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation",
+  "parent_id": "system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "pi remote approval and remote mutation",
+      "pi mobile phase 6",
+      "approval and remote mutation"
+    ],
+    "key_topics": [
+      "remote",
+      "approval",
+      "mutation",
+      "mobile",
+      "phase",
+      "introduces",
+      "final-boundary",
+      "extension",
+      "containment",
+      "shared",
+      "redaction",
+      "evidence-gated"
+    ],
+    "importance_tier": "critical",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Remote Mutation",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pinned Pi",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Introduces",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Use",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "evidence",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "an",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decision Record",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Context Introduces",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Alternatives Considered",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Introduces the final-boundary Pi approval extension, containment, shared redaction, and evidence-gated remote mutation",
+    "created_at": "2026-08-10T18:28:42Z",
+    "last_save_at": "2026-12-11T15:09:14.208Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:2973cc5249a0a274850663e5824def1f1acb870c896ee032c08b19e869d0f012",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "11a87fe0c18c6986cdea3264393fc3d55dcda50d4be1b04f6b1e375bfaf36ca1",
+      "plan.md": "30bed86983d02a688fb011f754413440080e2c674e8b0992c61ab02a0dd97bff",
+      "tasks.md": "642667695cc09f2a0140ad20ede1e639c1b45236e89086b91d374d3f40f43f14",
+      "decision-record.md": "971fefc0b3d8d547f2d6a9a9a55cb88d6859b1a33fbb4c68c60694785bb9f5e3",
+      "implementation-summary.md": "5437b6b2d4a88e22a0097d60a1a0508389ff8b11b0e1458145d60d13171c14a5"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

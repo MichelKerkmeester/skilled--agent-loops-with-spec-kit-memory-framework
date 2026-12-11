@@ -67,7 +67,7 @@ Everything else about the send is unchanged. The agent still sends only the `cha
 | `.skilled/commands/speckit/assets/speckit-resume-auto.yaml`, `speckit-resume-confirm.yaml` | Modified | Resend reminder carries the rule |
 | `.skilled/commands/create/assets/create-goal-auto.yaml`, `create-goal-confirm.yaml` | Modified | `step_print_slice` prints the slice as one fenced block on Claude Code |
 | `.skilled/commands/create/assets/create-goal-presentation.txt` | Modified | The fenced block replaces the dividers on Claude Code |
-| `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` and `manual-testing-playbook.md` | Modified | CC-029 gains a command and a pass criterion for the rule |
+| `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` and `manual-testing-playbook.md` | Modified | CC-029 gains a command and a pass criterion for the rule |
 | `.skilled/skills/sk-doc/sk-create-goal/manual-testing-playbook/goal-authoring/top-level-goal.md` | Modified | SCG-001 gains a pass and fail criterion for the rule |
 <!-- /ANCHOR:what-built -->
 

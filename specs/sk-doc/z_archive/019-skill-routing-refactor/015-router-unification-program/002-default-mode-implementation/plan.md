@@ -74,7 +74,7 @@ Config-only edit of the parent-hub router contract, with a canon archetype added
 
 ### Key Components
 
-- **defaultMode flip**: `null` on system-deep-loop, mcp-tooling, cli-external-orchestration, sk-design.
+- **defaultMode flip**: `null` on system-deep-loop, mcp-tooling, system-cli-orchestration, sk-design.
 - **defaultResource repoint**: the routing helper `["shared/references/smart_routing.md", "mode-registry.json"]` (later scored as fallback-only).
 - **sk-design class fix**: remove `hub-identity` from all six modes' `classes`, keep the class definition discovery-only.
 - **Canon archetype**: a third defer-routed hub archetype in create-skill's `parent_hub_router_schema.md`.

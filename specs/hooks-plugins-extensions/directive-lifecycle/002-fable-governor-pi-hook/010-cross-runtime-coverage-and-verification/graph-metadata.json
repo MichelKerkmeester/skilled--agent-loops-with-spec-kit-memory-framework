@@ -45,13 +45,8 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".opencode/hooks/dispatch/lib/dispatch-audit.mjs",
-      ".opencode/hooks/dispatch/lib/dispatch-audit.test.mjs",
-      ".opencode/hooks/dispatch/pi/dispatch-preflight-lint.ts",
-      ".opencode/hooks/dispatch/pi/dispatch-preflight-lint.test.ts",
-      ".opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md",
-      ".opencode/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md",
-      ".opencode/hooks/dispatch/lib/dispatch-rule-checks.test.mjs",
+      ".opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md",
+      ".opencode/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md",
       ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/post-dispatch-validate.ts",
       ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/write-containment.ts"
     ],
@@ -81,45 +76,15 @@
         "source": "derived"
       },
       {
-        "name": "dispatch-audit.mjs",
-        "kind": "file",
-        "path": ".opencode/hooks/dispatch/lib/dispatch-audit.mjs",
-        "source": "derived"
-      },
-      {
-        "name": "dispatch-audit.test.mjs",
-        "kind": "file",
-        "path": ".opencode/hooks/dispatch/lib/dispatch-audit.test.mjs",
-        "source": "derived"
-      },
-      {
-        "name": "dispatch-preflight-lint.ts",
-        "kind": "code",
-        "path": ".opencode/hooks/dispatch/pi/dispatch-preflight-lint.ts",
-        "source": "derived"
-      },
-      {
-        "name": "dispatch-preflight-lint.test.ts",
-        "kind": "test",
-        "path": ".opencode/hooks/dispatch/pi/dispatch-preflight-lint.test.ts",
-        "source": "derived"
-      },
-      {
         "name": "cli-dispatch-preflight-authorization.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md",
+        "path": ".opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md",
         "source": "derived"
       },
       {
         "name": "cli-dispatch-authorization.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md",
-        "source": "derived"
-      },
-      {
-        "name": "dispatch-rule-checks.test.mjs",
-        "kind": "file",
-        "path": ".opencode/hooks/dispatch/lib/dispatch-rule-checks.test.mjs",
+        "path": ".opencode/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md",
         "source": "derived"
       },
       {
@@ -199,11 +164,41 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Test Files",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "A parked deep review of packet 007 (`review/deep-review-findings-registry.json`, session `review-1785915676506`) surfaced finding R1-P1-001: \"Quoted executor forms bypass Pi dispatch inspection.\" The root cause was a blanket guard in `directExecutor()` (`.opencode/hooks/dispatch/lib/dispatch-audit.mjs:186-197`, prior to fix) that returned `null` for any quoted command-position executor",
     "created_at": "2026-08-05T12:47:41.790Z",
-    "last_save_at": "2026-11-15T07:08:32.638Z",
+    "last_save_at": "2026-12-11T15:08:49.972Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,13 +207,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5f24cffe7b36a6c777f9cf41133e3acee259e33f7c2f762846a029ed089031b3",
+    "source_fingerprint": "sha256:040ac2b30e9b9272460fcc4a8cab7f91c2032147fa4d568815a5011a34807d95",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "de7532d9dbbc53536db89c544b07fcc473f81910a00523cb366239286ee8dec4",
-      "plan.md": "6ecff811baecc93d1156dfb55358901d7df3edc077acb3926b5634bd55bb29d8",
-      "tasks.md": "3775661d551da9a37fc06dc41c8ce42622891f75d3d3e399d1d48dcccb258a91",
-      "implementation-summary.md": "ea4d0619a97def89741c9b7a13aae14314be2694e2cc42283ccf6db658ea30cb"
+      "spec.md": "206f1301e8747e919c7fe2e6c745a81919b4069d2712d636a0795c373f65885c",
+      "plan.md": "385438d584ee0d0e574678fd14baf49c4b2eb118088264b2ab12a1c37e38c53c",
+      "tasks.md": "bce34a4663fcd6cd0136198b395aaab557e250a4edfc540def7af22911bece5b",
+      "implementation-summary.md": "fc2c97a37f43ada872967aaa2a1ca387daa0c7fce7c23b0389951645b26d7539"
     },
     "last_active_child_id": null,
     "last_active_at": null

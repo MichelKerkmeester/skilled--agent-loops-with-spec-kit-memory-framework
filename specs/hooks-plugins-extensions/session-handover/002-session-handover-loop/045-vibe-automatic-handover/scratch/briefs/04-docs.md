@@ -44,7 +44,7 @@ Vibe is command-only or has no idle or compaction event; keep everything else as
 2. `.skilled/hooks/session-handover/README.md`: the sentence near line 19 naming the runtimes that
    ship on the command trigger, and the Vibe row of the runtime table near line 31.
 3. `.vibe/plugins/README.md`: the row near line 135.
-4. `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/references/guards-and-hooks.md`: the
+4. `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/references/guards-and-hooks.md`: the
    `session-handover.js` row near line 134 and the first bullet under "What Is Not Portable" (move
    the automatic hand-over out of that list, keep the limit sentence).
 5. `.skilled/hooks/session-lifecycle/vibe/README.md`: the description frontmatter, the turn-start,

@@ -207,7 +207,7 @@
     ],
     "causal_summary": "The five copy-paste templates under `sk-code-webflow/assets/templates/` cite `references/webflow/...` in nine places, and that folder does not exist, so the dead pointers travel into every project that copies a template",
     "created_at": "2026-10-10T10:07:20Z",
-    "last_save_at": "2026-11-10T05:34:42.038Z",
+    "last_save_at": "2026-12-11T15:08:51.342Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ca8187362f34655e2ed96910d9bfb2033a9cfb6675cee0c22060fdcefecae8f2",
+    "source_fingerprint": "sha256:36caef9aa085bf4cac3199d8e8c11e416cd8d34c3ceb6fab9ae80a9a43cea9f9",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "3d5ae5a87e4d6fbff4624456d1f94d591c8f39bd6b01ce4dd726b445f30f84f2",
       "plan.md": "37dd7bab9f184cb69571743344269bc24f029e7c963665e8bc41745d16ae8027",
-      "tasks.md": "87b5b4be856bdefd7eb7a50a54daf8a769792c1a2305209b8c236d3b7ad99fd4",
-      "implementation-summary.md": "a61f781a7b2bedb6f83ec18d3fcd7aa873a484c7891afa7937fed71ebed76228"
+      "tasks.md": "15fd2f60e4927033fb09b09cf9ba4bfcf1186952e9a8345e64a47041d5a4c266",
+      "implementation-summary.md": "4e5c2bcdc175e2758a00ce62af63483ebca69a5054178d9f2d70d8a17b9cb295"
     },
     "last_active_at": null
   }

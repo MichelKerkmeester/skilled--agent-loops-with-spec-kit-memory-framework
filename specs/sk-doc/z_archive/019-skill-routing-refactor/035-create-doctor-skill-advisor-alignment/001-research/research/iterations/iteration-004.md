@@ -37,7 +37,7 @@ Use the space-separated form because the installer parser accepts --repo followe
 
 - No --repo: preserve the current read-only default. Run all mirror checks against the current checkout and report the resolved current/primary checkout relationship before the Codex hook check.
 - --repo <checkout>: select the checkout passed to the Codex installer as --check --repo <checkout>; show the selected path in the diagnostic header and keep all checkers in check-only mode.
-- Do not expose --allow-worktree through the doctor route. It bypasses the installer’s linked-worktree anchor refusal, while the design record explicitly chose refusal-by-default and a deliberate override for testing (.opencode/specs/cli-external-orchestration/027-cli-codex-revival/009-codex-hook-install-robustness/decision-record.md:90-110). If testing a worktree intentionally, that should remain an explicit installer command outside the doctor route.
+- Do not expose --allow-worktree through the doctor route. It bypasses the installer’s linked-worktree anchor refusal, while the design record explicitly chose refusal-by-default and a deliberate override for testing (.opencode/specs/system-cli-orchestration/027-cli-codex-revival/009-codex-hook-install-robustness/decision-record.md:90-110). If testing a worktree intentionally, that should remain an explicit installer command outside the doctor route.
 
 One boundary remains: the other mirror checkers currently have no root-selection argument. The route must either document --repo as the Codex-hook source selector or add common-root plumbing before claiming that the flag rebases every checker. The evidence supports the former as the smallest safe handoff.
 

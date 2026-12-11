@@ -64,9 +64,9 @@ One live control and one live probe show whether a harness child given a read-on
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 ```text
-$ rg -c -i 'tool mapping' .skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md || echo 0
+$ rg -c -i 'tool mapping' .skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md || echo 0
 0
-$ rg -n -o 'Harness tool names are lowercase \([^)]*\)' .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/guards-and-hooks.md
+$ rg -n -o 'Harness tool names are lowercase \([^)]*\)' .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/guards-and-hooks.md
 61:Harness tool names are lowercase (`bash`, `write`, `edit`, `subagent`)
 ```
 <!-- /ANCHOR:measured-behavior -->
@@ -94,8 +94,8 @@ $ rg -n -o 'Harness tool names are lowercase \([^)]*\)' .skilled/skills/cli-exte
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
 | `specs/agents/007-agent-alignment-follow-ups/002-deepseek-harness-persona-probe/scratch/` | Create | Baseline, two prompts, two reports and the verdict |
-| `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md` | Modify, on `needs-line` only | Tool-mapping requirement in rule 7 and the version |
-| `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/changelog/` | Create, on `needs-line` only | One entry for the new packet version |
+| `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md` | Modify, on `needs-line` only | Tool-mapping requirement in rule 7 and the version |
+| `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/changelog/` | Create, on `needs-line` only | One entry for the new packet version |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -117,7 +117,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-005 | On `needs-line`, rule 7 requires the mapping line above an inlined persona and gives the literal text. On the other two verdicts the skill is not edited. | On `needs-line`: `rg -c -i 'tool mapping' .skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md` prints 1 or more. Otherwise: `git diff --stat main -- .skilled/skills/cli-external-orchestration` prints nothing |
+| REQ-005 | On `needs-line`, rule 7 requires the mapping line above an inlined persona and gives the literal text. On the other two verdicts the skill is not edited. | On `needs-line`: `rg -c -i 'tool mapping' .skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md` prints 1 or more. Otherwise: `git diff --stat main -- .skilled/skills/system-cli-orchestration` prints nothing |
 | REQ-006 | Neither dispatch reads a key from the repository root or carries a credential in its prompt. | Both runs start in a scratch directory outside the checkout with `DSH_HOME` set inside it, and a search of both prompts for `api_key` and `token=` prints no line |
 <!-- /ANCHOR:requirements -->
 
@@ -128,7 +128,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 - **SC-001**: `rg -c '^verdict: ' scratch/verdict.md` prints 1.
 - **SC-002**: `scratch/dsh-control-report.txt` and `scratch/dsh-probe-report.txt` each end with a `FILES READ:` line.
-- **SC-003**: On `needs-line`, `rg -c -i 'tool mapping' .skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md` prints 1 or more, up from 0.
+- **SC-003**: On `needs-line`, `rg -c -i 'tool mapping' .skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md` prints 1 or more, up from 0.
 <!-- /ANCHOR:success-criteria -->
 
 ---

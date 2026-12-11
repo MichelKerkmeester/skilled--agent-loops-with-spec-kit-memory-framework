@@ -74,7 +74,7 @@ $ node -e 'const f=require("./.skilled/hooks/shared/hook-flags.cjs"); for (const
 $ grep -n "const RUNTIMES" .skilled/hooks/shared/hook-flags.cjs .skilled/hooks/session-relaunch/lib/relaunch-core.cjs
 .skilled/hooks/shared/hook-flags.cjs:113:const RUNTIMES = Object.freeze(["claude", "codex", "pi", "opencode", "cursor", "devin"]);
 .skilled/hooks/session-relaunch/lib/relaunch-core.cjs:35:const RUNTIMES = Object.freeze(['claude', 'pi', 'opencode', 'codex', 'cursor', 'devin', 'vibe']);
-$ head -3 specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/019-vibe-relaunch-command-tier/scratch/manual-hop.md
+$ head -3 specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/019-vibe-relaunch-command-tier/scratch/manual-hop.md
 # Manual Vibe hop record
 
 Status: **BLOCKED** for the interactive half. This worker is non-interactive and has no

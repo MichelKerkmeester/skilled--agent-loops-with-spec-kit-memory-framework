@@ -44,8 +44,7 @@
       "goal.md",
       "implementation-summary.md",
       "scratch/remove_template_anchor.py",
-      "scratch/remove-template-anchor-report.json",
-      ".skilled/skills/cli-classifier/README.md"
+      "scratch/remove-template-anchor-report.json"
     ],
     "entities": [
       {
@@ -94,12 +93,6 @@
         "name": "remove-template-anchor-report.json",
         "kind": "config",
         "path": "scratch/remove-template-anchor-report.json",
-        "source": "derived"
-      },
-      {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/skills/cli-classifier/README.md",
         "source": "derived"
       },
       {
@@ -191,11 +184,17 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "A census before the sweep found 548 feature catalog files holding the comment: 529 with `skillassetfeaturecatalog` and 19 in `mcp-aside-devtools` with the hyphenated `skillassetfeature-catalog`",
     "created_at": "2026-10-10T18:42:47Z",
-    "last_save_at": "2026-11-10T05:26:03.966Z",
+    "last_save_at": "2026-12-11T10:19:24.268Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,13 +205,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:272414d770d214e30be974162cc6141a88e86f3285a68af23da6064f2027fb38",
+    "source_fingerprint": "sha256:d21cfa9e56f0cbddbaee0cc4a46a95971803dd47c41a1fef86194244e299514a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "925d3d886403c8d5154c12979ae4157570dcbe31018ef9b9b02b9060e66caba6",
       "plan.md": "699bbc4ac49cbcebd7855a95cdd808ce515fdb800053a89d2a2c6c32daa050bc",
-      "tasks.md": "a5261130ca448b982fad04d76ab41d6481804510484e6db9b830b9ce52c6b9f1",
-      "implementation-summary.md": "b02dc0d72aa5c94ac14fc4a5a3333587d77a57bc996d3a6f236f829850275337"
+      "tasks.md": "3fcbbb59472dfb7967ecb8e9928c4d115aff81b4fb6a697b0622dffdb03b95f6",
+      "implementation-summary.md": "ac9ef82a4c2ce9e1c56dd04faa0f06836950d5e7af35b8f0717e1bfa928d9552"
     },
     "last_active_at": null
   }

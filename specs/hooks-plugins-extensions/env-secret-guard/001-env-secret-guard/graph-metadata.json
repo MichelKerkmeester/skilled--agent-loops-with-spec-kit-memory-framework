@@ -45,6 +45,7 @@
       "acceptance-criteria.md",
       "decision-record.md",
       "implementation-summary.md",
+      ".skilled/skills/.state/env-secret-guard.log",
       ".skilled/hooks/env-secret-guard/lib/env-secret-guard.cjs",
       ".skilled/hooks/env-secret-guard/lib/env-secret-watch.cjs",
       ".skilled/hooks/env-secret-guard/command-hook/env-secret-guard-after.cjs",
@@ -57,8 +58,7 @@
       ".skilled/hooks/env-secret-guard/dsh/env-secret-guard.mjs",
       ".skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/hook-registry.json",
       ".claude/settings.json",
-      ".codex/hooks.json",
-      ".cursor/hooks.json"
+      ".codex/hooks.json"
     ],
     "entities": [
       {
@@ -95,6 +95,12 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "env-secret-guard.log",
+        "kind": "file",
+        "path": ".skilled/skills/.state/env-secret-guard.log",
         "source": "derived"
       },
       {
@@ -198,17 +204,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "In Scope",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "An agent in a Skilled checkout can read, edit or patch a `.env` file on every runtime this repository supports",
     "created_at": "2026-11-10T14:52:41Z",
-    "last_save_at": "2026-11-19T17:47:03.833Z",
+    "last_save_at": "2026-12-11T15:11:16.783Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [

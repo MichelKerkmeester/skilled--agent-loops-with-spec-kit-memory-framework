@@ -5,33 +5,18 @@
   "rootCount": 13,
   "results": [
     {
-      "skill": "cli-classifier",
+      "skill": "system-cli-orchestration",
       "command": [
         ".skilled/skills/sk-doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs",
         "--skills-dir",
         ".skilled/skills",
         "--skill",
-        "cli-classifier",
+        "system-cli-orchestration",
         "--format",
         "json"
       ],
       "exitCode": 0,
-      "stdout": "{\n  \"skillsDir\": \"$REPO/.skilled/skills\",\n  \"checked\": 1,\n  \"passed\": 1,\n  \"failed\": 0,\n  \"fixed\": 0,\n  \"byClass\": {\n    \"H\": [\n      \"cli-classifier\"\n    ],\n    \"S\": [],\n    \"unclassified\": []\n  },\n  \"results\": [\n    {\n      \"skill\": \"cli-classifier\",\n      \"skillClass\": \"H\",\n      \"reason\": \"declares the complete mode-registry + hub-router pair\",\n      \"status\": \"pass\",\n      \"fixed\": false,\n      \"written\": [],\n      \"digest\": \"a24927396214ab841312a00a75e03ae22c74b0002f3b1edbd2925288a5002197\",\n      \"violations\": [],\n      \"notes\": []\n    }\n  ]\n}\n",
-      "stderr": ""
-    },
-    {
-      "skill": "cli-external-orchestration",
-      "command": [
-        ".skilled/skills/sk-doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs",
-        "--skills-dir",
-        ".skilled/skills",
-        "--skill",
-        "cli-external-orchestration",
-        "--format",
-        "json"
-      ],
-      "exitCode": 0,
-      "stdout": "{\n  \"skillsDir\": \"$REPO/.skilled/skills\",\n  \"checked\": 1,\n  \"passed\": 1,\n  \"failed\": 0,\n  \"fixed\": 0,\n  \"byClass\": {\n    \"H\": [\n      \"cli-external-orchestration\"\n    ],\n    \"S\": [],\n    \"unclassified\": []\n  },\n  \"results\": [\n    {\n      \"skill\": \"cli-external-orchestration\",\n      \"skillClass\": \"H\",\n      \"reason\": \"declares the complete mode-registry + hub-router pair\",\n      \"status\": \"pass\",\n      \"fixed\": false,\n      \"written\": [],\n      \"digest\": \"6cd87adea8cbe4a8e64c8b18880ce8373305abb3453f1cf7b5efcda115576035\",\n      \"violations\": [],\n      \"notes\": []\n    }\n  ]\n}\n",
+      "stdout": "{\n  \"skillsDir\": \"$REPO/.skilled/skills\",\n  \"checked\": 1,\n  \"passed\": 1,\n  \"failed\": 0,\n  \"fixed\": 0,\n  \"byClass\": {\n    \"H\": [\n      \"system-cli-orchestration\"\n    ],\n    \"S\": [],\n    \"unclassified\": []\n  },\n  \"results\": [\n    {\n      \"skill\": \"system-cli-orchestration\",\n      \"skillClass\": \"H\",\n      \"reason\": \"declares the complete mode-registry + hub-router pair\",\n      \"status\": \"pass\",\n      \"fixed\": false,\n      \"written\": [],\n      \"digest\": \"6cd87adea8cbe4a8e64c8b18880ce8373305abb3453f1cf7b5efcda115576035\",\n      \"violations\": [],\n      \"notes\": []\n    }\n  ]\n}\n",
       "stderr": ""
     },
     {

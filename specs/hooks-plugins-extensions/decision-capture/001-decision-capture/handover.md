@@ -126,7 +126,7 @@ The operator's aim: every answer to a question from the AI, in the question tool
 8. **Second live pass.** After the fixes, run every 006 scenario on all five runtimes once more.
 9. **Close out.** Work the six completion criteria in `goal.md`. Every child's acceptance rows need evidence, and every child is Complete in the parent phase map. Rebuild the trigger index, then hand the operator the commit file list and messages. The 41 staged `research/` files stay staged. Don't commit without the operator's yes.
 
-**Workers.** Use `gpt-6-luna` at reasoning `xhigh`, service tier `fast`, through cli-codex: read `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` first. If Luna's quota is used up, fall back to `pi --model llmgateway/deepseek-v4.1-flash-1017 --thinking max` (read `cli-pi/SKILL.md` first). Never route a GPT model through a gateway or DevPass. If DeepSeek also fails, stop and ask. Keep worker briefs short, with one change each, literal paths and an observable check. Workers get `AI_SESSION_CHILD=1` and `</dev/null`. The main session runs the live probes and tmux runs itself.
+**Workers.** Use `gpt-6-luna` at reasoning `xhigh`, service tier `fast`, through cli-codex: read `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` first. If Luna's quota is used up, fall back to `pi --model llmgateway/deepseek-v4.1-flash-1017 --thinking max` (read `cli-pi/SKILL.md` first). Never route a GPT model through a gateway or DevPass. If DeepSeek also fails, stop and ask. Keep worker briefs short, with one change each, literal paths and an observable check. Workers get `AI_SESSION_CHILD=1` and `</dev/null`. The main session runs the live probes and tmux runs itself.
 
 ### 3.3 Critical Context to Load
 

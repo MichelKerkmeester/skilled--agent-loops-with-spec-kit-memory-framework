@@ -201,7 +201,7 @@
     ],
     "causal_summary": "Doc-version `verify` fails on every skill because child docs carry a per-doc version that most state in the wrong era",
     "created_at": "2026-10-11T18:31:51Z",
-    "last_save_at": "2026-11-10T05:20:35.155Z",
+    "last_save_at": "2026-12-11T15:08:52.098Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,10 +211,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c9cdd7c211945a75ded08090bb57544707fb958c052017d46302b481f0bbd14e",
+    "source_fingerprint": "sha256:27b5e5e61994dd208b804d0af2e1a5f122745af2c6c86879f920914e43464b66",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "6838c536966fd85002272d4f94dc19a92cb1146b86110a04946f960ce40219e9",
+      "spec.md": "1d59cd13596773f1b1b1fe312706f58b680ff9ef297e73ce83b29939cce71304",
       "plan.md": "62d03215e38f9e6f5d84fb047a0ffe37f7b4113fea99963f123deaff15ecd9cc",
       "tasks.md": "a0a879722c60768306a51c7178b55dab31d1ea4b1062b547557080c98090932f",
       "implementation-summary.md": "8eeb226dcafff038e119798131566ebc4810948decf89494c81217c5d5628393"

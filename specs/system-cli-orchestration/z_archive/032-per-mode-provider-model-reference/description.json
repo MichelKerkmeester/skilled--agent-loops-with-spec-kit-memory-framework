@@ -1,0 +1,28 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/032-per-mode-provider-model-reference",
+  "description": "The `system-cli-orchestration` hub has six workflow modes, and each one documents \"which providers, which models, which personas/effort tiers, how",
+  "keywords": [
+    "system-cli-orchestration",
+    "hub",
+    "six",
+    "workflow",
+    "modes",
+    "one",
+    "documents",
+    "providers",
+    "models",
+    "personas",
+    "effort",
+    "tiers"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.742Z",
+  "specId": "032",
+  "folderSlug": "per-mode-provider-model-reference",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

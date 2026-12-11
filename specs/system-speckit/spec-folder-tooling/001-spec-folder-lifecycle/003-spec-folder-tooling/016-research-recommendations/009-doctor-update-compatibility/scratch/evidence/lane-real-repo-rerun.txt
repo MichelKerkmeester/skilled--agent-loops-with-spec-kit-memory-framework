@@ -115,7 +115,7 @@ STEP 4 — UPGRADE APPLY (PHASE 7) — D2 VERIFICATION
 ========================================================================
 
 Pre-apply snapshot of the restore candidate
-  specs/cli-external-orchestration/026-cli-external-parent/004-onboard-cli-opencode: 6 files.
+  specs/system-cli-orchestration/026-cli-external-parent/004-onboard-cli-opencode: 6 files.
 
 $ node .skilled/skills/system-spec-kit/runtime/cli/spec/upgrade-legacy.mjs --apply
     exit=2  elapsed=3142s
@@ -158,7 +158,7 @@ STEP 5 — validate.sh --strict ON 5 UPGRADED PACKETS
 
 All five were repaired by the apply; all five pass strict validation. exit=0 each.
 
-validate-1  specs/cli-external-orchestration/026-cli-external-parent/004-onboard-cli-opencode
+validate-1  specs/system-cli-orchestration/026-cli-external-parent/004-onboard-cli-opencode
             exit=0  RESULT: PASSED   Summary: Errors: 0  Warnings: 0
 validate-2  specs/sk-design/009-sk-design-claude-parity/006-parent-skill-canon-verification
             exit=0  RESULT: PASSED   Summary: Errors: 0  Warnings: 4
@@ -175,7 +175,7 @@ The warnings are the findings the apply recorded in each packet's upgrade-baseli
 STEP 6 — PER-PACKET RESTORE WITH THE README RECOVERY SCRIPT
 ========================================================================
 
-Packet: specs/cli-external-orchestration/026-cli-external-parent/004-onboard-cli-opencode
+Packet: specs/system-cli-orchestration/026-cli-external-parent/004-onboard-cli-opencode
 Method: the README script restores every beforeImages entry it is handed, so it was run
 against a packet-scoped view of the real manifest (same file shape, beforeImages and
 scopeHashes reduced to this packet; baselineMap entry copied unchanged). The view is written

@@ -288,11 +288,11 @@ Per-file review coverage starts pending. Each iteration records the reviewed pat
 | `.dsh/SYNC.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
 | `.dsh/plugins/repo-guards/README.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
 | `.dsh/plugins/repo-guards/adapters/README.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
-| `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/guards-and-hooks.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
-| `.skilled/skills/cli-external-orchestration/manual-testing-playbook/manual-testing-playbook.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
-| `.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-protect-from-edit-conversation.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
-| `.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-inspect-without-values-conversation.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
-| `.skilled/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
+| `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/guards-and-hooks.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
+| `.skilled/skills/system-cli-orchestration/manual-testing-playbook/manual-testing-playbook.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
+| `.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-protect-from-edit-conversation.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
+| `.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-inspect-without-values-conversation.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
+| `.skilled/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
 | `.skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
 | `.skilled/changelog/skilled/v4.0.2.1.md` | none | - | 0 P0, 0 P1, 0 P2 | pending |
 <!-- MACHINE-OWNED: END -->

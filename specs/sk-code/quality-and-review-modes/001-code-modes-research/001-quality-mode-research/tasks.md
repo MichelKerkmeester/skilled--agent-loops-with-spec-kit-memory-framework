@@ -32,8 +32,8 @@ contextType: "research"
 ## Phase 1: Setup
 
 - [x] T001 Confirm the executor alternation unit with the operator (`../spec.md`, open question 1). Evidence: the operator's run brief of 2026-10-25 set per-iteration alternation (odd Luna, even DeepSeek) as the working assumption under parent D4.
-- [x] T002 Read the cli-codex `SKILL.md`, then probe Luna max fast via cli-codex with a one-line dispatch (`.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md`). Evidence: `codex exec --model gpt-6-luna -c model_reasoning_effort=max -c service_tier=fast` replied `OK` in 8 seconds, exit 0.
-- [x] T003 [P] Read the cli-pi `SKILL.md`, then probe DeepSeek flash max 1017 via cli-pi through llmgateway with a one-line dispatch (`.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md`). Evidence: the probe ran with `--model llmgateway/deepseek-v4.1-flash-1017 --thinking max` and was refused with `402 ... daily pacing allowance on the pro plan`. Re-probes at 09:05Z and 09:26Z gave the same refusal, so pi was retired after three failures.
+- [x] T002 Read the cli-codex `SKILL.md`, then probe Luna max fast via cli-codex with a one-line dispatch (`.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md`). Evidence: `codex exec --model gpt-6-luna -c model_reasoning_effort=max -c service_tier=fast` replied `OK` in 8 seconds, exit 0.
+- [x] T003 [P] Read the cli-pi `SKILL.md`, then probe DeepSeek flash max 1017 via cli-pi through llmgateway with a one-line dispatch (`.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md`). Evidence: the probe ran with `--model llmgateway/deepseek-v4.1-flash-1017 --thinking max` and was refused with `402 ... daily pacing allowance on the pro plan`. Re-probes at 09:05Z and 09:26Z gave the same refusal, so pi was retired after three failures.
 - [x] T004 Write the current HEAD sha into the Baseline row of the parent goal log so the boundary check has a baseline (`../goal.md`). Evidence: Baseline row reads `f8671e07c2a7ae00cda7ba2a2d30b192d5928606`, which matches `git rev-parse HEAD` at this run's start.
 - [x] T005 Compose the brief: the reading list from `plan.md`, the three evidence labels, the source-tag format and the four `research.md` section names (`plan.md`). Evidence: `research/prompts/iteration-1.md` through `iteration-10.md`, each the workflow prompt pack plus the child-dispatch preamble, the per-iteration plan angle, the evidence labels and the source-tag rule.
 <!-- /ANCHOR:phase-1 -->
@@ -58,7 +58,7 @@ contextType: "research"
 
 ### Second-model pass (ADR-002)
 
-- [x] T023 Read the cli-devin `SKILL.md` in full, resolve the DeepSeek flash id from it and from `devin models list`, and probe once (`.skilled/skills/cli-external-orchestration/cli-devin/SKILL.md`). Evidence: `--model deepseek-v4-1-flash-max` is on the runtime allowlist, and a one-line read-only probe replied `PROBE-OK`, exit 0. Devin's session record shows it resolved to `deepseek-v4-1-flash-1017-max`.
+- [x] T023 Read the cli-devin `SKILL.md` in full, resolve the DeepSeek flash id from it and from `devin models list`, and probe once (`.skilled/skills/system-cli-orchestration/cli-devin/SKILL.md`). Evidence: `--model deepseek-v4-1-flash-max` is on the runtime allowlist, and a one-line read-only probe replied `PROBE-OK`, exit 0. Devin's session record shows it resolved to `deepseek-v4-1-flash-1017-max`.
 - [x] T024 Reopen the completed lineage and raise `maxIterations` to 15 (`research/deep-research-config.json`). Evidence: `research/synthesis-v1.md` snapshot, `status` set to `initialized`, a `resumed` event accepted by the append gateway with exit 0, session id and generation unchanged.
 - [x] T025 Iteration 11 on DeepSeek: re-check ranks 1 and 2 (`research/iterations/iteration-011.md`). Verified on the first dispatch.
 - [x] T026 Iteration 12 on DeepSeek: re-check ranks 3, 4 and 5 with a checker run (`research/iterations/iteration-012.md`). Verified on the first dispatch.

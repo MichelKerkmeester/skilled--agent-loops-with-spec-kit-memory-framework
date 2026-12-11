@@ -426,14 +426,14 @@ The orchestrator turns each list into a TSV per checkout: entry, kind, whether i
 
 ### Delegation
 
-DeepSeek V4.1 Flash runs on cli-pi through the LLM Gateway as `llmgateway/deepseek-v4.1-flash` at `--thinking max` (`.opencode/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md:113`). Each unit is one dispatch:
+DeepSeek V4.1 Flash runs on cli-pi through the LLM Gateway as `llmgateway/deepseek-v4.1-flash` at `--thinking max` (`.opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md:113`). Each unit is one dispatch:
 
 ```bash
 cd "$WT" && AI_SESSION_CHILD=1 pi -p --offline --model llmgateway/deepseek-v4.1-flash --thinking max \
   --tools read,grep,find,ls "$(cat "$P/briefs/<unit>.md")" > "$P/returns/<unit>.md" 2> "$P/returns/<unit>.stderr"; echo "exit=$?"
 ```
 
-The cli-pi contract requires `--offline` (`.opencode/skills/cli-external-orchestration/cli-pi/SKILL.md:15-17`), a provider-qualified model (`cli-pi/SKILL.md:21`), the tool allowlist as the write boundary (`cli-pi/SKILL.md:165`), an inlined persona (`cli-pi/SKILL.md:216`) and `AI_SESSION_CHILD=1` with the child-dispatch preamble in the prompt (`cli-pi/SKILL.md:217`). The persona is the read-only `context` agent (`.claude/agents/context.md:4`). If the lane's tools cannot read outside its working directory, the orchestrator copies the named files into `$P/sources/<unit>/` with their relative paths intact and dispatches from there.
+The cli-pi contract requires `--offline` (`.opencode/skills/system-cli-orchestration/cli-pi/SKILL.md:15-17`), a provider-qualified model (`cli-pi/SKILL.md:21`), the tool allowlist as the write boundary (`cli-pi/SKILL.md:165`), an inlined persona (`cli-pi/SKILL.md:216`) and `AI_SESSION_CHILD=1` with the child-dispatch preamble in the prompt (`cli-pi/SKILL.md:217`). The persona is the read-only `context` agent (`.claude/agents/context.md:4`). If the lane's tools cannot read outside its working directory, the orchestrator copies the named files into `$P/sources/<unit>/` with their relative paths intact and dispatches from there.
 
 **Brief shape**, identical for every unit: the child-dispatch preamble, the `context` persona, then four literal lines. They name the question, the files to read, the answer table's columns and the rule "cite `path:line` for every cell and write UNKNOWN when no line settles it". A brief never states an expected answer. Briefs and returns carry kebab-case names such as `u5-pi-loader.md`.
 
@@ -486,7 +486,7 @@ Every lane-produced record ends with a verification section: the brief verbatim,
 | Clone commits run the main checkout's hooks | `~/.gitconfig:12` sets `core.hooksPath` to `~/.config/git/hooks`, whose entries link into the main checkout (`map-b-home.tsv:31-37`) | `-c core.hooksPath=$P/empty-hooks` on every clone write that is not the probe itself |
 | A fresh clone loses the repository's rename settings | The main repository's `.git/config:18-20` sets `diff.renames = true` and `diff.renameLimit = 60000` | Q5 records the clone's effective config and measures three limits |
 | A clone under this folder's `scratch/` would nest 85,159 tracked files inside `specs/`, where spec scanners and the trigger index read | `git ls-files \| wc -l` in worktree 055 on 2026-09-16 | Clones live under `/tmp/skilled-probes-003/` only |
-| Fan-out runs write containment snapshots that nest recursively and are never committed | A path under `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/001-deep-research/research/lineages/swe2/` in the main checkout nests nine `containment` segments | Units dispatch as one-shot `pi -p`, never as fan-out lineages. A unit moved to the fan-out runner keeps its containment directories out of every commit |
+| Fan-out runs write containment snapshots that nest recursively and are never committed | A path under `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/001-deep-research/research/lineages/swe2/` in the main checkout nests nine `containment` segments | Units dispatch as one-shot `pi -p`, never as fan-out lineages. A unit moved to the fan-out runner keeps its containment directories out of every commit |
 | Lane output filenames outside kebab-case fail CI's naming guard | `.github/workflows/naming-standard-guard.yml:14`, `:45` | Every record, capture, brief and return uses a kebab-case name |
 | Iteration records without `iteration` are rejected | `.opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:734` | Applies only to a unit moved to the fan-out runner, whose records then carry `iteration` |
 | A convergence threshold above 1 under a convergence stop policy | Default thresholds are 0.05 and 0.1 (`fanout-run.cjs:1530`) | Applies only to fan-out runs, which never pass `--convergence-threshold` above 1 |

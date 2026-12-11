@@ -16,8 +16,8 @@ _memory:
     next_safe_action: "Packet-level review of the README rewrite against the phase 006 fleet gates"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration/cli-codex/README.md"
-      - ".opencode/skills/cli-external-orchestration/cli-codex/changelog/v1.9.0.0.md"
+      - ".opencode/skills/system-cli-orchestration/cli-codex/README.md"
+      - ".opencode/skills/system-cli-orchestration/cli-codex/changelog/v1.9.0.0.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-scaffold/002-cli-codex"
@@ -63,8 +63,8 @@ The frontmatter version field moves from 1.5.0.0 to 1.9.0.0, one past the change
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.opencode/skills/cli-external-orchestration/cli-codex/README.md` | Modified | Purpose-first rewrite on the refined template, `version:` → 1.9.0.0 |
-| `.opencode/skills/cli-external-orchestration/cli-codex/changelog/v1.9.0.0.md` | Created | Release entry for the README rewrite |
+| `.opencode/skills/system-cli-orchestration/cli-codex/README.md` | Modified | Purpose-first rewrite on the refined template, `version:` → 1.9.0.0 |
+| `.opencode/skills/system-cli-orchestration/cli-codex/changelog/v1.9.0.0.md` | Created | Release entry for the README rewrite |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/002-cli-codex/{spec,plan,tasks,checklist,implementation-summary}.md` | Created and updated | Phase closeout documentation with evidence |
 <!-- /ANCHOR:what-built -->
 

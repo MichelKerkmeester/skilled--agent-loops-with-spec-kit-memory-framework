@@ -96,7 +96,7 @@ $ grep -n "MISTRAL_API_KEY" lib/deep-loop/executor-audit.ts
 | `.skilled/skills/system-deep-loop/runtime/scripts/lib/cli-guards.cjs` | Modify | Budget-exhausted quota pattern |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/executor-audit.vitest.ts` | Modify | Tests for both changes |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/cli-guards-needs-input.vitest.ts` | Modify | Quota test |
-| `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/**`, `cli-pi/references/providers-and-models.md`, `cli-opencode/references/providers-and-models.md` | Modify | Billing and key notes |
+| `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/**`, `cli-pi/references/providers-and-models.md`, `cli-opencode/references/providers-and-models.md` | Modify | Billing and key notes |
 | `.skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md`, `.env.example` | Modify | `MISTRAL_API_KEY` note |
 <!-- /ANCHOR:scope -->
 

@@ -16,7 +16,7 @@ Skill-graph freshness panel (read-only)
   SQLite skill-graph.sqlite : 14 nodes
   on-disk graph-metadata    : 14 skills (source of truth)
   scan rule                 : depth-1 only (direct children of .skilled/skills); nested folders are not read
-  STALE COMPILED: skill-graph.json generated_at 2026-09-29T07:49:34.068437+00:00 is older than the newest source stamp 2026-09-29T09:00:00Z (cli-classifier); regenerate the compiled graph
+  STALE COMPILED: skill-graph.json generated_at 2026-09-29T07:49:34.068437+00:00 is older than the newest source stamp 2026-09-29T09:00:00Z; regenerate the compiled graph
   ZOMBIE (in SQLite, not on disk): none
   MISSING (on disk, not in SQLite): none
   FAMILY MISMATCH SQLite vs disk: none
@@ -30,7 +30,7 @@ Skill-graph freshness panel (read-only)
   SQLite skill-graph.sqlite : absent
   on-disk graph-metadata    : 14 skills (source of truth)
   scan rule                 : depth-1 only (direct children of .skilled/skills); nested folders are not read
-  STALE COMPILED: skill-graph.json generated_at 2026-09-29T07:49:34.068437+00:00 is older than the newest source stamp 2026-09-29T09:00:00Z (cli-classifier); regenerate the compiled graph
+  STALE COMPILED: skill-graph.json generated_at 2026-09-29T07:49:34.068437+00:00 is older than the newest source stamp 2026-09-29T09:00:00Z; regenerate the compiled graph
   DEGRADED: SQLite skill-graph.sqlite absent at /tmp/advisor-db-absent-probe/skill-graph.sqlite; ZOMBIE, MISSING and FAMILY MISMATCH SQLite vs disk were not checked (compiled json vs disk only); run advisor_rebuild to build it
   GHOST (in compiled json, not on disk): none
   FAMILY MISMATCH compiled vs disk: none

@@ -51,7 +51,6 @@
       ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
       ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/lane-residue-allowlist.json",
       ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/residue-allowlist.json",
-      ".skilled/skills/sk-doc/shared/scripts/cite-drift-labels.jsonl",
       ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/phrase-variants.json",
       ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json",
       ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/generation-diagnostics.json",
@@ -116,12 +115,6 @@
         "name": "residue-allowlist.json",
         "kind": "config",
         "path": ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/residue-allowlist.json",
-        "source": "derived"
-      },
-      {
-        "name": "cite-drift-labels.jsonl",
-        "kind": "file",
-        "path": ".skilled/skills/sk-doc/shared/scripts/cite-drift-labels.jsonl",
         "source": "derived"
       },
       {
@@ -201,11 +194,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Pattern Regenerate",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "After phase 006, the residue check still lists five generated files",
     "created_at": "2026-11-20T21:51:23Z",
-    "last_save_at": "2026-11-29T20:03:21.557Z",
+    "last_save_at": "2026-12-11T10:20:57.289Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +216,13 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:42b368e4d70c8b728cfa4354c9b9e11f9c710aadd00a5ca517f8d47c55f59ff0",
+    "source_fingerprint": "sha256:d95acedcc82cb7081510ad493fd1e97ee8480d4922b9035640ac328e1ba3f717",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "1ee35d1ca9e72833c7e9d6a2c6d7411bfb26cf4306de8976e892a07fe93886aa",
+      "spec.md": "87a99e0488565dba7714f4f2f4c11a564be0d28f8af6c92bdccc59b365091f27",
       "plan.md": "c634adace22191dd725353cf9f3666755b1cae55a1a87f50d9e17bf01f145229",
       "tasks.md": "6e4f8d3a2984626c6ed82cad3e4ee58fc761c44c5a15eb0e9d12f35f6e60cd09",
-      "decision-record.md": "61e177ade938d59b0804b49a14e5f842c954f61ea963841a95424d6002c629bb",
+      "decision-record.md": "6c51ca6596ef5de90ba27e8208f17ad3e1b698cd6fce8f7fa74550145487f6d0",
       "implementation-summary.md": "5a6afe73a0981552e2a69ab736e1c0b6d1efc5c9364849af29cfa2319f7f9bed"
     },
     "last_active_at": null

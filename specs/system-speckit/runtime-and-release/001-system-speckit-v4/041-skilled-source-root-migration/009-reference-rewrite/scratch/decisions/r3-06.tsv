@@ -48,20 +48,20 @@ README.md	638	157	9004bd51ca0a2050	keep	opencode-view: names the agent directory
 README.md	866	91	da825ab2c8377d03	rewrite	goal hub doc path; real file is under .skilled/hooks
 README.md	866	142	da825ab2c8377d03	rewrite	goal plugin doc path; sibling hooks path rewrites to .skilled
 .skilled/skills/.state/smart-router-telemetry/README.md	88	292	f4ba3f5cb2453634	rewrite	bug path's root becomes .skilled; producer constant rewrites
-.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/agent-routing/speckit-agent-spec-folder.md	49	1479	5dc86090720e5551	keep	compat-link: the .opencode/specs alias stays by design
-.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md	38	305	547c3b20cb096b17	rewrite	absence check names the tree; goal hooks are under .skilled
-.skilled/skills/cli-external-orchestration/cli-claude-code/references/agent-delegation.md	29	44	c78d383210f14a19	rewrite	names the tree's agent-source directory; it is .skilled/agents
-.skilled/skills/cli-external-orchestration/cli-claude-code/references/agent-delegation.md	94	101	04799434bb1e0f59	keep	opencode-view: names it the OpenCode runtime's own directory
-.skilled/skills/cli-external-orchestration/cli-cursor/references/shared-editor-config.md	25	138	a4717f8932e25fb5	keep	opencode-view: states which config directory OpenCode reads
-.skilled/skills/cli-external-orchestration/cli-cursor/references/shared-editor-config.md	100	77	35371d82dce78c2b	keep	opencode-view: tool-private config directory OpenCode reads
-.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/commands-and-skills/mirrored-command-invocation.md	3	89	7137e2221052e533	keep	legacy-layout: scenario asserts Devin discovers skills through the linked root
-.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/commands-and-skills/skills-roster.md	3	74	7af4f43e2561b8ba	keep	legacy-layout: scenario asserts Devin discovers skills through the linked root
-.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/commands-and-skills/skills-roster.md	42	15	ac570dca96c99a64	keep	legacy-layout: recipe greps Devin's linked .opencode/skills output paths
-.skilled/skills/cli-external-orchestration/cli-hermes/README.md	131	60	448d04723b5742e7	rewrite	sync sources derive from the real tree, .skilled
-.skilled/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook/agent-routing/inlined-persona-via-agent-router-template.md	65	942	fbdbbce76fbc265a	rewrite	expected path must match the template's .skilled/commands path
-.skilled/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook/git-preflight-advisory/git-advisory-delivery.md	74	292	3617af2ef9553122	keep	history: record of a run before the move at the old root
-.skilled/skills/cli-external-orchestration/cli-opencode/README.md	109	347	8b058c85c29942c1	keep	opencode-view: every skill the project load sits under .opencode/skills
-.skilled/skills/cli-external-orchestration/cli-opencode/README.md	135	50	5cd2f0d2f342d695	keep	opencode-view: states where OpenCode resolves project-local agents
-.skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md	258	622	961f6950f36e3d5b	rewrite	wrapper script path names the tree; bin is under .skilled
-.skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md	258	1042	961f6950f36e3d5b	rewrite	doc path names the tree; bin README is under .skilled/bin
-.skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md	260	237	116f8dc0cc5f3a77	keep	opencode-view: names each runtime's own agent directory
+.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/agent-routing/speckit-agent-spec-folder.md	49	1479	5dc86090720e5551	keep	compat-link: the .opencode/specs alias stays by design
+.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md	38	305	547c3b20cb096b17	rewrite	absence check names the tree; goal hooks are under .skilled
+.skilled/skills/system-cli-orchestration/cli-claude-code/references/agent-delegation.md	29	44	c78d383210f14a19	rewrite	names the tree's agent-source directory; it is .skilled/agents
+.skilled/skills/system-cli-orchestration/cli-claude-code/references/agent-delegation.md	94	101	04799434bb1e0f59	keep	opencode-view: names it the OpenCode runtime's own directory
+.skilled/skills/system-cli-orchestration/cli-cursor/references/shared-editor-config.md	25	138	a4717f8932e25fb5	keep	opencode-view: states which config directory OpenCode reads
+.skilled/skills/system-cli-orchestration/cli-cursor/references/shared-editor-config.md	100	77	35371d82dce78c2b	keep	opencode-view: tool-private config directory OpenCode reads
+.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/commands-and-skills/mirrored-command-invocation.md	3	89	7137e2221052e533	keep	legacy-layout: scenario asserts Devin discovers skills through the linked root
+.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/commands-and-skills/skills-roster.md	3	74	7af4f43e2561b8ba	keep	legacy-layout: scenario asserts Devin discovers skills through the linked root
+.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/commands-and-skills/skills-roster.md	42	15	ac570dca96c99a64	keep	legacy-layout: recipe greps Devin's linked .opencode/skills output paths
+.skilled/skills/system-cli-orchestration/cli-hermes/README.md	131	60	448d04723b5742e7	rewrite	sync sources derive from the real tree, .skilled
+.skilled/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook/agent-routing/inlined-persona-via-agent-router-template.md	65	942	fbdbbce76fbc265a	rewrite	expected path must match the template's .skilled/commands path
+.skilled/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook/git-preflight-advisory/git-advisory-delivery.md	74	292	3617af2ef9553122	keep	history: record of a run before the move at the old root
+.skilled/skills/system-cli-orchestration/cli-opencode/README.md	109	347	8b058c85c29942c1	keep	opencode-view: every skill the project load sits under .opencode/skills
+.skilled/skills/system-cli-orchestration/cli-opencode/README.md	135	50	5cd2f0d2f342d695	keep	opencode-view: states where OpenCode resolves project-local agents
+.skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md	258	622	961f6950f36e3d5b	rewrite	wrapper script path names the tree; bin is under .skilled
+.skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md	258	1042	961f6950f36e3d5b	rewrite	doc path names the tree; bin README is under .skilled/bin
+.skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md	260	237	116f8dc0cc5f3a77	keep	opencode-view: names each runtime's own agent directory

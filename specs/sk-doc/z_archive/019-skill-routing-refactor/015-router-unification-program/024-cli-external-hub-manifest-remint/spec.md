@@ -1,8 +1,8 @@
 ---
-title: "Feature Specification: cli-external-orchestration Activation Manifest Re-Mint"
+title: "Feature Specification: system-cli-orchestration Activation Manifest Re-Mint"
 description: "Editing a cli-* packet SKILL.md changes a compiled-routing policy input, so a skill edit that ships without re-minting the activation manifest silently drops the hub to legacy prose routing; re-mint the manifest to the current source hash and record the coupling that made the edit unsafe."
 trigger_phrases:
-  - "cli external orchestration stale manifest"
+  - "system cli orchestration stale manifest"
   - "compiled routing fell back to legacy"
   - "skill edit broke compiled routing"
   - "activation manifest re-mint"
@@ -35,7 +35,7 @@ _memory:
 <!-- SPECKIT_TEMPLATE_SOURCE: spec-core | v2.2 -->
 <!-- SPECKIT_LEVEL: 2 -->
 
-# Feature Specification: cli-external-orchestration Activation Manifest Re-Mint
+# Feature Specification: system-cli-orchestration Activation Manifest Re-Mint
 
 ---
 
@@ -49,7 +49,7 @@ _memory:
 | **Priority** | P0 |
 | **Status** | Complete |
 | **Created** | 2026-08-29 |
-| **Scope** | The `cli-external-orchestration` live activation manifest, in both its promoted and authored copies |
+| **Scope** | The `system-cli-orchestration` live activation manifest, in both its promoted and authored copies |
 | **Constraint** | Serving state only. No skill source, no compiler, and no frozen rollout artifact is touched |
 | **Evidence** | The failure reproduced on pristine `origin/main` before the fix and gone after it, by the same command |
 | **Delivered by** | `54ca8d7825`, on `main` and `skilled/v4.0.0.0`; byte-identical to the re-mint verified here |
@@ -63,7 +63,7 @@ _memory:
 ### Problem Statement
 Commit `d474140721b` added a machine-checkable stdin-redirect rule to five `cli-*` packet
 `SKILL.md` files. Those files are not documentation to the routing engine: the hub's build harness
-reads all seven `cli-external-orchestration` `SKILL.md` files as `sourceBytes` and folds them into the
+reads all seven `system-cli-orchestration` `SKILL.md` files as `sourceBytes` and folds them into the
 compiled policy, so editing any one of them changes the hub's `effectivePolicyHash`. The commit
 shipped the edits without re-minting the activation manifest.
 
@@ -87,12 +87,12 @@ input — so the next skill edit is not shipped the same way.
 ## 3. SCOPE
 
 ### In Scope
-- `.opencode/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json` — the promoted runtime copy the resolver reads.
+- `.opencode/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json` — the promoted runtime copy the resolver reads.
 - The authored copy of the same manifest under `013-live-activation/` in this program.
 
 ### Out of Scope
 - Any `cli-*` `SKILL.md`; the source edits themselves are correct and already merged.
-- The `009-parent-hub-rollout/004-cli-external-orchestration/` `compiled/` and `activation/` artifacts. Those are the original rollout's frozen record, already carrying `78723d28…` before this change, and the serving path provably never reads them.
+- The `009-parent-hub-rollout/004-system-cli-orchestration/` `compiled/` and `activation/` artifacts. Those are the original rollout's frozen record, already carrying `78723d28…` before this change, and the serving path provably never reads them.
 - The other four hubs, which were fresh throughout.
 - The compiler, the resolver, and the freshness contract; none of them misbehaved.
 
@@ -125,7 +125,7 @@ input — so the next skill edit is not shipped the same way.
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
 
-- `resolve.cjs --hub cli-external-orchestration` returns an `action: "route"` decision carrying `d307e097…`, where pristine `main` returned `{"servingAuthority":"legacy"}`.
+- `resolve.cjs --hub system-cli-orchestration` returns an `action: "route"` decision carrying `d307e097…`, where pristine `main` returned `{"servingAuthority":"legacy"}`.
 - `compiled-route-guard.cjs` exits 0; `compiled-route-manifest.cjs freshness` reports `fresh` with selected and current hashes equal.
 - `compiled-route-sync.cjs --verify` passes its move simulation for all five hubs.
 - The bin vitest suite and the manifest test suite pass from the final state.

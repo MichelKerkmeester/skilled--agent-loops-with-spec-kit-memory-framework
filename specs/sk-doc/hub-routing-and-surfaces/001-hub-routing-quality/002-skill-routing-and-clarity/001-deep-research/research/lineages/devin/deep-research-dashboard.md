@@ -32,7 +32,7 @@ Reducer-generated observability surface for the active research packet.
 
 | # | Focus | Track | Ratio | Findings | Status |
 |---|-------|-------|-------|----------|--------|
-| 1 | cli-external-orchestration and cli-classifier hubs with their mode packets | - | 0.90 | 7 | complete |
+| 1 | system-cli-orchestration hub with its mode packets | - | 0.90 | 7 | complete |
 | 2 | mcp-tooling hub and mcp-code-mode | - | 0.85 | 7 | complete |
 | 3 | standalone skills cli-orca, sk-git, sk-prompt, sk-vision | - | 0.80 | 7 | complete |
 | 4 | system-skill-advisor, system-spec-kit, command and agent docs, runtime mirrors and generators | - | 0.90 | 8 | complete |

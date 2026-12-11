@@ -48,7 +48,7 @@ Two further audit caveats worth stating plainly, both legitimate:
 |-----|----------|-------------------|-----------------------|----------------|----------------------------|------------------|
 | sk-prompt | PASS (agg 100) | 4 | 4 | 4/4 | yes (agg 100 -> 58) | none |
 | mcp-tooling | PASS (agg 98) | 13 | 13 | 13/13 | yes (agg -> 94) | none |
-| cli-external-orchestration | PASS | 7 | 7 | 7/7 | yes | none |
+| system-cli-orchestration | PASS | 7 | 7 | 7/7 | yes | none |
 | system-deep-loop | PASS (agg 99) | 20 | 20 | 20/20 | yes (agg 99 -> 98) | none |
 | sk-code | PASS (agg 93) | 30 | 15 | 15/15 | yes (agg 93 -> 92) | none |
 | sk-doc | PASS | 32 | 32 | 32/32 | yes | none |
@@ -73,7 +73,7 @@ Two further audit caveats worth stating plainly, both legitimate:
 |-----|-----|---------|----------------|-------------|----------------|
 | sk-prompt | yes | 3 (SP-001/002/004) | **3/3 (100%)** | 3/3 | none — every sample hit the exact expected mode AND expected leaf |
 | mcp-tooling | yes | 3 (MT-001/002/003) | **3/3 (100%)** | 1/3 | MT-002 missing `mcp_tools.md`; MT-003 missing `mcp_wiring.md` (surfaced `tool_surface.md` instead). No **mode** confusion |
-| cli-external-orchestration | yes | 3 (CE-001/002/003) | **3/3 (100%)** | 3/3 | none — CE-003 correctly `defer`/disambiguation; CE-002 leaf superset (2 gold + 2 extras) |
+| system-cli-orchestration | yes | 3 (CE-001/002/003) | **3/3 (100%)** | 3/3 | none — CE-003 correctly `defer`/disambiguation; CE-002 leaf superset (2 gold + 2 extras) |
 | system-deep-loop | yes | 3 (MO-001/002/003) | **3/3 (100%)** | 2/3 | MO-003 `ai-council` missing `scoring_rubric.md` + 3 non-gold extras. No **mode** confusion |
 | sk-code | **no** | — | — (infra gap) | — | agent errored/timed out — no data |
 | sk-doc | **no** | — (infra gap) | — | — | dispatched but did not finish within turn budget; outputs-dir empty, no report JSON — not fabricated |

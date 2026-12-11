@@ -82,13 +82,13 @@ exit=0
 $ T013 compiled-route probe from 002, p = "Earlier you replied: I ran /deep:review on the hook changes. Now: Refactor the session store module to remove duplicated locking code", output cut to 120 columns
 sk-code {"hubId":"sk-code","action":"route","selectionKind":"single","targets":[{"backendKind":"review-cache","packetId"
 sk-doc {"hubId":"sk-doc","action":"defer","selectionKind":null,"targets":[],"effectivePolicyHash":"7d4bb86f5c38a128e4e63
-cli-external-orchestration {"hubId":"cli-external-orchestration","action":"defer","selectionKind":null,"targets":[],"eff
+system-cli-orchestration {"hubId":"system-cli-orchestration","action":"defer","selectionKind":null,"targets":[],"eff
 exit=0
 
 $ the same probe, p = "Refactor the session store module to remove duplicated locking code"
 sk-code {"hubId":"sk-code","action":"defer","selectionKind":null,"targets":[],"effectivePolicyHash":"fa67ec3ab8531b8a01e
 sk-doc {"hubId":"sk-doc","action":"defer","selectionKind":null,"targets":[],"effectivePolicyHash":"7d4bb86f5c38a128e4e63
-cli-external-orchestration {"hubId":"cli-external-orchestration","action":"defer","selectionKind":null,"targets":[],"eff
+system-cli-orchestration {"hubId":"system-cli-orchestration","action":"defer","selectionKind":null,"targets":[],"eff
 exit=0
 
 $ node --input-type=module -e "<print stripLeadingPastedReply(argv[1]) from runtime/dist/runtime/lib/prompt-policy.js>" "<each pasted prompt above>"

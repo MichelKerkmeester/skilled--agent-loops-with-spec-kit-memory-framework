@@ -190,7 +190,7 @@
     ],
     "causal_summary": "Phase 009's fixes exist only on local Skilled main, and Barter's `base.json` still records an older commit because `record-base` could not resolve the pin",
     "created_at": "2026-11-20T16:45:57Z",
-    "last_save_at": "2026-11-21T07:44:36.716Z",
+    "last_save_at": "2026-12-11T15:09:20.419Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -200,13 +200,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4099811b808035497752c73c4511fbdb5b61ccf4b68751ef537aaeee5f8f5d9a",
+    "source_fingerprint": "sha256:ef4b7451c43bba8d4c7b2ff76a36ee513c8ff0d99a45b21af2435f8ab948c356",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "f56972844a9959dafdbbd5f013546077b5e220d6af9fb51c43c31cdd2ce1e605",
       "plan.md": "dcf1e369e26df61e99f101f68ca7b180371ed7a8c6c67fb3108454d6413a1e49",
       "tasks.md": "b83b55748f9916a4869df2c33eeb49622ec6d6bba7ad287e84c22fdc03a86936",
-      "implementation-summary.md": "f79b40bc1abc19fb4295906135dfccbdb60c8b9cf9fc76983daa7f26f5b15d07"
+      "implementation-summary.md": "739a2dfb36ed9fe1896eb825a1be6af61d917be720d27d9ffbf1f8e95409b7bb"
     },
     "last_active_at": null
   }

@@ -1,0 +1,33 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/runtime-lifecycle/003-cli-hermes-deprecation/003-regeneration-and-alignment-sweep",
+  "description": "After the source edits, three derived layers still carried Hermes: the compiled-routing closure fell back to legacy routing for two hubs",
+  "keywords": [
+    "source",
+    "edits",
+    "three",
+    "derived",
+    "layers",
+    "still",
+    "carried",
+    "hermes",
+    "compiled-routing",
+    "closure",
+    "fell",
+    "back",
+    "legacy",
+    "routing",
+    "two",
+    "hubs"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.268Z",
+  "specId": "003",
+  "folderSlug": "regeneration-and-alignment-sweep",
+  "parentChain": [
+    "system-cli-orchestration",
+    "runtime-lifecycle",
+    "003-cli-hermes-deprecation"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

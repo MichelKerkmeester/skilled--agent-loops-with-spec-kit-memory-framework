@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 002 [sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/002-cli-codex/spec]"
-description: "Rewrite the cli-codex skill README at .opencode/skills/cli-external-orchestration/cli-codex/README.md purpose-first on the refined template from phase 001, using the mcp-obsidian exemplar as the standard."
+description: "Rewrite the cli-codex skill README at .opencode/skills/system-cli-orchestration/cli-codex/README.md purpose-first on the refined template from phase 001, using the mcp-obsidian exemplar as the standard."
 trigger_phrases:
   - "cli codex readme"
   - "codex readme revisit"
@@ -17,7 +17,7 @@ _memory:
     next_safe_action: "Execute phase 002 work: rewrite the cli-codex README per tasks.md"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration/cli-codex/README.md"
+      - ".opencode/skills/system-cli-orchestration/cli-codex/README.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-scaffold/002-cli-codex"
@@ -56,7 +56,7 @@ _memory:
 
 ### Problem Statement
 
-The cli-codex README at `.opencode/skills/cli-external-orchestration/cli-codex/README.md` still carries the older tabular reference-card style and predates the mcp-obsidian pilot standard. Its body leans on AT A GLANCE tables, a TROUBLESHOOTING table and an FAQ, and it opens with a feature list before it states the reader's problem. The frontmatter version field reads 1.5.0.0 while the changelog folder already holds entries through v1.8.0.0, so the version field has drifted from the changelog head. The mcp-obsidian pilot proved the standard: narrative, purpose-first documents in the Human Voice Rules, validated by the sk-doc README validator. The cli-codex README has not yet been brought to that standard.
+The cli-codex README at `.opencode/skills/system-cli-orchestration/cli-codex/README.md` still carries the older tabular reference-card style and predates the mcp-obsidian pilot standard. Its body leans on AT A GLANCE tables, a TROUBLESHOOTING table and an FAQ, and it opens with a feature list before it states the reader's problem. The frontmatter version field reads 1.5.0.0 while the changelog folder already holds entries through v1.8.0.0, so the version field has drifted from the changelog head. The mcp-obsidian pilot proved the standard: narrative, purpose-first documents in the Human Voice Rules, validated by the sk-doc README validator. The cli-codex README has not yet been brought to that standard.
 
 ### Purpose
 
@@ -88,8 +88,8 @@ Rewrite the cli-codex README purpose-first per the refined template from phase 0
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.opencode/skills/cli-external-orchestration/cli-codex/README.md` | Modify | Purpose-first rewrite per the refined template: one-line pitch, problem-first OVERVIEW, capability sections, version bump |
-| `.opencode/skills/cli-external-orchestration/cli-codex/changelog/v<version>.md` | Add | Changelog entry for the bumped version, following the existing `vX.Y.Z.W.md` convention |
+| `.opencode/skills/system-cli-orchestration/cli-codex/README.md` | Modify | Purpose-first rewrite per the refined template: one-line pitch, problem-first OVERVIEW, capability sections, version bump |
+| `.opencode/skills/system-cli-orchestration/cli-codex/changelog/v<version>.md` | Add | Changelog entry for the bumped version, following the existing `vX.Y.Z.W.md` convention |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/002-cli-codex/spec.md` | Create | Phase specification (this file) |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/002-cli-codex/plan.md` | Create | Phase implementation plan |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/002-cli-codex/tasks.md` | Create | Phase task list |

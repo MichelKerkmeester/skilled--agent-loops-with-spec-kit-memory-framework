@@ -44,7 +44,7 @@ Correctness, including the operator review focus (children 002-006 judged agains
 - `.skilled/skills/system-spec-kit/runtime/tests/hooks/spec-gate-core.test.mjs:310-320`
 - `.skilled/skills/system-spec-kit/ROUTER.md:36-40,160-165`
 - `.skilled/skills/system-spec-kit/SKILL.md:88-95`
-- `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md:148-156`
+- `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md:148-156`
 - `.skilled/skills/system-deep-loop/deep-research/feature-catalog/loop-lifecycle/fanout-dispatch.md:49-60`
 - child packet docs: `002/spec.md`, `002/acceptance-criteria.md`, `003/spec.md`, `003/acceptance-criteria.md`, `003/tasks.md`, `004/spec.md`, `004/acceptance-criteria.md`, `005/spec.md`, `005/acceptance-criteria.md`, `006/spec.md`, `006/acceptance-criteria.md`, `006/tasks.md`
 
@@ -75,7 +75,7 @@ None.
 3. **The opt-in flag has no public documentation** -- `.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:35` -- `--allow-single-lineage` is registered in `FANOUT_FLAGS` and is required by every direct one-lineage fixture and by the runbook command, but it appears in none of the flag tables (`.skilled/commands/deep/research.md:110-122`, `.skilled/commands/deep/review.md:88-95`) and the refusal message is required to omit it.
    Finding class: undocumented escape hatch, deliberate but unstated.
    Scope proof: runner and both command pages are in the declared scope; the runbook is a listed scope file.
-   Affected surface hints: `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md:153`, `.skilled/skills/system-deep-loop/deep-research/feature-catalog/loop-lifecycle/fanout-dispatch.md:49-60`.
+   Affected surface hints: `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md:153`, `.skilled/skills/system-deep-loop/deep-research/feature-catalog/loop-lifecycle/fanout-dispatch.md:49-60`.
    Case: an operator whose direct runner call is refused is told to leave the runner for the single-executor workflow. If they must stay on the runner, their only in-repo discovery path is a bare flag inside one runbook command with no sentence explaining when to add it.
 
 4. **The value form of the opt-in is refused and the message hides the opt-in** -- `.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:3397-3405` -- `parseArgs` assigns the next non-`--` token as a flag value (`:113-118`), and the guard tests `args.allowSingleLineage !== true`, so any caller who writes the flag with a token after it gets a string and is refused.

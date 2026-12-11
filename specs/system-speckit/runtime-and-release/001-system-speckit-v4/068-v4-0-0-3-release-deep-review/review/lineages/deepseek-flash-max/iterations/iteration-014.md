@@ -58,8 +58,8 @@ No new P0/P1. F003's line-number correction is a refinement recorded here; the f
 
 ## Coverage Honesty (for the synthesis matrix)
 
-- Read or executed with receipts: fan-out dispatch/write path, reducer and synthesis close-out, locks/fencing/authority, spec-gate hooks, validation engine and rules, retrieval and trigger index, generated metadata, both cli hubs, advisor front door, cross-skill contracts, mirrors.
-- Partial: `runtime/lib/continuity/**` (read only via callers), `runtime/cli/optimizer/**`, `system-spec-kit/shared/{embeddings,algorithms}`, `deep-improvement` scripts, deep-ai-council assets and prompts, `cli-classifier/benchmark`, most playbook prose (command blocks only).
+- Read or executed with receipts: fan-out dispatch/write path, reducer and synthesis close-out, locks/fencing/authority, spec-gate hooks, validation engine and rules, retrieval and trigger index, generated metadata, the cli hub, advisor front door, cross-skill contracts, mirrors.
+- Partial: `runtime/lib/continuity/**` (read only via callers), `runtime/cli/optimizer/**`, `system-spec-kit/shared/{embeddings,algorithms}`, `deep-improvement` scripts, deep-ai-council assets and prompts, most playbook prose (command blocks only).
 - Not reviewed: `runtime/cli/doctor/**` consumers, `system-spec-kit/templates/**`, `system-skill-advisor/runtime/stress-test/**`, `.skilled/commands/**` outside the deep-review assets, and the other two lineages' exclusive slices.
 
 ## Dead Ends

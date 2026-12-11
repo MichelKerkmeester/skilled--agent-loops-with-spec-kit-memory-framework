@@ -74,7 +74,7 @@ Notable lines: `spec.md.tmpl:318`, `:423` and `:433` answer the benchmark's own 
 | `S/runtime/cli/tests/template-fill-guidance.vitest.ts` | Checks fill-note shape only (GOOD then WEAK); its fixtures name no task |
 | `S/manual-testing-playbook/template-authoring/level-1-packet-authored-from-card.md:79` | A test brief that asks a model to describe this feature; a test input like the benchmark brief, not guidance. Phase 018 decides whether it moves to the new task |
 | `S/benchmark/reports/2026-10-25--model-eval--authoring-baseline/README.md` | A record of a past run |
-| `cli-external-orchestration/cli-codex/README.md:238` | About `codex exec`, which has no quiet flag |
+| `system-cli-orchestration/cli-codex/README.md:238` | About `codex exec`, which has no quiet flag |
 | `S/runtime/data/trigger-index.json`, `S/runtime/cli/retrieval/fixtures/` | Generated; CI rebuilds them |
 
 ## Guard surfaces

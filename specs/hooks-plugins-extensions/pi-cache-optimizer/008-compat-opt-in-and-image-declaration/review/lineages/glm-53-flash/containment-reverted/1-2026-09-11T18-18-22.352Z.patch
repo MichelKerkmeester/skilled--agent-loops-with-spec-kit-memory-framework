@@ -542,10 +542,10 @@ index 9e4e98e885..9de9d6b3a6 100644
 +    assert.ok(first.includes(key), `the shared block lost ${key}`);
 +  }
 +});
-diff --git a/.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md b/.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md
+diff --git a/.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md b/.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md
 index a98f64323d..ce8aac5921 100644
---- a/.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md
-+++ b/.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md
+--- a/.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md
++++ b/.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md
 @@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, execution flow, sour
  
  Devin receives the session goal through `.opencode/hooks/goal/devin/goal-inject.mjs`, registered in `.devin/hooks.v1.json` under both `SessionStart` and `UserPromptSubmit`. The adapter reads the native `session_id` from the payload, resolves the workspace from `cwd` or `DEVIN_PROJECT_DIR`, and returns the active-goal brief as `hookSpecificOutput.additionalContext`. When the session is bound to a packet, the brief is rendered from that packet's `goal.md` durable slice on every turn, frontmatter excluded, and a `[goal_resend_pending]` line follows the brief while the operator copy is behind the file.
@@ -1024,10 +1024,10 @@ index 69c7b00c15..2ea305be32 100644
    });
  
    it('accepts a non-canonical doc that omits the _memory block (continuity is single-source in implementation-summary.md)', () => {
-diff --git a/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json b/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json
+diff --git a/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json b/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json
 index e5e33b7a19..7b012f2b31 100644
---- a/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json
-+++ b/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json
+--- a/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json
++++ b/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json
 @@ -15,7 +15,7 @@
      "deep-loop",
      "fan-out"

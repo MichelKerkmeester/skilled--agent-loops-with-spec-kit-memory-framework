@@ -883,17 +883,6 @@
       ]
     },
     {
-      "id": "finding-4-3-tracked-clutter-with-broken-links-8-of-468-tracked-symlinks-dangle-in-the-clone-",
-      "text": "**Tracked clutter with broken links: 8 of 468 tracked symlinks dangle in the clone, two also dangle in the maintainer worktree, and four point at the maintainer's absolute home path.** Known: `.opencode/plugins/sk-vision.js`. Shipped broken (worktree too): `.skilled/changelog/cli-jev/cli-usage` and `.skilled/changelog/cli-jev/parent`. Machine-bound, dead by construction for every external user: four symlinks under `specs/.../review/lineages/.../scratch/` whose targets sit under `/Users/michelkerkmeester/...`. No observed failure names any of these; the cost is visual and semantic noise on clone inspection. [INFERENCE: `git ls-files -s` census filtered to mode 120000 plus an existence loop over all 468 in the clone, and a worktree re-check of the two `.skilled` links, this iteration]",
-      "addedAtIteration": 4,
-      "sources": [
-        "README.md:16, 154-217, 1254, 1329-1331, 1505 (reads and greps, this iteration)",
-        ".skilled/repo-rules/prevent-overengineering.md (full, this iteration)",
-        "o2-fresh-clone probes: per-runtime listings, MCP config cats, tracked-symlink census, trigger-index and advisor runs, `bun install` + `bun run build`, symlink-resolution check",
-        "Packet state: config, state JSONL, strategy, findings registry `openQuestions`"
-      ]
-    },
-    {
       "id": "finding-5-3-all-seven-runtime-surfaces-ship-tracked-first-session-machinery-the-first-use-ga",
       "text": "**All seven runtime surfaces ship tracked first-session machinery; the First Use gap is documentation coverage, not missing wiring.** The clone's runtime dirs are all real tracked trees (`.opencode` 58, `.pi` 169, `.claude` 80, `.codex` 71, `.cursor` 78, `.devin` 44, `.hermes` 111 tracked files) [INFERENCE: `git ls-files` counts in the clone, this iteration]. `.claude/SYNC.md` documents the model: whole-dir symlinks for skills, generated per-file command mirrors, a guarded `.claude/agents/` fork, and `settings.json` as hand-authored and unmirrorable [SOURCE: .claude/SYNC.md:33] [SOURCE: .claude/SYNC.md:39] [SOURCE: .claude/SYNC.md:111]. The carried iteration-1 gap stands: the first-use example names only OpenCode while six other runtimes ship equivalent surfaces (registry entry, not re-read this iteration).",
       "addedAtIteration": 5,

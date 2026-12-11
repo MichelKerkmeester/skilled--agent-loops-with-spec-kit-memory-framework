@@ -9,7 +9,7 @@ Parent routing-reference claims versus the live compiled-routing runtime and all
 
 ## Actions Taken
 - Read the four parent reference documents and captured exact line ranges for carrier coverage, serving authority, demotion-to-telemetry, and bundle-rule claims.
-- Enumerated the seven hubs named by the parent reference: `sk-code`, `sk-doc`, `sk-design`, `sk-prompt`, `mcp-tooling`, `system-deep-loop`, and `cli-external-orchestration`.
+- Enumerated the seven hubs named by the parent reference: `sk-code`, `sk-doc`, `sk-design`, `sk-prompt`, `mcp-tooling`, `system-deep-loop`, and `system-cli-orchestration`.
 - Parsed each hub's `hub-router.json`, `mode-registry.json`, and `leaf-manifest.json`; verified all seven shared `smart-routing.md` files exist and contain a fenced routing projection.
 - Inspected and executed the public compiled-route front door, then traced its resolver through the compiled runtime engine and representative compiled hub routers.
 - Compared the relevant parent-reference lines with the pre-`3c94775856` versions to classify each discrepancy.

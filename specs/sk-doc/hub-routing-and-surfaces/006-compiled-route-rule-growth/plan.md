@@ -160,7 +160,7 @@ Trigger: a test in `.skilled/bin/tests/` that passed in the baseline fails after
 | Surface | Current Role | Action | Verification |
 |---------|--------------|--------|--------------|
 | sk-code, mcp-tooling and sk-design `registry-compiler.cjs` | Produce `compositionRules` and `bundleRules` by enumerating every subset | Update | The measurement script prints 25, 154 and 4 |
-| system-deep-loop, cli-external-orchestration, sk-doc and cli-classifier `registry-compiler.cjs` | Produce rule lists without a subset loop | Unchanged | `rg -c '1 << ' <file>` prints nothing for each |
+| system-deep-loop, system-cli-orchestration and sk-doc `registry-compiler.cjs` | Produce rule lists without a subset loop | Unchanged | `rg -c '1 << ' <file>` prints nothing for each |
 | `exactBundle` in the three routers | Reads `routingModel.bundleRules` | Comment only | `rg -c 'always finds an exact match' <file>` prints nothing |
 | `assertComposition` in `005-decision-evaluator/lib/decision-contract.cjs` | Rejects a bundle with no rule | Unchanged. It is the check that turns a wide tie into the legacy sentinel | The compiled route tests pass |
 | `computeBasePolicyHash` and the activation manifests | Pin a hash of the compiled policy | Refresh sk-code and mcp-tooling. sk-design keeps its four rules and its hash | `compiled-route-manifest.cjs freshness` prints `"fresh":true` |

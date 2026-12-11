@@ -43,7 +43,7 @@ contextType: "general"
 
 - [x] T004 Pass the corpus test files as a glob (`.github/workflows/chart-corpus.yml`, `.github/workflows/diagram-corpus.yml`, three sk-design READMEs). Commit `6bb42a9f5a`.
 - [x] T005 Refresh the two sk-doc README baselines with each test's `--write` mode (`.skilled/skills/sk-doc/scripts/tests/code-folder/`). Commit `c807a36cab`.
-- [x] T006 Add "opencode go route" to the harness intent and regenerate the intent signals and compiled graph (`.skilled/skills/cli-external-orchestration/ROUTER.md`). Commit `f090583b7d`.
+- [x] T006 Add "opencode go route" to the harness intent and regenerate the intent signals and compiled graph (`.skilled/skills/system-cli-orchestration/ROUTER.md`). Commit `f090583b7d`.
 - [x] T007a Show the glob command in the three `sk-create-goal` READMEs (`.skilled/skills/sk-doc/sk-create-goal/scripts/`). Commit `1ffd2213e9`.
 - [x] T007b Replace three bare `(( ))` counters in the staleness checker (`.skilled/skills/system-spec-kit/runtime/cli/spec/check-template-staleness.sh`). Commit `f15ba37e94`.
 - [x] T007c Pause before re-taking a released workflow lock and poll every 25 ms (`.skilled/skills/system-spec-kit/runtime/cli/core/workflow.ts`). Commit `c6a15ded43`.
@@ -120,7 +120,7 @@ contextType: "general"
 ## Testing Checklist
 
 - [x] CHK-020 [P0] All acceptance criteria met. Evidence: the five workflows conclude `success` on main.
-- [x] CHK-021 [P0] Manual testing complete. Evidence: `compiled-route.cjs --hub cli-external-orchestration --prompt "run this review over the opencode go route"` routes to `cli-deepseek-harness`.
+- [x] CHK-021 [P0] Manual testing complete. Evidence: `compiled-route.cjs --hub system-cli-orchestration --prompt "run this review over the opencode go route"` routes to `cli-deepseek-harness`.
 - [x] CHK-022 [P1] Edge cases tested. Evidence: "use cli-opencode with the opencode-go deepseek model" still routes to `cli-opencode`.
 - [x] CHK-023 [P1] Error scenarios validated. Evidence: the directory form still fails on Node 22, which is the failure the glob replaces.
 <!-- /ANCHOR:testing -->

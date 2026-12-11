@@ -1,7 +1,7 @@
 {
   "level": "1",
   "specFolder": "commands/002-doctor-audit-and-fixes/002-doctor-audit-followups/026-doctor-run-followups",
-  "description": "The test required every uncommented example line to turn its switch on, but `JEVFEATURE=0` lines are kill switches whose written value turns a feature",
+  "description": "",
   "keywords": [
     "test",
     "required",
@@ -11,7 +11,6 @@
     "line",
     "turn",
     "switch",
-    "jevfeature",
     "lines",
     "kill",
     "switches",

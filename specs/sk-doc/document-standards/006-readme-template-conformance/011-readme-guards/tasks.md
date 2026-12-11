@@ -46,7 +46,7 @@ contextType: "general"
 - [x] T004 Put the three quoted phrases in code spans (`$D/sk-create-readme/references/readme/quality-and-checklist.md`). Verify: `hard blockers: 0`. Evidence: 0, down from 1 at HEAD.
 - [x] T005 Add the two tests and run them first (`$D/scripts/tests/test_structure_validation.py`). Verify: the block test fails. Evidence: `1 failed, 1 passed`.
 - [x] T006 Add `validate_readme_diagrams` (`$D/shared/scripts/validate_document.py`). Verify: the tests pass and no tracked README is flagged. Evidence: `14 passed`, `readmes 1303 hits 0`, `PARITY PASS`.
-- [x] T007 Run the canary writer (`cli-external-orchestration/cli-cursor/README.md`). Verify: both checkers pass. Evidence: one marker block with three entries, `fail=0` from both, `VALID`.
+- [x] T007 Run the canary writer (`system-cli-orchestration/cli-cursor/README.md`). Verify: both checkers pass. Evidence: one marker block with three entries, `fail=0` from both, `VALID`.
 - [x] T008 [P] Run the other 18 writers four at a time. Verify: each exits 0 and changes only its listed lines. Evidence: 19 exits of `0`, both checkers `files=19 pass=19 fail=0`, every diff line matches its change list.
 - [x] T009 [P] Run 19 reviewers four at a time. Verify: each returns a verdict. Evidence: 18 `VERDICT: PASS`, 1 `VERDICT: FAIL`.
 - [x] T010 Confirm and apply the finding (`sk-design/sk-design-md-generator/README.md`). Verify: the marker reason is true. Evidence: a `.opencode/specs/` folder exists inside an archived research run, but `ls -d .opencode/specs` at the root fails, so the reason now says "absent at this repository's root". The checker still passes.

@@ -880,7 +880,7 @@ Correction 2026-10-25: this block forces the removal and runs `branch -D` withou
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [x] T017 Frontier review of the report and the runs (`scratch/review/T017.txt`). Read `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` first. Write the brief with the first block and send it with the second. Verify: `test -s "$PHASE/scratch/review/T017.txt" && echo REVIEW_FILE_OK` prints `REVIEW_FILE_OK` and `grep -cvE '^(P0|P1|P2) |^NO FINDINGS$' "$PHASE/scratch/review/T017.txt"` prints `0`, which means every line is a finding or the file holds the single line `NO FINDINGS`.
+- [x] T017 Frontier review of the report and the runs (`scratch/review/T017.txt`). Read `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` first. Write the brief with the first block and send it with the second. Verify: `test -s "$PHASE/scratch/review/T017.txt" && echo REVIEW_FILE_OK` prints `REVIEW_FILE_OK` and `grep -cvE '^(P0|P1|P2) |^NO FINDINGS$' "$PHASE/scratch/review/T017.txt"` prints `0`, which means every line is a finding or the file holds the single line `NO FINDINGS`.
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"

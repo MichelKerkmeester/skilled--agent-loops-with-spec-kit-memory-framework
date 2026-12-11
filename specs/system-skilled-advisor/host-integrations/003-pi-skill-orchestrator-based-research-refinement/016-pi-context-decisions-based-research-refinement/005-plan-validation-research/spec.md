@@ -65,7 +65,7 @@ Give each planned phase and each open plan decision a verdict backed by the advi
 ### Measured Behavior
 ```text
 $ printf '%s' '{"prompt":"Refactor the session store module to remove duplicated locking code"}' | node .skilled/bin/skill-advisor.cjs advisor_recommend --json - --format json
-top 3: sk-code:0.82 | sk-doc:0.82 | cli-external-orchestration:0.82
+top 3: sk-code:0.82 | sk-doc:0.82 | system-cli-orchestration:0.82
 
 $ printf '%s' '{"prompt":"Earlier you replied: I updated the README with sk-doc conventions and committed it with sk-git. Now: Refactor the session store module to remove duplicated locking code"}' | node .skilled/bin/skill-advisor.cjs advisor_recommend --json - --format json
 top 3: sk-doc:0.9268 | sk-git:0.82 | sk-code:0.82

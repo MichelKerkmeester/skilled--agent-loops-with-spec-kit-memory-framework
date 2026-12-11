@@ -45,7 +45,6 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      "repo-rules/communication.md",
       "scratch/baseline-validate-commands.txt",
       "scratch/baseline-package-skill.txt",
       "scratch/baseline-hvr-selftest.txt",
@@ -81,12 +80,6 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "communication.md",
-        "kind": "doc",
-        "path": "repo-rules/communication.md",
         "source": "derived"
       },
       {
@@ -202,11 +195,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Overview One",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "`sk-communication` rewrites agent output into \"plain English\" and never says what that means",
     "created_at": "2026-08-31T20:29:05.884Z",
-    "last_save_at": "2026-10-07T18:14:04.836Z",
+    "last_save_at": "2026-12-11T15:11:20.787Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

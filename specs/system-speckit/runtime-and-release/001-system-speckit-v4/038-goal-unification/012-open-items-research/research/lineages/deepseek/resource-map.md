@@ -93,6 +93,6 @@ Derived from the iteration sources-read lists. Paths are repository-relative; hi
 
 - `specs/**/review/lineages/**`, `specs/**/research/lineages/**` — prior review and research state
 - `specs/sk-doc/020-hyphen-naming-convention/.../census/symlink-mode-manifest.json` — recorded citation
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.md` — cites two paths that have moved
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.md` — cites two paths that have moved
 - `specs/system-speckit/033-system-speckit-v4/032-recorded-findings-closure/016-cross-session-operator-items/*` — cross-session operator item records
 - `specs/system-speckit/033-system-speckit-v4/030-spec-kit-simplification-research/012-pre-existing-test-repair/tasks.md` — repair record

@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The router sends four authoring intents to `references/templates/template-guide.md`, a 1,200-line guide",
     "created_at": "2026-10-23T11:27:23Z",
-    "last_save_at": "2026-11-10T05:48:31.788Z",
+    "last_save_at": "2026-12-11T15:09:26.071Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +221,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:fcd7c54ae980cfb0d1b397e4c15adced617f1bcdb0a0b40287c46fa537ff9b4d",
+    "source_fingerprint": "sha256:7ab1e8d63ef8e5534d44a8ce983048a3c29f9ac6bca359e27db5caf71f21c3e6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "6c2ae6e10eef8fc5fd2a8a92c75a3d5d86c6bff88c850ee4af3eb7f31d3dfec7",
-      "plan.md": "521eef2fccf9da3155b8b6538abf9fc73ce876d20c73d11768d0e54042df265d",
-      "tasks.md": "43fa9b73de8753478ba2cf3693e291d0f23295a82ffadd1b2e6689359ca7df98",
+      "plan.md": "01fca26b4b612d6cc9f9ee2d720511b3de831a2a9e8f6e5297406c579b509554",
+      "tasks.md": "29d32d7d588a0a3199dd33bddc86fc0051e4b0f4b86f8dbe8634dc4a440e7829",
       "implementation-summary.md": "0e062aba3e0f46e661f54866afd75741b7513d61502ad6927ba5904b376d8905"
     },
     "last_active_at": null

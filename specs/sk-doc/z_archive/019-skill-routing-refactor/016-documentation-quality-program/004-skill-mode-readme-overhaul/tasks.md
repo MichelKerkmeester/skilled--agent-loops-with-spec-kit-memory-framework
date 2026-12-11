@@ -42,7 +42,7 @@ trigger_phrases:
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [x] T001 Read `skill-readme-template.md`, the `cli-external-orchestration/cli-claude-code/README.md` exemplar, and one bare README to calibrate voice and depth.
+- [x] T001 Read `skill-readme-template.md`, the `system-cli-orchestration/cli-claude-code/README.md` exemplar, and one bare README to calibrate voice and depth.
 - [x] T002 Confirm the fourteen targets and their current state by line count and header scan (eleven bare sk-doc modes, two sk-code surfaces, `sk-git`).
 - [x] T003 Write the shared swarm brief (template, exemplar, HVR, sourcing rules, special cases for the surfaces and `sk-git`).
 

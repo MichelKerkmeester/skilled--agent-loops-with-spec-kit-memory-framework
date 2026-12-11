@@ -47,8 +47,8 @@ In-process advisor probe on advisor 2.0.3.0, skills at 0.8 or above
 fix the container orchestration config => sk-code:0.820, mcp-code-mode:0.820, mcp-browser-use:0.820
 fix the code in the parser => sk-code:0.826, local-webflow:0.820
 rewrite this prompt so it is shorter => sk-prompt:0.884, sk-doc:0.820, sk-code:0.820
-run the doctor update check => cli-classifier:0.820, sk-doc:0.820, system-skilled-doctor:0.820
-update the plan for the mode rollout => system-spec-kit:0.820, cli-external-orchestration:0.820
+run the doctor update check => sk-doc:0.820, system-skilled-doctor:0.820
+update the plan for the mode rollout => system-spec-kit:0.820, system-cli-orchestration:0.820
 
 Anchor trace from the same scorer: each lift above at exactly 0.820 that names
 no skill came from the lexical clause, with raw lexical scores 0.50 to 1.00

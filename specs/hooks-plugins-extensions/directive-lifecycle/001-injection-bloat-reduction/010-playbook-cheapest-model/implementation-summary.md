@@ -18,9 +18,9 @@ _memory:
     next_safe_action: "Port the delta to skilled/v4.0.0.0 on operator approval"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/"
-      - ".opencode/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/"
-      - ".opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/session-lifecycle-bridges.md"
+      - ".opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/"
+      - ".opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/"
+      - ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/session-lifecycle-bridges.md"
     session_dedup:
       fingerprint: "sha256:fbd1722f492be533769dc029814ad6b94923d9d2eea380217c9f23c68387ecba"
       session_id: "2026-08-08-hooks-002-010"

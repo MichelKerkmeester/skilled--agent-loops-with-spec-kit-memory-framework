@@ -429,11 +429,11 @@
       2
     ],
     [
-      "cli-external-orchestration",
+      "system-cli-orchestration",
       4
     ],
     [
-      "cli-external-orchestration/071-cli-hermes-creation",
+      "system-cli-orchestration/071-cli-hermes-creation",
       1
     ],
     [
@@ -443,10 +443,6 @@
     [
       "cli-hermes",
       3
-    ],
-    [
-      "cli-jev",
-      2
     ],
     [
       "cli-opencode",
@@ -643,10 +639,6 @@
     [
       "isProjectionEnabled()",
       1
-    ],
-    [
-      "jev",
-      2
     ],
     [
       "main",

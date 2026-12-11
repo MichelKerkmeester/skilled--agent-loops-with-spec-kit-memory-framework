@@ -13,7 +13,7 @@ This prompt pack renders the per-iteration context for the `@deep-review` LEAF a
 
 STATE SUMMARY (auto-generated):
 Iteration: 2 of 5
-Dimension: security — shell and git invocation in cite-drift-scan.mjs (batched git reads, --rebuild-redirects writes, --jev/--out paths, spaced paths), quoting and argument handling in check-source-tags-helper.sh and check-frontmatter-values-helper.sh, untrusted file content reaching exec/eval or regex (ReDoS) in the helpers and validate_document.py, and path traversal in any file the tools write. Run every command with working directory /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/090-deep-review-okf-adoption (that exact path; no other). Write the three artifacts before the budget runs out; if a write command fails, fix the path and retry it.
+Dimension: security — shell and git invocation in cite-drift-scan.mjs (batched git reads, --rebuild-redirects writes, --out paths, spaced paths), quoting and argument handling in check-source-tags-helper.sh and check-frontmatter-values-helper.sh, untrusted file content reaching exec/eval or regex (ReDoS) in the helpers and validate_document.py, and path traversal in any file the tools write. Run every command with working directory /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/090-deep-review-okf-adoption (that exact path; no other). Write the three artifacts before the budget runs out; if a write command fails, fix the path and retry it.
 Prior Findings: P0=0 P1=0 P2=2
 Dimension Coverage: correctness (1/4)
 Traceability: core=see strategy overlay=see strategy
@@ -26,7 +26,7 @@ Stop policy: max-iterations (convergence is telemetry only; all 5 iterations run
 
 Review Iteration: 2 of 5
 Mode: review
-Dimension: security — shell and git invocation in cite-drift-scan.mjs (batched git reads, --rebuild-redirects writes, --jev/--out paths, spaced paths), quoting and argument handling in check-source-tags-helper.sh and check-frontmatter-values-helper.sh, untrusted file content reaching exec/eval or regex (ReDoS) in the helpers and validate_document.py, and path traversal in any file the tools write. Run every command with working directory /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/090-deep-review-okf-adoption (that exact path; no other). Write the three artifacts before the budget runs out; if a write command fails, fix the path and retry it.
+Dimension: security — shell and git invocation in cite-drift-scan.mjs (batched git reads, --rebuild-redirects writes, --out paths, spaced paths), quoting and argument handling in check-source-tags-helper.sh and check-frontmatter-values-helper.sh, untrusted file content reaching exec/eval or regex (ReDoS) in the helpers and validate_document.py, and path traversal in any file the tools write. Run every command with working directory /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/090-deep-review-okf-adoption (that exact path; no other). Write the three artifacts before the budget runs out; if a write command fails, fix the path and retry it.
 Review Target: specs/system-speckit/050-open-knowledge-format-adoption (spec-folder: packet docs plus the shipped code and docs listed below)
 Review Scope Files: 
 - .gitignore

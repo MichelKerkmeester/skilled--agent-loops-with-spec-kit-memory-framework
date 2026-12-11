@@ -1,0 +1,28 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/031-cli-pi-creation/014-pi-devin-cursor-parity-alignment",
+  "description": "`cli-pi` was built to structurally mirror `cli-devin`/`cli-cursor` from the start (phase 003's skill packet, phases 005/006/008's designs), but a",
+  "keywords": [
+    "cli-pi",
+    "structurally",
+    "mirror",
+    "cli-devin",
+    "cli-cursor",
+    "start",
+    "phase",
+    "skill",
+    "packet",
+    "phases",
+    "designs"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.723Z",
+  "specId": "014",
+  "folderSlug": "pi-devin-cursor-parity-alignment",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "031-cli-pi-creation"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

@@ -1,0 +1,22 @@
+{
+  "level": "2",
+  "specFolder": "sk-doc/document-standards/003-changelog-system/007-changelog-voice-rewrite/006-system-cli-orchestration-changelogs",
+  "description": "Phase 6: system-cli-orchestration-changelogs",
+  "keywords": [
+    "phase",
+    "system-cli-orchestration-changelogs"
+  ],
+  "lastUpdated": "2026-11-15T15:54:02.328Z",
+  "specId": "006",
+  "folderSlug": "system-cli-orchestration-changelogs",
+  "parentChain": [
+    "sk-doc",
+    "document-standards",
+    "003-changelog-system",
+    "007-changelog-voice-rewrite"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "15-11-26_16-54__phase-006-rewrote-184-system-cli-orchestration.md"
+  ]
+}

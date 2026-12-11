@@ -18,5 +18,5 @@ EVIDENCE: <command proving docs now match runtime>
 RISK: <what this could break and how you checked>
 
 FINDING hooksReadme
-FILES YOU OWN: .opencode/skills/cli-external-orchestration/cli-opencode/scripts/hooks/README.md (ONLY)
+FILES YOU OWN: .opencode/skills/system-cli-orchestration/cli-opencode/scripts/hooks/README.md (ONLY)
 TASK: devin-02:F3 — this README documents the `codex/` sibling hook directory but omits the live `devin/` hook directory, which exists on disk in the same folder. List the real subdirectories and files present, then add the missing `devin/` coverage so the README matches the directory.

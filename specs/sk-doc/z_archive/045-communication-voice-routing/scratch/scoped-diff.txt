@@ -43,7 +43,7 @@ index 2f8938ec29..00bb6c0657 100644
  - **Pipeline Routing (Branch B):** The external-cli path runs through the package's `external-cli-project` entrypoint, so every cli-* rewrite passes the same privacy routing, fidelity validation, and exact-original fallback as the local provider path. A denied route, dispatch failure, or rejected rewrite returns the byte-exact original.
  - **Supported External CLIs:** The six supported external CLI skills are `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-opencode`, and `cli-pi`.
 +- **The Standard Reaches Branch A Only:** Branches B and C hand the target to another model under the package's own one-line copy-editing instruction, `COPY_EDITING_INSTRUCTION` in `src/config/local-provider.ts` and `src/runtime/external-cli-projection.ts`. That instruction is a compiled package constant carried in the versioned prompt profile, so it is changed under the package gate rather than from a command file. An external or local rewrite is therefore held to fidelity validation and the exact-original fallback, not to the Human Voice Rules.
- - **Preload Requirement:** The executing agent must read `.opencode/skills/cli-external-orchestration/<cli-skill>/SKILL.md` prior to external dispatch.
+ - **Preload Requirement:** The executing agent must read `.opencode/skills/system-cli-orchestration/<cli-skill>/SKILL.md` prior to external dispatch.
 diff --git a/.opencode/commands/rewrite/response.md b/.opencode/commands/rewrite/response.md
 index 9ddf93cb3c..06a32b5aca 100644
 --- a/.opencode/commands/rewrite/response.md

@@ -78,11 +78,11 @@
       ".opencode/skills/system-deep-loop/runtime/scripts/fanout-pool.cjs",
       ".opencode/skills/system-deep-loop/runtime/tests/unit/write-containment.vitest.ts",
       ".opencode/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts",
-      ".opencode/commands/deep/assets/deep-research-auto.yaml",
-      ".opencode/commands/deep/assets/deep-research-confirm.yaml",
-      ".opencode/commands/deep/assets/deep-review-auto.yaml",
-      ".opencode/commands/deep/assets/deep-review-confirm.yaml",
-      ".opencode/skills/system-deep-loop/SKILL.md"
+      ".opencode/skills/system-deep-loop/SKILL.md",
+      ".opencode/skills/system-deep-loop/deep-research/references/protocol/loop-protocol.md",
+      ".opencode/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md",
+      ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/README.md",
+      ".opencode/skills/system-deep-loop/runtime/feature-catalog/fanout/fanout-run.md"
     ],
     "entities": [
       {
@@ -176,33 +176,27 @@
         "source": "derived"
       },
       {
-        "name": "deep-research-auto.yaml",
-        "kind": "config",
-        "path": ".opencode/commands/deep/assets/deep-research-auto.yaml",
-        "source": "derived"
-      },
-      {
-        "name": "deep-research-confirm.yaml",
-        "kind": "config",
-        "path": ".opencode/commands/deep/assets/deep-research-confirm.yaml",
-        "source": "derived"
-      },
-      {
-        "name": "deep-review-auto.yaml",
-        "kind": "config",
-        "path": ".opencode/commands/deep/assets/deep-review-auto.yaml",
-        "source": "derived"
-      },
-      {
-        "name": "deep-review-confirm.yaml",
-        "kind": "config",
-        "path": ".opencode/commands/deep/assets/deep-review-confirm.yaml",
-        "source": "derived"
-      },
-      {
         "name": "SKILL.md",
         "kind": "doc",
         "path": ".opencode/skills/system-deep-loop/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "loop-protocol.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-deep-loop/deep-research/references/protocol/loop-protocol.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-run.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-deep-loop/runtime/feature-catalog/fanout/fanout-run.md",
         "source": "derived"
       },
       {
@@ -228,11 +222,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The fan-out runner snapshots dirty paths outside the lineage directory before dispatch, and after the lane it treats every tracked file that changed outside that directory as the leaf's write",
     "created_at": "2026-09-20T08:33:39.751Z",
-    "last_save_at": "2026-11-10T06:05:57.726Z",
+    "last_save_at": "2026-12-11T15:11:21.350Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

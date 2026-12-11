@@ -58,10 +58,8 @@ The scan flagged placeholder objectives in 15 goals. Its objective test matches 
 
 ## 4. DECISION AND CRITERION PLACEHOLDERS
 
-The scan flagged placeholder decision text in 17 goals and placeholder criterion text in 17 goals. These are the same 17 packet paths. Its checks look for the literal decision marker `| D1 | [The decision` and bracketed completion bullets. (`scratch/goal-corpus-scan.json:12,23-5510`; `scratch/goal-corpus-scan.cjs:46-47,57-60,88`.)
+The scan flagged placeholder decision text in 15 goals and placeholder criterion text in 15 goals. These are the same 15 packet paths. Its checks look for the literal decision marker `| D1 | [The decision` and bracketed completion bullets. (`scratch/goal-corpus-scan.json:12,23-5510`; `scratch/goal-corpus-scan.cjs:46-47,57-60,88`.)
 
-- `specs/cli-classifier/001-cli-jev-creation/001-jev-contract-research-and-pin`
-- `specs/cli-classifier/001-cli-jev-creation/002-cli-jev-skill-packet`
 - `specs/sk-design/018-sk-design-parent-v2/001-sk-create-chart/026-embedded-style-reference`
 - `specs/sk-design/018-sk-design-parent-v2/001-sk-create-chart/027-evilcharts-style-reference`
 - `specs/sk-design/018-sk-design-parent-v2/001-sk-create-chart/028-closeout`
@@ -78,16 +76,15 @@ The scan flagged placeholder decision text in 17 goals and placeholder criterion
 - `specs/system-speckit/runtime-and-release/001-system-speckit-v4/038-goal-unification/010-repo-wide-goal-research`
 - `specs/system-speckit/runtime-and-release/001-system-speckit-v4/038-goal-unification/012-open-items-research`
 
-The 15 objective-placeholder paths in section 3 are a subset of these 17; the two additional paths are the two `cli-jev` goals. The scan summary reports 17 goals with any placeholder marker, not 49 distinct goals, because the placeholder categories overlap. (`scratch/goal-corpus-scan.json:11-14,23-5510`; `scratch/goal-corpus-scan.cjs:57-60,81-90`.)
+These 15 paths are the same set as the objective-placeholder paths in section 3. The scan summary reports 15 goals with any placeholder marker, not 49 distinct goals, because the placeholder categories overlap. (`scratch/goal-corpus-scan.json:11-14,23-5510`; `scratch/goal-corpus-scan.cjs:57-60,81-90`.)
 
 ---
 
 ## 5. CRITERION COUNTS OUTSIDE THREE TO SEVEN
 
-The scan counted 36 goals with fewer than three or more than seven checked completion bullets. The count is mechanical: it extracts checkbox bullets from the completion anchor and flags counts below 3 or above 7. (`scratch/goal-corpus-scan.json:14,23-5510`; `scratch/goal-corpus-scan.cjs:46-47,69-70,90`.)
+The scan counted 35 goals with fewer than three or more than seven checked completion bullets. The count is mechanical: it extracts checkbox bullets from the completion anchor and flags counts below 3 or above 7. (`scratch/goal-corpus-scan.json:14,23-5510`; `scratch/goal-corpus-scan.cjs:46-47,69-70,90`.)
 
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation` — 11.
-- `specs/cli-classifier/002-cli-jev-hub-migration/005-playbook-reverification-and-closeout` — 10.
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation` — 11.
 - `specs/hooks/011-pi-fast-mode-w-subagent-support` — 0.
 - `specs/sk-code/code-surfaces/003-sk-code-obsidian-surface` — 0.
 - `specs/sk-communication/006-sk-communication-clarity` — 9.
@@ -129,7 +126,7 @@ The scan includes scratch fixture paths because its scope is every discovered no
 
 ## 6. BINDING TABLES BY STYLE
 
-The scan found 55 goals with a binding anchor: 16 whose rows all match its exact per-child-row pattern and 39 classified as range, glob or prose style. The pattern requires a table row whose second cell is a backticked `NNN-slug/goal.md`; it is the scan's classifier, not a validator result. (`scratch/goal-corpus-scan.json:17-20,23-5510`; `scratch/goal-corpus-scan.cjs:48-52,72-74,93`.)
+The scan found 53 goals with a binding anchor: 16 whose rows all match its exact per-child-row pattern and 37 classified as range, glob or prose style. The pattern requires a table row whose second cell is a backticked `NNN-slug/goal.md`; it is the scan's classifier, not a validator result. (`scratch/goal-corpus-scan.json:17-20,23-5510`; `scratch/goal-corpus-scan.cjs:48-52,72-74,93`.)
 
 The 16 exact per-child-row packets are:
 
@@ -150,20 +147,18 @@ The 16 exact per-child-row packets are:
 - `specs/system-speckit/runtime-and-release/001-system-speckit-v4/038-goal-unification`
 - `specs/system-speckit/runtime-and-release/001-system-speckit-v4/041-skilled-source-root-migration`
 
-The 39 range, glob or prose-style packets are:
+The 37 range, glob or prose-style packets are:
 
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/001-deep-research`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/002-hermes-contract-pin`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/003-deep-loop-executor-support`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/004-cli-hermes-skill-packet`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/005-hermes-runtime-folder`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/006-hermes-hook-and-plugin-layer`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/007-hermes-model-registry-and-routing`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/008-hermes-playbook-and-catalog`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/009-docs-governance-and-closeout`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation`
-- `specs/cli-classifier/001-cli-jev-creation`
-- `specs/cli-classifier/002-cli-jev-hub-migration`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/001-deep-research`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/002-hermes-contract-pin`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/003-deep-loop-executor-support`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/004-cli-hermes-skill-packet`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/005-hermes-runtime-folder`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/006-hermes-hook-and-plugin-layer`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/007-hermes-model-registry-and-routing`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/008-hermes-playbook-and-catalog`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/009-docs-governance-and-closeout`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation`
 - `specs/hooks/016-cache-optimizer-absorbs-deep-pi/001-reclaim-deepseek-direct-ownership`
 - `specs/hooks/016-cache-optimizer-absorbs-deep-pi/002-port-cache-economics`
 - `specs/hooks/016-cache-optimizer-absorbs-deep-pi/003-port-retry-loop-guard`
@@ -198,7 +193,7 @@ The 39 range, glob or prose-style packets are:
 
 Twelve packets have one or more detected phase children without a `goal.md`. The scan summary's `parentsWithGoallessChildren: 10` counts rows that both have a binding section and missing child goals. Two additional parent packets have missing child goals but no binding section, so the union is 12. Four of the 12 are phase-child packets that themselves contain deeper children; the scan's role field is based on whether the goal's own folder sits inside a packet. (`scratch/goal-corpus-scan.json:15-21,23-5510`; `scratch/goal-corpus-scan.cjs:29-35,44,53-57,63,77,91-95`.)
 
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation` — 6 child folders lack a goal.
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation` — 6 child folders lack a goal.
 - `specs/hooks/011-pi-fast-mode-w-subagent-support` — 3 lack a goal; this packet also has no binding section.
 - `specs/sk-code/code-surfaces/003-sk-code-obsidian-surface` — 13 lack a goal; this packet also has no binding section.
 - `specs/sk-communication/006-sk-communication-clarity` — 16 lack a goal.
@@ -230,15 +225,15 @@ The count is based on the scan's `parentWithoutBinding` predicate, which exclude
 
 Forty goals classified as phase children also carry a binding section. This count is derived from the corpus rows' `role` and `hasBinding` fields; the scan classifies a child by the presence of a parent `spec.md`, then records the binding anchor separately. (`scratch/goal-corpus-scan.cjs:44,48,61-78`; `scratch/goal-corpus-scan.json:23-5510`.)
 
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/001-deep-research`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/002-hermes-contract-pin`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/003-deep-loop-executor-support`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/004-cli-hermes-skill-packet`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/005-hermes-runtime-folder`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/006-hermes-hook-and-plugin-layer`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/007-hermes-model-registry-and-routing`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/008-hermes-playbook-and-catalog`
-- `specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/009-docs-governance-and-closeout`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/001-deep-research`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/002-hermes-contract-pin`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/003-deep-loop-executor-support`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/004-cli-hermes-skill-packet`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/005-hermes-runtime-folder`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/006-hermes-hook-and-plugin-layer`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/007-hermes-model-registry-and-routing`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/008-hermes-playbook-and-catalog`
+- `specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/009-docs-governance-and-closeout`
 - `specs/hooks/016-cache-optimizer-absorbs-deep-pi/001-reclaim-deepseek-direct-ownership`
 - `specs/hooks/016-cache-optimizer-absorbs-deep-pi/002-port-cache-economics`
 - `specs/hooks/016-cache-optimizer-absorbs-deep-pi/003-port-retry-loop-guard`
@@ -279,7 +274,7 @@ The validator extracts the durable slice after frontmatter and before the log an
 
 When a binding anchor exists, the validator only examines targets returned from `bindingRowTarget`. That function reads the second table cell, accepting a Markdown link target, a backticked path or a plain cell containing `/` or `\\`. Blank cells, separator rows and cells without a path-like marker are ignored. For a parsed target it checks literal path existence and that the resolved path remains inside the packet; a missing or escaping target produces `SPECDOC_SUFFICIENCY_006`. It does not parse the phase column, expand ranges or globs, infer omitted phases, require a `goal.md` filename, or verify that every child has a row. (`.skilled/skills/system-spec-kit/runtime/lib/validation/spec-doc-structure.ts:1064-1080,1083-1109,1111-1134`.)
 
-Those limits explain why the scan can report 39 range, glob or prose tables and why `parentsWithUnboundChildren: 0` is restricted to the scan's exact-row method. The validator also does not enforce the template's three-to-seven criterion guidance or detect bracketed objective, decision or criterion placeholders. Therefore the scan's 36 criterion-count outliers and 17 placeholder-bearing goals are not implied to be validator failures. (`.skilled/skills/system-spec-kit/runtime/lib/validation/spec-doc-structure.ts:1050-1080`; `.skilled/skills/system-spec-kit/templates/addons/goal.md.tmpl:49,99-105`; `scratch/goal-corpus-scan.cjs:48-60,69-78`.)
+Those limits explain why the scan can report 37 range, glob or prose tables and why `parentsWithUnboundChildren: 0` is restricted to the scan's exact-row method. The validator also does not enforce the template's three-to-seven criterion guidance or detect bracketed objective, decision or criterion placeholders. Therefore the scan's 35 criterion-count outliers and 15 placeholder-bearing goals are not implied to be validator failures. (`.skilled/skills/system-spec-kit/runtime/lib/validation/spec-doc-structure.ts:1050-1080`; `.skilled/skills/system-spec-kit/templates/addons/goal.md.tmpl:49,99-105`; `scratch/goal-corpus-scan.cjs:48-60,69-78`.)
 
 ---
 

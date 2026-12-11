@@ -22,7 +22,7 @@ contextType: "implementation"
 | Aspect | Value |
 |--------|-------|
 | **Language/Stack** | Markdown |
-| **Framework** | A skill packet inside the cli-external-orchestration hub |
+| **Framework** | A skill packet inside the system-cli-orchestration hub |
 | **Storage** | `cli-codex/SKILL.md` and its changelog folder |
 | **Testing** | sk-doc document validation; the compiled-route guard |
 

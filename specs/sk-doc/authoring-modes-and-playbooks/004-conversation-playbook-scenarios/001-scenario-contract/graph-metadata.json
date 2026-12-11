@@ -52,7 +52,6 @@
       ".skilled/skills/sk-doc/leaf-manifest.json",
       "scratch/fleet-before.json",
       "scratch/fleet-after.json",
-      ".skilled/manual-testing-playbook/doctor-commands/doctor-routing-helper-handoff.md",
       ".github/workflows/playbook-operator-contract.yml",
       "scratch/importers.txt",
       ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/SKILL.md"
@@ -122,12 +121,6 @@
         "name": "fleet-after.json",
         "kind": "config",
         "path": "scratch/fleet-after.json",
-        "source": "derived"
-      },
-      {
-        "name": "doctor-routing-helper-handoff.md",
-        "kind": "doc",
-        "path": ".skilled/manual-testing-playbook/doctor-commands/doctor-routing-helper-handoff.md",
         "source": "derived"
       },
       {
@@ -201,11 +194,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "A playbook scenario has no way to script a conversation",
     "created_at": "2026-11-01T21:03:57Z",
-    "last_save_at": "2026-11-10T05:26:04.554Z",
+    "last_save_at": "2026-12-11T15:08:54.179Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,11 +215,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e89d015075cecff9f22a380c569814b0723981852dc831a19e761b7c34b76dc5",
+    "source_fingerprint": "sha256:1da2b2dba12d4e1688e2eb57f1f0979e30355ed86ace9d23b5f1acfe6dfcb664",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "ed7ba349e0550b9a9cda0a95b53d2ce814e9ede300e9f9feeb49e35eef656e81",
-      "plan.md": "707e58c21df098ad07a2efb4edc2536ecacd837ffc7b3ee1b4f1dd22b2101a29",
+      "plan.md": "029209d318f4112bbd55960c1a69a440484130c9f59f774a984f7577424234f7",
       "tasks.md": "324b7ff04075c2b93f2b0f1583150da33efa87543f85c57c7647c184bfc4dfb4",
       "implementation-summary.md": "024135ba1630b54c253e29870cd5a0a715f8d9a9fa1b8dca6fc03d2739400a57"
     },

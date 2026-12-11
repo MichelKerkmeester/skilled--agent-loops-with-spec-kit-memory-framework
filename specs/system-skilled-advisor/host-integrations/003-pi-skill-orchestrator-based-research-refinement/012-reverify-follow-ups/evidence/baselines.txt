@@ -1,8 +1,7 @@
 # Baselines before any phase 12 edit, 2026-09-27T15:29:52Z, HEAD d6e0388d3e
 
 ## compiled-route-guard.cjs
-  cli-external-orchestration  fresh
-  cli-jev                     fresh
+  system-cli-orchestration  fresh
   mcp-tooling                 fresh
   sk-code                     fresh
   sk-design                   fresh
@@ -47,7 +46,7 @@ none
 Total issues: 0
 ✅ VALID: .skilled/skills/system-skill-advisor/manual-testing-playbook/compat-and-disable/global-disable-flag.md
 Total issues: 0
-✅ VALID: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md
+✅ VALID: .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md
 Total issues: 0
 
 Note: the package validator above SKIPs the advisor package, because all 47 scenarios are routing-gold, so it never opens CP-003 or CP-004.

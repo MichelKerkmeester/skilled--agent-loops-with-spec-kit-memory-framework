@@ -91,7 +91,7 @@ $ rg -n '38 of the 42' .skilled/skills/sk-doc/sk-create-command/assets/command-c
 
 $ opencode --version
 opencode v2.3.0
-$ rg -n 'verified against OpenCode' .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md
+$ rg -n 'verified against OpenCode' .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md
 78:**Verified versions.** This skill was verified against OpenCode 2.1.4 and OpenCode 1.19.4 on 2026-10-24.
 ```
 <!-- /ANCHOR:measured-behavior -->
@@ -121,7 +121,7 @@ $ rg -n 'verified against OpenCode' .skilled/skills/cli-external-orchestration/c
 | `.skilled/skills/system-deep-loop/runtime/tests/integration/bootstrap-stdin.vitest.ts` | Create | Runs a script with a socket and a never-closed pipe on stdin |
 | `.skilled/skills/system-spec-kit/package.json` | Modify | The top-level build attests the runtime dist |
 | `.skilled/skills/sk-doc/sk-create-command/assets/command-contract.json` | Modify | The coverage sentence |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/` docs | Modify | Verified-version lines and any flag gap found on 2.3.0 |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/` docs | Modify | Verified-version lines and any flag gap found on 2.3.0 |
 | `.skilled/skills/system-skill-advisor/runtime/` scorer, metadata and golden test | Modify | The two routes, if a variant clears the floors |
 <!-- /ANCHOR:scope -->
 

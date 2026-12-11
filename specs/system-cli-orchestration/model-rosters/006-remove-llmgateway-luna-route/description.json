@@ -1,0 +1,29 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/model-rosters/006-remove-llmgateway-luna-route",
+  "description": "The operator rule of 2026-10-28 says GPT models run only on the GPT provider: cli-codex, or Pi's `openai` route, never through DevPass",
+  "keywords": [
+    "operator",
+    "rule",
+    "says",
+    "gpt",
+    "models",
+    "run",
+    "only",
+    "provider",
+    "cli-codex",
+    "openai",
+    "route",
+    "never",
+    "devpass"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.094Z",
+  "specId": "006",
+  "folderSlug": "remove-llmgateway-luna-route",
+  "parentChain": [
+    "system-cli-orchestration",
+    "model-rosters"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

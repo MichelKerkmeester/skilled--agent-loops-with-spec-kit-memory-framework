@@ -16,7 +16,6 @@ import ast, re
 _pk = open(SKILLS + 'sk-doc/sk-create-skill/scripts/package_skill.py').read()
 _m = re.search(r'^RENDER_STAGED_CODES = (\([^)]*\))', _pk, re.M)
 staged = set(ast.literal_eval(_m.group(1))) if _m and os.environ.get('RENDER_STAGED_OFF') != '1' else set()
-env = dict(os.environ, JEV_FEATURES='0'); warn = invalid = skipped = advisory = 0
 for f in files:
     if not os.path.isfile(f): continue
     if f.startswith(SKILLS) and f[len(SKILLS):] in exempt:

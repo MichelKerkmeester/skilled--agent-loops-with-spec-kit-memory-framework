@@ -46,7 +46,7 @@ Pre-move checks. Nothing here changes a tracked file.
 - [x] T006 [ORC] Confirm `lsof -nP | grep -F "$WT/.opencode/"` prints nothing, so no daemon holds a file inside the tree
 - [x] T007 [ORC] Write `PRE_MOVE_SHA`, the R1 to R3 rollback commands and the output of `readlink ~/.config/git/hooks/*` into the log before any state change (`goal.md`)
 - [x] T008 [ORC] Snapshot `skill-graph.sqlite`, `skill-graph-daemon-lease.sqlite` and `skills/.state/advisor/skill-graph-generation.json` to a dated directory outside the repository
-- [x] T009 [ORC] Read `cli-pi/SKILL.md` and the child preamble before composing the first unit brief (`.opencode/skills/cli-external-orchestration/cli-pi/SKILL.md:189-217`)
+- [x] T009 [ORC] Read `cli-pi/SKILL.md` and the child preamble before composing the first unit brief (`.opencode/skills/system-cli-orchestration/cli-pi/SKILL.md:189-217`)
 - [x] T010 [DSF] Unit `pre-move-baseline`: tracked count per top-level entry, link classes, dangling links across `.opencode`, the six runtime directories and `specs`, ignored entries and empty-blob count (`scratch/pre-move-baseline.tsv`)
 - [x] T011 [ORC] Re-run `git ls-files .opencode | wc -l` and the dangling count, and compare T010 with the authoring baseline: 17,767 files, 16 entries, 208 links, 8 dangling (4 inside the tree, 4 under `specs/`), 12 ignored entries, 10 empty-blob files (measured at `048d16d725`: 17,773 files and 18 ignored entries, the rest as at authoring)
 - [x] T012 [ORC] Confirm `git ls-files .skilled` prints only the placeholder path and `find .skilled -mindepth 1` prints only that path and its directory

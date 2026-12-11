@@ -30,8 +30,8 @@ trigger_phrases: []
 
 | ID | Severity | Classification | File and lines | Status |
 |---|---|---|---|---|
-| f-detailed-cursor-catalog | P1 | must-fix | cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:28-36,48-70 | verified |
-| f-root-cursor-catalog | P2 | optional | cli-external-orchestration/feature-catalog/feature-catalog.md:69-77 | verified |
+| f-detailed-cursor-catalog | P1 | must-fix | system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:28-36,48-70 | verified |
+| f-root-cursor-catalog | P2 | optional | system-cli-orchestration/feature-catalog/feature-catalog.md:69-77 | verified |
 
 ## Alignment verdict
 

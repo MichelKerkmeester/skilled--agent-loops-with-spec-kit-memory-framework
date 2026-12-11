@@ -37,7 +37,7 @@ Dispatch blocked by <skill> hard-rule(s):
   • [<rule-id>] <rule message>
 ```
 
-The 41 checks currently registered in `lib/dispatch-rule-checks.mjs` (`CHECKS`), with the messages the declaring skill's sidecar carries:
+The checks registered in `lib/dispatch-rule-checks.mjs` (`CHECKS`), with the messages the declaring skill's sidecar carries:
 
 | Check id | Satisfied when |
 |---|---|
@@ -53,14 +53,6 @@ The 41 checks currently registered in `lib/dispatch-rule-checks.mjs` (`CHECKS`),
 | `command-v-cursor-agent-required` | A command invoking `cursor-agent` resolves a `cursor-agent` executable on `PATH` |
 | `command-v-devin-required` | A command invoking `devin` resolves a `devin` executable on `PATH` |
 | `command-v-pi-required` | A command invoking `pi` resolves a `pi` executable on `PATH` |
-| `jev-stdin-bounded` | A judgment whose state comes from stdin also feeds or closes stdin (`</dev/null`, a pipe, or a heredoc) |
-| `jev-choice-option-cardinality` | A `jev choice` command passes at least two `-o`/`--option` values |
-| `jev-score-level-cardinality` | A `jev score` command passes at least two `-l`/`--level` values |
-| `jev-value-not-with-run` | No `--value` flag on `jev run` |
-| `jev-custom-endpoint-required` | A `--provider custom` judgment names `--endpoint` or carries `JEV_ENDPOINT` |
-| `jev-no-inline-credential` | No credential variable is assigned inline on a `jev` or `jev-mcp` command |
-| `jev-mcp-host-only` | No `jev-mcp` server is started from a shell |
-| `command-v-jev-required` | A command invoking `jev` resolves a `jev` executable on `PATH` |
 | `non-interactive-permission-mode-risk` | A `claude -p`/`--print` command runs with `--dangerously-skip-permissions` or `--permission-mode bypassPermissions` |
 | `headless-only` | A dsh dispatch uses the headless profile and one task |
 | `stdin-dash-required` | A dsh dispatch ends with a lone `-` and closes stdin after sending the prompt |
@@ -137,7 +129,7 @@ cli-dispatch/
 
 | File | Responsibility |
 |---|---|
-| `lib/dispatch-rule-checks.mjs` | The hard-rule engine. `readHardRules` reads the `hard-rules.json` sidecar beside a SKILL.md (a JSON array of rule objects, no library). `CHECKS` holds the 41 pure check functions, enumerated as `KNOWN_CHECKS`. `evaluate` runs the rules against a command and returns only the violated ones, mapping `block`/`error` severity to `block` and everything else to `warn`; `evaluateDispatch` holds every dispatch in a chain to its own packet's rules. Imports Node builtins only. |
+| `lib/dispatch-rule-checks.mjs` | The hard-rule engine. `readHardRules` reads the `hard-rules.json` sidecar beside a SKILL.md (a JSON array of rule objects, no library). `CHECKS` holds the pure check functions, enumerated as `KNOWN_CHECKS`. `evaluate` runs the rules against a command and returns only the violated ones, mapping `block`/`error` severity to `block` and everything else to `warn`; `evaluateDispatch` holds every dispatch in a chain to its own packet's rules. Imports Node builtins only. |
 | `lib/dispatch-audit.mjs` | Runtime-neutral audit core. `DISPATCH_SHAPES` is the shared dispatch registry. `inspectDispatch` classifies a dispatch (tokenizing the shell command, distinguishing `direct`/`ambiguous`/`none`). `resolveDispatchPackets` returns every packet a command dispatches to, in order, and `resolveDispatchCommands` every dispatch with its unwrapped text; `matchDispatchShape` records the first packet the resolver names. `extractDispatchMeta` pulls model/target/duration/exit/size hints. `buildAuditLine` scrubs secrets, truncates, and formats one JSONL line. `appendAuditLog` does the size-rotated append. `recordDispatch` runs the whole pipeline. Never writes stdout/stderr, never throws past its boundary. |
 | `claude/dispatch-preflight-lint.mjs`, `codex/` and `devin/` siblings | PreToolUse adapters. Through `evaluateDispatch`, each dispatch in a chain is evaluated against its own packet's rules. A `block` denies with the rule's reason; `warn` attaches an advisory. Fast-exit on non-dispatch commands, fail open on any internal error. |
 | `claude/dispatch-audit-posttooluse.mjs`, `codex/` and `devin/` siblings | PostToolUse adapters feeding the audit core after a Bash/exec call completes. Observe-only, never emit a permission decision. |
@@ -206,6 +198,6 @@ Expected result: `ok`, with no module-resolution error (confirms the OpenCode ad
 - [`../README.md`](../README.md): the unified hooks tree this concern lives in, with the full kill-switch index and coverage matrix.
 - [`../injection-contract.md`](../injection-contract.md): the advisory's exact injected text and its visibility to the operator.
 - [`../shared/README.md`](../shared/README.md): the shared kill-switch resolver the adapters use.
-- [`../../skills/cli-external-orchestration/cli-opencode/SKILL.md`](../../skills/cli-external-orchestration/cli-opencode/SKILL.md): the primary hard-rule declarer these checks enforce.
+- [`../../skills/system-cli-orchestration/cli-opencode/SKILL.md`](../../skills/system-cli-orchestration/cli-opencode/SKILL.md): the primary hard-rule declarer these checks enforce.
 
 <!-- A few Pi adapters keep a literal long specifier left from the link-based layout; it resolves only through the test alias. -->

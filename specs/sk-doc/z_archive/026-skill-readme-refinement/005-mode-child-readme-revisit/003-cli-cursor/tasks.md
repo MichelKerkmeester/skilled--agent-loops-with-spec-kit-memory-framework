@@ -44,7 +44,7 @@ _memory:
 
 - [x] T001 [P0] Read the refined README template (`.opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md`) and record its section model and required-section rule [evidence: section model `1. AT A GLANCE` through `9. RELATED DOCUMENTS`; required-section rule `OVERVIEW`; scaffold sections `9`; HVR banned forms em dash, semicolon, Oxford comma]
 - [x] T002 [P0] Read the mcp-obsidian exemplar README (`.opencode/skills/mcp-tooling/mcp-obsidian/README.md`) and record its pitch and OVERVIEW pattern [evidence: pitch blockquote after H1; `Why This Skill Exists` problem-first; capability table `The Plugin Knowledge Layer` inside OVERVIEW]
-- [x] T003 [P0] Read the current README (`.opencode/skills/cli-external-orchestration/cli-cursor/README.md`) and record the baseline: the version field, the `validate_document.py` output and the link state [evidence: version `1.0.0.0` (changelog head `v1.1.0.0`, `SKILL.md` `1.1.0.0`); validator exit `0` issues `0`; HVR baseline em dash `10`, semicolon `7`, oxford `24`; links `12/12` resolve]
+- [x] T003 [P0] Read the current README (`.opencode/skills/system-cli-orchestration/cli-cursor/README.md`) and record the baseline: the version field, the `validate_document.py` output and the link state [evidence: version `1.0.0.0` (changelog head `v1.1.0.0`, `SKILL.md` `1.1.0.0`); validator exit `0` issues `0`; HVR baseline em dash `10`, semicolon `7`, oxford `24`; links `12/12` resolve]
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -52,9 +52,9 @@ _memory:
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [x] T004 [P0] Rewrite the README purpose-first with a one-line pitch blockquote and a problem-first OVERVIEW section (`.opencode/skills/cli-external-orchestration/cli-cursor/README.md`) [evidence: pitch blockquote at line `2`; `## 2. OVERVIEW` problem-first; capability section `The Dispatch Guard Rails` rows `5`]
+- [x] T004 [P0] Rewrite the README purpose-first with a one-line pitch blockquote and a problem-first OVERVIEW section (`.opencode/skills/system-cli-orchestration/cli-cursor/README.md`) [evidence: pitch blockquote at line `2`; `## 2. OVERVIEW` problem-first; capability section `The Dispatch Guard Rails` rows `5`]
 - [x] T005 [P0] Write the remaining README sections per the refined template and preserve every factual detail from the old README (paths, flags, pointers, dispatch details) [evidence: H2 sections `9/9` numbered ALL-CAPS; quick start steps `4`; traps `2`; FAQ items `5`; troubleshooting rows `8`; related docs `10`; deep-loop path `fanout-run.cjs`; memory handback `memory-handback.md`]
-- [x] T006 [P0] Bump the version field in the README frontmatter and add `changelog/<version>.md` with the rewrite entry [evidence: `version: 1.2.0.0`; entry `.opencode/skills/cli-external-orchestration/cli-cursor/changelog/v1.2.0.0.md` matches the field; validator exit `0` issues `0` on the entry]
+- [x] T006 [P0] Bump the version field in the README frontmatter and add `changelog/<version>.md` with the rewrite entry [evidence: `version: 1.2.0.0`; entry `.opencode/skills/system-cli-orchestration/cli-cursor/changelog/v1.2.0.0.md` matches the field; validator exit `0` issues `0` on the entry]
 - [x] T007 [P1] Run a section-by-section diff of the old and new README and record the fact-preservation check [evidence: flags `9/9` (`--output-format`, `--auto-review`, `--sandbox`, `--mode plan`, `--mode ask`, `--force`, `--yolo`, `--trust`, `--reasoning-effort`); models `10/10` allowlist ids (`composer-2.5`, `composer-2.5-fast`, `cursor-grok-4.5-{low,medium,high}[-fast]`, `glm-5.2-high`, `glm-5.2-max`); auth `cursor-agent login` + `CURSOR_API_KEY`/`CURSOR_AUTH_TOKEN`; guard `CURSOR_AGENT=1`/`CURSOR_CONVERSATION_ID`; install `cursor.com/install`]
 <!-- /ANCHOR:phase-2 -->
 
@@ -87,5 +87,5 @@ The cli-cursor README opens with a one-line pitch and a problem-first OVERVIEW, 
 - Parent spec: `../spec.md`
 - Refined template: `.opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md`
 - Exemplar: `.opencode/skills/mcp-tooling/mcp-obsidian/README.md`
-- Target: `.opencode/skills/cli-external-orchestration/cli-cursor/README.md`
+- Target: `.opencode/skills/system-cli-orchestration/cli-cursor/README.md`
 <!-- /ANCHOR:cross-refs -->

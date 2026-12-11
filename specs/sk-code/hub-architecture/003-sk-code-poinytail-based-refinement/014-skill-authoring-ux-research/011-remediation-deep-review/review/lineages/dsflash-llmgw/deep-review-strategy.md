@@ -25,7 +25,7 @@ Review of the changes in commits `191aea6baa..03e31f902b` (base `bb3878b570`) on
 6. `dffd7f98e2` create-skill guidance; leaf-manifest stale message
 7. `479186cfed` advisor name-mention scoring (TS explicit lane; Python mirror)
 8. `eeb6285a8e` `surfaceHint` passthrough; package `engines`
-9. `827e44abc8` cli-classifier vocabulary + compiled graph refresh; freshness panel; CI steps
+9. `827e44abc8` vocabulary + compiled graph refresh; freshness panel; CI steps
 10. `03e31f902b` catalog and package validator false positives
 
 ## 3. REVIEW DIMENSIONS (remaining)
@@ -96,7 +96,7 @@ Review of the changes in commits `191aea6baa..03e31f902b` (base `bb3878b570`) on
 - Completed pivots: 0
 - Failed pivots: 0
 - Audited overrides: 0
-- Swept: Python battery ratio (lead-ruled out), upstream regex depth asymmetry (scan), description.json scoring (grep), cli-jev dangling links (out of range)
+- Swept: Python battery ratio (lead-ruled out), upstream regex depth asymmetry (scan), description.json scoring (grep)
 - Pivot lineage: none (max-iterations stop policy, no divergent pivot)
 - Remaining frontier: security dimension not separately iterated; folded checks only
 <!-- MACHINE-OWNED: END -->

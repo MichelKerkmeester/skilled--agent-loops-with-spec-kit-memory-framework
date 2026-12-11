@@ -34,7 +34,7 @@ POSITIVES = (
 
 def render_types(name, doc_type="reference"):
     """Validate one fixture and return its exit code, payload and render types."""
-    env = dict(os.environ, JEV_FEATURES="0")
+    env = dict(os.environ)
     proc = subprocess.run(
         [sys.executable, "-B", str(VALIDATOR), str(RENDER / name), "--type", doc_type, "--json"],
         cwd=REPO,

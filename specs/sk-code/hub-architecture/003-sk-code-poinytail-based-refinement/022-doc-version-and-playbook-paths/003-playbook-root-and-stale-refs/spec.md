@@ -70,7 +70,7 @@ Root playbook files are checked like scenarios, every root path resolves or has 
 
 ### In Scope
 - RR-1: run `backtickPathChecks` on each package's root file, report-only, with a test that fails before and passes after.
-- RR-2: one ledger row per package with root warnings, RR-2.01 to RR-2.13, each fixed with the narrowest change in the order phase 002 used: correct the path, point at the successor, remove the reference when no successor exists, reword text that is not a repo path, or list it in Remaining.
+- RR-2: one ledger row per package with root warnings, RR-2.02 to RR-2.13, each fixed with the narrowest change in the order phase 002 used: correct the path, point at the successor, remove the reference when no successor exists, reword text that is not a repo path, or list it in Remaining.
 - SR-1 to SR-6: the six stale references.
 
 ### Out of Scope
@@ -84,7 +84,7 @@ Root playbook files are checked like scenarios, every root path resolves or has 
 |-----------|-------------|-------------|
 | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs` | Modify | Check the root file |
 | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/tests/validate-playbook-package.test.cjs` | Modify | A root-file case |
-| 13 root `manual-testing-playbook.md` files | Modify | Correct, remove or reword each backticked path |
+| 12 root `manual-testing-playbook.md` files | Modify | Correct, remove or reword each backticked path |
 | `cli-codex/references/codex-tools.md`, 14 sk-vision catalog files, 3 cli-cursor playbook files, one deep-ai-council scenario, sk-design-diagram `references/import-export/export.md`, one system-spec-kit scenario | Modify | SR-1 to SR-6 |
 | `.skilled/skills/sk-doc/` SKILL.md, ROUTER.md, description.json, hub-router.json, mode-registry.json, `changelog/v2.3.9.0.md` | Modify, Create | sk-doc bump for the validator change |
 <!-- /ANCHOR:scope -->
@@ -112,18 +112,17 @@ Root playbook files are checked like scenarios, every root path resolves or has 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.
 
-### Ledger (20 rows)
+### Ledger (19 rows)
 
 Root warning counts are from `backtickPathChecks` run over each root file on origin/main `b4d4e90192`.
 
 | ID | Item | Before |
 |----|------|--------|
 | RR-1 | Validator checks root files | n/a |
-| RR-2.01 | `cli-classifier` root | 1 |
-| RR-2.02 | `cli-external-orchestration` root | 3 |
-| RR-2.03 | `cli-external-orchestration/cli-codex` root | 1 |
-| RR-2.04 | `cli-external-orchestration/cli-cursor` root | 3 |
-| RR-2.05 | `cli-external-orchestration/cli-opencode` root | 3 |
+| RR-2.02 | `system-cli-orchestration` root | 3 |
+| RR-2.03 | `system-cli-orchestration/cli-codex` root | 1 |
+| RR-2.04 | `system-cli-orchestration/cli-cursor` root | 3 |
+| RR-2.05 | `system-cli-orchestration/cli-opencode` root | 3 |
 | RR-2.06 | `mcp-code-mode` root | 1 |
 | RR-2.07 | `mcp-tooling/mcp-click-up` root | 44 |
 | RR-2.08 | `mcp-tooling/mcp-obsidian` root | 4 |

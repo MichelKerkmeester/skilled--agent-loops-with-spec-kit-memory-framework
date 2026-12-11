@@ -74,21 +74,20 @@ A description is authored once: in a `SKILL.md`, a command `.md` or an agent `.m
 
 ### Stage-1 trim candidates
 
-Planning-time candidates for the seven, each measured with `python3 -c` against the same character count the audit uses. The build re-measures after the edit and may adjust wording; what it may not drop is the KEEP set, the name token, the primary verb, the primary domain noun, any mode suffix and any numeric specificity.
+Planning-time candidates for the six, each measured with `python3 -c` against the same character count the audit uses. The build re-measures after the edit and may adjust wording; what it may not drop is the KEEP set, the name token, the primary verb, the primary domain noun, any mode suffix and any numeric specificity.
 
 | Item | Now | Candidate | What the candidate drops | What it keeps |
 |------|----:|----------:|--------------------------|---------------|
 | `sk-code` | 405 | 128 | The four mode-name enumerations, the em-dash clause, `holds no per-mode logic`, the `mode-registry.json` dispatch tail | `code`, quality and review modes, surface packets, `implement/debug/verify`, stack knowledge |
 | `design` (agent) | 267 | 122 | The three child skill names and the `decides ... via` mechanics | `design`, `sk-design`, values and behavior, Style Reference, charts and diagrams, `LEAF` |
-| `cli-classifier` | 155 | 113 | `Holds no packet-local logic.` | classifier judgment, `cli-jev`, `cli-deem`, hosted and local, transport, `mode-registry.json` |
-| `cli-external-orchestration` | 149 | 109 | `Holds no per-mode logic;` | external CLI dispatch, seven workflow modes, `mode-registry.json`, `workflowMode` |
+| `system-cli-orchestration` | 149 | 109 | `Holds no per-mode logic;` | external CLI dispatch, seven workflow modes, `mode-registry.json`, `workflowMode` |
 | `system-spec-kit` | 147 | 129 | `Unified`, the joining conjunction | spec-folder workflow, context preservation, `Levels 1-3+`, validation, trigger-index, ripgrep retrieval, required for file changes |
 | `sk-doc` | 144 | 123 | `OpenCode-`, `packet goals` | documentation and authoring hub, skills, agents, commands, READMEs, catalogs, playbooks, changelogs, frontmatter |
 | `sk-design` | 135 | 116 | The `that is being asked for` padding | design parent hub, one design identity, the owning mode, `sk-design-fundamentals` |
 
-Candidate text, in order: `Code skill: quality/review workflow modes and read-only surface packets for implement/debug/verify doctrine and stack knowledge.` / `Design specialist across the sk-design modes: values and behavior, Style Reference measurement, charts and diagrams. LEAF.` / `Routes classifier judgment requests to the cli-jev (hosted) or cli-deem (local) transport via mode-registry.json.` / `Parent hub for external CLI dispatch: seven workflow modes routed through mode-registry.json by workflowMode.` / `Spec-folder workflow, context preservation: Levels 1-3+, validation, trigger-index, ripgrep retrieval. Required for file changes.` / `Documentation and component-authoring hub: skills, agents, commands, READMEs, catalogs, playbooks, changelogs, frontmatter.` / `Design parent hub: routes one design identity to the mode owning the decision, starting with sk-design-fundamentals.`
+Candidate text, in order: `Code skill: quality/review workflow modes and read-only surface packets for implement/debug/verify doctrine and stack knowledge.` / `Design specialist across the sk-design modes: values and behavior, Style Reference measurement, charts and diagrams. LEAF.` / `Parent hub for external CLI dispatch: seven workflow modes routed through mode-registry.json by workflowMode.` / `Spec-folder workflow, context preservation: Levels 1-3+, validation, trigger-index, ripgrep retrieval. Required for file changes.` / `Documentation and component-authoring hub: skills, agents, commands, READMEs, catalogs, playbooks, changelogs, frontmatter.` / `Design parent hub: routes one design identity to the mode owning the decision, starting with sk-design-fundamentals.`
 
-Together they cut 562 characters: 1,402 to 840. The project total then stands at 6,289, so the stage-2 pass must find 689 more across the other 55 descriptions, about 12.5 characters each. That is the number to beat, and it is why stage 2 is not optional.
+Together they cut 520 characters: 1,247 to 727. The project total then stands at 6,331, so the stage-2 pass must find 731 more across the other 56 descriptions, about 13 characters each. That is the number to beat, and it is why stage 2 is not optional.
 
 ### Stage-2 rule
 

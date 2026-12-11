@@ -66,7 +66,7 @@ contextType: "general"
 ### Tests and scenario command (REQ-005, REQ-006)
 - [x] T015 Pin the `predicate_grammar`, `checkpoint_options` and `documentation_levels` pointers on plan, implement and complete, finding `K-3` (`$K/system-spec-kit/runtime/cli/tests/test-phase-command-workflows.js`). Verify: the test prints `passed=143 failed=0`, and with one pointer removed from `speckit-implement.yaml` it prints `passed=142 failed=1` and exits 1.
 - [x] T016 Assert that no lifecycle sequence holds `merge_on_clean`, finding `A-3` (`$K/system-deep-loop/runtime/tests/unit/speckit-autopilot-contract.vitest.ts`). Verify: vitest prints 5 passed, and with `merge_on_clean` added to `speckit-implement.yaml` it prints 1 failed.
-- [x] T017 Split the fence-rule check into one `rg` per file, each with that file's wording, finding `B-7` (`$K/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md`). Verify: each of the three `rg` commands the scenario names exits 0.
+- [x] T017 Split the fence-rule check into one `rg` per file, each with that file's wording, finding `B-7` (`$K/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md`). Verify: each of the three `rg` commands the scenario names exits 0.
 
 ### Routing and generated contracts (REQ-007, REQ-008)
 - [x] T018 Add four phrases at the end of `intent_signals`, findings `PRB-01`, `PRB-03`, `PRB-04` and `D-10`, then run `skill_graph_compiler.py --export-json` (`$K/system-spec-kit/graph-metadata.json`). Verify: `run-probes.cjs` prints `pass=14 fail=3`.

@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig",
+  "spec_folder": "system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/002-eval-rig",
+  "parent_id": "system-cli-orchestration/z_archive/018-cli-devin-prompt-quality",
+  "children_ids": [],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "113/002 eval rig",
+      "cli-devin fixtures",
+      "grader harness",
+      "deterministic-check library",
+      "113/002 plan",
+      "113/002 tasks",
+      "113/002 decisions",
+      "113/002 summary"
+    ],
+    "key_topics": [
+      "eval",
+      "rig",
+      "cli-devin",
+      "fixtures",
+      "grader",
+      "harness",
+      "deterministic-check",
+      "library",
+      "plan",
+      "tasks",
+      "decisions",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "grader/harness.cjs",
+      "scripts/dry-run.cjs",
+      "lib/cache.cjs",
+      "grader/dispute.cjs",
+      "scripts/iter1-sanity-gate.cjs",
+      "fixtures/fix-001-hallucinated-cli-flag/task.json",
+      "scripts/deterministic/bundle-gate.cjs",
+      "scripts/deterministic/cwd-check.cjs",
+      "scripts/deterministic/preplanning-regex.cjs",
+      "scripts/deterministic/hallucination-flag.cjs",
+      "grader/prompts/system-grader.md",
+      "grader/prompts/system-skeptic.md",
+      "scripts/cache-reconstruct.cjs",
+      "cache/det/index.jsonl",
+      "cache/grader/index.jsonl"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "harness.cjs",
+        "kind": "file",
+        "path": "grader/harness.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "dry-run.cjs",
+        "kind": "file",
+        "path": "scripts/dry-run.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "cache.cjs",
+        "kind": "file",
+        "path": "lib/cache.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "dispute.cjs",
+        "kind": "file",
+        "path": "grader/dispute.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "iter1-sanity-gate.cjs",
+        "kind": "file",
+        "path": "scripts/iter1-sanity-gate.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "task.json",
+        "kind": "config",
+        "path": "fixtures/fix-001-hallucinated-cli-flag/task.json",
+        "source": "derived"
+      },
+      {
+        "name": "bundle-gate.cjs",
+        "kind": "file",
+        "path": "scripts/deterministic/bundle-gate.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "cwd-check.cjs",
+        "kind": "file",
+        "path": "scripts/deterministic/cwd-check.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "preplanning-regex.cjs",
+        "kind": "file",
+        "path": "scripts/deterministic/preplanning-regex.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "hallucination-flag.cjs",
+        "kind": "file",
+        "path": "scripts/deterministic/hallucination-flag.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "system-grader.md",
+        "kind": "doc",
+        "path": "grader/prompts/system-grader.md",
+        "source": "derived"
+      },
+      {
+        "name": "system-skeptic.md",
+        "kind": "doc",
+        "path": "grader/prompts/system-skeptic.md",
+        "source": "derived"
+      },
+      {
+        "name": "cache-reconstruct.cjs",
+        "kind": "file",
+        "path": "scripts/cache-reconstruct.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "index.jsonl",
+        "kind": "file",
+        "path": "cache/det/index.jsonl",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Eval Rig",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The eval loop in 003 needs (a) a fixture set grounded in real failure modes (not synthetic), (b) a grader harness that produces reproducible scores, (c) a cache that survives free-tier rate-limit pauses, (d) deterministic checks that don't burn grader calls on regex-checkable signals",
+    "created_at": "2026-05-16T19:10:00Z",
+    "last_save_at": "2026-12-11T15:09:09.952Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:9a86615d40db7a62c2b8aa40e83c330fc8c1d75d4404f77b03de8423293f1163",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "d8dcb72c75400ee1586072d4256c9bba2ac30dc4235fd8e43a085697c22252fa",
+      "plan.md": "baf86fb462cca25fd52160fdb9ba67452dc17b90ca63efdec14b7749a7705414",
+      "tasks.md": "8fa6eb29fb0c4b84f7c67803e9901dbf681dad8abf1e99535d1f2ee9a0fc02ad",
+      "decision-record.md": "5f804716301c1f82f05294b6d124783927eaa705c4dee4fcfa1fb977850795b6",
+      "implementation-summary.md": "e3e4bee30f54098cf288424de7d3fa3b90a9d29fd5ee8053a1b1bd4b2610ccdf"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

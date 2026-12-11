@@ -273,7 +273,7 @@ cli-pi
 
 Question:
 ```text
-Which of the 22 open alerts should be fixed? 10 are hono (fix in 4.13.16) in the two shipped lockfiles: system-spec-kit and mcp-code-mode/mcp-server. 9 are aiohttp (fix in 3.14.4) in the zvec-grep benchmark uv.lock. 3 are mcp and opentelemetry-api in uv.lock files inside vendored upstream snapshots under specs/*/context/ (GraphARC-main, jev-cli-main).
+Which of the 22 open alerts should be fixed? 10 are hono (fix in 4.13.16) in the two shipped lockfiles: system-spec-kit and mcp-code-mode/mcp-server. 9 are aiohttp (fix in 3.14.4) in the zvec-grep benchmark uv.lock. 3 are mcp and opentelemetry-api in uv.lock files inside vendored upstream snapshots under specs/*/context/ (GraphARC-main).
 ```
 
 Options:

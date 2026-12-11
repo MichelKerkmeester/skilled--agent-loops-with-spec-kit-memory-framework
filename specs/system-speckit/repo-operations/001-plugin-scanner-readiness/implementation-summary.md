@@ -61,7 +61,6 @@ Shell commands that were assembled as strings now pass their arguments straight 
 | `SECURITY.md` | Created | Vulnerability reporting policy |
 | `.skilled/skills/system-deep-loop/deep-improvement/scripts/model-benchmark/lib/code-task-scorer.cjs` | Modified | Temp-module loading in the runner child |
 | `.skilled/skills/sk-code/sk-code-webflow/assets/scripts/minify-webflow.mjs` | Modified | `execFileSync` for terser |
-| `.skilled/skills/cli-classifier/benchmark/pi-transport/score-pi-transport.mjs` | Modified | Comment wording |
 | `.skilled/skills/system-spec-kit/runtime/tests/progressive-validation.vitest.ts` | Modified | `execFileSync` argument arrays |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/multi-ai-council-validator.vitest.ts` | Modified | `execFileSync` argument arrays |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/test-validation-system.cjs` | Modified | `execFileSync` with env passed as an option |
@@ -115,8 +114,7 @@ Every affected suite ran before and after the edits. The tracked-tree change was
 ## Known Limitations
 
 1. **The catalog gate stays red.** With the budget lifted, the scanner reports 3,351 high `HARDCODED_SECRET` findings, 3,302 of them on lines carrying an `sk-` skill name that matches its `^sk-(?:proj-|ant-)?[A-Za-z0-9_-]+$` OpenAI key pattern. Only an upstream scanner fix or a maintainer review clears it.
-2. **The trigger index still lists one `context/` document.** `specs/cli-classifier/003-cli-jev-workflow-integration/007-classifier-deep-research/context/deem-local.md` stays on disk and in the index, so the advisory CI freshness check reports one obsolete path until the corpus walker excludes `context/`.
-3. **The score falls to 70 from 76.** The vendored repositories scored well on per-package checks; without them the remaining fixture packages weigh more. The scan still stops at the file budget.
+2. **The score falls to 70 from 76.** The vendored repositories scored well on per-package checks; without them the remaining fixture packages weigh more. The scan still stops at the file budget.
 <!-- /ANCHOR:limitations -->
 
 ---

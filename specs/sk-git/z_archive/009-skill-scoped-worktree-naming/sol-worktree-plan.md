@@ -198,7 +198,7 @@ This keeps the owning skill as GitKraken’s top-level branch group and retains 
 
 The current set is:
 
-- Parents: `cli-external-orchestration`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`, `sk-git`, `sk-prompt`, `system-code-graph`, `system-deep-loop`, `system-skill-advisor`, `system-spec-kit`.
+- Parents: `system-cli-orchestration`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`, `sk-git`, `sk-prompt`, `system-code-graph`, `system-deep-loop`, `system-skill-advisor`, `system-spec-kit`.
 - CLI/MCP leaves: `cli-claude-code`, `cli-codex`, `cli-opencode`, `mcp-chrome-devtools`, `mcp-click-up`, `mcp-figma`.
 - Code leaves: `code-skilled`, `code-quality`, `code-review`, `code-webflow`.
 - Design leaves: `design-audit`, `design-foundations`, `design-interface`, `design-mcp-open-design`, `design-md-generator`, `design-motion`.

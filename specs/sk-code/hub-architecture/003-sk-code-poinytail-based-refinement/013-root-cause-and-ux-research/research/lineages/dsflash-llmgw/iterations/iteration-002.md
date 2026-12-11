@@ -83,4 +83,4 @@ Continue Part 1: the reviewer wildcard `rm` that deleted scratch helpers (c), th
 
 ## Recommended Next Focus
 
-Iteration 3: Part 2's test and canary cluster — the jev-transport-single canary deferral, the compiled-route-admission `LIVE_CORPUS_SIZE 80` pin against 86 scenarios, and the manifest tests at 26 pass / 16 fail — confirmed by reading the tests and, where safe, running them read-only.
+Iteration 3: Part 2's test cluster — the compiled-route-admission `LIVE_CORPUS_SIZE 80` pin against 86 scenarios, and the manifest tests at 26 pass / 16 fail — confirmed by reading the tests and, where safe, running them read-only.

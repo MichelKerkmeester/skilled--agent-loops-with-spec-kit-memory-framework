@@ -10,5 +10,5 @@ Shape model (read-only): specs/system-speckit/031-system-speckit-v4/049-gate-3-d
 - How It Was Delivered: the delivery model in evidence.md, the experiments on base-tree copies, the environment note.
 - Key Decisions: one row per operator decision in evidence.md, plus the decision to restore the committed baseline.
 - Verification table: one row per command in evidence.md "Verification observed", including the stale guard row.
-- Known Limitations: the cli-jev re-mint pending, the full deep-loop suite not run, the nine drift-guard errors.
+- Known Limitations: the full deep-loop suite not run, the nine drift-guard errors.
 Accept when: only P/implementation-summary.md changed and every rule above holds.

@@ -45,7 +45,7 @@ The commit trace (`../advisor-commit-trace.txt`) covers all 48 advisor commits s
 
 - **O-1, added.** bed9458f13 let two-character executor names reach the scorer. The Skilled v4.0.0.0 release notes record it at line 289, and the advisor changelog did not.
 - **O-2, added.** b6f743a0a5, e7b5c29707, 5abee9a3a6 and ca1d6be398 let the advisor find its repository root and launcher under either root name.
-- **O-3, added.** 099990cf34 and f5a89115b1 put `cli-jev` and `sk-design` in the advisor's default compiled-route set, which held five hubs before (`runtime/lib/compiled-routing-flag.ts` at 099990cf34^).
+- **O-3, added.** 099990cf34 and f5a89115b1 put `sk-design` in the advisor's default compiled-route set, which held five hubs before (`runtime/lib/compiled-routing-flag.ts` at 099990cf34^).
 - **O-4, fixed.** Two v0.11.2.0 bullets described states that lasted one day and never reached a tag: the uncached plugin (63ad140f9b to 0dde3965d3) and the flags read from `.skilled` by name (a8be338ea6 to a099d0c93c). Both now describe the change between releases, checked against the plugin at ec33385ae5^ and the hook at the same commit.
 - **O-5, fixed.** v0.11.2.0 used "Repoint." as its only upgrade lead-in, against `assets/changelog-template.md:126`.
 - **O-6, fixed.** The v0.12.0.0 sentence about hooks that never start the daemon described fixes to system-spec-kit's catalog, and the advisor's own `feature-catalog/cli-surface/skill-advisor-cli.md:57` still says "warm-only". The sentence left the advisor entry.

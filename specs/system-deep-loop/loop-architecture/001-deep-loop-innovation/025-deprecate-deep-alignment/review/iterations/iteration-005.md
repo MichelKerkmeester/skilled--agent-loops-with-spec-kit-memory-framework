@@ -52,7 +52,7 @@ None (new this iteration). The three prior P2 advisories (P2-006, P2-007, P2-008
 | `sk-doc/benchmark/reports/compiled-routing/2026-07-21--*/*.json` (multiple) | **ARCHIVAL** | Same. |
 | `sk-code/benchmark/reports/compiled-routing/2026-07-21--*/*.json` | **ARCHIVAL** | Same. |
 | `mcp-tooling/benchmark/reports/compiled-routing/2026-07-21--*/*.json` (2 files) | **ARCHIVAL** | Same. |
-| `cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--playbook-verify--sonnet/report.{md,json}` | **ARCHIVAL** | Frozen benchmark run output; references `032-deep-alignment-mode` path in git-status stray listing. |
+| `system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--playbook-verify--sonnet/report.{md,json}` | **ARCHIVAL** | Frozen benchmark run output; references `032-deep-alignment-mode` path in git-status stray listing. |
 | `sk-code/changelog/v4.2.1.0.md:17` | **ARCHIVAL** | Changelog entry — historical record of v4.2.1.0 changes. Changelogs document past state by design. |
 | `sk-doc/sk-create-benchmark/changelog/v1.4.0.0.md:10,26` | **ARCHIVAL** | Changelog entries for v1.4.0.0. Historical. |
 | `sk-doc/sk-create-benchmark/changelog/v1.3.0.0.md:17` | **ARCHIVAL** | Changelog entry for v1.3.0.0. Historical. |

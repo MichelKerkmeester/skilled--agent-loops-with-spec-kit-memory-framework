@@ -63,7 +63,7 @@ old-root-targets 171
   .claude/hooks/task-dispatch-guard.cjs -> ../../.opencode/hooks/task-dispatch/claude/task-dispatch-guard.cjs
   .claude/hooks/user-prompt-submit.js -> ../../.opencode/skills/system-spec-kit/runtime/dist/hooks/claude/user-prompt-submit.js
   .claude/hooks/worktree-guard.sh -> ../../.opencode/bin/worktree-guard.sh
-  .claude/manual-testing-playbook -> ../.opencode/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook
+  .claude/manual-testing-playbook -> ../.opencode/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook
   .claude/skills -> ../.opencode/skills
   .codex/hooks/check-dist-staleness.sh -> ../../.opencode/skills/sk-code/sk-code-quality/scripts/check-dist-staleness.sh
   .codex/hooks/check-git-hooks.sh -> ../../.opencode/bin/check-git-hooks.sh
@@ -83,7 +83,7 @@ old-root-targets 171
   .codex/hooks/spec-gate-enforce.mjs -> ../../.opencode/skills/system-spec-kit/runtime/hooks/codex/spec-gate-enforce.mjs
   .codex/hooks/user-prompt-submit.js -> ../../.opencode/skills/system-spec-kit/runtime/dist/hooks/codex/user-prompt-submit.js
   .codex/hooks/worktree-guard.sh -> ../../.opencode/bin/worktree-guard.sh
-  .codex/manual-testing-playbook -> ../.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook
+  .codex/manual-testing-playbook -> ../.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook
   .cursor/commands/agent-router.md -> ../../.opencode/commands/agent-router.md
   .cursor/commands/create-agent.md -> ../../.opencode/commands/create/agent.md
   .cursor/commands/create-benchmark.md -> ../../.opencode/commands/create/benchmark.md
@@ -135,7 +135,7 @@ old-root-targets 171
   .cursor/hooks/task-dispatch-guard.mjs -> ../../.opencode/hooks/task-dispatch/cursor/task-dispatch-guard.mjs
   .cursor/hooks/user-prompt-submit.js -> ../../.opencode/skills/system-spec-kit/runtime/dist/hooks/cursor/user-prompt-submit.js
   .cursor/hooks/worktree-guard.sh -> ../../.opencode/bin/worktree-guard.sh
-  .cursor/manual-testing-playbook -> ../.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook
+  .cursor/manual-testing-playbook -> ../.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook
   .cursor/rules/sk-vision.md -> ../../.opencode/skills/sk-vision/hooks/cursor/vision-rule.md
   .devin/hooks/check-dist-staleness.sh -> ../../.opencode/skills/sk-code/sk-code-quality/scripts/check-dist-staleness.sh
   .devin/hooks/check-git-hooks.sh -> ../../.opencode/bin/check-git-hooks.sh
@@ -158,9 +158,9 @@ old-root-targets 171
   .devin/hooks/task-dispatch-guard.cjs -> ../../.opencode/hooks/task-dispatch/devin/task-dispatch-guard.cjs
   .devin/hooks/user-prompt-submit.js -> ../../.opencode/skills/system-spec-kit/runtime/dist/hooks/devin/user-prompt-submit.js
   .devin/hooks/worktree-guard.sh -> ../../.opencode/bin/worktree-guard.sh
-  .devin/manual-testing-playbook -> ../.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook
+  .devin/manual-testing-playbook -> ../.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook
   .hermes/agents -> ../.opencode/agents
-  .hermes/manual-testing-playbook -> ../.opencode/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook
+  .hermes/manual-testing-playbook -> ../.opencode/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook
   .pi/extensions/completion-evidence.ts -> ../../.opencode/skills/system-spec-kit/runtime/hooks/pi/completion-evidence.ts
   .pi/extensions/dispatch-audit.ts -> ../../.opencode/hooks/dispatch/pi/dispatch-audit.ts
   .pi/extensions/dispatch-preflight-lint.ts -> ../../.opencode/hooks/dispatch/pi/dispatch-preflight-lint.ts
@@ -178,7 +178,7 @@ old-root-targets 171
   .pi/extensions/spec-gate-classify.ts -> ../../.opencode/skills/system-spec-kit/runtime/hooks/pi/spec-gate-classify.ts
   .pi/extensions/spec-gate-enforce.ts -> ../../.opencode/skills/system-spec-kit/runtime/hooks/pi/spec-gate-enforce.ts
   .pi/extensions/task-dispatch-guard.ts -> ../../.opencode/hooks/task-dispatch/pi/task-dispatch-guard.ts
-  .pi/manual-testing-playbook -> ../.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook
+  .pi/manual-testing-playbook -> ../.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook
   .pi/skills -> ../.opencode/skills
 absolute 4
   specs/sk-git/028-crawlable-commit-history/007-git-workflow-run-failures/research/lineages/deepseek/scratch/it1-worktree-global-hooks/global-hooks/pre-commit

@@ -81,7 +81,6 @@ repo-guards/
 | Entry | Event | Real file or core | Effect |
 |---|---|---|---|
 | `ask-surface-guard.mjs` | `agent/turn-stopping` | `.skilled/hooks/ask-surface-guard/dsh/ask-surface-guard.mjs` | Sends a turn that closes on a prose option menu back once. A headless run and a leaf have no question tool, so it stays quiet. |
-| `classifier-injection-screen.mjs` | `tools/post-execute` on `web_fetch`, `web_search` and `mcp__*` | `.skilled/hooks/classifier-injection-screen/dsh/classifier-injection-screen.mjs` | Adds the injection advisory to an accepted result. |
 | `completion-evidence.mjs` | `agent/turn-stopping` | `.skilled/skills/system-spec-kit/runtime/hooks/dsh/completion-evidence.mjs` | Adds an evidence advisory when a stopping reply claims completion for a spec folder. |
 | `decision-capture.mjs` | `tools/result`, `session/event` and `agent/status` | `.skilled/hooks/decision-capture/dsh/decision-capture.mjs` | Queues operator answers and injects a reminder at idle. |
 | `dispatch-audit.mjs` | `tools/post-execute` on `bash` | `.skilled/hooks/cli-dispatch/dsh/dispatch-audit.mjs` | Records the command in the dispatch audit log. The result passes unchanged. |

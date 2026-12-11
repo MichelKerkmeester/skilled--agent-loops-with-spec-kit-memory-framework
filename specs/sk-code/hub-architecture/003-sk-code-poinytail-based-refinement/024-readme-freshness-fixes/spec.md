@@ -88,7 +88,7 @@ Every README line the research flagged states what the repository does today, an
 | `README.md` | Modify | F1 to F11 |
 | `.skilled/skills/system-skill-advisor/README.md` | Modify | F12 |
 | `.skilled/scripts/git-hooks/README.md` | Modify | F13 |
-| `.skilled/skills/cli-external-orchestration/README.md` | Modify | F14 |
+| `.skilled/skills/system-cli-orchestration/README.md` | Modify | F14 |
 | `.skilled/bin/README.md`, `.skilled/bin/lib/README.md` | Modify | F15 to F17 |
 | `.skilled/skills/system-spec-kit/README.md`, `.skilled/skills/system-spec-kit/runtime/README.md` | Modify | F18, F19 |
 | `.skilled/skills/sk-git/README.md` | Modify | F20 |

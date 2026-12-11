@@ -51,15 +51,15 @@
       "research/findings-registry.json",
       "research/fanout-attribution.md",
       ".vibe/config.toml",
-      ".skilled/crates/bots-tui/src/view/overlay.rs",
-      ".skilled/crates/bots-tui/src/keys.rs",
-      ".skilled/crates/bots-tui/tests/answer_flow.rs",
       ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts",
       ".skilled/bin/bots.cjs",
-      ".skilled/crates/bots-tui/src/state.rs",
-      ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
+      "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/slot-lister.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts"
     ],
     "entities": [
       {
@@ -129,24 +129,6 @@
         "source": "derived"
       },
       {
-        "name": "overlay.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/overlay.rs",
-        "source": "derived"
-      },
-      {
-        "name": "keys.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/keys.rs",
-        "source": "derived"
-      },
-      {
-        "name": "answer_flow.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/answer_flow.rs",
-        "source": "derived"
-      },
-      {
         "name": "channel-link.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts",
@@ -171,15 +153,33 @@
         "source": "derived"
       },
       {
-        "name": "state.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/state.rs",
-        "source": "derived"
-      },
-      {
         "name": "routine-state.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
+        "source": "derived"
+      },
+      {
+        "name": "cli-json.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
+        "source": "derived"
+      },
+      {
+        "name": "installer.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+        "source": "derived"
+      },
+      {
+        "name": "slot-lister.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/slot-lister.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts",
         "source": "derived"
       },
       {
@@ -209,7 +209,7 @@
     ],
     "causal_summary": "Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but no phase looks across the finished surface for what an operator would still want improved",
     "created_at": "2026-11-29T14:31:23Z",
-    "last_save_at": "2026-11-29T16:59:50.539Z",
+    "last_save_at": "2026-12-11T15:09:20.135Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,11 +221,11 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:492eb17b42fbf066ef60930be1f3ca74ebed4c98550b45d7ed6f36842afb32b0",
+    "source_fingerprint": "sha256:6434226ab31318aa2482c05a679ace45752dd63e5a388aa152c45954c1f5fd19",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "68b9b46d288c3354ba23b3afea2d9aaf1c25906a773d69cf98608f2ea2d2f5e9",
-      "plan.md": "430eb3f4a66d50d9f8ef2976597cd138866cb56373df77fee6c94b894306740f",
+      "spec.md": "2ad9d59a2d2dc8e32b3d7ec695c4cc1ba1802a1903fb55ba599297c546376e09",
+      "plan.md": "a6fc4911f0f2559eb413c6660182da8ecaf949bd50bb6b2b0dc6a13c7088b4c0",
       "tasks.md": "d156633cb3023684b93634c132cf26cae659c784983113ee4ca200406e410460",
       "implementation-summary.md": "35972175b22863bc69808951df49b87ba84323b4f7931c097437ec736d8ae005",
       "research/research.md": "d72c13722e993611c32d7401d405cc449cdaa3bfcb3c656b2d37ac75c7a7a298"

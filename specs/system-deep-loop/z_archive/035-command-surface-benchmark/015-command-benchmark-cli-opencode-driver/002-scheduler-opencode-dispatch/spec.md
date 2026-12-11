@@ -18,7 +18,7 @@ _memory:
     key_files:
       - ".opencode/skills/system-deep-loop/shared/behavior-benchmark/behavior-bench-run.cjs"
       - ".opencode/skills/system-deep-loop/deep-alignment/scripts/command-benchmark/run-command-behavior-matrix.cjs"
-      - ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md"
+      - ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "deep-loop-035-015-002-scheduler-opencode-dispatch-session"

@@ -532,7 +532,7 @@ exec
 ../../../../../../.opencode/skills/system-deep-loop/runtime/scripts/check-contract-drift.cjs
 ../../../../../../.opencode/skills/system-deep-loop/runtime/scripts/reduce-state.cjs
 ../../../../../../.opencode/skills/system-deep-loop/runtime/scripts/compile-command-contracts.cjs
-../../../../../../.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md
+../../../../../../.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md
 ../../../../../../.opencode/skills/system-deep-loop/runtime/tests/fixtures/council-value/data/README.md
 ../../../../../../.opencode/skills/system-deep-loop/runtime/tests/fixtures/council-value/data/scenarios.cjs
 ../../../../../../.opencode/skills/system-deep-loop/runtime/tests/fixtures/council-value/dac-028.ts
@@ -834,7 +834,7 @@ exec
 ../../../../../../.opencode/skills/system-deep-loop/deep-improvement/references/skill_benchmark/scoring_contract.md
 ../../../../../../.opencode/skills/system-deep-loop/deep-ai-council/feature_catalog/depth_and_failure_handling/depth_detection_parallel_vs_sequential.md
 ../../../../../../.opencode/skills/system-deep-loop/deep-ai-council/feature_catalog/depth_and_failure_handling/resume_after_interrupted_state.md
-../../../../../../.opencode/skills/cli-external-orchestration/cli-codex/SKILL.md
+../../../../../../.opencode/skills/system-cli-orchestration/cli-codex/SKILL.md
 ../../../../../../.opencode/skills/system-deep-loop/deep-review/feature_catalog/state_management/findings_registry.md
 ../../../../../../.opencode/skills/system-deep-loop/deep-review/feature_catalog/state_management/config_management.md
 ../../../../../../.opencode/skills/system-deep-loop/deep-review/feature_catalog/state_management/strategy_tracking.md
@@ -1341,7 +1341,7 @@ exec
 ../../../../../../.opencode/skills/system-deep-loop/deep-research/manual_testing_playbook/iteration_execution_and_state_discipline/rejected_pattern_cache.md
 ../../../../../../.opencode/skills/system-deep-loop/deep-research/manual_testing_playbook/iteration_execution_and_state_discipline/strategy_next_focus_and_exhausted_approach_discipline.md
 ../../../../../../.opencode/skills/system-deep-loop/deep-research/manual_testing_playbook/manual_testing_playbook.md
-../../../../../../.opencode/skills/cli-external-orchestration/SKILL.md
+../../../../../../.opencode/skills/system-cli-orchestration/SKILL.md
 ../../../../../../.opencode/skills/system-deep-loop/deep-alignment/feature_catalog/lane_resolution/lane_config.md
 ../../../../../../.opencode/skills/system-deep-loop/deep-alignment/feature_catalog/lane_resolution/scoping_tree.md
 ../../../../../../.opencode/skills/system-deep-loop/deep-alignment/feature_catalog/lane_resolution/scope_types.md
@@ -1493,7 +1493,7 @@ exec
 ../../../../../../.opencode/skills/system-deep-loop/deep-improvement/manual_testing_playbook/integration_scanner/scan_missing_agent.md
 ../../../../../../.opencode/skills/system-deep-loop/deep-improvement/manual_testing_playbook/integration_scanner/scan_diverse_agent.md
 ../../../../../../.opencode/skills/system-deep-loop/deep-improvement/manual_testing_playbook/integration_scanner/scan_known_agent.md
-../../../../../../.opencode/skills/cli-external-orchestration/cli-claude-code/SKILL.md
+../../../../../../.opencode/skills/system-cli-orchestration/cli-claude-code/SKILL.md
 ../../../../../../.opencode/skills/system-deep-loop/runtime/feature_catalog/coverage_graph/coverage_graph_db.md
 ../../../../../../.opencode/skills/system-deep-loop/runtime/feature_catalog/coverage_graph/coverage_graph_fuzzy_merge.md
 ../../../../../../.opencode/skills/system-deep-loop/runtime/feature_catalog/coverage_graph/observation_threshold_guard.md

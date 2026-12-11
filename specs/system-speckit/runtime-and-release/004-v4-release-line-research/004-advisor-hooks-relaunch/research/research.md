@@ -96,7 +96,7 @@ The run executed `deep-research-auto.yaml` one `phase_loop` pass at a time (ADR-
 - **U3, P2.** Effort carry-over works for claude, codex and pi only; outside the loop a prepare without `--runtime` is evaluated as claude.
 - **U4, P2.** The enable-relaunch recipe has no single owner, and the operator docs mention the advisor only as a kill switch.
 - **U6, P2.** The send-back-once guard is four contracts: Pi keys on the operator message, OpenCode on the assistant message, dsh on the turn number (and `agent.steer` starts a new turn), Claude on its own key; only `pi/ask-surface-guard.test.ts:64` pins once per operator turn.
-- **U5, P2.** The workflow-first rule keeps `system-deep-loop` first over a higher-scoring `cli-external-orchestration` without labelling the override.
+- **U5, P2.** The workflow-first rule keeps `system-deep-loop` first over a higher-scoring `system-cli-orchestration` without labelling the override.
 
 ---
 

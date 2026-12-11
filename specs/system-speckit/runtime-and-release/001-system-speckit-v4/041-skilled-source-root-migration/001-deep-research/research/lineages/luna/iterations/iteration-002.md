@@ -39,8 +39,8 @@ Trace the seven runtime surfaces to the repository files that select their sourc
 - **Finding:** OpenCode's checked-in project contract launches the MCP server through `opencode.json` at `.opencode/bin/mcp-code-mode-launcher.cjs`. The launcher then constructs the server directory, manifest and dist entrypoint below `.opencode/skills/mcp-code-mode/mcp-server`. The repository's OpenCode orchestration docs describe project-local plugin, skill and MCP loading, but the upstream OpenCode discovery implementation is not vendored here. **Classification:** `blocker`. **Consequence for the cutover:** The exact upstream configurability of the `.opencode` discovery directory is UNKNOWN. The launcher path and its nested server paths are proven repository-local dependencies and cannot be left unresolved.
   - [SOURCE: `opencode.json:10-19`]
   - [SOURCE: `.opencode/bin/mcp-code-mode-launcher.cjs:19-28`]
-  - [SOURCE: `.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md:39-52`]
-  - [SOURCE: `.opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:59-80`]
+  - [SOURCE: `.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md:39-52`]
+  - [SOURCE: `.opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:59-80`]
 
 ### Runtime contract matrix
 

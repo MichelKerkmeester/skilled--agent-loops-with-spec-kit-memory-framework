@@ -37,7 +37,7 @@ Deferred: per-runtime activation (`INSTALL-SKILLED.md` owns it, and reading it i
 
 ### P2 — one absolute sentence the rewrite should scope
 
-5. **"No session data, code or context leaves the machine" is true of the continuity path and false as an unscoped guarantee.** The continuity path is local in every component the FAQ names: the trigger index is a committed JSON file, retrieval is ripgrep over the working tree, and the advisor's embedding backend defaults to `http://127.0.0.1:11434` with `OLLAMA_BASE_URL` as the only override. But the shipped library also contains `cli-classifier`, whose `cli-jev` mode is a **hosted** judgment transport, and `cli-external-orchestration`, which dispatches prompts to external CLIs by design. Neither is part of continuity, so the factual claim about continuity stands; the sentence is the problem. A rewrite should either scope it ("the continuity path keeps everything on the machine") or drop the absolute, because a reader will read it as a repository-wide privacy guarantee that the skill inventory does not support. [SOURCE: README.md:1727] [SOURCE: .skilled/skills/system-skill-advisor/runtime/scripts/measure-embedder-cost.mjs:38] [SOURCE: .skilled/skills/cli-classifier/SKILL.md:3] [SOURCE: .skilled/skills/cli-classifier/SKILL.md:22]
+5. **"No session data, code or context leaves the machine" is true of the continuity path and false as an unscoped guarantee.** The continuity path is local in every component the FAQ names: the trigger index is a committed JSON file, retrieval is ripgrep over the working tree, and the advisor's embedding backend defaults to `http://127.0.0.1:11434` with `OLLAMA_BASE_URL` as the only override. But the shipped library also contains `system-cli-orchestration`, which dispatches prompts to external CLIs by design. That is not part of continuity, so the factual claim about continuity stands; the sentence is the problem. A rewrite should either scope it ("the continuity path keeps everything on the machine") or drop the absolute, because a reader will read it as a repository-wide privacy guarantee that the skill inventory does not support. [SOURCE: README.md:1727] [SOURCE: .skilled/skills/system-skill-advisor/runtime/scripts/measure-embedder-cost.mjs:38]
 
 ### Reconfirmed, not new
 
@@ -78,7 +78,6 @@ Deferred: per-runtime activation (`INSTALL-SKILLED.md` owns it, and reading it i
 - `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-status.ts:347`
 - `.skilled/skills/system-skill-advisor/runtime/lib/skill-graph/skill-graph-db.ts:155`
 - `.skilled/skills/system-skill-advisor/runtime/scripts/measure-embedder-cost.mjs:38`
-- `.skilled/skills/cli-classifier/SKILL.md:3`, `:22`
 - `.skilled/commands/create/skill.md`, `.skilled/skills/README.txt`, `.skilled/skills/system-spec-kit/feature-catalog/feature-catalog.md`
 - `AGENTS.md:100`, `AGENTS.md:246`
 - `specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/iterations/iteration-006.md:42`, `iteration-011.md:31` (settled counts)

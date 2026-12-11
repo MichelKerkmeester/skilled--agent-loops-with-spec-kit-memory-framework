@@ -174,7 +174,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/026-cli-external-parent/007-routing-benchmark-and-review/plan.md",
+      "path": "specs/system-cli-orchestration/026-cli-external-parent/007-routing-benchmark-and-review/plan.md",
       "phrases": [
         "deep review plan"
       ],
@@ -182,7 +182,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/026-cli-external-parent/007-routing-benchmark-and-review/spec.md",
+      "path": "specs/system-cli-orchestration/026-cli-external-parent/007-routing-benchmark-and-review/spec.md",
       "phrases": [
         "deep review sign off"
       ],
@@ -190,7 +190,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/026-cli-external-parent/007-routing-benchmark-and-review/tasks.md",
+      "path": "specs/system-cli-orchestration/026-cli-external-parent/007-routing-benchmark-and-review/tasks.md",
       "phrases": [
         "deep review tasks"
       ],
@@ -198,7 +198,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/027-cli-codex-revival/002-deep-loop-executor-support/spec.md",
+      "path": "specs/system-cli-orchestration/027-cli-codex-revival/002-deep-loop-executor-support/spec.md",
       "phrases": [
         "codex fanout"
       ],
@@ -206,7 +206,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/029-cli-devin-revival/002-deep-loop-executor-support/spec.md",
+      "path": "specs/system-cli-orchestration/029-cli-devin-revival/002-deep-loop-executor-support/spec.md",
       "phrases": [
         "cli devin deep loop executor",
         "devin fan out adapter"
@@ -215,7 +215,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/029-cli-devin-revival/research/deep-research-strategy.md",
+      "path": "specs/system-cli-orchestration/029-cli-devin-revival/research/deep-research-strategy.md",
       "phrases": [
         "deep research strategy"
       ],
@@ -223,7 +223,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/030-cli-cursor-creation/002-deep-loop-executor-support/implementation-summary.md",
+      "path": "specs/system-cli-orchestration/030-cli-cursor-creation/002-deep-loop-executor-support/implementation-summary.md",
       "phrases": [
         "cli cursor deep loop executor summary"
       ],
@@ -231,7 +231,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/030-cli-cursor-creation/002-deep-loop-executor-support/spec.md",
+      "path": "specs/system-cli-orchestration/030-cli-cursor-creation/002-deep-loop-executor-support/spec.md",
       "phrases": [
         "cli cursor deep loop executor",
         "cursor fan out adapter"
@@ -240,7 +240,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/030-cli-cursor-creation/013-cursor-spec-gate-prebind/handover.md",
+      "path": "specs/system-cli-orchestration/030-cli-cursor-creation/013-cursor-spec-gate-prebind/handover.md",
       "phrases": [
         "review autonomous child no op"
       ],
@@ -248,7 +248,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/031-cli-pi-creation/002-deep-loop-executor-support/spec.md",
+      "path": "specs/system-cli-orchestration/031-cli-pi-creation/002-deep-loop-executor-support/spec.md",
       "phrases": [
         "cli pi deep loop executor",
         "pi fan out adapter"
@@ -257,7 +257,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/031-cli-pi-creation/016-fanout-cli-pi-executor/implementation-summary.md",
+      "path": "specs/system-cli-orchestration/031-cli-pi-creation/016-fanout-cli-pi-executor/implementation-summary.md",
       "phrases": [
         "cli pi deep loop lineage",
         "fanout cli pi executor"
@@ -266,7 +266,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/031-cli-pi-creation/016-fanout-cli-pi-executor/plan.md",
+      "path": "specs/system-cli-orchestration/031-cli-pi-creation/016-fanout-cli-pi-executor/plan.md",
       "phrases": [
         "cli pi deep loop lineage",
         "fanout cli pi executor"
@@ -275,7 +275,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/031-cli-pi-creation/016-fanout-cli-pi-executor/spec.md",
+      "path": "specs/system-cli-orchestration/031-cli-pi-creation/016-fanout-cli-pi-executor/spec.md",
       "phrases": [
         "cli pi deep loop lineage",
         "fanout cli pi executor"
@@ -284,7 +284,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/031-cli-pi-creation/016-fanout-cli-pi-executor/tasks.md",
+      "path": "specs/system-cli-orchestration/031-cli-pi-creation/016-fanout-cli-pi-executor/tasks.md",
       "phrases": [
         "cli pi deep loop lineage",
         "fanout cli pi executor"
@@ -293,7 +293,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/033-deepseek-v4-flash-pi-roster/implementation-summary.md",
+      "path": "specs/system-cli-orchestration/033-deepseek-v4-flash-pi-roster/implementation-summary.md",
       "phrases": [
         "deepseek v4 flash implementation summary"
       ],
@@ -301,7 +301,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/033-deepseek-v4-flash-pi-roster/plan.md",
+      "path": "specs/system-cli-orchestration/033-deepseek-v4-flash-pi-roster/plan.md",
       "phrases": [
         "deepseek v4 flash plan"
       ],
@@ -309,7 +309,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/033-deepseek-v4-flash-pi-roster/spec.md",
+      "path": "specs/system-cli-orchestration/033-deepseek-v4-flash-pi-roster/spec.md",
       "phrases": [
         "cli pi deepseek flash",
         "deepseek v4 flash",
@@ -319,7 +319,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/033-deepseek-v4-flash-pi-roster/tasks.md",
+      "path": "specs/system-cli-orchestration/033-deepseek-v4-flash-pi-roster/tasks.md",
       "phrases": [
         "deepseek v4 flash tasks"
       ],
@@ -327,7 +327,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": "specs/cli-external-orchestration/034-opencode-go-flash-qwen-roster/plan.md",
+      "path": "specs/system-cli-orchestration/034-opencode-go-flash-qwen-roster/plan.md",
       "phrases": [
         "qwen3 8 max fanout"
       ],
@@ -2822,7 +2822,7 @@ It is not. It has no memory of this session, and no access to what you already r
 Five things, in order. None is optional, and the first is a hard rule elsewhere.
 
 1. **Read the executor's own contract.** `AGENTS.md` Dispatch Rules require reading
-   `cli-external-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
+   `system-cli-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
    This file does not repeat what those documents say, and neither should you, a
    dispatch flag copied into prose goes stale the next time the CLI changes.
 2. **Bind the write authority.** Say where the delegate may write before it starts.
@@ -3693,7 +3693,7 @@ It is not. It has no memory of this session, and no access to what you already r
 Five things, in order. None is optional, and the first is a hard rule elsewhere.
 
 1. **Read the executor's own contract.** `AGENTS.md` Dispatch Rules require reading
-   `cli-external-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
+   `system-cli-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
    This file does not repeat what those documents say, and neither should you, a
    dispatch flag copied into prose goes stale the next time the CLI changes.
 2. **Bind the write authority.** Say where the delegate may write before it starts.
@@ -4870,7 +4870,7 @@ staleness.
 | `sync-runtime-mirrors.cjs --check` | PASS — "169 mirrors across 8 trees are in sync" |
 | `codex/sync-agents.cjs`, `sync-prompts.cjs`, `pi/sync-agents-pi.cjs`, `sync-prompts-pi.cjs` | PASS — 0 files needed writing (already in sync from the direct text edits) |
 | `codex/generate-command-routers.cjs --write` | PASS — "routers=30 clean=30 path-drift=0 shape-drift=0", "0 file(s) rewritten" |
-| `compiled-route-guard.cjs` | PASS — every tracked hub (cli-external-orchestration, mcp-tooling, sk-code, sk-doc, system-deep-loop) fresh; no re-mint needed |
+| `compiled-route-guard.cjs` | PASS — every tracked hub (system-cli-orchestration, mcp-tooling, sk-code, sk-doc, system-deep-loop) fresh; no re-mint needed |
 | `ci-skill-root-metadata.cjs` | PASS — checked=14 passed=14 failed=0 |
 | `ci-skill-derived-freshness.cjs` | PASS — checked=14 fresh=14 stale=0 |
 | `route-validate.sh` (doctor) | PASS — 9 routes validated, 2 pre-existing informational warnings unrelated to this move |

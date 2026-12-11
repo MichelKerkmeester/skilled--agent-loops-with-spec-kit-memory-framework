@@ -24,7 +24,7 @@ contextType: "implementation"
 |--------|-------|
 | **Language/Stack** | Markdown skill, playbook and spec docs, bash blocks inside the CP-003 and CP-004 scenarios, JSON route manifests and benchmark outcomes |
 | **Framework** | Node 26, the compiled-route manifest and guard tools, the Hermes mirror sync, the goal packet command and the phase 11 matrix runner scripts |
-| **Storage** | The two `cli-external-orchestration` route manifests, the system-spec-kit benchmark reports folder and sandbox folders under `/tmp` |
+| **Storage** | The two `system-cli-orchestration` route manifests, the system-spec-kit benchmark reports folder and sandbox folders under `/tmp` |
 | **Testing** | A CP-003 negative control, a teardown behaviour test, five CLI reruns each of CP-003 and CP-004, the route guard, `validate_document.py`, the playbook validator, `check-goal.cjs` and `validate.sh --strict` |
 
 ### Overview

@@ -35,7 +35,7 @@ Two live harness runs decide whether the skill changes. The control inlines the 
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [x] `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md` has been read before the first dispatch
+- [x] `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md` has been read before the first dispatch
 - [x] `command -v dsh` prints a path and the version equals the pin in the skill's `references/cli-reference.md`
 - [x] The key variable of the chosen route is set, checked by name and never printed
 - [x] Both prompts are saved under `scratch/`
@@ -86,7 +86,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 <!-- ANCHOR:dependencies -->
 ## 6. DEPENDENCIES
 
-`dsh` at the pinned version, one roster route's key variable in the environment, `rg` and `jq`. No new package. On `needs-line`, the hub's version rule in `.skilled/skills/cli-external-orchestration/SKILL.md` decides which files a packet change must touch.
+`dsh` at the pinned version, one roster route's key variable in the environment, `rg` and `jq`. No new package. On `needs-line`, the hub's version rule in `.skilled/skills/system-cli-orchestration/SKILL.md` decides which files a packet change must touch.
 <!-- /ANCHOR:dependencies -->
 
 ---

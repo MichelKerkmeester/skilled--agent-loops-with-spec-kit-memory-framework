@@ -95,8 +95,8 @@ before/after hashes of every source.
 |---|---|---|---|
 | 41 | Baseline run, exact route command, no arguments | 14/14/14, all five sets `none`, exit 0 | §2c; identical on re-run §2d |
 | 42 | Independent recomputation of the same three sets (separate implementation, same sources) | identical: `ZOMBIE none`, `MISSING none`, `GHOST none`, both family comparisons `none`, both key sets equal | §7 |
-| 43 | ZOMBIE / MISSING detection with a genuinely different database (15-node database from `.worktrees/064-save-writer-continuity-fields`) | fires — `ZOMBIE: cli-jev, sk-communication`; `MISSING: cli-classifier` | §3b |
-| 44 | Same probe with a 17-node database (`barter/ai-speckit/coder`) | fires — `ZOMBIE: cli-jev, sk-bartender-endpoint-interpreter, sk-bo-notifications-templates, sk-communication`; `MISSING: cli-classifier` | §3c |
+| 43 | ZOMBIE / MISSING detection with a genuinely different database (15-node database from `.worktrees/064-save-writer-continuity-fields`) | fires — a zombie set and a missing set | §3b |
+| 44 | Same probe with a 17-node database (`barter/ai-speckit/coder`) | fires — four zombies and a missing set | §3c |
 | 45 | Degradation when the database is absent | `SQLite skill-graph.sqlite : absent`; the three SQLite-derived sets disappear; compiled-vs-disk sets still print; exit 0 | §3d |
 | 46 | Read-only on foreign databases too | `DatabaseSync(..., { readOnly: true })`; probe databases' hashes recorded after the probes, mtimes older than the probe window | §3e |
 | 47 | Route validator over the live manifest | exit 0, `OK: route-validate — 10 routes validated, 2 warnings`, including **K1/K2** (no read-only route declares a write or grants a mutating advisor command) and **J1** (three-way display parity) | §5 |

@@ -54,7 +54,7 @@ root	link	raw_target	target_kind	resolves_into_opencode	target_names_opencode	da
 .claude	.claude/hooks/task-dispatch-guard.cjs	../../.opencode/hooks/task-dispatch/claude/task-dispatch-guard.cjs	relative	yes	yes	no	.opencode/hooks/task-dispatch/claude/task-dispatch-guard.cjs
 .claude	.claude/hooks/user-prompt-submit.js	../../.opencode/skills/system-spec-kit/runtime/dist/hooks/claude/user-prompt-submit.js	relative	yes	yes	no	.opencode/skills/system-spec-kit/runtime/dist/hooks/claude/user-prompt-submit.js
 .claude	.claude/hooks/worktree-guard.sh	../../.opencode/bin/worktree-guard.sh	relative	yes	yes	no	.opencode/bin/worktree-guard.sh
-.claude	.claude/manual-testing-playbook	../.opencode/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook	relative	yes	yes	no	.opencode/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook
+.claude	.claude/manual-testing-playbook	../.opencode/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook	relative	yes	yes	no	.opencode/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook
 .claude	.claude/skills	../.opencode/skills	relative	yes	yes	no	.opencode/skills
 .codex	.codex/hooks/check-dist-staleness.sh	../../.opencode/skills/sk-code/sk-code-quality/scripts/check-dist-staleness.sh	relative	yes	yes	no	.opencode/skills/sk-code/sk-code-quality/scripts/check-dist-staleness.sh
 .codex	.codex/hooks/check-git-hooks.sh	../../.opencode/bin/check-git-hooks.sh	relative	yes	yes	no	.opencode/bin/check-git-hooks.sh
@@ -74,7 +74,7 @@ root	link	raw_target	target_kind	resolves_into_opencode	target_names_opencode	da
 .codex	.codex/hooks/spec-gate-enforce.mjs	../../.opencode/skills/system-spec-kit/runtime/hooks/codex/spec-gate-enforce.mjs	relative	yes	yes	no	.opencode/skills/system-spec-kit/runtime/hooks/codex/spec-gate-enforce.mjs
 .codex	.codex/hooks/user-prompt-submit.js	../../.opencode/skills/system-spec-kit/runtime/dist/hooks/codex/user-prompt-submit.js	relative	yes	yes	no	.opencode/skills/system-spec-kit/runtime/dist/hooks/codex/user-prompt-submit.js
 .codex	.codex/hooks/worktree-guard.sh	../../.opencode/bin/worktree-guard.sh	relative	yes	yes	no	.opencode/bin/worktree-guard.sh
-.codex	.codex/manual-testing-playbook	../.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook	relative	yes	yes	no	.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook
+.codex	.codex/manual-testing-playbook	../.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook	relative	yes	yes	no	.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook
 .cursor	.cursor/agents/ai-council.md	../../.claude/agents/ai-council.md	relative	no	no	no	.claude/agents/ai-council.md
 .cursor	.cursor/agents/code.md	../../.claude/agents/code.md	relative	no	no	no	.claude/agents/code.md
 .cursor	.cursor/agents/context.md	../../.claude/agents/context.md	relative	no	no	no	.claude/agents/context.md
@@ -138,7 +138,7 @@ root	link	raw_target	target_kind	resolves_into_opencode	target_names_opencode	da
 .cursor	.cursor/hooks/task-dispatch-guard.mjs	../../.opencode/hooks/task-dispatch/cursor/task-dispatch-guard.mjs	relative	yes	yes	no	.opencode/hooks/task-dispatch/cursor/task-dispatch-guard.mjs
 .cursor	.cursor/hooks/user-prompt-submit.js	../../.opencode/skills/system-spec-kit/runtime/dist/hooks/cursor/user-prompt-submit.js	relative	yes	yes	no	.opencode/skills/system-spec-kit/runtime/dist/hooks/cursor/user-prompt-submit.js
 .cursor	.cursor/hooks/worktree-guard.sh	../../.opencode/bin/worktree-guard.sh	relative	yes	yes	no	.opencode/bin/worktree-guard.sh
-.cursor	.cursor/manual-testing-playbook	../.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook	relative	yes	yes	no	.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook
+.cursor	.cursor/manual-testing-playbook	../.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook	relative	yes	yes	no	.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook
 .cursor	.cursor/rules/sk-vision.md	../../.opencode/skills/sk-vision/hooks/cursor/vision-rule.md	relative	yes	yes	no	.opencode/skills/sk-vision/hooks/cursor/vision-rule.md
 .devin	.devin/agents/ai-council/AGENT.md	../../../.claude/agents/ai-council.md	relative	no	no	no	.claude/agents/ai-council.md
 .devin	.devin/agents/code/AGENT.md	../../../.claude/agents/code.md	relative	no	no	no	.claude/agents/code.md
@@ -173,14 +173,14 @@ root	link	raw_target	target_kind	resolves_into_opencode	target_names_opencode	da
 .devin	.devin/hooks/task-dispatch-guard.cjs	../../.opencode/hooks/task-dispatch/devin/task-dispatch-guard.cjs	relative	yes	yes	no	.opencode/hooks/task-dispatch/devin/task-dispatch-guard.cjs
 .devin	.devin/hooks/user-prompt-submit.js	../../.opencode/skills/system-spec-kit/runtime/dist/hooks/devin/user-prompt-submit.js	relative	yes	yes	no	.opencode/skills/system-spec-kit/runtime/dist/hooks/devin/user-prompt-submit.js
 .devin	.devin/hooks/worktree-guard.sh	../../.opencode/bin/worktree-guard.sh	relative	yes	yes	no	.opencode/bin/worktree-guard.sh
-.devin	.devin/manual-testing-playbook	../.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook	relative	yes	yes	no	.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook
+.devin	.devin/manual-testing-playbook	../.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook	relative	yes	yes	no	.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook
 .hermes	.hermes/agents	../.opencode/agents	relative	yes	yes	no	.opencode/agents
-.hermes	.hermes/manual-testing-playbook	../.opencode/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook	relative	yes	yes	no	.opencode/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook
+.hermes	.hermes/manual-testing-playbook	../.opencode/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook	relative	yes	yes	no	.opencode/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook
 .mcp.json	.mcp.json	.claude/mcp.json	relative	no	no	no	.claude/mcp.json
-.opencode	.opencode/changelog/cli-external-orchestration/cli-claude-code	../../skills/cli-external-orchestration/cli-claude-code/changelog	relative	yes	no	no	.opencode/skills/cli-external-orchestration/cli-claude-code/changelog
-.opencode	.opencode/changelog/cli-external-orchestration/cli-codex	../../skills/cli-external-orchestration/cli-codex/changelog	relative	yes	no	no	.opencode/skills/cli-external-orchestration/cli-codex/changelog
-.opencode	.opencode/changelog/cli-external-orchestration/cli-opencode	../../skills/cli-external-orchestration/cli-opencode/changelog	relative	yes	no	no	.opencode/skills/cli-external-orchestration/cli-opencode/changelog
-.opencode	.opencode/changelog/cli-external-orchestration/parent	../../skills/cli-external-orchestration/changelog	relative	yes	no	no	.opencode/skills/cli-external-orchestration/changelog
+.opencode	.opencode/changelog/system-cli-orchestration/cli-claude-code	../../skills/system-cli-orchestration/cli-claude-code/changelog	relative	yes	no	no	.opencode/skills/system-cli-orchestration/cli-claude-code/changelog
+.opencode	.opencode/changelog/system-cli-orchestration/cli-codex	../../skills/system-cli-orchestration/cli-codex/changelog	relative	yes	no	no	.opencode/skills/system-cli-orchestration/cli-codex/changelog
+.opencode	.opencode/changelog/system-cli-orchestration/cli-opencode	../../skills/system-cli-orchestration/cli-opencode/changelog	relative	yes	no	no	.opencode/skills/system-cli-orchestration/cli-opencode/changelog
+.opencode	.opencode/changelog/system-cli-orchestration/parent	../../skills/system-cli-orchestration/changelog	relative	yes	no	no	.opencode/skills/system-cli-orchestration/changelog
 .opencode	.opencode/changelog/mcp-code-mode	../skills/mcp-code-mode/changelog	relative	yes	no	no	.opencode/skills/mcp-code-mode/changelog
 .opencode	.opencode/changelog/mcp-tooling/mcp-aside-devtools	../../skills/mcp-tooling/mcp-aside-devtools/changelog	relative	yes	no	no	.opencode/skills/mcp-tooling/mcp-aside-devtools/changelog
 .opencode	.opencode/changelog/mcp-tooling/mcp-chrome-devtools	../../skills/mcp-tooling/mcp-chrome-devtools/changelog	relative	yes	no	no	.opencode/skills/mcp-tooling/mcp-chrome-devtools/changelog
@@ -332,7 +332,7 @@ root	link	raw_target	target_kind	resolves_into_opencode	target_names_opencode	da
 .opencode	.opencode/install-guides/MCP - Skill Advisor.md	../skills/system-skill-advisor/INSTALL-GUIDE.md	relative	yes	no	no	.opencode/skills/system-skill-advisor/INSTALL-GUIDE.md
 .opencode	.opencode/install-guides/install-scripts/install-chrome-devtools.sh	../../skills/mcp-tooling/mcp-chrome-devtools/scripts/install.sh	relative	yes	no	no	.opencode/skills/mcp-tooling/mcp-chrome-devtools/scripts/install.sh
 .opencode	.opencode/install-guides/install-scripts/install-code-mode.sh	../../skills/mcp-code-mode/scripts/install.sh	relative	yes	no	no	.opencode/skills/mcp-code-mode/scripts/install.sh
-.opencode	.opencode/manual-testing-playbook	skills/cli-external-orchestration/cli-opencode/manual-testing-playbook	relative	yes	no	no	.opencode/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook
+.opencode	.opencode/manual-testing-playbook	skills/system-cli-orchestration/cli-opencode/manual-testing-playbook	relative	yes	no	no	.opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook
 .opencode	.opencode/plugins/sk-vision.js	../skills/sk-vision/vision-runtime/dist/plugin.js	relative	yes	no	yes	.opencode/skills/sk-vision/vision-runtime/dist/plugin.js
 .opencode	.opencode/skills/mcp-code-mode/mcp-server/README.md	../README.md	relative	yes	no	no	.opencode/skills/mcp-code-mode/README.md
 .opencode	.opencode/skills/sk-code/sk-code-mobile-cli/references/workflow-debug.md	../../shared/references/workflow-debug.md	relative	yes	no	no	.opencode/skills/sk-code/shared/references/workflow-debug.md
@@ -402,7 +402,7 @@ root	link	raw_target	target_kind	resolves_into_opencode	target_names_opencode	da
 .pi	.pi/extensions/spec-gate-classify.ts	../../.opencode/skills/system-spec-kit/runtime/hooks/pi/spec-gate-classify.ts	relative	yes	yes	no	.opencode/skills/system-spec-kit/runtime/hooks/pi/spec-gate-classify.ts
 .pi	.pi/extensions/spec-gate-enforce.ts	../../.opencode/skills/system-spec-kit/runtime/hooks/pi/spec-gate-enforce.ts	relative	yes	yes	no	.opencode/skills/system-spec-kit/runtime/hooks/pi/spec-gate-enforce.ts
 .pi	.pi/extensions/task-dispatch-guard.ts	../../.opencode/hooks/task-dispatch/pi/task-dispatch-guard.ts	relative	yes	yes	no	.opencode/hooks/task-dispatch/pi/task-dispatch-guard.ts
-.pi	.pi/manual-testing-playbook	../.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook	relative	yes	yes	no	.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook
+.pi	.pi/manual-testing-playbook	../.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook	relative	yes	yes	no	.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook
 .pi	.pi/skills	../.opencode/skills	relative	yes	yes	no	.opencode/skills
 CLAUDE.md	CLAUDE.md	AGENTS.md	relative	no	no	no	AGENTS.md
 specs	specs/sk-design/011-sk-design-styles-utilization/003-global-modes-utilization/research/lineages/sol/.reducer-spec/research	..	relative	no	no	no	specs/sk-design/011-sk-design-styles-utilization/003-global-modes-utilization/research/lineages/sol

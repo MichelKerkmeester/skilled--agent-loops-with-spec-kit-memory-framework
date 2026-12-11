@@ -128,7 +128,7 @@ The table lists this packet's changes against `4669db6522`. Rows marked Deviatio
 | `.github/workflows/changed-packet-validation.yml` | Modified | Route 3 annotation escaping, stop-commands replay of validator output, `git diff -z` packet listing |
 | `.skilled/skills/system-spec-kit/SKILL.md` and `.hermes/skills/system-spec-kit/SKILL.md` | Modified | Gate 3 child-dispatch branch |
 | `AGENTS.md` | Modified, Deviation | Line 86, the autonomous child-dispatch exemption, names `AI_SESSION_CHILD=1` alone, matching the gate core (Deviation 11) |
-| `.skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md` | Modified, Deviation | Line 26 names `AI_SESSION_CHILD=1` alone as the exemption, matching the gate core. Lines 52 and 53 are unchanged (Deviation 13) |
+| `.skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md` | Modified, Deviation | Line 26 names `AI_SESSION_CHILD=1` alone as the exemption, matching the gate core. Lines 52 and 53 are unchanged (Deviation 13) |
 | `.skilled/skills/system-spec-kit/runtime/cli/lib/frontmatter-migration.ts` | Modified, Deviation | Seven unused symbols removed across this file and `orchestrator.ts` (CHK-010, Deviation 12) |
 | `.skilled/commands/speckit/assets/speckit-plan.yaml`, `speckit-implement.yaml`, `speckit-complete.yaml` | Modified | Child-dispatch branch, `checkpoint_options`, `child_dispatch_checkpoints` |
 | `.skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/repo-era-report.md` | Modified | No-roots sentence |
@@ -261,7 +261,7 @@ The verification runs below were taken at the working tree in this session. The 
 | Repo-era classifier with no roots | Kind unknown (`lane-g-repo-era-none.json`) |
 | Catalog document validator on the two catalog files | Both VALID (`catalog-derived-packet-repair-validate.txt`, `catalog-spec-validation-rule-engine-validate.txt`) |
 | Catalog package validator, system-spec-kit | 85 warnings, 0 failures, exit 0 (`catalog-package-system-spec-kit.txt`) |
-| Catalog package validator, whole repository | Exit 1. Four other packages fail (cli-classifier, mcp-magicpath, sk-design-diagram, sk-vision). None of their files is in this phase's diff, so these failures were not introduced here. Not re-run at HEAD |
+| Catalog package validator, whole repository | Exit 1. Three other packages fail (mcp-magicpath, sk-design-diagram, sk-vision). None of their files is in this phase's diff, so these failures were not introduced here. Not re-run at HEAD |
 | check-goal on phase 016 and its 16 children | 5 of 5 checks passed on each, exit 0 |
 | Strict validate, phase 016, recursive | RESULT: PASSED on 17 folders (016 and its 16 children), exit 0 (`validate-016-final.txt`) |
 | Strict validate, 010 and 020 | RESULT: PASSED, 0 errors and 0 warnings, exit 0 each (`validate-010-final.txt`, `validate-020-final.txt`) |

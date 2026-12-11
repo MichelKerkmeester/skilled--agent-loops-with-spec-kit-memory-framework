@@ -113,7 +113,7 @@ Repin, then changelogs
 
 Question:
 ```text
-With auto-detect, the doctor (v2.0.0.0), sk-doc hub (v3.0.0.0) and sk-create-repo-rule (v2.0.0.0) got major bumps from the breaking `refactor(repo-rules)!` commit. sk-code (v3.12.9.0), cli-external-orchestration (v2.1.2.0) and sk-git (v1.11.16.0) got patch bumps, and system-spec-kit got minor (v2.18.0.0). Keep these bumps?
+With auto-detect, the doctor (v2.0.0.0), sk-doc hub (v3.0.0.0) and sk-create-repo-rule (v2.0.0.0) got major bumps from the breaking `refactor(repo-rules)!` commit. sk-code (v3.12.9.0), system-cli-orchestration (v2.1.2.0) and sk-git (v1.11.16.0) got patch bumps, and system-spec-kit got minor (v2.18.0.0). Keep these bumps?
 ```
 
 Options:

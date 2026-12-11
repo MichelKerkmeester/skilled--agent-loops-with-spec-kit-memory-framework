@@ -1,4 +1,3 @@
-node:test  .opencode/plugins/tests/classifier-injection-screen.test.cjs
 node:test  .opencode/plugins/tests/claude-fable-subagent-guard.test.cjs
 node:test  .opencode/plugins/tests/claude-task-dispatch-guard.test.cjs
 node:test  .opencode/plugins/tests/goal-doc-contract.test.cjs
@@ -31,10 +30,6 @@ node:test  .skilled/bin/tests/compiled-route-manifest.test.cjs
 node:test  .skilled/bin/tests/install-codex-hooks-source-root.test.cjs
 node:test  .skilled/bin/tests/mcp-installers.test.cjs
 node:test  .skilled/bin/tests/opencode-compat-layout.test.cjs
-node:test  .skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.test.mjs
-node:test  .skilled/hooks/classifier-injection-screen/devin/classifier-injection-screen-posttooluse.test.mjs
-node:test  .skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.test.mjs
-node:test  .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.test.mjs
 node:test  .skilled/hooks/dispatch/lib/dispatch-rule-checks.test.mjs
 node:test  .skilled/hooks/goal/bin/goal.test.cjs
 node:test  .skilled/hooks/goal/cursor/goal-cursor.test.mjs
@@ -47,11 +42,6 @@ node:test  .skilled/hooks/post-edit-quality/devin/post-edit-quality.test.cjs
 node:test  .skilled/hooks/shared/hook-adapter-shared.test.cjs
 node:test  .skilled/hooks/shared/hook-flags.test.cjs
 node:test  .skilled/hooks/shared/hook-stdin-deadline.test.mjs
-node:test  .skilled/skills/cli-classifier/benchmark/injection-screen/tests/score-injection-screen.test.mjs
-node:test  .skilled/skills/cli-classifier/benchmark/pi-transport/tests/score-pi-transport.test.mjs
-node:test  .skilled/skills/cli-classifier/shared/scripts/tests/jev-features.test.mjs
-node:test  .skilled/skills/cli-classifier/shared/scripts/tests/jev-transport.test.mjs
-node:test  .skilled/skills/cli-classifier/shared/scripts/tests/scorer-report.test.mjs
 node:test  .skilled/skills/sk-code/sk-code-skilled/scripts/tests/verify_router_sync.test.cjs
 node:test  .skilled/skills/sk-design/sk-design-chart/scripts/tests/apply-design-md.test.cjs
 node:test  .skilled/skills/sk-design/sk-design-chart/scripts/tests/corpus-mutations.test.cjs

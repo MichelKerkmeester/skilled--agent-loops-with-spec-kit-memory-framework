@@ -79,7 +79,7 @@ $ SPECKIT_RUN_BENCHES=true npx vitest run bench/scorer-calibration.bench.ts --re
 N=9 H=5 Hsame=2 C=19
 pair 1: task sk-doc -> follow-up sk-code floored=true work_intent_with_meaningful_tokens
 pair 2: task sk-git -> follow-up sk-git floored=false length_and_token_threshold
-pair 3: task system-spec-kit -> follow-up cli-external-orchestration floored=true work_intent_with_meaningful_tokens
+pair 3: task system-spec-kit -> follow-up system-cli-orchestration floored=true work_intent_with_meaningful_tokens
 pair 4: task sk-design -> follow-up null floored=false below_prompt_policy_threshold
 pair 5: task mcp-tooling -> follow-up sk-code floored=true work_intent_with_meaningful_tokens
 pair 6: task system-deep-loop -> follow-up sk-code floored=true work_intent_with_meaningful_tokens
@@ -93,13 +93,13 @@ raw: explicit_skill_or_governance_marker
 stripped: work_intent_with_meaningful_tokens
 
 $ node --input-type=module -e 'const {scoreAdvisorPrompt}=await import("./dist/runtime/lib/scorer/fusion.js");for(const p of ["Refactor the session store module to remove duplicated locking code","fix that too","update it again with the new name","now fix the remaining ones"]){const r=scoreAdvisorPrompt(p,{workspaceRoot:process.cwd()+"/../../../..",includeAllCandidates:true});console.log(p+" | top "+r.topSkill+" | floored passing: "+r.recommendations.filter(x=>x.confidenceFloored===true&&x.passes_threshold).map(x=>x.skill).join(","))}'
-Refactor the session store module to remove duplicated locking code | top sk-code | floored passing: sk-code,sk-doc,cli-external-orchestration
+Refactor the session store module to remove duplicated locking code | top sk-code | floored passing: sk-code,sk-doc,system-cli-orchestration
 fix that too | top sk-code | floored passing: sk-code,sk-doc,mcp-tooling
 update it again with the new name | top sk-code | floored passing: sk-code,mcp-code-mode,sk-doc
 now fix the remaining ones | top sk-code | floored passing: sk-code,mcp-tooling
 ```
 
-The first block matches phase 003's recorded values. Pairs 1, 5, 6 and 9 send a follow-up to `sk-code` and pair 3 to `cli-external-orchestration`, all on the 0.82 floor. The second block confirms refutation finding 1 on this build. The third block shows why a topic change is hard to tell apart: a complete refactor task is floored on work intent like "fix that too", and its floored passing set also holds `sk-doc`. The two probes read `dist/`, so they are only as current as the last build. INFERRED that `dist/` matches the source at `84a2d1eb697`. A rebuild before the probe would confirm it.
+The first block matches phase 003's recorded values. Pairs 1, 5, 6 and 9 send a follow-up to `sk-code` and pair 3 to `system-cli-orchestration`, all on the 0.82 floor. The second block confirms refutation finding 1 on this build. The third block shows why a topic change is hard to tell apart: a complete refactor task is floored on work intent like "fix that too", and its floored passing set also holds `sk-doc`. The two probes read `dist/`, so they are only as current as the last build. INFERRED that `dist/` matches the source at `84a2d1eb697`. A rebuild before the probe would confirm it.
 <!-- /ANCHOR:measured-behavior -->
 
 ---

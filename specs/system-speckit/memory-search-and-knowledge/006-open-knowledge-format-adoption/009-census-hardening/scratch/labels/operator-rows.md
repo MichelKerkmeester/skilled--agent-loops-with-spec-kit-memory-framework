@@ -94,16 +94,13 @@ The result is to adopt shadcn-style source-token indirection, not the raw five-t
 
 **Answer:** ?
 
-- Doc: `specs/cli-jev/003-cli-jev-workflow-integration/007-classifier-deep-research/research/lineages/swe/iterations/iteration-004.md:65`
 - Citation: `spec.md:91`
 - Luna: cant_tell 
-- DeepSeek: intended specs/cli-jev/003-cli-jev-workflow-integration/007-classifier-deep-research/spec.md
 - Candidates: `.skilled/skills/system-spec-kit/runtime/cli/test-fixtures/002-valid-level1/spec.md`, `.skilled/skills/system-spec-kit/runtime/cli/test-fixtures/003-valid-level2/spec.md`, `.skilled/skills/system-spec-kit/runtime/cli/test-fixtures/004-valid-level3/spec.md`, `.skilled/skills/system-spec-kit/runtime/cli/test-fixtures/005-unfilled-placeholders/spec.md`, `.skilled/skills/system-spec-kit/runtime/cli/test-fixtures/007-valid-anchors/spec.md`, `.skilled/skills/system-spec-kit/runtime/cli/test-fixtures/008-invalid-anchors/spec.md`, `.skilled/skills/system-spec-kit/runtime/cli/test-fixtures/009-valid-priority-tags/spec.md`, `.skilled/skills/system-spec-kit/runtime/cli/test-fixtures/010-valid-evidence/spec.md` and 4650 more
 
 ```text
 | Function | Signature | Notes |
 |---|---|---|
-| `probeBackend(flag)` | `('--deem'|'--jev'|'--both'|'none') → {backend, model, endpoint} | null` | Deem: `GET /health` 200 + `status=="ok"` + `backend` in allowlist `{torch}` or `ensemble:*` sans `stub` + `model=="deem-0.8-v1"` (deepseek-04 F10's gate, quoted). Jev: D5 (`command -v jev`, `jev 0.6.2`, `jev auth status --provider <p>` exit 0). Default order: **Deem first** — this payload is the operator's own transcripts, the packet's highest privacy class (`spec.md:91`); Jev egresses the fitted state |
 | `questionsFor(call)` | vendored port | verbatim intent: `call_<id>` keep-call, `result_<id>` keep-verbatim (`compact.ts:58-67`) |
 | `batchCalls(calls, stateTokens)` | vendored port (`compact.ts:73-101`) | |
 ```
@@ -235,7 +232,6 @@ original never held is a fidelity failure rather than a voice improvement." Beca
 
 **Answer:** ?
 
-- Doc: `specs/cli-jev/003-cli-jev-workflow-integration/007-classifier-deep-research/research/research.md:1039`
 - Citation: `sk-prompt/SKILL.md:3`
 - Luna: cant_tell 
 - DeepSeek: intended .skilled/skills/sk-prompt/SKILL.md
@@ -246,7 +242,6 @@ original never held is a fidelity failure rather than a voice improvement." Beca
 | 88 | Reranking the trigger-index lookup's candidates | No counted misrank, and the lookup is a cold synchronous CLI with a fixed exit contract | Q1, Q8 | deepseek-04 F3 and deepseek-05 (lineage-reported) | deepseek-04, deepseek-05, glm-03, glm-05 (its row 81) |
 | 89 | A `choice` picker over the sk-prompt frameworks, or a standing usage census | No labeled picks exist, the prose promises 7 frameworks while the registry holds 5 and the matrix inputs are judged. Use is about 3.5 runs a week, and the docs fix needs no model and no finer count | Q1, Q3, Q4 | `sk-prompt/SKILL.md:3`, `:12`, `:38`, `:307-315`. 5 ids in `assets/framework-registry.json` (counted) | grok-05 (N-grok-05-1, rated later), mimo-05 (N-mimo-05-1, rated next), glm-04, glm-05 (its row 82) |
 | 90 | A CLEAR-score classifier, or any classifier inside `/prompt:improve` | CLEAR is the skill's own 50-point sum with a 40-point threshold, and no labeled scores exist | Q1, Q3 | `sk-prompt/SKILL.md:321`, BASE2 row 63 | grok-05 (N-grok-05-2), glm-04, glm-05 (its row 83) |
-| 91 | Deem or Jev on the sk-design checklist, the diagnosis table or the md-generator gate, including jev-review's five `noul` axes | The gate is a hard-failure count in code, and the 
 ```
 
 ## 15. row 65 (ambiguous, c9)
@@ -397,7 +392,7 @@ original never held is a fidelity failure rather than a voice improvement." Beca
 - Citation: `n.opencode/specs/skilled-agent-orchestration/042-sk-deep-research-review-improvement-2/review/iterations/iteration-008.md:4535`
 - Luna: cant_tell 
 - DeepSeek: not_intended 
-- Candidates: `specs/agents/010-repo-rule-system-integration/research/lineages/deepseek/iterations/iteration-008.md`, `specs/agents/010-repo-rule-system-integration/research/lineages/rules-round2/iterations/iteration-008.md`, `specs/cli-external-orchestration/071-cli-hermes-creation/001-deep-research/research/lineages/deepseek/iterations/iteration-008.md`, `specs/cli-external-orchestration/071-cli-hermes-creation/011-dispatch-preflight-parity-research/research/lineages/deepseek/iterations/iteration-008.md`, `specs/cli-external-orchestration/071-cli-hermes-creation/012-runtime-surface-parity-research/research/lineages/deepseek/iterations/iteration-008.md`, `specs/cli-external-orchestration/z_archive/019-cli-opencode-minimax-optimization/002-minimax-efficiency-deep-research/research/iterations/iteration-008.md`, `specs/cli-external-orchestration/z_archive/026-cli-external-parent/review/iterations/iteration-008.md`, `specs/cli-external-orchestration/z_archive/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-008.md` and 420 more
+- Candidates: `specs/agents/010-repo-rule-system-integration/research/lineages/deepseek/iterations/iteration-008.md`, `specs/agents/010-repo-rule-system-integration/research/lineages/rules-round2/iterations/iteration-008.md`, `specs/system-cli-orchestration/071-cli-hermes-creation/001-deep-research/research/lineages/deepseek/iterations/iteration-008.md`, `specs/system-cli-orchestration/071-cli-hermes-creation/011-dispatch-preflight-parity-research/research/lineages/deepseek/iterations/iteration-008.md`, `specs/system-cli-orchestration/071-cli-hermes-creation/012-runtime-surface-parity-research/research/lineages/deepseek/iterations/iteration-008.md`, `specs/system-cli-orchestration/z_archive/019-cli-opencode-minimax-optimization/002-minimax-efficiency-deep-research/research/iterations/iteration-008.md`, `specs/system-cli-orchestration/z_archive/026-cli-external-parent/review/iterations/iteration-008.md`, `specs/system-cli-orchestration/z_archive/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-008.md` and 420 more
 
 ```text
 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/specs/system-speckit/z_archive/resource-map.md:897:| .opencode/specs/system-spec-kit/z_archive/001-fix-command-dispatch/z_archive/056-spec-kit-references-reorganization/description.json | Cited | OK | phase child; archived |
@@ -624,7 +619,7 @@ Evidence lines:
 - Citation: `goal.md:116`
 - Luna: cant_tell 
 - DeepSeek: intended specs/system-skill-advisor/025-mcp-decommission-cli-front-door/goal.md
-- Candidates: `.claude/commands/create/goal.md`, `.skilled/commands/create/goal.md`, `specs/cli-external-orchestration/071-cli-hermes-creation/001-deep-research/goal.md`, `specs/cli-external-orchestration/071-cli-hermes-creation/002-hermes-contract-pin/goal.md`, `specs/cli-external-orchestration/071-cli-hermes-creation/003-deep-loop-executor-support/goal.md`, `specs/cli-external-orchestration/071-cli-hermes-creation/004-cli-hermes-skill-packet/goal.md`, `specs/cli-external-orchestration/071-cli-hermes-creation/005-hermes-runtime-folder/goal.md`, `specs/cli-external-orchestration/071-cli-hermes-creation/006-hermes-hook-and-plugin-layer/goal.md` and 456 more
+- Candidates: `.claude/commands/create/goal.md`, `.skilled/commands/create/goal.md`, `specs/system-cli-orchestration/071-cli-hermes-creation/001-deep-research/goal.md`, `specs/system-cli-orchestration/071-cli-hermes-creation/002-hermes-contract-pin/goal.md`, `specs/system-cli-orchestration/071-cli-hermes-creation/003-deep-loop-executor-support/goal.md`, `specs/system-cli-orchestration/071-cli-hermes-creation/004-cli-hermes-skill-packet/goal.md`, `specs/system-cli-orchestration/071-cli-hermes-creation/005-hermes-runtime-folder/goal.md`, `specs/system-cli-orchestration/071-cli-hermes-creation/006-hermes-hook-and-plugin-layer/goal.md` and 456 more
 
 ```text
 **11. When the deletion surface turns out to be load-bearing, halt — do not work around it.** Phase 005 found the MCP `Server` object was the socket's request handler, not a stdio transport, and stopped rather than deleting the socket the CLI depends on; the phase reopened and the wire migration shipped in `3def6d6c9b`. [SOURCE: command:`git show 3def6d6c9b`]
@@ -642,7 +637,7 @@ Evidence lines:
 - Citation: `.opencode/skills/sk-prompt/benchmark/reports/2026-07-10--router-final--router/skill-benchmark-report.json:108`
 - Luna: cant_tell 
 - DeepSeek: intended .skilled/skills/sk-prompt/benchmark/reports/2026-07-10--router-final--router/skill-benchmark-report.json
-- Candidates: `.pi/extensions/pi-cache-optimizer/benchmark/reports/2026-08-17--manual-testing-playbook--cache-behavior/skill-benchmark-report.json`, `.pi/extensions/pi-fast-mode-w-subagent-support/benchmark/reports/2026-08-17--manual-testing-playbook--fast-mode-usage/skill-benchmark-report.json`, `.skilled/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json`, `.skilled/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json`, `.skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.json`, `.skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/reports/2026-08-08--manual-testing-playbook--claude/skill-benchmark-report.json`, `.skilled/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--agent-routing-2/skill-benchmark-report.json`, `.skilled/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--agent-routing-3/skill-benchmark-report.json` and 279 more
+- Candidates: `.pi/extensions/pi-cache-optimizer/benchmark/reports/2026-08-17--manual-testing-playbook--cache-behavior/skill-benchmark-report.json`, `.pi/extensions/pi-fast-mode-w-subagent-support/benchmark/reports/2026-08-17--manual-testing-playbook--fast-mode-usage/skill-benchmark-report.json`, `.skilled/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json`, `.skilled/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json`, `.skilled/skills/system-cli-orchestration/cli-claude-code/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.json`, `.skilled/skills/system-cli-orchestration/cli-claude-code/benchmark/reports/2026-08-08--manual-testing-playbook--claude/skill-benchmark-report.json`, `.skilled/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--agent-routing-2/skill-benchmark-report.json`, `.skilled/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--agent-routing-3/skill-benchmark-report.json` and 279 more
 
 ```text
 - What was tried: Overlay `playbook_capability`: DEFERRED for ordered-bundle scenario coverage. `hub-router.json` advertises `orderedBundle`, but the current playbook/benchmark evidence exercises four single-mode routing scenarios only; no gold row proves bundle behavior is a required correctness contract. [SOURCE: `.opencode/skills/sk-prompt/hub-router.json:8-14`; `.opencode/skills/sk-prompt/benchmark/reports/2026-07-10--router-final--router/skill-benchmark-report.md:38-58`; `.opencode/skills/sk-prompt/benchmark/reports/2026-07-10--router-final--router/skill-benchmark-report.json:108-117`]

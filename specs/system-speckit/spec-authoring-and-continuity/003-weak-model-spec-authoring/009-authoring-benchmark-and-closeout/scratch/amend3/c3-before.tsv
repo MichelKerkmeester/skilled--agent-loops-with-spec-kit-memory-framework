@@ -1,8 +1,8 @@
-specs/cli-external-orchestration/071-cli-hermes-creation/004-cli-hermes-skill-packet	PASS	0	0	pass
-specs/cli-external-orchestration/071-cli-hermes-creation/006-hermes-hook-and-plugin-layer	PASS	0	0	pass
-specs/cli-external-orchestration/071-cli-hermes-creation/008-hermes-playbook-and-catalog	PASS	0	0	pass
-specs/cli-external-orchestration/071-cli-hermes-creation/009-docs-governance-and-closeout	PASS	0	0	pass
-specs/cli-external-orchestration/071-cli-hermes-creation/010-hermes-hook-parity	PASS	0	0	pass
+specs/system-cli-orchestration/071-cli-hermes-creation/004-cli-hermes-skill-packet	PASS	0	0	pass
+specs/system-cli-orchestration/071-cli-hermes-creation/006-hermes-hook-and-plugin-layer	PASS	0	0	pass
+specs/system-cli-orchestration/071-cli-hermes-creation/008-hermes-playbook-and-catalog	PASS	0	0	pass
+specs/system-cli-orchestration/071-cli-hermes-creation/009-docs-governance-and-closeout	PASS	0	0	pass
+specs/system-cli-orchestration/071-cli-hermes-creation/010-hermes-hook-parity	PASS	0	0	pass
 specs/hooks/016-cache-optimizer-absorbs-deep-pi/002-port-cache-economics	PASS	0	0	pass
 specs/hooks/016-cache-optimizer-absorbs-deep-pi/004-port-hash-verified-edits	PASS	0	0	pass
 specs/hooks/023-session-relaunch-loop/003-command-trigger-runtimes	PASS	0	0	pass

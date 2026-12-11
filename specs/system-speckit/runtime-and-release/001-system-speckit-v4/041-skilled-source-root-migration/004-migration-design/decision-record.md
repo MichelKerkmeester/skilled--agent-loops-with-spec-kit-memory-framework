@@ -55,7 +55,7 @@ _memory:
 
 ### Constraints
 
-- opencode loads plugins by a flat glob over `.opencode/plugins/` (`.opencode/plugins/README.md:16`), loads every skill under `.opencode/skills/` (`.opencode/skills/cli-external-orchestration/cli-opencode/README.md:47`), and launches `code_mode` from `opencode.json:15`.
+- opencode loads plugins by a flat glob over `.opencode/plugins/` (`.opencode/plugins/README.md:16`), loads every skill under `.opencode/skills/` (`.opencode/skills/system-cli-orchestration/cli-opencode/README.md:47`), and launches `code_mode` from `opencode.json:15`.
 - Root discovery keys on `.opencode/skills/system-spec-kit/SKILL.md` and hoists above a literal `.opencode` segment (`.opencode/skills/system-spec-kit/shared/workspace/repo-root.mjs:27`, `:38-46`).
 - Ten consumer links on this machine and seven global hooks name `.opencode` by absolute path (`find` census and `ls -l ~/.config/git/hooks`, both run 2026-09-16).
 - Plugins import `@opencode-ai/plugin` (`.opencode/plugins/opencode-goal.js:16`, `.opencode/plugins/system-speckit-completion.js:28`), and CommonJS resolves its own location to the real path (`PUBLIC-RELEASE.md:32`), so where `node_modules` lives matters under any link.

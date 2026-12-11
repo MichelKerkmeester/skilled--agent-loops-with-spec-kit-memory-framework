@@ -17,7 +17,7 @@ node .opencode/bin/compiled-route.cjs --hub sk-design --prompt "what padding sho
 Three things, and this hub satisfies none of them.
 
 1. `HUB_CHILD` in the runtime engine lists `sk-code`, `system-deep-loop`,
-   `mcp-tooling`, `cli-external-orchestration` and `sk-doc`.
+   `mcp-tooling`, `system-cli-orchestration` and `sk-doc`.
 2. `HUBS` in `compiled-route-guard.cjs` lists the same five, so the pre-push gate
    never inspects this hub.
 3. A rollout package under `009-parent-hub-rollout/`. Five exist, numbered 001 to

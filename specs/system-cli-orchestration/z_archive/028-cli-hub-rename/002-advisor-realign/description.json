@@ -1,0 +1,26 @@
+{
+  "level": "3",
+  "specFolder": "system-cli-orchestration/z_archive/028-cli-hub-rename/002-advisor-realign",
+  "description": "Moving the hub invalidates advisor paths and projections unless they are regenerated or repointed",
+  "keywords": [
+    "moving",
+    "hub",
+    "invalidates",
+    "advisor",
+    "paths",
+    "projections",
+    "unless",
+    "regenerated",
+    "repointed"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.561Z",
+  "specId": "002",
+  "folderSlug": "advisor-realign",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "028-cli-hub-rename"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

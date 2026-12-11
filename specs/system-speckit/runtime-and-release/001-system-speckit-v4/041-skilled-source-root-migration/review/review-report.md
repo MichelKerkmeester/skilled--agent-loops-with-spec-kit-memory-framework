@@ -176,4 +176,4 @@ The re-run returned ten findings, three P1 and seven P2, and every one held up w
 | `DOC-009` | P2 | The skills catalog listed six CLI modes | `cli-hermes` added |
 | `DOC-010` | P2 | The root README told readers to register a new skill by hand | Discovery is automatic; the catalog row is optional |
 
-One residue stays open: the `cli-external-orchestration` hub's `graph-metadata.json` still summarises a two-model Hermes roster. That file feeds the compiled skill graph, so it changes through its generator, not by hand.
+One residue stays open: the `system-cli-orchestration` hub's `graph-metadata.json` still summarises a two-model Hermes roster. That file feeds the compiled skill graph, so it changes through its generator, not by hand.

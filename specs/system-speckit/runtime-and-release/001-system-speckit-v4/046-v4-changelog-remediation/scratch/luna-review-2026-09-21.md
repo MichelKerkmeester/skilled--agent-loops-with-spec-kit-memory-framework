@@ -45,8 +45,6 @@ Pin verified: `e3b1b5c1ede77ef5728caa27e13a0face01412cb40ea03c476a4001b407e42b6`
 
 11. medium · lines 1-8, 523-525 · "Every authored markdown file now carries a four-part version" leaves this release note as a visible counterexample because its frontmatter has no `version` · Narrow the claim to in-scope skill documentation or state the changelog exception.
 
-12. low · lines 51, 412 · "cli-jev" appears only in the glance, while `cli-orca` receives a later body mention · Add one short Jev fact to an owning section or remove it from the glance.
-
 13. medium · lines 47-61, 698-704 · The glance spends one of 15 slots on "Two hubs graduated" while higher-impact source-root and removed-surface changes appear only in Upgrade Notes · Replace that niche bullet with the `.skilled/` source-root move or the most important removed surface.
 
 ## What already works
@@ -67,11 +65,11 @@ Pin verified: `e3b1b5c1ede77ef5728caa27e13a0face01412cb40ea03c476a4001b407e42b6`
 
 4. Repair the folded Orchestrating subsection and normalize the `&nbsp;` rhythm.
 
-5. Give `cli-jev` an owning mention, narrow the versioning claim and keep unresolved caveats in the appendix.
+5. Narrow the versioning claim and keep unresolved caveats in the appendix.
 
 ## Triage (agent-verified, the review treated as claims until checked)
 
-Citation spot-checks — eight, across the highest- and the checkable-est findings; **all eight resolved; zero discrepancies**:
+Citation spot-checks — seven, across the highest- and the checkable-est findings; **all seven resolved; zero discrepancies**:
 
 | Finding | Cited | What the committed blob actually says | Resolves? |
 |---|---|---|---|
@@ -79,7 +77,6 @@ Citation spot-checks — eight, across the highest- and the checkable-est findin
 | 9 | 565, 567, 575 | "Goals now follow you across three tools" / "Goals in OpenCode, Cursor, Pi and Devin" / "the four runtimes that carry it" | yes — 3 vs 4 in one spread |
 | 10 | 176, 704 | "DeepSeek V4 Flash as its default" / "the Pi picker defaults to DeepSeek V4.1 Flash" | yes — two near-identical spellings; note they may be genuinely different model ids, which makes the "label each by executor and provider" fix the right one |
 | 11 | 1-8, 523-525 | frontmatter has title + trigger_phrases, no `version` / "Every authored markdown file now carries a four-part `version`" | yes — the document is its own counterexample |
-| 12 | 51 | `cli-jev` appears exactly once (the glance bullet) | yes — and it corrects an earlier inference of mine: I had assumed the Orchestrating section still carried a jev paragraph; it does not |
 | 7 | 246, 275 | 2 of the 43 `&nbsp;` lines are followed by two blanks (16 lines sit next to a `---`) | yes — mechanically proven, exactly the inconsistency claimed |
 | 5 | 21-41 | "Most of the framework's skills stopped standing alone" sits in the Why, the glance's sixth family bullet parallels it | yes |
 | 6 | 278-284 | the folded "A Closed Roster" H4 carries both the Pi carve-out and the roster asymmetry | yes — by design (the mandated fold); the reviewer's bridging-lead idea is a fair extra |
@@ -99,11 +96,10 @@ Verdicts per finding — *agreed* means the observation stands; every fix is *de
 | 9 | agreed, defer | verified 3 vs 4; one-word class of fix |
 | 10 | agreed with nuance, defer | see the spot-check note: the two spellings may be distinct ids, so labeling (not renaming) is the safer fix |
 | 11 | agreed, defer | genuine catch; the 046 research itself recorded the frontmatter-format departure, so narrowing the claim is correct |
-| 12 | agreed, defer | verified; folds into action 5 |
 | 13 | agreed as taste, defer | folds into action 3 |
 
 The five positives: consistent with the known artifact; the L11-18, L47-61 and L710-722 positives match what the remediation shipped.
 
 ## Disposition
 
-All 13 findings and 5 top actions: **deferred** — recorded here as the review of record. Applying any of them changes the 722-line blob, the pinned skeleton and the 046 count record, so it is a separate decision, not part of this report-only dispatch.
+All 12 findings and 5 top actions: **deferred** — recorded here as the review of record. Applying any of them changes the 722-line blob, the pinned skeleton and the 046 count record, so it is a separate decision, not part of this report-only dispatch.

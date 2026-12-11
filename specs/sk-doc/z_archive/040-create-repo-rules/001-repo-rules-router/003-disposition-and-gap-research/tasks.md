@@ -34,7 +34,7 @@ contextType: "implementation"
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [x] T001 Read the executor's `SKILL.md` under `.opencode/skills/cli-external-orchestration/` before composing any prompt - a dispatch composed without it is the failure this repository has already paid for
+- [x] T001 Read the executor's `SKILL.md` under `.opencode/skills/system-cli-orchestration/` before composing any prompt - a dispatch composed without it is the failure this repository has already paid for
 - [x] T002 Confirm the executor binary is present and authenticated; record the version
 - [x] T003 Confirm the DeepSeek V4 Flash max-thinking uid is in the curated roster, rather than assuming the tier from the family name
 - [x] T004 Record the pre-run working-tree state so containment is provable afterwards

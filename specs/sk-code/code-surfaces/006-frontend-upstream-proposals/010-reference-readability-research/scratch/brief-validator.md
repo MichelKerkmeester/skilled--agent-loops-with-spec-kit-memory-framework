@@ -52,6 +52,6 @@ TESTS (test_render_checks.py, runnable by the existing harness .skilled/skills/s
 
 VERIFY (run from the repo root, paste output):
   ONLY_TESTS=test_render_checks.py bash .skilled/skills/sk-doc/scripts/tests/run-script-tests.sh 2>&1 | tail -5
-  JEV_FEATURES=0 python3 -B .skilled/skills/sk-doc/scripts/validate_document.py specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/fixtures/web-cascade-and-selectors.md --type reference --json
+  python3 -B .skilled/skills/sk-doc/scripts/validate_document.py specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/fixtures/web-cascade-and-selectors.md --type reference --json
   python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/render-gate.py | tail -40
 Expected: PASS test_render_checks.py; valid true with exactly the five types; the render gate lists hits consistent with research.md Section 6 and no invalid file.

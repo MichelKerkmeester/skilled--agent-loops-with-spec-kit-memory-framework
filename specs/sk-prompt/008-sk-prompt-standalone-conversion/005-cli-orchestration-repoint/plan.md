@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 5: cli-orchestration-repoint"
-description: "Repoint every cli-external-orchestration reference off the deleted packet: 63 canonical-card paths move, and the rest are prose about a capability that no longer exists."
+description: "Repoint every system-cli-orchestration reference off the deleted packet: 63 canonical-card paths move, and the rest are prose about a capability that no longer exists."
 trigger_phrases:
   - "008 phase 005 plan"
   - "cli-orchestration-repoint plan"

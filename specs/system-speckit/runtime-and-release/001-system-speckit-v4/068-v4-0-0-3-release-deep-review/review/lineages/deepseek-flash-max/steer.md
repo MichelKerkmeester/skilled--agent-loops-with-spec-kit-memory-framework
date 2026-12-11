@@ -15,4 +15,4 @@ Three lineages run at once. Start in your focus area below so the three do not d
 
 Every finding needs file:line or commit evidence and a concrete failure scenario. Do not report style nits as P1.
 
-Your focus area: `.skilled/skills/system-spec-kit/` runtime and shared code, `.skilled/skills/system-deep-loop/` (fan-out, gateway, locks, dispatch), `.skilled/skills/cli-external-orchestration/` and `.skilled/skills/cli-classifier/` (Jev), and `.skilled/skills/system-skill-advisor/`. You have 15 iterations: spend the later ones on cross-skill contracts between these areas.
+Your focus area: `.skilled/skills/system-spec-kit/` runtime and shared code, `.skilled/skills/system-deep-loop/` (fan-out, gateway, locks, dispatch), `.skilled/skills/system-cli-orchestration/` and `.skilled/skills/system-skill-advisor/`. You have 15 iterations: spend the later ones on cross-skill contracts between these areas.

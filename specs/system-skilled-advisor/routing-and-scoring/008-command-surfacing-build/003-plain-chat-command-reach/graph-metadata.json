@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The advisor reaches a plain-chat prompt with a skill and never with the command that owns the job",
     "created_at": "2026-11-12T12:27:35Z",
-    "last_save_at": "2026-11-29T20:03:26.537Z",
+    "last_save_at": "2026-12-11T15:09:18.646Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,11 +222,11 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:695ea11497b08e49089d6df556bad0ac68cdaf1df563f16ec2c4c112e9e21e3d",
+    "source_fingerprint": "sha256:1eceffec5a0bb28d63243b283a811bfcfe08239841c0457d91b11403e1717083",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "6ba68b34572cd98443a78204d81fc5fe0b20fc9d0c1a375293dd33a32de104d0",
-      "plan.md": "f17607412c9ba509e1b3c58fbdbebd829b9bf3db3156edc681e76be153ccdee8",
+      "plan.md": "27d09f9882d1e97c32cb8bcb0dad9dcb5e467337754c26e05974a80ae52da01c",
       "tasks.md": "4d6cff497c11aac49e69e1bac644128c760842ea94d2c7139b77f0f9493ae2f3",
       "decision-record.md": "32b1fd47f14c7dff8f182be2d4dc099cccd189869757afec82e510985f36832f",
       "implementation-summary.md": "99255895e2dce3b69b02d0375166675ce265d547238facb4cf49d1672ab40983"

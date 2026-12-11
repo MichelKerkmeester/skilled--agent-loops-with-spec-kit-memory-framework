@@ -72,7 +72,7 @@ Confirm that the epic's work survived the merge intact, and record every error a
 ### In Scope
 - The 40 commits `ba56b03412..5d9c970447`: 37 epic commits, the merge `144b1d339e`, then `9a74576ccc` and `5d9c970447`
 - The merge resolution of `generate-leaf-manifest.cjs`, system-spec-kit `SKILL.md`, changelog `v2.7.1.0` and `v2.7.2.0`, the trigger index, three retrieval fixtures and the Hermes copy
-- Known open items: the jev-transport-single canary defer, the compiled-route-admission corpus pin, the failing manifest tests, the advisor battery, the HVR blockers in sk-code `SKILL.md`, the 500 ms hook stdin deadline, the reducer's open-finding drop and the missing `--surface-hint` pass-through
+- Known open items: the compiled-route-admission corpus pin, the failing manifest tests, the advisor battery, the HVR blockers in sk-code `SKILL.md`, the 500 ms hook stdin deadline, the reducer's open-finding drop and the missing `--surface-hint` pass-through
 - The Known Limitations of every child of `011-round-four-remediation`
 
 ### Out of Scope

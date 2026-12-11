@@ -45,10 +45,10 @@ Every real broken reference or wrong count in the 12 READMEs is fixed, every sys
 $ python3 .skilled/skills/sk-doc/sk-create-readme/scripts/check_readme_references.py $READMES   # the 12 READMEs named in the output below
 FAIL README.md: references=418 unresolved=298 examples=0
 FAIL .skilled/bin/README.md: references=145 unresolved=33 examples=0
-FAIL .skilled/skills/cli-external-orchestration/README.md: references=56 unresolved=6 examples=0
-FAIL .skilled/skills/cli-external-orchestration/cli-codex/README.md: references=61 unresolved=21 examples=0
-FAIL .skilled/skills/cli-external-orchestration/cli-opencode/README.md: references=134 unresolved=48 examples=0
-FAIL .skilled/skills/cli-external-orchestration/cli-pi/README.md: references=45 unresolved=3 examples=0
+FAIL .skilled/skills/system-cli-orchestration/README.md: references=56 unresolved=6 examples=0
+FAIL .skilled/skills/system-cli-orchestration/cli-codex/README.md: references=61 unresolved=21 examples=0
+FAIL .skilled/skills/system-cli-orchestration/cli-opencode/README.md: references=134 unresolved=48 examples=0
+FAIL .skilled/skills/system-cli-orchestration/cli-pi/README.md: references=45 unresolved=3 examples=0
 FAIL .skilled/skills/sk-code/README.md: references=125 unresolved=29 examples=0
 FAIL .skilled/skills/sk-code/sk-code-skilled/README.md: references=36 unresolved=4 examples=0
 FAIL .skilled/skills/sk-doc/README.md: references=140 unresolved=59 examples=0

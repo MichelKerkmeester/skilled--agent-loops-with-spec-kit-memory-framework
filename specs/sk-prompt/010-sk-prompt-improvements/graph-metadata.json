@@ -54,8 +54,7 @@
       ".skilled/bin/skill-advisor.cjs",
       "scratch/prompt-improver-survey.md",
       "research/lineages/codex-luna/research.md",
-      "PI/README.md",
-      "specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/014-skill-router-files/description.json"
+      "PI/README.md"
     ],
     "entities": [
       {
@@ -155,12 +154,6 @@
         "source": "derived"
       },
       {
-        "name": "description.json",
-        "kind": "config",
-        "path": "specs/sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/014-skill-router-files/description.json",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -201,11 +194,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "sk-prompt named a retired advisor script (`skilladvisor.py`), and the AI Systems Prompt Improver named a skill that no longer exists (`sk-prompt-small-model`)",
     "created_at": "2026-10-30T05:32:33Z",
-    "last_save_at": "2026-10-30T08:41:47.621Z",
+    "last_save_at": "2026-12-11T15:11:21.071Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,14 +215,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:5d5954beeae4f8d899a9baf76ef9ca35a37195c49e03c8786a0b7eccc8c474a8",
+    "source_fingerprint": "sha256:9514202eba39995d1d6934eaf826348f630acd3d2880429202448a720895443d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "b7f550139eadc06fbdedc1d8bf7e8f84a7fc78e4040c6606245d326dcb93ccd2",
       "plan.md": "8c1f3b86002ecd9ad81ca51c5f3a533ad28a4dd3c8bdffd406108586063e55f8",
       "tasks.md": "0f5b4978068d9000ab277a5117b291d53ce41b95710ec329aa8a8bac59f1df6f",
       "implementation-summary.md": "0dd618690eebef025f748ee45771655b8e7f4f67c20dbb42ab18f36c6b85f371",
-      "research/research.md": "fae816bb3b1de1631c47ab34ce6bd7ad01251f97f71ac8d534f66374f9551149"
+      "research/research.md": "1225c32ff9a4f3262da4e57c196f1f68a19fac00c0079432ceb56d2f4eb047cc"
     },
     "last_active_at": null
   }

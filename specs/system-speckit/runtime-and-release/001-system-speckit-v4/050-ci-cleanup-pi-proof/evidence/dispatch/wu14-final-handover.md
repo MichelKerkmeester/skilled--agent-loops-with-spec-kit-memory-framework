@@ -28,10 +28,6 @@ DON'T
 
 TARGET: P/handover.md
 
-EDIT 1
-OLD: - **Recent action**: Removed the bare word "run" from the cli-jev skill keywords and key topics, regenerated the Hermes cli-jev copy, and restored scorer-eval-baseline.json to its committed content. The live scorer reads 152/195 full corpus and 27/32 memory_save again.
-NEW: - **Recent action**: Fixed the two CI failures the first push exposed, rebased the fix commits onto main and pushed them at 5b522489a2. All 21 CI runs passed on main and skilled/v4.0.0.0.
-
 EDIT 2
 OLD: **Blockers**: the primary checkout residue, which blocks the primary checkout's own sync after the push.
 NEW: **Blockers**: none. The primary checkout residue was removed with the operator's yes, and that checkout belongs to another session.

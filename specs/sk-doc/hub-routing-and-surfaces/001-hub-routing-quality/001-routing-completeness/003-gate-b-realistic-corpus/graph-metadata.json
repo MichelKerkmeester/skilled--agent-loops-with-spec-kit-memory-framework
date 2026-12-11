@@ -197,7 +197,7 @@
     ],
     "causal_summary": "Against a corpus of 180 prompts written the way people write, 8 reach the intended mode",
     "created_at": "2026-09-02T16:34:06Z",
-    "last_save_at": "2026-11-10T05:26:28.612Z",
+    "last_save_at": "2026-12-11T15:08:58.080Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -208,13 +208,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ee354b55c1563df03f0ecda6220197c62f1772318e3ac7a8454d0afdda0b8b31",
+    "source_fingerprint": "sha256:459837e50bcdb056277c97983ce0d8bc5354d0063f93b30587c5d93b451607be",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "9de347f3d02c405f570c06b79ac3b90719d550c6a05e2c9cf1644ca3f74c37d7",
       "plan.md": "1fbf0c729bf15205cec3af1f71ce937b68b7c8e5efb42436eeac6fa771864152",
       "tasks.md": "6176e46001b4d7d927af74892994c8d9308927173bc1e92fc13c9b88d0c49ad2",
-      "implementation-summary.md": "de6cc0d9925e927ee0e49d9e99832bfd9b79aa5d4a7b328e457212998a9ccefa"
+      "implementation-summary.md": "cb80cd11143e67aa2274cdae0a84c63163dbed41dad3a870143f6315da26c27c"
     },
     "last_active_child_id": null,
     "last_active_at": null

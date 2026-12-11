@@ -1,6 +1,4 @@
 ▶ every ESM hook exits 0 at the stdin deadline when its host never closes stdin
-  ✔ classifier-injection-screen/claude (0.341625ms)
-  ✔ classifier-injection-screen/devin (0.042584ms)
   ✔ dispatch/claude preflight (0.037625ms)
   ✔ dispatch/codex preflight (0.044542ms)
   ✔ dispatch/cursor preflight (0.043541ms)

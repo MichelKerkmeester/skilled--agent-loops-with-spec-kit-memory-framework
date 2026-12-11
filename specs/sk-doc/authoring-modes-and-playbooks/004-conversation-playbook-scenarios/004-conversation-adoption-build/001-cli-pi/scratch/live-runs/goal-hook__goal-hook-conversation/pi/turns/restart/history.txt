@@ -7,7 +7,6 @@ Model scope: deepseek-v4.1-flash-1017, gpt-6-luna, gpt-6.1-terra, deepseek-v4.1-
  Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.                                                                                                                  
 
 [Skills]                                                                                                                                                                                                
-  btw, cli-classifier, cli-external-orchestration, cli-orca, mcp-code-mode, mcp-tooling, sk-code, sk-design, sk-doc, sk-git, sk-prompt, system-deep-loop, system-skill-advisor, system-spec-kit         
 
 [Prompts]                                                                                                                                                                                               
   /create-agent, /create-benchmark, /create-changelog, /create-command, /create-diff, /create-feature-catalog, /create-goal, /create-manual-testing-playbook, /create-readme, /create-repo-rule,        
@@ -17,7 +16,6 @@ Model scope: deepseek-v4.1-flash-1017, gpt-6-luna, gpt-6.1-terra, deepseek-v4.1-
 
 [Extensions]                                                                                                                                                                                            
   .pi/extensions/pi-cache-optimizer, .pi/extensions/pi-fast-mode-w-subagent-support/src, @juicesharp/rpiv-ask-user-question, @juicesharp/rpiv-todo, agent/extensions/pi-cache-optimizer,                
-agent/extensions/pi-fast-mode-w-subagent-support/src, classifier-injection-screen.ts, completion-evidence.ts, dbachelder/pi-btw:btw.ts, dispatch-audit.ts, dispatch-preflight-lint.ts,                  
 git-message-gate.ts, git-preflight-advisory.ts, goal-context.ts, janvitos/pi-plan-build, mcp-route-guard.ts, orca-agent-status.ts, orca-prefill.ts, orca-titlebar-spinner.ts, pi-blackhole:dist,        
 pi-claude-code-ui, pi-claude-code-ui:spinner.ts, pi-statusline:src, pi-web-access:dist, post-edit-quality.ts, prompt-advisor.ts, session-compact-context.ts, session-relaunch.ts,                       
 session-start-advisories.ts, session-start-context.ts, session-stop-context.ts, spec-gate-classify.ts, spec-gate-enforce.ts, task-dispatch-guard.ts                                                     

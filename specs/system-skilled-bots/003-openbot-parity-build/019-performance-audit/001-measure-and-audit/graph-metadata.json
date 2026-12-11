@@ -55,11 +55,11 @@
       "research/fanout-attribution.md",
       "research/orchestration-summary.json",
       ".vibe/config.toml",
-      ".skilled/crates/bots-tui/src/app.rs",
       ".skilled/skills/system-skilled-bots/runtime/vitest.config.ts",
       "runtime/package.json",
       ".skilled/bin/bots.cjs",
-      "runtime/tsconfig.json"
+      "runtime/tsconfig.json",
+      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts"
     ],
     "entities": [
       {
@@ -153,12 +153,6 @@
         "source": "derived"
       },
       {
-        "name": "app.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/app.rs",
-        "source": "derived"
-      },
-      {
         "name": "vitest.config.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/vitest.config.ts",
@@ -180,6 +174,12 @@
         "name": "tsconfig.json",
         "kind": "config",
         "path": "runtime/tsconfig.json",
+        "source": "derived"
+      },
+      {
+        "name": "runner.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
         "source": "derived"
       },
       {
@@ -209,7 +209,7 @@
     ],
     "causal_summary": "Seven orphaned `bots-ui` processes from a review's pty tests ran at about 90% CPU each for 5.5 hours and ignored SIGTERM",
     "created_at": "2026-12-01T13:38:56Z",
-    "last_save_at": "2026-12-03T16:05:34.711Z",
+    "last_save_at": "2026-12-11T15:11:22.603Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [

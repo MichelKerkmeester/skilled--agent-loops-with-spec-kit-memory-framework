@@ -1,10 +1,10 @@
 ---
-title: "Implementation Summary: cli-external-orchestration Activation Manifest Re-Mint"
+title: "Implementation Summary: system-cli-orchestration Activation Manifest Re-Mint"
 description: "The delivered state: a two-line re-mint that returned the hub from silent legacy fallback to compiled serving, with the reproduction that proves it and the coupling that caused it."
 trigger_phrases:
   - "re-mint implementation summary"
   - "compiled routing legacy fallback fixed"
-  - "cli external orchestration restored"
+  - "system cli orchestration restored"
 importance_tier: "critical"
 contextType: "implementation"
 _memory:
@@ -27,7 +27,7 @@ _memory:
     open_questions: []
     answered_questions: []
 ---
-# Implementation Summary: cli-external-orchestration Activation Manifest Re-Mint
+# Implementation Summary: system-cli-orchestration Activation Manifest Re-Mint
 
 <!-- SPECKIT_TEMPLATE_SOURCE: implementation-summary | v2.2 -->
 <!-- SPECKIT_LEVEL: 2 -->
@@ -51,7 +51,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-The `cli-external-orchestration` activation manifest now selects
+The `system-cli-orchestration` activation manifest now selects
 `d307e097bd02cf8ebd52c23a7b30c3047ea7499fb69804414e496da7aa82f9eb`, the hash its current sources
 compile to, in both the promoted runtime copy the resolver reads and the authored copy under
 `013-live-activation/`. `servingAuthority` stays `compiled` and `shadowOnly` stays `false`; the
@@ -73,8 +73,8 @@ coupling that caused it, and the verification that the shipped repair restores c
 
 | File | Change |
 |------|--------|
-| `.opencode/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json` | Selected policy hash re-minted to the current source hash — landed in `54ca8d7825` |
-| `specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/cli-external-orchestration/manifest.json` | Authored copy mirrored byte-identically — landed in `54ca8d7825` |
+| `.opencode/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json` | Selected policy hash re-minted to the current source hash — landed in `54ca8d7825` |
+| `specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/system-cli-orchestration/manifest.json` | Authored copy mirrored byte-identically — landed in `54ca8d7825` |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -110,7 +110,7 @@ rejected the stale one.
 
 | Check | Command | Result |
 |-------|---------|--------|
-| Reproduction | `resolve.cjs --hub cli-external-orchestration` on pristine main | Returned the legacy sentinel |
+| Reproduction | `resolve.cjs --hub system-cli-orchestration` on pristine main | Returned the legacy sentinel |
 | Serving identity | same command after the fix | `action: "route"` to `cli-cursor`, carrying `d307e097…` |
 | Fleet freshness | `compiled-route-guard.cjs` | Exit 0; five hubs `fresh` |
 | Manifest freshness | `compiled-route-manifest.cjs freshness` | `fresh: true`; selected equals current |

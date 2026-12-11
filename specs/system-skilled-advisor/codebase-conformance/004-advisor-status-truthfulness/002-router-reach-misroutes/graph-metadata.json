@@ -195,7 +195,7 @@
     ],
     "causal_summary": "The source audit's fleet run reported `checked=7 hub(s), wrong-hub=14, outranked=18, no-reach=221, allowed=8, probe-error=0`, `advisor generation: unknown`, `RESULT: FAILED` (`specs/commands/002-doctor-audit-and-fixes/001-doctor-command-audit/008-router-reach/scratch/doctor-run.log:303-305`)",
     "created_at": "2026-10-03T05:27:36Z",
-    "last_save_at": "2026-11-29T20:03:10.220Z",
+    "last_save_at": "2026-12-11T15:09:17.713Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,10 +205,10 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c8ccf9ae2bb61fda9454e26110119fc529dc5706d6c3efdfb8aa6bc0d04aca06",
+    "source_fingerprint": "sha256:d37fc05bfad59a25246ac377f50c5965cf2632b6e8fd72c9fc5b8b9024b108b5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2912403284baeeb94e9bdc0881bc4313cd235557f9dd492cfe6a0da6d19a4d70",
+      "spec.md": "ab08e1202f01a978ca3b87f5c5647f47308cf3cc3d41df1b99d9e1fffa06bafe",
       "plan.md": "54bafe8e9d56cc048f760633679db847ac5b14c542b7d1683d3055ae32afeb24",
       "tasks.md": "e920a8dc0cd7caa0d6ead5beaff596d1a2328e4648634f4c90b82b6a0a66f889",
       "implementation-summary.md": "406d0f1175b4aeb291c624891874341e37e09eb3b6d8f24dc881596f95c27452"

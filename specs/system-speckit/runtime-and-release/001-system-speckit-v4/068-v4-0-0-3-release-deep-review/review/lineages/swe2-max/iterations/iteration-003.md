@@ -7,13 +7,10 @@ adjacent `system-spec-kit/shared` test move:
 
 - `.skilled/skills/sk-doc/shared/scripts/validate_document.py` — new shared
   frontmatter-values check, `document_type_fallback` warning, `--advise` subprocess
-  integration, feature/env opt-outs (`JEV_FEATURES`, `JEV_FEATURE_CITE_DRIFT`,
-  `SKDOC_CITE_DRIFT_CHECK`, `SKDOC_CITE_DRIFT_OUT`).
+  integration, feature/env opt-outs (`SKDOC_CITE_DRIFT_CHECK`, `SKDOC_CITE_DRIFT_OUT`).
 - `.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs` (new, 1450 lines) —
   citation extraction, tracked-set resolution, redirect chains, basename fallback,
   `git cat-file --batch` prefetch parser, census/draw/advise modes.
-- `.skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs` (new) —
-  Jev transport, version pin, credential gate, adaptive borderline reruns, budget.
 - `.skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json` — 701 rules
   (`.opencode/` → `.skilled/` migration dominates: 17 767 records, 0.9998 agreement).
 - `.skilled/skills/sk-doc/sk-create-repo-rule/scripts/check-repo-rules.cjs` — new
@@ -33,7 +30,7 @@ Buffer (`indexOf(0x0a)` is a byte search, not the string `"10"` trap); the
 `.resolve()` so `parents[2]` still lands on `sk-doc/`; the redirect loader treats a
 malformed table as a hard error rather than silently degrading (509-522); the
 advisory subprocess is bounded (90 s outer timeout, 60 s inner budget, 20-citation
-cap) and failure-soft on every axis (missing node/git/jev/credentials → `skipped`).
+cap) and failure-soft on every axis (missing node/git/credentials → `skipped`).
 
 ## Findings by Severity
 
@@ -77,25 +74,9 @@ none corrupts artifacts or blocks the release contract.
    warning or graceful skip — the data file is a single point of failure for the
    whole doc-validation surface.
 
-3. **sw2m-P2-006 — citation-drift advisory silently excludes the dominant drift
-   class: moved/renamed citations never reach the pool or the unchecked count.**
-   `adviseCitations` retains only `status === 'in_range'`
-   (`.skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:862`), and
-   the summary computes `unchecked = citations.length - checked` over that already-
-   filtered list (line 983). `moved_in_range`, `moved_past_end`, `past_end`,
-   `basename_only`, `unresolved` are dropped before counting — even though the 701-
-   rule redirect table exists precisely because renames are the common case.
-   Failure scenario: a doc whose only citations point at renamed paths (e.g.
-   `.opencode/...` → `.skilled/...`) is reported by the advisory as
-   `checked=0 flagged=0 unchecked=0` — complete silence where the census mode would
-   count `moved_past_end`. A maintainer reading the advisory concludes "no drift"
-   for a doc that is entirely stale. Deliberate scope per test "advise without an
-   in-range citation never spawns jev", but the silent zero is indistinguishable
-   from "all clean".
-
 ## Expansion note
 
-The blast radius of findings 1 and 3 stayed inside `sk-doc`; finding 1's consumer
+The blast radius of finding 1 stayed inside `sk-doc`; finding 1's consumer
 (`.github/workflows/repo-rules-corpus.yml`) is outside the steer focus area and was
 followed to confirm the gate is blocking. `system-spec-kit/shared/tests/*` moves
 were spot-checked — import depth fixes are correct.

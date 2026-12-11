@@ -117,7 +117,7 @@ The aggregator crash (`a.id.localeCompare is not a function`) and the overturned
 | The Hermes mirror | Regenerate | Conductor gate |
 | `.skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts` and `scoring-constants.ts` | Modify | **Amended 2026-10-27:** the changelog-from-packet rule in `primaryIntentBonus` and its two constants |
 | `README.md`, `.skilled/bin/README.md`, `.skilled/skills/sk-doc/README.md`, `.skilled/skills/sk-doc/sk-create-frontmatter/README.md` and `.skilled/skills/system-spec-kit/README.md` | Modify | **Amended 2026-10-27:** the real broken references and shorthand the stricter checker exposed |
-| `.skilled/skills/cli-external-orchestration/benchmark/README.md`, `.skilled/skills/sk-code/benchmark/README.md` and `specs/sk-doc/z_archive/019-skill-routing-refactor/research/post-019-angles/README.md` | Modify | **Amended 2026-10-27 (merge):** an `allow-ref` entry for a removed command each README names on purpose |
+| `.skilled/skills/system-cli-orchestration/benchmark/README.md`, `.skilled/skills/sk-code/benchmark/README.md` and `specs/sk-doc/z_archive/019-skill-routing-refactor/research/post-019-angles/README.md` | Modify | **Amended 2026-10-27 (merge):** an `allow-ref` entry for a removed command each README names on purpose |
 | The other READMEs the merged checkers flagged, listed in `implementation-summary.md` | Modify | **Amended 2026-10-27 (merge):** prose fixes for real defects, and `allow-count` or `allow-ref` entries with checked reasons for correct text no rule can prove |
 <!-- /ANCHOR:scope -->
 

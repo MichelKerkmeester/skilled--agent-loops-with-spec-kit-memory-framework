@@ -1,0 +1,31 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/044-skill-advisor-stress-ci",
+  "description": "`.github/workflows/skill-advisor-stress.yml` has failed every run since 2026-10-19, last green at `be234e6f94` and first red at `fe1f8a9a53`",
+  "keywords": [
+    "github",
+    "workflows",
+    "skill-advisor-stress",
+    "yml",
+    "failed",
+    "every",
+    "run",
+    "since",
+    "last",
+    "green",
+    "be234e6f94",
+    "first",
+    "red",
+    "fe1f8a9a53"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.589Z",
+  "specId": "044",
+  "folderSlug": "skill-advisor-stress-ci",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

@@ -27,7 +27,7 @@ Excluded as historical evidence: `specs/**`, `changelog/**`, `benchmark/**`,
 | `.opencode/skills/system-spec-kit` (non-package) | 65 |
 | `.opencode/skills/system-deep-loop` | 28 |
 | `.opencode/skills/system-skill-advisor` | 22 |
-| `.opencode/skills/cli-external-orchestration` | 15 |
+| `.opencode/skills/system-cli-orchestration` | 15 |
 | `.opencode/skills/sk-code` | 12 |
 | `.opencode/hooks` | 8 |
 | `.github` | 5 |

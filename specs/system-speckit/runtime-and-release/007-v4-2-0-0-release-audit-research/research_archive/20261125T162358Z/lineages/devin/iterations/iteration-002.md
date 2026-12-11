@@ -67,7 +67,7 @@ Every claim below was checked against HEAD and held; they are recorded so synthe
 - `.skilled/commands/doctor/` (17 `*.md`), `.skilled/commands/doctor/assets/doctor-setup.yaml`, `doctor-setup-presentation.txt`, `doctor-install-presentation.txt`
 - `.skilled/skills/system-skilled-doctor/manual-testing-playbook/doctor-commands/` (67 `*.md` including README)
 - `.skilled/commands/doctor/scripts/overlay-engine.cjs`, `.skilled/skills/system-skilled-doctor/references/overlays.md`
-- `.skilled/skills/cli-external-orchestration/cli-opencode/scripts/opencode-setup.sh:28,300-340`
+- `.skilled/skills/system-cli-orchestration/cli-opencode/scripts/opencode-setup.sh:28,300-340`
 - `.github/workflows/opencode-v2-battery.yml:79`
 - `.skilled/bin/skilled-loop-shell.sh:136-139`
 - `.skilled/skills/system-deep-loop/runtime/scripts/opencode-version.cjs:162-164,185-206`

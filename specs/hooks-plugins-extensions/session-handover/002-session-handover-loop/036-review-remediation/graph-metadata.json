@@ -212,7 +212,7 @@
     ],
     "causal_summary": "A code review of the session relaunch loop on 2026-11-12 read 18 files and returned eight findings",
     "created_at": "2026-11-12T08:28:52Z",
-    "last_save_at": "2026-11-15T14:28:42.292Z",
+    "last_save_at": "2026-12-11T15:08:50.636Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,7 +220,7 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:f9d692b201f0ebfa61b2257d7642041f07e22bdb510a3d316e9c83e404859988",
+    "source_fingerprint": "sha256:4d610bd4f35b36b446b1ec702daf00e6f61ace4d32018edcfbfefce7ca1a64c3",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "1e6bd1d9a8fcfa71d90fd24eebe783151c2333776a29e6532bcd1d314e95bd12",

@@ -76,7 +76,7 @@ Every push shows green on these workflows unless something new broke, the Hermes
 
 ### In Scope
 - **Routing ratchet**: find the prompts that route differently from before the cleanup and restore them with vocabulary that describes the hub today.
-- **Hub records**: sk-design's `ROUTER.md` version, and the cli-external-orchestration summary of the Hermes roster, which phase 012 left as a residue.
+- **Hub records**: sk-design's `ROUTER.md` version, and the system-cli-orchestration summary of the Hermes roster, which phase 012 left as a residue.
 - **Playbook contract**: the eleven violations the fail-closed gate reports.
 - **Hermes mirrors**: a CI job that runs both sync scripts in check mode on every push and pull request.
 - **Retired skill-benchmark lane**: its authoring assets, storage guide, serving-snapshot schema, two scripts that import the retired lane, the scenarios that exercised them, its hub alias, and every live paragraph that tells a reader how to run it.
@@ -95,7 +95,7 @@ Every push shows green on these workflows unless something new broke, the Hermes
 |-----------|-------------|-------------|
 | `.skilled/skills/system-deep-loop/SKILL.md` | Modify | Name what a deep-review wave produces: iteration files and iteration history |
 | `.skilled/skills/sk-design/ROUTER.md` | Modify | Version `2.0.0.0`, matching the hub's release authority |
-| `.skilled/skills/cli-external-orchestration/graph-metadata.json` | Modify | The summary names a seven-model Hermes roster |
+| `.skilled/skills/system-cli-orchestration/graph-metadata.json` | Modify | The summary names a seven-model Hermes roster |
 | Five playbook scenario files (cli-devin, sk-communication, sk-create-manual-testing-playbook, sk-git, system-deep-loop) | Modify | Remove the dated run, add the missing section and blockers, name the refusal by its gate tag, give the containment scenario its operator contract |
 | `.github/workflows/command-tree-parity.yml`, `.github/workflows/README.md` | Modify | New `hermes-mirror` job and its README row |
 | `.skilled/skills/sk-doc/sk-create-benchmark/**` | Delete/Modify | Remove the skill-benchmark family, its assets, references, scripts and scenarios. Renumber the remaining sections |
@@ -133,7 +133,7 @@ Every push shows green on these workflows unless something new broke, the Hermes
 
 | ID | Requirement |
 |----|-------------|
-| REQ-008 | The cli-external-orchestration hub summary states the roster size the Hermes code enforces. |
+| REQ-008 | The system-cli-orchestration hub summary states the roster size the Hermes code enforces. |
 | REQ-009 | No live skill doc, scenario, README, catalog or code comment describes the retired lane as present, and every prompt still routes as before. |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,

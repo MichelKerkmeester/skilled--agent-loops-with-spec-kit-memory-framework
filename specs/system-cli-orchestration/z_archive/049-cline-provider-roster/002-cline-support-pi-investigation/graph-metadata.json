@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/049-cline-provider-roster/002-cline-support-pi-investigation",
+  "spec_folder": "system-cli-orchestration/z_archive/049-cline-provider-roster/002-cline-support-pi-investigation",
+  "parent_id": "system-cli-orchestration/z_archive/049-cline-provider-roster",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cline support cli pi investigation",
+      "pi login cline provider parity",
+      "add cline-pass to pi models",
+      "pi provider registration cline",
+      "cline pi investigation plan",
+      "pi provider resolution cline plan",
+      "cline pi investigation tasks",
+      "pi cline provider tasks",
+      "cline pi investigation verdict",
+      "pi cline config-only feasible",
+      "add cline-pass to pi models.json"
+    ],
+    "key_topics": [
+      "cline",
+      "support",
+      "cli",
+      "investigation",
+      "login",
+      "provider",
+      "parity",
+      "cline-pass",
+      "models",
+      "registration",
+      "plan",
+      "resolution"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".pi/models.json",
+      ".pi/settings.json",
+      ".opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
+      "scratch/pi-cline-findings.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "models.json",
+        "kind": "config",
+        "path": ".pi/models.json",
+        "source": "derived"
+      },
+      {
+        "name": "settings.json",
+        "kind": "config",
+        "path": ".pi/settings.json",
+        "source": "derived"
+      },
+      {
+        "name": "providers-and-models.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
+        "source": "derived"
+      },
+      {
+        "name": "pi-cline-findings.md",
+        "kind": "doc",
+        "path": "scratch/pi-cline-findings.md",
+        "source": "derived"
+      },
+      {
+        "name": "Research Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Cline Provider Roster",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Investigation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Determine",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Read",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow Operator",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "evidence",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "cli pi's `/login` does not list Cline, so the operator cannot authenticate the Cline provider from pi and cannot select `cline-pass/cline-pass/deepseek-v4-flash` in pi's model picker — even though opencode already dispatches it",
+    "created_at": "2026-08-18T08:28:11Z",
+    "last_save_at": "2026-12-11T15:09:15.052Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:201a0d340be53ac10ce72e7ceb4c3fc2f61884b1cb22ef06dfe875cbf8c4f323",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "78d561455d9acc20c51aa3341ad5b4b51bdea071ca2314b3060783086c227862",
+      "plan.md": "eaa962aa29bd304c97359dbb3ea03f4cffcbbb318f3e2baf5a8c51d9303d82f0",
+      "tasks.md": "be001ac33f0660c70f86e0a2bfd7a43e2f863afe4b00321bb12dccea7654bb98",
+      "implementation-summary.md": "6c5b3f0b59753b51f75610550c29c6eb1bd199ae8f4069f38de74136dc95b764"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

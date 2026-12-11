@@ -197,7 +197,7 @@
     ],
     "causal_summary": "Prose that cites `.skilled/skills/system-skill-advisor/` misleads a reader after the move",
     "created_at": "2026-11-29T11:38:26Z",
-    "last_save_at": "2026-11-29T20:03:10.622Z",
+    "last_save_at": "2026-12-11T15:09:17.812Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,12 +207,12 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9dcaa05f235e9c2619d17a3699119adbbc68679590b0fcb42a05ef6b4bc94083",
+    "source_fingerprint": "sha256:2cebd4d44de0c29ca5584eec18589052030e4015c192214ba7050e79096e2041",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "ee8e118ade026efd0efb0b7c972874585b1c8a2896f6f15067af79c416cf2b61",
       "plan.md": "e389c0747abf243d3985a84fb743ee7eafc6f15590c8483b1a3315eba1febc73",
-      "tasks.md": "5d195c24d0481e162283d83d94ad655501af753a20c42f9f50ea4e238d83b267",
+      "tasks.md": "b25d649f32e819dc4a0b206af176f480abb89c62c946825ae34df7e0661c7a34",
       "implementation-summary.md": "f116702c5be6ba0fd26099011d475dd004680a77595b711d948829b5ff28457d"
     },
     "last_active_at": null

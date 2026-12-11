@@ -25,7 +25,7 @@ contextType: "general"
 | **Branch** | `main` |
 | **Parent Spec** | ../spec.md |
 | **Phase** | 5 of 13 |
-| **Predecessor** | 004-cli-external-orchestration-changelogs |
+| **Predecessor** | 004-system-cli-orchestration-changelogs |
 | **Successor** | 006-mcp-tooling-changelogs |
 | **Handoff Criteria** | Every file in `../scratch/lists/005.txt` passes the driver's gates and the driver state shows no failed file |
 <!-- /ANCHOR:metadata -->

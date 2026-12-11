@@ -53,7 +53,7 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 |-------|-----|---------------------|--------------|--------|--------|
 | AC-001 | REQ-001 | Given the repository outside specs/, When grepped for a standalone comment, Then none remains | The standalone grep exits 1 with no output, after the Hermes copy was regenerated | Met | - |
 | AC-002 | REQ-002 | Given the changed documents, When validated, Then all pass | `validate_document.py` reports 0 failures over the changed documents, bench-runner.md included after its heading fix | Met | - |
-| AC-003 | REQ-003 | Given the changed units, When versions are read, Then each non-hub unit is one patch higher | cli-codex 1.9.6.0, cli-cursor 1.5.1.0, mcp-code-mode 1.0.9.0, system-skill-advisor 0.14.6.0, system-spec-kit 2.7.5.0; cli-external-orchestration and sk-code handed off | Met | - |
+| AC-003 | REQ-003 | Given the changed units, When versions are read, Then each non-hub unit is one patch higher | cli-codex 1.9.6.0, cli-cursor 1.5.1.0, mcp-code-mode 1.0.9.0, system-skill-advisor 0.14.6.0, system-spec-kit 2.7.5.0; system-cli-orchestration and sk-code handed off | Met | - |
 
 ### Status values
 

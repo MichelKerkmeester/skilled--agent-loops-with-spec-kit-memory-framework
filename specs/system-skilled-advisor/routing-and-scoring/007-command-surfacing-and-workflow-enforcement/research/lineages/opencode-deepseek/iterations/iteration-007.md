@@ -23,7 +23,7 @@ Angle 7 (skill and command linkage): which commands never load the mode `SKILL.m
 
 5. `/prompt:improve` is the exception: it explicitly states that it loads the `sk-prompt` skill. It is the only non-hub command with an in-document skill load. [SOURCE: .skilled/commands/prompt/improve.md:83]
 
-6. Nine skills have no dedicated command front door: `cli-classifier`, `cli-external-orchestration`, `cli-orca`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-git`, `system-skill-advisor` and `system-skilled-doctor`. Four of those appear only as `skill_agent` owners on doctor diagnostic routers, which is not a workflow command for the skill. [SOURCE: .skilled/commands/doctor/git.md:6]
+6. Eight skills have no dedicated command front door: `system-cli-orchestration`, `cli-orca`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-git`, `system-skill-advisor` and `system-skilled-doctor`. Four of those appear only as `skill_agent` owners on doctor diagnostic routers, which is not a workflow command for the skill. [SOURCE: .skilled/commands/doctor/git.md:6]
 
 7. A skill recommendation should imply a command only when the selected mode's registry entry records a `command`, as `sk-doc` does for every mode and `system-deep-loop` does for research, review and ai-council. A blanket implication would fabricate commands for the nine skills that have none. [SOURCE: .skilled/skills/sk-doc/mode-registry.json:40] [SOURCE: .skilled/skills/system-deep-loop/mode-registry.json:45]
 

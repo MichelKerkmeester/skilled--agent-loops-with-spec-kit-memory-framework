@@ -56,7 +56,7 @@ Empty `warnPackages` one entry at a time, each removal gated on that package mea
 
 ### Definition of Ready
 
-- The ten `warnPackages` entries are known and confirmed to be parent identifiers: `cli-external-orchestration`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-doc`, `sk-git`, `sk-prompt`, `system-deep-loop`, `system-skill-advisor`, `system-spec-kit`.
+- The ten `warnPackages` entries are known and confirmed to be parent identifiers: `system-cli-orchestration`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-doc`, `sk-git`, `sk-prompt`, `system-deep-loop`, `system-skill-advisor`, `system-spec-kit`.
 - Phases 001, 002 and 003 have taken their roots to zero, so each graduation is a record of a measured state rather than an aspiration.
 
 ### Definition of Done

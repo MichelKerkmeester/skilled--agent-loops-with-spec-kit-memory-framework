@@ -24,7 +24,7 @@ rc=0
 Further reading of the JSON: `status` is `ok`, `.data` keys are `diagnostics, freshnessAfter, freshnessBefore, generationAfter, generationBefore, reason, rebuilt, skillCount, skipped, summary`. The warnings listed are `NON-SKILL-METADATA: skipped ...` entries for fixture `graph-metadata.json` files, with zero `EMPTY-SKILL-SCAN`. The stderr file is 0 bytes. The nodes in the new database, from `SELECT id FROM skill_nodes ORDER BY id`:
 
 ```text
-cli-classifier cli-external-orchestration cli-orca mcp-code-mode mcp-tooling sk-code sk-design sk-doc sk-git sk-prompt sk-vision system-deep-loop system-skill-advisor system-spec-kit
+system-cli-orchestration cli-orca mcp-code-mode mcp-tooling sk-code sk-design sk-doc sk-git sk-prompt sk-vision system-deep-loop system-skill-advisor system-spec-kit
 ```
 
 No `local-*` node is present (`SELECT id FROM skill_nodes WHERE id LIKE 'local-%'` returns 0 rows), as expected for a clone with no private roots.

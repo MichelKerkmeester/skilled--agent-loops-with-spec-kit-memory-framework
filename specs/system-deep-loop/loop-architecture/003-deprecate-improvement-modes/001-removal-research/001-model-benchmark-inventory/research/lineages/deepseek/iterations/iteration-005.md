@@ -72,4 +72,4 @@ The doc-authoring surfaces that reference the mode: the `sk-create-benchmark` fa
 
 ## Recommended Next Focus
 
-Iteration 6: `cli-external-orchestration` and remaining skill surfaces — its benchmark README and changelog, `cli-classifier` (feature-catalog + README mentions), `sk-code`/`sk-prompt` benchmark report mentions, `.skilled/bin/` and other repo-level tooling outside skills.
+Iteration 6: `system-cli-orchestration` and remaining skill surfaces — its benchmark README and changelog, `sk-code`/`sk-prompt` benchmark report mentions, `.skilled/bin/` and other repo-level tooling outside skills.

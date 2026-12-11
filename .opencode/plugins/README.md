@@ -63,7 +63,6 @@ The architecture note covers the synthesized `session.created` and the message e
 +-- ARCHITECTURE.md                       # the export shape and the bridge limits
 +-- <plugin>.js                           # one entry file per row in the entry map
 +-- lib/                                  # helpers the entries import, never entries
-|   +-- classifier-injection-screen-core.js
 |   +-- completion-sentinel-core.js
 |   +-- opencode-goal-core.js
 |   +-- opencode-message-identity.js
@@ -87,7 +86,6 @@ One row per file at the top of the folder. The Event column names the hook the e
 | Entry | Kind | Event | Real file or core | Effect |
 |---|---|---|---|---|
 | `ask-surface-guard.js` | Thin adapter | `event` (`session.idle`) | `../hooks/ask-surface-guard/lib/ask-surface-core.cjs` | Sends a finished turn back once through `session.promptAsync` when the turn ends in a typed option menu and called no `question` tool. |
-| `classifier-injection-screen.js` | Thin adapter | `tool.execute.after` for `webfetch`, `experimental.chat.system.transform` | `../hooks/classifier-injection-screen/lib/classifier-injection-advisory.mjs` | Screens fetched text for instructions aimed at the agent, buffers up to 20 advisories per session and drains them on the next transform. |
 | `cli-dispatch-audit.js` | Thin adapter | `tool.execute.before` and `tool.execute.after` for `bash` | `../hooks/cli-dispatch/lib/dispatch-audit.mjs` | Before blocks a dispatch that breaks a hard rule in the target skill's `SKILL.md` by throwing. After appends one redacted audit line to a JSONL log. |
 | `codex-hooks-watchdog.js` | Thin adapter | `event` (`session.created`) | `.skilled/bin/install-codex-hooks.mjs --check` | Records Codex hook drift in `.skilled/logs/codex-hooks-watchdog.log`. The guarded session never changes. |
 | `decision-capture.js` | Thin adapter | `tool.execute.after` for `question`, `experimental.chat.system.transform` | `.skilled/hooks/decision-capture/lib/capture-core.mjs` | Queues each answered question under the key the save-time sweep uses, then adds one system line while answers still wait for a decision record. |

@@ -76,7 +76,7 @@ The deep-loop fan-out reaches GLM-5.3-Flash on the operator's flat-price plan, a
 | `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` | Modify | `EXECUTOR_ENV_PREFIXES_BY_KIND` gains a `cli-pi` entry allowlisting `LLMGATEWAY_` and `CLINE_`, the only two env-keyed providers Pi's config declares |
 | `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts` | Modify | Comments only: the `PI_SUPPORTED_MODELS` note and the `isFlashMaxPinnedModel` doc block both named opencode-go |
 | `.opencode/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts` | Modify | The cli-pi adapter test pins the provider per model; expectation moved to `llmgateway` |
-| `.opencode/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md` | Modify | Three rows: the opencode-go GLM row, the DevPass reachability paragraph, the DevPass GLM row |
+| `.opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md` | Modify | Three rows: the opencode-go GLM row, the DevPass reachability paragraph, the DevPass GLM row |
 <!-- /ANCHOR:scope -->
 
 ---

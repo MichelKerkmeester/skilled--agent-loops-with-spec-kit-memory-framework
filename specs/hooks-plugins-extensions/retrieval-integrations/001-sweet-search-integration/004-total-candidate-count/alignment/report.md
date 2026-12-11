@@ -180,9 +180,9 @@ A lane or the critic reported these on files that are not in scope.json, so they
 
 ### pre-existing (critic)
 
-- **B-2** P2 judgment `.skilled/skills/cli-external-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md:3`: The reported S3 catalog-package failure predates this change. The baseline leaf description does not match the root catalog H3 “DeepSeek Harness Dispatch Mode”; both package files are unchanged from the baseline, so this is not a regression from lane B. [S3, B]
-  - Evidence: `git show 3378c36a06:.skilled/skills/cli-external-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md; git show 3378c36a06:.skilled/skills/cli-external-orches...` exit 0: Baseline leaf description: “cli-deepseek-harness is the eighth workflow mode…”; baseline root heading: “### DeepSeek Harness Dispatch Mode”; diff --quiet returned 0.
-  - Critic override: pre-existing, lane severity P2. The S3 catalog-package failure is in .skilled/skills/cli-external-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md and its root catalog; both files are unchanged from the baseline, so it is not a finding for this change.
+- **B-2** P2 judgment `.skilled/skills/system-cli-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md:3`: The reported S3 catalog-package failure predates this change. The baseline leaf description does not match the root catalog H3 “DeepSeek Harness Dispatch Mode”; both package files are unchanged from the baseline, so this is not a regression from lane B. [S3, B]
+  - Evidence: `git show 3378c36a06:.skilled/skills/system-cli-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md; git show 3378c36a06:.skilled/skills/cli-external-orches...` exit 0: Baseline leaf description: “cli-deepseek-harness is the eighth workflow mode…”; baseline root heading: “### DeepSeek Harness Dispatch Mode”; diff --quiet returned 0.
+  - Critic override: pre-existing, lane severity P2. The S3 catalog-package failure is in .skilled/skills/system-cli-orchestration/feature-catalog/deepseek-harness-dispatch-mode/deepseek-harness-dispatch-mode.md and its root catalog; both files are unchanged from the baseline, so it is not a finding for this change.
 
 ### reason unknown
 

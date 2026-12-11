@@ -61,7 +61,7 @@ _memory:
 - [x] T005 Authored the `sk-code` surfaceBundle scenario with the full 7-field evidence contract.
 - [x] T006 [P] Authored the `mcp-tooling` ordered-bundle scenario (design-transport, clean compiled==legacy on `mcp-refero`).
 - [x] T007 [P] Authored the `system-deep-loop` ordered-bundle scenario (`research`).
-- [x] T008 [P] Authored the `cli-external-orchestration` ordered-bundle scenario (`cli-opencode`).
+- [x] T008 [P] Authored the `system-cli-orchestration` ordered-bundle scenario (`cli-opencode`).
 - [x] T009 [P] Authored the `sk-prompt` default-mode scenario (`prompt-improve`).
 - [x] T010 [P] Authored the `sk-design` bundle-rules scenario (`md-generator`).
 - [x] T011 [P] Authored the `sk-doc` bundle-rules scenario (`create-skill`).

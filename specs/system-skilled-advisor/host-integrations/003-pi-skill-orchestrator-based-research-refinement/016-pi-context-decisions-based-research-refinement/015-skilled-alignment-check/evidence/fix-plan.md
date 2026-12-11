@@ -26,7 +26,7 @@ Target: worktrees/474-advisor-pasted-context-and-crash-fallback; head: 4d65eced0
 
 - [ ] PRB-01 P1 -:- Probe P02 "add a regression test for the route receipt that holds a weak follow-up to the session route" expected system-skill-advisor; top-1 was sk-code.
 - [ ] PRB-02 P1 -:- Probe P03 "make the prompt hook print the outage line instead of nothing when it crashes" expected system-skill-advisor; top-1 was sk-prompt.
-- [ ] PRB-03 P1 -:- Probe P04 "rotate the session lifecycle clock when dsh starts an agent or finishes compaction" expected system-skill-advisor; top-1 was cli-external-orchestration/cli-deepseek-harness.
+- [ ] PRB-03 P1 -:- Probe P04 "rotate the session lifecycle clock when dsh starts an agent or finishes compaction" expected system-skill-advisor; top-1 was system-cli-orchestration/cli-deepseek-harness.
 - [ ] PRB-04 P1 -:- Probe P05 "strip the pasted reply in the python scorer so it matches the native scorer" expected system-skill-advisor; top-1 was sk-code/sk-code-skilled.
 - [ ] PRB-05 P1 -:- Probe P06 "measure how many top-1 advisor routes pass only on the confidence floor" expected system-skill-advisor; top-1 was nothing.
 - [ ] BAT-01 P2 -:- S5-derived-counts failed (exit 1).

@@ -47,5 +47,5 @@ This is one lens, and the synthesis treats every judgment row here as a hypothes
 
 ## Outside the three surfaces (reported, not in scope)
 
-- `cli-external-orchestration/shared/references/child-dispatch-preamble.md:61` defines completion as "files exist on disk", which contradicts a read-only dispatch. This packet adapted that line in its briefs.
+- `system-cli-orchestration/shared/references/child-dispatch-preamble.md:61` defines completion as "files exist on disk", which contradicts a read-only dispatch. This packet adapted that line in its briefs.
 - `sk-prompt/SKILL.md:307-315` and `references/patterns-evaluation.md:42` carry a "Success Rate" column (87% to 94%) with no cited measurement.

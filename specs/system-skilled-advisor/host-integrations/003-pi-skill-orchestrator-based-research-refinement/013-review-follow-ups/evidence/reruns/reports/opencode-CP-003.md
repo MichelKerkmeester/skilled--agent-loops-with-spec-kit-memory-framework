@@ -1,13 +1,13 @@
 <!-- dispatch: opencode CP-003; ledger: 2026-09-28T07:41:04Z 2026-09-28T07:45:10Z 0 246 -->
 
-Scenario CP-003 read. STEP 0: the Advisor line is `Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.`
+Scenario CP-003 read. STEP 0: the Advisor line is `Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.`
 
 Running step 1 as one block (native CLI + sandbox teardown, up to ~60s wait):
 Step 1 matched expectations. Verifying no leftover sandbox, then running steps 2–4:
 Step 2 returned `[]`. Now step 3 (plugin test) and step 4 (hook adapter):
 Plugin test: 3 passed (opt-out cases). Now step 4 (hook adapter + diagnostics JSONL):
 RESULT: PASS | scenario=CP-003 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | node skill-advisor.cjs advisor_recommend --prompt "help me commit my changes" (sandboxed, SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1, idle 0.2min) + no-signal teardown | 0 | `"recommendations": []`, `"freshness": "unavailable"`, `trustState.reason: "ADVISOR_DISABLED"`, `warnings: ["ADVISOR_DISABLED"]`; teardown printed `sandbox advisor exited; sandbox removed`; `ls -d /tmp/cp003.*` → no matches | Native returns `recommendations: []`, `freshness: "unavailable"` and `ADVISOR_DISABLED`; step prints `sandbox advisor exited; sandbox removed`; no `/tmp/cp003.*` left | yes |

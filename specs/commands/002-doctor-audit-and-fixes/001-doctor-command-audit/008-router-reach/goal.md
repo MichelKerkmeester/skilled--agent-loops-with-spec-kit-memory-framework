@@ -90,6 +90,6 @@ and findings belong here.
 | Finding: false no-reach | The pre-fix probe accepted a degraded envelope and reported 221 no-reach rows; fixed by failing closed on a degraded, not-live or generation-less response |
 | Finding: invisible answer | The accepted-answer table assigned 13 to router-reach while the startup menu ended at 11; fixed by showing 12 and 13 in the menu and help block |
 | Finding: validator blind spot | The route validator built its menu set from accepted-answer rows rather than the visible startup menu; fixed to read the displayed numbers |
-| Finding: subsystem routing | Wrong-hub and outranked phrases (for example `jev mcp server` to `mcp-code-mode`, `notion mcp` above `mcp-tooling`) are recorded for the subsystem owner, not fixed here |
+| Finding: subsystem routing | Wrong-hub and outranked phrases (for example `notion mcp` above `mcp-tooling`) are recorded for the subsystem owner, not fixed here |
 | Finding: test fixtures | Three `parent-skill-check-*.test.cjs` files fail in this worktree exactly as the pre-batch baseline; not a regression |
 <!-- /ANCHOR:log -->

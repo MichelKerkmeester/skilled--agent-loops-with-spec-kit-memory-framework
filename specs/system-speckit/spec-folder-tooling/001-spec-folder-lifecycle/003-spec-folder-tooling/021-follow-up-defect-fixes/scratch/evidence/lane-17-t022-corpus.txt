@@ -30,9 +30,9 @@ Command: node .skilled/skills/system-spec-kit/runtime/cli/spec/upgrade-legacy.mj
   passing before=4282/4335 after=4335/4335
   rc=0 seconds=1468
 Repaired outright, now passing with no recorded finding: 17 packets. Five of them are packets this phase edited (016 children 003, 009, 011 and 015 and 021), whose only failures were generated-metadata drift.
-  specs/cli-external-orchestration/z_archive/019-cli-opencode-minimax-optimization
-  specs/cli-external-orchestration/z_archive/021-cli-gemini-deprecation
-  specs/cli-external-orchestration/z_archive/022-cli-devin-deprecation
+  specs/system-cli-orchestration/z_archive/019-cli-opencode-minimax-optimization
+  specs/system-cli-orchestration/z_archive/021-cli-gemini-deprecation
+  specs/system-cli-orchestration/z_archive/022-cli-devin-deprecation
   specs/sk-design/z_archive/009-sk-design-claude-parity
   specs/sk-doc/z_archive/028-sk-create-diagram
   specs/system-deep-loop/z_archive/010-deep-context-gathering
@@ -48,8 +48,8 @@ Repaired outright, now passing with no recorded finding: 17 packets. Five of the
   specs/system-speckit/034-spec-folder-tooling/016-research-recommendations/015-lane-rules-as-heal-modes
   specs/system-speckit/034-spec-folder-tooling/021-follow-up-defect-fixes
 Recorded in a new upgrade-baseline.json, the remaining findings now warnings: 36 packets, 133 findings.
-  specs/cli-external-orchestration/z_archive/023-kimi-k2-7-code-support
-  specs/cli-external-orchestration/z_archive/024-glm-5-2-support
+  specs/system-cli-orchestration/z_archive/023-kimi-k2-7-code-support
+  specs/system-cli-orchestration/z_archive/024-glm-5-2-support
   specs/sk-design/z_archive/012-sk-design-program/004-hallmark-design-system
   specs/sk-doc/z_archive/006-sk-doc-agent-template-alignment
   specs/sk-doc/z_archive/014-sk-doc-parent/027-catalog-naming-convention/001-deprecate-numbered-category-prefix

@@ -62,7 +62,7 @@
 .skilled/scripts/git-hooks/tests/pre-commit.test.sh:2
 .skilled/scripts/orphan-mcp-sweeper.sh:4
 .skilled/scripts/session-cleanup.sh:2
-.skilled/skills/cli-external-orchestration/mode-registry.json:1
+.skilled/skills/system-cli-orchestration/mode-registry.json:1
 .skilled/skills/sk-code/graph-metadata.json:1
 .skilled/skills/sk-code/sk-code-quality/assets/quality-defaults.json:2
 .skilled/skills/sk-code/sk-code-skilled/assets/scripts/router-replay-lib.cjs:1

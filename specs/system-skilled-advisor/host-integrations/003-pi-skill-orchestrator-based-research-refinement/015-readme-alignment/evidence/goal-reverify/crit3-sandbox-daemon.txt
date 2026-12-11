@@ -3,8 +3,6 @@
 generation file: 70409facde7c83b6
 live lease:      8e24716e8ca7f400
 advisor processes:
-  pid=63384 ppid=1 .worktrees/069-cli-jev-workflow-integration/.skilled/bin/system-skill-advisor-launcher.cjs
-  pid=63389 ppid=63384 .worktrees/069-cli-jev-workflow-integration/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
   pid=81654 ppid=1 .skilled/bin/system-skill-advisor-launcher.cjs
   pid=81788 ppid=81654 .skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
 ## steps 2 to 5
@@ -70,8 +68,6 @@ steps took 33s
 generation file: 70409facde7c83b6
 live lease:      8e24716e8ca7f400
 advisor processes:
-  pid=63384 ppid=1 .worktrees/069-cli-jev-workflow-integration/.skilled/bin/system-skill-advisor-launcher.cjs
-  pid=63389 ppid=63384 .worktrees/069-cli-jev-workflow-integration/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
   pid=81654 ppid=1 .skilled/bin/system-skill-advisor-launcher.cjs
   pid=81788 ppid=81654 .skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
 sandbox folders left: 0

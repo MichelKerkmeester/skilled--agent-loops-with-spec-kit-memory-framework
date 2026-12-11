@@ -81,7 +81,7 @@ Any sk-code bundle that holds two or more surfaces lists them in the documented 
 - Keyword weights and the ambiguity delta - the order is the defect, not the scores
 - The `extensions.surface-axis.surfaces` list in `mode-registry.json` - no router reads it for order
 - The archived `compiled/route-gold.typed.json` - earlier rounds added canary cases without rebuilding it, and router-sync check 3 only reads its destinations
-- The pre-existing `jev-transport-single` canary failure in the cli-external-orchestration hub - not an sk-code file
+- The pre-existing canary failure in the system-cli-orchestration hub - not an sk-code file
 
 ### Files to Change
 
@@ -111,7 +111,7 @@ Any sk-code bundle that holds two or more surfaces lists them in the documented 
 |----|-------------|---------------------|
 | REQ-001 | Implementation phrasing follows the precedence | The planning probe prints `orderedBundle sk-code-obsidian,sk-code-webflow` for `obsidian plugin webflow implementation`, and opencode before obsidian and webflow for the other surface pairs |
 | REQ-002 | A canary case pins it in both fixture copies | The canary assertion prints `OK surface-collision-obsidian-over-webflow-implementation route orderedBundle sk-code-obsidian,sk-code-webflow` and `cases 13 failures 0`, the same case failed against the old order, and `cmp` of the two fixture copies exits 0 |
-| REQ-003 | Every hub canary keeps its baseline | The all-hub canary run prints `001-sk-code cases 13 failures 0` and no FAIL line other than the baseline's `004-cli-external-orchestration jev-transport-single` |
+| REQ-003 | Every hub canary keeps its baseline | The all-hub canary run prints `001-sk-code cases 13 failures 0` and no FAIL line other than the baseline's in `004-system-cli-orchestration` |
 
 ### P1 - Required (complete OR user-approved deferral)
 

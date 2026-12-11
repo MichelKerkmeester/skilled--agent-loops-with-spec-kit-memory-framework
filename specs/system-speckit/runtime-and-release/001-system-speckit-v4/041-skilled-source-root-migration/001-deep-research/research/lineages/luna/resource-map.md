@@ -16,7 +16,7 @@ Resource map emitted from the ten lineage deltas. The map records the evidence f
 - `opencode.json:10-19` — project MCP launcher entry.
 - `.opencode/bin/mcp-code-mode-launcher.cjs:19-28,129-145` — exact launcher/server paths.
 - `.opencode/plugins/README.md:14-20,94-103` — plugin discovery and hook flag surface.
-- `.opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:21-36,383-385` — project/user agent and state resolution.
+- `.opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:21-36,383-385` — project/user agent and state resolution.
 - `.opencode/skills/system-spec-kit/shared/workspace/repo-root.mjs:26-69` — `.opencode` root sentinel and hoisting.
 
 ## Generators and derived artifacts

@@ -208,7 +208,7 @@
     ],
     "causal_summary": "Every bot reaches every connector server the repository configures, because one repository-wide UTCP config is the only config any run reads",
     "created_at": "2026-11-25T07:13:41Z",
-    "last_save_at": "2026-12-03T16:19:33.985Z",
+    "last_save_at": "2026-12-11T15:09:19.834Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,11 +219,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:86eb3c03d8e9200ed547e9c5e0aa1878dfe89d5f147352954b8377d9ee6eb0f7",
+    "source_fingerprint": "sha256:1d0f4d1956c5f59cac912333c9e81fff0e14ea409604a7a2e87d63b728b141ce",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "1f686e2023be4fc688adb97e3f0c7426ca503b98ea97b9c07c552228ae3add4e",
-      "plan.md": "a036e034a43a022e337cda57695aec2abce4e497200e318ce20938d0519e6781",
+      "plan.md": "9a5243f6092e01a0025713f0da7440e14965d68568f173b1cd6578eacda9f6b8",
       "tasks.md": "92a11fc1cd9ed57abd5a0490a36d18bd4695aff1046bf18d7a59f7064431202c",
       "implementation-summary.md": "4cfae99292aedeeb4bcb67e7d9bec95de76ad8892a8c9a1af287f0818bccd874"
     },

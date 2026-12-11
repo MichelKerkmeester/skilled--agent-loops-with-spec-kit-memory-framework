@@ -204,7 +204,7 @@
     ],
     "causal_summary": "Four no-edit wordings, \"don't change anything yet\", \"no changes yet\", \"don't touch any files\" written with a curly apostrophe and \"make no changes\", still attach `/create:agent` on the hub path and still pass the scorer's command gate, because the shared pattern knows only \"do not\"",
     "created_at": "2026-11-13T14:16:53Z",
-    "last_save_at": "2026-11-29T20:03:30.244Z",
+    "last_save_at": "2026-12-11T15:09:18.800Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,13 +214,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ee201ef89fe086558e05f119f3a524504ac9098cd3138aae761d134684ed97e9",
+    "source_fingerprint": "sha256:5dbfa357555b045c2a4a7e09efe9474d1a53c724b6efae51c7c4e00f924808e1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "36587a87a06bf409cf4ec2c8a5626721f5de18643597aea4515f97541fb03d5f",
       "plan.md": "ef1935d60926e98ffca8ed78a9bf5d5b881c8d06c1ae41e4a5d18e808641a212",
       "tasks.md": "aa83c819ac5b840c88783786ca00c5f9b836877a81b6bdf02a8fffd3f280202c",
-      "implementation-summary.md": "4ba4815b2eb5f5d7857dd206d404b16ceffb0e03b7c5e040b9b02247bfb224d8"
+      "implementation-summary.md": "328d00120f062a74131facfdb850deb99806f27ec93affded27e4e97f9df90ba"
     },
     "last_active_at": null
   }

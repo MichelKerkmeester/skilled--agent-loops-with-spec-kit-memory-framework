@@ -72,7 +72,7 @@ A second, independent root cause is **validation-severity semantics drift**: two
 
 - **F2-02** `feature-catalog/feature-flag-reference/runtime-config-contract.md:52-59` documents `memoryDecay`/`importanceTiers.*.decay` as current sections; decay is a declared loss. → collapse into a retired docs-only note.
 - **F5-01** `feature-catalog/tooling-and-scripts/spec-validation-rule-engine.md:79` lists `check-links.sh` as an orchestrator rule (it isn't registered) and omits several registered rule scripts. → drop the row / point at `validator-registry.json`.
-- **F6-01** `references/cli/memory-handback.md:3,16,22` lists `cli-opencode` twice and omits four cli-* modes; the family is six (`cli-external-orchestration/SKILL.md:25-30`). → correct enumeration/count.
+- **F6-01** `references/cli/memory-handback.md:3,16,22` lists `cli-opencode` twice and omits four cli-* modes; the family is six (`system-cli-orchestration/SKILL.md:25-30`). → correct enumeration/count.
 - **F6-02** `/doctor` route count and membership disagree across `category-overview.md:27` (5/7 listed), `dispatch.md:19` (7), `README.md:22` (removed two). → one canonical list from the manifest.
 - **F6-03** `references/config/environment-variables.md:37` describes `MEMORY_BASE_PATH` as load-bearing while its cited authority `runtime/ENV-REFERENCE.md:138` says it has no effect. → annotate as exported-but-inert.
 - **F7-02** `README.md:415,416,417,432` stale module/file counts (core 29, extractors 13, utils 19, references 41 `.md` on disk). → refresh counts.

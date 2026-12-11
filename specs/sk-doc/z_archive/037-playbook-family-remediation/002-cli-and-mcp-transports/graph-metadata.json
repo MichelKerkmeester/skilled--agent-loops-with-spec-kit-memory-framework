@@ -12,7 +12,7 @@
   "derived": {
     "trigger_phrases": [
       "cli and mcp transport playbook remediation",
-      "cli-external-orchestration playbook violations",
+      "system-cli-orchestration playbook violations",
       "mcp-tooling playbook violations",
       "code mode call syntax false positive",
       "cli and mcp transport playbook remediation plan",
@@ -28,7 +28,7 @@
       "transport",
       "playbook",
       "remediation",
-      "cli-external-orchestration",
+      "system-cli-orchestration",
       "violations",
       "mcp-tooling",
       "code",
@@ -193,7 +193,7 @@
     ],
     "causal_summary": "Fourteen transport playbook roots carried 2,158 operator-scenario violations, and one of the defects found there was in the grader rather than in any document.",
     "created_at": "2026-08-29T11:53:22.349Z",
-    "last_save_at": "2026-10-07T18:14:01.698Z",
+    "last_save_at": "2026-12-11T15:09:02.708Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -202,13 +202,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:15bb7e1f3552f7116d1403235af885c97cc430eaa0c7a00a5e6b063fcb5c6d7b",
+    "source_fingerprint": "sha256:44e9524aa61dbe4600f99cba5a13e4197121f851e1e713babb65618d7cb0c7b5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b21757ed4177d35ec19b9cba9d741ee82652de6d78c95a630b1e664709ce5f06",
-      "plan.md": "1e80c43684b1851627498408aa3d0d4390290ba17bf3c9a74f86943195b7936b",
-      "tasks.md": "80423c4eb053b38419ea29b61f2537099762ba1f5ebbe6e61d7a6025748bdb6c",
-      "implementation-summary.md": "c431e94521991f406cb8b4320332dd12c89ae2665eb149d4dd645e8fadd80186"
+      "spec.md": "d2928b03a1eaf9f97648c9a444ac7e9fe35cd166ded660895a838b5424becb22",
+      "plan.md": "d75424bfff4e56179b3d02414fc932bb09d47819d7841ec2450f530fde7c752f",
+      "tasks.md": "a3843761dd25057e8df951f21c279e6eed171a17e153e0e9db85fcc8d83afa0c",
+      "implementation-summary.md": "536cbc0fbce4800461f8a1b029adecf4aa27ad2831b29c1c21e5e32c5e0a690c"
     },
     "last_active_child_id": null,
     "last_active_at": null

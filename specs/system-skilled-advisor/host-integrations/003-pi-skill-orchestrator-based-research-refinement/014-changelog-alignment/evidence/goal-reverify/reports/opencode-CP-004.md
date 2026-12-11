@@ -2,7 +2,7 @@
 
 Step 1 matches (JSON array, exit 0). Now running steps 2–5 in one shell (teardown waits ≥25s).
 RESULT: PASS | scenario=CP-004 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | SPECKIT_SKILL_ADVISOR_FORCE_LOCAL=1 python3 .../skill_advisor.py "help me commit my changes" | 0 | JSON array from local scorer: `[{ "skill": "sk-git", ..., "source": "local" }]`, preceded by `Native advisor unavailable (FORCE_LOCAL; freshness=unavailable); falling back to local Python scorer.` | Forced-local shim returns a JSON array from the Python scorer | yes |

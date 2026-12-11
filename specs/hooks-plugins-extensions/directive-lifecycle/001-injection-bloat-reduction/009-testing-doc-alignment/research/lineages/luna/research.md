@@ -16,7 +16,7 @@ The target surface contains two catalog omissions and no stale manual-testing-pl
 - Inventory: 41 manual-testing-playbook.md files and 1,498 Markdown files under feature-catalog paths.
 - Broad subject sweep: three root playbooks matched; only two catalog entries were relevant after semantic triage.
 - P1 must-fix: the detailed Cursor hook/spec-gate catalog omits the observed-receipt, epoch floor, post-emission, and suppression invariants.
-- P2 optional: the root cli-external-orchestration catalog omits a concise pointer to the same delivery contract.
+- P2 optional: the root system-cli-orchestration catalog omits a concise pointer to the same delivery contract.
 - P0: none.
 - Playbooks: aligned. No command, expected output, or PASS/FAIL scenario asserts epoch-0/configured-receipt confirmation or pre-emission observation.
 
@@ -46,7 +46,7 @@ The implementation and tests provide the stronger evidence:
 
 ### P1 — detailed Cursor catalog omits the load-bearing delivery contract (must-fix)
 
-File: .opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:28-36,48-70
+File: .opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:28-36,48-70
 
 Current statement:
 
@@ -70,7 +70,7 @@ Add the behavioral paragraph and source/test anchors to this catalog entry. Pres
 
 ### P2 — root Cursor catalog omits the delivery-contract summary (optional)
 
-File: .opencode/skills/cli-external-orchestration/feature-catalog/feature-catalog.md:69-77
+File: .opencode/skills/system-cli-orchestration/feature-catalog/feature-catalog.md:69-77
 
 Current statement:
 

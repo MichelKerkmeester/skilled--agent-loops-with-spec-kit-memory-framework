@@ -52,7 +52,7 @@
       ".opencode/skills/system-deep-loop/hub-router.json",
       ".opencode/skills/sk-code/hub-router.json",
       ".opencode/skills/sk-doc/hub-router.json",
-      ".opencode/skills/cli-external-orchestration/hub-router.json",
+      ".opencode/skills/system-cli-orchestration/hub-router.json",
       ".opencode/bin/lib/compiled-routing/014-runtime-engine/lib/compiled-route.cjs",
       ".opencode/bin/lib/compiled-routing/003-contract-schemas/schemas/compiled-policy.v1.schema.json",
       ".opencode/skills/sk-doc/sk-create-skill/scripts/lib/root-router-contract.cjs",
@@ -209,7 +209,7 @@
     ],
     "causal_summary": "Every hub that declared both an always-loaded policy and a stage-two preamble stated them",
     "created_at": "2026-09-20T08:33:45.349Z",
-    "last_save_at": "2026-11-10T05:40:46.287Z",
+    "last_save_at": "2026-12-11T15:09:16.526Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,13 +220,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:06f559d45b06f23e9450693be0cf05032b22132e84102515a07c76797b28c61a",
+    "source_fingerprint": "sha256:bc19924b818d4f2bb2a8f4818f68820b656dbba9a02e94ff4401eb0cdf75b370",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4a5b9d82cfab38b495e049f67ef1d60bcd319d33514787da6b15ed6786395b84",
-      "plan.md": "5d08b98088fd83ab8033d68f7903e5f4a8e27b08ee51ec8f24930a4e56849901",
-      "tasks.md": "4b69ac161ac3f8bd072be1cc5e8b3dad98133ab888c5a545015658e5790c3e6c",
-      "implementation-summary.md": "87c9522fd3eae06580e7789b3dda916833aa0a2267a4a7cf7c78677b500900f8"
+      "spec.md": "6058a0715a25fcd8ab2fa50143e64d6a9e045abaad0328f5c07c5bf5ccd568d2",
+      "plan.md": "08809e2382f56b4322d8e0562f3195f6f5f22aad223f12842e2f38e815f30f5c",
+      "tasks.md": "93e419173af17aafd3c2ca8c243a485627e6322f01ab9be04fa53609d26421be",
+      "implementation-summary.md": "227822f1db564519331c19739609a697848c640e0eb5d372ac21d6c770ea18c8"
     },
     "last_active_child_id": null,
     "last_active_at": null

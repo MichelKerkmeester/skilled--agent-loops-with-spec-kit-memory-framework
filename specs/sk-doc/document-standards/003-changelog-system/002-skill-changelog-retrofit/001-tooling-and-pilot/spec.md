@@ -28,7 +28,7 @@ contextType: "implementation"
 | **Parent Spec** | ../spec.md |
 | **Phase** | 1 of 16 |
 | **Predecessor** | None |
-| **Successor** | 002-cli-external-orchestration |
+| **Successor** | 002-system-cli-orchestration |
 | **Handoff Criteria** | The operator approves the pilot style, and the checker, briefs and driver are frozen for the waves |
 <!-- /ANCHOR:metadata -->
 

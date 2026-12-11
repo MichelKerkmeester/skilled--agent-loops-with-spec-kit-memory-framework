@@ -62,7 +62,7 @@ Each edit task names one edit file. The edit file holds the exact OLD text and t
   Evidence: The Verify output was `3`.
 - [x] T011 Apply `specs/system-speckit/spec-authoring-and-continuity/005-goldfish-cold-read-plan-review/003-refuse-single-lineage-fanout-run/scratch/edit-T011.txt`: replace its OLD block with its NEW block to pass the opt-in in the timestamp-window launch (`.skilled/skills/system-deep-loop/runtime/tests/unit/lineage-timestamp-window.vitest.ts`). Verify: `rg -c -F "'--allow-single-lineage'," .skilled/skills/system-deep-loop/runtime/tests/unit/lineage-timestamp-window.vitest.ts` prints 1.
   Evidence: The Verify output was `1`.
-- [x] T012 Apply `specs/system-speckit/spec-authoring-and-continuity/005-goldfish-cold-read-plan-review/003-refuse-single-lineage-fanout-run/scratch/edit-T012.txt`: replace its OLD line with its NEW lines to pass the opt-in in the operator's direct-run command (`.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md`). Verify: `rg -c -F -e '--allow-single-lineage \' .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md` prints 1.
+- [x] T012 Apply `specs/system-speckit/spec-authoring-and-continuity/005-goldfish-cold-read-plan-review/003-refuse-single-lineage-fanout-run/scratch/edit-T012.txt`: replace its OLD line with its NEW lines to pass the opt-in in the operator's direct-run command (`.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md`). Verify: `rg -c -F -e '--allow-single-lineage \' .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md` prints 1.
   Evidence: The Verify output was `1`.
 <!-- /ANCHOR:phase-2 -->
 
@@ -167,7 +167,7 @@ Finding class: `class-of-bug`. The fan-out runner lacks a cardinality refusal fo
   Evidence: `rg -n` printed `Finding class: class-of-bug` at line 164.
 - [x] CHK-FIX-002 [P0] Same-class producer inventory is complete. Verify: `rg -n 'expandLineages\(' .skilled/skills/system-deep-loop/runtime --glob '*.cjs' --glob '*.ts'` prints the producer inventory.
   Evidence: `rg -n` exited 0 with 10 producer references, including the runner at 3396 and `expandLineages` at executor-config.ts:1158.
-- [x] CHK-FIX-003 [P0] Consumers of the runner are inventoried across unit tests, stress fixtures and the runbook. Verify: `rg -n 'fanout-run\.cjs|runFanoutConfig|runReviewFanoutConfig' .skilled/skills/system-deep-loop/runtime/tests .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md` prints the consumer inventory.
+- [x] CHK-FIX-003 [P0] Consumers of the runner are inventoried across unit tests, stress fixtures and the runbook. Verify: `rg -n 'fanout-run\.cjs|runFanoutConfig|runReviewFanoutConfig' .skilled/skills/system-deep-loop/runtime/tests .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md` prints the consumer inventory.
   Evidence: The inventory returned the runbook at 148 and stress helpers at 106 and 124.
 - [x] CHK-FIX-004 [P0] N/A: this change adds no security, path, redaction or delimiter-sensitive parsing behavior. Verify: `rg -n 'Out of Scope' specs/system-speckit/spec-authoring-and-continuity/005-goldfish-cold-read-plan-review/003-refuse-single-lineage-fanout-run/spec.md` prints the scope boundary.
   Evidence: `rg -n` printed `### Out of Scope` at line 91.

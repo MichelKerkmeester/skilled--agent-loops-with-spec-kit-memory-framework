@@ -41,7 +41,7 @@ Auto-generated from JSONL state log and strategy file. Regenerated after every i
 - Stuck count: 0
 - Guard violations: none
 - convergenceScore: 0
-- coverageBySources: manual-testing-playbook 1, feature-catalog 5, references 7, commands-doctor 2, cli-external-orchestration 1, README.md 2, runtime 6
+- coverageBySources: manual-testing-playbook 1, feature-catalog 5, references 7, commands-doctor 2, system-cli-orchestration 1, README.md 2, runtime 6
 
 ## 6. DEAD ENDS
 - 13 ruled-out approaches across iterations 1-10 (query.cjs, epistemic-vectors, CANONICAL_SAVE_CUTOFF, rule-name drift, playbook memory install, deploy-mcp.sh, cli subcommand zero-docs, embedder-pluggability, broken .md links, retired memory framing, rename-pattern cross-skill path, semantic summarizer vestigial, references/cli+config framing)

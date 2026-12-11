@@ -286,7 +286,6 @@ Review of `specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup
 | `.skilled/bin/tests/` (1 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
 | `.skilled/commands/doctor/` (3 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
 | `.skilled/hooks/ask-surface-guard/` (1 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
-| `.skilled/hooks/classifier-injection-screen/` (7 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
 | `.skilled/hooks/cli-dispatch/` (33 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
 | `.skilled/hooks/codex-global-hooks-check/` (5 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
 | `.skilled/hooks/completion-evidence/` (12 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
@@ -315,8 +314,7 @@ Review of `specs/hooks-plugins-extensions/hook-platform/008-hook-library-cleanup
 | `.skilled/logs/` (1 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
 | `.skilled/scripts/git-hooks/` (4 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
 | `.skilled/skills/.state/` (1 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
-| `.skilled/skills/cli-classifier/` (5 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
-| `.skilled/skills/cli-external-orchestration/` (26 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
+| `.skilled/skills/system-cli-orchestration/` (26 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
 | `.skilled/skills/sk-code/` (12 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
 | `.skilled/skills/sk-doc/` (4 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |
 | `.skilled/skills/sk-git/` (6 files) | none | 0 | 0 P0, 0 P1, 0 P2 | pending |

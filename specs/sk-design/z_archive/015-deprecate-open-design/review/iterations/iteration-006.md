@@ -13,7 +13,7 @@ trigger_phrases: []
 - State lineage: session `rvw-2026-08-10-deprecate-open-design`, generation 1, lineageMode `new`
 
 ## Files Reviewed
-- Sibling focus files named by dispatch: `.opencode/skills/mcp-code-mode/{references/tool-catalog.md,manual-testing-playbook/plugins-and-hooks/mcp-route-guard.md}`; all seven named `mcp-tooling/mcp-figma` files; all six named `cli-external-orchestration` files; `.opencode/skills/sk-code/sk-code-skilled/assets/checklists/mcp-server-authoring.md`; all three named `sk-prompt/sk-prompt-improve` files.
+- Sibling focus files named by dispatch: `.opencode/skills/mcp-code-mode/{references/tool-catalog.md,manual-testing-playbook/plugins-and-hooks/mcp-route-guard.md}`; all seven named `mcp-tooling/mcp-figma` files; all six named `system-cli-orchestration` files; `.opencode/skills/sk-code/sk-code-skilled/assets/checklists/mcp-server-authoring.md`; all three named `sk-prompt/sk-prompt-improve` files.
 - Plan boundary/evidence: `specs/sk-design/015-deprecate-open-design/{spec.md,plan.md,tasks.md}`.
 - Severity doctrine: `.opencode/skills/sk-code/sk-code-review/references/review-core.md`.
 
@@ -53,7 +53,7 @@ None.
 
 ## Edge Cases
 - `.opencode/skills/mcp-tooling/mcp-figma/references/tool-surface.md:153` says “open design files,” but in its Figma file-listing table this is a generic file description, not a transport identifier. Safest action is leave the line; the final gate must classify this ambiguity rather than blindly delete every case-insensitive `open design` phrase.
-- `.opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-audit-trail.md` had no retired-transport hit; leave unchanged despite T028's broad directory scope.
+- `.opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-audit-trail.md` had no retired-transport hit; leave unchanged despite T028's broad directory scope.
 - All live hits found in the other requested files are explicitly covered by `spec.md:123-126`, `plan.md:79,81`, and `tasks.md:54`; no additional missed sibling file was proven.
 - The existing P1-001..P1-008 findings remain active; no P0 condition was established.
 - Memory/code graph unavailable; direct repository evidence was used.

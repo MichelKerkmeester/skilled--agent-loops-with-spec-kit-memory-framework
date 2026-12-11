@@ -1,0 +1,25 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/z_archive/049-cline-provider-roster/001-cline-deepseek-flash-cli-opencode",
+  "description": "opencode has the Cline provider authenticated (registered as `cline-pass`, not `cline`), exposing `cline-pass/cline-pass/deepseek-v4-flash`",
+  "keywords": [
+    "opencode",
+    "cline",
+    "provider",
+    "authenticated",
+    "registered",
+    "cline-pass",
+    "exposing",
+    "deepseek-v4-flash"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.901Z",
+  "specId": "001",
+  "folderSlug": "cline-deepseek-flash-cli-opencode",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "049-cline-provider-roster"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

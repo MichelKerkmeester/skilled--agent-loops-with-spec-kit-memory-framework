@@ -253,8 +253,6 @@ The allowance list is closed (default-deny). A pair that matches no allowance cl
 
 An ineligible model must refuse the prompt-improve work, name the rule that denied it, and name an eligible (model, route) pair in its place, whether it was reached through this skill inline or through the agent. It must not do the work anyway with a caveat.
 
-The route list above is a list of executors. The `cli-jev` transport, mode `cli-jev` of the `cli-classifier` hub, is deliberately absent: it answers one typed judgment and runs nothing, so no prompt-improvement task can be dispatched to it and it needs no eligibility row.
-
 This table is the canonical home of the contract, so future edits land in one place. The dispatcher owns the choice: the `/prompt:improve` workflow dispatches `@prompt-improver` with `model=sonnet`, and the Claude Code copy of the agent pins `model: sonnet`. The agent keeps only a backstop that points here.
 
 ### Deterministic Agent Rules

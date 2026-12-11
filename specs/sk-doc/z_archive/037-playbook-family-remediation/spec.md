@@ -99,7 +99,7 @@ Summary of aggregate scope for audit trail only. Per-phase detail lives in each 
 | File Path | Change Type | Phase | Description |
 |-----------|-------------|-------|-------------|
 | `.opencode/skills/sk-code/**/manual-testing-playbook/**` | Modify | 001-sk-code-family | Five dirty roots in the sk-code family taken to zero |
-| `.opencode/skills/cli-external-orchestration/*/manual-testing-playbook/**` | Modify | 002-cli-and-mcp-transports | Six CLI transport roots taken to zero |
+| `.opencode/skills/system-cli-orchestration/*/manual-testing-playbook/**` | Modify | 002-cli-and-mcp-transports | Six CLI transport roots taken to zero |
 | `.opencode/skills/mcp-tooling/*/manual-testing-playbook/**` | Modify | 002-cli-and-mcp-transports | Eight MCP tooling roots taken to zero |
 | `.opencode/skills/system-deep-loop/**/manual-testing-playbook/**` | Modify | 003-deep-loop-and-spec-kit | The deep-loop parent and its four mode packets |
 | `.opencode/skills/system-spec-kit/manual-testing-playbook/**` | Modify | 003-deep-loop-and-spec-kit | The largest single root in the fleet |

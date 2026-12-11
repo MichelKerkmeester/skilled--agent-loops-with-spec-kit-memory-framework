@@ -1249,196 +1249,6 @@
       ]
     },
     {
-      "id": "finding-6-1-skilled-agents-deep-improvement-md-58-carries-the-lane-awareness-line-naming-bot",
-      "text": "`.skilled/agents/deep-improvement.md:58` carries the Lane awareness line naming both lanes. **EDIT** the agent definition (canonical; runtime mirrors regenerate from it) [SOURCE: .skilled/agents/deep-improvement.md:58]",
-      "addedAtIteration": 6,
-      "sources": [
-        ".skilled/agents/deep-improvement.md",
-        ".skilled/skills/cli-external-orchestration/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/changelog/v1.5.0.0.md",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/cli-hermes/changelog/v1.0.0.0.md",
-        ".skilled/skills/cli-classifier/README.md",
-        ".skilled/skills/cli-classifier/feature-catalog/measurements/pi-transport-integration.md",
-        ".skilled/skills/sk-code/benchmark/README.md",
-        ".skilled/skills/sk-prompt/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/canary-router.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json"
-      ]
-    },
-    {
-      "id": "finding-6-8-skilled-bin-lib-compiled-routing-009-parent-hub-rollout-002-system-deep-loop-lib",
-      "text": "`.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32-33` lists `model-benchmark` in its compiled mode set. **EDIT** [SOURCE: .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs:32-33]",
-      "addedAtIteration": 6,
-      "sources": [
-        ".skilled/agents/deep-improvement.md",
-        ".skilled/skills/cli-external-orchestration/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/changelog/v1.5.0.0.md",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/cli-hermes/changelog/v1.0.0.0.md",
-        ".skilled/skills/cli-classifier/README.md",
-        ".skilled/skills/cli-classifier/feature-catalog/measurements/pi-transport-integration.md",
-        ".skilled/skills/sk-code/benchmark/README.md",
-        ".skilled/skills/sk-prompt/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/canary-router.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json"
-      ]
-    },
-    {
-      "id": "finding-6-4-cli-classifier-feature-catalog-measurements-pi-transport-integration-md-95-96-an",
-      "text": "`cli-classifier/feature-catalog/measurements/pi-transport-integration.md:95-96` and `:114-116` list the two Lane B measurement scripts as Jev-feature callers. **EDIT** the caller rows [SOURCE: .skilled/skills/cli-classifier/feature-catalog/measurements/pi-transport-integration.md:95-96]",
-      "addedAtIteration": 6,
-      "sources": [
-        ".skilled/agents/deep-improvement.md",
-        ".skilled/skills/cli-external-orchestration/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/changelog/v1.5.0.0.md",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/cli-hermes/changelog/v1.0.0.0.md",
-        ".skilled/skills/cli-classifier/README.md",
-        ".skilled/skills/cli-classifier/feature-catalog/measurements/pi-transport-integration.md",
-        ".skilled/skills/sk-code/benchmark/README.md",
-        ".skilled/skills/sk-prompt/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/canary-router.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json"
-      ]
-    },
-    {
-      "id": "finding-6-3-cli-classifier-readme-md-72-73-documents-the-jev-feature-flags-for-deep-model-be",
-      "text": "`cli-classifier/README.md:72-73` documents the JEV feature flags for `/deep:model-benchmark` reviewer and 5dim runs. **EDIT** — the JEV features themselves stay; only the mode callers disappear [SOURCE: .skilled/skills/cli-classifier/README.md:72-73]",
-      "addedAtIteration": 6,
-      "sources": [
-        ".skilled/agents/deep-improvement.md",
-        ".skilled/skills/cli-external-orchestration/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/changelog/v1.5.0.0.md",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/cli-hermes/changelog/v1.0.0.0.md",
-        ".skilled/skills/cli-classifier/README.md",
-        ".skilled/skills/cli-classifier/feature-catalog/measurements/pi-transport-integration.md",
-        ".skilled/skills/sk-code/benchmark/README.md",
-        ".skilled/skills/sk-prompt/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/canary-router.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json"
-      ]
-    },
-    {
-      "id": "finding-6-5-cli-external-orchestration-changelog-v1-5-0-0-md-12-21-and-cli-hermes-changelog-",
-      "text": "`cli-external-orchestration/changelog/v1.5.0.0.md:12,21` and `cli-hermes/changelog/v1.0.0.0.md:31` describe Hermes joining model-benchmark runs. **KEEP-AS-HISTORY** [SOURCE: .skilled/skills/cli-external-orchestration/changelog/v1.5.0.0.md:21]",
-      "addedAtIteration": 6,
-      "sources": [
-        ".skilled/agents/deep-improvement.md",
-        ".skilled/skills/cli-external-orchestration/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/changelog/v1.5.0.0.md",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/cli-hermes/changelog/v1.0.0.0.md",
-        ".skilled/skills/cli-classifier/README.md",
-        ".skilled/skills/cli-classifier/feature-catalog/measurements/pi-transport-integration.md",
-        ".skilled/skills/sk-code/benchmark/README.md",
-        ".skilled/skills/sk-prompt/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/canary-router.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json"
-      ]
-    },
-    {
-      "id": "finding-6-7-sk-prompt-benchmark-reports-compiled-routing-2026-07-21-verify-luna-high-skill-b",
-      "text": "`sk-prompt/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json` measures \"model-benchmark.md + 2 YAML assets\" write-target automation. **KEEP-AS-HISTORY** [SOURCE: .skilled/skills/sk-prompt/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json]",
-      "addedAtIteration": 6,
-      "sources": [
-        ".skilled/agents/deep-improvement.md",
-        ".skilled/skills/cli-external-orchestration/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/changelog/v1.5.0.0.md",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/cli-hermes/changelog/v1.0.0.0.md",
-        ".skilled/skills/cli-classifier/README.md",
-        ".skilled/skills/cli-classifier/feature-catalog/measurements/pi-transport-integration.md",
-        ".skilled/skills/sk-code/benchmark/README.md",
-        ".skilled/skills/sk-prompt/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/canary-router.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json"
-      ]
-    },
-    {
-      "id": "finding-6-6-system-deep-loop-benchmark-reports-baseline-skill-benchmark-report-md-and-the-co",
-      "text": "`system-deep-loop/benchmark/reports/baseline/skill-benchmark-report.md` and the `compiled-routing/**` reports name the mode in routing tables. **KEEP-AS-HISTORY** [SOURCE: .skilled/skills/system-deep-loop/benchmark/reports/compiled-routing/2026-07-21--playbook-verify--sonnet/report.md]",
-      "addedAtIteration": 6,
-      "sources": [
-        ".skilled/agents/deep-improvement.md",
-        ".skilled/skills/cli-external-orchestration/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/changelog/v1.5.0.0.md",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/cli-hermes/changelog/v1.0.0.0.md",
-        ".skilled/skills/cli-classifier/README.md",
-        ".skilled/skills/cli-classifier/feature-catalog/measurements/pi-transport-integration.md",
-        ".skilled/skills/sk-code/benchmark/README.md",
-        ".skilled/skills/sk-prompt/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/canary-router.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json"
-      ]
-    },
-    {
-      "id": "finding-6-10-gap-flag-a-mirrored-compiled-routing-tree-exists-under-opencode-bin-lib-compiled",
-      "text": "Gap flag: a mirrored compiled-routing tree exists under `.opencode/bin/lib/compiled-routing/` with the same stage directories (003..014 + closure manifest), including a `013-live-activation` stage. Whether its system-deep-loop activation artifact carries model-benchmark rows must be verified with a `--no-ignore` scan in iteration 7 (mirrors) because the top-level master sweep may have skipped ignored paths [INFERENCE: based on identical directory listings of both trees]",
-      "addedAtIteration": 6,
-      "sources": [
-        ".skilled/agents/deep-improvement.md",
-        ".skilled/skills/cli-external-orchestration/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/changelog/v1.5.0.0.md",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/cli-hermes/changelog/v1.0.0.0.md",
-        ".skilled/skills/cli-classifier/README.md",
-        ".skilled/skills/cli-classifier/feature-catalog/measurements/pi-transport-integration.md",
-        ".skilled/skills/sk-code/benchmark/README.md",
-        ".skilled/skills/sk-prompt/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/canary-router.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json"
-      ]
-    },
-    {
-      "id": "finding-6-9-same-rollout-packet-canary-router-cjs-19-21-documents-model-benchmark-as-the-can",
-      "text": "Same rollout packet: `canary-router.cjs:19-21` documents model-benchmark as the canonical over-routing example (comment), and `fixtures/canary-cases.v1.json:82-96,180-181` carries the `single-model-benchmark` canary case with expected mode/intents/resources plus a mode list entry. **EDIT** both [SOURCE: .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json:82-96]",
-      "addedAtIteration": 6,
-      "sources": [
-        ".skilled/agents/deep-improvement.md",
-        ".skilled/skills/cli-external-orchestration/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/changelog/v1.5.0.0.md",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/cli-hermes/changelog/v1.0.0.0.md",
-        ".skilled/skills/cli-classifier/README.md",
-        ".skilled/skills/cli-classifier/feature-catalog/measurements/pi-transport-integration.md",
-        ".skilled/skills/sk-code/benchmark/README.md",
-        ".skilled/skills/sk-prompt/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/canary-router.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json"
-      ]
-    },
-    {
-      "id": "finding-6-2-three-benchmark-readmes-describe-deep-improvement-as-owning-the-surviving-improv",
-      "text": "Three benchmark READMEs describe `deep-improvement` as owning \"the surviving improvement lanes (agent-improvement, model-benchmark)\": `cli-external-orchestration/benchmark/README.md:46`, `cli-claude-code/benchmark/README.md:44`, `sk-code/benchmark/README.md:116`. **EDIT** all three [SOURCE: .skilled/skills/cli-external-orchestration/benchmark/README.md:46]",
-      "addedAtIteration": 6,
-      "sources": [
-        ".skilled/agents/deep-improvement.md",
-        ".skilled/skills/cli-external-orchestration/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/changelog/v1.5.0.0.md",
-        ".skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md",
-        ".skilled/skills/cli-external-orchestration/cli-hermes/changelog/v1.0.0.0.md",
-        ".skilled/skills/cli-classifier/README.md",
-        ".skilled/skills/cli-classifier/feature-catalog/measurements/pi-transport-integration.md",
-        ".skilled/skills/sk-code/benchmark/README.md",
-        ".skilled/skills/sk-prompt/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/registry-compiler.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/lib/canary-router.cjs",
-        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json"
-      ]
-    },
-    {
       "id": "finding-7-4-claude-agents-deep-improvement-md-is-a-real-copy-of-the-canonical-agent-definiti",
       "text": "`.claude/agents/deep-improvement.md` is a real copy of the canonical agent definition (first match line 44). **Regenerate** after the canonical edit from iteration 6 [SOURCE: .claude/agents/deep-improvement.md:44]",
       "addedAtIteration": 7,
@@ -1719,42 +1529,6 @@
       ]
     },
     {
-      "id": "finding-8-2-env-example-451-452-documents-the-same-two-jev-features-with-benchmark-wording-e",
-      "text": "`.env.example:451-452` documents the same two JEV features with benchmark wording. **EDIT** both comment lines [SOURCE: .env.example:451-452]",
-      "addedAtIteration": 8,
-      "sources": [
-        ".skilled/hooks/hook-flags.env.example",
-        ".env.example",
-        "README.md",
-        ".skilled/changelog/skilled/v3+/v3.5.0.0.md",
-        ".skilled/changelog/skilled/v4.0.0.0.md",
-        ".skilled/changelog/skilled/v4.0.0.3.md",
-        ".skilled/skills/system-deep-loop/changelog/v1.5.0.0.md",
-        ".skilled/skills/system-deep-loop/changelog/v1.5.1.0.md",
-        ".skilled/skills/system-deep-loop/deep-ai-council/README.md",
-        ".skilled/skills/system-deep-loop/deep-review/README.md",
-        ".skilled/scripts/git-hooks/pre-commit"
-      ]
-    },
-    {
-      "id": "finding-8-1-skilled-hooks-hook-flags-env-example-54-55-documents-jev-feature-flags-in-terms-",
-      "text": "`.skilled/hooks/hook-flags.env.example:54-55` documents JEV feature flags in terms of model-benchmark usage (reviewer verdict fallback, D4 hallucination grader). **EDIT** both comments [SOURCE: .skilled/hooks/hook-flags.env.example:55]",
-      "addedAtIteration": 8,
-      "sources": [
-        ".skilled/hooks/hook-flags.env.example",
-        ".env.example",
-        "README.md",
-        ".skilled/changelog/skilled/v3+/v3.5.0.0.md",
-        ".skilled/changelog/skilled/v4.0.0.0.md",
-        ".skilled/changelog/skilled/v4.0.0.3.md",
-        ".skilled/skills/system-deep-loop/changelog/v1.5.0.0.md",
-        ".skilled/skills/system-deep-loop/changelog/v1.5.1.0.md",
-        ".skilled/skills/system-deep-loop/deep-ai-council/README.md",
-        ".skilled/skills/system-deep-loop/deep-review/README.md",
-        ".skilled/scripts/git-hooks/pre-commit"
-      ]
-    },
-    {
       "id": "finding-8-5-skilled-skills-system-deep-loop-deep-ai-council-readme-md-134-describes-deep-imp",
       "text": "`.skilled/skills/system-deep-loop/deep-ai-council/README.md:134` describes `deep-improvement` as running both command lanes. **EDIT** [SOURCE: .skilled/skills/system-deep-loop/deep-ai-council/README.md:134]",
       "addedAtIteration": 8,
@@ -1829,24 +1603,6 @@
     {
       "id": "finding-8-8-external-consumption-no-publish-manifest-root-skilled-opencode-system-deep-loop-",
       "text": "External consumption: no publish manifest (root, `.skilled`, `.opencode`, `system-deep-loop` package.json) references the mode, and its identifiers are internal routing keys (command, workflowMode, loopHostMode). Nothing outside the repository consumes it; the only copies are the in-repo mirror trees already classified [INFERENCE: based on the publish-manifest probe plus the repo-wide master sweep]",
-      "addedAtIteration": 8,
-      "sources": [
-        ".skilled/hooks/hook-flags.env.example",
-        ".env.example",
-        "README.md",
-        ".skilled/changelog/skilled/v3+/v3.5.0.0.md",
-        ".skilled/changelog/skilled/v4.0.0.0.md",
-        ".skilled/changelog/skilled/v4.0.0.3.md",
-        ".skilled/skills/system-deep-loop/changelog/v1.5.0.0.md",
-        ".skilled/skills/system-deep-loop/changelog/v1.5.1.0.md",
-        ".skilled/skills/system-deep-loop/deep-ai-council/README.md",
-        ".skilled/skills/system-deep-loop/deep-review/README.md",
-        ".skilled/scripts/git-hooks/pre-commit"
-      ]
-    },
-    {
-      "id": "finding-8-3-root-readme-md-references-the-mode-at-lines-555-556-loop-family-description-649-",
-      "text": "Root `README.md` references the mode at lines 555-556 (loop family description), 649-651 (Lane A/Lane B paragraph), 867-869 (JEV feature bullet), 1242-1243 (command bullet `/deep:model-benchmark`), and 1431-1433 (skills table row). **EDIT** all five sites [SOURCE: README.md:650]",
       "addedAtIteration": 8,
       "sources": [
         ".skilled/hooks/hook-flags.env.example",
@@ -1945,26 +1701,6 @@
     {
       "id": "finding-9-9-system-spec-kit-references-structure-folder-structure-md-239-243-documents-the-i",
       "text": "`system-spec-kit/references/structure/folder-structure.md:239,243` documents the improvement folder and its writers as `/deep:agent-improvement` and `/deep:model-benchmark`. **EDIT** [SOURCE: .skilled/skills/system-spec-kit/references/structure/folder-structure.md:239]",
-      "addedAtIteration": 9,
-      "sources": [
-        ".skilled/skills/system-deep-loop/runtime/scripts/append-mode-event.cjs",
-        ".skilled/skills/system-deep-loop/runtime/lib/legacy-projections/legacy-projection-manifest.ts",
-        ".skilled/skills/system-deep-loop/runtime/lib/per-mode-authority-flip/types.ts",
-        ".skilled/skills/system-deep-loop/runtime/lib/write-set-conflict-graph/{types,shipped-census}.ts",
-        ".skilled/skills/system-deep-loop/runtime/lib/blinded-adjudication/{contracts,mode-adapters,event-registry}.ts",
-        ".skilled/skills/system-deep-loop/runtime/tests/unit/verify-authority-cli.vitest.ts",
-        ".skilled/skills/system-spec-kit/references/structure/folder-structure.md",
-        ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md",
-        ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/phrase-variants.json",
-        ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/semantic-probes.json",
-        ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/generation-diagnostics.json",
-        ".skilled/skills/system-spec-kit/runtime/tests/continuity-freshness.vitest.ts",
-        ".skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/"
-      ]
-    },
-    {
-      "id": "finding-9-10-system-spec-kit-runtime-env-reference-md-439-440-documents-the-two-jev-features-",
-      "text": "`system-spec-kit/runtime/ENV-REFERENCE.md:439-440` documents the two JEV features in model-benchmark terms. **EDIT** the descriptions, keep the variables [SOURCE: .skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md:439-440]",
       "addedAtIteration": 9,
       "sources": [
         ".skilled/skills/system-deep-loop/runtime/scripts/append-mode-event.cjs",
@@ -2425,18 +2161,6 @@
       "text": "Treating the whole `sk-create-benchmark` skill as DELETE: it is a four-family skill; only the model-benchmark family is removed and the shared/other families stay.",
       "contentHash": "5fb0e0a63222",
       "addedAtIteration": 5
-    },
-    {
-      "id": "ruled-out-b806d0481c37",
-      "text": "`cli-classifier/README.md` beyond the JEV table has no other mode references.",
-      "contentHash": "b806d0481c37",
-      "addedAtIteration": 6
-    },
-    {
-      "id": "ruled-out-8ee3ab4faf5f",
-      "text": "Editing the JEV feature implementations for this deletion: only documentation caller references change.",
-      "contentHash": "8ee3ab4faf5f",
-      "addedAtIteration": 6
     },
     {
       "id": "ruled-out-396b042a43cf",

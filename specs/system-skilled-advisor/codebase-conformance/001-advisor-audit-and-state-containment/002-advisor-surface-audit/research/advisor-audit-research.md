@@ -1726,7 +1726,7 @@ A  .opencode/skills/system-spec-kit/scripts/runtime-mirrors/sync-runtime-mirrors
  M .opencode/specs/sk-doc/graph-metadata.json
  M .opencode/specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/001-release-cleanup/017-findings-remediation/description.json
  M .opencode/specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/001-release-cleanup/017-findings-remediation/graph-metadata.json
-?? .opencode/specs/cli-external-orchestration/031-cli-pi-creation/
+?? .opencode/specs/system-cli-orchestration/031-cli-pi-creation/
 ?? .opencode/specs/sk-design/014-template-conformance/009-aesthetics-retirement/
 ?? .opencode/specs/system-code-graph/036-code-graph-decommission/
 ?? .opencode/specs/system-code-graph/spec.md

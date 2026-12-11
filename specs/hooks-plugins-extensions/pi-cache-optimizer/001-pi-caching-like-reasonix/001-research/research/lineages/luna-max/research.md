@@ -82,6 +82,6 @@ Report results by provider, model, prefix generation, and namespace. The Reasoni
 ## References
 
 - Local source: `.opencode/specs/hooks/008-pi-caching-like-reasonix/lumo.md:1-78`.
-- Local routing context: `.opencode/skills/cli-external-orchestration/cli-pi/SKILL.md` and `.opencode/skills/cli-external-orchestration/cli-pi/references/mcp-and-third-party-packages.md`.
+- Local routing context: `.opencode/skills/system-cli-orchestration/cli-pi/SKILL.md` and `.opencode/skills/system-cli-orchestration/cli-pi/references/mcp-and-third-party-packages.md`.
 - Generated evidence inventory: [`resource-map.md`](resource-map.md).
 - Primary provider and project sources are linked inline above.

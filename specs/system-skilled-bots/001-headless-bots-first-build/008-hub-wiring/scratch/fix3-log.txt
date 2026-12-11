@@ -150,7 +150,7 @@ advisor_rebuild: rebuilt
 'run the tests' top: [('sk-code', 0.82), ('sk-doc', 0.82)] bots: [(5, 0.82)]
 'schedule a meeting for tomorrow' top: [] bots: []
 'status of the build' top: [('sk-code', 0.82), ('system-skill-advisor', 0.82)] bots: [(3, 0.82)]
-'author a skill' top: [('sk-doc', 0.8453), ('cli-external-orchestration', 0.72)] bots: [(6, 0.6205)]
+'author a skill' top: [('sk-doc', 0.8453), ('system-cli-orchestration', 0.72)] bots: [(6, 0.6205)]
 'check my email inbox' top: [('sk-code', 0.5916), ('system-spec-kit', 0.5836)] bots: []
 'answer the open needs-you question for the release bot' top: [('system-skilled-bots', 0.8836), ('system-deep-loop', 0.5908)] bots: [(1, 0.8836)]
 'what is waiting in my bots inbox' top: [('system-skilled-bots', 0.855)] bots: [(1, 0.855)]
@@ -242,6 +242,6 @@ $ node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt 'check
 {"hubId":"system-skilled-bots","action":"defer","selectionKind":null,"targets":[],"effectivePolicyHash":"438c99301304397fa6232e2c84e28523141562452596ccf4452636055ceb7cf2","generation":1}
 (exit 0)
 'answer the open question' [('system-skilled-bots', 0.82, 0.214), ('system-spec-kit', 0.5909, 0.125), ('system-deep-loop', 0.59, 0.124)]
-'answer the open ticket' [('system-skilled-bots', 0.82, 0.205), ('cli-external-orchestration', 0.5574, 0.066)]
+'answer the open ticket' [('system-skilled-bots', 0.82, 0.205), ('system-cli-orchestration', 0.5574, 0.066)]
 'answer the open issues' [('sk-git', 0.82, 0.387), ('system-skilled-bots', 0.82, 0.205), ('sk-code', 0.5988, 0.139)]
-'answer the open' [('system-skilled-bots', 0.82, 0.205), ('cli-external-orchestration', 0.5574, 0.066)]
+'answer the open' [('system-skilled-bots', 0.82, 0.205), ('system-cli-orchestration', 0.5574, 0.066)]

@@ -64,7 +64,7 @@ phase and binds as if written here.
 | 001-layout-tooling-and-pilot | `001-layout-tooling-and-pilot/goal.md` |
 | 002-skilled-release-line | `002-skilled-release-line/goal.md` |
 | 003-sk-doc-changelogs | `003-sk-doc-changelogs/goal.md` |
-| 004-cli-external-orchestration-changelogs | `004-cli-external-orchestration-changelogs/goal.md` |
+| 004-system-cli-orchestration-changelogs | `004-system-cli-orchestration-changelogs/goal.md` |
 | 005-sk-code-changelogs | `005-sk-code-changelogs/goal.md` |
 | 006-mcp-tooling-changelogs | `006-mcp-tooling-changelogs/goal.md` |
 | 007-system-spec-kit-changelogs | `007-system-spec-kit-changelogs/goal.md` |

@@ -132,7 +132,7 @@ Trigger: an explicitly opted-in direct caller is still refused, or a normal comm
 
 Same-class producer inventory: `rg -n 'expandLineages\(' .skilled/skills/system-deep-loop/runtime/scripts`. T001 rechecks the runner boundary before implementation.
 
-Consumers of the changed flag: `rg -n 'allowSingleLineage|--allow-single-lineage' .skilled/skills/system-deep-loop/runtime .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md`. T004-T006 and T009-T012 update the known direct consumers.
+Consumers of the changed flag: `rg -n 'allowSingleLineage|--allow-single-lineage' .skilled/skills/system-deep-loop/runtime .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md`. T004-T006 and T009-T012 update the known direct consumers.
 
 Matrix axes are loop type (`research` or `review`), expanded count (one or not one) and opt-in state (absent or present). Required one-lineage rows are research without the opt-in, review without it, research with it and review with it. T007 and T008 add the negative and positive cases. The `--count=2` bypass remains outside this packet.
 

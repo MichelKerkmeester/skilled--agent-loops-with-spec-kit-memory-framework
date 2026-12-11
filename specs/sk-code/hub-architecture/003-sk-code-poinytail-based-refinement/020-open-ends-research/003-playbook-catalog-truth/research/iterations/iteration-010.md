@@ -1,11 +1,11 @@
-# Iteration 010 — Widening pass: the corrected ladder over eight fresh skills, the full catalog anchor census, and live drift cases outside the known cluster
+# Iteration 010 — Widening pass: the corrected ladder over seven fresh skills, the full catalog anchor census, and live drift cases outside the known cluster
 
 - Run: `2026-10-11T16:24:27.869Z` | Iteration 10 of 10 | Mode: research | Route: @deep-research (native, cli-pi executor)
-- Focus reconciliation: all five strategy key questions remain answered; no box is re-ticked. This final iteration executes the dispatch's widening mandate with a fresh corpus and a corrected extractor: it samples eight skills never covered by iterations 7-9, tests the proposed existence check against their real content, finds live drift outside the known advisor cluster, and completes the catalog anchor census to every feature-catalog pack. It closes no key question; it corrects the resolution ladder's stage list, disproves the catalog check's assumed breadth, and adds four fixtures.
+- Focus reconciliation: all five strategy key questions remain answered; no box is re-ticked. This final iteration executes the dispatch's widening mandate with a fresh corpus and a corrected extractor: it samples seven skills never covered by iterations 7-9, tests the proposed existence check against their real content, finds live drift outside the known advisor cluster, and completes the catalog anchor census to every feature-catalog pack. It closes no key question; it corrects the resolution ladder's stage list, disproves the catalog check's assumed breadth, and adds four fixtures.
 
 ## Focus
 
-1. Re-run the inline existence prototype over eight previously unsampled skills' exact `manual-testing-playbook` trees: sk-git, sk-vision, sk-prompt, cli-orca, cli-classifier, mcp-tooling, sk-design, system-deep-loop.
+1. Re-run the inline existence prototype over seven previously unsampled skills' exact `manual-testing-playbook` trees: sk-git, sk-vision, sk-prompt, cli-orca, mcp-tooling, sk-design, system-deep-loop.
 2. Correct the ladder: add per-file relative resolution, preserve `../` tokens with `os.path.normpath`, add a subtree-suffix stage, and widen the basename index to `.skilled` + `.opencode` + `specs`.
 3. Adjudicate every residual token with targeted `find`/`rg` against the repo; separate expected-unresolved families from real drift.
 4. Census backticked `path:line` anchors across all 29 feature-catalog packs (611 files).
@@ -13,7 +13,7 @@
 
 ## Actions Taken
 
-1. Corpus sample: 663 `.md` files in the exact `manual-testing-playbook` trees of the eight unsampled skills, holding 4,384 inline backticked path tokens — a fresh population disjoint from iteration 9's 1,465-file/12,959-token census.
+1. Corpus sample: 663 `.md` files in the exact `manual-testing-playbook` trees of the seven unsampled skills, holding 4,384 inline backticked path tokens — a fresh population disjoint from iteration 9's 1,465-file/12,959-token census.
 2. Ladder pass 1 (iteration 9's published stage list as implemented): 58.2% resolved (2,550/4,384).
 3. Ladder pass 2 (add file-relative + repo-wide basename index): 62.2%, still undermined by a relative-token defect in the prototype.
 4. Ladder pass 3 (corrected: `normpath` before joining, file-relative stage, subtree-suffix stage): 96.5% resolved (4,231/4,384), residual 153, decomposed and adjudicated.

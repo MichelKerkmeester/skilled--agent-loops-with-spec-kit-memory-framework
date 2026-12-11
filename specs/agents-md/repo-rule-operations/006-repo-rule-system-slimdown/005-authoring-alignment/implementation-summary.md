@@ -67,7 +67,7 @@ You can follow the mode docs and land in the right place. The creation standards
 | `.skilled/skills/sk-doc/sk-create-repo-rule/references/decision-tests.md`, `agents-md-integration.md`, `creation-standards.md` | Modified | Action-rule destination, real corpus counts and examples |
 | `.skilled/skills/sk-doc/sk-create-repo-rule/manual-testing-playbook/`, ten files | Modified | Corpus path and prompts |
 | `.skilled/skills/sk-doc/command-metadata.json` | Modified | `/create:repo-rule` whenToUse names reply rules |
-| Seven moved references under sk-code, sk-git, cli-external-orchestration and sk-create-skill | Modified | 8 trigger phrases, version bump |
+| Seven moved references under sk-code, sk-git, system-cli-orchestration and sk-create-skill | Modified | 8 trigger phrases, version bump |
 | `.skilled/skills/system-spec-kit/runtime/data/trigger-index.json` and fixtures | Regenerated | The trimmed phrases |
 <!-- /ANCHOR:what-built -->
 

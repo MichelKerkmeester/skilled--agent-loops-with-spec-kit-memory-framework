@@ -926,8 +926,7 @@ $ cd .opencode/skills/system-skill-advisor/runtime && node /Users/michelkerkmees
 exit=0
 
 === [5b] independent enumeration of discovered roots (skill_graph_compiler discovery rule: top-level skills/*/graph-metadata.json)
-cli-classifier
-cli-external-orchestration
+system-cli-orchestration
 cli-orca
 mcp-code-mode
 mcp-tooling

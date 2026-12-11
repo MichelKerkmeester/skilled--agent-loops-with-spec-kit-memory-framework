@@ -1694,10 +1694,10 @@ index 3c5538bfe5..4ee36d928f 100644
  ## 4. STATE LIFECYCLE
  
  ### 4.1 GOAL SET
-diff --git a/.opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md b/.opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md
+diff --git a/.opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md b/.opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md
 index 07e7db4585..f4b44a8d73 100644
---- a/.opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md
-+++ b/.opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md
+--- a/.opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md
++++ b/.opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md
 @@ -11,7 +11,7 @@ stage: routing
  expected_intent: UNKNOWN
  expected_workflow_mode: UNKNOWN
@@ -2131,10 +2131,10 @@ index a8b5545a3d..40d0417ec6 100644
    it('accepts a non-canonical doc that omits the _memory block (continuity is single-source in implementation-summary.md)', () => {
      const folder = copyFixture('063-template-compliant-level3');
      stripMemoryBlock(path.join(folder, 'spec.md'));
-diff --git a/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json b/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json
+diff --git a/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json b/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json
 index e5e33b7a19..a1a35b949e 100644
---- a/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json
-+++ b/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json
+--- a/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json
++++ b/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/description.json
 @@ -15,7 +15,7 @@
      "deep-loop",
      "fan-out"
@@ -2144,10 +2144,10 @@ index e5e33b7a19..a1a35b949e 100644
    "specId": "069",
    "folderSlug": "llmgateway-deepseek-v4-1-flash",
    "parentChain": [
-diff --git a/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/graph-metadata.json b/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/graph-metadata.json
+diff --git a/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/graph-metadata.json b/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/graph-metadata.json
 index 4b34a6bb4c..236b3c22d7 100644
---- a/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/graph-metadata.json
-+++ b/specs/cli-external-orchestration/069-llmgateway-deepseek-v4-1-flash/graph-metadata.json
+--- a/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/graph-metadata.json
++++ b/specs/system-cli-orchestration/069-llmgateway-deepseek-v4-1-flash/graph-metadata.json
 @@ -38,21 +38,29 @@
        "repoint",
        "implementation"
@@ -2166,14 +2166,14 @@ index 4b34a6bb4c..236b3c22d7 100644
        ".pi/models.json",
        ".pi/settings.json",
        ".pi/custom-providers.md",
-       ".opencode/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md",
-       ".opencode/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md",
+       ".opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
+       ".opencode/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
        ".opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
 -      ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts"
 +      ".opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
-+      ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md",
-+      ".opencode/skills/cli-external-orchestration/cli-opencode/references/cli-reference.md",
-+      ".opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/model-dispatch/cline-provider-id-format-dispatch.md",
++      ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md",
++      ".opencode/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md",
++      ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/model-dispatch/cline-provider-id-format-dispatch.md",
 +      ".opencode/skills/system-deep-loop/runtime/tests/unit/executor-config.vitest.ts",
 +      ".opencode/hooks/dispatch/pi/dispatch-preflight-lint.ts",
 +      "specs/descriptions.json"
@@ -2226,7 +2226,7 @@ index 4b34a6bb4c..236b3c22d7 100644
 -        "path": "spec.md",
 +        "name": "SKILL.md",
 +        "kind": "doc",
-+        "path": ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md",
++        "path": ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md",
          "source": "derived"
        },
        {
@@ -2235,7 +2235,7 @@ index 4b34a6bb4c..236b3c22d7 100644
 -        "path": "spec.md",
 +        "name": "cli-reference.md",
 +        "kind": "doc",
-+        "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/cli-reference.md",
++        "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md",
          "source": "derived"
        },
        {
@@ -2244,7 +2244,7 @@ index 4b34a6bb4c..236b3c22d7 100644
 -        "path": "spec.md",
 +        "name": "cline-provider-id-format-dispatch.md",
 +        "kind": "doc",
-+        "path": ".opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/model-dispatch/cline-provider-id-format-dispatch.md",
++        "path": ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/model-dispatch/cline-provider-id-format-dispatch.md",
          "source": "derived"
        },
        {

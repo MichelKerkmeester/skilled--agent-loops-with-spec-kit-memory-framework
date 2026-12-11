@@ -92,7 +92,7 @@ Produce evidence-backed ADOPT, ADAPT or REJECT verdicts for the extension's idea
 ## 3. SCOPE
 
 ### In Scope
-- Read-only deep research over `context/pi-context-decisions-main/`, `.skilled/skills/system-skill-advisor/`, its hooks and plugin, and the related Jev classifier path in `cli-classifier`.
+- Read-only deep research over `context/pi-context-decisions-main/`, `.skilled/skills/system-skill-advisor/`, its hooks and plugin.
 - A ranked synthesis that the operator can choose refinement phases from.
 - Refinement phases authored after the synthesis, limited to what the operator adopts: phases 002 to 004.
 - Closure phases 006 to 013 for every item the 002 to 004 build left open, by operator directive.

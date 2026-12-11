@@ -22,7 +22,7 @@ The two P2s in the window are a fan-out stop path that can mark a still-running 
 
 ### F2, P2, bug and drift: the fixed `TASK` heredoc delimiter lets task text escape into the calling shell
 
-- Where: `.skilled/skills/sk-code/ROUTER.md:497` and 44 more lines across `.skilled` (`rg -n "<<'TASK'" .skilled`). They cover the routers of all eight activated hubs (`sk-code`, `sk-doc`, `sk-design`, `system-deep-loop`, `mcp-tooling`, `mcp-browser-use`, `cli-external-orchestration`, `cli-classifier`), their `SKILL.md` files, READMEs, feature catalogs and playbooks. They also cover the generator for new hubs: `sk-create-skill/assets/parent-skill/parent-skill-root-router-template.md:167` and `sk-create-skill/scripts/init_skill.py:529`.
+- Where: `.skilled/skills/sk-code/ROUTER.md:497` and 44 more lines across `.skilled` (`rg -n "<<'TASK'" .skilled`). They cover the routers of all seven activated hubs (`sk-code`, `sk-doc`, `sk-design`, `system-deep-loop`, `mcp-tooling`, `mcp-browser-use`, `system-cli-orchestration`), their `SKILL.md` files, READMEs, feature catalogs and playbooks. They also cover the generator for new hubs: `sk-create-skill/assets/parent-skill/parent-skill-root-router-template.md:167` and `sk-create-skill/scripts/init_skill.py:529`.
 - Commit: `991fe6d127a` ("pass the task to every hub front door on stdin"). `mcp-browser-use/SKILL.md:62` was last written by `1ad6a392b3d`.
 - What happens: the front door is invoked as `node .skilled/bin/compiled-route.cjs --hub <hub> --prompt-stdin <<'TASK'`, then the task, then `TASK`. A task line that is exactly `TASK` closes the heredoc early, and every line after it runs as a shell command. The quoting stops expansion only inside the heredoc.
 - Drift: `.skilled/skills/sk-doc/changelog/v2.10.1.0.md:15` and `:23` say the quoted heredoc keeps the shell from expanding the task, and `mcp-browser-use/SKILL.md:62` says it "keeps the shell from running anything in the task". The first half of that claim holds, the second does not.
@@ -80,7 +80,7 @@ Iteration 2's "two incompatible Q1 closure states" was not rejected. It was trac
 
 Areas checked and found clean (static review, not end-to-end runs):
 
-- All 23 declared hub-router resource paths resolve: 5 in `mcp-browser-use`, 8 in `mcp-tooling`, 10 in `cli-external-orchestration` (iteration 5).
+- All 23 declared hub-router resource paths resolve: 5 in `mcp-browser-use`, 8 in `mcp-tooling`, 10 in `system-cli-orchestration` (iteration 5).
 - The executor-registry consumer matches the CLI mode registry's eight workflow entries (iteration 5).
 - The embedding-lane removal is consistent across the lane registry and the README and architecture docs, which list four scorer lanes (iteration 3).
 - The fan-out retry ledger, CLI dispatch wrapper and append-gateway replay and projection paths (iteration 2).

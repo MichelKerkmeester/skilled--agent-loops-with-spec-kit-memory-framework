@@ -194,7 +194,7 @@
     ],
     "causal_summary": "When a user pastes an earlier reply in front of a task, the advisor scores the pasted text as if it were the task",
     "created_at": "2026-11-18T11:32:34Z",
-    "last_save_at": "2026-11-29T20:03:18.158Z",
+    "last_save_at": "2026-12-11T15:09:18.198Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,14 +205,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:d1039e16a48ee7a6eee15ebf009b2c1b17655f46b0fcf96beba436ce2e799ef5",
+    "source_fingerprint": "sha256:19218b03a8002fe45491966a34c60ad1e5a1a7f11b9c2de818019b04a45b7aa9",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4fdb3ded1cc0647a07a54c050480095d24315b21ba8f1af00a6214bc60e5a0e7",
+      "spec.md": "14eb3e993d979917c524d15527d9fc1a02fd731593d8c64d34ca68d04ceae155",
       "plan.md": "859a5d9541ff17e913769cd3dd073cedaaf37bba3efbd1de63c52231c570865a",
       "tasks.md": "e5fbc35692f2d2409f6e6729fe2915b73981d7a29d67d73f7a7ab9310edc3d86",
       "decision-record.md": "bc1bb26ecad32759e3c5f8df311244394108d17837037aa681d84f3c7f4fa3fd",
-      "implementation-summary.md": "d74d716ee6d41a8c2acfec5ae952b2e09bb0953fefe9ecd929b3eccaff259c5f"
+      "implementation-summary.md": "d05ae825d0a929a5921ec4877469d41e4b8c564b5f4d1538146ded407d36883e"
     },
     "last_active_at": null
   }

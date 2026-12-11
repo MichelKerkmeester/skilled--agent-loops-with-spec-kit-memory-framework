@@ -30,7 +30,7 @@ Verify every claim and path:line citation in the running-workers section (sectio
 
 ### External CLI workers
 9. **CONFIRMED.** `prepare` refuses only for a direct child of the runtime pid whose command name is a known shell (`processInfo.ppid === runtimePid` plus `LIVE_SHELL_NAMES`). [SOURCE: .skilled/hooks/session-relaunch/bin/session-relaunch.cjs:277] [SOURCE: .skilled/hooks/session-relaunch/bin/session-relaunch.cjs:280] It runs only inside the loop. [SOURCE: .skilled/hooks/session-relaunch/bin/session-relaunch.cjs:524] The README says any other child program goes undetected. [SOURCE: .skilled/hooks/session-relaunch/README.md:124]
-10. **CONFIRMED.** Both skills prescribe the `&` pattern: `codex exec ... & CODEX_PID=$!` [SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md:213] and `devin -p -- "$PROMPT" > "$LOG" 2>&1 </dev/null &`. [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:258] Once the tool shell exits, a worker started with `&` is not a direct child of the runtime. It is not a shell either, so the check at :277-281 cannot see it on two counts. [INFERENCE: based on session-relaunch.cjs:277-281]
+10. **CONFIRMED.** Both skills prescribe the `&` pattern: `codex exec ... & CODEX_PID=$!` [SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md:213] and `devin -p -- "$PROMPT" > "$LOG" 2>&1 </dev/null &`. [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md:258] Once the tool shell exits, a worker started with `&` is not a direct child of the runtime. It is not a shell either, so the check at :277-281 cannot see it on two counts. [INFERENCE: based on session-relaunch.cjs:277-281]
 11. **CONFIRMED.** The killer sends SIGTERM to one pid, not a process group. [SOURCE: .skilled/hooks/session-relaunch/lib/killer.cjs:796]
 12. **CONFIRMED, but the citation is weak.** The Codex adapters have no background-task check: a search of `codex/*.mjs` for "background" matched only a comment. That comment says Codex delivers no background-task completions as prompts. [SOURCE: .skilled/hooks/session-relaunch/codex/shared.mjs:55] The cited line documents the absence; it does not show a missing branch.
 13. **CONFIRMED.** The nudge asks only for an `Active command:` line, plus `Active goal:` on Codex. [SOURCE: .skilled/hooks/session-relaunch/lib/nudge.cjs:183] `handoff.md` mentions "running processes" in prose only, with no required line. [SOURCE: .skilled/commands/speckit/handoff.md:132] The receiver re-runs `Active command:` with no worker check. [SOURCE: .skilled/hooks/session-relaunch/README.md:160]
@@ -71,8 +71,8 @@ Verify every claim and path:line citation in the running-workers section (sectio
 - .skilled/hooks/session-relaunch/codex/shared.mjs:55
 - .skilled/hooks/session-relaunch/bin/session-relaunch.cjs:270-310, :524
 - .skilled/hooks/session-relaunch/lib/nudge.cjs:166-203
-- .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md:213
-- .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md:258
+- .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md:213
+- .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md:258
 - .skilled/commands/speckit/handoff.md:132
 - .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:41, :348-353, :386, :589-593, :631-646, :715-730, :2113, :3520, :3525
 - .skilled/skills/system-deep-loop/runtime/scripts/fanout-pool.cjs:176-196, :284-324

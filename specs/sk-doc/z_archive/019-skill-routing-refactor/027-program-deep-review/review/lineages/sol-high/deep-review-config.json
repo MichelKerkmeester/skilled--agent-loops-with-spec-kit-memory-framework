@@ -67,7 +67,7 @@
     ".opencode/skills/system-skill-advisor/mcp-server/lib/skill-graph/skill-graph-db.ts",
     ".github/workflows/routing-registry-drift.yml",
     ".opencode/scripts/git-hooks/pre-push",
-    ".opencode/skills/cli-external-orchestration/command-metadata.json",
+    ".opencode/skills/system-cli-orchestration/command-metadata.json",
     ".opencode/skills/mcp-tooling/command-metadata.json",
     ".opencode/skills/sk-code/command-metadata.json",
     ".opencode/skills/sk-design/command-metadata.json",

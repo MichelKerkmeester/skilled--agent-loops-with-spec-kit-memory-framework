@@ -1,0 +1,24 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/028-cli-hub-rename",
+  "description": "The external CLI router needed one canonical hub identity",
+  "keywords": [
+    "external",
+    "cli",
+    "router",
+    "needed",
+    "one",
+    "canonical",
+    "hub",
+    "identity"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.568Z",
+  "specId": "028",
+  "folderSlug": "cli-hub-rename",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

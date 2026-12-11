@@ -8,7 +8,7 @@ Controlled window: 240→241, delta 1, newest record is `runtime:"claude"` with 
 Step 3 matches. Now the extra casual-prompt run (`thanks`), expecting `Advisor: prompt skipped.`
 All signals match. Cleaning up scratch dir, then reporting.
 RESULT: PASS | scenario=CL-001 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
@@ -27,4 +27,4 @@ DEVIATIONS:
 - Step 2 first pass split the command block across separate shell calls (BEFORE in one, hook run in the next) and showed `237 -> 239`; rerun step 2 atomically in one shell as specified → `240 -> 241 (delta 1)`. The judged signal is the atomic run.
 - Step 4 (casual-prompt run) is an addition requested by the dispatch, not in the scenario file.
 
-NOTES: The diagnostics JSONL is shared and concurrently appended to by other live runtimes in this environment — a `runtime:"pi"` record (`skillLabel:"cli-external-orchestration"`, 22:00:06.454Z) landed between my split BEFORE/hook calls and caused the first-pass `+2` count. It is external interference, not a hook behavior; the atomic rerun produced exactly `+1` with the newest record from `runtime:"claude"`. If a future run repeats this in one block and still sees `+2`, look for a concurrent writer before blaming the hook. Nothing written in the repository; `git status` dirty state pre-existed this run and is untouched.
+NOTES: The diagnostics JSONL is shared and concurrently appended to by other live runtimes in this environment — a `runtime:"pi"` record (`skillLabel:"system-cli-orchestration"`, 22:00:06.454Z) landed between my split BEFORE/hook calls and caused the first-pass `+2` count. It is external interference, not a hook behavior; the atomic rerun produced exactly `+1` with the newest record from `runtime:"claude"`. If a future run repeats this in one block and still sees `+2`, look for a concurrent writer before blaming the hook. Nothing written in the repository; `git status` dirty state pre-existed this run and is untouched.

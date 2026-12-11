@@ -19,4 +19,4 @@ specs/system-deep-loop/loop-architecture/006-sk-code-and-readme-alignment
 specs/system-skilled-doctor/007-overlay-framework-root-layout
 specs/system-deep-loop/loop-architecture/002-graph-engineering
 specs/mcp/mcp-code-mode
-specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat
+specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat

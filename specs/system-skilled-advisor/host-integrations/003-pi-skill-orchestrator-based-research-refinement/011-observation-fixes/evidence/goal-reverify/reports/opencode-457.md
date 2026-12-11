@@ -16,7 +16,7 @@ Pi log shows counts only (non-TTY reporter). Confirming what the Pi dedup suite 
 All four adapter records show the full/route-only/full cadence with intact native envelopes. Gathering evidence-file hashes for the orchestrator's record, confirming no other repo writes, then cleaning up temp.
 Only my named evidence directory is new; other dirty files pre-existed this run. Cleaning up the temp log dir.
 RESULT: PASS | scenario=457 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

@@ -84,7 +84,7 @@ decision, which keeps them below P0.
 
 ## Integration Evidence
 
-- `.skilled/skills/mcp-browser-use/mode-registry.json` declares `toolSurface` for all three modes with `allowed` = Read/Write/Edit/Bash/Glob/Grep/`mcp__code_mode__call_tool_chain`, `forbidden` = `[]`, `mutatesWorkspace` = `true` and `bashAllowlist` = `[]`. `registry-compiler.cjs:206` reads only `toolSurface.mutatesWorkspace`, so the allow/forbid lists are declarative metadata rather than an enforced gate; the empty `bashAllowlist` follows the documented hub convention (`cli-classifier/.../transport-classification.md:60`: "The shared dispatch engine governs the command, not a per-mode list").
+- `.skilled/skills/mcp-browser-use/mode-registry.json` declares `toolSurface` for all three modes with `allowed` = Read/Write/Edit/Bash/Glob/Grep/`mcp__code_mode__call_tool_chain`, `forbidden` = `[]`, `mutatesWorkspace` = `true` and `bashAllowlist` = `[]`. `registry-compiler.cjs:206` reads only `toolSurface.mutatesWorkspace`, so the allow/forbid lists are declarative metadata rather than an enforced gate; the empty `bashAllowlist` follows the hub convention: the shared dispatch engine governs the command, not a per-mode list.
 - `registry-compiler.cjs:246` builds one `authorityGraph` edge per destination with `approverDestinationId` equal to `toDestinationId`, so each mode approves only its own commit and no mode can supply authority for another.
 
 ## Edge Cases

@@ -215,7 +215,7 @@
     ],
     "causal_summary": "An operator sets one session objective, and whatever they set is frozen at that moment",
     "created_at": "2026-08-29T17:39:40Z",
-    "last_save_at": "2026-11-10T05:48:04.204Z",
+    "last_save_at": "2026-12-11T15:09:21.568Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -224,12 +224,12 @@
       "research/research.md",
       "resource-map.md"
     ],
-    "source_fingerprint": "sha256:0a0ada169fdc029718702607c299a9c8aa98688b10c6a9df552d71d8bd3565cc",
+    "source_fingerprint": "sha256:a09a179c47940385798b2c85c7132f721f732b4ab5b9a5606581364523e92b95",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "ea33f3d40ffac7672e628e08d1e60f2316ca58c536ce6556c44d87758ade0fed",
-      "research/research.md": "6537e685b82de8bf8ac5ad818b8b3bb7bcd718f7cee6a715347123dfb9bbdb71",
-      "resource-map.md": "8f657cdae7cd3ce9070eadf33393bc407eb61bd14ac9a0b274c5c49e1f070543"
+      "research/research.md": "1405d69b8948c4e8f3b110f84c90a120c4ad1a00357770ea4520056835c61dc0",
+      "resource-map.md": "70d2f26ff80811c5f8b16cd3a51bb361b23e9989953b95760fe9c8fce0b96c74"
     },
     "last_active_child_id": "system-speckit/runtime-and-release/001-system-speckit-v4/010-goal-file-addon/004-parent-set-string-playbook",
     "last_active_at": null

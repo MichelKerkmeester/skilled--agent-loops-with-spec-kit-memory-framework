@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/007-dispatch-recognition-and-stress-adapter",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/007-dispatch-recognition-and-stress-adapter",
+  "parent_id": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "dispatch recognition and stress adapter",
+      "phase 7 dispatch recognition and stress adapter",
+      "dispatch recognition and stress adapter plan",
+      "dispatch recognition and stress adapter tasks",
+      "dispatch recognition and stress adapter acceptance criteria",
+      "dispatch recognition and stress adapter goal",
+      "dispatch recognition and stress adapter implementation summary"
+    ],
+    "key_topics": [
+      "dispatch",
+      "recognition",
+      "stress",
+      "adapter",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "evidence/dependencies-landed.txt",
+      "evidence/rule-checks-after.txt",
+      "evidence/rule-checks-tap.txt",
+      "evidence/dispatch-audit-after.txt",
+      "evidence/node-test-dispatch-audit.txt",
+      "evidence/stress-cli-adapter-after.txt",
+      "evidence/stress-dsh-pi-hermes-verbose.txt",
+      "evidence/sibling-diff.txt",
+      "evidence/task-verify-outputs.txt",
+      "evidence/closeout-validation.txt",
+      "evidence/part-one-checks.txt",
+      ".skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/matrix-manifest.ts",
+      ".skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fixtures/adapter-fixture.ts",
+      ".skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fixtures/adapter-suite.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "dependencies-landed.txt",
+        "kind": "file",
+        "path": "evidence/dependencies-landed.txt",
+        "source": "derived"
+      },
+      {
+        "name": "rule-checks-after.txt",
+        "kind": "file",
+        "path": "evidence/rule-checks-after.txt",
+        "source": "derived"
+      },
+      {
+        "name": "rule-checks-tap.txt",
+        "kind": "file",
+        "path": "evidence/rule-checks-tap.txt",
+        "source": "derived"
+      },
+      {
+        "name": "dispatch-audit-after.txt",
+        "kind": "file",
+        "path": "evidence/dispatch-audit-after.txt",
+        "source": "derived"
+      },
+      {
+        "name": "node-test-dispatch-audit.txt",
+        "kind": "file",
+        "path": "evidence/node-test-dispatch-audit.txt",
+        "source": "derived"
+      },
+      {
+        "name": "stress-cli-adapter-after.txt",
+        "kind": "file",
+        "path": "evidence/stress-cli-adapter-after.txt",
+        "source": "derived"
+      },
+      {
+        "name": "stress-dsh-pi-hermes-verbose.txt",
+        "kind": "file",
+        "path": "evidence/stress-dsh-pi-hermes-verbose.txt",
+        "source": "derived"
+      },
+      {
+        "name": "sibling-diff.txt",
+        "kind": "file",
+        "path": "evidence/sibling-diff.txt",
+        "source": "derived"
+      },
+      {
+        "name": "task-verify-outputs.txt",
+        "kind": "file",
+        "path": "evidence/task-verify-outputs.txt",
+        "source": "derived"
+      },
+      {
+        "name": "closeout-validation.txt",
+        "kind": "file",
+        "path": "evidence/closeout-validation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "part-one-checks.txt",
+        "kind": "file",
+        "path": "evidence/part-one-checks.txt",
+        "source": "derived"
+      },
+      {
+        "name": "matrix-manifest.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/matrix-manifest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "adapter-fixture.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fixtures/adapter-fixture.ts",
+        "source": "derived"
+      },
+      {
+        "name": "adapter-suite.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fixtures/adapter-suite.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Draft",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The dispatch-audit hook matches task shapes per binary and has no `dsh` shape, so a dsh dispatch runs with no preflight and none of the packet's hard rules checked",
+    "created_at": "2026-11-05T23:21:55Z",
+    "last_save_at": "2026-12-11T15:09:08.350Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:8fa4a313139845de2bb22e8a9f1fc046c2d9f53f105c1fcdb9986cad5c8c9ae6",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ac9a7a2ae8ad60f448f01ffbec5fd18cd1f8f9d6451fa6b17d04affe66ee23ab",
+      "plan.md": "8afccfd3af9aab5c05c04e8d333b3834d5d6a0563bf13d900993b66980ffa93e",
+      "tasks.md": "7bed26db2ff19d6612c0c70446722837ec16d10e3f9fab7157b17df262ebff84",
+      "implementation-summary.md": "1cc742f2c5330fb3cc75e241faab0c27bca0b2edee66df093687eeb6849d712b"
+    },
+    "last_active_at": null
+  }
+}

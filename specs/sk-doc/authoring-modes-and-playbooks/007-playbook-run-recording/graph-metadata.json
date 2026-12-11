@@ -148,17 +148,17 @@
     ],
     "causal_summary": "The `sk-create-manual-testing-playbook` mode says a scenario run is incomplete until its verdict is recorded under the skill's `benchmark/reports/`",
     "created_at": "2026-11-22T09:08:17Z",
-    "last_save_at": "2026-11-22T13:42:28.040Z",
+    "last_save_at": "2026-12-11T15:08:56.054Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:2efeec1ff2b22149f702b6d1fb8192e9f95395e00173e301e5ba33bdd14eb573",
+    "source_fingerprint": "sha256:64621742f92d7a7d174c63309094eccf09a6bcb44523c6429cae895b2cd2fa92",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "c79da6d019b816f9e6e475f5a7f22d784d1c1e91e2d0c8a229473c1586077a90"
+      "spec.md": "d0e2026dd69cca1b325a77077b9864c22d76b3488cf4ec5795ae8e325b848fe1"
     },
     "last_active_at": null
   }

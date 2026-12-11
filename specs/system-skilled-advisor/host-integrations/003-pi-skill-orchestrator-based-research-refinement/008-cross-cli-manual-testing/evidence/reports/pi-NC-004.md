@@ -3,7 +3,7 @@
 STEP 0 context captured. Scenario file read in full. Both execution steps run from the repository root as written. No files were written anywhere.
 
 RESULT: PASS | scenario=NC-004 | runtime=pi
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|
@@ -18,5 +18,5 @@ DEVIATIONS: none. All three test-execution steps ran exactly as written; no writ
 NOTES: 
 - The absorbed legacy row recorded this scenario as BLOCKED on `freshness: "unavailable"` / `advisor_unavailable` with empty recommendations. This run had a live advisor (`freshness: "live"`, generation 480) and real top-two candidates, so the ambiguity flag could actually be evaluated — the legacy BLOCKED evidence does not apply to this run.
 - Top-two `confidence` values are identical (0.95/0.95) while `score` differs by 0.072 (0.872 vs 0.800); `ambiguous: true` is set, matching the scenario's confidence-based expectation. A reviewer checking the scorer should confirm the 0.05 window is measured on `confidence`, not `score`.
-- The NATIVE Advisor: line from STEP 0 names a different top-two pair (cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16) than this run's `advisor_recommend` output (sk-code 0.95/0.16 vs sk-prompt 0.95/0.12). Both are within-window and flagged ambiguous; the hook brief and the CLI call disagree on which skills are the close pair, likely due to different prompt text or scoring context. Worth a look by the owning reviewer; it does not contradict any expected signal in this scenario.
+- The NATIVE Advisor: line from STEP 0 names a different top-two pair (system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16) than this run's `advisor_recommend` output (sk-code 0.95/0.16 vs sk-prompt 0.95/0.12). Both are within-window and flagged ambiguous; the hook brief and the CLI call disagree on which skills are the close pair, likely due to different prompt text or scoring context. Worth a look by the owning reviewer; it does not contradict any expected signal in this scenario.
 - Evidence row numbers differ slightly from the legacy record (vitest 4.1.11 vs 4.1.6, test durations 97ms/13ms vs 20ms/4ms) — run-to-run variance only.

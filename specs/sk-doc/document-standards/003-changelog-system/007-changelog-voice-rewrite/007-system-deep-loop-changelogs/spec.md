@@ -26,7 +26,7 @@ contextType: "general"
 | **Branch** | `worktrees/401-changelog-voice-rewrite` |
 | **Parent Spec** | ../spec.md |
 | **Phase** | 7 of 12 |
-| **Predecessor** | 006-cli-external-orchestration-changelogs |
+| **Predecessor** | 006-system-cli-orchestration-changelogs |
 | **Successor** | 008-mcp-tooling-changelogs |
 | **Handoff Criteria** | Each of the 160 files is kept with every gate passed, or restored with its last finding recorded |
 <!-- /ANCHOR:metadata -->

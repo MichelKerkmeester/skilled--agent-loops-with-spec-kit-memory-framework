@@ -44,7 +44,7 @@ contextType: "implementation"
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [x] T007 Declare the fallback-only semantics and contract on the four hubs that lacked the key (`.opencode/skills/{system-deep-loop,sk-code,sk-doc,cli-external-orchestration}/hub-router.json`)
+- [x] T007 Declare the fallback-only semantics and contract on the four hubs that lacked the key (`.opencode/skills/{system-deep-loop,sk-code,sk-doc,system-cli-orchestration}/hub-router.json`)
 - [x] T008 Name the preamble as the other concept in the same key where a hub carries both (`.opencode/skills/sk-code/hub-router.json`)
 - [x] T009 Confirm `sk-design` legitimately declares no preamble rather than listing resources that never load (`.opencode/skills/sk-design/hub-router.json`)
 - [x] T010 Remove the six retired families from the keyword block (`.opencode/skills/system-deep-loop/SKILL.md`)

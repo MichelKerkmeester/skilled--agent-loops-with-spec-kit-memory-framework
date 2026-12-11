@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A bot run starts in a directory its prompt never names",
     "created_at": "2026-11-25T07:13:39Z",
-    "last_save_at": "2026-12-03T16:19:30.290Z",
+    "last_save_at": "2026-12-11T15:09:19.433Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,11 +221,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:077e7929191ffdb1209d02f8dad93d4ddf13ca657c6a865e32efe69b3a21e803",
+    "source_fingerprint": "sha256:5bf16994bd2a8172b62a22a983636fa3f7ad0906937b20756005abca4a17763e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "39b9c58c54174ccc0218fbde6b23a6e8ee6caa7db8018562f9083555c98b36dc",
-      "plan.md": "23e81b914e1c18ccc1d60fe60dd13e69cf4527b2913d8a44150bdc472d294cca",
+      "plan.md": "6357c35f71148f78654e97af12f9dd0dc6aaf183d05c5a7bb3c4994f59b31ce9",
       "tasks.md": "c829d70af2f888539c7d62ba4d614a412a7f5f55165cb6be9f5aa81f750b8e2e",
       "implementation-summary.md": "0bf738ef1a09c068a7006f8f886aa47f52b490a8f7be9e6d7aee90e0d5073a7f"
     },

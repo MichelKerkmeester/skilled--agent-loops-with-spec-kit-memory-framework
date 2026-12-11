@@ -11,7 +11,7 @@ a concurrent session has been modifying this repository throughout.
 
 | finding | cat | evidence command | note |
 |---|---|---|---|
-| `devin-02:F3` | CAT-5 | `node -e 'const fs=require("fs");const d=".opencode/skills/cli-external-orchestration/cli-opencode/scripts/hooks/";const s=fs.readFileSync(d+"README.md","utf8");console.log("devinDir="+fs.statSync(d+"` | The live `devin/` directory is omitted while `codex/` is documented. |
+| `devin-02:F3` | CAT-5 | `node -e 'const fs=require("fs");const d=".opencode/skills/system-cli-orchestration/cli-opencode/scripts/hooks/";const s=fs.readFileSync(d+"README.md","utf8");console.log("devinDir="+fs.statSync(d+"` | The live `devin/` directory is omitted while `codex/` is documented. |
 | `devin-04:F3` | CAT-5 | `node ".opencode/skills/system-deep-loop/deep-improvement/scripts/check-agent-mirror-sync.cjs" ".codex/agents/code.toml"` | The workflow enrolls Codex changes, but the checker reports no agent files for a Codex agent path. |
 | `fanout:SOL-02` | CAT-5 | `wc -l .opencode/bin/mk-spec-memory-launcher.cjs .opencode/bin/mk-skill-advisor-launcher.cjs .opencode/bin/mk-code-index-launcher.cjs .opencode/bin/lib/launcher-ipc-bridge.cjs .opencode/bin/lib/launch` | launcher-(ipc-bridge\ |
 | `fanout:SOL-03` | CAT-5 | `rg --files --hidden --glob '!.git/**' \` | rg 'shared-payload\.ts$'; wc -l .opencode/skills/system-spec-kit/mcp-server/lib/context/shared-payload.ts .opencode/skills/system-skill-advisor/mcp-server/lib/shared/shared-payload.ts .opencode/skills |

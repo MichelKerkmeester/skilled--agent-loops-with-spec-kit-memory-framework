@@ -151,17 +151,17 @@
     ],
     "causal_summary": "The third research round (`../001-ponytail-deep-research/research/lineages/r3-dsflash-llmgw/research.md`) recorded 50 new findings, 8 at P1 and the rest at P2, and seven recommended ideas",
     "created_at": "2026-10-10T10:07:15Z",
-    "last_save_at": "2026-11-10T05:20:16.663Z",
+    "last_save_at": "2026-12-11T15:08:51.306Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:b3ae4ba99328ae27d3ec10ddc7e2e7b4f8276da75a79f1c6aa146da9742ca382",
+    "source_fingerprint": "sha256:9a9a2ecb80e6e5024a3866436c56ec5ba100b96659c56aeae31b39e3201321fa",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "910605e0579a86fd0fb9cea7aa1f89243f08bfdbc27c6732cc25b4edd1f0f408"
+      "spec.md": "ae407b05ce45f6bd9263c74f5d9dc4ec019352db1f462a6be2e160332a8f1c96"
     },
     "last_active_at": null
   }

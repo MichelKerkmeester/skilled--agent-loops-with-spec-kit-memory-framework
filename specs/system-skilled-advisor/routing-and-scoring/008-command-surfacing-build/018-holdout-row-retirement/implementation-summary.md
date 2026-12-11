@@ -134,7 +134,7 @@ The coordinator ran T001 to T008 in order on base commit `11f3a30814` and wrote 
 | Leak check after | Positive control 65 of 65 and 44 of 44. Rows with a hit 8. Data at three words or more: `[]`. The under-three-words and code-only lines equal the before lines (`scratch/leak-after.txt:2-7`) |
 | Leak check `--paths` over this folder, the README and the baseline | `files scanned: 20, rows with a hit: 0 []` (`scratch/after.txt:47`) |
 | README row | `rg` finds `Frozen holdout written by` 0 times, `A sealed row is retired by deleting its line` once, the row once and no em dash or semicolon in the row (rerun at close-out) |
-| Boundaries against `11f3a30814` | Only the three target files differ under `.skilled`, `.opencode` and `AGENTS.md`. No untracked file there. The builder, `skill-graph.json`, the `cli-external-orchestration` files, `lib` and `tests` are unchanged. No source file and no `package.json` changed (T008 checks rerun at close-out) |
+| Boundaries against `11f3a30814` | Only the three target files differ under `.skilled`, `.opencode` and `AGENTS.md`. No untracked file there. The builder, `skill-graph.json`, the `system-cli-orchestration` files, `lib` and `tests` are unchanged. No source file and no `package.json` changed (T008 checks rerun at close-out) |
 | Parent map row 18 | `rg -c` on `../spec.md` prints 1 |
 | Strict validation of this folder | `RESULT: PASSED` at close-out |
 <!-- /ANCHOR:verification -->
@@ -148,8 +148,7 @@ The coordinator ran T001 to T008 in order on base commit `11f3a30814` and wrote 
 2. **Four P0 checklist items rest on the coordinator's own record.** The ratchet's failure between T003 and T004, the commands as run and the absence of a model session were not captured by a script when they ran. The coordinator wrote them down afterwards in `scratch/coordinator-record.txt`, with the T008 checks rerun at that time, so those lines are a first-hand account and not machine output.
 3. **The `--paths` check ran before the close-out edits.** It covered this folder as it stood at T007. The close-out edits add ids, paths, hashes and counts only. Rerun `probe-leak-scan.mjs --paths` over this folder before the commit to confirm it.
 4. **A reseal would bring the text back.** `build-holdout.mjs --write` would write 81 rows at planning, one of them the same prompt under `direct-alias-cli-codex`. The README row now says the file is edited by hand, and the reseal is out of scope.
-5. **The classifier census pin stays stale.** `cli-classifier/benchmark/pi-transport/replay-helpers.mjs` expects 70 holdout rows, read from its code and not run. The count is now 65, and the pin is left to its owner.
-6. **The alias text stays in the skill metadata and the compiled graph.** The decision retires the row, not the alias, so the graph files are unchanged.
+5. **The alias text stays in the skill metadata and the compiled graph.** The decision retires the row, not the alias, so the graph files are unchanged.
 <!-- /ANCHOR:limitations -->
 
 ---

@@ -91,1270 +91,1270 @@
 --- a/specs/agents/004-agents-md-bloat-audit/research/resource-map.md
 +++ b/specs/agents/004-agents-md-bloat-audit/research/resource-map.md
 +4: trigger_phrases: []
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/deep-review-dashboard.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/deep-review-dashboard.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/deep-review-dashboard.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/deep-review-dashboard.md
 +4: trigger_phrases: []
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/deep-review-strategy.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/deep-review-strategy.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/deep-review-strategy.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/deep-review-strategy.md
 +4: trigger_phrases: []
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-001.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-001.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-001.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-001.md
 +1: ---
 +2: title: "Iteration 001"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-002.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-002.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-002.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-002.md
 +1: ---
 +2: title: "Iteration 002: Security"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-003.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-003.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-003.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-003.md
 +1: ---
 +2: title: "Iteration 003"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-004.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-004.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-004.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-004.md
 +1: ---
 +2: title: "Iteration 004"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-005.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-005.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-005.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-005.md
 +1: ---
 +2: title: "Iteration 005"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-006.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-006.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-006.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-006.md
 +1: ---
 +2: title: "Iteration 006"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-007.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-007.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-007.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-007.md
 +1: ---
 +2: title: "Iteration 007"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-008.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-008.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-008.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-008.md
 +1: ---
 +2: title: "Iteration 008"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-009.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-009.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-009.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-009.md
 +1: ---
 +2: title: "Iteration 009"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-010.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/iterations/iteration-010.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-010.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/iterations/iteration-010.md
 +1: ---
 +2: title: "Iteration 010"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-1.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-1.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-1.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-1.md
 +1: ---
 +2: title: "Deep-Review Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-10.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-10.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-10.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-10.md
 +1: ---
 +2: title: "Deep-Review Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-2.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-2.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-2.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-2.md
 +1: ---
 +2: title: "Deep-Review Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-3.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-3.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-3.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-3.md
 +1: ---
 +2: title: "Deep-Review Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-4.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-4.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-4.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-4.md
 +1: ---
 +2: title: "Deep-Review Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-5.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-5.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-5.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-5.md
 +1: ---
 +2: title: "Deep-Review Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-6.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-6.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-6.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-6.md
 +1: ---
 +2: title: "Deep-Review Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-7.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-7.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-7.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-7.md
 +1: ---
 +2: title: "Deep-Review Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-8.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-8.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-8.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-8.md
 +1: ---
 +2: title: "Deep-Review Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-9.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/prompts/iteration-9.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-9.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/prompts/iteration-9.md
 +1: ---
 +2: title: "Deep-Review Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/026-cli-external-parent/review/review-report.md
-+++ b/specs/cli-external-orchestration/026-cli-external-parent/review/review-report.md
+--- a/specs/system-cli-orchestration/026-cli-external-parent/review/review-report.md
++++ b/specs/system-cli-orchestration/026-cli-external-parent/review/review-report.md
 +1: ---
 +2: title: "Deep Review Report — whole-program review (cli-external + mcp-tooling packets + cli-opencode GPT-5.6 rename)"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/goal-prompt.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/goal-prompt.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/goal-prompt.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/goal-prompt.md
 +1: ---
 +2: title: "Goal Prompt: Continue cli-devin Revival"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/deep-research-dashboard.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/deep-research-dashboard.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/deep-research-dashboard.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/deep-research-dashboard.md
 +4: trigger_phrases: []
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-001.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-001.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-001.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-001.md
 +1: ---
 +2: title: "Iteration 1 — Inventory enumeration and initial portability matrix"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-002.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-002.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-002.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-002.md
 +1: ---
 +2: title: "Iteration 2 — Devin subagent dispatch contract and Task-guard portability"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-003.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-003.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-003.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-003.md
 +1: ---
 +2: title: "Iteration 3 — Seven guard-core reusability audit"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-004.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-004.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-004.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-004.md
 +4: trigger_phrases: []
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-005.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-005.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-005.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-005.md
 +1: ---
 +2: title: "Iteration 5 — Complete per-hook and per-plugin Devin port verdict matrix"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-006.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-006.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-006.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-006.md
 +1: ---
 +2: title: "Iteration 6 — Bash-only hooks cwd/env and exit contract"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-007.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-007.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-007.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-007.md
 +1: ---
 +2: title: "Iteration 7: PreCompact → PostCompaction substitution"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-008.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-008.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-008.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-008.md
 +1: ---
 +2: title: "Iteration 8: OpenCode plugins that cannot port 1:1"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-009.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-009.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-009.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-009.md
 +1: ---
 +2: title: "Iteration 9 — ADR-001 evidence package assembly"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-010.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-010.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-010.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/iterations/iteration-010.md
 +1: ---
 +2: title: "Iteration 10 — Final convergence report and remaining gaps"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-1.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-1.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-1.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-1.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-10.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-10.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-10.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-10.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-2.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-2.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-2.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-2.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-3.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-3.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-3.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-3.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-4.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-4.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-4.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-4.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-5.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-5.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-5.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-5.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-6.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-6.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-6.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-6.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-7.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-7.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-7.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-7.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-8.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-8.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-8.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-8.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-9.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-9.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-9.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/prompts/iteration-9.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/resource-map.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research-devin-hooks-portability/resource-map.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/resource-map.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research-devin-hooks-portability/resource-map.md
 +4: trigger_phrases: []
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research/deep-research-dashboard.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research/deep-research-dashboard.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research/deep-research-dashboard.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research/deep-research-dashboard.md
 +4: trigger_phrases: []
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research/iterations/iteration-001.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research/iterations/iteration-001.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research/iterations/iteration-001.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research/iterations/iteration-001.md
 +1: ---
 +2: title: "Iteration 1: Hook Coverage Inventory"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research/iterations/iteration-002.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research/iterations/iteration-002.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research/iterations/iteration-002.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research/iterations/iteration-002.md
 +1: ---
 +2: title: "Iteration 2: Devin Payload Fallback Hardening"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research/iterations/iteration-003.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research/iterations/iteration-003.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research/iterations/iteration-003.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research/iterations/iteration-003.md
 +1: ---
 +2: title: "Iteration 3: Alias Precedence and Fail-Open Safety"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research/iterations/iteration-004.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research/iterations/iteration-004.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research/iterations/iteration-004.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research/iterations/iteration-004.md
 +1: ---
 +2: title: "Iteration 4: Verified Alias-Retirement Boundaries"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research/iterations/iteration-005.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research/iterations/iteration-005.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research/iterations/iteration-005.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research/iterations/iteration-005.md
 +1: ---
 +2: title: "Iteration 5: Fail-Open Boundary Correction"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research/prompts/iteration-1.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research/prompts/iteration-1.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research/prompts/iteration-1.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research/prompts/iteration-1.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research/prompts/iteration-2.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research/prompts/iteration-2.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research/prompts/iteration-2.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research/prompts/iteration-2.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research/prompts/iteration-3.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research/prompts/iteration-3.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research/prompts/iteration-3.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research/prompts/iteration-3.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research/prompts/iteration-4.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research/prompts/iteration-4.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research/prompts/iteration-4.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research/prompts/iteration-4.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research/prompts/iteration-5.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research/prompts/iteration-5.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research/prompts/iteration-5.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research/prompts/iteration-5.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research/resource-map.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research/resource-map.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research/resource-map.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research/resource-map.md
 +4: trigger_phrases: []
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/deep-research-dashboard.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/deep-research-dashboard.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/deep-research-dashboard.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/deep-research-dashboard.md
 +4: trigger_phrases: []
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-001.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-001.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-001.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-001.md
 +1: ---
 +2: title: "Iteration 001: Devin CLI MCP host surface"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-002.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-002.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-002.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-002.md
 +1: ---
 +2: title: "Iteration 002: Least-privilege Devin MCP policy"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-003.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-003.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-003.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-003.md
 +1: ---
 +2: title: "Iteration 003: Devin MCP namespace spelling"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-004.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-004.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-004.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-004.md
 +1: ---
 +2: title: "Iteration 004: Devin MCP namespace normalization"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-005.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-005.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-005.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/iterations/iteration-005.md
 +1: ---
 +2: title: "Iteration 005: Devin MCP launcher working-directory feasibility"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-1.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-1.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-1.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-1.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-2.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-2.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-2.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-2.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-3.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-3.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-3.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-3.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-4.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-4.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-4.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-4.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-5.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-5.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-5.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/prompts/iteration-5.md
 +1: ---
 +2: title: "Deep-Research Iteration Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/resource-map.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/resource-map.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/resource-map.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/research_archive/20260727T040816Z/resource-map.md
 +4: trigger_phrases: []
---- a/specs/cli-external-orchestration/029-cli-devin-revival/scratch/011-012-redundancy-assessment.md
-+++ b/specs/cli-external-orchestration/029-cli-devin-revival/scratch/011-012-redundancy-assessment.md
+--- a/specs/system-cli-orchestration/029-cli-devin-revival/scratch/011-012-redundancy-assessment.md
++++ b/specs/system-cli-orchestration/029-cli-devin-revival/scratch/011-012-redundancy-assessment.md
 +1: ---
 +2: title: "Redundancy Assessment: Phase 011 vs Phase 012 (cli-devin-revival)"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/030-cli-cursor-creation/goal-prompt.md
-+++ b/specs/cli-external-orchestration/030-cli-cursor-creation/goal-prompt.md
+--- a/specs/system-cli-orchestration/030-cli-cursor-creation/goal-prompt.md
++++ b/specs/system-cli-orchestration/030-cli-cursor-creation/goal-prompt.md
 +1: ---
 +2: title: "Goal Prompt — paste this to start the next session"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/030-cli-cursor-creation/scratch/009-consolidation-log.md
-+++ b/specs/cli-external-orchestration/030-cli-cursor-creation/scratch/009-consolidation-log.md
+--- a/specs/system-cli-orchestration/030-cli-cursor-creation/scratch/009-consolidation-log.md
++++ b/specs/system-cli-orchestration/030-cli-cursor-creation/scratch/009-consolidation-log.md
 +1: ---
 +2: title: "009-cursor-hooks-lifecycle consolidation — handoff log"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/deep-research-dashboard.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/deep-research-dashboard.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/deep-research-dashboard.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/deep-research-dashboard.md
 +1: ---
 +2: title: "Deep Research Dashboard"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/deep-research-strategy.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/deep-research-strategy.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/deep-research-strategy.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/deep-research-strategy.md
 +1: ---
 +2: title: "Deep Research Strategy — Custom Claude-App-Style Mobile Client for pi via RPC Mode"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/deep-research-dashboard.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/deep-research-dashboard.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/deep-research-dashboard.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/deep-research-dashboard.md
 +4: trigger_phrases: []
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-001.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-001.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-001.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-001.md
 +1: ---
 +2: title: "Iteration 1: RPC protocol surface + relay/transport architecture"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-002.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-002.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-002.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-002.md
 +1: ---
 +2: title: "Iteration 2: Claude-app UX parity + session model mapping"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-003.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-003.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-003.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-003.md
 +1: ---
 +2: title: "Iteration 3: Streaming deltas, tool activity, and approval dialogs"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-004.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-004.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-004.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/iterations/iteration-004.md
 +1: ---
 +2: title: "Iteration 4: Push notifications, steering/abort/queue UX, and reconnect"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/research.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/research.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/research.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/research.md
 +1: ---
 +2: title: "Claude-app-style mobile client for pi RPC — cli-cursor-grok-45-high lineage research"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/resource-map.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/resource-map.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/resource-map.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-cursor-grok-45-high/resource-map.md
 +1: ---
 +2: title: "Resource Map — cli-cursor-grok-45-high lineage"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/deep-research-dashboard.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/deep-research-dashboard.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/deep-research-dashboard.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/deep-research-dashboard.md
 +1: ---
 +2: title: "Deep Research Dashboard"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/deep-research-strategy.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/deep-research-strategy.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/deep-research-strategy.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/deep-research-strategy.md
 +1: ---
 +2: title: "Deep Research Strategy"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-001.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-001.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-001.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-001.md
 +1: ---
 +2: title: "Iteration 1: Pi RPC lifecycle and minimum relay/process architecture"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-002.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-002.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-002.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-002.md
 +1: ---
 +2: title: "Iteration 2: RPC command/event mapping to mobile UI surfaces"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-003.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-003.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-003.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-003.md
 +1: ---
 +2: title: "Iteration 3: Disconnect-safe state model and reconnection protocol"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-004.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-004.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-004.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-004.md
 +1: ---
 +2: title: "Iteration 4: Security and network exposure model"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-005.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-005.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-005.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-005.md
 +1: ---
 +2: title: "Iteration 5: PWA notifications, background limits, and product phasing"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-006.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-006.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-006.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-006.md
 +1: ---
 +2: title: "Iteration 6: Independent validation, residual risks, and acceptance matrix"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/research.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/research.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/research.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/research.md
 +1: ---
 +2: title: "Deep Research: Claude-App-Style Mobile Client for the Pi Coding Agent"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/resource-map.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/resource-map.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/resource-map.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/resource-map.md
 +1: ---
 +2: title: "Resource Map — cli-pi-deepseek-v4-flash lineage"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/deep-research-dashboard.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/deep-research-dashboard.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/deep-research-dashboard.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/deep-research-dashboard.md
 +1: ---
 +2: title: "Deep Research Dashboard"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/deep-research-strategy.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/deep-research-strategy.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/deep-research-strategy.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/deep-research-strategy.md
 +1: ---
 +2: title: "Deep Research Strategy"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-001.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-001.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-001.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-001.md
 +1: ---
 +2: title: "Iteration 1: Pi RPC lifecycle and minimum relay/process architecture"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-002.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-002.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-002.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-002.md
 +1: ---
 +2: title: "Iteration 2: Pi RPC to Claude-style mobile UI state machine"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-003.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-003.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-003.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-003.md
 +1: ---
 +2: title: "Iteration 3: Reconnect protocol and durable relay schema"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-004.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-004.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-004.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-004.md
 +1: ---
 +2: title: "Iteration 4: Safe security and network-exposure model"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-005.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-005.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-005.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-005.md
 +1: ---
 +2: title: "Iteration 5: PWA/mobile behavior and product phasing"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-006.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-006.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-006.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-006.md
 +1: ---
 +2: title: "Iteration 6: Independent end-to-end architecture validation"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-001.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-001.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-001.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-001.md
 +1: ---
 +2: title: "Iteration 1 of 6"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-002.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-002.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-002.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-002.md
 +1: ---
 +2: title: "Iteration 2 of 6"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-003.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-003.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-003.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-003.md
 +1: ---
 +2: title: "Iteration 3 of 6"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-004.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-004.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-004.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-004.md
 +1: ---
 +2: title: "Iteration 4 of 6"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-005.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-005.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-005.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-005.md
 +1: ---
 +2: title: "Iteration 5 of 6"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-006.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-006.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-006.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-006.md
 +1: ---
 +2: title: "Iteration 6 of 6 — Independent Validation"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/research.md
-+++ b/specs/cli-external-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/research.md
+--- a/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/research.md
++++ b/specs/system-cli-orchestration/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/research.md
 +1: ---
 +2: title: "Research: Claude-Style Mobile Client for Pi RPC"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-improved-communication/context/claudish-to-english-main/README.md
-+++ b/specs/cli-external-orchestration/042-improved-communication/context/claudish-to-english-main/README.md
+--- a/specs/system-cli-orchestration/042-improved-communication/context/claudish-to-english-main/README.md
++++ b/specs/system-cli-orchestration/042-improved-communication/context/claudish-to-english-main/README.md
 +1: ---
 +2: title: "claudish-to-english"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/implementation-summary.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/implementation-summary.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/implementation-summary.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/implementation-summary.md
 +14: trigger_phrases: []
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/plan.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/plan.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/plan.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/plan.md
 +1: ---
 +2: title: "Implementation Plan: Pi Remote Experience Parity Research"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/deep-research-dashboard.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/deep-research-dashboard.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/deep-research-dashboard.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/deep-research-dashboard.md
 +4: trigger_phrases: []
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/deep-research-strategy.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/deep-research-strategy.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/deep-research-strategy.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/deep-research-strategy.md
 +1: ---
 +2: title: "Deep Research Strategy - Session Tracking"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-001.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-001.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-001.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-001.md
 +1: ---
 +2: title: "Iteration 001: Product baseline and durable event envelope"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-002.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-002.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-002.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-002.md
 +1: ---
 +2: title: "Iteration 002 — Live transcript richness"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-003.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-003.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-003.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-003.md
 +1: ---
 +2: title: "Iteration 003 — TODO and plan semantics"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-004.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-004.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-004.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-004.md
 +1: ---
 +2: title: "Iteration 004 — Tool calls, results, and file diffs"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-005.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-005.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-005.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-005.md
 +1: ---
 +2: title: "Iteration 005 — Token, cost, and context vocabulary"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-006.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-006.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-006.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-006.md
 +1: ---
 +2: title: "Iteration 006 — Exact-action phone approval"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-007.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-007.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-007.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-007.md
 +1: ---
 +2: title: "Iteration 007 — Content-free attention push"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-008.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-008.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-008.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-008.md
 +1: ---
 +2: title: "Iteration 008 — Session accept-edits allow-list"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-009.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-009.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-009.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-009.md
 +1: ---
 +2: title: "Iteration 009 — Opaque browsable and renamable sessions"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-010.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-010.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-010.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-010.md
 +1: ---
 +2: title: "Iteration 010 — Background sessions and starting work away"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-011.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-011.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-011.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-011.md
 +1: ---
 +2: title: "Iteration 011 — Pairing and onboarding"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-012.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-012.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-012.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-012.md
 +1: ---
 +2: title: "Iteration 012 — Single-host multi-session concurrency"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-013.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-013.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-013.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-013.md
 +1: ---
 +2: title: "Iteration 013 — Reconnect, replay, and offline behavior"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-014.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-014.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-014.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-014.md
 +1: ---
 +2: title: "Iteration 014 — PWA information architecture and accessibility"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-015.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-015.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-015.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-015.md
 +1: ---
 +2: title: "Iteration 015 — Prior-art comparison and superiority claims"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-016.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-016.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-016.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-016.md
 +1: ---
 +2: title: "Iteration 016 — Threat model and redaction boundary"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-017.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-017.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-017.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-017.md
 +1: ---
 +2: title: "Iteration 017 — Performance, battery, and bounded streaming"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-018.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-018.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-018.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-018.md
 +1: ---
 +2: title: "Iteration 018 — Integrated end-to-end state machine"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-019.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-019.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-019.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-019.md
 +1: ---
 +2: title: "Iteration 019 — Verification matrix and adversarial review"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-020.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-020.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-020.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/iterations/iteration-020.md
 +1: ---
 +2: title: "Iteration 020 — Final design review before synthesis"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/logs/phase-lifecycle.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/logs/phase-lifecycle.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/logs/phase-lifecycle.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/logs/phase-lifecycle.md
 +1: ---
 +2: title: "Detached lineage phase log"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-001.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-001.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-001.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-001.md
 +1: ---
 +2: title: "Iteration 001 Prompt Pack"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-002.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-002.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-002.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-002.md
 +1: ---
 +2: title: "Iteration 002 — Live transcript richness"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-003.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-003.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-003.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-003.md
 +1: ---
 +2: title: "Iteration 003 — TODO and plan semantics"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-004.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-004.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-004.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-004.md
 +1: ---
 +2: title: "Iteration 004 — Tool calls, results, and file diffs"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-005.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-005.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-005.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-005.md
 +1: ---
 +2: title: "Iteration 005 — Token, cost, and context vocabulary"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-006.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-006.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-006.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-006.md
 +1: ---
 +2: title: "Iteration 006 — Exact-action phone approval"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-007.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-007.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-007.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-007.md
 +1: ---
 +2: title: "Iteration 007 — Content-free attention push"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-008.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-008.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-008.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-008.md
 +1: ---
 +2: title: "Iteration 008 — Session accept-edits allow-list"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-009.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-009.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-009.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-009.md
 +1: ---
 +2: title: "Iteration 009 — Opaque browsable and renamable sessions"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-010.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-010.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-010.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-010.md
 +1: ---
 +2: title: "Iteration 010 — Background sessions and starting work away"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-011.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-011.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-011.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-011.md
 +1: ---
 +2: title: "Iteration 011 — Pairing and onboarding"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-012.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-012.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-012.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-012.md
 +1: ---
 +2: title: "Iteration 012 — Single-host multi-session concurrency"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-013.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-013.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-013.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-013.md
 +1: ---
 +2: title: "Iteration 013 — Reconnect, replay, and offline behavior"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-014.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-014.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-014.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-014.md
 +1: ---
 +2: title: "Iteration 014 — PWA information architecture and accessibility"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-015.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-015.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-015.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-015.md
 +1: ---
 +2: title: "Iteration 015 — Prior-art comparison and superiority claims"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-016.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-016.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-016.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-016.md
 +1: ---
 +2: title: "Iteration 016 — Threat model and redaction boundary"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-017.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-017.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-017.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-017.md
 +1: ---
 +2: title: "Iteration 017 — Performance, battery, and bounded streaming"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-018.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-018.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-018.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-018.md
 +1: ---
 +2: title: "Iteration 018 — Integrated end-to-end state machine"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-019.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-019.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-019.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-019.md
 +1: ---
 +2: title: "Iteration 019 — Verification matrix and adversarial review"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-020.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-020.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-020.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/prompts/iteration-020.md
 +1: ---
 +2: title: "Iteration 020 — Final design review before synthesis"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/research.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/research.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/research.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/research.md
 +8: trigger_phrases: []
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/resource-map.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/resource-map.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/resource-map.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/resource-map.md
 +4: trigger_phrases: []
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/deep-research-dashboard.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/deep-research-dashboard.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/deep-research-dashboard.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/deep-research-dashboard.md
 +1: ---
 +2: title: "Deep Research Dashboard - Session Overview"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/deep-research-strategy.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/deep-research-strategy.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/deep-research-strategy.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/deep-research-strategy.md
 +5: trigger_phrases: []
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-001.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-001.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-001.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-001.md
 +1: ---
 +2: title: "Iteration 1: Prior-Art Landscape Survey"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-002.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-002.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-002.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-002.md
 +1: ---
 +2: title: "Iteration 2: Axis 1a — Relay Transcript Event Schema"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-003.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-003.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-003.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-003.md
 +1: ---
 +2: title: "Iteration 3: Axis 1b — Diff Streaming + Token/Cost Rendering Vocabulary"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-004.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-004.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-004.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-004.md
 +1: ---
 +2: title: "Iteration 4: Axis 2 — Low-Friction Phone Approval with Exact-Action Binding"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-005.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-005.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-005.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-005.md
 +1: ---
 +2: title: "Iteration 5: Axis 3 — Actionable Notification-as-Pull Loop (Content-Free-Push Resolution)"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-006.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-006.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-006.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-006.md
 +1: ---
 +2: title: "Iteration 6: Axis 4 — Scoped Accept-Edits / Session Allow-List Bound to Lease/CAS"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-007.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-007.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-007.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-007.md
 +1: ---
 +2: title: "Iteration 7: Axis 5 — Browsable, Renamable Session List under Opaque-Id/Redaction"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-008.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-008.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-008.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-008.md
 +1: ---
 +2: title: "Iteration 8: Axis 6 — Background Sessions and Starting New Work While Away"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-009.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-009.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-009.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-009.md
 +1: ---
 +2: title: "Iteration 9: Axis 7 — Onboarding/Pairing Simpler than Tailscale + Ticket"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-010.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-010.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-010.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-010.md
 +1: ---
 +2: title: "Iteration 10: Axis 8 — Single-Host Multi-Session Concurrency"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-011.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-011.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-011.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-011.md
 +1: ---
 +2: title: "Iteration 11: Cross-Cutting Security Reconciliation (All Axes vs 001 Baseline)"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-012.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-012.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-012.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-012.md
 +1: ---
 +2: title: "Iteration 12: Cross-Cutting Pass B — Canonical Combined Relay Event Schema"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-013.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-013.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-013.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-013.md
 +1: ---
 +2: title: "Iteration 13: Verification Pass — Reference Freshness + Notification Mechanics"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-014.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-014.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-014.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-014.md
 +1: ---
 +2: title: "Iteration 14: Platform Audit — iOS vs Android PWA Notification/Background Constraints"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-015.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-015.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-015.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-015.md
 +1: ---
 +2: title: "Iteration 15: Depth Pass — Glance-Class Surfaces (Watch / Lock-Screen Actions)"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-016.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-016.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-016.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-016.md
 +1: ---
 +2: title: "Iteration 16: Depth Pass — Session Catalog Redaction, Retention, Offline Cache"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-017.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-017.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-017.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-017.md
 +1: ---
 +2: title: "Iteration 17: Adversarial Pass — Races, Expiry, Replay, TOCTOU"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-018.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-018.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-018.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-018.md
 +1: ---
 +2: title: "Iteration 18: Gap Check — Transcript Search/Navigation + Session Cost Guard"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-019.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-019.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-019.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-019.md
 +1: ---
 +2: title: "Iteration 19: Gap Check 2 — Waiting Affordance, Error Attention, Fallback Surface"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-020.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-020.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-020.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-020.md
 +1: ---
 +2: title: "Iteration 20: Final Breadth — Pairing Depth, Coverage Audit, Convergence Telemetry"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/research.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/research.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/research.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/research.md
 +1: ---
 +2: title: "Pi Remote Experience Parity — Deep Research Synthesis"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/research.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/research/research.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/research.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/research/research.md
 +1: ---
 +2: title: "Pi Remote Experience Parity — Consolidated Research (SOL-high synthesis of 2 lineages × 20 iterations)"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/042-pi-remote-experience-parity/tasks.md
-+++ b/specs/cli-external-orchestration/042-pi-remote-experience-parity/tasks.md
+--- a/specs/system-cli-orchestration/042-pi-remote-experience-parity/tasks.md
++++ b/specs/system-cli-orchestration/042-pi-remote-experience-parity/tasks.md
 +1: ---
 +2: title: "Tasks: Pi Remote Experience Parity Research"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/044-deepseek-v4-flash-max-only/decision-record.md
-+++ b/specs/cli-external-orchestration/044-deepseek-v4-flash-max-only/decision-record.md
+--- a/specs/system-cli-orchestration/044-deepseek-v4-flash-max-only/decision-record.md
++++ b/specs/system-cli-orchestration/044-deepseek-v4-flash-max-only/decision-record.md
 +14: trigger_phrases: []
---- a/specs/cli-external-orchestration/044-deepseek-v4-flash-max-only/plan.md
-+++ b/specs/cli-external-orchestration/044-deepseek-v4-flash-max-only/plan.md
+--- a/specs/system-cli-orchestration/044-deepseek-v4-flash-max-only/plan.md
++++ b/specs/system-cli-orchestration/044-deepseek-v4-flash-max-only/plan.md
 +14: trigger_phrases: []
---- a/specs/cli-external-orchestration/044-deepseek-v4-flash-max-only/tasks.md
-+++ b/specs/cli-external-orchestration/044-deepseek-v4-flash-max-only/tasks.md
+--- a/specs/system-cli-orchestration/044-deepseek-v4-flash-max-only/tasks.md
++++ b/specs/system-cli-orchestration/044-deepseek-v4-flash-max-only/tasks.md
 +14: trigger_phrases: []
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/implementation-summary.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/implementation-summary.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/implementation-summary.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/implementation-summary.md
 +25: trigger_phrases: []
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/plan.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/plan.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/plan.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/plan.md
 +23: trigger_phrases: []
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/deep-research-dashboard.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/deep-research-dashboard.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/deep-research-dashboard.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/deep-research-dashboard.md
 +1: ---
 +2: title: "Deep Research Dashboard - Session Overview"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-001.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-001.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-001.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-001.md
 +1: ---
 +2: title: "Iteration 1: Pi /model picker architecture and provider-extension hooks"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-002.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-002.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-002.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-002.md
 +1: ---
 +2: title: "Iteration 2: Cursor auth stores, api2.cursor.sh, and ToS boundaries"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-003.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-003.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-003.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-003.md
 +1: ---
 +2: title: "Iteration 3: Devin OAuth, credentials.toml, session REST, ACP, and Cognition ToS"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-004.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-004.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-004.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-004.md
 +1: ---
 +2: title: "Iteration 4: Local OpenAI gateway fronting official CLIs vs private-endpoint proxies"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-005.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-005.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-005.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/iterations/iteration-005.md
 +1: ---
 +2: title: "Iteration 5: Ranked verdict and parent-purpose alignment"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/research.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/research.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/research.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/research.md
 +11: trigger_phrases: []
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/research/research.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/research/research.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/research/research.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/research/research.md
 +11: trigger_phrases: []
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/research/resource-map.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/research/resource-map.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/research/resource-map.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/glm-devin/research/resource-map.md
 +5: trigger_phrases: []
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/deep-research-dashboard.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/deep-research-dashboard.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/deep-research-dashboard.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/deep-research-dashboard.md
 +1: ---
 +2: title: "Deep Research Dashboard - Session Overview"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-001.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-001.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-001.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-001.md
 +1: ---
 +2: title: "Iteration 1: Pi /model picker and provider-adapter architecture"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-002.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-002.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-002.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-002.md
 +1: ---
 +2: title: "Iteration 2: Cursor auth stores, api2.cursor.sh, and ToS boundary"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-003.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-003.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-003.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-003.md
 +1: ---
 +2: title: "Iteration 3: Devin CLI auth, credentials.toml, and public API shape"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-004.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-004.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-004.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-004.md
 +1: ---
 +2: title: "Iteration 4: Local OpenAI-compatible gateway fronting official CLIs"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-005.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-005.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-005.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/iterations/iteration-005.md
 +1: ---
 +2: title: "Iteration 5: Ranked verdict across token reuse, provider adapters, and CLI gateways"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/research.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/research.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/research.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/research.md
 +1: ---
 +2: title: "Research Synthesis: Native Pi `/model` Bridge to Cursor and Devin Subscription Models"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/resource-map.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/resource-map.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/resource-map.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/lineages/grok-cursor/resource-map.md
 +4: trigger_phrases: []
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/research.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/research.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/research.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/research/research.md
 +28: trigger_phrases: []
---- a/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/tasks.md
-+++ b/specs/cli-external-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/tasks.md
+--- a/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/tasks.md
++++ b/specs/system-cli-orchestration/045-cli-pi-bridge-cursor-devin/001-research-bridge-possibilities/tasks.md
 +23: trigger_phrases: []
---- a/specs/cli-external-orchestration/046-cli-devin-current-cli-repair/implementation-summary.md
-+++ b/specs/cli-external-orchestration/046-cli-devin-current-cli-repair/implementation-summary.md
+--- a/specs/system-cli-orchestration/046-cli-devin-current-cli-repair/implementation-summary.md
++++ b/specs/system-cli-orchestration/046-cli-devin-current-cli-repair/implementation-summary.md
 +24: trigger_phrases: []
---- a/specs/cli-external-orchestration/046-cli-devin-current-cli-repair/plan.md
-+++ b/specs/cli-external-orchestration/046-cli-devin-current-cli-repair/plan.md
+--- a/specs/system-cli-orchestration/046-cli-devin-current-cli-repair/plan.md
++++ b/specs/system-cli-orchestration/046-cli-devin-current-cli-repair/plan.md
 +23: trigger_phrases: []
---- a/specs/cli-external-orchestration/046-cli-devin-current-cli-repair/tasks.md
-+++ b/specs/cli-external-orchestration/046-cli-devin-current-cli-repair/tasks.md
+--- a/specs/system-cli-orchestration/046-cli-devin-current-cli-repair/tasks.md
++++ b/specs/system-cli-orchestration/046-cli-devin-current-cli-repair/tasks.md
 +23: trigger_phrases: []
---- a/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/deep-research-dashboard.md
-+++ b/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/deep-research-dashboard.md
+--- a/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/deep-research-dashboard.md
++++ b/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/deep-research-dashboard.md
 +1: ---
 +2: title: "Deep Research Dashboard - Session Overview"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-001.md
-+++ b/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-001.md
+--- a/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-001.md
++++ b/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-001.md
 +1: ---
 +2: title: "Iteration 001 — Broad Survey & Corpus Mapping"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-002.md
-+++ b/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-002.md
+--- a/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-002.md
++++ b/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-002.md
 +1: ---
 +2: title: "Iteration 002 — F1: Cursor one-time MCP approval"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-003.md
-+++ b/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-003.md
+--- a/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-003.md
++++ b/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-003.md
 +1: ---
 +2: title: "Iteration 003 — F2: Devin -p MCP rejection; per-tool allowlist vs dangerous"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-004.md
-+++ b/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-004.md
+--- a/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-004.md
++++ b/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-004.md
 +1: ---
 +2: title: "Iteration 004 — F3a: Root cause of the 1-token moondream2 OCR/VQA truncation"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-005.md
-+++ b/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-005.md
+--- a/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-005.md
++++ b/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-005.md
 +1: ---
 +2: title: "Iteration 005 — F3b: moondream3 token-doubling artifact + correct default & OCR guidance"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-006.md
-+++ b/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-006.md
+--- a/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-006.md
++++ b/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-006.md
 +1: ---
 +2: title: "Iteration 006 — F4: Cursor MCP config-resolution chain (env overrides)"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-007.md
-+++ b/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-007.md
+--- a/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-007.md
++++ b/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-007.md
 +1: ---
 +2: title: "Iteration 007 — F5a: base64 `image` param 'Incorrect padding' root cause + durable fix"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-008.md
-+++ b/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-008.md
+--- a/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-008.md
++++ b/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-008.md
 +1: ---
 +2: title: "Iteration 008 — F5b: sk_vision_inspect settings passthrough"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-009.md
-+++ b/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-009.md
+--- a/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-009.md
++++ b/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-009.md
 +1: ---
 +2: title: "Iteration 009 — Cross-host generalization & consolidated fix list"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-010.md
-+++ b/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-010.md
+--- a/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-010.md
++++ b/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/iterations/iteration-010.md
 +1: ---
 +2: title: "Iteration 010 — Final verification against evidence"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/research.md
-+++ b/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/research.md
+--- a/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/research.md
++++ b/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/research.md
 +1: ---
 +2: title: "Deep Research: sk-vision host-adapter findings (pi-flash-or lineage)"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/resource-map.md
-+++ b/specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/resource-map.md
+--- a/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/resource-map.md
++++ b/specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/resource-map.md
 +1: ---
 +2: title: "Lineage Resource Map — pi-flash-or (sk-vision host-adapter findings)"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/048-earlier-findings-deep-research/resource-map.md
-+++ b/specs/cli-external-orchestration/048-earlier-findings-deep-research/resource-map.md
+--- a/specs/system-cli-orchestration/048-earlier-findings-deep-research/resource-map.md
++++ b/specs/system-cli-orchestration/048-earlier-findings-deep-research/resource-map.md
 +1: ---
 +2: title: "Known Context — sk-vision host-adapter findings (research corpus)"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/049-cline-provider-roster/002-cline-support-pi-investigation/scratch/pi-cline-findings.md
-+++ b/specs/cli-external-orchestration/049-cline-provider-roster/002-cline-support-pi-investigation/scratch/pi-cline-findings.md
+--- a/specs/system-cli-orchestration/049-cline-provider-roster/002-cline-support-pi-investigation/scratch/pi-cline-findings.md
++++ b/specs/system-cli-orchestration/049-cline-provider-roster/002-cline-support-pi-investigation/scratch/pi-cline-findings.md
 +1: ---
 +2: title: "pi CLI — Cline provider feasibility findings"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/050-persona-injection-enforcement/001-analysis-inventory/scratch/dispatch-point-inventory.md
-+++ b/specs/cli-external-orchestration/050-persona-injection-enforcement/001-analysis-inventory/scratch/dispatch-point-inventory.md
+--- a/specs/system-cli-orchestration/050-persona-injection-enforcement/001-analysis-inventory/scratch/dispatch-point-inventory.md
++++ b/specs/system-cli-orchestration/050-persona-injection-enforcement/001-analysis-inventory/scratch/dispatch-point-inventory.md
 +1: ---
 +2: trigger_phrases: []
 +3: ---
---- a/specs/cli-external-orchestration/050-persona-injection-enforcement/001-analysis-inventory/scratch/p1-verification-cline-deepseek.md
-+++ b/specs/cli-external-orchestration/050-persona-injection-enforcement/001-analysis-inventory/scratch/p1-verification-cline-deepseek.md
+--- a/specs/system-cli-orchestration/050-persona-injection-enforcement/001-analysis-inventory/scratch/p1-verification-cline-deepseek.md
++++ b/specs/system-cli-orchestration/050-persona-injection-enforcement/001-analysis-inventory/scratch/p1-verification-cline-deepseek.md
 +1: ---
-+2: title: "Focused File Review: CLI External Orchestration Persona-Injection Inventory (dispatch-point verification)"
++2: title: "Focused File Review: System CLI Orchestration Persona-Injection Inventory (dispatch-point verification)"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/050-persona-injection-enforcement/002-persona-injection-contract/scratch/persona-injection-contract.md
-+++ b/specs/cli-external-orchestration/050-persona-injection-enforcement/002-persona-injection-contract/scratch/persona-injection-contract.md
+--- a/specs/system-cli-orchestration/050-persona-injection-enforcement/002-persona-injection-contract/scratch/persona-injection-contract.md
++++ b/specs/system-cli-orchestration/050-persona-injection-enforcement/002-persona-injection-contract/scratch/persona-injection-contract.md
 +1: ---
 +2: title: "Persona-Injection Contract v1"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/cli-external-orchestration/050-persona-injection-enforcement/005-verification/scratch/persona-injection-sweep.md
-+++ b/specs/cli-external-orchestration/050-persona-injection-enforcement/005-verification/scratch/persona-injection-sweep.md
+--- a/specs/system-cli-orchestration/050-persona-injection-enforcement/005-verification/scratch/persona-injection-sweep.md
++++ b/specs/system-cli-orchestration/050-persona-injection-enforcement/005-verification/scratch/persona-injection-sweep.md
 +1: ---
 +2: title: "P5 Objective Persona-Injection Sweep"
 +3: trigger_phrases: []
@@ -13077,8 +13077,8 @@
 --- a/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/003-mcp-tooling/compiled/PolicyCardV1.md
 +++ b/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/003-mcp-tooling/compiled/PolicyCardV1.md
 +6: trigger_phrases: []
---- a/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/compiled/PolicyCardV1.md
-+++ b/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/compiled/PolicyCardV1.md
+--- a/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/compiled/PolicyCardV1.md
++++ b/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/compiled/PolicyCardV1.md
 +6: trigger_phrases: []
 --- a/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/007-sk-doc/compiled/PolicyCardV1.md
 +++ b/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/007-sk-doc/compiled/PolicyCardV1.md
@@ -13569,10 +13569,10 @@
 +2: title: "Completion Evidence"
 +3: trigger_phrases: []
 +4: ---
---- a/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/020-root-router-document-standard/003-seven-hub-root-adoption/scratch/checkpoints/cli-external-orchestration/checkpoint-close.md
-+++ b/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/020-root-router-document-standard/003-seven-hub-root-adoption/scratch/checkpoints/cli-external-orchestration/checkpoint-close.md
+--- a/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/020-root-router-document-standard/003-seven-hub-root-adoption/scratch/checkpoints/system-cli-orchestration/checkpoint-close.md
++++ b/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/020-root-router-document-standard/003-seven-hub-root-adoption/scratch/checkpoints/system-cli-orchestration/checkpoint-close.md
 +1: ---
-+2: title: "cli-external-orchestration (CP2) — checkpoint receipt"
++2: title: "system-cli-orchestration (CP2) — checkpoint receipt"
 +3: trigger_phrases: []
 +4: ---
 --- a/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/020-root-router-document-standard/003-seven-hub-root-adoption/scratch/checkpoints/mcp-tooling/checkpoint-close.md
@@ -25874,8 +25874,8 @@
 +1: ---
 +2: trigger_phrases: []
 +3: ---
---- a/specs/system-speckit/000-release/003-synthesis/sections/cli-external-orchestration.md
-+++ b/specs/system-speckit/000-release/003-synthesis/sections/cli-external-orchestration.md
+--- a/specs/system-speckit/000-release/003-synthesis/sections/system-cli-orchestration.md
++++ b/specs/system-speckit/000-release/003-synthesis/sections/system-cli-orchestration.md
 +1: ---
 +2: trigger_phrases: []
 +3: ---

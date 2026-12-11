@@ -124,7 +124,7 @@ The route-remint gate sits directly above this one in the same `pre-commit` file
 
 It counted paths whose **staged blob differs from HEAD**, while its own comment says the intent is to confirm both paths are **in the index**. Those are independent propositions.
 
-- A mint that produced no change left both manifests equal to HEAD, so the count was zero and a correct commit was blocked. This fired twice in one session, on `sk-code` and on `cli-external-orchestration`, and both times the only way forward was the documented bypass.
+- A mint that produced no change left both manifests equal to HEAD, so the count was zero and a correct commit was blocked. This fired twice in one session, on `sk-code` and on `system-cli-orchestration`, and both times the only way forward was the documented bypass.
 - Worse in the other direction: a stale blob already staged from an earlier run still differs from HEAD, so the count reached two and a failed `git add` passed. That is precisely the failure the check exists to catch.
 
 The confirmation now asks the intended question per path: the path is tracked, and there is no worktree-versus-index difference, so the index holds exactly what the mint just wrote. A no-op mint passes, and a failed add still blocks.

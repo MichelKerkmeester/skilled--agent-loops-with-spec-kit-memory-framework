@@ -172,7 +172,7 @@ Wire the checks into `validate_document.py` at the orchestration block (2008-202
 
 ```bash
 node specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/research/lineages/deepseek/.executor-state/scan.cjs
-JEV_FEATURES=0 python3 -B .skilled/skills/sk-doc/scripts/validate_document.py \
+python3 -B .skilled/skills/sk-doc/scripts/validate_document.py \
   specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/research/lineages/deepseek/.executor-state/prefix-web-cascade.md \
   --type reference --json
 ```

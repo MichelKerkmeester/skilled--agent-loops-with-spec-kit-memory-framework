@@ -47,7 +47,6 @@
       "acceptance-criteria.md",
       "implementation-summary.md",
       "runtime/package.json",
-      ".opencode/bin/hf-model-server.cjs",
       ".claude/settings.json",
       ".opencode/skills/system-spec-kit/runtime/package.json",
       "scratch/review-scope.txt",
@@ -89,12 +88,6 @@
         "name": "package.json",
         "kind": "config",
         "path": "runtime/package.json",
-        "source": "derived"
-      },
-      {
-        "name": "hf-model-server.cjs",
-        "kind": "file",
-        "path": ".opencode/bin/hf-model-server.cjs",
         "source": "derived"
       },
       {
@@ -198,11 +191,17 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The memory decommission deleted the MCP server, its tools and its database, but kept the package that held them because the validation orchestrator, the metadata refresh, the continuity writer and the per-runtime hook adapters live inside it",
     "created_at": "2026-09-04T19:16:06Z",
-    "last_save_at": "2026-11-10T05:48:07.997Z",
+    "last_save_at": "2026-12-11T15:09:22.070Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,13 +211,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b137084f2a4883778e45afbb346732d262c7eb3cd145dac799d83df1140f6ea3",
+    "source_fingerprint": "sha256:67115d7b9da95fa698a009cdd64a04b2826be8f64c1f97f46b4766463f98fb6c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "3364e493efb3a1e5fc37511b696a5bb09f55f0a16f88e652440f8bd5377ea6ae",
+      "spec.md": "c2f91d923d4d2a65b1f1eedf5a3840042950aee235c631a8bdbf633419ce004b",
       "plan.md": "f868bab283f11f2b61c6aa63c2103c03afd22603db73b9c55878cca2d289d869",
-      "tasks.md": "03d7c59405b47a1a73bdb5f9f194da6347448f87dfe642b88929e7f8178c18fd",
-      "implementation-summary.md": "c47091c03631414d6451e6f22477aef033a330ce8da53b62d8bc9cc844035592"
+      "tasks.md": "25a804d5017a5f48136632e5a474795973d0d93a24ac50bcea4167dd64518ba8",
+      "implementation-summary.md": "67b3ea30e3eb011ded966e40c0e004a333a373c26f562368d0a10a3f4683df95"
     },
     "last_active_child_id": null,
     "last_active_at": null

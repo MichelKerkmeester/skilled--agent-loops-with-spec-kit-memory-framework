@@ -27,8 +27,7 @@ specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/
 
 ## Bracket placeholder under ### Purpose (10)
 specs/sk-design/020-chart-and-diagram-review/spec.md
-specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/001-cli-classifier/spec.md
-specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-cli-external-orchestration/spec.md
+specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration/spec.md
 specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/005-mcp-tooling/spec.md
 specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/006-sk-code/spec.md
 specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/007-sk-design/spec.md

@@ -68,7 +68,7 @@ This is **Phase 1** of the `mcp-notion` mode build. It is the ONLY research-firs
 
 **Dependencies**:
 - `/deep:research` loop (system-deep-loop) with its externalized state machine (`deep-research-state.jsonl`, `deltas/`, `logs/`).
-- Executor **cli-devin**, model **GLM-5.2 High** (`glm-5-2`). Per PLAN-WORKFLOW LOCK, **read `.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md` before any dispatch** — it owns the fanout flag/env requirements.
+- Executor **cli-devin**, model **GLM-5.2 High** (`glm-5-2`). Per PLAN-WORKFLOW LOCK, **read `.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md` before any dispatch** — it owns the fanout flag/env requirements.
 - `WebFetch` / `WebSearch` for the seed sources (official Notion API docs, the `@notionhq/notion-mcp-server` repo, the hosted `mcp.notion.com` docs).
 
 **Deliverables**:

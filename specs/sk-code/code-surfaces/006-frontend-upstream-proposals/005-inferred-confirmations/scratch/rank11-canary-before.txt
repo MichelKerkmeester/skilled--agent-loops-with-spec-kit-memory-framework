@@ -37,16 +37,16 @@ exit=1
     at Module._compile (node:internal/modules/cjs/loader:1934:14)
     at Object..js (node:internal/modules/cjs/loader:2074:10)
 exit=1
-== specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/harness/validate-canary.cjs
-[cli-external-orchestration-canary] Error: ENOENT: no such file or directory, open '/Users/michelkerkmeester/worktrees/public/314-frontend-upstream-proposals/.opencode/skills/system-deep-loop/deep-improvement/scripts/skill-benchmark/load-playbook-scenarios.cjs'
+== specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/harness/validate-canary.cjs
+[system-cli-orchestration-canary] Error: ENOENT: no such file or directory, open '/Users/michelkerkmeester/worktrees/public/314-frontend-upstream-proposals/.opencode/skills/system-deep-loop/deep-improvement/scripts/skill-benchmark/load-playbook-scenarios.cjs'
     at Object.openSync (node:fs:779:18)
     at Object.readFileSync (node:fs:625:35)
-    at fileHash (/Users/michelkerkmeester/worktrees/public/314-frontend-upstream-proposals/specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/harness/validate-canary.cjs:127:48)
-    at /Users/michelkerkmeester/worktrees/public/314-frontend-upstream-proposals/specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/harness/validate-canary.cjs:132:12
+    at fileHash (/Users/michelkerkmeester/worktrees/public/314-frontend-upstream-proposals/specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/harness/validate-canary.cjs:127:48)
+    at /Users/michelkerkmeester/worktrees/public/314-frontend-upstream-proposals/specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/harness/validate-canary.cjs:132:12
     at Array.map (<anonymous>)
-    at protectedHashes (/Users/michelkerkmeester/worktrees/public/314-frontend-upstream-proposals/specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/harness/validate-canary.cjs:131:60)
-    at runCanary (/Users/michelkerkmeester/worktrees/public/314-frontend-upstream-proposals/specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/harness/validate-canary.cjs:607:27)
-    at Object.<anonymous> (/Users/michelkerkmeester/worktrees/public/314-frontend-upstream-proposals/specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/harness/validate-canary.cjs:650:42)
+    at protectedHashes (/Users/michelkerkmeester/worktrees/public/314-frontend-upstream-proposals/specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/harness/validate-canary.cjs:131:60)
+    at runCanary (/Users/michelkerkmeester/worktrees/public/314-frontend-upstream-proposals/specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/harness/validate-canary.cjs:607:27)
+    at Object.<anonymous> (/Users/michelkerkmeester/worktrees/public/314-frontend-upstream-proposals/specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/harness/validate-canary.cjs:650:42)
     at Module._compile (node:internal/modules/cjs/loader:1934:14)
     at Object..js (node:internal/modules/cjs/loader:2074:10)
 exit=1

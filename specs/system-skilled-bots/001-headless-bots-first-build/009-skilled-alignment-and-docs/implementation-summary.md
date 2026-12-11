@@ -78,7 +78,7 @@ You can now orient in `runtime/lib` from its README before editing, and run a re
 | `.skilled/skills/system-skilled-bots/hub-router.json`, `ROUTER.md`, packet `ROUTER.md` files, `graph-metadata.json` | Modified | Named-bot routing vocabulary |
 | Hub-local `router.cjs` and `registry-compiler.cjs` (authored and runtime), canary fixture, compiled artifacts and manifests | Modified | The ordered-word keyword type and its gold |
 | `system-skill-advisor` `scoring-compatibility.json` and the regenerated bridges, baseline, frozen pins and `skill-graph.json` | Modified | Active `/bots:*` bridges and a fresh compiled graph |
-| system-deep-loop and cli-external-orchestration read-only docs, deep-loop `changelog/v2.2.0.0.md` | Modified | Describe the read-only executor behavior the epic shipped |
+| system-deep-loop and system-cli-orchestration read-only docs, deep-loop `changelog/v2.2.0.0.md` | Modified | Describe the read-only executor behavior the epic shipped |
 | `README.md`, `.skilled/skills/README.txt`, `.skilled/commands/README.txt`, `/bots:*` assets, the hub changelogs | Modified | Counts, the Bots group and literal fixes |
 | `.env.example`, `hook-flags.env.example`, `ENV-REFERENCE.md` | Modified | The bots enqueue kill switch |
 | `.github/workflows/bots-runtime.yml`, `.github/workflows/README.md` | Created/Modified | CI for the bots runtime |
@@ -86,7 +86,7 @@ You can now orient in `runtime/lib` from its README before editing, and run a re
 | `.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json` | Regenerated | The README durable manifest lists the twelve new bots code folders |
 | `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py`, `runtime/tests/python/test_skill_advisor.py` | Modified | Structural ids are checked against an id grammar, so the Python advisor keeps `command-bots-run` |
 | `.skilled/commands/deep/**` command docs, presentations, workflow YAMLs and compiled contracts | Modified/Regenerated | The `/deep:*` contracts describe the read-only cli-opencode run the epic shipped |
-| `cli-mistral-vibe` `SKILL.md`, `README.md` and the cli-external-orchestration manifest | Modified/Regenerated | A read-only Vibe lineage gets only the read tools. The live manifest was refreshed after the edit |
+| `cli-mistral-vibe` `SKILL.md`, `README.md` and the system-cli-orchestration manifest | Modified/Regenerated | A read-only Vibe lineage gets only the read tools. The live manifest was refreshed after the edit |
 | The four bots mode `README.md` files, their `references/` and `bots-author/SKILL.md` | Modified | They pass `package_skill.py --check --strict` |
 <!-- /ANCHOR:what-built -->
 

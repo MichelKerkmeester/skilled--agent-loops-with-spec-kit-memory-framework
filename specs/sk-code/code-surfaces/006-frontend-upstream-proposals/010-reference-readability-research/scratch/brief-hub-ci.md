@@ -45,7 +45,7 @@ ALLOWED WRITE PATHS:
 VERIFY (run from the repo root, paste output):
   python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/render-gate.py | grep -E 'sk-code/(ROUTER|SKILL|README)\.md|stack-detection|sk-code-ci/' ; python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/render-gate.py | tail -1
   python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/check-anchors.py . | tail -1   (baseline broken=21, all deliberate example links in sk-create-skill templates; it must not rise)
-  for f in <each file you edited>; do JEV_FEATURES=0 python3 -B .skilled/skills/sk-doc/scripts/validate_document.py $f --json | head -3; done
+  for f in <each file you edited>; do python3 -B .skilled/skills/sk-doc/scripts/validate_document.py $f --json | head -3; done
   rg -n '§ ?9\b|[Ss]ection 9\b' .skilled/skills/sk-code/ROUTER.md .skilled/skills/sk-code/README.md .skilled/skills/sk-code/sk-code-quality/manual-testing-playbook/quality-gate/restraint-prompt.md   (must print nothing)
   bash .skilled/skills/sk-code/sk-code-skilled/scripts/run-all-drift-guards.sh >/dev/null 2>&1; echo drift=$?   (must be 0)
   node --test .skilled/bin/tests/compiled-route-*.test.cjs 2>&1 | grep -E '^ℹ (tests|fail)'   (101 tests, fail 0)

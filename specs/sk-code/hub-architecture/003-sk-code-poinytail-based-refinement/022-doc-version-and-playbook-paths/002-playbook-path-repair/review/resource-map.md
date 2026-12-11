@@ -25,8 +25,8 @@ description: "Auto-generated review resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/built-in-tools/mcp-server-registration.md | Analyzed | OK | Findings P0=0 P1=0 P2=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md | Analyzed | OK | Findings P0=0 P1=1 P2=0; Iterations=2 |
+| .skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/built-in-tools/mcp-server-registration.md | Analyzed | OK | Findings P0=0 P1=0 P2=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md | Analyzed | OK | Findings P0=0 P1=1 P2=0; Iterations=2 |
 | .skilled/skills/sk-code/manual-testing-playbook/motion-dev-and-animation-regression/motion-api-smoke.md | Analyzed | OK | Findings P0=0 P1=0 P2=1; Iterations=1 |
 | .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/tests/validate-playbook-package.test.cjs | Analyzed | OK | Findings P0=0 P1=0 P2=1; Iterations=1 |
 | .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs | Analyzed | OK | Findings P0=0 P1=0 P2=3; Iterations=2 |

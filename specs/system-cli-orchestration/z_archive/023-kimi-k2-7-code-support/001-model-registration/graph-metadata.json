@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/023-kimi-k2-7-code-support/001-model-registration",
+  "spec_folder": "system-cli-orchestration/z_archive/023-kimi-k2-7-code-support/001-model-registration",
+  "parent_id": "system-cli-orchestration/z_archive/023-kimi-k2-7-code-support",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "kimi-k2.7-code",
+      "kimi-for-coding",
+      "model registration",
+      "small model rotation",
+      "kimi-for-coding/k2p7",
+      "model registration plan",
+      "adopting a new provider",
+      "tasks",
+      "model registration tasks",
+      "model registration summary"
+    ],
+    "key_topics": [
+      "kimi-k2",
+      "7-code",
+      "kimi-for-coding",
+      "model",
+      "registration",
+      "small",
+      "rotation",
+      "k2p7",
+      "plan",
+      "adopting",
+      "new",
+      "provider"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Register Kimi",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "New Provider",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Apply",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Skill",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Model Selection",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Was Built",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Kimi K2.7 Code (live slug `kimi-for-coding/k2p7`) is available on the dedicated \"Kimi For Coding\" coding-plan provider but is not registered anywhere in the small-model surfaces, so it cannot be dispatched or routed by name",
+    "created_at": "2026-06-15T09:21:00Z",
+    "last_save_at": "2026-12-11T15:09:10.664Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:1e820373d8f65e10b174db02f827de80e7e0d363ef0723322ac03cc7bea0a523",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "52393ca9e299fe004215423680b9eacd5d272897082f9d6991f00a047ba673ef",
+      "plan.md": "78525b2afb53d645742d2fa15369280676fc8776d4fbc76f8af23b664b1534e7",
+      "tasks.md": "a97c7b35cd0a4056af2585f0a54f6f0db17231ce1f572cf57ebf27ecdc002100",
+      "implementation-summary.md": "539decd8ecd90e2f9e80ee33710e50101ca00a1f47e2e9c7653acf5fc3fc7f9a"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

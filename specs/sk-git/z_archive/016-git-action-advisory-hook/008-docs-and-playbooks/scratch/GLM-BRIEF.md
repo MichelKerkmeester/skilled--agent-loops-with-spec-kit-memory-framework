@@ -97,7 +97,7 @@ one row for the new folder; if it has no such table, leave the root file untouch
 - `.opencode/specs/sk-git/016-git-action-advisory-hook/007-runtime-coverage/{spec,plan,tasks,implementation-summary}.md`
 - `.opencode/specs/sk-git/016-git-action-advisory-hook/008-docs-and-playbooks/{spec,plan,tasks,implementation-summary}.md`
 - `.opencode/skills/sk-git/manual-testing-playbook/git-preflight-advisory/` (new)
-- `.opencode/skills/cli-external-orchestration/<each of the six>/manual-testing-playbook/git-preflight-advisory/` (new)
+- `.opencode/skills/system-cli-orchestration/<each of the six>/manual-testing-playbook/git-preflight-advisory/` (new)
 - The six playbook root `manual-testing-playbook.md` files ONLY to add an index row where a table exists.
 
 ## FACTS (appended by the orchestrator after the code landed — treat as ground truth)

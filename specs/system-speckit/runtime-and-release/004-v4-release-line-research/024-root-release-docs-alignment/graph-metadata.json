@@ -188,7 +188,7 @@
     ],
     "causal_summary": "Three root documents told readers things the repository no longer does",
     "created_at": "2026-11-09T19:57:49Z",
-    "last_save_at": "2026-11-10T05:48:30.030Z",
+    "last_save_at": "2026-12-11T10:21:48.445Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -197,13 +197,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:401a7d26ba260365e3388471a7b9e0ab8befb75af01f3579ee2c50bbb9da4bb7",
+    "source_fingerprint": "sha256:b280bf44b45d99aa57167d46b769827ee012b9e1d5f4e51e91621400b3165135",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "35fab0a4849d04e828a8aa647b259482b2d527aa7db97e9f16e94569150c9436",
       "plan.md": "9d1f4b892589359b691bd579f1a2a3bfde72e8083010480064f8dc49f15b3a8f",
       "tasks.md": "8093338e7e75a26d5e5eec885bab636a212923ec30b87214777dab9f092f2d13",
-      "implementation-summary.md": "72f0c12895714d9855e5ee3df5192bab61411281b29a3e06919848272b8f9720"
+      "implementation-summary.md": "129cb4bd633d973f0ae8a449bc8b9434a94409f7e5abac18e080e6f117076d06"
     },
     "last_active_at": null
   }

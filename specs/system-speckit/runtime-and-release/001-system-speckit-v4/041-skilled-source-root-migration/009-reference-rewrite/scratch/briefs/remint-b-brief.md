@@ -9,6 +9,6 @@ PERSONA (this repository's `code` agent, condensed; Depth: 1, dispatched by the 
 
 TASK (unit remint-b): from the repository root, run exactly this one command, once:
 
-node .skilled/bin/compiled-route-manifest.cjs refresh --hub cli-external-orchestration mcp-tooling sk-code sk-doc system-deep-loop --skill-root .skilled/skills/cli-external-orchestration mcp-tooling sk-code sk-doc system-deep-loop && cp .skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration mcp-tooling sk-code sk-doc system-deep-loop/manifest.json specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/cli-external-orchestration mcp-tooling sk-code sk-doc system-deep-loop/manifest.json
+node .skilled/bin/compiled-route-manifest.cjs refresh --hub system-cli-orchestration mcp-tooling sk-code sk-doc system-deep-loop --skill-root .skilled/skills/system-cli-orchestration mcp-tooling sk-code sk-doc system-deep-loop && cp .skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration mcp-tooling sk-code sk-doc system-deep-loop/manifest.json specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/system-cli-orchestration mcp-tooling sk-code sk-doc system-deep-loop/manifest.json
 
 RETURN: the command's final output line, then the word DONE on its own line. If the command exits non-zero, return its last five output lines, then the word FAILED on its own line. Nothing else.

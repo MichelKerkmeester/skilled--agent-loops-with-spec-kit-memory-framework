@@ -1,0 +1,28 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/dispatch-surface-maintenance/004-pi-extension-brace-expansion",
+  "description": "GitHub reports four open Dependabot alerts, two high and two moderate, for `brace-expansion` 5.0.9 in the lockfiles of two Pi extensions",
+  "keywords": [
+    "github",
+    "reports",
+    "four",
+    "open",
+    "dependabot",
+    "alerts",
+    "two",
+    "high",
+    "moderate",
+    "brace-expansion",
+    "lockfiles",
+    "extensions"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.035Z",
+  "specId": "004",
+  "folderSlug": "pi-extension-brace-expansion",
+  "parentChain": [
+    "system-cli-orchestration",
+    "dispatch-surface-maintenance"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

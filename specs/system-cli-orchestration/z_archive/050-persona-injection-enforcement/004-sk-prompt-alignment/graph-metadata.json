@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/050-persona-injection-enforcement/004-sk-prompt-alignment",
+  "spec_folder": "system-cli-orchestration/z_archive/050-persona-injection-enforcement/004-sk-prompt-alignment",
+  "parent_id": "system-cli-orchestration/z_archive/050-persona-injection-enforcement",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "sk-prompt persona injection alignment",
+      "cli-prompt-quality-card persona section",
+      "canonical persona injection home",
+      "sk-prompt alignment plan",
+      "canonical persona section install plan",
+      "sk-prompt alignment tasks",
+      "sk-prompt alignment implementation summary"
+    ],
+    "key_topics": [
+      "sk-prompt",
+      "persona",
+      "injection",
+      "alignment",
+      "cli-prompt-quality-card",
+      "section",
+      "canonical",
+      "home",
+      "plan",
+      "install",
+      "tasks",
+      "implementation"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Injection Alignment",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Persona Injection",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Install",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Prompt Quality Card",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Phase",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "What Was Built",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The six mode `SKILL.md` persona rules added in P3 each reference a canonical \"Persona Injection\" section in `sk-prompt/sk-prompt-models/assets/cli-prompt-quality-card.md`, but that section did not yet exist — the references were forward-looking",
+    "created_at": "2026-08-19T11:34:03.325Z",
+    "last_save_at": "2026-12-11T15:09:15.457Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:f5faf32d21d3b3772b269c342326cc5ae18c8126a48a64a32ef9fa629a9a3fb0",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b38d6fa4d4dd98ff64f0ab32c3a29ac4527e4d4b054ded7f5682ea977813ed2d",
+      "plan.md": "b04dc36fcebd502ab61d7c04bea1e5e47acd6a79b0794e5de2b8da275e734788",
+      "tasks.md": "4479b401715b20e902d0f527497a8f1e220fb8ef109d0067fb9417be7e628e47",
+      "implementation-summary.md": "b2a0e4e53b3cedb29988cd681b62c8bf4b9d75ea3f8e3386360528f07a437202"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

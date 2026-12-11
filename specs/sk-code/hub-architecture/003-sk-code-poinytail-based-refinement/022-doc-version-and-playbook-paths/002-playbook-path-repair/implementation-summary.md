@@ -80,14 +80,13 @@ A five-iteration `/deep:review :auto` then ran over the phase commits, and its f
 
 | ID | Outcome | Proof or reason |
 |----|---------|-----------------|
-| PP-01 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package cli-classifier/cli-jev` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 1) |
-| PP-02 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package cli-external-orchestration/cli-claude-code` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 16) |
-| PP-03 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package cli-external-orchestration/cli-codex` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 21) |
-| PP-04 | Closed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package cli-external-orchestration/cli-cursor` exits 0 and prints 1 line (was 21); the one left is RM-1, kept because rewriting a path the scenario checks for absence would be churn that prevent-overengineering rules out, see Remaining |
-| PP-05 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package cli-external-orchestration/cli-devin` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 22) |
-| PP-06 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package cli-external-orchestration/cli-hermes` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 15) |
-| PP-07 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package cli-external-orchestration/cli-opencode` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 21) |
-| PP-08 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package cli-external-orchestration/cli-pi` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 19) |
+| PP-02 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package system-cli-orchestration/cli-claude-code` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 16) |
+| PP-03 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package system-cli-orchestration/cli-codex` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 21) |
+| PP-04 | Closed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package system-cli-orchestration/cli-cursor` exits 0 and prints 1 line (was 21); the one left is RM-1, kept because rewriting a path the scenario checks for absence would be churn that prevent-overengineering rules out, see Remaining |
+| PP-05 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package system-cli-orchestration/cli-devin` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 22) |
+| PP-06 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package system-cli-orchestration/cli-hermes` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 15) |
+| PP-07 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package system-cli-orchestration/cli-opencode` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 21) |
+| PP-08 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package system-cli-orchestration/cli-pi` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 19) |
 | PP-09 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package cli-orca` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 8) |
 | PP-10 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package mcp-tooling/mcp-click-up` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 1) |
 | PP-11 | Fixed | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package mcp-tooling/mcp-figma` exits 0 and prints 0 `BACKTICK_PATH_UNRESOLVED` lines (was 1) |
@@ -114,7 +113,7 @@ A five-iteration `/deep:review :auto` then ran over the phase commits, and its f
 
 | ID | Path and citing line | Why it stays |
 |----|----------------------|--------------|
-| RM-1 | `.cursor/worktrees.json` at `.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:14` | The scenario checks whether that file is present, and the repo ships none on purpose. The path is correct as written, so rewriting its ten citations would change nothing a reader needs |
+| RM-1 | `.cursor/worktrees.json` at `.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:14` | The scenario checks whether that file is present, and the repo ships none on purpose. The path is correct as written, so rewriting its ten citations would change nothing a reader needs |
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -152,7 +151,7 @@ A five-iteration `/deep:review :auto` then ran over the phase commits, and its f
 
 1. **The validator does not backtick-check root playbook files.** The review found root files still citing paths their scenarios had corrected. Those are now fixed, but nothing would catch the next one.
 2. **Stale text outside this phase's scope, left as found:**
-   - `.skilled/skills/cli-external-orchestration/cli-codex/references/codex-tools.md` section 2 still says `.codex/settings.json`.
+   - `.skilled/skills/system-cli-orchestration/cli-codex/references/codex-tools.md` section 2 still says `.codex/settings.json`.
    - `.skilled/skills/sk-design/sk-design-diagram/references/export.md` line 151 cites a path that no longer exists.
    - The deep-ai-council advisor scenario command points at a moved test file, and its filter matches 0 tests.
    - The sk-vision feature catalog still uses the short `pi/sk-vision.ts` form.

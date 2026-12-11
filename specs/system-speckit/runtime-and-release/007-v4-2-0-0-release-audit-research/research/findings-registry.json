@@ -37,9 +37,9 @@
       "resolved": true
     },
     {
-      "id": "question-3-q3-do-the-changed-mcp-browser-use-mcp-tooling-cli-external-orchestration-and-cli",
+      "id": "question-3-q3-do-the-changed-mcp-browser-use-mcp-tooling-system-cli-orchestration-and-cli",
       "inboxId": null,
-      "text": "Q3: Do the changed mcp-browser-use, mcp-tooling, cli-external-orchestration and cli-orca modes hold broken paths, registry or hub-router drift, or executor builder bugs?",
+      "text": "Q3: Do the changed mcp-browser-use, mcp-tooling, system-cli-orchestration and cli-orca modes hold broken paths, registry or hub-router drift, or executor builder bugs?",
       "origin": "legacy-import",
       "source": "key-questions",
       "injectedAtIteration": 0,
@@ -121,9 +121,9 @@
       "resolvedAtIteration": 4
     },
     {
-      "id": "question-3-q3-do-the-changed-mcp-browser-use-mcp-tooling-cli-external-orchestration-and-cli",
+      "id": "question-3-q3-do-the-changed-mcp-browser-use-mcp-tooling-system-cli-orchestration-and-cli",
       "inboxId": null,
-      "text": "Q3: Do the changed mcp-browser-use, mcp-tooling, cli-external-orchestration and cli-orca modes hold broken paths, registry or hub-router drift, or executor builder bugs?",
+      "text": "Q3: Do the changed mcp-browser-use, mcp-tooling, system-cli-orchestration and cli-orca modes hold broken paths, registry or hub-router drift, or executor builder bugs?",
       "origin": "legacy-import",
       "source": "key-questions",
       "injectedAtIteration": 0,
@@ -214,40 +214,40 @@
         "`.skilled/skills/mcp-browser-use/hub-router.json:3, 29`",
         "`.skilled/skills/mcp-tooling/mode-registry.json:3, 30`",
         "`.skilled/skills/mcp-tooling/hub-router.json:3, 32`",
-        "`.skilled/skills/cli-external-orchestration/mode-registry.json:3, 19`",
-        "`.skilled/skills/cli-external-orchestration/hub-router.json:3, 34`",
-        "`.skilled/skills/cli-external-orchestration/cli-opencode/scripts/opencode-setup.sh:8, 28`",
-        "`git diff --name-only v4.1.0.0..HEAD -- .skilled/skills/mcp-browser-use .skilled/skills/mcp-tooling .skilled/skills/cli-external-orchestration .skilled/skills/cli-orca`"
+        "`.skilled/skills/system-cli-orchestration/mode-registry.json:3, 19`",
+        "`.skilled/skills/system-cli-orchestration/hub-router.json:3, 34`",
+        "`.skilled/skills/system-cli-orchestration/cli-opencode/scripts/opencode-setup.sh:8, 28`",
+        "`git diff --name-only v4.1.0.0..HEAD -- .skilled/skills/mcp-browser-use .skilled/skills/mcp-tooling .skilled/skills/system-cli-orchestration .skilled/skills/cli-orca`"
       ]
     },
     {
       "id": "finding-5-1-all-23-declared-hub-router-resource-paths-resolve-under-their-owning-hub-roots-5",
-      "text": "All 23 declared hub-router resource paths resolve under their owning hub roots: 5 in `mcp-browser-use`, 8 in `mcp-tooling`, and 10 in `cli-external-orchestration`. The verified declarations are in each router's fallback and per-mode resource lists. [SOURCE: .skilled/skills/mcp-browser-use/hub-router.json:17] [SOURCE: .skilled/skills/mcp-browser-use/hub-router.json:36] [SOURCE: .skilled/skills/mcp-browser-use/hub-router.json:46] [SOURCE: .skilled/skills/mcp-browser-use/hub-router.json:56] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:20] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:39] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:53] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:63] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:73] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:83] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:93] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:22] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:40] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:50] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:60] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:70] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:80] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:90] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:100] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:110] [INFERENCE: based on the declared resource values and the 23-path filesystem existence scan.]",
+      "text": "All 23 declared hub-router resource paths resolve under their owning hub roots: 5 in `mcp-browser-use`, 8 in `mcp-tooling`, and 10 in `system-cli-orchestration`. The verified declarations are in each router's fallback and per-mode resource lists. [SOURCE: .skilled/skills/mcp-browser-use/hub-router.json:17] [SOURCE: .skilled/skills/mcp-browser-use/hub-router.json:36] [SOURCE: .skilled/skills/mcp-browser-use/hub-router.json:46] [SOURCE: .skilled/skills/mcp-browser-use/hub-router.json:56] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:20] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:39] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:53] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:63] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:73] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:83] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:93] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:22] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:40] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:50] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:60] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:70] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:80] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:90] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:100] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:110] [INFERENCE: based on the declared resource values and the 23-path filesystem existence scan.]",
       "addedAtIteration": 5,
       "sources": [
         "`.skilled/skills/mcp-browser-use/hub-router.json`",
         "`.skilled/skills/mcp-tooling/hub-router.json`",
-        "`.skilled/skills/cli-external-orchestration/hub-router.json`",
-        "`.skilled/skills/cli-external-orchestration/mode-registry.json`",
+        "`.skilled/skills/system-cli-orchestration/hub-router.json`",
+        "`.skilled/skills/system-cli-orchestration/mode-registry.json`",
         "`.skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts`",
         "`.skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts`",
-        "`.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-cli-external-orchestration/lib/registry-compiler.cjs`",
+        "`.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/lib/registry-compiler.cjs`",
         "`specs/system-speckit/runtime-and-release/007-v4-2-0-0-release-audit-research/research/iterations/iteration-004.md`",
         "`specs/system-speckit/runtime-and-release/007-v4-2-0-0-release-audit-research/research/deep-research-strategy.md`"
       ]
     },
     {
       "id": "finding-5-2-the-executor-registry-consumer-s-expected-schema-matches-the-active-cli-registry",
-      "text": "The executor-registry consumer's expected schema matches the active CLI registry: it keeps entries with `packetKind: \"workflow\"`, reads each `packetSkillName` and string aliases, and the registry currently declares eight workflow entries. Fusion passes the configured workspace root to the consumer. No static consumer/schema mismatch was found. [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:204] [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:211] [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:212] [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:267] [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts:1514] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:20] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:57] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:87] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:118] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:148] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:179] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:213] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:242]",
+      "text": "The executor-registry consumer's expected schema matches the active CLI registry: it keeps entries with `packetKind: \"workflow\"`, reads each `packetSkillName` and string aliases, and the registry currently declares eight workflow entries. Fusion passes the configured workspace root to the consumer. No static consumer/schema mismatch was found. [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:204] [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:211] [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:212] [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:267] [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts:1514] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:20] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:57] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:87] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:118] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:148] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:179] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:213] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:242]",
       "addedAtIteration": 5,
       "sources": [
         "`.skilled/skills/mcp-browser-use/hub-router.json`",
         "`.skilled/skills/mcp-tooling/hub-router.json`",
-        "`.skilled/skills/cli-external-orchestration/hub-router.json`",
-        "`.skilled/skills/cli-external-orchestration/mode-registry.json`",
+        "`.skilled/skills/system-cli-orchestration/hub-router.json`",
+        "`.skilled/skills/system-cli-orchestration/mode-registry.json`",
         "`.skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts`",
         "`.skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts`",
-        "`.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-cli-external-orchestration/lib/registry-compiler.cjs`",
+        "`.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/lib/registry-compiler.cjs`",
         "`specs/system-speckit/runtime-and-release/007-v4-2-0-0-release-audit-research/research/iterations/iteration-004.md`",
         "`specs/system-speckit/runtime-and-release/007-v4-2-0-0-release-audit-research/research/deep-research-strategy.md`"
       ]
@@ -384,13 +384,13 @@
     },
     {
       "id": "ruled-out-5f86f84e42d0",
-      "text": "No version or mode-key mismatch was found between the current registry and hub-router manifests for `mcp-browser-use`, `mcp-tooling` and `cli-external-orchestration`. The moved Chrome DevTools and Aside modes are listed under `mcp-browser-use`, and absent from `mcp-tooling`'s current registry/router. [SOURCE: .skilled/skills/mcp-browser-use/mode-registry.json:3] [SOURCE: .skilled/skills/mcp-browser-use/hub-router.json:3] [SOURCE: .skilled/skills/mcp-tooling/mode-registry.json:3] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:3]",
+      "text": "No version or mode-key mismatch was found between the current registry and hub-router manifests for `mcp-browser-use`, `mcp-tooling` and `system-cli-orchestration`. The moved Chrome DevTools and Aside modes are listed under `mcp-browser-use`, and absent from `mcp-tooling`'s current registry/router. [SOURCE: .skilled/skills/mcp-browser-use/mode-registry.json:3] [SOURCE: .skilled/skills/mcp-browser-use/hub-router.json:3] [SOURCE: .skilled/skills/mcp-tooling/mode-registry.json:3] [SOURCE: .skilled/skills/mcp-tooling/hub-router.json:3]",
       "contentHash": "5f86f84e42d0",
       "addedAtIteration": 4
     },
     {
       "id": "ruled-out-ad7bd792c789",
-      "text": "The current CLI registry/router manifests list eight CLI modes and do not retain `cli-orca`. The changed OpenCode setup helper is an installer/checker, not a dispatch-command builder. Static review found no executor-builder defect; runtime reachability remains unchecked. [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:3] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:19] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:241] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:3] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:34] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:104] [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/scripts/opencode-setup.sh:8] [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/scripts/opencode-setup.sh:28]",
+      "text": "The current CLI registry/router manifests list eight CLI modes and do not retain `cli-orca`. The changed OpenCode setup helper is an installer/checker, not a dispatch-command builder. Static review found no executor-builder defect; runtime reachability remains unchecked. [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:3] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:19] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:241] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:3] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:34] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:104] [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/scripts/opencode-setup.sh:8] [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/scripts/opencode-setup.sh:28]",
       "contentHash": "ad7bd792c789",
       "addedAtIteration": 4
     },

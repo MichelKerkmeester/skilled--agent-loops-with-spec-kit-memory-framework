@@ -474,13 +474,13 @@ describe('canonical compiled-route manifest', { concurrency: false }, () => {
     const staleHubs = FIXED_HUBS.map((hubId) => status.computeHubStatus(hubId, { probeEngine: false }))
       .filter((record) => record.causeCode !== 'compiled-serving')
       .map((record) => record.hubId);
-    assert.deepEqual(staleHubs, staleHubs.length === 0 ? [] : ['cli-external-orchestration']);
+    assert.deepEqual(staleHubs, staleHubs.length === 0 ? [] : ['system-cli-orchestration']);
     assert.equal(verify.status, staleHubs.length === 0 ? 0 : 1, verify.stderr);
     assert.match(
       staleHubs.length === 0 ? verify.stdout : verify.stderr,
       staleHubs.length === 0
         ? new RegExp(`all ${HUB_COUNT} hubs resolve; 0 reads under \\.opencode\\/specs`)
-        : /cli-external-orchestration/,
+        : /system-cli-orchestration/,
     );
   });
 
@@ -1039,7 +1039,7 @@ describe('canonical compiled-route manifest', { concurrency: false }, () => {
     try {
       fs.cpSync(sync.RUNTIME_ROOT, runtimeRoot, { recursive: true });
       const beforeBinding = status.runtimeBindingFor(runtimeRoot);
-      const before = status.computeHubStatus('cli-external-orchestration', {
+      const before = status.computeHubStatus('system-cli-orchestration', {
         runtimeRoot,
         probeEngine: false,
       });
@@ -1047,7 +1047,7 @@ describe('canonical compiled-route manifest', { concurrency: false }, () => {
       const beforeCause = before.causeCode;
       const publication = sync.build({ runtimeRoot });
       const afterBinding = status.runtimeBindingFor(runtimeRoot);
-      const after = status.computeHubStatus('cli-external-orchestration', {
+      const after = status.computeHubStatus('system-cli-orchestration', {
         runtimeRoot,
         probeEngine: false,
       });
@@ -1057,7 +1057,7 @@ describe('canonical compiled-route manifest', { concurrency: false }, () => {
       void after;
       sync.revert(publication.rollbackRoot, runtimeRoot);
       const restoredBinding = status.runtimeBindingFor(runtimeRoot);
-      const restored = status.computeHubStatus('cli-external-orchestration', {
+      const restored = status.computeHubStatus('system-cli-orchestration', {
         runtimeRoot,
         probeEngine: false,
       });
@@ -1069,32 +1069,32 @@ describe('canonical compiled-route manifest', { concurrency: false }, () => {
       fs.cpSync(sync.RUNTIME_ROOT, missingRuntime, { recursive: true });
       fs.rmSync(path.join(
         runtimeLayout.activationRootFor(missingRuntime),
-        'cli-external-orchestration',
+        'system-cli-orchestration',
         'manifest.json',
       ));
       assert.throws(
         () => sync.build({ runtimeRoot: missingRuntime }),
-        /promoted closure failed to resolve hubs: cli-external-orchestration/,
+        /promoted closure failed to resolve hubs: system-cli-orchestration/,
       );
 
       const malformedRuntime = path.join(sandbox, 'malformed-manifest-runtime');
       fs.cpSync(sync.RUNTIME_ROOT, malformedRuntime, { recursive: true });
       const malformedPath = path.join(
         runtimeLayout.activationRootFor(malformedRuntime),
-        'cli-external-orchestration',
+        'system-cli-orchestration',
         'manifest.json',
       );
       fs.writeFileSync(malformedPath, '{broken');
       assert.throws(
         () => sync.build({ runtimeRoot: malformedRuntime }),
-        /promoted closure failed to resolve hubs: cli-external-orchestration/,
+        /promoted closure failed to resolve hubs: system-cli-orchestration/,
       );
 
       const invalidRuntime = path.join(sandbox, 'invalid-manifest-runtime');
       fs.cpSync(sync.RUNTIME_ROOT, invalidRuntime, { recursive: true });
       const invalidPath = path.join(
         runtimeLayout.activationRootFor(invalidRuntime),
-        'cli-external-orchestration',
+        'system-cli-orchestration',
         'manifest.json',
       );
       fs.writeFileSync(invalidPath, `${JSON.stringify({
@@ -1105,7 +1105,7 @@ describe('canonical compiled-route manifest', { concurrency: false }, () => {
       })}\n`);
       assert.throws(
         () => sync.build({ runtimeRoot: invalidRuntime }),
-        /promoted closure failed to resolve hubs: cli-external-orchestration/,
+        /promoted closure failed to resolve hubs: system-cli-orchestration/,
       );
     } finally {
       fs.rmSync(sandbox, { recursive: true, force: true });
@@ -1260,7 +1260,7 @@ describe('canonical compiled-route manifest', { concurrency: false }, () => {
       if (record.causeCode !== 'compiled-serving') staleHubs.push(hubId);
       assert.equal(typeof record.manifestFreshness, 'object', hubId);
     }
-    assert.deepEqual(staleHubs, staleHubs.length === 0 ? [] : ['cli-external-orchestration']);
+    assert.deepEqual(staleHubs, staleHubs.length === 0 ? [] : ['system-cli-orchestration']);
   });
 
   test('refreshes a stale manifest to fresh through the CLI, bumping generation and preserving defaults', () => {

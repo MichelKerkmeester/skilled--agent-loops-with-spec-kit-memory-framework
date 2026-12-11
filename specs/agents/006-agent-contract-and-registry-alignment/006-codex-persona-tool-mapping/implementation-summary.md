@@ -15,7 +15,7 @@ _memory:
     packet_purpose: "Purpose: A Codex child given any agent persona knows which of its own tools stand in for the persona's, so a read-only persona still reads and a silent empty run cannot pass as done."
     blockers: []
     key_files:
-      - ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md"
+      - ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md"
       - ".skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md"
     session_dedup:
       fingerprint: "sha256:08a1168f3081e3eb2dcb5a349a208223f5ae71e7f6a694a4d61a7d9e4347c6f7"
@@ -77,9 +77,9 @@ The packet went from 1.9.15.1 to 1.9.16.0 with a matching changelog entry. The h
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` | Modified | Rule 17, the sixth gotcha and the version |
+| `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` | Modified | Rule 17, the sixth gotcha and the version |
 | `.skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md` | Modified | The tool-mapping paragraph in section 6.3 |
-| `.skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.16.0.md` | Created | The release entry |
+| `.skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.16.0.md` | Created | The release entry |
 | Two compiled-routing `manifest.json` files for the hub | Regenerated | The commit gate re-mints the route hash when a skill file in the hub changes |
 <!-- /ANCHOR:what-built -->
 
@@ -121,8 +121,8 @@ It then computed the expected content of the three files. DeepSeek V4.1 Flash at
 | Each changed file against its expected file, `cmp` | Three files identical |
 | `rg -c -i 'tool mapping'` on the skill file and on the card | 1 and 1, both 0 before |
 | `rg -c 'FILES READ: none' cli-codex/SKILL.md` | 2, 0 before |
-| `ci-hub-vocabulary-source.cjs --hub cli-external-orchestration` | `checked=1 hub(s), drift=0`, `RESULT: PASSED`, exit 0 |
-| `frontmatter-version.mjs verify --skill cli-external-orchestration` | `440 files | ok=440`, exit 0 |
+| `ci-hub-vocabulary-source.cjs --hub system-cli-orchestration` | `checked=1 hub(s), drift=0`, `RESULT: PASSED`, exit 0 |
+| `frontmatter-version.mjs verify --skill system-cli-orchestration` | `440 files | ok=440`, exit 0 |
 | `check-prompt-quality-card-sync.sh` | `GUARD PASS`, exit 0 |
 | Agent files changed in this phase | None |
 <!-- /ANCHOR:verification -->

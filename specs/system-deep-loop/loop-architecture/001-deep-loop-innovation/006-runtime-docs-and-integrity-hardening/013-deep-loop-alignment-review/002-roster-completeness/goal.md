@@ -53,7 +53,7 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | The cli-external-orchestration ROUTER.md prose, its SKILL.md mode counts, the deep-loop protocols' adapter lists, the catalogs' executor descriptions and each cli-* packet's sibling list name the same seven kinds; a count written by hand is replaced by the list it counts. |
+| D1 | The system-cli-orchestration ROUTER.md prose, its SKILL.md mode counts, the deep-loop protocols' adapter lists, the catalogs' executor descriptions and each cli-* packet's sibling list name the same seven kinds; a count written by hand is replaced by the list it counts. |
 | D2 | Where a roster can be derived from a registry, the document states its source so the next reader knows what to re-derive. |
 | D3 | Fixed by DeepSeek V4.1 Flash at max through the gateway on cli-pi, one dispatch for this phase alone, verified by the deep-loop suite before the next phase starts. |
 

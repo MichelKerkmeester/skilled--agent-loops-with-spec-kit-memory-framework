@@ -31,7 +31,7 @@ Enumerate every surface, reference and path that must change when 20 mode packet
 ## 4. NON-GOALS
 - Performing any rename or moving any packet directory
 - Changing mode behavior, scoring, or resource loading
-- Researching the three non-sk hubs (cli-external-orchestration, mcp-tooling, system-deep-loop)
+- Researching the three non-sk hubs (system-cli-orchestration, mcp-tooling, system-deep-loop)
 - Averaging disagreements with the sibling grok-4-5-high lineage (record, do not reconcile)
 
 ---

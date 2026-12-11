@@ -23,7 +23,7 @@ Traceability of the phase packet against HEAD: (1) re-ran the spec-to-code mappi
 | `.skilled/skills/sk-doc/sk-create-skill/references/skill/examples-and-maintenance.md:181` | R1-P1-001 site, re-verified live at HEAD |
 | `.skilled/skills/sk-code/SKILL.md:17` | New site: version-authority paragraph still lists ROUTER.md |
 | `.skilled/skills/system-deep-loop/SKILL.md:14` | New site: same claim |
-| `.skilled/skills/cli-external-orchestration/SKILL.md:17` | New site: same claim |
+| `.skilled/skills/system-cli-orchestration/SKILL.md:17` | New site: same claim |
 | `.skilled/skills/system-skill-advisor/` (whole tree) | T002 third directory: no version-parity claim found |
 | `spec.md`, `goal.md`, `tasks.md`, `plan.md`, `acceptance-criteria.md`, `implementation-summary.md` | REQ/VP mapping, goal criteria static checks, ledger/closure state |
 | `scratch/review-diff.patch` | Exact hunks for all five changed files |
@@ -46,12 +46,12 @@ None.
 
 #### R3-P1-001 — Same-class inventory undercount: three more hub SKILL.md files still claim a hub ROUTER.md carries the release version (extends R1-P1-001)
 
-- Case: A hub author or release operator in `sk-code`, `system-deep-loop` or `cli-external-orchestration` reads their hub's `SKILL.md` version-authority paragraph, believes `ROUTER.md` carries the hub release version, and syncs or expects that parity. After any `ROUTER.md` body edit the pre-commit bump raises its own edition, the versions differ, and no gate reports it because this phase removed `ROUTER.md` from 13a.
+- Case: A hub author or release operator in `sk-code`, `system-deep-loop` or `system-cli-orchestration` reads their hub's `SKILL.md` version-authority paragraph, believes `ROUTER.md` carries the hub release version, and syncs or expects that parity. After any `ROUTER.md` body edit the pre-commit bump raises its own edition, the versions differ, and no gate reports it because this phase removed `ROUTER.md` from 13a.
 - File: `.skilled/skills/sk-code/SKILL.md:17`
 - Evidence:
   - `sk-code/SKILL.md:17` — "`description.json`, `mode-registry.json`, `hub-router.json`, `ROUTER.md` and `README.md` carry the same value, so every hub-root artifact states the same release." [SOURCE: .skilled/skills/sk-code/SKILL.md:17]
   - `system-deep-loop/SKILL.md:14` — "`description.json`, `mode-registry.json`, `hub-router.json`, and `ROUTER.md` carry the same value..." [SOURCE: .skilled/skills/system-deep-loop/SKILL.md:14]
-  - `cli-external-orchestration/SKILL.md:17` — same list and claim as `system-deep-loop` [SOURCE: .skilled/skills/cli-external-orchestration/SKILL.md:17]
+  - `system-cli-orchestration/SKILL.md:17` — same list and claim as `system-deep-loop` [SOURCE: .skilled/skills/system-cli-orchestration/SKILL.md:17]
   - All three contradict the reviewed change [SOURCE: .skilled/skills/sk-doc/sk-create-frontmatter/references/frontmatter-versioning.md:124] and the follower list [SOURCE: .skilled/commands/doctor/scripts/parent-skill-check.cjs:1850], and duplicate the defect class of the still-open R1-P1-001 (`sk-doc/SKILL.md:17`, `sk-create-changelog/SKILL.md:261`, `examples-and-maintenance.md:181` — all re-verified live at HEAD). R1-P1-001's scope proof covered only `.skilled/commands` and `.skilled/skills/sk-doc`, so these three hub files were never swept. The spec's in-scope bullet ("every other claim that a hub `ROUTER.md` carries the `SKILL.md` version, found by grep, is corrected or listed with its reason") is not file-scoped; `tasks.md` T002 is still unchecked. `sk-code:17` also lists `README.md`, already contradicted by the retired 13c, showing the paragraph is a shared hub template line left stale across hubs.
 - User impact: Hub documentation teaches release parity that the changed behavior no longer produces or checks; authors following their own hub docs recreate exactly the drift this phase exists to end.
 - Finding class: class-of-bug
@@ -59,13 +59,13 @@ None.
 - Affected surface hints: ["hub SKILL.md version-authority paragraph", "create-changelog skill instructions", "sk-doc maintenance reference", "same-class inventory task T002"]
 - Claim adjudication:
   - Claim: The spec's same-class inventory is incomplete beyond the three sites R1-P1-001 recorded; three more live hub `SKILL.md` files still state that `ROUTER.md` carries the release version.
-  - evidenceRefs: [".skilled/skills/sk-code/SKILL.md:17", ".skilled/skills/system-deep-loop/SKILL.md:14", ".skilled/skills/cli-external-orchestration/SKILL.md:17", ".skilled/skills/sk-doc/sk-create-frontmatter/references/frontmatter-versioning.md:124", ".skilled/commands/doctor/scripts/parent-skill-check.cjs:1850", "tasks.md:35"]
+  - evidenceRefs: [".skilled/skills/sk-code/SKILL.md:17", ".skilled/skills/system-deep-loop/SKILL.md:14", ".skilled/skills/system-cli-orchestration/SKILL.md:17", ".skilled/skills/sk-doc/sk-create-frontmatter/references/frontmatter-versioning.md:124", ".skilled/commands/doctor/scripts/parent-skill-check.cjs:1850", "tasks.md:35"]
   - counterevidenceSought: Checked whether the lines are historical or generated (live files at HEAD); swept T002's third directory (clean); swept every md/yaml/json under `.skilled/commands` and `.skilled/skills` for version-context `ROUTER.md` claims (only these three plus the R1-P1-001 sites); checked hub templates and create-skill YAML (presence/format only, consistent with own-edition).
   - alternativeExplanation: The builder may still intend to complete T002 before closure (it is unchecked), or may treat these hub paragraphs as outside the phase's file list. The spec's inventory bullet is not file-scoped and T002's grep is the declared mechanism, so the obligation covers them; if T002 later corrects or lists them, this finding downgrades per its trigger.
   - finalSeverity: P1
   - confidence: 0.85
   - downgradeTrigger: If T002 completes and the sites are corrected or listed with a reason in `tasks.md`/`implementation-summary.md`, or a follow-up commit corrects them, resolve or downgrade to P2. The class closes when every live claim agrees with `frontmatter-versioning.md:124`.
-- Recommendation: Complete T002 over the whole tree: correct the version-authority paragraph in all four hubs (`sk-code`, `sk-doc`, `system-deep-loop`, `cli-external-orchestration`) together with the two sk-doc instruction sites R1-P1-001 named — drop `ROUTER.md` from the release-copy list and state that it keeps its own edition — and record each site in `tasks.md`/`implementation-summary.md` or correct it.
+- Recommendation: Complete T002 over the whole tree: correct the version-authority paragraph in all four hubs (`sk-code`, `sk-doc`, `system-deep-loop`, `system-cli-orchestration`) together with the two sk-doc instruction sites R1-P1-001 named — drop `ROUTER.md` from the release-copy list and state that it keeps its own edition — and record each site in `tasks.md`/`implementation-summary.md` or correct it.
 
 #### R1-P1-001 — prior finding re-verified open (not re-reported)
 

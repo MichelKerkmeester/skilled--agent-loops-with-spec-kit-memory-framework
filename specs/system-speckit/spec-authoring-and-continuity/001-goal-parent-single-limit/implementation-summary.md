@@ -135,7 +135,7 @@ Copies of the AI Systems phase parent 075 were padded to 3500, 4000 and 4001 dur
 ## Known Limitations
 
 1. **The runtime carries a copy of the phase-level rule.** It loads no TypeScript, so it mirrors the spec kit's classifier rather than importing it. A change to that classifier needs the same change in `goal-slice.cjs`.
-2. **Four re-derived packets changed more than their fingerprint.** In the two cli-jev phases, the sk-git phase and the v4 doc-freshness phase, the re-derive dropped key files that no longer exist on disk and picked up current ones.
+2. **Two re-derived packets changed more than their fingerprint.** In the sk-git phase and the v4 doc-freshness phase, the re-derive dropped key files that no longer exist on disk and picked up current ones.
 3. **One log row still mentions the old tier.** A progress row in the goal-chat-send-shape phase records that its parent "still warns past 3,000". It is history below the log anchor, so it stays.
 <!-- /ANCHOR:limitations -->
 

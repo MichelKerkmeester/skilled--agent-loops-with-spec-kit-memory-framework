@@ -214,7 +214,7 @@
     ],
     "causal_summary": "An audit of the sk-code hub on 2026-11-14 produced 61 findings",
     "created_at": "2026-11-14T12:01:48Z",
-    "last_save_at": "2026-11-19T17:48:04.917Z",
+    "last_save_at": "2026-12-11T15:08:52.338Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,10 +222,10 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:fc1263e4965dd1c9cc89a8f5c0d7e4bff332083de4ab0c999e7cee217fcb2438",
+    "source_fingerprint": "sha256:ab555d5abc4dc9b92b30b9a854f340d3e80514fff6c1f7ede933890967b6f13f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "355ca2e1a5d9d0629c422ebd79eedaf027a0d9c3ebc8060a38ed1f57b561f726",
+      "spec.md": "c62131583a0384336766b86804be403cb1d4a1ed81157de3fb314bb53e4652f7",
       "decision-record.md": "70bb162fa0811d704058ab99dca3962388ab87de26d6ca1365fc9b009ebe86f8"
     },
     "last_active_child_id": "sk-code/hub-architecture/006-sk-code-audit-remediation/005-hub-router-alignment",

@@ -39,7 +39,7 @@ ALLOWED WRITE PATHS:
 VERIFY (run from the repo root, paste output):
   python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/render-gate.py | grep -F -e 'skill-md-template.md' ; python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/render-gate.py | tail -1
   python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/check-anchors.py . | tail -1   (baseline is broken=21, all example links in templates; it must not rise)
-  for f in <each file you edited>; do JEV_FEATURES=0 python3 -B .skilled/skills/sk-doc/scripts/validate_document.py $f --json | head -3; done
+  for f in <each file you edited>; do python3 -B .skilled/skills/sk-doc/scripts/validate_document.py $f --json | head -3; done
 Expected: no render_* hit in the files you edited, broken stays 21, every file valid true.
   ONLY_TESTS="test_create_skill_contract.py test_routing_shape.py test_surface_packet_sections.py" bash .skilled/skills/sk-doc/scripts/tests/run-script-tests.sh 2>&1 | tail -4
   node --test .skilled/commands/doctor/scripts/tests/parent-skill-check-root-router.test.cjs .skilled/commands/doctor/scripts/tests/parent-skill-check-routing-shape.test.cjs 2>&1 | grep -E '^ℹ (pass|fail)'

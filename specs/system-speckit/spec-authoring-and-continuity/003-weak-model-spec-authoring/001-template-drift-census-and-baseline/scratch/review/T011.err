@@ -390,7 +390,7 @@ exec
 .skilled/skills/system-spec-kit/shared/tests/chunking.test.ts
 .skilled/skills/system-spec-kit/shared/tests/context-types.test.ts
 .skilled/skills/system-spec-kit/shared/tests/profile.test.ts
-.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-review-agent-audit.md
+.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-review-agent-audit.md
 .skilled/skills/sk-code/sk-code-skilled/references/typescript/style-guide/formatting-imports-and-coexistence.md
 .skilled/skills/sk-code/sk-code-skilled/references/typescript/style-guide/overview-strict-and-naming.md
 .skilled/skills/system-spec-kit/shared/algorithms/README.md
@@ -2408,10 +2408,10 @@ exec
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_agents_009-turn-closeout-next-steps_002-decision-and-design_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_sk-doc_049-sk-create-frontmatter_001-inventory-and-contract_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_sk-design_019-sk-design-diagram-upgrade_006-capture-and-judgment_spec.md
-.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_cli-external-orchestration_071-cli-hermes-creation_001-deep-research_spec.md
+.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-cli-orchestration_071-cli-hermes-creation_001-deep-research_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_z_archive_006-deep-skill-evolution_008-deep-stack-playbook-validation_002-deep-ai-council-scenarios_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_036-deep-loop-innovation_005-blocker-closeout_003-legacy-compat-event-vocabulary_spec.md
-.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_cli-external-orchestration_z_archive_043-roster-update-luna-deepseek-glm-gemini_001-gpt-5-6-luna-max_spec.md
+.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-cli-orchestration_z_archive_043-roster-update-luna-deepseek-glm-gemini_001-gpt-5-6-luna-max_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_036-deep-loop-innovation_005-blocker-closeout_001-completion-evidence-reconcile_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/index.json
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_036-deep-loop-innovation_005-blocker-closeout_002-shadow-parity-independent-derivation_spec.md
@@ -2436,15 +2436,14 @@ exec
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-speckit_028-memory-search-intelligence_001-release-cleanup_013-drift-remediation_004-tool-grant-reconciliation_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_sk-doc_z_archive_025-skill-doc-currency_004-hub-surface-drift-sweep_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-speckit_z_archive_022-hybrid-rag-fusion_007-code-audit-per-feature-catalog_018-ux-hooks_spec.md
-.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_cli-external-orchestration_071-cli-hermes-creation_012-runtime-surface-parity-research_spec.md
+.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-cli-orchestration_071-cli-hermes-creation_012-runtime-surface-parity-research_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_036-deep-loop-innovation_006-runtime-docs-and-integrity-hardening_013-deep-loop-alignment-review_012-missing-stress-fixture-root_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_sk-design_z_archive_011-sk-design-styles-utilization_009-foundations-motion_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-skill-advisor_z_archive_004-skill-graph_006-system-skill-advisor-package-extraction_016-fix-deep-review-p2-findings-for-package-extraction_spec.md
-.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_cli-external-orchestration_z_archive_021-cli-gemini-deprecation_001-runtime-surface-and-skill-deletion_spec.md
-.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_cli-jev_003-cli-jev-workflow-integration_055-alignment-and-hook-parity_spec.md
+.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-cli-orchestration_z_archive_021-cli-gemini-deprecation_001-runtime-surface-and-skill-deletion_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_sk-design_z_archive_005-design-md-generator_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-speckit_026-graph-and-context-optimization_002-spec-kit-internals_002-template-levels_004-fix-template-deferred-followups_spec.md
-.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_cli-external-orchestration_z_archive_030-cli-cursor-creation_009-cursor-hooks-lifecycle_004-hooks-manual-testing-results_spec.md
+.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-cli-orchestration_z_archive_030-cli-cursor-creation_009-cursor-hooks-lifecycle_004-hooks-manual-testing-results_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_z_archive_025-deep-loop-gpt-reliability_002-routing-dispatch-and-identity_003-agent-dispatch-hardening_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-speckit_z_archive_022-hybrid-rag-fusion_007-code-audit-per-feature-catalog_004-maintenance_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-speckit_048-doctor-command-audit_009-runtime-mirrors_spec.md
@@ -2460,7 +2459,6 @@ exec
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_sk-design_019-sk-design-diagram-upgrade_007-manual-review-remediation_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_agents_009-turn-closeout-next-steps_001-deep-research_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_036-deep-loop-innovation_006-runtime-docs-and-integrity-hardening_007-improvement-promotion-authority_spec.md
-.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_cli-jev_003-cli-jev-workflow-integration_047-measure-every-jev-feature_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_sk-design_z_archive_014-template-conformance_007-hub-root_001-identity-and-registry_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-speckit_033-system-speckit-v4_032-recorded-findings-closure_014-registration-schema-unification_spec.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-speckit_026-graph-and-context-optimization_000-release-and-program-cleanup_004-followup-post-program_003-post-program-quality-pass_006-readme-cascade-refresh_spec.md
@@ -5961,7 +5959,7 @@ exec
    324	
    325	### Pre-Task Checklist
    326	- [ ] Read this phase's `spec.md`, this plan and `tasks.md` before the first dispatch
-   327	- [ ] Read `.skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md` NEVER rules 1 and 5, which forbid an external CLI dispatch from inside OpenCode, then use the Task tool dispatch below
+   327	- [ ] Read `.skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md` NEVER rules 1 and 5, which forbid an external CLI dispatch from inside OpenCode, then use the Task tool dispatch below
    328	- [ ] Confirm the working directory is the build worktree recorded in `../goal.md` section 4, never the main checkout
    329	- [ ] Confirm `rg -c 'deepseek-v4.1-flash-1017' opencode.json` prints a number above 0
    330	- [ ] Save every brief to `scratch/briefs/<task-id>.txt` before dispatching it
@@ -6639,18 +6637,18 @@ specs/agents/016-repo-rule-advisor-surfacing/006-rule-concision-rewrites/goal.md
 specs/agents/016-repo-rule-advisor-surfacing/006-rule-concision-rewrites/acceptance-criteria.md
 specs/agents/016-repo-rule-advisor-surfacing/006-rule-concision-rewrites/implementation-summary.md
 specs/agents/016-repo-rule-advisor-surfacing/006-rule-concision-rewrites/graph-metadata.json
-specs/cli-external-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation/decision-record.md
-specs/cli-external-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation/spec.md
-specs/cli-external-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation/plan.md
-specs/cli-external-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation/tasks.md
-specs/cli-external-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation/description.json
-specs/cli-external-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation/implementation-summary.md
-specs/cli-external-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation/graph-metadata.json
-specs/cli-external-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-006.md
-specs/cli-external-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/deltas/iter-006.jsonl
-specs/cli-external-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-006.md
-specs/cli-external-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-006.md
-specs/cli-external-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/deltas/iter-006.jsonl
+specs/system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation/decision-record.md
+specs/system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation/spec.md
+specs/system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation/plan.md
+specs/system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation/tasks.md
+specs/system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation/description.json
+specs/system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation/implementation-summary.md
+specs/system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/006-approval-and-remote-mutation/graph-metadata.json
+specs/system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/iterations/iteration-006.md
+specs/system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-deepseek-v4-flash/deltas/iter-006.jsonl
+specs/system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/iterations/iteration-006.md
+specs/system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/prompts/iteration-006.md
+specs/system-cli-orchestration/z_archive/041-pi-remote-mobile-agent-like-cc/research/lineages/cli-pi-gpt-56-sol/deltas/iter-006.jsonl
 specs/system-deep-loop/z_archive/001-sk-recursive-agent-loop/changelog/changelog-041-006-command-rename.md
 specs/system-deep-loop/z_archive/006-deep-skill-evolution/001-release-cleanup/004-deep-loop-runtime-reference-asset-alignment/prompts/rewrite-rcaf.md
 specs/system-deep-loop/036-deep-loop-innovation/007-executor-and-cli-hardening/010-fanout-write-containment-hardening/research/lineages/1789366204116-kfp53e-glm/deep-research-audit-ledger/frames/0000000000000006.frame
@@ -11264,7 +11262,7 @@ hook: PostToolUse Completed
 .skilled/skills/system-spec-kit/leaf-aliases.json:214:    "leafResourceId": "references/workflows/spec-folder-authoring-checklist.md",
 .skilled/skills/system-spec-kit/leaf-aliases.json:215:    "diskPath": "references/workflows/spec-folder-authoring-checklist.md"
 .skilled/skills/sk-git/feature-catalog/workflow-playbooks/numbered-worktree-workflows.md:49:| `.skilled/skills/sk-git/assets/worktree-checklist.md` | Shared | Pre-flight worktree creation checklist |
-.skilled/skills/cli-external-orchestration/cli-opencode/assets/prompt-templates.md:682:  - .skilled/skills/sk-design/sk-design-md-generator/references/quality-checklist.md
+.skilled/skills/system-cli-orchestration/cli-opencode/assets/prompt-templates.md:682:  - .skilled/skills/sk-design/sk-design-md-generator/references/quality-checklist.md
 .skilled/skills/sk-git/manual-testing-playbook/manual-testing-playbook.md:884:Expected signals: The status phase renders `WHERE THE RULES COME FROM` with the three lookup steps and reports the shipped sk-git templates as the active source, which this command does not edit. The init plan renders `Would copy: .sk-git/commit-message-template.md`, `Would copy: .sk-git/pr-template.md` and `Would copy: .sk-git/worktree-checklist.md`, each with its shipped source path, and with `--dry-run` the presentation's `Dry run: nothing was written.` line follows while `.sk-git/` stays absent.
 .skilled/skills/sk-git/manual-testing-playbook/manual-testing-playbook.md:962:| Worktree policy | `references/worktree-workflows.md`, `assets/worktree-checklist.md` | Manual only. Verify with git transcripts |
 .skilled/skills/sk-git/benchmark/reports/2026-07-10--live--glm-5-2-high/skill-benchmark-report.json:1833:        "responseHead": "```json\n{\"surface\": \"UNKNOWN\", \"subLanguage\": \"none\", \"resources\": [\"references/quick-reference.md\", \"references/worktree-workflows.md\", \"references/commit-workflows.md\"], \"assets\": [\"assets/worktree-checklist.md\", \"assets/commit-message-template.md\"], \"agent\": \"none\", \"disambiguation\": false}\n```"
@@ -11317,7 +11315,7 @@ hook: PostToolUse Completed
 .skilled/skills/system-spec-kit/runtime/data/trigger-index.json:1648:    ".skilled/skills/sk-git/assets/worktree-checklist.md",
 .skilled/skills/system-spec-kit/runtime/data/trigger-index.json:2531:    ".skilled/skills/system-spec-kit/references/workflows/spec-folder-authoring-checklist.md",
 .skilled/skills/system-spec-kit/runtime/data/trigger-index.json:11565:    "specs/system-speckit/026-graph-and-context-optimization/changelog/004-code-graph/changelog-008-real-world-usefulness-test-planning-root.md",
-.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/prompt-templates/minimax-design-context-manifest.md:75:| `../../../../sk-design/sk-design-md-generator/references/quality-checklist.md` | Numerical-accuracy and completeness gates for the extracted Style Reference |
+.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/prompt-templates/minimax-design-context-manifest.md:75:| `../../../../sk-design/sk-design-md-generator/references/quality-checklist.md` | Numerical-accuracy and completeness gates for the extracted Style Reference |
 .skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/spec-validation-rule-engine.md:41:Level detection belongs to the orchestrator. It first looks for explicit level markers in `spec.md`, including `<!-- SPECKIT_LEVEL: ... -->`, metadata tables, bullet metadata, YAML frontmatter, or line-anchored `Level:` text. A `<!-- SPECKIT_LEVEL: review -->` marker selects the lean review-record path, which requires only `spec.md` plus `review/review-report.md` and waives the `plan.md`, `tasks.md` and `implementation-summary.md` requirements that apply to numbered levels. The review marker is the only entry into that path, so no inferred folder reaches it. If no explicit declaration is present, it infers Level 3 from `decision-record.md`, Level 2 from `checklist.md`, and Level 1 otherwise.
 .skilled/skills/system-spec-kit/shared/tests/spec-doc-health.test.ts:205:  assertGte(result.errors, 1, 'missing checklist.md for L2 produces error');
 .skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/code-standards-alignment.md:37:  - `sk-code/assets/opencode/checklists/typescript-checklist.md` keeps file headers as a compliance check.
@@ -11331,12 +11329,12 @@ hook: PostToolUse Completed
 .skilled/skills/sk-doc/sk-create-manual-testing-playbook/README.md:128:**Q: Why not just add rows to a spec-folder `checklist.md`?**
 .skilled/skills/system-spec-kit/runtime/cli/spec-folder/nested-changelog.ts:724:  const checklistItems = parseChecklistItems(readOptionalFile(path.join(specFolder, 'checklist.md')));
 .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/completion-verification-workflow.md:47:5. `perl -0pi -e 's/ \\[EVIDENCE:[^\\n]+\\]//' "$TMP_DIR/level3-missing-evidence/checklist.md"`
-.skilled/skills/cli-external-orchestration/cli-opencode/references/permissions-matrix.md:251:| `checklist.md` | `write` deletion attempt | denied by broad `write` deny outside the approved packet scope |
+.skilled/skills/system-cli-orchestration/cli-opencode/references/permissions-matrix.md:251:| `checklist.md` | `write` deletion attempt | denied by broad `write` deny outside the approved packet scope |
 .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/template-compliance-contract-enforcement-produces-compliant.md:24:- Real user request: `Please validate Template Compliance Contract Enforcement against bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh --strict <spec-folder> and tell me whether the expected signals are present: All 5 Level 2 files (spec.md, plan.md, tasks.md, checklist.md, implementation-summary.md) pass validate.sh --strict with exit code 0; no post-hoc fixes needed.`
 .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/template-compliance-contract-enforcement-produces-compliant.md:27:- Expected signals: All 5 Level 2 files (spec.md, plan.md, tasks.md, checklist.md, implementation-summary.md) pass validate.sh --strict with exit code 0; no post-hoc fixes needed
 .skilled/skills/system-spec-kit/runtime/tests/smart-router-measurement.vitest.ts:105:  '    "ON_DEMAND": ["assets/checklists/typescript-checklist.md"],',
 .skilled/skills/system-spec-kit/runtime/tests/smart-router-measurement.vitest.ts:126:      'assets/checklists/typescript-checklist.md',
-.skilled/skills/cli-external-orchestration/cli-opencode/references/destructive-scope-violations.md:45:- **Damage**: **44 files deleted** across the two phase children. Spec docs (`spec.md`, `plan.md`, `tasks.md`, `checklist.md`, `decision-record.md`, `implementation-summary.md`, `description.json`, `graph-metadata.json`) **and** the `review/` packet subtrees were physically removed.
+.skilled/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md:45:- **Damage**: **44 files deleted** across the two phase children. Spec docs (`spec.md`, `plan.md`, `tasks.md`, `checklist.md`, `decision-record.md`, `implementation-summary.md`, `description.json`, `graph-metadata.json`) **and** the `review/` packet subtrees were physically removed.
 .skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/spec-lifecycle-automation.md:131:  PASS: Dry-run did not create checklist.md
 .skilled/skills/system-spec-kit/runtime/cli/tests/auto-detection-fixes.vitest.ts:143:  writeFile(path.join(specFolderPath, 'checklist.md'), '# Checklist\n\n- [ ] Confirm workflow render\n');
 .skilled/skills/system-spec-kit/runtime/cli/tests/auto-detection-fixes.vitest.ts:255:            path: '.opencode/specs/system-spec-kit/022-hybrid-rag-fusion/010-perfect-session-capturing/013-auto-detection-fixes/checklist.md',
@@ -23328,7 +23326,7 @@ exec
 .skilled/skills/system-spec-kit/runtime/cli/test-fixtures/003-valid-level2/spec.md:12:    packet_pointer: ".opencode/skills/system-spec-kit/runtime/cli/test-fixtures/003-valid-level2"
 .skilled/skills/system-spec-kit/runtime/cli/test-fixtures/080-anchors-duplicate-closer/spec.md:12:    packet_pointer: "system-spec-kit/runtime/cli/test-fixtures/053-template-compliant-level2"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/phase-validation/valid-phase/002-implement/implementation-summary.md:12:    packet_pointer: "system-spec-kit/runtime/cli/tests/fixtures/phase-validation/valid-phase/002-implement"
-.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_cli-external-orchestration_071-cli-hermes-creation_001-deep-research_spec.md:14:    packet_pointer: "cli-external-orchestration/071-cli-hermes-creation/001-deep-research"
+.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-cli-orchestration_071-cli-hermes-creation_001-deep-research_spec.md:14:    packet_pointer: "system-cli-orchestration/071-cli-hermes-creation/001-deep-research"
 .skilled/skills/system-spec-kit/runtime/cli/test-fixtures/003-valid-level2/plan.md:12:    packet_pointer: ".opencode/skills/system-spec-kit/runtime/cli/test-fixtures/003-valid-level2"
 .skilled/skills/system-spec-kit/runtime/cli/test-fixtures/080-anchors-duplicate-closer/plan.md:12:    packet_pointer: "system-spec-kit/runtime/cli/test-fixtures/053-template-compliant-level2"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_z_archive_006-deep-skill-evolution_008-deep-stack-playbook-validation_002-deep-ai-council-scenarios_spec.md:12:    packet_pointer: "system-deep-loop/z_archive/006-deep-skill-evolution/008-deep-stack-playbook-validation/002-deep-ai-council-scenarios"
@@ -23523,17 +23521,17 @@ exec
 .skilled/skills/system-spec-kit/runtime/cli/test-fixtures/069-review-record-missing-report/spec.md:12:    packet_pointer: "fixtures/069-review-record-missing-report"
 .skilled/skills/system-spec-kit/runtime/cli/test-fixtures/072-scaffold-never-touched-violation/plan.md:10:    packet_pointer: "scaffold/072-scaffold-never-touched-violation"
 .skilled/skills/system-spec-kit/runtime/cli/test-fixtures/002-valid-level1/spec.md:12:    packet_pointer: ".opencode/skills/system-spec-kit/runtime/cli/test-fixtures/002-valid-level1"
-.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_cli-external-orchestration_071-cli-hermes-creation_001-deep-research_spec.md:14:    packet_pointer: "cli-external-orchestration/071-cli-hermes-creation/001-deep-research"
+.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-cli-orchestration_071-cli-hermes-creation_001-deep-research_spec.md:14:    packet_pointer: "system-cli-orchestration/071-cli-hermes-creation/001-deep-research"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_z_archive_006-deep-skill-evolution_008-deep-stack-playbook-validation_002-deep-ai-council-scenarios_spec.md:12:    packet_pointer: "system-deep-loop/z_archive/006-deep-skill-evolution/008-deep-stack-playbook-validation/002-deep-ai-council-scenarios"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_036-deep-loop-innovation_005-blocker-closeout_003-legacy-compat-event-vocabulary_spec.md:15:    packet_pointer: "system-deep-loop/036-deep-loop-innovation/005-blocker-closeout/003-legacy-compat-event-vocabulary"
-.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_cli-external-orchestration_z_archive_043-roster-update-luna-deepseek-glm-gemini_001-gpt-5-6-luna-max_spec.md:12:    packet_pointer: "cli-external-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini/001-gpt-5-6-luna-max"
+.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-cli-orchestration_z_archive_043-roster-update-luna-deepseek-glm-gemini_001-gpt-5-6-luna-max_spec.md:12:    packet_pointer: "system-cli-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini/001-gpt-5-6-luna-max"
 .skilled/skills/system-spec-kit/runtime/cli/test-fixtures/002-valid-level1/plan.md:12:    packet_pointer: ".opencode/skills/system-spec-kit/runtime/cli/test-fixtures/002-valid-level1"
 .skilled/skills/system-spec-kit/runtime/cli/test-fixtures/002-valid-level1/tasks.md:12:    packet_pointer: ".opencode/skills/system-spec-kit/runtime/cli/test-fixtures/002-valid-level1"
 .skilled/skills/system-spec-kit/runtime/cli/test-fixtures/002-valid-level1/implementation-summary.md:12:    packet_pointer: ".opencode/skills/system-spec-kit/runtime/cli/test-fixtures/002-valid-level1"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_036-deep-loop-innovation_005-blocker-closeout_001-completion-evidence-reconcile_spec.md:15:    packet_pointer: "system-deep-loop/036-deep-loop-innovation/005-blocker-closeout/001-completion-evidence-reconcile"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-skill-advisor_z_archive_004-skill-graph_006-system-skill-advisor-package-extraction_016-fix-deep-review-p2-findings-for-package-extraction_spec.md:12:    packet_pointer: "system-skill-advisor/z_archive/004-skill-graph/006-system-skill-advisor-package-extraction/016-fix-deep-review-p2-findings-for-package-extraction"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-speckit_028-memory-search-intelligence_003-spec-data-quality_006-generated-metadata-build_010-deterministic-ranking-benchmark_spec.md:14:    packet_pointer: "system-speckit/028-memory-search-intelligence/003-spec-data-quality/006-generated-metadata-build/010-deterministic-ranking-benchmark"
-.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_cli-external-orchestration_z_archive_021-cli-gemini-deprecation_001-runtime-surface-and-skill-deletion_spec.md:12:    packet_pointer: "cli-external-orchestration/z_archive/021-cli-gemini-deprecation/001-runtime-surface-and-skill-deletion"
+.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-cli-orchestration_z_archive_021-cli-gemini-deprecation_001-runtime-surface-and-skill-deletion_spec.md:12:    packet_pointer: "system-cli-orchestration/z_archive/021-cli-gemini-deprecation/001-runtime-surface-and-skill-deletion"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_sk-design_z_archive_014-template-conformance_007-hub-root_005-benchmark_spec.md:11:    packet_pointer: "sk-design/z_archive/014-template-conformance/007-hub-root/005-benchmark"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_036-deep-loop-innovation_006-runtime-docs-and-integrity-hardening_007-improvement-promotion-authority_spec.md:15:    packet_pointer: "system-deep-loop/036-deep-loop-innovation/006-runtime-docs-and-integrity-hardening/007-improvement-promotion-authority"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_sk-communication_001-sk-communication-creation_027-evaluation-and-release-gate_spec.md:13:    packet_pointer: "sk-communication/001-sk-communication-creation/027-evaluation-and-release-gate"
@@ -23545,7 +23543,7 @@ exec
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_sk-design_z_archive_014-template-conformance_007-hub-root_001-identity-and-registry_spec.md:11:    packet_pointer: "sk-design/z_archive/014-template-conformance/007-hub-root/001-identity-and-registry"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-speckit_026-graph-and-context-optimization_007-mcp-daemon-reliability_034-rebuild-sentinel-corruption-handling_spec.md:14:    packet_pointer: "system-speckit/026-graph-and-context-optimization/007-mcp-daemon-reliability/034-rebuild-sentinel-corruption-handling"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-speckit_028-memory-search-intelligence_003-spec-data-quality_017-graph-metadata-child-drift-audit-and-harden_spec.md:14:    packet_pointer: "system-speckit/028-memory-search-intelligence/003-spec-data-quality/017-graph-metadata-child-drift-audit-and-harden"
-.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_cli-external-orchestration_z_archive_030-cli-cursor-creation_009-cursor-hooks-lifecycle_004-hooks-manual-testing-results_spec.md:9:    packet_pointer: "cli-external-orchestration/z_archive/030-cli-cursor-creation/009-cursor-hooks-lifecycle/004-hooks-manual-testing-results"
+.skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-cli-orchestration_z_archive_030-cli-cursor-creation_009-cursor-hooks-lifecycle_004-hooks-manual-testing-results_spec.md:9:    packet_pointer: "system-cli-orchestration/z_archive/030-cli-cursor-creation/009-cursor-hooks-lifecycle/004-hooks-manual-testing-results"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_036-deep-loop-innovation_006-runtime-docs-and-integrity-hardening_004-alignment-coverage-integrity_spec.md:15:    packet_pointer: "system-deep-loop/036-deep-loop-innovation/006-runtime-docs-and-integrity-hardening/004-alignment-coverage-integrity"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_z_archive_025-deep-loop-gpt-reliability_002-routing-dispatch-and-identity_003-agent-dispatch-hardening_spec.md:14:    packet_pointer: "system-deep-loop/z_archive/025-deep-loop-gpt-reliability/002-routing-dispatch-and-identity/003-agent-dispatch-hardening"
 .skilled/skills/system-spec-kit/runtime/cli/tests/fixtures/anchor-repair-sample/specs_system-deep-loop_z_archive_010-deep-context-gathering_008-deep-loop-folder-binding_spec.md:14:    packet_pointer: "system-deep-loop/z_archive/010-deep-context-gathering/008-deep-loop-folder-binding"

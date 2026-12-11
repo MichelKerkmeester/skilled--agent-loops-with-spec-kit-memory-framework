@@ -41,7 +41,7 @@ _memory:
 | Aspect | Value |
 |--------|-------|
 | **Workflow** | Direct implementation on `skilled/v4.0.0.0`, no worktree (per parent packet operator choice) |
-| **Authority** | `cli-external-orchestration`, touching `.opencode/hooks/` and 2 skill-owned hook trees |
+| **Authority** | `system-cli-orchestration`, touching `.opencode/hooks/` and 2 skill-owned hook trees |
 | **Verification** | `readlink`/realpath resolution checks, `validate_document.py`, live OpenCode session smoke test |
 
 ### Overview

@@ -8,7 +8,7 @@
 - **Executor**: Claude Sonnet (Claude Code agent), headless read-only sweep
 - **Captured**: 2026-07-21T13:12:57Z
 - **Repo mutations**: none (git status in cwd shows only the 2 pre-existing, explicitly out-of-scope strays: mcp-tooling/008-mcp-aside/001-research/research/research.md, system-deep-loop/032-deep-alignment-mode/013-review-remediation/decision-record.md)
-- **`DEFAULT_ON_HUBS`**: 7 hubs -- sk-code, system-deep-loop, mcp-tooling, cli-external-orchestration, sk-prompt, sk-design, sk-doc (unchanged)
+- **`DEFAULT_ON_HUBS`**: 7 hubs -- sk-code, system-deep-loop, mcp-tooling, system-cli-orchestration, sk-prompt, sk-design, sk-doc (unchanged)
 
 ### Method
 

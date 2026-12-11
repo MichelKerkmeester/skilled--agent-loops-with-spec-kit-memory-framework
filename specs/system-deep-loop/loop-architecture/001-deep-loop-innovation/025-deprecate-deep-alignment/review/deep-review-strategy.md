@@ -210,7 +210,7 @@ Audit focus (operator-bound): (a) correctness and completeness of the removal â€
 
 ## 15. FILES UNDER REVIEW
 <!-- MACHINE-OWNED: START -->
-Scope is commit-derived (154 existing files + 182 deleted paths across 7 commits). Full list: specs/system-deep-loop/loop-architecture/001-deep-loop-innovation/025-deprecate-deep-alignment/review/scope-files.txt. Areas: .opencode (commands/deep + assets, skills system-deep-loop/sk-doc/cli-external-orchestration, agents, bin compiled-routing, hooks, plugins tests), specs (036-deep-loop-innovation children 023/024/025), .claude, README.md.
+Scope is commit-derived (154 existing files + 182 deleted paths across 7 commits). Full list: specs/system-deep-loop/loop-architecture/001-deep-loop-innovation/025-deprecate-deep-alignment/review/scope-files.txt. Areas: .opencode (commands/deep + assets, skills system-deep-loop/sk-doc/system-cli-orchestration, agents, bin compiled-routing, hooks, plugins tests), specs (036-deep-loop-innovation children 023/024/025), .claude, README.md.
 <!-- MACHINE-OWNED: END -->
 
 ## 16. REVIEW BOUNDARIES

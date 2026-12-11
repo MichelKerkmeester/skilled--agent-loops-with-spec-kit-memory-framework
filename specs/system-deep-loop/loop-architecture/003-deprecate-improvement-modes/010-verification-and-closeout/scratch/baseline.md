@@ -6,7 +6,7 @@ Captured 2026-10-10 with `scratchpad/gates.sh` and `scratchpad/gates2.sh`. Exit 
 |------|------|--------|
 | runtime-vitest | 0 | 175 files, 2896 passed, 8 skipped, 1448 s |
 | advisor-vitest | 1 | 7 failed, 1006 passed, 6 skipped. Failing: cli-parity ten prompts, compiled-route option (2), divergence ratchet (2), 195-prompt corpus parity, graph health |
-| bin-vitest | 1 | 1 failed, 45 passed: move simulation cannot resolve hub `cli-classifier` |
+| bin-vitest | 1 | 1 failed, 45 passed: move simulation cannot resolve a hub |
 | deep-improvement-vitest | 1 | 5 failed (timeouts in `d4-agreement.vitest.ts`), 496 passed. Suite is deleted in phase 005 |
 | plugin-guards | 0 | |
 | git-hook-tests | 0 | |

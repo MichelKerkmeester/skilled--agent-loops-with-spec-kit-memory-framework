@@ -112,5 +112,4 @@ An Opus medium agent built the held-pair change and found that the floor kept th
 
 1. **The Python fallback re-derives the flag the old way.** When the advisor falls back to `skill_advisor.py`, the brief has no scorer verdict and clusters by the plain 0.05 rule. Port the floor rule to the twin if that path matters.
 2. **A related uncertainty bump keeps the floor noise.** `fusion.ts` adds 0.04 uncertainty when adjacent candidates' confidences are within 0.05, which floored skills still trigger.
-3. **cli-classifier replay baselines will move.** They build clusters from `ambiguousWith`; refresh them on their next run.
 <!-- /ANCHOR:limitations -->

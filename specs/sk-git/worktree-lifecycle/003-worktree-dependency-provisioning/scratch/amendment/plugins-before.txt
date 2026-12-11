@@ -376,7 +376,6 @@ Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/mic
 ✖ opencode-goal queues its continuation through session.prompt (2.614708ms)
 ✖ opencode-goal records v2 assistant evidence and token usage from session events (4.398833ms)
 ✖ system-skill-advisor clears session transform dedup after compaction (19.525042ms)
-✖ classifier-injection-screen registers v2 hooks (11.546375ms)
 ✖ cli-dispatch-audit registers v2 hooks (22.788084ms)
 ✖ codex-hooks-watchdog registers v2 hooks (3.925625ms)
 ✖ mcp-route-guard registers v2 hooks (2.104875ms)
@@ -398,7 +397,6 @@ Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/mic
 
 ✖ failing tests:
 
-test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:64:1
 ✖ OpenCode plugin exports only the default plugin factory (116.486208ms)
   Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/147-dispatch-adapter-test-repair/.opencode/plugins/lib/v2-bridge.js
       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
@@ -414,7 +412,6 @@ test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:64:1
     code: 'ERR_MODULE_NOT_FOUND'
   }
 
-test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:74:1
 ✖ OpenCode plugin: a webfetch advisory is buffered and drained once by the next transform (1.063875ms)
   Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/147-dispatch-adapter-test-repair/.opencode/plugins/lib/v2-bridge.js
       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
@@ -430,7 +427,6 @@ test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:74:1
     code: 'ERR_MODULE_NOT_FOUND'
   }
 
-test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:100:1
 ✖ OpenCode plugin: non-webfetch tools are never screened (0.879792ms)
   Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/147-dispatch-adapter-test-repair/.opencode/plugins/lib/v2-bridge.js
       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
@@ -446,7 +442,6 @@ test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:100:1
     code: 'ERR_MODULE_NOT_FOUND'
   }
 
-test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:117:1
 ✖ OpenCode plugin: buffered advisories stay with their session and never leak (1.1095ms)
   Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/147-dispatch-adapter-test-repair/.opencode/plugins/lib/v2-bridge.js
       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
@@ -462,7 +457,6 @@ test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:117:1
     code: 'ERR_MODULE_NOT_FOUND'
   }
 
-test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:135:1
 ✖ OpenCode plugin: a transform without a sessionID drains the only pending session (2.103542ms)
   Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/147-dispatch-adapter-test-repair/.opencode/plugins/lib/v2-bridge.js
       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
@@ -478,7 +472,6 @@ test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:135:1
     code: 'ERR_MODULE_NOT_FOUND'
   }
 
-test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:156:1
 ✖ OpenCode plugin: a sessionless transform drains nothing while several sessions wait (1.523875ms)
   Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/147-dispatch-adapter-test-repair/.opencode/plugins/lib/v2-bridge.js
       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
@@ -494,7 +487,6 @@ test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:156:1
     code: 'ERR_MODULE_NOT_FOUND'
   }
 
-test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:174:1
 ✖ OpenCode plugin: the per-session buffer stays bounded and keeps the newest advisories (1.043ms)
   Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/147-dispatch-adapter-test-repair/.opencode/plugins/lib/v2-bridge.js
       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
@@ -510,7 +502,6 @@ test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:174:1
     code: 'ERR_MODULE_NOT_FOUND'
   }
 
-test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:198:1
 ✖ OpenCode plugin: a null screen verdict buffers nothing (0.934708ms)
   Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/147-dispatch-adapter-test-repair/.opencode/plugins/lib/v2-bridge.js
       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
@@ -526,7 +517,6 @@ test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:198:1
     code: 'ERR_MODULE_NOT_FOUND'
   }
 
-test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:210:1
 ✖ OpenCode plugin: a failing screen is silent and fails open (1.163375ms)
   Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/147-dispatch-adapter-test-repair/.opencode/plugins/lib/v2-bridge.js
       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
@@ -542,7 +532,6 @@ test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:210:1
     code: 'ERR_MODULE_NOT_FOUND'
   }
 
-test at .opencode/plugins/tests/classifier-injection-screen.test.cjs:228:1
 ✖ OpenCode plugin: the kill switch makes both hooks full no-ops (1.610834ms)
   Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/147-dispatch-adapter-test-repair/.opencode/plugins/lib/v2-bridge.js
       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
@@ -4621,7 +4610,6 @@ test at .opencode/plugins/tests/v2-hard-plugins.test.cjs:615:1
   }
 
 test at .opencode/plugins/tests/v2-registration.test.cjs:68:3
-✖ classifier-injection-screen registers v2 hooks (11.546375ms)
   Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'zod' imported from /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/147-dispatch-adapter-test-repair/.opencode/plugins/lib/v2-bridge.js
       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
       at packageResolve (node:internal/modules/esm/resolve:784:25)

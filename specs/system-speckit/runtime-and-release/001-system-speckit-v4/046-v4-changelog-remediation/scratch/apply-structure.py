@@ -138,7 +138,6 @@ GLANCE = [
     "- **Gate 3 asks four options.** Existing, New, Related and Skip.",
     "- **Deep loops, one home.** Research, review, ai-council, agent-improvement and the benchmark run as one skill, on any executor you name, several in parallel, with every run replayable from a typed evidence ledger.",
     "- **Fan-outs never rewind your files.** A lane that writes outside its own directory leaves your tree exactly as it was and drops a copy of what it wrote into a quarantine you can read.",
-    "- **Two hubs graduated.** `cli-jev` answers judgment questions through the `jev` CLI, and `cli-orca` bridges Orca's eight official skills. Both are standalone skills now.",
     L[37],  # Sign in, not API keys (verbatim)
     L[41],  # One code skill, two axes (verbatim)
     L[44],  # Every bridge, one hub (verbatim)

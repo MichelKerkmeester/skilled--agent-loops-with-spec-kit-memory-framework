@@ -25,7 +25,7 @@ contextType: "general"
 | **Branch** | `main` |
 | **Parent Spec** | ../spec.md |
 | **Phase** | 14 of 18 |
-| **Predecessor** | 013-cli-external-orchestration |
+| **Predecessor** | 013-system-cli-orchestration |
 | **Successor** | 015-cli-claude-code |
 | **Handoff Criteria** | Every scenario below passes the package validator and one live runner pass on opencode |
 <!-- /ANCHOR:metadata -->

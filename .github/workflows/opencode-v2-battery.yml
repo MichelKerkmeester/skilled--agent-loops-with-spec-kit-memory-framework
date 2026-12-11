@@ -23,10 +23,10 @@ on:
       - '.opencode/commands/doctor/scripts/opencode-version-battery.cjs'
       - '.skilled/commands/doctor/scripts/tests/opencode-version-battery.test.cjs'
       - '.opencode/commands/doctor/scripts/tests/opencode-version-battery.test.cjs'
-      - '.skilled/skills/cli-external-orchestration/cli-opencode/**'
-      - '.opencode/skills/cli-external-orchestration/cli-opencode/**'
-      - '.skilled/skills/cli-external-orchestration/**/*.md'
-      - '.opencode/skills/cli-external-orchestration/**/*.md'
+      - '.skilled/skills/system-cli-orchestration/cli-opencode/**'
+      - '.opencode/skills/system-cli-orchestration/cli-opencode/**'
+      - '.skilled/skills/system-cli-orchestration/**/*.md'
+      - '.opencode/skills/system-cli-orchestration/**/*.md'
       - '.github/actions/**'
       - '.github/workflows/opencode-v2-battery.yml'
   push:
@@ -48,10 +48,10 @@ on:
       - '.opencode/commands/doctor/scripts/opencode-version-battery.cjs'
       - '.skilled/commands/doctor/scripts/tests/opencode-version-battery.test.cjs'
       - '.opencode/commands/doctor/scripts/tests/opencode-version-battery.test.cjs'
-      - '.skilled/skills/cli-external-orchestration/cli-opencode/**'
-      - '.opencode/skills/cli-external-orchestration/cli-opencode/**'
-      - '.skilled/skills/cli-external-orchestration/**/*.md'
-      - '.opencode/skills/cli-external-orchestration/**/*.md'
+      - '.skilled/skills/system-cli-orchestration/cli-opencode/**'
+      - '.opencode/skills/system-cli-orchestration/cli-opencode/**'
+      - '.skilled/skills/system-cli-orchestration/**/*.md'
+      - '.opencode/skills/system-cli-orchestration/**/*.md'
       - '.github/actions/**'
       - '.github/workflows/opencode-v2-battery.yml'
   workflow_dispatch:
@@ -114,9 +114,9 @@ jobs:
           node --test \
             .skilled/bin/tests/opencode-config-shape.test.cjs \
             .skilled/commands/doctor/scripts/tests/opencode-version-battery.test.cjs \
-            .skilled/skills/cli-external-orchestration/cli-opencode/scripts/tests/default-model-id.test.cjs \
-            .skilled/skills/cli-external-orchestration/cli-opencode/scripts/tests/opencode-models-form.test.cjs \
-            .skilled/skills/cli-external-orchestration/cli-opencode/scripts/tests/opencode-setup-classify.test.cjs
+            .skilled/skills/system-cli-orchestration/cli-opencode/scripts/tests/default-model-id.test.cjs \
+            .skilled/skills/system-cli-orchestration/cli-opencode/scripts/tests/opencode-models-form.test.cjs \
+            .skilled/skills/system-cli-orchestration/cli-opencode/scripts/tests/opencode-setup-classify.test.cjs
 
       # The package installs into its own prefix and the battery reaches the
       # binary by its full path, so a runner image's own `opencode` cannot answer.

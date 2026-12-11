@@ -81,8 +81,8 @@ No document states a roster or count that its own registry or the executor confi
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.opencode/skills/cli-external-orchestration/ROUTER.md` | Modify | Seventh kind in the parenthetical, the leaf bullets and the disambiguation rule |
-| `.opencode/skills/cli-external-orchestration/SKILL.md` | Modify | The contradicting count replaced by its registry source |
+| `.opencode/skills/system-cli-orchestration/ROUTER.md` | Modify | Seventh kind in the parenthetical, the leaf bullets and the disambiguation rule |
+| `.opencode/skills/system-cli-orchestration/SKILL.md` | Modify | The contradicting count replaced by its registry source |
 | `.opencode/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md, deep-research/.../loop-protocol.md` | Modify | Adapter lists naming every kind, sourced to the executor config |
 | `.opencode/skills/system-deep-loop/runtime/feature-catalog/fanout/fanout-run.md` | Modify | Kind list corrected, duplicate name removed, count replaced by its source |
 | `.opencode/commands/deep/assets/compiled/deep-review.contract.md, deep-research.contract.md` | Regenerate | Digest the edited protocols |

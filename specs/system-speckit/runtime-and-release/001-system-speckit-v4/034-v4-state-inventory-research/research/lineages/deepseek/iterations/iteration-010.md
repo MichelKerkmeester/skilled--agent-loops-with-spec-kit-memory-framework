@@ -7,7 +7,7 @@ Walk CHANGELOG-v4.0.0.0.md section by section; for every checkable claim record 
 
 | Draft section | Claim | Verdict | Actual state | SOURCE |
 |---|---|---|---|---|
-| Intro (L7) | "Seven hubs now share the same two-axis form" | STALE | Six hubs (cli-external-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, system-deep-loop); sk-prompt is standalone | hub scan (it.1) |
+| Intro (L7) | "Seven hubs now share the same two-axis form" | STALE | Six hubs (system-cli-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, system-deep-loop); sk-prompt is standalone | hub scan (it.1) |
 | Intro (L7) | "routes correctly all thirteen times out of thirteen" | UNVERIFIED | Router-replay claim; not executable here | — |
 | Intro (L11) | "memory_search, memory_save ... behave as before" | FALSE | No memory commands; /speckit:search is the retrieval front door | commands/speckit (it.2) |
 | Intro (L11) | "/interface:* families ... behave as before" | FALSE | /interface:* deprecated (commit 4ac89951ca1); /design:{chart,diagram,extract} today | git log (it.9) |

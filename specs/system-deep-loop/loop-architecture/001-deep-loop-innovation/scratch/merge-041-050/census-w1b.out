@@ -211,9 +211,9 @@ Note: `plan.md:185` is an executable instruction ("Remove `specs/system-deep-loo
 **Sibling references from this tree**: none — 0 for all nine.
 
 **External referrers**
-- `specs/cli-external-orchestration/073-cli-pi-build-brief-and-blackhole/spec.md` | md-rewrite | :36 | historical-narrative (incident record)
-- `specs/cli-external-orchestration/073-…/description.json` | derived-json-regen | :4, :10 | historical (derived from spec)
-- `specs/cli-external-orchestration/073-…/graph-metadata.json` | derived-json-regen | :193 | historical
+- `specs/system-cli-orchestration/073-cli-pi-build-brief-and-blackhole/spec.md` | md-rewrite | :36 | historical-narrative (incident record)
+- `specs/system-cli-orchestration/073-…/description.json` | derived-json-regen | :4, :10 | historical (derived from spec)
+- `specs/system-cli-orchestration/073-…/graph-metadata.json` | derived-json-regen | :193 | historical
 - `specs/system-speckit/033-system-speckit-v4/042-v4-doc-freshness/implementation-summary.md` | md-rewrite | :182 | historical-narrative
 - `specs/system-speckit/033-…/042-v4-doc-freshness/research/iterations/iteration-004.md` | ledger-artifact-leave | :9 | historical
 - `specs/system-speckit/033-…/042-v4-doc-freshness/research/research.md` | ledger-artifact-leave | :242 | historical
@@ -226,7 +226,7 @@ Note: `plan.md:185` is an executable instruction ("Remove `specs/system-deep-loo
 
 ## 3. Exception list
 
-- `specs/cli-external-orchestration/071-cli-hermes-creation/001-deep-research/research/lineages/swe2/containment/quarantine/…/system-deep-loop/…` — ~10 nested files return `File name too long (os error 63)`; unreadable/unclassifiable. Nested copies reference `045-…`, not 046–050 in any readable file. `specs/cli-external-orchestration/071-…/research/lineages/swe2/containment/quarantine/content/…` (sample error path).
+- `specs/system-cli-orchestration/071-cli-hermes-creation/001-deep-research/research/lineages/swe2/containment/quarantine/…/system-deep-loop/…` — ~10 nested files return `File name too long (os error 63)`; unreadable/unclassifiable. Nested copies reference `045-…`, not 046–050 in any readable file. `specs/system-cli-orchestration/071-…/research/lineages/swe2/containment/quarantine/content/…` (sample error path).
 - `050-spec-protocol-ledger-events/scratch/verification-brief.md:72` and `…/verification-gemini-3-8-flash-high.md:28` — classed `other-exception` (historical scratch report/brief); orchestrator to decide rewrite-vs-leave.
 - 036 merge workspace files (`worklist.md`, `baseline-file-counts.txt`, `prompt-w1a/b.md`, `brief-w1a/b.md`) — classed `other-exception` (merge workspace) rather than `md-rewrite`; they are the census's own records.
 - `.git/COMMIT_EDITMSG:32` — classed `ledger-artifact-leave` by judgment (git-internal bytes must not change).
@@ -235,6 +235,6 @@ Note: `plan.md:185` is an executable instruction ("Remove `specs/system-deep-loo
 
 ## 4. Method line
 
-Searches run: per-slug and combined 5-slug sweeps (`046-`…`050-` slugs) scoped to each of the five packet trees, 036, 037, `z_archive`, parent `description.json`/`graph-metadata.json`; `specs` with glob `!**/system-deep-loop/**`; per-track sweeps (`agents`, `cli-external-orchestration` incl. 071/073, `sk-communication/006`, `sk-doc`, `system-speckit`, and root-level non-specs with `!specs/**`); `.skilled`, `.git`, `.pi`, `.claude`, `.codex`, `.cursor`, `.devin`, `.hermes`, `repo-rules`, `.github`, `barter`, `a_nobel_en_zn`, root `*.md`/`*.json`, both frontmatter manifests; variant greps `\.skilled/specs/…`, `\.opencode/specs/…`, `Public/specs/…`; 049 file-type passes `**/*.md`, `**/*.json`, `**/*.jsonl`, `**/*.frame`, `**/logs/**`, `**/*.err`, `**/*.txt`, `**/*.lock`, plus `!**/review/**` and `**/review/**`; per-lineage scoped passes for wave1-glm/wave1-deepseek/wave2-glm/wave2-deepseek/swe2; containment finds `**/containment/**/system-deep-loop/<slug>/**` for all five slugs; cross-scope checks of 041–045 slugs inside the five trees and vice versa.
+Searches run: per-slug and combined 5-slug sweeps (`046-`…`050-` slugs) scoped to each of the five packet trees, 036, 037, `z_archive`, parent `description.json`/`graph-metadata.json`; `specs` with glob `!**/system-deep-loop/**`; per-track sweeps (`agents`, `system-cli-orchestration` incl. 071/073, `sk-communication/006`, `sk-doc`, `system-speckit`, and root-level non-specs with `!specs/**`); `.skilled`, `.git`, `.pi`, `.claude`, `.codex`, `.cursor`, `.devin`, `.hermes`, `repo-rules`, `.github`, `barter`, `a_nobel_en_zn`, root `*.md`/`*.json`, both frontmatter manifests; variant greps `\.skilled/specs/…`, `\.opencode/specs/…`, `Public/specs/…`; 049 file-type passes `**/*.md`, `**/*.json`, `**/*.jsonl`, `**/*.frame`, `**/logs/**`, `**/*.err`, `**/*.txt`, `**/*.lock`, plus `!**/review/**` and `**/review/**`; per-lineage scoped passes for wave1-glm/wave1-deepseek/wave2-glm/wave2-deepseek/swe2; containment finds `**/containment/**/system-deep-loop/<slug>/**` for all five slugs; cross-scope checks of 041–045 slugs inside the five trees and vice versa.
 
 CENSUS RETURN COMPLETE

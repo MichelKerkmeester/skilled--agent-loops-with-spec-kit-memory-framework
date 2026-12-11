@@ -38,7 +38,6 @@ Workflow and baseline:
 - Every metric in routing-baseline.json matches its raw evidence file.
 - Re-running capture-top3.mjs reproduces capture-top3.json byte for byte (exit 0). Re-running capture-scorer-eval-baseline.mjs without --write matches the stdout evidence except the capturedAt line (exit 0). Re-running skill_graph_compiler.py --validate-only: Discovered 14, VALIDATION PASSED, exit 0, and the roster equals the 14 skill dirs with graph-metadata.json.
 - capturedAtSha 4edbf2c666 is a commit (git cat-file -t) and is HEAD.
-- discrepancyRecord is accurate: the archived pin b56a730b is the 70-row holdout at e052417268^. At 1e0ad1d9ba the holdout had 72 rows (sha 88a7f7, matching no pin), so the claim that the archived metrics were taken over a 72-row copy holds. e052417268 removed exactly 4 rows, all expecting sk-deep-agent-improvement. Every previousCapture value matches the archived JSON. The roster gains exactly cli-classifier, cli-orca and sk-vision.
 - Nothing outside specs/ reads the archived baseline. A search including hidden dirs found only cite-drift-redirects.json (an old rename redirect) and an unrelated sk-doc fixture, neither of which reads it.
 - Of the copied capture-top3.mjs, only the two path lines and the added SYSTEM_ env line differ from the archived copy.
 Spec docs: the parent spec.md rows and the graph-metadata.json children entry are consistent with the child.

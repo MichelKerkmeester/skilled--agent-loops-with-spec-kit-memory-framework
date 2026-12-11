@@ -16,40 +16,7 @@
     }
   },
   "mergedVerdict": "PASS",
-  "openFindings": [
-    {
-      "findingId": "LUNA-CODEX-02-P2-001",
-      "severity": "P2",
-      "title": "Page byte size is unbounded before screening timeout",
-      "file": ".skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs",
-      "line": 106,
-      "description": "",
-      "findingClass": null,
-      "deltaStatus": null,
-      "scopeProof": null,
-      "affectedSurfaceHints": [],
-      "contentHash": null,
-      "dimension": "correctness",
-      "firstSeen": 2,
-      "lastSeen": 2,
-      "status": "active",
-      "transitions": [
-        {
-          "iteration": 2,
-          "from": null,
-          "to": "P2",
-          "reason": "Initial discovery (delta)"
-        }
-      ],
-      "dimensions": [
-        "correctness"
-      ],
-      "mergedFindingIds": [],
-      "_lineages": [
-        "luna-codex"
-      ]
-    }
-  ],
+  "openFindings": [],
   "resolvedFindings": [],
   "findingsBySeverity": {
     "P0": 0,

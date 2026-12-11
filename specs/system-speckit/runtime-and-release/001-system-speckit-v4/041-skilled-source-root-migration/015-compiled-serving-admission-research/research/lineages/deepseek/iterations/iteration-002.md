@@ -23,7 +23,7 @@ Across the five admitted hubs, 74 playbook scenario files carry `expected_workfl
 | `sk-code` | 1 | 1 | 0 | 0 |
 | `system-deep-loop` | 21 | 18 | 0 | 3 |
 | `mcp-tooling` | 16 | 15 | 1 | 0 |
-| `cli-external-orchestration` | 10 | 5 | 1 | 4 |
+| `system-cli-orchestration` | 10 | 5 | 1 | 4 |
 | `sk-doc` | 26 | 25 | 0 | 1 |
 | **Total** | **74** | **64** | **2** | **8** |
 
@@ -80,7 +80,7 @@ canary corpus shows all four actions in play: across the five hubs' `canary-case
 ### F2.4 — Defer must count as an assertion, not be excluded
 
 There are exactly 2 defer scenarios in the admitted corpus (`mcp-tooling` MT-004 and one
-`cli-external-orchestration` scenario; gold `expected_workflow_mode: defer`, `expected_leaf_resources: []`).
+`system-cli-orchestration` scenario; gold `expected_workflow_mode: defer`, `expected_leaf_resources: []`).
 A defer scenario asserts a **negative**: an ambiguous prompt must not silently route. Correct scoring
 mirrors the retired `scoreHubRoute`:
 
@@ -98,7 +98,7 @@ trade.
 
 ### F2.5 — Holdout and negative scenarios: count in the verdict, report the partition, never exclude silently
 
-- **Holdout** — 19 scenarios across the admitted hubs (`mcp-tooling` 7, `cli-external-orchestration` 2,
+- **Holdout** — 19 scenarios across the admitted hubs (`mcp-tooling` 7, `system-cli-orchestration` 2,
   `sk-doc` 10); their files declare `blindToRouterKeywords: true` plus `blindExceptions`. The retired
   scorer's partition: fitted = routing + negative, holdout excluded from the headline aggregate, and
   `generalizationGap = fitted − holdout`. Admission should require zero drift on **all** stages and

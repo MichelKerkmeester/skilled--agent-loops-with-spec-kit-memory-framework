@@ -12,7 +12,7 @@ trigger_phrases:
   - "what only the operator can verify"
 importance_tier: important
 contextType: implementation
-version: 1.2.1.1
+version: 1.2.2.0
 ---
 
 # Evidence and proof
@@ -145,7 +145,7 @@ is a **claim to confirm against the real symptom**, not a fact to act on. Acting
 unconfirmed finding produces a fix for a bug that was never there, plus a diff nobody
 can explain. Confirming the symptom is
 [`root-cause-and-debugging.md`](root-cause-and-debugging.md), and a delegate's return is
-[`delegation-and-orchestration.md`](../../../../cli-external-orchestration/shared/references/delegation-and-orchestration.md).
+[`delegation-and-orchestration.md`](../../../../system-cli-orchestration/shared/references/delegation-and-orchestration.md).
 
 ---
 

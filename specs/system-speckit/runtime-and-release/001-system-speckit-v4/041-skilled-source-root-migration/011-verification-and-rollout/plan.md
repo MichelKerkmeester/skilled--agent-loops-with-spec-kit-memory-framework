@@ -187,7 +187,7 @@ for h in ~/.config/git/hooks/*; do
 done
 ```
 
-Then check that each path phase 010 recorded for `~/.hermes/config.yaml`, `~/.codex/hooks.json` and `~/.codex/config.toml` exists (`../001-deep-research/research/research.md:61-65`), printing paths only. Run `devin skills list`, `hermes skills list` and `opencode debug skill` from the primary and confirm the reported skill paths sit under `.skilled/` or a kept compatibility path (`.opencode/skills/cli-external-orchestration/cli-opencode/references/cli-reference.md:78`). Re-run G13 in the primary, because a strict run inside a worktree is not trusted on its own (`../001-deep-research/research/research.md:135`, `:179`).
+Then check that each path phase 010 recorded for `~/.hermes/config.yaml`, `~/.codex/hooks.json` and `~/.codex/config.toml` exists (`../001-deep-research/research/research.md:61-65`), printing paths only. Run `devin skills list`, `hermes skills list` and `opencode debug skill` from the primary and confirm the reported skill paths sit under `.skilled/` or a kept compatibility path (`.opencode/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md:78`). Re-run G13 in the primary, because a strict run inside a worktree is not trusted on its own (`../001-deep-research/research/research.md:135`, `:179`).
 
 ### 4.5 Cleanup
 
@@ -243,7 +243,7 @@ These assets are safe to probe. `/speckit:search` allows only Bash, Read, Grep a
 
 **Resolve.** Record `realpath` for `.claude/skills/sk-git/SKILL.md`, `.pi/skills/sk-git/SKILL.md`, `.opencode/skills/sk-git/SKILL.md`, `.claude/commands/speckit/search.md`, `.cursor/commands/speckit-search.md`, `.opencode/commands/speckit/search.md`, `.hermes/agents/context.md`, `.opencode/agents/context.md`, `.cursor/agents/context.md` and `.devin/agents/context/AGENT.md`. The first eight must resolve under `$W/.skilled/`. The last two resolve to `.claude/agents/context.md` (`.cursor/SYNC.md:31`, `.devin/SYNC.md:29`) unless 004 moved the fork. Grep the three pointer stubs (`.codex/prompts/speckit-search.md`, `.pi/prompts/speckit-search.md`, `.hermes/prompts/speckit-search.md`) for the command path they name.
 
-**Run.** Citations that start with `cli-` in the table and code below are relative to `.opencode/skills/cli-external-orchestration/`. One wrapper keeps every cell bounded, child-marked and logged:
+**Run.** Citations that start with `cli-` in the table and code below are relative to `.opencode/skills/system-cli-orchestration/`. One wrapper keeps every cell bounded, child-marked and logged:
 
 ```bash
 run_cell() {   # usage: run_cell <cell-id> <command...>
@@ -255,7 +255,7 @@ run_cell() {   # usage: run_cell <cell-id> <command...>
 
 | Runtime | Skill cell | Command cell | Agent cell | Negative control |
 |---------|------------|--------------|------------|------------------|
-| Claude Code | Skills link (`.claude/SYNC.md:27`) | Per-file command link (`.claude/SYNC.md:26`). Print-mode expansion is UNKNOWN | `--agent` on the fork (`.claude/SYNC.md:32`, `.opencode/skills/cli-external-orchestration/cli-claude-code/SKILL.md:239`) | Bare probe, no load |
+| Claude Code | Skills link (`.claude/SYNC.md:27`) | Per-file command link (`.claude/SYNC.md:26`). Print-mode expansion is UNKNOWN | `--agent` on the fork (`.claude/SYNC.md:32`, `.opencode/skills/system-cli-orchestration/cli-claude-code/SKILL.md:239`) | Bare probe, no load |
 | Codex | No skills directory (`.codex/SYNC.md:36`), reached through AGENTS.md routing | Generated pointer stub (`.codex/SYNC.md:29`, `:38-45`) | TOML personas are TUI-only (`cli-codex/SKILL.md:250`). Proof is the regenerated copy plus `sync-agents.cjs --check` | Bare probe |
 | Cursor | Discovery path UNKNOWN in repo docs | `/speckit-search` command link (`.cursor/SYNC.md:32`) | Subagent on the fork (`.cursor/SYNC.md:31`) | `--mode ask` bare probe |
 | Devin | Native skill scan (`.devin/SYNC.md:39`) | No command surface by design (`.devin/SYNC.md:20`). Proof is the `devin skills list` path | Subagent on the fork (`.devin/SYNC.md:29`) | Bare probe |
@@ -601,7 +601,7 @@ Parent D3 sets the split (`../goal.md:48`): DeepSeek V4.1 Flash max on cli-pi ta
 | Evidence review before the push (T027) | GPT-5.6 Sol, cli-codex, read-only sandbox | Second model family on the whole evidence set |
 | Canary smoke, gates, independent check, pushes, CI verdicts, reconcile, cleanup | Orchestrator | Mutating, publishing or verdict-bearing work stays with the session that is accountable for it |
 
-**DeepSeek unit dispatch.** Stdin is closed, `--offline` is passed and the model carries its provider (`.opencode/skills/cli-external-orchestration/cli-pi/SKILL.md:9`, `:17`, `:21`). The LLM Gateway route accepts `max` (`cli-pi/references/providers-and-models.md:113`).
+**DeepSeek unit dispatch.** Stdin is closed, `--offline` is passed and the model carries its provider (`.opencode/skills/system-cli-orchestration/cli-pi/SKILL.md:9`, `:17`, `:21`). The LLM Gateway route accepts `max` (`cli-pi/references/providers-and-models.md:113`).
 
 ```bash
 AI_SESSION_CHILD=1 SYSTEM_SPEC_GATE_ENFORCE=0 pi -p --offline \
@@ -620,7 +620,7 @@ Each brief is short and literal. It carries:
 
 The units run one at a time, and each return is verified before the next dispatch. The exit status says the process ended, nothing more. The TSV must exist with the exact header, its row count must match the unit's hit count, every `residue` row is opened at its `path:line` and a disagreement with the deterministic reclassifier is settled by reading the file, never by averaging. A failed return is re-dispatched with the brief corrected or recorded as a finding, never dropped.
 
-**GPT-5.6 review dispatch** (`.opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:206-212`, read-only sandbox per `:269`).
+**GPT-5.6 review dispatch** (`.opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:206-212`, read-only sandbox per `:269`).
 
 ```bash
 AI_SESSION_CHILD=1 SYSTEM_SPEC_GATE_ENFORCE=0 codex exec --model gpt-5.6-sol \

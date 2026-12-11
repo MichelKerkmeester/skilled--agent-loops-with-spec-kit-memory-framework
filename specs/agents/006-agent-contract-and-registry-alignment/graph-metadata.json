@@ -51,7 +51,7 @@
       ".skilled/bin/sync-agent-roster.cjs",
       ".github/workflows/agent-mirror-sync.yml",
       ".skilled/skills/sk-doc/sk-create-agent/assets/agent-template.md",
-      ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
       ".skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md",
       "001-fix-agent-contract-contradictions/goal.md",
       "002-agent-registry-and-generated-rosters/goal.md",
@@ -118,7 +118,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
         "source": "derived"
       },
       {
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "The eleven files in `.skilled/agents/` define how every agent in this repository behaves, and an audit on 2026-11-14 found five kinds of defect in them",
     "created_at": "2026-11-14T11:36:20Z",
-    "last_save_at": "2026-11-19T17:35:01.110Z",
+    "last_save_at": "2026-12-11T15:08:49.141Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,10 +216,10 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:fd38bd0bbf5632a8ab6f89c46760b15bd33857f0564983cf0463cdf13dd2dc26",
+    "source_fingerprint": "sha256:5a195ac5460321d85591525212b96e4b4ac13570ac0f5af4d47c379ca00fc882",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "833904aa051c5c53e50624fa942712bcb01a47d0c50749cee6716532d936a650",
+      "spec.md": "2a34a7608a3cfb7f5a646aac004d984d9357a35c1a90059e5940eb64b9a52c0c",
       "decision-record.md": "e6f5855dedfae7b4571af8ea26eeaa3a6a38d437ec092f9e458d9a009b7be420"
     },
     "last_active_child_id": "agents/006-agent-contract-and-registry-alignment/006-codex-persona-tool-mapping",

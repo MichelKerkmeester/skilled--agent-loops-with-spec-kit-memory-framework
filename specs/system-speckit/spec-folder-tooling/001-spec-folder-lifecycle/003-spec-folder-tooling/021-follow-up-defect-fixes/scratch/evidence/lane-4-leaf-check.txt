@@ -34,7 +34,6 @@ Mutant M4-a (copy of the scripts folder outside the repository, runCheck link ch
 
 Hub check, generate-leaf-manifest.cjs --check on every skill under .skilled/skills that has a leaf-manifest.json
   14 of 14 exit 0 with "leaf-manifest.json OK":
-  cli-classifier, cli-external-orchestration, cli-orca, mcp-code-mode, mcp-tooling, sk-code,
   sk-design, sk-doc, sk-git, sk-prompt, sk-vision, system-deep-loop, system-skill-advisor,
   system-spec-kit.
 

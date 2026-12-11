@@ -40,8 +40,6 @@
       "tasks.md",
       "acceptance-criteria.md",
       "implementation-summary.md",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py",
-      ".skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts",
       ".skilled/skills/README.txt",
       "specs/system-deep-loop/graph-metadata.json",
       ".skilled/changelog/skilled/v4.0.0.4.md",
@@ -79,18 +77,6 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "skill_advisor.py",
-        "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py",
-        "source": "derived"
-      },
-      {
-        "name": "explicit.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts",
         "source": "derived"
       },
       {
@@ -194,11 +180,23 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow Each",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Phase 010 searched for the retired mode and command names",
     "created_at": "2026-10-11T07:17:18Z",
-    "last_save_at": "2026-11-10T05:41:04.528Z",
+    "last_save_at": "2026-12-11T15:09:17.234Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -208,13 +206,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b1952d15ba442dee03c7580aa7b410a99cfdb4a39c8896ab204880c15e408aa0",
+    "source_fingerprint": "sha256:367d628e2516db7fc2c5046c089c604797e2225f9ec2bf0c06ac1e8ea520c505",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "dfcd4b73dff96ddec2c9413046b6db36e688767a9f393aef9769e3c4a94cb820",
       "plan.md": "c64904d24e1b5c64b5515484c8f8849a67a2c70812f04be95b7c6ded8a399839",
       "tasks.md": "dbab92668179516508d881d4f1933edba81804fc624de1fea7634301df688e18",
-      "implementation-summary.md": "0b60f9d0e85d39dd7ddf233214c0b4f88f856158bc196386f3d574d7941804d4"
+      "implementation-summary.md": "2c6d82c807af6c83ba11c0a6e833c7f435b86dc494f8da031f6b7af3e8cad2ec"
     },
     "last_active_at": null
   }

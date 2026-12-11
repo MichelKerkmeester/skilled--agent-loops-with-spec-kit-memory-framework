@@ -1,0 +1,21 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/002-hub-and-track-rename",
+  "description": "Phase 2: hub-and-track-rename",
+  "keywords": [
+    "phase",
+    "hub-and-track-rename"
+  ],
+  "lastUpdated": "2026-12-11T11:09:12.191Z",
+  "specId": "002",
+  "folderSlug": "hub-and-track-rename",
+  "parentChain": [
+    "system-cli-orchestration",
+    "dispatch-surface-maintenance",
+    "006-classifier-removal-and-hub-rename"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "11-12-26_12-09__renamed-hub-track-links-and-text-to-system-cli.md"
+  ]
+}

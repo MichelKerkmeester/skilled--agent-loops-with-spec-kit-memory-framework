@@ -65,7 +65,7 @@ Before this phase, `truncated: true` was the only signal, so you could not tell 
 | `manual-testing-playbook/retrieval/trigger-lookup-total-candidates.md`, `manual-testing-playbook.md` | Created, Modified | Conversational scenario 489 and its row |
 | System-spec-kit `README.md`, retrieval `README.md`, root `README.md` | Modified | Describe the count and the truncated line |
 | `changelog/v2.12.41.0.md`, `SKILL.md` | Created, Modified | Changelog and version 2.12.41.0 |
-| `cli-external-orchestration/feature-catalog/feature-catalog.md` | Modified | Root description now matches its leaf, which cleared a CI-gated catalog failure already on main |
+| `system-cli-orchestration/feature-catalog/feature-catalog.md` | Modified | Root description now matches its leaf, which cleared a CI-gated catalog failure already on main |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -87,7 +87,7 @@ In worktree 335 from `3378c36a06`. The full suite ran first as the baseline (407
 |----------|-----|
 | Print the total only when truncated | An untruncated run already shows every result, so its output stays byte-identical; the benchmark confirmed 0/6 changed |
 | Add the `+N more` line in `/speckit:search` without touching its `STATUS=` line | The critic showed the main user-facing caller hid the new count; leaving the status line alone keeps every parser of it unchanged |
-| Fix the cli-external-orchestration catalog description in this phase | It was a CI-gated P0 already on main, and the phase gate requires 0 open P0; the root line now matches the newer leaf |
+| Fix the system-cli-orchestration catalog description in this phase | It was a CI-gated P0 already on main, and the phase gate requires 0 open P0; the root line now matches the newer leaf |
 | Compare benchmark runs by index sha256 only | The after run happens with the build uncommitted, so a git status count cannot match by design |
 <!-- /ANCHOR:decisions -->
 

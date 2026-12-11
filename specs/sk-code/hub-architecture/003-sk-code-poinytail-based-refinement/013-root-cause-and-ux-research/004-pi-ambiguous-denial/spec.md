@@ -25,7 +25,6 @@ contextType: "general"
 | **Branch** | `worktrees/094-root-cause-ux-research` |
 | **Parent Spec** | ../spec.md |
 | **Phase** | 4 of 6 |
-| **Predecessor** | 003-stale-jev-canary |
 | **Successor** | 005-readme-node-floor |
 | **Handoff Criteria** | Every criterion in this phase's `goal.md` passes and the phase is committed |
 <!-- /ANCHOR:metadata -->

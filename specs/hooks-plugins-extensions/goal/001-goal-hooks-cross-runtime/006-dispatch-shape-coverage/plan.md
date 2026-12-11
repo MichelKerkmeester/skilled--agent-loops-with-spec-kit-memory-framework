@@ -44,7 +44,7 @@ _memory:
 | Aspect | Value |
 |--------|-------|
 | **Workflow** | Direct implementation on `skilled/v4.0.0.0`, no worktree (parent packet operator choice) |
-| **Authority** | `cli-external-orchestration` (`.opencode/hooks/dispatch/` shared concern) |
+| **Authority** | `system-cli-orchestration` (`.opencode/hooks/dispatch/` shared concern) |
 | **Verification** | `node --test`/`npx vitest run` per file's documented runner, full dispatch-family suite re-run, `rg` sweeps for zero remaining duplicates |
 | **Independence** | No functional dependency on phases 001-005 (goal-hook port); a separate, pre-existing dispatch-shape gap |
 
@@ -108,7 +108,7 @@ Read `evaluate()` source -> confirm CHECKS gap -> confirm real command forms per
 ### Phase 2: Shape Registry + Codex Fold-In
 
 - [x] Add `devin -p`/`--print`, `cursor-agent … -p`/`--print`, `pi -p`/`--print` entries to `DISPATCH_SHAPES`. [evidence: `DISPATCH_SHAPES` in `dispatch-audit.mjs` grew from 2 to 6 entries, adding `cli-devin`/`cli-cursor`/`cli-pi` with an intervening-flag class `[^\n;&|]*` that allows flags between the binary and print flag but stops at a shell separator]
-- [x] Move `CODEX_EXEC_SHAPE` into `DISPATCH_SHAPES` (skill `cli-codex`, packetPath `cli-external-orchestration/cli-codex`); remove the local constant and `DISPATCH_SKILLS` composition from the Codex adapter; repoint the adapter to `DISPATCH_SHAPES` directly. [evidence: both `dispatch-preflight-lint.mjs` (PreToolUse) and `dispatch-audit-posttooluse.mjs` (PostToolUse) import `DISPATCH_SHAPES` from `dispatch-audit.mjs` and read it directly (`DISPATCH_SHAPES.find(...)`); no `CODEX_EXEC_SHAPE`/`DISPATCH_SKILLS`/`SHAPES` composition remains in either file, confirmed by direct read]
+- [x] Move `CODEX_EXEC_SHAPE` into `DISPATCH_SHAPES` (skill `cli-codex`, packetPath `system-cli-orchestration/cli-codex`); remove the local constant and `DISPATCH_SKILLS` composition from the Codex adapter; repoint the adapter to `DISPATCH_SHAPES` directly. [evidence: both `dispatch-preflight-lint.mjs` (PreToolUse) and `dispatch-audit-posttooluse.mjs` (PostToolUse) import `DISPATCH_SHAPES` from `dispatch-audit.mjs` and read it directly (`DISPATCH_SHAPES.find(...)`); no `CODEX_EXEC_SHAPE`/`DISPATCH_SKILLS`/`SHAPES` composition remains in either file, confirmed by direct read]
 
 ### Phase 3: Severity Mapping
 

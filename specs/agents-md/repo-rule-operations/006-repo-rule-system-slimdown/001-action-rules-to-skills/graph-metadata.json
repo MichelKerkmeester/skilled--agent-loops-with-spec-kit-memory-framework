@@ -42,12 +42,8 @@
       "acceptance-criteria.md",
       "implementation-summary.md",
       ".skilled/repo-rules/README.md",
-      "scratch/convert-rule.py",
       ".skilled/commands/doctor/assets/agents-md-manifest.json",
-      ".skilled/agents/orchestrate.md",
-      "scratch/baseline.txt",
-      "scratch/pointers-before.txt",
-      "scratch/after.txt"
+      ".skilled/agents/orchestrate.md"
     ],
     "entities": [
       {
@@ -87,12 +83,6 @@
         "source": "derived"
       },
       {
-        "name": "convert-rule.py",
-        "kind": "file",
-        "path": "scratch/convert-rule.py",
-        "source": "derived"
-      },
-      {
         "name": "agents-md-manifest.json",
         "kind": "config",
         "path": ".skilled/commands/doctor/assets/agents-md-manifest.json",
@@ -102,24 +92,6 @@
         "name": "orchestrate.md",
         "kind": "doc",
         "path": ".skilled/agents/orchestrate.md",
-        "source": "derived"
-      },
-      {
-        "name": "baseline.txt",
-        "kind": "file",
-        "path": "scratch/baseline.txt",
-        "source": "derived"
-      },
-      {
-        "name": "pointers-before.txt",
-        "kind": "file",
-        "path": "scratch/pointers-before.txt",
-        "source": "derived"
-      },
-      {
-        "name": "after.txt",
-        "kind": "file",
-        "path": "scratch/after.txt",
         "source": "derived"
       },
       {
@@ -193,11 +165,35 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Verification Checklist",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The seven action rules load only when a session reads the router and then the rule, a path skipped before 19.1% of first writes",
     "created_at": "2026-12-09T08:18:05Z",
-    "last_save_at": "2026-12-09T08:31:17.902Z",
+    "last_save_at": "2026-12-11T15:08:49.000Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +203,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f924a3f89450b23c201bb429d91d9e1cf56cb1e0093f5c565f8ae3bd543e701b",
+    "source_fingerprint": "sha256:831a911b59760f94c4a4546d68659a65ac32095cef8ceacfc35d21a32921395d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "530aa7af226caa054dbee13e0dfa0100dff8f0dcbbe6d25022552313d6d80af3",
-      "plan.md": "b84cf4bfab8f53f101ca537976f50e8a4372dfac11ea471aad61a29acd12911b",
+      "spec.md": "45f86dcceabeaf4d099d74c5a678e5e1f878e4cbbb961929ceefcaab165b341a",
+      "plan.md": "9d1fb14e341cfb66d3e18985911295053a9bb1c832e30b2283d09890b14d1459",
       "tasks.md": "1b9e0de3ba5936caba3d2486983da32bc3c8a5853afd9f85b0c93de2124a4945",
-      "implementation-summary.md": "561aea9db98d4420217c39925512893b72b7aaf1547460f362c6f6b3c9555551"
+      "implementation-summary.md": "95b1dacb4be31001d2b96d13d2488d89d3e6a9b97112ca166ce8f4ea42ae0d49"
     },
     "last_active_at": null
   }

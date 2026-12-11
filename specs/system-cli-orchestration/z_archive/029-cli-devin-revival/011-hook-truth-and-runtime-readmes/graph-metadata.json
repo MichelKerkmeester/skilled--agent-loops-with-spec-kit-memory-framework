@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/029-cli-devin-revival/011-hook-truth-and-runtime-readmes",
+  "spec_folder": "system-cli-orchestration/z_archive/029-cli-devin-revival/011-hook-truth-and-runtime-readmes",
+  "parent_id": "system-cli-orchestration/z_archive/029-cli-devin-revival",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "devin hook truth",
+      "runtime hook readme parity",
+      "cursor hook mirror",
+      "zed mcp cleanup",
+      "devin hook truth plan",
+      "runtime readme alignment plan",
+      "zed mcp cleanup plan",
+      "devin hook truth tasks",
+      "runtime readme parity tasks",
+      "devin hook truth decision",
+      "superseded hook evidence",
+      "devin hook truth implementation"
+    ],
+    "key_topics": [
+      "devin",
+      "hook",
+      "truth",
+      "runtime",
+      "readme",
+      "parity",
+      "cursor",
+      "mirror",
+      "zed",
+      "mcp",
+      "cleanup",
+      "plan"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".devin/hooks.v1.json",
+      ".claude/hooks/README.md",
+      ".cursor/hooks/README.md",
+      ".cursor/hooks.json",
+      ".opencode/skills/mcp-code-mode/mcp-server/dist/index.js",
+      ".codex/hooks/README.md",
+      ".cursor/hooks/mcp-route-guard.mjs",
+      "hooks/devin/README.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.v1.json",
+        "kind": "config",
+        "path": ".devin/hooks.v1.json",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".claude/hooks/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.json",
+        "kind": "config",
+        "path": ".cursor/hooks.json",
+        "source": "derived"
+      },
+      {
+        "name": "index.js",
+        "kind": "code",
+        "path": ".opencode/skills/mcp-code-mode/mcp-server/dist/index.js",
+        "source": "derived"
+      },
+      {
+        "name": "mcp-route-guard.mjs",
+        "kind": "file",
+        "path": ".cursor/hooks/mcp-route-guard.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Devin Hook Truth",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Kit",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Use",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Approved Zed",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Refresh Claude",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The registration file was originally written with an unsupported wrapper shape",
+    "created_at": "2026-07-25T09:17:23Z",
+    "last_save_at": "2026-12-11T15:09:12.316Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:7bc34f4a2f9bdf7b7788241e855cafd93f7db58769799c4b2f8e7904feda3bd6",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "9f8fe98af36ff99dfcf962edf3c2aba6a5cd4ba1183bea899e2175d8858d1aa6",
+      "plan.md": "62f2623f5f97bfa493fb04915088fabc02f12c90979f9693c6c9e438bea1230c",
+      "tasks.md": "8df316133bc1f38d0a2762eeda9dbce1da832ca4da1831afe9ee5a6637d68617",
+      "decision-record.md": "8791c32dab8e3e23cabceee7291c80d7f05232718c544bfdeb2b5dfbeb438b68",
+      "implementation-summary.md": "5efda40a937dddc38029baefc65691d9993a46f45e7844e8481263fb34cd23c5"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

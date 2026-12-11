@@ -66,8 +66,8 @@ description: "Auto-generated research resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .skilled/skills/cli-external-orchestration/cli-claude-code/assets/prompt-quality-card.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/hub-router.json | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-claude-code/assets/prompt-quality-card.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/hub-router.json | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-code/hub-router.json | Cited | OK | Citations=2; Iterations=2 |
 | .skilled/skills/sk-code/mode-registry.json | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-code/sk-code-quality/scripts/quality-gate.cjs | Cited | OK | Citations=1; Iterations=1 |
@@ -94,7 +94,6 @@ description: "Auto-generated research resource map from convergence evidence."
 | .skilled/skills/sk-doc/scripts/validate_document.py | Cited | OK | Citations=2; Iterations=2 |
 | .skilled/skills/sk-doc/scripts/validate_skill_package.py | Cited | OK | Citations=3; Iterations=3 |
 | .skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs | Cited | OK | Citations=2; Iterations=2 |
 | .skilled/skills/sk-doc/shared/scripts/README.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-doc/shared/scripts/validate_document.py | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-doc/shared/scripts/validation-switch.cjs | Cited | OK | Citations=1; Iterations=1 |

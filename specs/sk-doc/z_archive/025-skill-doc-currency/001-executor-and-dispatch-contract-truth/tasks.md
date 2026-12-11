@@ -55,7 +55,7 @@ _memory:
 - [ ] T004 [P] Record the pre-edit corruption-sweep counts, narrow and widened: `rg -c 'cli-opencode[^\n]*cli-claude-code[^\n]*cli-opencode' .opencode/` and a widened variant that tolerates other orderings (`<packet>/baselines/`)
 - [ ] T005 [P] Record the pre-edit runtime baseline: `npm run typecheck && npm test`, output captured whole, not summarized (`<packet>/baselines/`)
 - [ ] T006 [P] Record every installed CLI version used in this phase, with the date of capture (`<packet>/baselines/`)
-- [ ] T007 Capture per-CLI help fixtures, each recording binary version and capture date, and review each for credentials or machine paths before it is kept (`.opencode/skills/cli-external-orchestration/*/assets/cli-help/`)
+- [ ] T007 Capture per-CLI help fixtures, each recording binary version and capture date, and review each for credentials or machine paths before it is kept (`.opencode/skills/system-cli-orchestration/*/assets/cli-help/`)
 - [ ] T008 Test the find-and-replace hypothesis with `git log -S` against the malformed pattern; record the result as confirmed or not-established. If confirmed, treat the reverse sweep as the primary repair and the per-file edits as verification
 - [ ] T009 Build the derived-roster check: every executor list in a document is a subset of the schema's kinds; council documents are a subset of the resolver allowlist; **a document the check cannot parse counts as a failure, not a pass** (`.opencode/skills/sk-doc/shared/scripts/` — **[OPERATOR-DECISION: Q7 — shared tooling ownership]**)
 <!-- /ANCHOR:phase-1 -->

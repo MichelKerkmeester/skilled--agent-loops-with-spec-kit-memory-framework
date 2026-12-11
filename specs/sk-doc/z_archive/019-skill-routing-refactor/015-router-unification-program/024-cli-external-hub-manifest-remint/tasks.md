@@ -1,5 +1,5 @@
 ---
-title: "Task Ledger: cli-external-orchestration Activation Manifest Re-Mint"
+title: "Task Ledger: system-cli-orchestration Activation Manifest Re-Mint"
 description: "The task ledger for reproducing the legacy fallback, re-minting the activation manifest, and proving the repair with the commands that showed the failure."
 trigger_phrases:
   - "re-mint task ledger"
@@ -26,7 +26,7 @@ _memory:
     open_questions: []
     answered_questions: []
 ---
-# Task Ledger: cli-external-orchestration Activation Manifest Re-Mint
+# Task Ledger: system-cli-orchestration Activation Manifest Re-Mint
 
 <!-- SPECKIT_TEMPLATE_SOURCE: tasks-core | v2.2 -->
 <!-- SPECKIT_LEVEL: 2 -->
@@ -45,9 +45,9 @@ _memory:
 ## Phase 1: Setup
 
 - [x] T-001 Create a detached worktree at `origin/main`. Evidence: worktree at `d474140721b`.
-- [x] T-002 Read the guard's true exit status without a pipe. Evidence: `GUARD EXIT=1`, `cli-external-orchestration stale-manifest`.
+- [x] T-002 Read the guard's true exit status without a pipe. Evidence: `GUARD EXIT=1`, `system-cli-orchestration stale-manifest`.
 - [x] T-003 Capture both hashes. Evidence: selected `84e253d5…` generation 5, current `d307e097…`.
-- [x] T-004 Reproduce the user-visible failure. Evidence: `resolve.cjs` returned `{"servingAuthority":"legacy","hubId":"cli-external-orchestration"}`.
+- [x] T-004 Reproduce the user-visible failure. Evidence: `resolve.cjs` returned `{"servingAuthority":"legacy","hubId":"system-cli-orchestration"}`.
 <!-- /ANCHOR:phase-1 -->
 
 ---

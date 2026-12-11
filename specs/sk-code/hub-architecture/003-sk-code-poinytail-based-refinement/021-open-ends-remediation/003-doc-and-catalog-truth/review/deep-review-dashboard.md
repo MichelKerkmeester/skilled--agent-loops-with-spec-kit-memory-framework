@@ -111,7 +111,7 @@ No corrupt JSONL lines detected.
 ### Ruled-Out Candidates
 - iteration 1 scope_regression (ruled_out): gate and verify executed green over the complete SKILL.md population; evidence=.skilled/skills/sk-doc/shared/scripts/frontmatter-version.mjs:203, command:gate
 - iteration 1 validator_regression (ruled_out): executed suites green and each new behavior has a named assertion; evidence=command:catalog-tests, command:playbook-tests
-- iteration 1 logic_error (ruled_out): direct read plus 67 green tests; evidence=.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs:360, .skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:118, command:cite-drift-tests
+- iteration 1 logic_error (ruled_out): direct read plus 67 green tests; evidence=.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs:360, command:cite-drift-tests
 - iteration 1 logic_error (ruled_out): dedicated piped-report regression test green; evidence=.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:884, command:playbook-tests
 - iteration 1 doc_contract_drift (ruled_out): spot checks passed; evidence=.skilled/skills/system-spec-kit/runtime/cli/spec/create.sh:1060
 - iteration 1 scope_regression (ruled_out): engine verify and gate green; changelog and sample checks clean; evidence=command:verify-57-57
@@ -120,7 +120,7 @@ No corrupt JSONL lines detected.
 - iteration 2 path_traversal_write (ruled_out): lexical containment guard plus non-symlink discovery; explicit-symlink case is pre-existing and operator-supplied; evidence=.skilled/skills/sk-doc/shared/scripts/frontmatter-version.mjs:280, .skilled/skills/sk-doc/shared/scripts/frontmatter-version.mjs:225
 - iteration 2 path_traversal_read (ruled_out): existence probe with no read/exec/write, and a hit produces no output; evidence=.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:379, .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:387, .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:399
 - iteration 2 path_traversal_read (ruled_out): containment check precedes any git call and no shell is used; evidence=.skilled/skills/sk-doc/sk-create-feature-catalog/scripts/validate_catalog_package.py:425, .skilled/skills/sk-doc/sk-create-feature-catalog/scripts/validate_catalog_package.py:586
-- iteration 2 untrusted_input_regex (ruled_out): no dynamic RegExp construction; patterns are fixed and linear; evidence=.skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:118, .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:375
+- iteration 2 untrusted_input_regex (ruled_out): no dynamic RegExp construction; patterns are fixed and linear; evidence=.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:375
 - iteration 2 path_traversal_read (ruled_out): tracked-only resolution gates every read; evidence=.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs:765
 - iteration 2 gate_bypass (ruled_out): documented contract, reported as skip rather than ok, unchanged by this change set; evidence=.skilled/skills/sk-doc/shared/scripts/frontmatter-version.mjs:387, .skilled/skills/sk-doc/sk-create-frontmatter/references/frontmatter-versioning.md:65
 - iteration 2 bulk_mutation_integrity (ruled_out): one removed line per file, all version lines, no additions; evidence=31888d05bb
@@ -141,7 +141,7 @@ No corrupt JSONL lines detected.
 ### Clean Search Proof
 - iteration 1 scope_regression (ruled_out): gate and verify executed green over the complete SKILL.md population; evidence=.skilled/skills/sk-doc/shared/scripts/frontmatter-version.mjs:203, command:gate
 - iteration 1 validator_regression (ruled_out): executed suites green and each new behavior has a named assertion; evidence=command:catalog-tests, command:playbook-tests
-- iteration 1 logic_error (ruled_out): direct read plus 67 green tests; evidence=.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs:360, .skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:118, command:cite-drift-tests
+- iteration 1 logic_error (ruled_out): direct read plus 67 green tests; evidence=.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs:360, command:cite-drift-tests
 - iteration 1 logic_error (ruled_out): dedicated piped-report regression test green; evidence=.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:884, command:playbook-tests
 - iteration 1 doc_contract_drift (ruled_out): spot checks passed; evidence=.skilled/skills/system-spec-kit/runtime/cli/spec/create.sh:1060
 - iteration 1 scope_regression (ruled_out): engine verify and gate green; changelog and sample checks clean; evidence=command:verify-57-57
@@ -150,7 +150,7 @@ No corrupt JSONL lines detected.
 - iteration 2 path_traversal_write (ruled_out): lexical containment guard plus non-symlink discovery; explicit-symlink case is pre-existing and operator-supplied; evidence=.skilled/skills/sk-doc/shared/scripts/frontmatter-version.mjs:280, .skilled/skills/sk-doc/shared/scripts/frontmatter-version.mjs:225
 - iteration 2 path_traversal_read (ruled_out): existence probe with no read/exec/write, and a hit produces no output; evidence=.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:379, .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:387, .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:399
 - iteration 2 path_traversal_read (ruled_out): containment check precedes any git call and no shell is used; evidence=.skilled/skills/sk-doc/sk-create-feature-catalog/scripts/validate_catalog_package.py:425, .skilled/skills/sk-doc/sk-create-feature-catalog/scripts/validate_catalog_package.py:586
-- iteration 2 untrusted_input_regex (ruled_out): no dynamic RegExp construction; patterns are fixed and linear; evidence=.skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:118, .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:375
+- iteration 2 untrusted_input_regex (ruled_out): no dynamic RegExp construction; patterns are fixed and linear; evidence=.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:375
 - iteration 2 path_traversal_read (ruled_out): tracked-only resolution gates every read; evidence=.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs:765
 - iteration 2 gate_bypass (ruled_out): documented contract, reported as skip rather than ok, unchanged by this change set; evidence=.skilled/skills/sk-doc/shared/scripts/frontmatter-version.mjs:387, .skilled/skills/sk-doc/sk-create-frontmatter/references/frontmatter-versioning.md:65
 - iteration 2 bulk_mutation_integrity (ruled_out): one removed line per file, all version lines, no additions; evidence=31888d05bb

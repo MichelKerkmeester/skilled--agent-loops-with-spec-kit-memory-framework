@@ -66,12 +66,12 @@ status: "complete"
 - [ ] T005 Extend sk-code's canary fixtures to the full scenario set (`fixtures/canary-cases.v1.json`) {deps: T003}
 - [ ] T006 Run route-gold parity for sk-code; confirm `compiled-serving` {deps: T004, T005}
 
-### 2b. Replicate to cli-external-orchestration, mcp-tooling, sk-prompt
-- [ ] T007 [P] Grow cli-external-orchestration's detectors, router, and canary fixtures to legacy parity {deps: T006}
+### 2b. Replicate to system-cli-orchestration, mcp-tooling, sk-prompt
+- [ ] T007 [P] Grow system-cli-orchestration's detectors, router, and canary fixtures to legacy parity {deps: T006}
 - [ ] T008 [P] Grow mcp-tooling's detectors, router, and canary fixtures to legacy parity {deps: T006}
 - [ ] T009 Fix the mcp-tooling MT-008 over-detection bug: narrow the md-generator/mcp-refero detector {deps: T008}
 - [ ] T010 [P] Grow sk-prompt's detectors, router, and canary fixtures to legacy parity {deps: T006}
-- [ ] T011 Run route-gold parity for cli-external-orchestration, mcp-tooling, and sk-prompt; confirm `compiled-serving` {deps: T007, T009, T010}
+- [ ] T011 Run route-gold parity for system-cli-orchestration, mcp-tooling, and sk-prompt; confirm `compiled-serving` {deps: T007, T009, T010}
 
 ### 2c. Fix sk-design TV-003 + Re-mint Stale Manifests
 - [ ] T012 [P] Fix the sk-design TV-003 over-detection bug: narrow the interface/foundations detector (`006-sk-design/lib/registry-compiler.cjs`)

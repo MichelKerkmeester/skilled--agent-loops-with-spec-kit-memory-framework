@@ -115,7 +115,7 @@ Per-area tables: `working/map-c--*.md`; `iterations/iteration-00{5..9}.md`.
 |---|---|---|---|---|---|
 | skill:system-spec-kit | 729 | 570 | 145 | 13 | 1 |
 | skill:system-deep-loop | 787 | 685 | 99 | 3 | — |
-| skill:cli-external-orchestration | 756 | 286 | 470 | — | — |
+| skill:system-cli-orchestration | 756 | 286 | 470 | — | — |
 | skill:system-skill-advisor | 306 | 293 | 12 | 1 | — |
 | skill:sk-code | 282 | 216 | 66 | — | — |
 | skill:sk-doc | 280 | 242 | 38 | — | — |

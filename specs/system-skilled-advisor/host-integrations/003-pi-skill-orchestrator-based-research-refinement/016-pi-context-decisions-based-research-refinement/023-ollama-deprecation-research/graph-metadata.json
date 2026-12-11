@@ -203,7 +203,7 @@
     ],
     "causal_summary": "The semantic lane routed worse every time it was measured (156 of 196 top-1 with it, 161 without), so it ships at weight 0, but its code, vector refresh, doctor embedder route, coverage checks, env vars and docs all remain",
     "created_at": "2026-11-20T18:47:34Z",
-    "last_save_at": "2026-11-29T20:03:30.553Z",
+    "last_save_at": "2026-12-11T15:11:21.790Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,7 +214,7 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:fc2636d6685cda16188ce85af170c515f3c77d728464248e3c06b5dfeded9db6",
+    "source_fingerprint": "sha256:008af0a4c3a23e69e6b95c44aa79adfe6a9729426737bb38bf354fd65a4dfb4d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "33b453310ab6f428bb1fd72eac45c0716b2e7ec315eb3f7ac92fa6770f0854e5",
@@ -222,7 +222,7 @@
       "tasks.md": "c0fa8a038d814b85652477e75c10eb0d13f9af22e896c784e8882a22656820b1",
       "decision-record.md": "7e2dcd505a275c84dbe69796a4e2fe9db2c225bee548a1123bd56e93cdbc99cc",
       "implementation-summary.md": "807ad3037ce1284b4d67daffff02e12aaee98e2f8d672c1aa0fcfd4f5513b63c",
-      "research/research.md": "399ed1a836af2bf975863853071f0335775bdecf5d21c3f04f40b465e78ee232"
+      "research/research.md": "35a2f2123b7c88eca7bd9586875a32bbaf6dd2a7a66cc58bbc88a331ba29be5c"
     },
     "last_active_at": null
   }

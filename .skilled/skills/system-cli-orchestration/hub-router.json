@@ -1,0 +1,298 @@
+{
+  "skill": "system-cli-orchestration",
+  "version": "2.1.3.0",
+  "routerPolicy": {
+    "defaultMode": null,
+    "ambiguityDelta": 1,
+    "tieBreak": [
+      "cli-opencode",
+      "cli-claude-code",
+      "cli-codex",
+      "cli-cursor",
+      "cli-devin",
+      "cli-pi",
+      "cli-deepseek-harness",
+      "cli-mistral-vibe"
+    ],
+    "outcomes": {
+      "single": "one dominant executor signal routes to one mode",
+      "orderedBundle": "multiple explicitly requested executors route in tie-break order",
+      "defer": "unclear or contradictory dispatch intent asks for disambiguation"
+    },
+    "defaultResource": [
+      "ROUTER.md",
+      "mode-registry.json"
+    ],
+    "defaultResourceSemantics": "fallback-only",
+    "defaultResourceContract": "A scored route assembles exactly the selected mode's declared resources. defaultResource is consulted only when no mode scores (zero-signal branch), and then only as the defer-time suggestion offered with the disambiguation checklist. It is never a stage-two preamble loaded on every route, and never unioned into a scored route's resource set.",
+    "discoveryClasses": [
+      "hub-identity"
+    ],
+    "discoveryClassesContract": "Classes listed here are hub discovery/defer evidence only. They are intentionally referenced by NO mode's scoring classes: this hub fails closed without a named executor, so a prompt carrying only hub-identity vocabulary scores zero modes and takes the defer outcome instead of guessing an executor."
+  },
+  "routerSignals": {
+    "cli-opencode": {
+      "weight": 4,
+      "classes": [
+        "cli-opencode-aliases",
+        "opencode-dispatch"
+      ],
+      "resources": [
+        "cli-opencode/SKILL.md"
+      ]
+    },
+    "cli-claude-code": {
+      "weight": 4,
+      "classes": [
+        "cli-claude-code-aliases",
+        "claude-dispatch"
+      ],
+      "resources": [
+        "cli-claude-code/SKILL.md"
+      ]
+    },
+    "cli-codex": {
+      "weight": 4,
+      "classes": [
+        "cli-codex-aliases",
+        "codex-dispatch"
+      ],
+      "resources": [
+        "cli-codex/SKILL.md"
+      ]
+    },
+    "cli-cursor": {
+      "weight": 4,
+      "classes": [
+        "cli-cursor-aliases",
+        "cursor-dispatch"
+      ],
+      "resources": [
+        "cli-cursor/SKILL.md"
+      ]
+    },
+    "cli-devin": {
+      "weight": 4,
+      "classes": [
+        "cli-devin-aliases",
+        "devin-dispatch"
+      ],
+      "resources": [
+        "cli-devin/SKILL.md"
+      ]
+    },
+    "cli-pi": {
+      "weight": 4,
+      "classes": [
+        "cli-pi-aliases",
+        "pi-dispatch"
+      ],
+      "resources": [
+        "cli-pi/SKILL.md"
+      ]
+    },
+    "cli-deepseek-harness": {
+      "weight": 4,
+      "classes": [
+        "cli-deepseek-harness-aliases",
+        "deepseek-harness-dispatch"
+      ],
+      "resources": [
+        "cli-deepseek-harness/SKILL.md"
+      ]
+    },
+    "cli-mistral-vibe": {
+      "weight": 4,
+      "classes": [
+        "cli-mistral-vibe-aliases",
+        "mistral-vibe-dispatch"
+      ],
+      "resources": [
+        "cli-mistral-vibe/SKILL.md"
+      ]
+    }
+  },
+  "vocabularyClasses": {
+    "cli-opencode-aliases": {
+      "keywords": [
+        "opencode",
+        "opencode cli",
+        "opencode run",
+        "delegate to opencode",
+        "parallel detached session",
+        "cli-opencode",
+        "parallel opencode session",
+        "detached opencode session",
+        "full plugin runtime dispatch",
+        "cross-ai handback opencode",
+        "worker farm opencode",
+        "ablation suite opencode",
+        "in-opencode parallel session"
+      ]
+    },
+    "opencode-dispatch": {
+      "keywords": [
+        "full plugin runtime dispatch",
+        "full plugin and memory stack",
+        "cross-ai handback opencode",
+        "worker farm opencode",
+        "ablation suite opencode",
+        "in-opencode parallel session"
+      ]
+    },
+    "cli-claude-code-aliases": {
+      "keywords": [
+        "claude code",
+        "claude cli",
+        "delegate to claude",
+        "anthropic cli second opinion",
+        "cli-claude-code",
+        "claude-code",
+        "claude-cli"
+      ]
+    },
+    "claude-dispatch": {
+      "keywords": [
+        "extended thinking",
+        "deep reasoning handoff",
+        "deeply-reasoned opinion",
+        "structured claude code output",
+        "claude code review"
+      ]
+    },
+    "cli-codex-aliases": {
+      "keywords": [
+        "codex cli",
+        "codex exec",
+        "delegate to codex",
+        "openai cli second opinion",
+        "cli-codex",
+        "cli codex",
+        "codex sandbox"
+      ]
+    },
+    "codex-dispatch": {
+      "keywords": [
+        "openai coding agent",
+        "codex web search",
+        "codex diff review",
+        "codex sandbox",
+        "gpt codex dispatch"
+      ]
+    },
+    "cli-cursor-aliases": {
+      "keywords": [
+        "cursor",
+        "cursor cli",
+        "delegate to cursor",
+        "cursor agent",
+        "cli-cursor"
+      ]
+    },
+    "cursor-dispatch": {
+      "keywords": [
+        "composer",
+        "cursor composer",
+        "cursor plan mode",
+        "cursor ask mode",
+        "cursor worktree",
+        "cursor cloud worker"
+      ]
+    },
+    "cli-devin-aliases": {
+      "keywords": [
+        "devin",
+        "devin cli",
+        "delegate to devin",
+        "cognition cli",
+        "cognition cli second opinion",
+        "devin handoff",
+        "cli-devin",
+        "cognition-cli",
+        "devin subagent"
+      ]
+    },
+    "devin-dispatch": {
+      "keywords": [
+        "devin handoff",
+        "cognition devin",
+        "devin subagent",
+        "devin cloud handoff",
+        "swe-1.7 dispatch",
+        "swe-2 dispatch"
+      ]
+    },
+    "cli-pi-aliases": {
+      "keywords": [
+        "pi cli",
+        "pi agent",
+        "delegate to pi",
+        "pi.dev cli",
+        "pi coding agent",
+        "cli-pi",
+        "cli pi",
+        "pi json event stream",
+        "pi rpc integration",
+        "pi community package"
+      ]
+    },
+    "pi-dispatch": {
+      "keywords": [
+        "pi headless dispatch",
+        "pi print mode",
+        "pi json event stream",
+        "pi rpc integration",
+        "pi community package"
+      ]
+    },
+    "hub-identity": {
+      "keywords": [
+        "system-cli-orchestration",
+        "cli dispatch",
+        "cross-ai delegation",
+        "executor delegation"
+      ]
+    },
+    "cli-deepseek-harness-aliases": {
+      "keywords": [
+        "dsh",
+        "dsh headless",
+        "deepseek harness",
+        "delegate to dsh",
+        "opencode go route"
+      ]
+    },
+    "deepseek-harness-dispatch": {
+      "keywords": [
+        "dsh headless dispatch",
+        "deepseek harness dispatch",
+        "opencode go route"
+      ]
+    },
+    "cli-mistral-vibe-aliases": {
+      "keywords": [
+        "mistral vibe",
+        "vibe -p",
+        "delegate to vibe",
+        "vibe print mode",
+        "cli-mistral-vibe"
+      ]
+    },
+    "mistral-vibe-dispatch": {
+      "keywords": [
+        "vibe print mode",
+        "mistral vibe print mode",
+        "vibe one-task run",
+        "vibe export.json",
+        "vibe roster",
+        "vibe headless",
+        "vibe run finished",
+        "delegating to vibe",
+        "dispatch vibe",
+        "vibe_home",
+        "vibe is installed",
+        "glm-flash roster"
+      ]
+    }
+  }
+}

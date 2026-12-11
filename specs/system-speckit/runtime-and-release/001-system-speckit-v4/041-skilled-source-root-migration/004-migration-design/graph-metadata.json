@@ -55,12 +55,12 @@
       ".opencode/bin/lib/compiled-routing/serving-closure.manifest.json",
       ".opencode/bin/install-codex-hooks.mjs",
       ".opencode/skills/sk-doc/sk-create-skill/scripts/ci-leaf-manifest-freshness.cjs",
-      ".opencode/skills/.state/advisor/skill-graph-daemon-lease.sqlite",
       "evidence/ci-workflow-root-surface.md",
       "evidence/gitignore-root-rules.md",
       "specs/system-speckit/runtime-and-release/001-system-speckit-v4/041-skilled-source-root-migration/002-per-runtime-reference-map/research/maps/map-a-symlinks.tsv",
       "evidence/hand-made-link-targets.md",
-      "scratch/briefs/e1-hook-opencode-lines.md"
+      "scratch/briefs/e1-hook-opencode-lines.md",
+      "scratch/briefs/e2-ci-workflow-root-surface.md"
     ],
     "entities": [
       {
@@ -148,12 +148,6 @@
         "source": "derived"
       },
       {
-        "name": "skill-graph-daemon-lease.sqlite",
-        "kind": "file",
-        "path": ".opencode/skills/.state/advisor/skill-graph-daemon-lease.sqlite",
-        "source": "derived"
-      },
-      {
         "name": "ci-workflow-root-surface.md",
         "kind": "doc",
         "path": "evidence/ci-workflow-root-surface.md",
@@ -184,6 +178,12 @@
         "source": "derived"
       },
       {
+        "name": "e2-ci-workflow-root-surface.md",
+        "kind": "doc",
+        "path": "scratch/briefs/e2-ci-workflow-root-surface.md",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A move of this size fails in the ordering, not the rename",
     "created_at": "2026-09-16T08:35:23Z",
-    "last_save_at": "2026-11-10T05:48:20.327Z",
+    "last_save_at": "2026-12-11T15:09:22.819Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,13 +222,13 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f4eba3e144793a7e4f7afbe9314d839e7363600aebeefc6d0168e7d86ea2a9e8",
+    "source_fingerprint": "sha256:94c4942833e378a6cc1a1982feb9444355047ed18a293d642a2b8ce3c2447434",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "c77a09da68ddf117cc51bbc314b3a7154c3be10d71aa2477a586777f8998e056",
-      "plan.md": "53db2914e56203b9fd0689fd039413ec702381300610eb8854bc679c3eae19f8",
+      "plan.md": "7784cb68f981696461f42d5c1b19c9d95d7d76a2fa8037ad4dbc2c065e1e4434",
       "tasks.md": "45b60a85f13915eecdf640ce330eee7be5a16e6abc7ccdfb2900db93df1f15a3",
-      "decision-record.md": "b3bd6320a26b08ce17f902ecaf18e4199d6cd361db096e0d992a4d8b7f79ebed",
+      "decision-record.md": "5faf0a6e4455a905064ef7635cfb793f5c8b9463c591f5c309581dbcb4e1c609",
       "implementation-summary.md": "65b33c457388cdd4dee59869de43688dec1b761209f2a3491fd93a0c02d401ce"
     },
     "last_active_at": null

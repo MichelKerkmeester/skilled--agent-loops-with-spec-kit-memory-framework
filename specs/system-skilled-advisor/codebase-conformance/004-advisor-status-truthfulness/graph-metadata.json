@@ -38,7 +38,6 @@
     "status": "complete",
     "key_files": [
       "spec.md",
-      ".skilled/skills/cli-classifier/graph-metadata.json",
       ".skilled/commands/doctor/scripts/skill-graph-freshness.cjs"
     ],
     "entities": [
@@ -46,12 +45,6 @@
         "name": "spec.md",
         "kind": "doc",
         "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "graph-metadata.json",
-        "kind": "config",
-        "path": ".skilled/skills/cli-classifier/graph-metadata.json",
         "source": "derived"
       },
       {
@@ -99,16 +92,16 @@
     ],
     "causal_summary": "The doctor command audit (`specs/commands/002-doctor-audit-and-fixes/001-doctor-command-audit`) recorded that several advisor reporting surfaces disagree with what is actually on disk",
     "created_at": "2026-10-03T05:27:36Z",
-    "last_save_at": "2026-11-29T20:03:10.122Z",
+    "last_save_at": "2026-12-11T10:20:42.549Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md"
     ],
-    "source_fingerprint": "sha256:6af91f2b3b9aab7a8f6c80c6daed4495ced9509a337196b3d916039a3cb9573c",
+    "source_fingerprint": "sha256:93b9c714b451ba91e7fae25d669a2247f4a4c42264881b38a40cfc3b36dc854e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "095342efc5c9eea5a943fa48619af7c219424e86544edd25e1d8c837f3f99ed6"
+      "spec.md": "be1dce143432a9db678134c358b9a750ae3bbf438987c93026f62610d5faf839"
     },
     "last_active_at": null
   }

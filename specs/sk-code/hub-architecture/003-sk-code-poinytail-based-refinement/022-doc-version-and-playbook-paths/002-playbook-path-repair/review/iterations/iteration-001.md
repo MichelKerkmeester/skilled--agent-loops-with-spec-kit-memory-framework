@@ -10,7 +10,7 @@ Correctness of the two new skip rules, the backtick resolution change, the three
 
 - `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs` (lines 339-422 path scanners; 832 exit-code rule; 893-896 stdout/exitCode write path)
 - `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/tests/validate-playbook-package.test.cjs` (line 157 release-state case, 159-163 symlink case, 292 piped-report regression)
-- `.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md` (line 14, residual warning)
+- `.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md` (line 14, residual warning)
 - `goal.md`, `implementation-summary.md`, `acceptance-criteria.md` of the packet
 - Diffstat of all 234 changed files plus targeted doc-diff samples (doctor-commands)
 
@@ -24,7 +24,7 @@ None.
 
 #### R1-P1-001 -- Residual `BACKTICK_PATH_UNRESOLVED` warning with no Remaining row leaves REQ-001 unmet at HEAD
 
-The repairs still leave exactly 1 `BACKTICK_PATH_UNRESOLVED` warning: `.cursor/worktrees.json`, cited at [SOURCE: .skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:14]. The validator exits 0 but prints the warning; the packet's own closure command counts `n=1` warnings against `r=0` Remaining rows because `implementation-summary.md` is still scaffold text ("Not delivered yet", [SOURCE: specs/sk-code/011-sk-code-poinytail-based-refinement/022-doc-version-and-playbook-paths/002-playbook-path-repair/implementation-summary.md:62]). REQ-001 allows remaining warnings only when each has a Remaining row ([SOURCE: specs/sk-code/011-sk-code-poinytail-based-refinement/022-doc-version-and-playbook-paths/002-playbook-path-repair/spec.md:101], SC-001, AC-001), and the goal's count command ([SOURCE: specs/sk-code/011-sk-code-poinytail-based-refinement/022-doc-version-and-playbook-paths/002-playbook-path-repair/goal.md:58]) compares the two counts directly, so it cannot print `ok` at this tree.
+The repairs still leave exactly 1 `BACKTICK_PATH_UNRESOLVED` warning: `.cursor/worktrees.json`, cited at [SOURCE: .skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:14]. The validator exits 0 but prints the warning; the packet's own closure command counts `n=1` warnings against `r=0` Remaining rows because `implementation-summary.md` is still scaffold text ("Not delivered yet", [SOURCE: specs/sk-code/011-sk-code-poinytail-based-refinement/022-doc-version-and-playbook-paths/002-playbook-path-repair/implementation-summary.md:62]). REQ-001 allows remaining warnings only when each has a Remaining row ([SOURCE: specs/sk-code/011-sk-code-poinytail-based-refinement/022-doc-version-and-playbook-paths/002-playbook-path-repair/spec.md:101], SC-001, AC-001), and the goal's count command ([SOURCE: specs/sk-code/011-sk-code-poinytail-based-refinement/022-doc-version-and-playbook-paths/002-playbook-path-repair/goal.md:58]) compares the two counts directly, so it cannot print `ok` at this tree.
 
 - claim: The repair commits leave one unresolved backticked path with no documented reason, so the phase's primary acceptance criterion cannot pass at HEAD.
 - evidenceRefs: fleet validator run over all packages (`BACKTICK_PATH_UNRESOLVED: 1`, `exitCode: 0`, strict on); the citing file untouched by `git diff --name-status 41302e72be..HEAD` (no output); `rg -c '^\| RM-[0-9]+ \|'` = 0.
@@ -76,7 +76,7 @@ The repairs still leave exactly 1 `BACKTICK_PATH_UNRESOLVED` warning: `.cursor/w
 ## Verification Evidence
 
 - `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/tests/validate-playbook-package.test.cjs` -- rc 0; fixture suite PASS (33), contract regressions PASS (8), prompt sync PASS (8), piped report PASS (2).
-- Fleet JSON run: `BACKTICK_PATH_UNRESOLVED: 1`, `exitCode: 0`, package `cli-external-orchestration/cli-cursor`, file `worktree-isolation/worktree-dry-run-inspection.md`, line 14.
+- Fleet JSON run: `BACKTICK_PATH_UNRESOLVED: 1`, `exitCode: 0`, package `system-cli-orchestration/cli-cursor`, file `worktree-isolation/worktree-dry-run-inspection.md`, line 14.
 
 ## SCOPE VIOLATIONS
 

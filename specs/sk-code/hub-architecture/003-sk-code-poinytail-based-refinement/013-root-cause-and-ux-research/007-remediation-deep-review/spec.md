@@ -74,9 +74,8 @@ The review target is the product change in commits `fde8a56d87..8e1be919a4` on b
 
 | Phase | Commit | Product change to review |
 |-------|--------|--------------------------|
-| 001 | fde8a56d87 | The authored classifier harness drops its `cli-deem` mode; the manifest test reads its hub count from `sync.HUBS.length` |
+| 001 | fde8a56d87 | The manifest test reads its hub count from `sync.HUBS.length` |
 | 002 | 48c4d4284f | The admission test pins `LIVE_CORPUS_SIZE` at 86 |
-| 003 | 6df2b9c3b5 | The stale `jev-transport-single` canary case leaves the live fixture and its archive copy |
 | 004 | 7cd3e8e5db | The Pi guard's ambiguous-command denial names what it accepts, with a test |
 | 005 | 54f9d041fd, 4a8a4065b6 | The README states the Node floor |
 | 006 | 54b4547bff | The hook stdin suite gains a late-write test; system-spec-kit moves to 2.7.2.1 with a changelog |

@@ -73,14 +73,13 @@ Alternative if a one-line YAML edit is not wanted: add `audit_command: 'python3 
 ## FINDINGS — defects in the subsystem the doctor inspects (recorded, not fixed)
 
 **F1. The project description budget is over its soft ceiling.**
-Total 6,774 chars against the 5,600 ceiling; headroom −1,174 chars. Seven items are OVER-SOFT:
+Total 6,774 chars against the 5,600 ceiling; headroom −1,174 chars. Six items are OVER-SOFT:
 
 | Surface | Item | Chars | Soft target |
 |---|---|---|---|
 | skill | sk-code | 405 | 130 |
 | agent | design | 267 | 130 |
-| skill | cli-classifier | 155 | 130 |
-| skill | cli-external-orchestration | 149 | 130 |
+| skill | system-cli-orchestration | 149 | 130 |
 | skill | system-spec-kit | 147 | 130 |
 | skill | sk-doc | 144 | 130 |
 | skill | sk-design | 135 | 130 |

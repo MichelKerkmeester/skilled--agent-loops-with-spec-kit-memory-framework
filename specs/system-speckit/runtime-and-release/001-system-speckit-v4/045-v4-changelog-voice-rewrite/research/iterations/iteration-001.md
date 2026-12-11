@@ -38,7 +38,7 @@ Read-only targets were never modified. Vitest-style runtime checks were not need
 
 - Changelog line 740: "266 commits landed after the last edit here (`1d43dbd38b`, 2026-09-16) and none of them are recorded in the sections above".
 - Measured on the current HEAD (2026-09-21): `git rev-list --count 1d43dbd38b..HEAD` → **278**. The stated 266 is stale by 12, and it will keep drifting until the section is removed or regenerated from git.
-- The framing is already false: the same section's later bullets and the glance list (lines 45–46) do record jev and orca, and the rewrite commit `7076dba64b` is itself inside the counted range but is recorded in the document.
+- The framing is already false: the same section's later bullets and the glance list do record the orca promotion, and the rewrite commit `7076dba64b` is itself inside the counted range but is recorded in the document.
 - This is a draft-workflow residue: raw commit-hash narration (`60f0e91764`, `8b2b831184`, `c34e1bd73b`, `3182db…`-style ids) that belongs in the 033 packets, not in reader-facing release notes.
 
 ### F-004 — The `.opencode` compatibility claim is contradicted by the tree

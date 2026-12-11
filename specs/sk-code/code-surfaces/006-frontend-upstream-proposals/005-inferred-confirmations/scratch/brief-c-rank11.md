@@ -34,9 +34,8 @@ ACTION:
    - P/009-parent-hub-rollout/001-sk-code/lib/policy-card.cjs keyword selector (about line 165)
    - P/009-parent-hub-rollout/002-system-deep-loop/lib/canary-router.cjs `containsSignal`
    - P/009-parent-hub-rollout/003-mcp-tooling/lib/router.cjs `containsSignal`
-   - P/009-parent-hub-rollout/004-cli-external-orchestration/lib/router.cjs keyword matcher (about line 112)
+   - P/009-parent-hub-rollout/004-system-cli-orchestration/lib/router.cjs keyword matcher (about line 112)
    - P/009-parent-hub-rollout/007-sk-doc/lib/router.cjs `containsSignal`
-   - P/009-parent-hub-rollout/008-cli-classifier/lib/router.cjs keyword matcher (about line 112)
    - P/009-parent-hub-rollout/009-sk-design/lib/canary-router.cjs `containsSignal`
    - P/009-parent-hub-rollout/009-sk-design/lib/policy-card.cjs keyword selector (about line 167)
    - P/004-compiler-n1-shadow/compiler/projections.cjs keyword and negative-admission matches (about lines 290-296)
@@ -52,7 +51,7 @@ ACTION:
 4. In `.skilled/skills/sk-doc/sk-create-skill/scripts/tests/leaf-route-replay.test.cjs`, add one test that `keywordHits`
    (export it if needed) matches "widget panel" in "widget-panel layout bug" and "widget-panel" in "widget panel layout bug".
 
-ALLOWED WRITE PATHS: the twelve files in step 1, the two test files in steps 3 and 4, and whatever `compiled-route-sync.cjs`
+ALLOWED WRITE PATHS: the eleven files in step 1, the two test files in steps 3 and 4, and whatever `compiled-route-sync.cjs`
 writes under `.skilled/bin/lib/`.
 BANNED OPERATIONS: no `rm` outside the OS temp dir, no `git` command of any kind, no `mv`, no hand edit under
 `.skilled/bin/lib/compiled-routing/`, no `--finalize` or `--revert`, no edit to any ROUTER.md, hub-router.json,
@@ -64,4 +63,4 @@ VERIFY before the status line, and paste each command with its output and exit c
   holds the pinned number of gold scenarios"; report any other failure exactly)
 - `node --test .skilled/skills/sk-doc/sk-create-skill/scripts/tests/` (must exit 0)
 - `node .skilled/bin/compiled-route-sync.cjs --check`
-- `for h in sk-code sk-doc sk-design mcp-tooling system-deep-loop cli-external-orchestration cli-classifier; do node .skilled/bin/compiled-route-status.cjs --hub $h | grep causeCode; done`
+- `for h in sk-code sk-doc sk-design mcp-tooling system-deep-loop system-cli-orchestration; do node .skilled/bin/compiled-route-status.cjs --hub $h | grep causeCode; done`

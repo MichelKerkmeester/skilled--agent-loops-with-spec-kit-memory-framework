@@ -35,7 +35,7 @@ contextType: "general"
 <!-- ANCHOR:phase-context -->
 ## Phase Context
 
-This is **Phase 3** of the playbook run recording program. Phases 1 and 2 covered modes that own a `benchmark/` folder. Three mode packets have none: `sk-code/sk-code-ci` and `sk-code/sk-code-frontend` sit in the `sk-code` hub, and `cli-external-orchestration/cli-mistral-vibe` sits in the `cli-external-orchestration` hub. Their playbooks named a reports folder, but the recorder wrote only into the playbook's own skill. The operator chose the owning hub, reached through a flag, on 2026-11-22.
+This is **Phase 3** of the playbook run recording program. Phases 1 and 2 covered modes that own a `benchmark/` folder. Three mode packets have none: `sk-code/sk-code-ci` and `sk-code/sk-code-frontend` sit in the `sk-code` hub, and `system-cli-orchestration/cli-mistral-vibe` sits in the `system-cli-orchestration` hub. Their playbooks named a reports folder, but the recorder wrote only into the playbook's own skill. The operator chose the owning hub, reached through a flag, on 2026-11-22.
 
 **Scope Boundary**: the recorder and runner flag, its tests, the three playbook roots, the mode's docs and changelog, and the cli-mistral-vibe result blocks. The default destination does not change.
 
@@ -105,11 +105,11 @@ The parent's Out of Scope lists "Rewriting existing run reports into the recorde
 | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/changelog/v1.3.0.0.md` | Create | Changelog entry naming this phase's spec folder |
 | `.skilled/skills/sk-code/sk-code-ci/manual-testing-playbook/manual-testing-playbook.md` | Modify | Result persistence block names `--reports`; version 1.1.4.0 |
 | `.skilled/skills/sk-code/sk-code-frontend/manual-testing-playbook/manual-testing-playbook.md` | Modify | Result persistence block names `--reports`; version 1.0.4.0 |
-| `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md` | Modify | Root block names `--reports`; version 1.0.12.0 |
-| `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/**/*.md` (25 scenario files) | Modify | The per-scenario `Recorded Result` block removed; `fanout/adapter-stress-cells.md` gains a `Skip blocker:` line |
-| `.skilled/skills/cli-external-orchestration/benchmark/reports/2026-11-14--manual-testing-playbook--recorded-results/` | Create | Recorder-written run folder, 22 PASS |
-| `.skilled/skills/cli-external-orchestration/benchmark/reports/2026-11-15--manual-testing-playbook--recorded-results/` | Create | Recorder-written run folder, 3 PASS |
-| `.skilled/skills/cli-external-orchestration/benchmark/reports/README.md` | Create | Reports index the recorder wrote for those two runs |
+| `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md` | Modify | Root block names `--reports`; version 1.0.12.0 |
+| `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/**/*.md` (25 scenario files) | Modify | The per-scenario `Recorded Result` block removed; `fanout/adapter-stress-cells.md` gains a `Skip blocker:` line |
+| `.skilled/skills/system-cli-orchestration/benchmark/reports/2026-11-14--manual-testing-playbook--recorded-results/` | Create | Recorder-written run folder, 22 PASS |
+| `.skilled/skills/system-cli-orchestration/benchmark/reports/2026-11-15--manual-testing-playbook--recorded-results/` | Create | Recorder-written run folder, 3 PASS |
+| `.skilled/skills/system-cli-orchestration/benchmark/reports/README.md` | Create | Reports index the recorder wrote for those two runs |
 <!-- /ANCHOR:scope -->
 
 ---

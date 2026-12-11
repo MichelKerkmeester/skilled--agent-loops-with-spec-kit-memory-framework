@@ -36,7 +36,7 @@ trigger_phrases: []
 - **Note:** Specs paths excluded from findings ranking per charter; install-guides symlink captured in F2.
 
 ## Dead Ends / Ruled Out
-- `codex-dispatch.cjs` dead: referenced from `cli-external-orchestration/hub-router.json` and skill-benchmark scripts.
+- `codex-dispatch.cjs` dead: referenced from `system-cli-orchestration/hub-router.json` and skill-benchmark scripts.
 
 ## Next focus
 Skills hub metadata: `mode-registry.json`, `hub-router.json`, compiled-routing activation fences, audit-era semantics.

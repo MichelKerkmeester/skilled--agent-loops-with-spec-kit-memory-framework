@@ -19,7 +19,7 @@ trigger_phrases: []
 
 - **[P1] Newly authored code READMEs also contain Oxford commas**
   
-  `.opencode/skills/cli-external-orchestration/cli-opencode/scripts/hooks/codex/README.md:24`  
+  `.opencode/skills/system-cli-orchestration/cli-opencode/scripts/hooks/codex/README.md:24`  
   `.opencode/skills/mcp-tooling/mcp-figma/scripts/README.md:12`  
   `.opencode/skills/sk-design/design-mcp-open-design/tests/README.md:12`
   

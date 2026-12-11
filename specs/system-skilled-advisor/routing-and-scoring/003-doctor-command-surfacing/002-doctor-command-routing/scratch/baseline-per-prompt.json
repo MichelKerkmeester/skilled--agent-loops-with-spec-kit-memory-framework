@@ -1684,16 +1684,16 @@
     "index": 12,
     "id": "harder:79997ebae7df",
     "prompt": "Ask OpenCode with a small-model executor to sweep the architecture and report what this repo is missing.",
-    "gold": "cli-external-orchestration",
-    "top": "cli-external-orchestration",
+    "gold": "system-cli-orchestration",
+    "top": "system-cli-orchestration",
     "pass": true
    },
    {
     "index": 13,
     "id": "harder:fa49edfc3656",
     "prompt": "Use an OpenCode second opinion for a wide-context read before we decide on the design.",
-    "gold": "cli-external-orchestration",
-    "top": "cli-external-orchestration",
+    "gold": "system-cli-orchestration",
+    "top": "system-cli-orchestration",
     "pass": true
    },
    {
@@ -1972,24 +1972,24 @@
     "index": 48,
     "id": "P1-CLI-001",
     "prompt": "use opencode cli for second opinion",
-    "gold": "cli-external-orchestration",
-    "top": "cli-external-orchestration",
+    "gold": "system-cli-orchestration",
+    "top": "system-cli-orchestration",
     "pass": true
    },
    {
     "index": 49,
     "id": "P1-CLI-002",
     "prompt": "delegate to opencode for code generation",
-    "gold": "cli-external-orchestration",
-    "top": "cli-external-orchestration",
+    "gold": "system-cli-orchestration",
+    "top": "system-cli-orchestration",
     "pass": true
    },
    {
     "index": 50,
     "id": "P1-CLI-003",
     "prompt": "use claude code cli for extended thinking",
-    "gold": "cli-external-orchestration",
-    "top": "cli-external-orchestration",
+    "gold": "system-cli-orchestration",
+    "top": "system-cli-orchestration",
     "pass": true
    },
    {
@@ -2068,32 +2068,32 @@
     "index": 60,
     "id": "direct-alias-cli-opencode-literal",
     "prompt": "Use cli-opencode to delegate this coding task through OpenCode CLI.",
-    "gold": "cli-external-orchestration",
-    "top": "cli-external-orchestration",
+    "gold": "system-cli-orchestration",
+    "top": "system-cli-orchestration",
     "pass": true
    },
    {
     "index": 61,
     "id": "direct-alias-delegate-to-opencode",
     "prompt": "delegate to opencode and run the ablation suite",
-    "gold": "cli-external-orchestration",
-    "top": "cli-external-orchestration",
+    "gold": "system-cli-orchestration",
+    "top": "system-cli-orchestration",
     "pass": true
    },
    {
     "index": 62,
     "id": "direct-alias-cli-claude-code-literal",
     "prompt": "Use cli-claude-code to delegate the refactor to Claude Code CLI.",
-    "gold": "cli-external-orchestration",
-    "top": "cli-external-orchestration",
+    "gold": "system-cli-orchestration",
+    "top": "system-cli-orchestration",
     "pass": true
    },
    {
     "index": 63,
     "id": "direct-alias-anthropic-second-opinion",
     "prompt": "get an anthropic cli second opinion",
-    "gold": "cli-external-orchestration",
-    "top": "cli-external-orchestration",
+    "gold": "system-cli-orchestration",
+    "top": "system-cli-orchestration",
     "pass": true
    },
    {
@@ -2109,7 +2109,7 @@
     "id": "suppressed-codex-abstain",
     "prompt": "delegate to codex",
     "gold": "none",
-    "top": "cli-external-orchestration",
+    "top": "system-cli-orchestration",
     "pass": false
    }
   ],

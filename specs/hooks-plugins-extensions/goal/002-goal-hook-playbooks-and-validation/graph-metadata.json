@@ -206,7 +206,7 @@
     ],
     "causal_summary": "Packet `003-goal-hooks-cross-runtime` shipped the runtime-neutral session-goal hook for Devin, Cursor, and Pi (plus the OpenCode plugin symlink mirror), but it closed without any manual-testing-playbook coverage for the hook and without live evidence that the hook's injected `[activegoal]` block actually reaches the model turn in each runtime",
     "created_at": "2026-07-29T09:41:34.533Z",
-    "last_save_at": "2026-11-15T07:08:31.836Z",
+    "last_save_at": "2026-12-11T15:08:50.180Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,13 +215,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9e45fd86577724ec7426281a7d73e0f165891279fb57d47fb5b2df34c5c5972b",
+    "source_fingerprint": "sha256:f5de285f6156e77e72dab5d55eb2fbb3c2e5d03dcfd6fdf1511e1ce5871b96d7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "aa80b3bf6c94f9c7de85bf470b11e90336938a257c47aced3d2f15f042d48605",
+      "spec.md": "636856d19f7be124e74007b89518abf4055ec1475c66a4059b78edaeeb76ec6c",
       "plan.md": "861b74396e9b791ce5d907961935f1b00f0ee76409a536717b707fdf0ebe116f",
       "tasks.md": "737528b039f422a702bcc06d5368a9e86f1aa07dca9f2a3fd396c2c61f4b1329",
-      "implementation-summary.md": "be354b84d27ef89265635ab07e205b5328e326bd2843110bafa71ef0cf04ac01"
+      "implementation-summary.md": "f909c025d9e4cc8154733ff39504fe7a5b1225b81f9d8b74b7ac084f560d5e20"
     },
     "last_active_child_id": null,
     "last_active_at": null

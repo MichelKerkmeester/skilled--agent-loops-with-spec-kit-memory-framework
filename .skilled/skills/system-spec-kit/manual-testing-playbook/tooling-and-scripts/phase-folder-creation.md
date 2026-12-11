@@ -1,7 +1,7 @@
 ---
 title: "PHASE-002 -- Phase folder creation"
 description: "This scenario validates Phase folder creation for `PHASE-002`. It focuses on Run `create.sh \"Test\" --phase --level 3 --phases 3` and verify parent+children structure."
-version: 1.6.0.18
+version: 1.6.1.0
 id: tooling-and-scripts-phase-folder-creation
 expected_workflow_mode: system-spec-kit
 expected_leaf_resources:
@@ -22,7 +22,7 @@ This scenario validates Phase folder creation for `PHASE-002`. It runs `create.s
 - Objective: Run `create.sh "Phase Test" --phase --level 3 --phases 3 --phase-names "Design,Implement,Verify"` in a fixture and verify the parent, the three children, their links, their graph metadata and strict validation.
 - Real user request: `Please validate Phase folder creation against bash .skilled/skills/system-spec-kit/runtime/cli/spec/create.sh "Phase Test" --phase --level 3 --phases 3 --phase-names "Design,Implement,Verify" and tell me whether the expected signals are present: parent folder with Phase Documentation Map in spec.md, 3 child folders with correct naming, back-references and predecessor/successor links in child spec.md files, and Level 3 template files in all folders.`
 - Prompt: `Validate Phase folder creation against bash .skilled/skills/system-spec-kit/runtime/cli/spec/create.sh "Phase Test" --phase --level 3 --phases 3 --phase-names "Design,Implement,Verify" and report cited pass/fail evidence.`
-- Preconditions: A checkout that holds `.skilled/skills/system-spec-kit`, `.skilled/skills/sk-doc`, `.skilled/skills/cli-classifier`, `.skilled/skills/sk-code`, `.skilled/hooks` and `.skilled/scripts/git-hooks`, with Node, git, rsync and bash available. The fixture needs no network.
+- Preconditions: A checkout that holds `.skilled/skills/system-spec-kit`, `.skilled/skills/sk-doc`, `.skilled/skills/sk-code`, `.skilled/hooks` and `.skilled/scripts/git-hooks`, with Node, git, rsync and bash available. The fixture needs no network.
 - Expected execution process: Build the fixture, run `create.sh` inside it, read the parent and child files, check the graph metadata and run strict validation on the parent and on each child.
 - Expected signals: The parent folder `001-phase-test/` holds a `## PHASE DOCUMENTATION MAP` section that lists `001-design/`, `002-implement/` and `003-verify/`. Each child `spec.md` carries `Parent Spec | ../spec.md`. `002-implement` names `001-design` as predecessor and `003-verify` as successor. Each child declares `SPECKIT_LEVEL: 3`. `graph-metadata.json` exists in the parent and in each child. `validate.sh --strict` on the parent prints four `RESULT: PASSED` lines, one for the parent and one for each child, because the run validates every child folder. `validate.sh --strict` on each child prints one `RESULT: PASSED` line. The parent holds only the lean trio, `spec.md`, `description.json` and `graph-metadata.json`, with no `plan.md` or `tasks.md`.
 - Desired user-visible outcome: A concise pass/fail verdict with the main reason and cited evidence.
@@ -52,7 +52,7 @@ mkdir -p "$FIXTURE" && cd "$FIXTURE"
 export GIT_CONFIG_GLOBAL="$FIXTURE.gitconfig" && : > "$GIT_CONFIG_GLOBAL"
 git init -q && git config user.name Fixture && git config user.email fixture@test.invalid
 mkdir -p .skilled/skills .skilled/scripts .opencode specs
-rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/cli-classifier" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
+rsync -a --exclude node_modules "$CHECKOUT/.skilled/skills/system-spec-kit" "$CHECKOUT/.skilled/skills/sk-doc" "$CHECKOUT/.skilled/skills/sk-code" .skilled/skills/
 ln -s "$CHECKOUT/.skilled/skills/system-spec-kit/node_modules" .skilled/skills/system-spec-kit/node_modules
 rsync -a "$CHECKOUT/.skilled/hooks" .skilled/
 rsync -a "$CHECKOUT/.skilled/scripts/git-hooks" .skilled/scripts/

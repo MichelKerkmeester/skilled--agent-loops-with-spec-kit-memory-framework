@@ -55,9 +55,9 @@
       ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-asset-template.md",
       ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-md-template.md",
       ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-procedure-template.md",
-      ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md",
       ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-reference-template.md",
-      ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-router-template.md"
+      ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-router-template.md",
+      ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-scaffold-template.md"
     ],
     "entities": [
       {
@@ -163,12 +163,6 @@
         "source": "derived"
       },
       {
-        "name": "skill-readme-template.md",
-        "kind": "doc",
-        "path": ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md",
-        "source": "derived"
-      },
-      {
         "name": "skill-reference-template.md",
         "kind": "doc",
         "path": ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-reference-template.md",
@@ -178,6 +172,12 @@
         "name": "skill-router-template.md",
         "kind": "doc",
         "path": ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-router-template.md",
+        "source": "derived"
+      },
+      {
+        "name": "skill-scaffold-template.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-scaffold-template.md",
         "source": "derived"
       },
       {
@@ -207,7 +207,7 @@
     ],
     "causal_summary": "The docs of the `sk-create-skill` mode were never read as a whole for readability, layout and structure",
     "created_at": "2026-11-04T07:16:48Z",
-    "last_save_at": "2026-11-10T05:26:15.357Z",
+    "last_save_at": "2026-12-11T15:11:19.860Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [

@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/016-ci-red-check-repairs",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/016-ci-red-check-repairs",
+  "parent_id": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "ci red check repairs",
+      "phase 16 ci red check repairs",
+      "dsh prompt local stub untracked",
+      "dispatch test stub dsh path",
+      "ci red check repairs plan",
+      "ci red check repairs tasks",
+      "016-ci-red-check-repairs operator decisions",
+      "ci red check repairs implementation summary",
+      "ci red check documentation audit",
+      "stale specs hooks references",
+      "track roots spec.md rule docs",
+      "d.ts module header exemption docs"
+    ],
+    "key_topics": [
+      "red",
+      "check",
+      "repairs",
+      "phase",
+      "dsh",
+      "prompt",
+      "local",
+      "stub",
+      "untracked",
+      "dispatch",
+      "test",
+      "path"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md",
+      ".dsh/prompts/local-skilled-alignment.md",
+      ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
+      ".skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json",
+      ".skilled/skills/sk-doc/shared/scripts/check_no_new_snake_case.py",
+      ".skilled/commands/doctor/scripts/opencode-version-battery.cjs",
+      "runtime/cli/lib/track-roots.mjs",
+      ".skilled/skills/system-skilled-doctor/leaf-aliases.json",
+      ".skilled/skills/mcp-tooling/hub-router.json",
+      ".skilled/skills/sk-doc/scripts/tests/test_readme_verdict_parity.py",
+      ".skilled/skills/sk-doc/shared/references/filesystem-naming-convention.md",
+      ".skilled/changelog/skilled/v4.0.2.0.md",
+      "research/iterations/iteration-001.md",
+      "research/resource-map.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "local-skilled-alignment.md",
+        "kind": "doc",
+        "path": ".dsh/prompts/local-skilled-alignment.md",
+        "source": "derived"
+      },
+      {
+        "name": "durable-directory-manifest.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "baseline-readme-verdicts.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json",
+        "source": "derived"
+      },
+      {
+        "name": "check_no_new_snake_case.py",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/shared/scripts/check_no_new_snake_case.py",
+        "source": "derived"
+      },
+      {
+        "name": "opencode-version-battery.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/opencode-version-battery.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "track-roots.mjs",
+        "kind": "file",
+        "path": "runtime/cli/lib/track-roots.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "leaf-aliases.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-skilled-doctor/leaf-aliases.json",
+        "source": "derived"
+      },
+      {
+        "name": "hub-router.json",
+        "kind": "config",
+        "path": ".skilled/skills/mcp-tooling/hub-router.json",
+        "source": "derived"
+      },
+      {
+        "name": "test_readme_verdict_parity.py",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/scripts/tests/test_readme_verdict_parity.py",
+        "source": "derived"
+      },
+      {
+        "name": "filesystem-naming-convention.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-doc/shared/references/filesystem-naming-convention.md",
+        "source": "derived"
+      },
+      {
+        "name": "v4.0.2.0.md",
+        "kind": "doc",
+        "path": ".skilled/changelog/skilled/v4.0.2.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "iteration-001.md",
+        "kind": "doc",
+        "path": "research/iterations/iteration-001.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Command Tree Parity",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`.dsh/prompts/local-skilled-alignment.md` was committed although its source, the operator's private command, is gitignored, so CI and every new worktree reported it as an extra prompt",
+    "created_at": "2026-11-08T08:54:12Z",
+    "last_save_at": "2026-12-11T15:09:08.484Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:67b67f30136938eebbf9e7561578594f08e9f2c7143ab4b5067476c7e486ee47",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a4174978194606c4803e1a6ab0952622ba3ddcc44253014785f2c492d933f070",
+      "plan.md": "f03cdd83114270146e2acf501eea768caca30dd7da08a09857df952df11ce22f",
+      "tasks.md": "77eeac0effe6fe0ff3215ba6af61034f5e912488ece824a6989b15ee0b8a4708",
+      "decision-record.md": "e21c6ffb762e78caa9e39e4f3c0ecdcdf584e587214ee0daa5b60b72c3914397",
+      "implementation-summary.md": "ff96c00522974349d0c2c2995e0ce4dc690ab9d808b4020a7bbb57db7fdd551f",
+      "research/research.md": "374e674b857fe6d88ce595674ace767ed6b6324341bdd40c25e2ffb05c2a91ce"
+    },
+    "last_active_at": null
+  }
+}

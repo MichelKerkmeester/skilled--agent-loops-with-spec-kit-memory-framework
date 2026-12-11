@@ -5,9 +5,9 @@ trigger_phrases: []
 > build · gpt-5.6-luna-fast
 [0m
 [0m→ [0mRead .opencode/skills/mcp-tooling/SKILL.md
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/SKILL.md
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/SKILL.md
 [0m
-[0m$ [0mls -la ".opencode/skills/cli-external-orchestration" && ls -la ".opencode/skills/mcp-tooling" && printf '%s\n' '--- registries ---' && ls -la ".opencode/skills/cli-external-orchestration/mode-registry.json" ".opencode/skills/mcp-tooling/mode-registry.json"
+[0m$ [0mls -la ".opencode/skills/system-cli-orchestration" && ls -la ".opencode/skills/mcp-tooling" && printf '%s\n' '--- registries ---' && ls -la ".opencode/skills/system-cli-orchestration/mode-registry.json" ".opencode/skills/mcp-tooling/mode-registry.json"
 total 112
 drwxr-xr-x@ 19 michelkerkmeester  staff    608 Jul 26 13:04 .
 drwxr-xr-x@ 23 michelkerkmeester  staff    736 Jul 26 09:04 ..
@@ -50,29 +50,29 @@ drwxr-xr-x  13 michelkerkmeester  staff    416 Jul 21 07:58 mcp-refero
 -rw-r--r--   1 michelkerkmeester  staff   9747 Jul 21 07:58 mode-registry.json
 drwxr-xr-x   3 michelkerkmeester  staff     96 Jul 21 07:58 shared
 --- registries ---
--rw-r--r--@ 1 michelkerkmeester  staff  6555 Jul 26 13:02 .opencode/skills/cli-external-orchestration/mode-registry.json
+-rw-r--r--@ 1 michelkerkmeester  staff  6555 Jul 26 13:02 .opencode/skills/system-cli-orchestration/mode-registry.json
 -rw-r--r--  1 michelkerkmeester  staff  9747 Jul 21 07:58 .opencode/skills/mcp-tooling/mode-registry.json
 [0m
-[0m✱ [0mGrep "four|three|five|six|modes?|workflow modes|Layout|leaf-manifest|feature-catalog|shared|README"[90m in .opencode/skills/cli-external-orchestration/SKILL.md · 100 matches[0m
+[0m✱ [0mGrep "four|three|five|six|modes?|workflow modes|Layout|leaf-manifest|feature-catalog|shared|README"[90m in .opencode/skills/system-cli-orchestration/SKILL.md · 100 matches[0m
 [0m✱ [0mGrep "Layout|leaf-manifest|feature-catalog|shared|README|mode-registry|graph-metadata|description"[90m in .opencode/skills/mcp-tooling/SKILL.md · 100 matches[0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/mode-registry.json
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/mode-registry.json
 [0m→ [0mRead .opencode/skills/mcp-tooling/mode-registry.json
 [0m
-[0m$ [0mnode -e 'const fs=require("fs"); for (const p of [".opencode/skills/cli-external-orchestration/mode-registry.json",".opencode/skills/mcp-tooling/mode-registry.json"]) { const j=JSON.parse(fs.readFileSync(p,"utf8")); console.log(`${p}: modes[]=${j.modes.length}`); console.log(j.modes.map(m=>m.workflowMode).join(", ")); }'
-.opencode/skills/cli-external-orchestration/mode-registry.json: modes[]=5
+[0m$ [0mnode -e 'const fs=require("fs"); for (const p of [".opencode/skills/system-cli-orchestration/mode-registry.json",".opencode/skills/mcp-tooling/mode-registry.json"]) { const j=JSON.parse(fs.readFileSync(p,"utf8")); console.log(`${p}: modes[]=${j.modes.length}`); console.log(j.modes.map(m=>m.workflowMode).join(", ")); }'
+.opencode/skills/system-cli-orchestration/mode-registry.json: modes[]=5
 cli-opencode, cli-claude-code, cli-codex, cli-cursor, cli-devin
 .opencode/skills/mcp-tooling/mode-registry.json: modes[]=6
 mcp-chrome-devtools, mcp-click-up, mcp-aside-devtools, mcp-figma, mcp-refero, mcp-mobbin
 [0m
 [0m% [0mPatch 2 files
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/SKILL.md
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/SKILL.md
 [0m→ [0mRead .opencode/skills/mcp-tooling/SKILL.md
 [0m
 [0m$ [0mnode <<'NODE'
 const fs = require('fs');
 const cp = require('child_process');
 const hubs = [
-  ['.opencode/skills/cli-external-orchestration', 'cli-opencode/'],
+  ['.opencode/skills/system-cli-orchestration', 'cli-opencode/'],
   ['.opencode/skills/mcp-tooling', 'mcp-chrome-devtools/'],
 ];
 for (const [dir, firstChild] of hubs) {
@@ -89,17 +89,17 @@ for (const [dir, firstChild] of hubs) {
   console.log(`  Layout root: ${[...documented].sort().join(', ')}`);
   console.log(`  missing: ${JSON.stringify(missing)} extra: ${JSON.stringify(extra)} match=${missing.length === 0 && extra.length === 0}`);
 }
-const cli = JSON.parse(fs.readFileSync('.opencode/skills/cli-external-orchestration/mode-registry.json', 'utf8'));
+const cli = JSON.parse(fs.readFileSync('.opencode/skills/system-cli-orchestration/mode-registry.json', 'utf8'));
 const mcp = JSON.parse(fs.readFileSync('.opencode/skills/mcp-tooling/mode-registry.json', 'utf8'));
-console.log(`registry cli-external-orchestration modes[]=${cli.modes.length}: ${cli.modes.map(m => m.workflowMode).join(', ')}`);
+console.log(`registry system-cli-orchestration modes[]=${cli.modes.length}: ${cli.modes.map(m => m.workflowMode).join(', ')}`);
 console.log(`registry mcp-tooling modes[]=${mcp.modes.length}: ${mcp.modes.map(m => m.workflowMode).join(', ')}`);
-const cliSkill = fs.readFileSync('.opencode/skills/cli-external-orchestration/SKILL.md', 'utf8');
+const cliSkill = fs.readFileSync('.opencode/skills/system-cli-orchestration/SKILL.md', 'utf8');
 for (const phrase of ['four workflow modes', 'all three modes', 'all three current modes']) {
   if (cliSkill.includes(phrase)) throw new Error(`stale phrase remains: ${phrase}`);
 }
 console.log('stale cli count phrases: none');
 NODE
-.opencode/skills/cli-external-orchestration:
+.opencode/skills/system-cli-orchestration:
   ls -1A: README.md, SKILL.md, benchmark/, changelog/, cli-claude-code/, cli-codex/, cli-cursor/, cli-devin/, cli-opencode/, description.json, feature-catalog/, graph-metadata.json, hub-router.json, leaf-manifest.json, manual-testing-playbook/, mode-registry.json, shared/
   Layout root: README.md, SKILL.md, benchmark/, changelog/, cli-claude-code/, cli-codex/, cli-cursor/, cli-devin/, cli-opencode/, description.json, feature-catalog/, graph-metadata.json, hub-router.json, leaf-manifest.json, manual-testing-playbook/, mode-registry.json, shared/
   missing: [] extra: [] match=true
@@ -107,12 +107,12 @@ NODE
   ls -1A: README.md, SKILL.md, benchmark/, changelog/, description.json, feature-catalog/, graph-metadata.json, hub-router.json, leaf-manifest.json, manual-testing-playbook/, mcp-aside-devtools/, mcp-chrome-devtools/, mcp-click-up/, mcp-figma/, mcp-mobbin/, mcp-refero/, mode-registry.json, shared/
   Layout root: README.md, SKILL.md, benchmark/, changelog/, description.json, feature-catalog/, graph-metadata.json, hub-router.json, leaf-manifest.json, manual-testing-playbook/, mcp-aside-devtools/, mcp-chrome-devtools/, mcp-click-up/, mcp-figma/, mcp-mobbin/, mcp-refero/, mode-registry.json, shared/
   missing: [] extra: [] match=true
-registry cli-external-orchestration modes[]=5: cli-opencode, cli-claude-code, cli-codex, cli-cursor, cli-devin
+registry system-cli-orchestration modes[]=5: cli-opencode, cli-claude-code, cli-codex, cli-cursor, cli-devin
 registry mcp-tooling modes[]=6: mcp-chrome-devtools, mcp-click-up, mcp-aside-devtools, mcp-figma, mcp-refero, mcp-mobbin
 stale cli count phrases: none
 [0m
 [0m% [0mPatch 1 file
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/SKILL.md[90m [offset=78, limit=90][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/SKILL.md[90m [offset=78, limit=90][0m
 [0m→ [0mRead .opencode/skills/mcp-tooling/SKILL.md[90m [offset=75, limit=55][0m
 [0m
 [0m$ [0mnode <<'NODE'
@@ -121,7 +121,7 @@ const cp = require('child_process');
 const root = '/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public';
 process.chdir(root);
 const hubs = [
-  ['.opencode/skills/cli-external-orchestration', 'cli-opencode/'],
+  ['.opencode/skills/system-cli-orchestration', 'cli-opencode/'],
   ['.opencode/skills/mcp-tooling', 'mcp-chrome-devtools/'],
 ];
 console.log(`search root: ${root}`);
@@ -136,21 +136,21 @@ for (const [dir, firstChild] of hubs) {
   console.log(`${dir} ls -1A vs Layout: missing=${JSON.stringify(missing)} extra=${JSON.stringify(extra)} match=${missing.length === 0 && extra.length === 0}`);
 }
 for (const [registry, label] of [
-  ['.opencode/skills/cli-external-orchestration/mode-registry.json', 'cli-external-orchestration'],
+  ['.opencode/skills/system-cli-orchestration/mode-registry.json', 'system-cli-orchestration'],
   ['.opencode/skills/mcp-tooling/mode-registry.json', 'mcp-tooling'],
 ]) {
   const modes = JSON.parse(fs.readFileSync(registry, 'utf8')).modes;
   console.log(`${label} mode-registry.json modes[]=${modes.length}: ${modes.map(mode => mode.workflowMode).join(', ')}`);
 }
-const cliSkill = fs.readFileSync('.opencode/skills/cli-external-orchestration/SKILL.md', 'utf8');
+const cliSkill = fs.readFileSync('.opencode/skills/system-cli-orchestration/SKILL.md', 'utf8');
 const stale = ['four workflow modes', 'all three modes', 'all three current modes'].filter(phrase => cliSkill.includes(phrase));
 console.log(`cli SKILL.md stale count phrases: ${stale.length ? stale.join(', ') : 'none'}`);
 if (stale.length) process.exit(1);
 NODE
 search root: /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public
-.opencode/skills/cli-external-orchestration ls -1A vs Layout: missing=[] extra=[] match=true
+.opencode/skills/system-cli-orchestration ls -1A vs Layout: missing=[] extra=[] match=true
 .opencode/skills/mcp-tooling ls -1A vs Layout: missing=[] extra=[] match=true
-cli-external-orchestration mode-registry.json modes[]=5: cli-opencode, cli-claude-code, cli-codex, cli-cursor, cli-devin
+system-cli-orchestration mode-registry.json modes[]=5: cli-opencode, cli-claude-code, cli-codex, cli-cursor, cli-devin
 mcp-tooling mode-registry.json modes[]=6: mcp-chrome-devtools, mcp-click-up, mcp-aside-devtools, mcp-figma, mcp-refero, mcp-mobbin
 cli SKILL.md stale count phrases: none
 [0m

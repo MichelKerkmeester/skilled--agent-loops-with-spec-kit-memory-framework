@@ -476,7 +476,7 @@ Do not inline full source bodies. Do not dispatch the retired standalone context
 | .skilled/hooks/session-handover/tests/session-handover-cli.test.cjs | - | - | 0 | pending |
 | .skilled/hooks/shared/session-readers/README.md | - | - | 0 | pending |
 | .skilled/hooks/shared/tests/session-readers/project.test.mjs | - | - | 0 | pending |
-| .skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/compaction-post-tool.md | - | - | 0 | pending |
+| .skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/compaction-post-tool.md | - | - | 0 | pending |
 | .skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json | - | - | 0 | pending |
 | .skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json | - | - | 0 | pending |
 | .skilled/skills/sk-git/scripts/worktree-provision-paths.txt | - | - | 0 | pending |

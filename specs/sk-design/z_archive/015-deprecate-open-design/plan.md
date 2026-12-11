@@ -102,7 +102,7 @@ Inventory (grep + review) → classification (live vs historical) → edits (con
 | Agents (`.opencode`, `.claude`, `.codex`, `.pi`) design.md + deep-alignment.md | Transport tool/route claims, live-render adapter | Strip | grep gate |
 | Commands (interface/design*, doctor/mcp*, install-guides) | Dispatch/install/verify instructions | Strip | grep gate |
 | deep-alignment (adapters, feature-catalog, playbook, scripts, tests) | `sk-design-live-render` adapter executes the transport | Strip/remove adapter claims | grep gate |
-| mcp-code-mode, mcp-tooling/mcp-figma, cli-external-orchestration | Comparison/route references | Strip | grep gate |
+| mcp-code-mode, mcp-tooling/mcp-figma, system-cli-orchestration | Comparison/route references | Strip | grep gate |
 | system-skill-advisor corpus (`skill_advisor.py`, `skill-graph.json`) | Advisor routing mentions | Re-point corpus | advisor probe |
 | sk-code checklist, sk-prompt patterns, sk-doc fixtures/tests, system-spec-kit playbook/eval | Example/baseline references | Strip | grep gate |
 | README.md, AGENTS.md, BARTER.md | Transport rows | Strip | grep gate |
@@ -135,7 +135,7 @@ Required inventories:
 - [ ] Strip sk-design hub/modes/playbook/shared references
 - [ ] Strip agents, commands, install guides
 - [ ] Strip deep-alignment adapters/scripts/tests
-- [ ] Strip sibling skills (mcp-code-mode, mcp-figma, cli-external-orchestration, sk-code, sk-prompt, sk-doc, system-spec-kit, system-skill-advisor)
+- [ ] Strip sibling skills (mcp-code-mode, mcp-figma, system-cli-orchestration, sk-code, sk-prompt, sk-doc, system-spec-kit, system-skill-advisor)
 - [ ] Strip root docs (README, AGENTS, BARTER) + compiled-routing fixture per review
 - [ ] Regenerate derived manifests (leaf-manifest, description/graph-metadata) where the skill removal invalidates them
 

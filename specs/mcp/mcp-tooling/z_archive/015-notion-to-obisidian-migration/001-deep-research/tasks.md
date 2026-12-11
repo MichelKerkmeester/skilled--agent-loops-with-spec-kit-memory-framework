@@ -51,8 +51,8 @@ _memory:
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T001 Read `.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md`; record the fanout flag/env for a GLM-5.2-High dispatch
-- [ ] T002 Read `.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md`; record the fanout flag/env for a DeepSeek-V4-Flash-xhigh (Cline) dispatch
+- [ ] T001 Read `.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md`; record the fanout flag/env for a GLM-5.2-High dispatch
+- [ ] T002 Read `.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md`; record the fanout flag/env for a DeepSeek-V4-Flash-xhigh (Cline) dispatch
 - [ ] T003 Initialize `/deep:research` state (no-early-convergence, `max-iterations`) under `001-deep-research/research/lineages/glm/` and `.../lineages/deepseek/`
 - [ ] T004 [P] Load seed sources (`prior-findings.md`, Obsidian Importer/Bases docs, Notion Bases plugin, Dataview, official Notion API docs, `mcp-notion`/`mcp-obsidian` SKILL.md) and enumerate the research sub-questions in `spec.md` §3
 <!-- /ANCHOR:phase-1 -->

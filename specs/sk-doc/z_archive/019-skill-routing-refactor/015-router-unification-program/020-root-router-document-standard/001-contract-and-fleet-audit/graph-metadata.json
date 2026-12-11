@@ -196,7 +196,7 @@
     ],
     "causal_summary": "Six class-H hubs still expose their second-stage router at `shared/references/smart-routing.md`, while mcp-tooling already uses root `ROUTER.md`",
     "created_at": "2026-08-15T13:00:00Z",
-    "last_save_at": "2026-10-07T18:13:21.241Z",
+    "last_save_at": "2026-12-11T15:08:59.696Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,14 +206,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:340f76dbb5439b7475f20936f8aee5ac86bea4fc9bf00258169fd2f34756f049",
+    "source_fingerprint": "sha256:996309f6588545594c15ede50ec2730834e3b620e06c84c4898a511c3297a223",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "84cb2b2bc57dd73bd74120361caa10ac3b2a995a44b60f0c878284c0529fd4d8",
-      "plan.md": "a4c39fd59fd3e2a1090e4126c2b46e561f0c429aed417df9f994b1dd90ce910d",
-      "tasks.md": "be56a9470229fa79bce58543838b732972101396f88cccbeb5e219117f15fd9d",
-      "decision-record.md": "5d2e39158f158f86b3a89e4106eb781933912acadbc7d6226603e4543ee848b4",
-      "implementation-summary.md": "f9b09f1b9d8f7b9b0c8e5c6cfffdd743b64a312a615f60bc7a9251e506df425e"
+      "spec.md": "ff12f1b9884152a24b9b279a05968ca9cc8ead903aaa9fde1d19f4ae90e69120",
+      "plan.md": "7c35fa5f8938115d836288c8fe41df8bd98a209e7863d3c2a458dc09d6e9250f",
+      "tasks.md": "1f12376c72487df9064ab504140c38bca4262ebca173bae7cbc1dbd1b396dee3",
+      "decision-record.md": "846ac2db7255e86e206e74b80776e53f00f62ae3a5b7eb8924a3bbb11d6f55fb",
+      "implementation-summary.md": "c61bbe90eb4d5854155f542c20080e51ceac0fa735c845f0b2b263ece15065c2"
     },
     "last_active_child_id": null,
     "last_active_at": null

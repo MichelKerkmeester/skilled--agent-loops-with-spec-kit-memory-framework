@@ -37,7 +37,7 @@ Inventory of files discovered as consumers of mode packet dirs / workflowMode ke
 - skill-benchmark runner (Lane C)
 
 ## Benchmark gold (generated reports carrying workflowMode)
-- .opencode/skills/{sk-code,sk-design,sk-doc,sk-prompt,cli-external-orchestration,mcp-tooling}/benchmark/reports/**/skill-benchmark-report.json
+- .opencode/skills/{sk-code,sk-design,sk-doc,sk-prompt,system-cli-orchestration,mcp-tooling}/benchmark/reports/**/skill-benchmark-report.json
 
 ## Advisor DB/cache/state (skill-identity-keyed — NOT mode-key consumers)
 - .claude/skills/.advisor-state/skill-graph-generation.json

@@ -51,8 +51,6 @@
       "research/research.md",
       ".devin/hooks.v1.json",
       ".skilled/skills/system-deep-loop/runtime/lib/deep-review-ledger-schema/deep-review-ledger-types.ts",
-      ".skilled/commands/deep/assets/deep-review-auto.yaml",
-      ".skilled/commands/deep/assets/deep-review-confirm.yaml",
       ".skilled/skills/system-deep-loop/runtime/scripts/lib/cli-guards.cjs",
       ".skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/hook-registry.json",
       ".skilled/hooks/post-edit-quality/devin/post-edit-quality.cjs",
@@ -60,7 +58,9 @@
       ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/loop-lock.ts",
       ".skilled/skills/sk-git/scripts/hooks/git-message-gate.mjs",
       ".skilled/skills/system-deep-loop/runtime/scripts/fanout-salvage.cjs",
-      ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json"
+      ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+      ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+      "runtime-mirrors/hook-registry.json"
     ],
     "entities": [
       {
@@ -124,18 +124,6 @@
         "source": "derived"
       },
       {
-        "name": "deep-review-auto.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/deep/assets/deep-review-auto.yaml",
-        "source": "derived"
-      },
-      {
-        "name": "deep-review-confirm.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/deep/assets/deep-review-confirm.yaml",
-        "source": "derived"
-      },
-      {
         "name": "cli-guards.cjs",
         "kind": "file",
         "path": ".skilled/skills/system-deep-loop/runtime/scripts/lib/cli-guards.cjs",
@@ -184,6 +172,12 @@
         "source": "derived"
       },
       {
+        "name": "fanout-run.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "On the default convergence policy, every `/deep:review` iteration writes `type:\"event\"` rows that `append-mode-event.cjs` rejects with exit 1",
     "created_at": "2026-10-06T10:15:27Z",
-    "last_save_at": "2026-11-10T05:48:26.811Z",
+    "last_save_at": "2026-12-11T10:21:31.447Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -223,15 +223,15 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:9ba616cc6addd6dc7998b0303379e43b8396b85a23da84320499115485cb880a",
+    "source_fingerprint": "sha256:e758fba97526ebcf108304e06dee75748f97f82aafd7606738d3f39f451c8ebf",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "22a82bbe4c66c9f80e95f05c2de265339ee897081604980c99ea457193134bea",
-      "plan.md": "b89b94cb2e1844e64d96623c3d41f2dfb3ef5fb20bd3f767157a0a891e544518",
-      "tasks.md": "6e8cc7062bd215a2d266db204414599533dd7557d5b083ec861d7d50b1479cb7",
+      "spec.md": "14dc71dd07bda99b0987377793be49aec67a09bd86b16369e08d548c5394395d",
+      "plan.md": "4b1f841b8f8b894ff497b3e6322a9b1146e5d1e90f3e7a098dd01da235c54358",
+      "tasks.md": "2ac2e108fa5adeca5e5e09eb76046277b38e18febd9a9aabe44c9f0405f0dd0c",
       "decision-record.md": "4766cb148689080349ccf017764f245f0ff39fab581df181ec6839e100057d5e",
-      "implementation-summary.md": "978660e63caf662e7bdae1734d8c87d201c618f62bd49afeb675cd05740de03f",
-      "research/research.md": "312413b0cfc6284d56bcff8c9b1f07ca52b1476a346053c2334bd95844b876f3"
+      "implementation-summary.md": "8db130eeb7a8c0afef2fdb738f5c090a300edf2ef5ffcae13e908cd3795e471a",
+      "research/research.md": "5fa2e1a69f52adf29dd26871e4addc97e7659a16a2a9f52a3976cb2da7e57c54"
     },
     "last_active_at": null
   }

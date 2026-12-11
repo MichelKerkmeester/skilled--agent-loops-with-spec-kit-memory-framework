@@ -41,11 +41,11 @@ no generator was run with `--write` and `compiled-route-sync.cjs` was not run at
    of it. I could not redo the experiment because editing a script to break it is
    banned for this role.
 
-4. **ADR-001's "151 signals across seven hubs" does not reproduce.** Using the same
+4. **ADR-001's orphan-signal count does not reproduce.** Using the same
    `declaredPhrases` extraction and lower-cased comparison the generator uses, I count
-   **144** undeclared multi-word signals (or **184** if single-word `intent_signals`
-   entries are included) across the same seven hubs. Per hub: cli-classifier 4 vs 3/4,
-   cli-external-orchestration 2/7, mcp-tooling 3/15, sk-code 34 recorded vs 29/38,
+   **141** undeclared multi-word signals (or **180** if single-word `intent_signals`
+   entries are included) across the same six hubs. Per hub:
+   system-cli-orchestration 2/7, mcp-tooling 3/15, sk-code 34 recorded vs 29/38,
    sk-design 95 vs 94/99, sk-doc 11/16, system-deep-loop 2/5 (recorded / my multi-word
    / my all-signals). The mismatch is small but the recorded vector matches no
    definition I could derive from the code, and the same 151 is repeated in the Q001

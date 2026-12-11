@@ -144,7 +144,6 @@ What must be added to or corrected in .skilled/changelog/skilled/v4.0.0.3.md so 
 - (New, self-owned) The entry's "Trigger Lookups Handle No Hits" paragraph mixes 048-era `--scoring-only` work with 049/001's doctor verdict. Iteration 2 should attribute items correctly between the 048 audit packet and 049 so the added text does not credit the wrong phase. (iteration 1)
 - (New, self-owned) The precise placement and wording of the added entry sections (at-a-glance bullets, section order, Upgrade Notes list) is not yet fixed. (iteration 1)
 - (New, self-owned) `ENV-REFERENCE.md` section 5 lists 14 hook switches while `gates.tsv` carries 12 gate rows; iteration 2 should confirm the two counts describe different sets (whole-hook kill switches vs switchable gates) so no count is quoted wrongly. (iteration 1)
-- Whether the added text should note the `cli-jev/003/010` origin of `--scoring-only` inside the existing paragraph or leave that paragraph untouched and only add the doctor-side sentence (new, wording-level). (iteration 2)
 - The precise placement and wording of the added entry sections (at-a-glance bullets, section order, Upgrade Notes list) is still not fixed (carried forward). (iteration 2)
 - None. All tracked and carried-forward open questions are resolved; the remaining work is implementing the edits, which the research boundaries exclude. (iteration 3)
 

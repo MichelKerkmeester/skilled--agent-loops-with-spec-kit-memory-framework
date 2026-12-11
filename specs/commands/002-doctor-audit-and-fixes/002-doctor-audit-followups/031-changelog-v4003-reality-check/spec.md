@@ -59,7 +59,7 @@ This is **Phase 31** of the doctor audit follow-ups. The operator asked for the 
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-Several claims no longer matched the code. The entry said the injection screen ran after Claude Code fetches only, that every Jev answer records its route, that the removed projection was automatic, that spec docs fell from 33 contextType values and that the hooks are always installed machine-wide. It also left out the advisor status fixes, the removed commit-message bypass, Gate 6 and the Devin cut, the deep-loop bookkeeping fixes, Code Mode's fresh-clone build and the workflow security work.
+Several claims no longer matched the code. The entry said that the removed projection was automatic, that spec docs fell from 33 contextType values and that the hooks are always installed machine-wide. It also left out the advisor status fixes, the removed commit-message bypass, Gate 6 and the Devin cut, the deep-loop bookkeeping fixes, Code Mode's fresh-clone build and the workflow security work.
 
 ### Purpose
 A reader of the v4.0.0.3 notes learns what actually shipped and what they must change.

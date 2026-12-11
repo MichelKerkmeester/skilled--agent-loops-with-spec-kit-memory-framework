@@ -192,7 +192,7 @@
     ],
     "causal_summary": "The catalog/playbook root + index names are consumed by a network of runtime paths, not just the classifier: the classifier is a symlink plus a real file, the Lane C loader + generator, parent-skill-check.cjs, post-edit-router.cjs, package_skill.py, and an INVERSE guard that currently rejects the hyphenated state. All",
     "created_at": "2026-07-13T14:34:05.520Z",
-    "last_save_at": "2026-10-07T18:13:16.814Z",
+    "last_save_at": "2026-12-11T15:09:01.088Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -201,10 +201,10 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b66cc3ca4b01ffa4835e45c7a45fd31d10ddf74fe83ba7c6f8dbd494a2417040",
+    "source_fingerprint": "sha256:f54ae0fd84c53a739a1994792d3ffe612f570b7e547d8723e02f43825a12b786",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "db018db6650e8e8bd3d395ca662ff6cb66eaa4b783411e1c434578ea50a8d670",
+      "spec.md": "7015b86b9f73d5860ff2ae2092d5d32aa9e3b1b2f39c6f73e829d72e1f1833f8",
       "plan.md": "e076c1c339d9981887daa2b46a692190d6986dc68a34471bb75ade58ca9fc101",
       "tasks.md": "dccdb8cce3f1a9fe6533b6f3eab219c2671a0697aca0643ffe98fe9277a4c35c",
       "implementation-summary.md": "e1f9320214333e2c3549de79a5545bd6b9c6c63574d075a60304e613bf42eb4b"

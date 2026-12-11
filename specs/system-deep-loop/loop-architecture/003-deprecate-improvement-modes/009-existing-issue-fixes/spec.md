@@ -57,7 +57,7 @@ This is **Phase 9** of the agent-improvement and model-benchmark removal packet.
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-`CITATION_RE` in `classifier-cite-drift-scan.mjs` leaves `+` out of its path characters, so a citation of `.skilled/changelog/skilled/v3+/v3.5.0.0.md` reads as `/v3.5.0.0.md` and the SOURCE_TAGS rule reports it as unresolved. `providers-and-models.md` says the Cline DeepSeek entry is not wired into fan-out, but `pinReasoningEffortForModel` pins it to `xhigh` and `parseFanoutConfig` accepts it. `.github/workflows/agent-mirror-sync.yml` runs the agent mirror checker with no install or build step, while the checker loads `parse-frontmatter.js` from the gitignored `system-spec-kit/shared/dist/` build, so a pull request that changes an agent should fail that job on a missing module. This last one is inferred from the workflow and `.gitignore`; no CI run has confirmed it.
+`CITATION_RE` in `cite-drift-scan.mjs` leaves `+` out of its path characters, so a citation of `.skilled/changelog/skilled/v3+/v3.5.0.0.md` reads as `/v3.5.0.0.md` and the SOURCE_TAGS rule reports it as unresolved. `providers-and-models.md` says the Cline DeepSeek entry is not wired into fan-out, but `pinReasoningEffortForModel` pins it to `xhigh` and `parseFanoutConfig` accepts it. `.github/workflows/agent-mirror-sync.yml` runs the agent mirror checker with no install or build step, while the checker loads `parse-frontmatter.js` from the gitignored `system-spec-kit/shared/dist/` build, so a pull request that changes an agent should fail that job on a missing module. This last one is inferred from the workflow and `.gitignore`; no CI run has confirmed it.
 
 ### Purpose
 A `+` in a cited path resolves, and the provider doc matches the runner.

@@ -54,21 +54,20 @@ When an inbox row targets an existing registry question but carries different te
 ---
 
 ## 2. TOPIC
-Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-loop cluster: .skilled/skills/cli-external-orchestration/**, .skilled/skills/cli-classifier/**, .skilled/skills/system-deep-loop/** and .skilled/commands/deep/**. Find seven types: drift (release note vs code vs docs), misalignment with sk-code, sk-doc or Skilled canon, bugs (each with a repro command or failing check), improvement, operator and AI-user UX, over-engineering (name what breaks if removed), extension. Each finding states type, severity P0/P1/P2, a [SOURCE: path:line] you opened this iteration, the release that introduced it, confidence and a verify command. Release notes: .skilled/changelog/skilled/v4.0.*.md. Tags: v4.0.0.0 3fed08373e, .1 bcb775402e, .2 7980001709, .3 c9bd4b156c, .4-.10 4d8f403355, .11 e2b2e393fa, .12 7fecd5f219, .13 42b41dd286, .14 bb9b9d1c09, .15 22c3a9b2c7, .16 f459b06479, v4.0.1.0 6a93a2cfeb, v4.0.2.0 51f70a0317; always path-limit git diff. Read-only outside your research folder.
+Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-loop cluster: .skilled/skills/system-cli-orchestration/**, .skilled/skills/system-deep-loop/** and .skilled/commands/deep/**. Find seven types: drift (release note vs code vs docs), misalignment with sk-code, sk-doc or Skilled canon, bugs (each with a repro command or failing check), improvement, operator and AI-user UX, over-engineering (name what breaks if removed), extension. Each finding states type, severity P0/P1/P2, a [SOURCE: path:line] you opened this iteration, the release that introduced it, confidence and a verify command. Release notes: .skilled/changelog/skilled/v4.0.*.md. Tags: v4.0.0.0 3fed08373e, .1 bcb775402e, .2 7980001709, .3 c9bd4b156c, .4-.10 4d8f403355, .11 e2b2e393fa, .12 7fecd5f219, .13 42b41dd286, .14 bb9b9d1c09, .15 22c3a9b2c7, .16 f459b06479, v4.0.1.0 6a93a2cfeb, v4.0.2.0 51f70a0317; always path-limit git diff. Read-only outside your research folder.
 
 ---
 
 <!-- ANCHOR:key-questions -->
 ## 3. KEY QUESTIONS (remaining)
-- [x] Hermes removal (v4.0.2.0): which live references to cli-hermes, .hermes/ or the hermes shell function remain in .skilled/skills/cli-external-orchestration/**, .skilled/skills/system-deep-loop/** or .skilled/commands/deep/**?
-- [x] DeepSeek Harness (v4.0.2.0): does .skilled/skills/cli-external-orchestration/cli-deepseek-harness/** match its release-note claims (thirteen dispatch rules, three patches, pinned dsh release, two-id model roster) and the cli-deepseek-harness builder in .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs?
+- [x] Hermes removal (v4.0.2.0): which live references to cli-hermes, .hermes/ or the hermes shell function remain in .skilled/skills/system-cli-orchestration/**, .skilled/skills/system-deep-loop/** or .skilled/commands/deep/**?
+- [x] DeepSeek Harness (v4.0.2.0): does .skilled/skills/system-cli-orchestration/cli-deepseek-harness/** match its release-note claims (thirteen dispatch rules, three patches, pinned dsh release, two-id model roster) and the cli-deepseek-harness builder in .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs?
 - [ ] Fan-out parity (v4.0.0.0, v4.0.0.16): for each executor kind, do LINEAGE_COMMAND_ADAPTERS in fanout-run.cjs, EXECUTOR_KINDS, EXECUTOR_KIND_FLAG_SUPPORT and the model allowlists in runtime/lib/deep-loop/executor-config.ts, and each cli-*/SKILL.md agree?
 - [ ] Single-executor dispatch: which if_cli_* branches in .skilled/commands/deep/assets/deep-research-auto.yaml and deep-review-auto.yaml carry placeholder, field-name or ordering defects that would break or mislabel a run?
 - [ ] Mode retirement (v4.0.0.7): which remnants of agent-improvement or model-benchmark survive in system-deep-loop runtime code, mode-registry.json, /deep:* commands or tests?
 - [ ] Convergence (v4.0.0.3, v4.0.0.16): do runtime/scripts/convergence.cjs and deep-research/scripts/reduce-state.cjs honor stopPolicy, minIterations and the four convergence modes as deep-research/references/convergence/convergence.md documents?
 - [ ] Write containment and lane resume (v4.0.0.16): does runtime/lib/deep-loop/write-containment.ts and the fan-out resume path do what the v4.0.0.16 note claims?
-- [ ] cli-classifier and cli-jev (v4.0.0.2, v4.0.0.3, v4.0.1.0): do the router phrases, Jev feature switches and stored-key behavior in .skilled/skills/cli-classifier/** match the notes and their own hub-router.json, mode-registry.json and ROUTER.md?
-- [ ] Hub canon (v4.0.1.0): do the cli-external-orchestration and cli-classifier hubs and every mode follow the parent-hub canon and the rule that each skill routes from its own ROUTER.md?
+- [ ] Hub canon (v4.0.1.0): do the system-cli-orchestration hub and every mode follow the parent-hub canon and the rule that each skill routes from its own ROUTER.md?
 - [ ] Over-engineering: which system-deep-loop runtime surfaces (divergent pivot, legacy projection, idea lifecycle, observability, wave planner) have no live caller or test, and what would break if each were removed?
 - [ ] UX: which steps of deep-research-auto.yaml, deep-research-presentation.txt or the cli-*/SKILL.md dispatch rules are unclear, contradictory or impossible to execute for the operator or an AI user?
 - [ ] Extension: which concrete extensions of the fan-out runner, the executor registry or ai-council would remove the manual steps and defects found in this cluster?
@@ -92,8 +91,8 @@ Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-lo
 
 <!-- ANCHOR:answered-questions -->
 ## 6. ANSWERED QUESTIONS
-- Hermes removal (v4.0.2.0): which live references to cli-hermes, .hermes/ or the hermes shell function remain in .skilled/skills/cli-external-orchestration/**, .skilled/skills/system-deep-loop/** or .skilled/commands/deep/**?
-- DeepSeek Harness (v4.0.2.0): does .skilled/skills/cli-external-orchestration/cli-deepseek-harness/** match its release-note claims (thirteen dispatch rules, three patches, pinned dsh release, two-id model roster) and the cli-deepseek-harness builder in .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs?
+- Hermes removal (v4.0.2.0): which live references to cli-hermes, .hermes/ or the hermes shell function remain in .skilled/skills/system-cli-orchestration/**, .skilled/skills/system-deep-loop/** or .skilled/commands/deep/**?
+- DeepSeek Harness (v4.0.2.0): does .skilled/skills/system-cli-orchestration/cli-deepseek-harness/** match its release-note claims (thirteen dispatch rules, three patches, pinned dsh release, two-id model roster) and the cli-deepseek-harness builder in .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs?
 
 <!-- /ANCHOR:answered-questions -->
 
@@ -156,7 +155,7 @@ Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-lo
 - Does `opencode.json` carry the same default on both OpenCode versions, as the v4.0.0.13 note also claims? (iteration 2)
 - Does the deep-loop prompt builder load the packet's `cli-reference.md` and `prompt-quality-card.md` as `SKILL.md` §2 says every run does? (iteration 2)
 - Is the `options.repoRoot` override on the DSH builder reachable from a production caller, or is it a test seam only? (iteration 2)
-- Single-executor dispatch, mode retirement, convergence, write containment, cli-classifier/cli-jev, hub canon, over-engineering, UX and extension remain open from the strategy. (iteration 2)
+- Single-executor dispatch, mode retirement, convergence, write containment, hub canon, over-engineering, UX and extension remain open from the strategy. (iteration 2)
 - Fan-out parity: for every executor kind, do `LINEAGE_COMMAND_ADAPTERS`, `EXECUTOR_KINDS`, `EXECUTOR_KIND_FLAG_SUPPORT`, the model allowlists in `executor-config.ts`, and each `cli-*/SKILL.md` agree? (next focus) (iteration 2)
 
 <!-- /ANCHOR:carried-forward-open-questions -->
@@ -181,7 +180,7 @@ Release notes: .skilled/changelog/skilled/v4.0.<x>.md (19 files).
 
 Evidence bar set by the orchestrator: every finding names its type (drift, misalignment, bug, improvement, UX, over-engineering, extension), severity P0/P1/P2, a [SOURCE: path:line] opened in this iteration, the release that introduced it, a confidence and a verify command. A bug needs a repro command or a failing check. Restating a release note is not a finding. The orchestrator opens at least two citations per iteration.
 
-Cluster diff size per release (files changed, path-limited to cli-external-orchestration, cli-classifier, system-deep-loop, commands/deep): beta.1->.0 3564; .0->.1 132; .1->.2 284; .2->.3 657; .3->.4-10 1130; ->.11 19; ->.12 0; ->.13 188; ->.14 68; ->.15 294; ->.16 65; ->4.0.1.0 761; ->4.0.2.0 258.
+Cluster diff size per release (files changed, path-limited to system-cli-orchestration, system-deep-loop, commands/deep): beta.1->.0 3564; .0->.1 132; .1->.2 284; .2->.3 657; .3->.4-10 1130; ->.11 19; ->.12 0; ->.13 188; ->.14 68; ->.15 294; ->.16 65; ->4.0.1.0 761; ->4.0.2.0 258.
 
 Orchestrator observations to verify, not conclusions: deep-research-auto.yaml names the executor field `config.executor.type`, while runtime/lib/deep-loop/executor-config.ts treats `type` as a deprecated alias of `kind`. The if_cli_devin branch builds dispatchId from `{generation}` while post_dispatch_validate uses `{config.lineage.generation}`.
 

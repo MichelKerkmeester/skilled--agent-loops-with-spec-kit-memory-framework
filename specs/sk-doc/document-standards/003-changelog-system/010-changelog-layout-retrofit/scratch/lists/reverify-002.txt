@@ -60,8 +60,8 @@
 .skilled/changelog/skilled/v4.0.1.0.md
 .skilled/changelog/skilled/v4.0.2.0.md
 .skilled/changelog/skilled/v4.1.0.0.md
-.skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.0.0.md
-.skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.2.0.md
+.skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.0.0.md
+.skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.2.0.md
 .skilled/skills/cli-orca/changelog/v0.1.0.0.md
 .skilled/skills/mcp-tooling/changelog/v1.0.0.0.md
 .skilled/skills/mcp-tooling/mcp-obsidian/changelog/v0.2.0.0.md

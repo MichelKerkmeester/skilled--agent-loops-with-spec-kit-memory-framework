@@ -15,7 +15,7 @@ Choose a long-term activation-manifest model, establish the exact authored/runti
 <!-- ANCHOR:key-questions -->
 ## 3. KEY QUESTIONS (remaining)
 - [x] Q1. Which activation-manifest ownership model should be the long-term contract, and what breaks under authored-only, runtime-authoritative, or a better third model?
-- [x] Q2. What exact mechanism makes authored closure tracing fail for `cli-external-orchestration` and `sk-design` while byte-identical runtime manifests resolve?
+- [x] Q2. What exact mechanism makes authored closure tracing fail for `system-cli-orchestration` and `sk-design` while byte-identical runtime manifests resolve?
 - [x] Q3. Where should compiled-route freshness block—pre-commit, pre-push, CI, or session hook—and how should legitimately uncompilable in-progress hubs escape?
 - [x] Q4. Should staging and rollback remain for a single-operator git-backed build tool, given the former live-runtime `rmSync` hazard?
 - [x] Q5. What is the minimum sequenced work for reproducibility, self-reporting, and unattended safety, split into work safe now versus work that must wait for `sk-design`?

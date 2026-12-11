@@ -151,7 +151,7 @@ One topic phrase carries a number: "v4.0.0.2 goal changes", written before this 
   validate     ok    exit=0 issues=0
   hvr          ok    hard=0 deductions=-0 comma-flags=3
 
-## .skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.5.0.md
+## .skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.5.0.md
   title        ok    cli-codex v1.9.5.0, Each Repository Hook Runs Once
   identity     ok    ['cli-codex v1.9.5.0', 'cli-codex 1.9.5.0']
   topics       2  ['codex hooks run once', 'removal-only codex hook installer']
@@ -159,9 +159,9 @@ One topic phrase carries a number: "v4.0.0.2 goal changes", written before this 
   validate     ok    exit=0 issues=0
   hvr          ok    hard=0 deductions=-0 comma-flags=4
 
-## .skilled/skills/cli-external-orchestration/changelog/v1.7.1.0.md
-  title        ok    cli-external-orchestration v1.7.1.0
-  identity     ok    ['cli-external-orchestration v1.7.1.0', 'cli-external-orchestration 1.7.1.0']
+## .skilled/skills/system-cli-orchestration/changelog/v1.7.1.0.md
+  title        ok    system-cli-orchestration v1.7.1.0
+  identity     ok    ['system-cli-orchestration v1.7.1.0', 'system-cli-orchestration 1.7.1.0']
   topics       1  ['codex hook parity scenario']
   description  ok    168 chars
   validate     ok    exit=0 issues=0

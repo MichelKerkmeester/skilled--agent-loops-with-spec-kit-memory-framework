@@ -17,7 +17,7 @@ _memory:
     blockers: []
     key_files:
       - ".opencode/skills/system-spec-kit/scripts/check-markdown-links.cjs"
-      - ".opencode/skills/cli-external-orchestration/cli-opencode/README.md"
+      - ".opencode/skills/system-cli-orchestration/cli-opencode/README.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-007-fix-post-closeout-gates-for-readme-fleet"

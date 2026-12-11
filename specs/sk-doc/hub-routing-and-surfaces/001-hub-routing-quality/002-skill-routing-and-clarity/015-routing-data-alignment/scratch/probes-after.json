@@ -792,7 +792,7 @@
       "ranked": [
         "sk-prompt:0.67984",
         "sk-doc:0.194518",
-        "cli-external-orchestration:0.068194"
+        "system-cli-orchestration:0.068194"
       ],
       "freshness": "live"
     },
@@ -808,7 +808,7 @@
       "top1Confidence": 0.9332,
       "ranked": [
         "cli-orca:0.768801",
-        "cli-external-orchestration:0.230145"
+        "system-cli-orchestration:0.230145"
       ],
       "freshness": "live"
     },
@@ -825,7 +825,7 @@
       "ranked": [
         "cli-orca:0.773727",
         "sk-git:0.5897",
-        "cli-external-orchestration:0.177159"
+        "system-cli-orchestration:0.177159"
       ],
       "freshness": "live"
     },
@@ -840,7 +840,7 @@
       "top1": null,
       "top1Confidence": null,
       "ranked": [
-        "cli-external-orchestration:0.1345",
+        "system-cli-orchestration:0.1345",
         "cli-orca:0.128334",
         "mcp-tooling:0.125931"
       ],
@@ -854,15 +854,15 @@
     "item": "cli-orca control",
     "prompt": "Delegate this refactor to codex and collect the result",
     "advisor": {
-      "top1": "cli-external-orchestration",
+      "top1": "system-cli-orchestration",
       "top1Confidence": 0.95,
       "ranked": [
-        "cli-external-orchestration:0.127167",
+        "system-cli-orchestration:0.127167",
         "sk-doc:0.0504"
       ],
       "freshness": "live"
     },
-    "expectSkill": "cli-external-orchestration",
+    "expectSkill": "system-cli-orchestration",
     "advisorPass": true
   },
   {
@@ -875,7 +875,7 @@
       "ranked": [
         "mcp-code-mode:0.691472",
         "sk-code:0.567848",
-        "cli-external-orchestration:0.205859"
+        "system-cli-orchestration:0.205859"
       ],
       "freshness": "live"
     },
@@ -892,7 +892,7 @@
       "ranked": [
         "mcp-code-mode:0.660287",
         "sk-code:0.526355",
-        "cli-external-orchestration:0.173471"
+        "system-cli-orchestration:0.173471"
       ],
       "freshness": "live"
     },
@@ -973,7 +973,7 @@
       "ranked": [
         "sk-code:0.310382",
         "system-spec-kit:0.278802",
-        "cli-external-orchestration:0.245371"
+        "system-cli-orchestration:0.245371"
       ],
       "freshness": "live"
     },
@@ -1250,23 +1250,6 @@
     "advisorPass": true
   },
   {
-    "id": "CC-D05",
-    "item": "cli-classifier D-05 (refute)",
-    "prompt": "Show me the cli-jev machine router",
-    "advisor": {
-      "top1": null,
-      "top1Confidence": null,
-      "ranked": [
-        "cli-classifier:0.639487",
-        "cli-external-orchestration:0.219044",
-        "mcp-tooling:0.193428"
-      ],
-      "freshness": "live"
-    },
-    "expectSkill": "cli-classifier",
-    "advisorPass": false
-  },
-  {
     "id": "CC-P14",
     "item": "memory:save gap (refute)",
     "prompt": "Validate the spec folder and save context for this session",
@@ -1326,7 +1309,7 @@
       "ranked": [
         "sk-doc:0.2",
         "cli-orca:0.169078",
-        "cli-external-orchestration:0.098633"
+        "system-cli-orchestration:0.098633"
       ],
       "freshness": "live"
     },

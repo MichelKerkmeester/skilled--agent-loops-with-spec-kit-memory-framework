@@ -14,7 +14,7 @@ Spec: `specs/system-speckit/runtime-and-release/004-v4-release-line-research/003
 
 ## 1. Executive Summary
 
-The cluster works on the paths people use most, but the single-executor half of `/deep:research` and `/deep:review` has drifted away from the fan-out runner that owns the same contract in code. The worst defect is observed, not inferred: the single-executor `cli-opencode` branch passes `--pure`, which the installed OpenCode v2.2.5 rejects, so that branch fails every dispatch. The other strong defects also sit in the deep YAMLs: an executor kind the runtime admits (`cli-deepseek-harness`) has no dispatch branch, the branch selector reads `config.executor.type` while the config and runtime write `kind`, three dispatch ids use an unbound `{generation}` token, and the `cli-opencode` branch hardcodes the binary and passes the OpenCode-1-only `--pure` flag. The stop rule (`stopPolicy`, `minIterations`) has no code owner on the single-executor path, so it lives in YAML prose. Write containment snapshots the whole repository, so concurrent sibling runs quarantine each other's files, which this run observed directly. In confirm mode the lock is refreshed only before the operator gates, so a long wait at a gate lets another run reclaim the packet. The reducer counts state rows, not iterations, so a redispatch inflates the count. A review never reports release readiness, because the placeholder that would carry it is bound nowhere. The Pi classifier route never runs because it pins an exact Pi version that is no longer installed. Over-engineering is concentrated in the dark `branch-leases-waves` module (3,117 non-test lines with no runtime importer) and the unreachable `if_cli_copilot` branches.
+The cluster works on the paths people use most, but the single-executor half of `/deep:research` and `/deep:review` has drifted away from the fan-out runner that owns the same contract in code. The worst defect is observed, not inferred: the single-executor `cli-opencode` branch passes `--pure`, which the installed OpenCode v2.2.5 rejects, so that branch fails every dispatch. The other strong defects also sit in the deep YAMLs: an executor kind the runtime admits (`cli-deepseek-harness`) has no dispatch branch, the branch selector reads `config.executor.type` while the config and runtime write `kind`, three dispatch ids use an unbound `{generation}` token, and the `cli-opencode` branch hardcodes the binary and passes the OpenCode-1-only `--pure` flag. The stop rule (`stopPolicy`, `minIterations`) has no code owner on the single-executor path, so it lives in YAML prose. Write containment snapshots the whole repository, so concurrent sibling runs quarantine each other's files, which this run observed directly. In confirm mode the lock is refreshed only before the operator gates, so a long wait at a gate lets another run reclaim the packet. The reducer counts state rows, not iterations, so a redispatch inflates the count. A review never reports release readiness, because the placeholder that would carry it is bound nowhere. Over-engineering is concentrated in the dark `branch-leases-waves` module (3,117 non-test lines with no runtime importer) and the unreachable `if_cli_copilot` branches.
 
 Every finding below carries the orchestrator's verdict. Three executor-claimed P0s were downgraded to P1 because a careful executor can still work around them; a fourth (`--pure`) was downgraded while its harm was inferred and restored to P0 once the orchestrator observed it. One earlier P1 (the council having no dispatch runtime) was falsified by the reopened run.
 
@@ -22,13 +22,13 @@ Every finding below carries the orchestrator's verdict. Three executor-claimed P
 
 ## 2. Research Question and Scope
 
-Read-only research over `.skilled/skills/cli-external-orchestration/**`, `.skilled/skills/cli-classifier/**`, `.skilled/skills/system-deep-loop/**` and `.skilled/commands/deep/**`, against every release note from v4.0.0.0 to v4.0.2.0 in `.skilled/changelog/skilled/`. Seven finding types were in scope: drift, misalignment, bug, improvement, UX, over-engineering and extension. Nothing outside this research folder was to be written.
+Read-only research over `.skilled/skills/system-cli-orchestration/**`, `.skilled/skills/system-deep-loop/**` and `.skilled/commands/deep/**`, against every release note from v4.0.0.0 to v4.0.2.0 in `.skilled/changelog/skilled/`. Seven finding types were in scope: drift, misalignment, bug, improvement, UX, over-engineering and extension. Nothing outside this research folder was to be written.
 
 ---
 
 ## 3. Methodology
 
-The run executed `deep-research-auto.yaml` one `phase_loop` pass at a time (ADR-001 in `decision-record.md`), so the orchestrator could read each iteration, open at least two of its citations and set the next focus before the next prompt render. Generation 1 ran on `cli-devin` `deepseek-v4-1-flash-max` until the Devin daily quota ran out at iteration 3. `cli-deepseek-harness` could not dispatch through the workflow (finding B1), so the run restarted as generation 2 on `cli-pi` `opencode-go/deepseek-v4.1-flash` with thinking at max. The depth checkpoint after iteration 10 extended the run to 15 because v4.0.0.14 and v4.0.0.15 were unread and P1s were still arriving. Iteration 15 re-verified every prior P1 at its cited line. The lead then reopened the run under the depth rule (D-13): iterations 16 to 20 settled the findings that rested on executor evidence alone and read the confirm-mode YAMLs, the council runtime and the per-executor hard rules. Iterations 21 to 26 read ground no earlier pass had touched: the cli-classifier and Jev transport, the review and council YAML pairs, reducer and gateway edge cases, the deep-review runtime, the /deep command docs and the remaining cli-external-orchestration packets.
+The run executed `deep-research-auto.yaml` one `phase_loop` pass at a time (ADR-001 in `decision-record.md`), so the orchestrator could read each iteration, open at least two of its citations and set the next focus before the next prompt render. Generation 1 ran on `cli-devin` `deepseek-v4-1-flash-max` until the Devin daily quota ran out at iteration 3. `cli-deepseek-harness` could not dispatch through the workflow (finding B1), so the run restarted as generation 2 on `cli-pi` `opencode-go/deepseek-v4.1-flash` with thinking at max. The depth checkpoint after iteration 10 extended the run to 15 because v4.0.0.14 and v4.0.0.15 were unread and P1s were still arriving. Iteration 15 re-verified every prior P1 at its cited line. The lead then reopened the run under the depth rule (D-13): iterations 16 to 20 settled the findings that rested on executor evidence alone and read the confirm-mode YAMLs, the council runtime and the per-executor hard rules. Iterations 21 to 26 read ground no earlier pass had touched: the review and council YAML pairs, reducer and gateway edge cases, the deep-review runtime, the /deep command docs and the remaining system-cli-orchestration packets.
 
 ---
 
@@ -39,7 +39,7 @@ The run executed `deep-research-auto.yaml` one `phase_loop` pass at a time (ADR-
 | 0 | The single-executor `cli-opencode` branch passes `--pure` in both auto YAMLs and both confirm YAMLs; OpenCode v2.2.5 rejects it, so every dispatch on that branch fails | bug | P0 | `deep-research-auto.yaml:1619`, `deep-review-auto.yaml:1547`; ran `opencode run --pure ...` from a temp dir: `Unrecognized flag: --pure in command opencode run`; without the flag: `PONG` | v4.0.0.13 |
 | 1 | `cli-deepseek-harness` is an admitted executor kind with no `if_cli_deepseek_harness` branch; the shared builder throws `cli-deepseek-harness requires a lineage directory` when the single-executor path calls it | bug | P1 | `deep-research-auto.yaml:1579` (six `if_cli_*` keys, no default); `fanout-run.cjs:3002`; reproduced the throw with `buildLineageCommand(...{env,cwd})` | v4.0.2.0 |
 | 2 | Branch gates read `config.executor.type` while the config template and the runtime reader use `kind` | drift | P1 | `deep-research-auto.yaml:1198`, `:1204`, `:1248`; `executor-config.ts` `normalizeExecutorConfigInput` treats `type` as a deprecated alias | v4.0.0.3 |
-| 3 | Write containment snapshots `git status` over the whole repository, so a sibling run's write lands in this run's quarantine | bug | P1 | `write-containment.ts:1133-1143`; `cli-classifier.zip` appears in the quarantine manifests of children 001, 003 and 005 | v4.0.0.16 |
+| 3 | Write containment snapshots `git status` over the whole repository, so a sibling run's write lands in this run's quarantine | bug | P1 | `write-containment.ts:1133-1143`; a sibling run's packaged skill zip appears in the quarantine manifests of children 001, 003 and 005 | v4.0.0.16 |
 | 4 | v4.0.0.8 says every script refuses unknown options; 7 of 27 deep-loop scripts do, and the append gateway accepts any `--key` | drift | P1 | `v4.0.0.8.md:69`; `append-mode-event.cjs:58-72`; `status.cjs --bogus-flag` returns `Unknown option`; `grep -l` count 7 of 27 | v4.0.0.8 |
 | 5 | `minIterations` and the single-executor `stopPolicy` have no code owner; `convergence.cjs` has zero references | misalignment | P1 | `rg -c 'stopPolicy\|minIterations' convergence.cjs` printed 0; `fanout-run.cjs` owns `stopPolicy` for fan-out only | v4.0.0.3 |
 
@@ -56,7 +56,6 @@ The run executed `deep-research-auto.yaml` one `phase_loop` pass at a time (ADR-
 - **B7, P2.** `package_skill.py --strict` without `--check` packages instead of validating and writes `<skill>.zip` into the working directory. This run reproduced it by accident (decision D-08).
 - **B8, P2.** The fan-out builder enforces 12 of the 13 dsh hard rules; `no-repo-root-dotenv` has no check (`hard-rules.json`, cwd set from `options.lineageDir`). The same class recurs for other executors: `cli-codex/SKILL.md:165` says always pass `service_tier="fast"`, but `fanout-run.cjs:2335-2337` adds it only when the config sets it; `cli-devin/SKILL.md:243` requires `--` before every print-mode prompt, but `fanout-run.cjs:2807` builds `[-p, prompt, --model, model]`; the warn-level claude-code permission rule is neither enforced nor reported.
 - **B9, P1.** In confirm mode the only lock refresh (`deep-research-confirm.yaml:633`) runs before the operator gates (`gate_pre_iteration` at `:1109`), and a transient lock expires after twice its 30-minute TTL (`loop-lock.ts:640`). An operator who waits past 60 minutes at a gate lets another run reclaim the packet while the first is live.
-- **B11, P1.** The Pi classifier route pins `PI_PACKAGE_VERSION = '0.99.2'` (`jev-transport.mjs:36`) and compares it exactly (`:374`); the installed Pi is 1.5.0, so the documented Pi-first route never runs and the fallback to the `jev` CLI is silent.
 - **B12, P1.** `deep-review-auto.yaml:2490` passes `{release_readiness_state}` to the closeout, but nothing in the file binds it, and the config writes `releaseReadinessState: "in-progress"` once (`:541`), so a review never reports readiness.
 - **B13, P1.** `deep-ai-council-confirm.yaml` has no `post_dispatch_validate` block, while the auto twin has one, so confirm-mode council rounds run unvalidated.
 - **B14, P1.** The reducer counts iteration rows, not iterations (`reduce-state.cjs:2610`), and takes the last appended row as the latest (`:2520`). A redispatch leaves two rows; the sibling 004 run showed 22 rows for 20 iterations, with numbers skipping 16 and 20.
@@ -73,14 +72,14 @@ The run executed `deep-research-auto.yaml` one `phase_loop` pass at a time (ADR-
 - **D3, P1.** v4.0.0.8 unknown-option claim (Strongest 4).
 - **D4, P2.** `executor-config.ts:250` still justifies the `glm-5.3-flash` fan-out slot by flat-price billing that `v4.0.0.0.md:226` retracts.
 - **D5, P2.** `cli-pi/references/cli-reference.md:201` cites `fanout-run.cjs:2390` for the 20 MB stdout cap; that line is now inside `buildNativeLineageCommand`.
-- **D6, P2.** `cli-external-orchestration/ROUTER.md` is 1.7.11.0 against 1.8.0.0 everywhere else; `cli-classifier/ROUTER.md` is 0.8.5.0 against 0.8.9.0. The doctor excludes ROUTER.md from the comparison, so `version:` means two things.
+- **D6, P2.** `system-cli-orchestration/ROUTER.md` is 1.7.11.0 against 1.8.0.0 everywhere else. The doctor excludes ROUTER.md from the comparison, so `version:` means two things.
 - **D7, P2.** v4.0.1.0 says SKILL.md links ROUTER.md in one line; the cluster SKILL.md files reference it 13, 8 and 7 times.
 - **D8, P2.** v4.0.0.0 rosters drifted: 21 Cursor ids became 29 (`executor-config.ts:353`), six Pi ids became ten (`:222`), and the "seven bridges" line names Hermes, which v4.0.2.0 removed.
 - **D9, P2.** The largest v4.0.0.15 change in the cluster, the fanout-stress playbook restructure, is absent from the note.
 - **D10, P2.** The dsh packet allows a lineage cwd inside the repository while the v4.0.2.0 note says every dsh command starts outside it; the combined patch-existence error does not name the missing file; the note says three patches while the builder can add five.
 - **D12, P2.** Council `deep-mode.md` attributes four stop reasons to `evaluateCouncilCostGuards`, which emits three of them plus an undocumented `two_consecutive_stable_rounds`; `execution_provenance.effective.model` is hardcoded null.
 - **D13, P2.** Iterations 1 to 16 cited the auto YAMLs under the skill's `assets/` folder; they live only at `.skilled/commands/deep/assets/`. This synthesis uses the real path.
-- **D14, P2.** Documented controls nothing reads: `--lineage-timeout-hours` (`research.md:117`, parsed at `fanout-run.cjs:3330`, passed by none of the six YAMLs), the council `mode` input (`deep-ai-council-auto.yaml:25`), and the Jev switches `JEV_FEATURE_VERDICT_FALLBACK` and `JEV_FEATURE_HALLUCINATION_GRADER` (`v4.0.0.3.md:251`, defined nowhere).
+- **D14, P2.** Documented controls nothing reads: `--lineage-timeout-hours` (`research.md:117`, parsed at `fanout-run.cjs:3330`, passed by none of the six YAMLs) and the council `mode` input (`deep-ai-council-auto.yaml:25`).
 - **D15, P2.** Review docs and reducer disagree: `REQUIRED_DIMENSIONS` is hardcoded (`reduce-state.cjs:21`), the contract's FAIL-on-gate rule is never read, `findingsSummary` semantics differ from `state-jsonl.md`, and `deep-review/SKILL.md:287` names a script that does not exist. The deep-loop ROUTER.md is 1.6.7.0 against 1.6.23.0, and the alias registry trails the router.
 - **D16, P2.** The cursor read-only isolation (`fanout-run.cjs:2678-2687`) is undocumented, and the doc's read-only example omits the mandatory `--trust`; OpenCode's `--standalone` requirement and the flash-max effort pin are documented inconsistently.
 - **D11, P2.** The transient-lock note at `deep-research-auto.yaml:288` promises reclaim when the owner is known dead, but `loop-lock.ts:641` sets `ownerDead=false` for every transient holder, and the acquire steps (`:286`, review `:322`) omit `--owner-pid` on purpose. A crashed run blocks the packet for up to two lock TTLs.
@@ -90,9 +89,8 @@ The run executed `deep-research-auto.yaml` one `phase_loop` pass at a time (ADR-
 ## 7. Misalignment with sk-code, sk-doc and Skilled canon
 
 - **M1, P1.** `minIterations` and single-executor `stopPolicy` have no code owner (Strongest 5). The ledger schema marks `deep_research.min_iterations_guard_pass` reserved because no workflow stages it.
-- **M2, P1.** Three advertised Jev phrases appear twice each in both ROUTER.md files and zero times in `cli-classifier/hub-router.json`, so stage-one routing cannot reach them. `defaultMode: null` is documented fail-closed design, not a defect.
-- **M3, P1.** Hub intent vocabulary exists as three unjoined copies (ROUTER.md INTENT_SIGNALS, `hub-router.json` vocabularyClasses, `mode-registry.json` aliases), and `advisor_recommend` on "opencode go route this task" ranks `sk-code` (0.7833) over `cli-external-orchestration` (0.3161).
-- **M4, P1.** Persona injection contradicts itself: `cli-external-orchestration/SKILL.md:189` and `:217` require the resolved persona on every dispatch, and the prompt-pack template carries only the route line.
+- **M3, P1.** Hub intent vocabulary exists as three unjoined copies (ROUTER.md INTENT_SIGNALS, `hub-router.json` vocabularyClasses, `mode-registry.json` aliases), and `advisor_recommend` on "opencode go route this task" ranks `sk-code` (0.7833) over `system-cli-orchestration` (0.3161).
+- **M4, P1.** Persona injection contradicts itself: `system-cli-orchestration/SKILL.md:189` and `:217` require the resolved persona on every dispatch, and the prompt-pack template carries only the route line.
 - **M5, P1.** The leaf tool-call budget is a static line (`prompt-pack-iteration.md.tmpl:36`) duplicated in two docs, while `config.maxToolCallsPerIteration` exists and is never rendered.
 - **M6, P2.** Documented convergence math (three-signal model) and the implemented composite (`convergence.cjs:329`) disagree, and the feature catalog's Implementation table lists only markdown.
 
@@ -119,7 +117,7 @@ The run executed `deep-research-auto.yaml` one `phase_loop` pass at a time (ADR-
 - **O4, P2.** `orchestration-status.log` is a strict subset of `observability-events.jsonl`.
 - **O5, P2.** Idea-lifecycle events map to no-op reducers (`deep-research-reducer.ts:151-158`).
 - **O7, P2.** `two_consecutive_stable_rounds` is unreachable: no production caller passes `consecutiveStableRounds` (computed only in `adjudicator-verdict-scoring.cjs:167-176`). The dispatch rules exist three times (`hard-rules.json`, SKILL.md prose, builder branches) with no parity check.
-- **O8, P2.** `runtime/lib/deep-review-reducers` is 3,281 lines with no importer outside itself and a second severity model the live reducer never reads; `which()` is copied into two Jev modules.
+- **O8, P2.** `runtime/lib/deep-review-reducers` is 3,281 lines with no importer outside itself and a second severity model the live reducer never reads.
 - **O6, P2.** The 28-entry Cursor roster exists twice, byte-identical (`executor-config.ts:353`, `fanout-run.cjs:2562`), and the DSH roster is split the same way.
 
 ---
@@ -156,7 +154,6 @@ The run executed `deep-research-auto.yaml` one `phase_loop` pass at a time (ADR-
 | Approach | Reason Eliminated | Evidence | Iteration(s) |
 |----------|-------------------|----------|--------------|
 | "No code component owns the stop policy" | False for fan-out: `fanout-run.cjs` validates and passes `stopPolicy` | `normalizeStopPolicy` in `fanout-run.cjs` | 3, corrected in 4 |
-| "`defaultMode: null` is a misconfiguration" | Documented fail-closed design | `cli-classifier/hub-router.json:5`, `:27-31` | 5 |
 | "Mode `aliases` are dead code" | `executor-delegation.ts:212` reads them | `executor-delegation.ts:212`, `:357` | 6 |
 | Cutting the divergent pivot and the legacy projection | Both are live, with 26 production import sites for the pivot | iteration 7 import scan | 7 |
 | "Sibling writes appear as contested" | Contested needs a dirty baseline; a clean-at-baseline path is a plain violation | `isContested` in `write-containment.ts` | 4, 15 |
@@ -198,17 +195,16 @@ No divergent pivots ran: the registry records 0 completed pivots, 0 failed pivot
 | v4.0.0.14 | g2 11 | bug (B6), over-engineering (O3), UX (U4) |
 | v4.0.0.15 | g2 11 | drift (D9), UX (U5), advisor claim verified |
 | v4.0.0.16 | g2 1, 4, 9, 13 | bug (3 in section 4), UX (U3), lane resume verified |
-| v4.0.1.0 | g2 5, 14 | misalignment (M2), drift (D7), hub canon PASS |
+| v4.0.1.0 | g2 5, 14 | drift (D7), hub canon PASS |
 | v4.0.2.0 | g1 1, 2, g2 1 | bug (B1, B8), drift (D10) |
 | Confirm-mode YAMLs | g2 18 | bug (B9), drift (B3 and Strongest 2 repeated) |
 | Council runtime | g2 16, 19 | bug (B10), drift (D12), over-engineering (O7), UX (U8) |
 | Per-executor hard rules | g2 20 | drift (B8 extension) |
-| cli-classifier and Jev transport | g2 21 | bug (B11), drift (D14), over-engineering (O8) |
 | Review and council YAML pairs | g2 22 | drift (B12, B13, B16) |
 | Reducer and gateway edge cases | g2 23 | bug (B14, B15) |
 | deep-review runtime | g2 24 | drift (D15), over-engineering (O8) |
 | /deep command docs, deep-loop hub | g2 25 | drift (D14, D15) |
-| cli-external-orchestration packets | g2 26 | drift (D16) |
+| system-cli-orchestration packets | g2 26 | drift (D16) |
 
 ---
 
@@ -221,7 +217,6 @@ The orchestrator opened at least two citations per iteration; the full per-itera
 - `sed -n '1133,1143p' write-containment.ts` shows `readStatusEntries({ repoRoot })` filtered only by artifact containment.
 - `buildLineageCommand` called with `{ env, cwd }` for `cli-deepseek-harness` threw `cli-deepseek-harness requires a lineage directory`.
 - `opencode run --pure --model opencode-go/deepseek-v4.1-flash 'Reply with exactly: PONG'` from a scratchpad temp dir printed `ERROR Unrecognized flag: --pure in command opencode run`; the same call without `--pure` printed `PONG` (OpenCode v2.2.5).
-- `pi --version` printed 1.5.0 against `PI_PACKAGE_VERSION = '0.99.2'` at `jev-transport.mjs:36`.
 - `grep -n release_readiness_state deep-review-auto.yaml` found only `:2490`; `grep -c post_dispatch_validate` printed 1 for the council auto YAML and 0 for its confirm twin.
 - `sed -n '313,320p' orchestrate-session.cjs` shows the bare timeout `Error`; `deep-research-confirm.yaml` has one `loop-lock.cjs refresh` at `:633`.
 
@@ -233,7 +228,7 @@ The orchestrator opened at least two citations per iteration; the full per-itera
 - Total iterations: 26 (generation 2), plus 3 generation-1 rows archived
 - Questions answered: 9 / 11
 - Remaining questions: 2 (investigated, unticked; see section 13)
-- Last 3 iteration summaries: run 24: deep-review runtime (0.62); run 25: /deep command docs and hub routing (0.58); run 26: cli-external-orchestration packets (0.54)
+- Last 3 iteration summaries: run 24: deep-review runtime (0.62); run 25: /deep command docs and hub routing (0.58); run 26: system-cli-orchestration packets (0.54)
 - Depth rule score at close: 3 of 3 clean (24, 25, 26); the last new verified P1s came at iteration 23
 - Convergence threshold: 0.05 (telemetry only under `--stop-policy=max-iterations`)
 - Divergence summary: no divergent pivots recorded

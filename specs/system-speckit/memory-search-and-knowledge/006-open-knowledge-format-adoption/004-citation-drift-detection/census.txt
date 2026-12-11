@@ -1,6 +1,5 @@
 skill .state: citations=0 in_range=0 past_end=0 moved_in_range=0 moved_past_end=0 basename_only=0 ambiguous=0 unresolved=0 dead=0
-skill cli-classifier: citations=2 in_range=0 past_end=0 moved_in_range=0 moved_past_end=0 basename_only=0 ambiguous=2 unresolved=0 dead=0
-skill cli-external-orchestration: citations=1 in_range=1 past_end=0 moved_in_range=0 moved_past_end=0 basename_only=0 ambiguous=0 unresolved=0 dead=0
+skill system-cli-orchestration: citations=1 in_range=1 past_end=0 moved_in_range=0 moved_past_end=0 basename_only=0 ambiguous=0 unresolved=0 dead=0
 skill cli-orca: citations=3 in_range=3 past_end=0 moved_in_range=0 moved_past_end=0 basename_only=0 ambiguous=0 unresolved=0 dead=0
 skill mcp-code-mode: citations=1 in_range=0 past_end=0 moved_in_range=0 moved_past_end=0 basename_only=0 ambiguous=1 unresolved=0 dead=0
 skill mcp-tooling: citations=3 in_range=0 past_end=0 moved_in_range=0 moved_past_end=0 basename_only=0 ambiguous=3 unresolved=0 dead=0
@@ -14,8 +13,7 @@ skill system-deep-loop: citations=35 in_range=23 past_end=2 moved_in_range=0 mov
 skill system-skill-advisor: citations=47 in_range=39 past_end=0 moved_in_range=0 moved_past_end=0 basename_only=4 ambiguous=3 unresolved=1 dead=0
 skill system-spec-kit: citations=102 in_range=34 past_end=0 moved_in_range=5 moved_past_end=0 basename_only=1 ambiguous=3 unresolved=59 dead=0
 track agents: citations=3250 in_range=852 past_end=193 moved_in_range=190 moved_past_end=7 basename_only=490 ambiguous=991 unresolved=527 dead=193
-track cli-external-orchestration: citations=883 in_range=224 past_end=4 moved_in_range=125 moved_past_end=0 basename_only=116 ambiguous=187 unresolved=227 dead=4
-track cli-jev: citations=9849 in_range=2661 past_end=27 moved_in_range=55 moved_past_end=4 basename_only=2242 ambiguous=3435 unresolved=1425 dead=27
+track system-cli-orchestration: citations=883 in_range=224 past_end=4 moved_in_range=125 moved_past_end=0 basename_only=116 ambiguous=187 unresolved=227 dead=4
 track cli-orca: citations=859 in_range=193 past_end=18 moved_in_range=0 moved_past_end=0 basename_only=290 ambiguous=267 unresolved=91 dead=18
 track hooks: citations=6535 in_range=980 past_end=124 moved_in_range=1292 moved_past_end=59 basename_only=762 ambiguous=2193 unresolved=1125 dead=124
 track mcp-tooling: citations=56 in_range=14 past_end=0 moved_in_range=26 moved_past_end=0 basename_only=6 ambiguous=8 unresolved=2 dead=0
@@ -227,37 +225,10 @@ cite dead: specs/agents-md/instruction-file-architecture/003-repo-rule-system-in
 cite dead: specs/agents-md/instruction-file-architecture/003-repo-rule-system-integration/research/synthesis.md:439 -> AGENTS.md:493
 cite dead: specs/agents-md/instruction-file-architecture/003-repo-rule-system-integration/research/synthesis.md:537 -> AGENTS.md:474
 cite dead: specs/agents-md/instruction-file-architecture/003-repo-rule-system-integration/research/synthesis.md:587 -> AGENTS.md:474
-cite dead: specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/012-runtime-surface-parity-research/research/lineages/deepseek/iterations/iteration-007.md:56 -> .hermes/SYNC.md:88
-cite dead: specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/012-runtime-surface-parity-research/research/lineages/deepseek/iterations/iteration-007.md:108 -> .hermes/SYNC.md:75
-cite dead: specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/012-runtime-surface-parity-research/research/lineages/deepseek/iterations/iteration-007.md:133 -> .hermes/SYNC.md:75
-cite dead: specs/cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/012-runtime-surface-parity-research/research/research.md:138 -> .hermes/SYNC.md:88
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/001-deep-research/research/lineages/deepseek/iterations/iteration-002.md:15 -> .skilled/skills/system-spec-kit/runtime/hooks/claude/user-prompt-submit.ts:1
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/001-deep-research/research/lineages/deepseek/iterations/iteration-002.md:17 -> .skilled/skills/system-skill-advisor/runtime/lib/scorer/ambiguity.ts:1
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/001-deep-research/research/lineages/deepseek/iterations/iteration-004.md:20 -> .skilled/skills/system-deep-loop/runtime/lib/stopping-clocks/stopping-clock-shadow.ts:1
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/001-deep-research/research/lineages/deepseek/iterations/iteration-005.md:22 -> .skilled/skills/system-deep-loop/runtime/lib/blinded-adjudication/README.md:1
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/004-deep-research-expansion/research/lineages/grok/iterations/iteration-004.md:138 -> iteration-002.md:2374
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/004-deep-research-expansion/research/lineages/grok/research.md:93 -> research.md:628
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/004-deep-research-expansion/research/lineages/grok/research.md:154 -> research.md:628
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/007-classifier-deep-research/research/lineages/mimo/research.md:16 -> research.md:802
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/007-classifier-deep-research/research/lineages/mimo/steer.md:44 -> research.md:711
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/007-classifier-deep-research/research/lineages/mimo/steer.md:68 -> research.md:233
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/007-classifier-deep-research/research/lineages/mimo/steer.md:105 -> research.md:802
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/007-classifier-deep-research/research/lineages/mimo/steer.md:167 -> research.md:446
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/007-classifier-deep-research/research/lineages/mimo/steer.md:175 -> research.md:446
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/007-classifier-deep-research/research/lineages/mimo/steer.md:190 -> research.md:233
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/007-classifier-deep-research/research/research.md:228 -> ../goal.md:131
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/007-classifier-deep-research/research/research.md:1057 -> ../goal.md:131
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/007-classifier-deep-research/research/research.md:1481 -> .skilled/commands/deep/research.md:307
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/007-classifier-deep-research/research/research.md:1482 -> .skilled/commands/deep/research.md:176
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/007-classifier-deep-research/research/research.md:1587 -> ../goal.md:126
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/012-sk-doc-validator-and-reference-fixes/scratch/briefs/04-exhausted-approach-citation.md:45 -> .skilled/commands/deep/research.md:307
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/012-sk-doc-validator-and-reference-fixes/scratch/briefs/05-pause-sentinel-citation.md:45 -> .skilled/commands/deep/research.md:176
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/017-deem-search-narrowing-arm/acceptance-criteria.md:69 -> .skilled/skills/system-spec-kit/runtime/cli/tests/score-track-narrowing.vitest.ts:1239
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/039-hub-cleanup/scratch/w4-build/design.md:71 -> .skilled/skills/cli-classifier/leaf-manifest.json:20
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/039-hub-cleanup/scratch/w4-build/design.md:77 -> .skilled/skills/cli-classifier/mode-registry.json:64
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/041-code-readmes-and-routing-alignment/acceptance-criteria.md:65 -> .skilled/skills/cli-classifier/hub-router.json:56
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/041-code-readmes-and-routing-alignment/tasks.md:41 -> .skilled/skills/cli-classifier/hub-router.json:56
-cite dead: specs/cli-classifier/003-cli-jev-workflow-integration/048-jev-feature-improvement-research/010-completion-claims-research/research/lineages/deepseek/iterations/iteration-005.md:18 -> .skilled/skills/system-spec-kit/runtime/hooks/pi/completion-evidence.ts:81
+cite dead: specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/012-runtime-surface-parity-research/research/lineages/deepseek/iterations/iteration-007.md:56 -> .hermes/SYNC.md:88
+cite dead: specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/012-runtime-surface-parity-research/research/lineages/deepseek/iterations/iteration-007.md:108 -> .hermes/SYNC.md:75
+cite dead: specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/012-runtime-surface-parity-research/research/lineages/deepseek/iterations/iteration-007.md:133 -> .hermes/SYNC.md:75
+cite dead: specs/system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/012-runtime-surface-parity-research/research/research.md:138 -> .hermes/SYNC.md:88
 cite dead: specs/cli-orca/002-consolidate-official-orca-skills/review/iterations/iteration-002.md:17 -> .skilled/bin/skill-advisor.cjs:1
 cite dead: specs/cli-orca/002-consolidate-official-orca-skills/scratch/research-routing-boundaries.md:31 -> .skilled/skills/mcp-tooling/hub-router.json:393
 cite dead: specs/cli-orca/002-consolidate-official-orca-skills/scratch/research-routing-boundaries.md:32 -> .skilled/skills/mcp-tooling/hub-router.json:406
@@ -712,7 +683,6 @@ cite dead: specs/system-speckit/runtime-and-release/001-system-speckit-v4/062-v4
 cite dead: specs/system-speckit/runtime-and-release/001-system-speckit-v4/062-v4-parent-data-repairs/tasks.md:36 -> spec.md:148
 cite dead: specs/commands/002-doctor-audit-and-fixes/001-doctor-command-audit/009-runtime-mirrors/scratch/reality-check.md:22 -> .skilled/commands/doctor/speckit.md:1
 margin: 0.10
-keep rule: coverage 10*M >= 9*K, then precision 5*TP >= 4*(TP+FP) with TP+FP >= 1, then margin 10*(A-B) >= M, then sign test p < 0.05, then for jev flips 10*F <= 3*M
 comparator flag-nothing: 9/40 = 0.2250
 comparator identifier-overlap: 13/40 = 0.3250
 baseline method: identifier-overlap

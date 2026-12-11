@@ -50,7 +50,7 @@ Fix options (operator decision, because the retirement packet's recorded Key Dec
 - `.opencode/agents/` (12 agents, no lane file, zero content matches), `.opencode/scripts/`, `.opencode/hooks/`, `.opencode/manual-testing-playbook/` — clean.
 - `.opencode/bin/` — zero lane matches (compiled-routing engine carries no lane string despite the P2 comments).
 - Root `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `PUBLIC-RELEASE.md`, `opencode.json`, `.utcp_config.json`, and every `package.json` under `.opencode` — zero matches.
-- Over-removal sample: report trees under sk-git, sk-vision, sk-design-diagram, mcp-tooling, cli-external-orchestration and `.pi` retain their full `skill-benchmark-report.{json,md}` pairs; the sk-design-diagram `2026-09-11--…--capture-review-3` capture is intact. Nothing deleted outside the lane was observed.
+- Over-removal sample: report trees under sk-git, sk-vision, sk-design-diagram, mcp-tooling, system-cli-orchestration and `.pi` retain their full `skill-benchmark-report.{json,md}` pairs; the sk-design-diagram `2026-09-11--…--capture-review-3` capture is intact. Nothing deleted outside the lane was observed.
 
 **Negative results worth recording**: no prefixed/suffixed variant (`deep-skill-benchmark`, `/skill-benchmark`, `skill_benchmark`, `skillbenchmark`, `SKILL_BENCHMARK` path forms) surfaced anywhere beyond: sk-doc registries (new P0), the system-deep-loop graph-metadata phrase (known), the recorded dead-string constants in shared type unions (known, packet limitation 1), packet/changelog/spec history, and preserved reports. The earlier "wrong once" failure mode — the lane registered under its bare, un-prefixed name — is exactly what the sk-doc trio shows; a deep-prefixed search still misses it.
 

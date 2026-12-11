@@ -47,7 +47,7 @@ Frozen choices. Changing one is an amendment.
 | D1 | The checker is `.skilled/skills/sk-code/sk-code-skilled/assets/scripts/verify_doc_claims.cjs` with four checks (paths, names, surfaces, tiers) and an `ALLOWED` data block whose every row carries a reason; its known-bad inputs are written by its test into a temp hub, never kept as files under the hub. |
 | D2 | `code-quality` and `code-review` count as retired names only in backticks or after `sk-code:`, and the surfaces check matches count claims only, never a list of two surface packets. |
 | D3 | Router-sync check 2 reads the `ROUTER.md` `SHARED_CONTROL_RESOURCES` list and `DEFAULT_RESOURCE` preamble and accepts a workflow mode's own leaf through `leaf-manifest.json`; the three shared workflow-doc allowlist entries and their comment stay. |
-| D4 | Doctor 13c warns, not fails, only for `cli-classifier`, `cli-external-orchestration`, `sk-doc` and `system-deep-loop`, and checker hits in files other children own are handed off, never edited here. |
+| D4 | Doctor 13c warns, not fails, only for `system-cli-orchestration`, `sk-doc` and `system-deep-loop`, and checker hits in files other children own are handed off, never edited here. |
 
 <!-- /ANCHOR:directive -->
 

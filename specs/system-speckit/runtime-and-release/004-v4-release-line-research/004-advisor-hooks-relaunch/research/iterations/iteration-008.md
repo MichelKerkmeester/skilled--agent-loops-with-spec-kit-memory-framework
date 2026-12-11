@@ -29,15 +29,14 @@ node .skilled/bin/skill-advisor.cjs advisor_recommend \
   --format json
 ```
 
-returns `ambiguous: true` with **no doctor command anywhere in the top three**:
+returns `ambiguous: true` with **no doctor command anywhere in the top results**:
 
 | rank | skillId | score | confidence |
 |---|---|---|---|
-| 1 | cli-external-orchestration | 0.128817 | 0.82 |
+| 1 | system-cli-orchestration | 0.128817 | 0.82 |
 | 2 | mcp-code-mode | 0.109385 | 0.82 |
-| 3 | cli-classifier | 0.093333 | 0.82 |
 
-All three top scores sit under 0.13 — the advisor is not so much choosing a skill as picking the least-bad lexical residue. Meanwhile the two commands that actually answer the question, `/doctor:skill-advisor` and `/doctor:runtime-mirrors`, are absent.
+Both top scores sit under 0.13 — the advisor is not so much choosing a skill as picking the least-bad lexical residue. Meanwhile the two commands that actually answer the question, `/doctor:skill-advisor` and `/doctor:runtime-mirrors`, are absent.
 
 The gate that produces this is the second early return in `applyDoctorHelperHandoff`:
 

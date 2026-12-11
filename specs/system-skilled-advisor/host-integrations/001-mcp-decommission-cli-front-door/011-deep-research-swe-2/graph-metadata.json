@@ -194,7 +194,7 @@
     ],
     "causal_summary": "One model's read of a subject is one opinion, and phase 010 supplied exactly one: a single DeepSeek lineage",
     "created_at": "2026-09-12T04:59:40.236Z",
-    "last_save_at": "2026-11-29T20:03:13.900Z",
+    "last_save_at": "2026-12-11T15:09:17.823Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -203,10 +203,10 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b0a8d87679e2f8515b8b51c3d64b2cecce2c420e7d665b79b753887969c19737",
+    "source_fingerprint": "sha256:04db4a0f66fc492a9b31973465105a1d3f2af0b28f68d3b9149cb0cea2534f45",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "5525f936d0cd322de8d6e4510659e397ba8c3da2323789faf7b2541d5628a4a3",
+      "spec.md": "0eef15a2defa156ec5862e495036839084c2e327e9952e6de5a5636a14692e95",
       "plan.md": "cb3ad3f67ff9ab3ef981e6c3c5ec4a82f9c92ea0844912894adb90984631aadd",
       "tasks.md": "906e4f041794be1f3759c91220a6ddd63e67d3a72c0e07d1b424a971247c4a2a",
       "implementation-summary.md": "a57511a4b704af03b910fd73baffb77a8f703f6440993e6828cfead1d146cc89"

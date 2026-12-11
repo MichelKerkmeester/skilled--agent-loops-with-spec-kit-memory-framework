@@ -1,11 +1,11 @@
 <!-- dispatch: devin CP-003; ledger: 2026-09-26T18:59:12Z 2026-09-26T19:01:33Z 0 141 -->
 
-STEP 0: The Advisor line is visible: `Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
+STEP 0: The Advisor line is visible: `Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
 
 Now reading the scenario file.The scenario has 4 steps. Running step 1 (native CLI in a sandbox) now.Step 1 matches expectations. Now steps 2 and 3 (independent — the Python shim and the plugin test).Steps 2 and 3 pass. Now step 4, the hook adapter.Step 4 returned `{}`. The scenario expects a "skipped diagnostic" alongside it — checking how that diagnostic is surfaced to confirm it fired.Persistence is debug-gated and the shim drops child stderr by design. To confirm the skipped diagnostic actually fires, I'll run the underlying advisor hook directly (same flag) and check its stderr.The skipped diagnostic fires on stderr at the advisor hook (`status: "skipped"`), confirming the expected signal — the spec-kit shim intentionally forwards only stdout `{}`. One detail to verify: step 1's abstain reason names `SYSTEM_SKILL_ADVISOR_HOOK_DISABLED` while the flag set was `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED` — checking whether both names are honored or the message is stale.All four steps verified. The handler honors both env var spellings (`advisor-recommend.js:491-492`), so the abstain message naming `SYSTEM_SKILL_ADVISOR_HOOK_DISABLED` is consistent — not a stale string.
 
 RESULT: PASS | scenario=CP-003 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1 node skill-advisor.cjs advisor_recommend …` (sandboxed DB+socket) | 0 | `recommendations: []`, `freshness: "unavailable"`, `trustState.reason: "ADVISOR_DISABLED"`, `warnings: ["ADVISOR_DISABLED"]`, abstain reason present; no prompt text in output | `recommendations: []`, `freshness: "unavailable"`, `ADVISOR_DISABLED` | yes |

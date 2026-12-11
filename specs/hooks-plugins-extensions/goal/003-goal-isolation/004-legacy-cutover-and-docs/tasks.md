@@ -58,8 +58,8 @@ _memory:
 ## Phase 3: Verification
 
 - [x] T008 Updated goal README, contract, state layout, diagnostics, and command docs. [Evidence: 14/14 modified documents passed structural validation]
-- [x] T009 Added concurrent-session, missing-id, migration, malformed archive, and rollback playbook cases. [Evidence: `.opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md`]
-- [x] T010 Updated the feature catalog and runtime matrix. [Evidence: `.opencode/skills/cli-external-orchestration/feature-catalog/feature-catalog.md`]
+- [x] T009 Added concurrent-session, missing-id, migration, malformed archive, and rollback playbook cases. [Evidence: `.opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md`]
+- [x] T010 Updated the feature catalog and runtime matrix. [Evidence: `.opencode/skills/system-cli-orchestration/feature-catalog/feature-catalog.md`]
 - [x] T011 Ran stale-claim, path, link, registration, and focused phase checks; strict packet validation is the phase close-out gate. [Evidence: 199/199 links resolve; targeted stale scan returned zero matches]
 <!-- /ANCHOR:phase-3 -->
 

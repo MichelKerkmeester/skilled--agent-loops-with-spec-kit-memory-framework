@@ -12,7 +12,7 @@ Script matches the scenario block verbatim minus the 3 `gtimeout` wrappers. Exec
 All three runs exited 0 with matching first lines; teardown printed `live generation file unchanged`. Verifying cleanup state and removing my temp dir before reporting.
 Cleanup verification and temp-dir removal.
 RESULT: PASS | scenario=433 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

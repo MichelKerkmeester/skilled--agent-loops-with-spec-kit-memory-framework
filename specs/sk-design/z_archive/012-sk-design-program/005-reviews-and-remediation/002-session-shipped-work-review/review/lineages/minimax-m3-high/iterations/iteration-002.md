@@ -215,7 +215,7 @@ meet the Level-2 minimum)" and that 67 child spec.md files gained PHASE_LINKS
 
 **Spot-check sample** (3 of the 33 docs claimed):
 
-- `.opencode/specs/sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration/004-cli-codex/spec.md` REQ-005: `The map is reversible | Source-target entries are bijective, collision-free, and git-revertable`. Plausibly mirrors a success-criterion evidence deliverable; not fabricated scope.
+- `.opencode/specs/sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/004-cli-codex/spec.md` REQ-005: `The map is reversible | Source-target entries are bijective, collision-free, and git-revertable`. Plausibly mirrors a success-criterion evidence deliverable; not fabricated scope.
 - `.opencode/specs/sk-doc/020-hyphen-naming-convention/003-create-generators-and-templates/002-catalog-and-playbook-generators/spec.md` REQ-005: `Coexisting physical roots fail closed | A fixture containing both the underscore and hyphen root fails with the phase 002 conflict diagnostic rather than choosing one silently.` Plausibly mirrors the SC-002 success criterion.
 - `.opencode/specs/sk-doc/020-hyphen-naming-convention/000-worktree-baseline-and-census/spec.md` REQ-005: `The baseline records test-discovery counts, strict-validate output, and Lane C scenario IDs+scores | Each is captured to a file keyed by BASE`. Plausibly mirrors a baseline-evidence deliverable.
 

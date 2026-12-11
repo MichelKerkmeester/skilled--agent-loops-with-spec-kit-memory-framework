@@ -1,7 +1,7 @@
 <!-- dispatch: devin CP-003; ledger: 2026-09-28T13:24:35Z 2026-09-28T13:26:04Z 0 89 -->
 
 I'll start with STEP 0: the Advisor line from my context is visible and I'll record it verbatim. Now let me read the scenario file.Scenario file read. Now running step 1 as one block — it includes a wait loop that will take at least ~25 seconds while the sandbox daemon idles out.No leftover `/tmp/cp003.*` folders, and step 2 returned `[]` (exit 0) — matches. Now step 3, the OpenCode plugin test:RESULT: PASS | scenario=CP-003 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `skill-advisor.cjs advisor_recommend` under `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1` + sandbox teardown | 0 | `recommendations: []`, `freshness: "unavailable"`, `trustState.reason: "ADVISOR_DISABLED"`, `warnings: ["ADVISOR_DISABLED"]`; then `sandbox advisor exited; sandbox removed`; no `/tmp/cp003.*` remains | `recommendations: []`, `freshness: "unavailable"`, `ADVISOR_DISABLED`; prints `sandbox advisor exited; sandbox removed`, no `/tmp/cp003.*` left | yes |

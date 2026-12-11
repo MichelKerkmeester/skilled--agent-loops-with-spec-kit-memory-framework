@@ -14,13 +14,13 @@ Settle three release claims against code, in the CLI-dispatch cluster only:
 2. Read the v4.0.0.13, v4.0.0.2 and v4.0.0.16 release notes in full (head sections).
 3. Located the OpenCode resolver: **not** under `cli-opencode/runtime/scripts/`, but at `system-deep-loop/runtime/scripts/opencode-version.cjs`, and grepped its callers.
 4. Read `if_cli_opencode` in the research auto variant end-to-end (1589–1673) and read the opening of `if_cli_codex` as its sibling for comparison.
-5. Grepped the Terra / priority surface across `cli-external-orchestration`, `system-deep-loop` and `commands/deep`; diffed the two Cursor rosters by eye from full reads of both.
+5. Grepped the Terra / priority surface across `system-cli-orchestration`, `system-deep-loop` and `commands/deep`; diffed the two Cursor rosters by eye from full reads of both.
 
 ## Findings
 
 ### F1 — P1 — bug + drift: the single-executor `cli-opencode` branch never resolves the binary, so v4.0.0.13's preference does not apply there
 
-`fanout-run.cjs` builds its OpenCode invocation from `resolveOpencodeBinary` [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2391] and branches on `opencode.version === 'v2'` [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2397]. The skill documents the same resolver contract — first `opencode2` on `PATH`, `opencode` only as fallback, `OPENCODE_BIN` overriding both [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:77].
+`fanout-run.cjs` builds its OpenCode invocation from `resolveOpencodeBinary` [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2391] and branches on `opencode.version === 'v2'` [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2397]. The skill documents the same resolver contract — first `opencode2` on `PATH`, `opencode` only as fallback, `OPENCODE_BIN` overriding both [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:77].
 
 The single-executor research branch does neither. It calls `runAuditedExecutorCommand` with the literal `command: 'opencode'` [SOURCE: .skilled/commands/deep/assets/deep-research-auto.yaml:1642], and `opencode-version.cjs` has exactly one caller in the tree — `fanout-run.cjs` [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:19]. A single-executor lineage therefore ignores `OPENCODE_BIN` and runs OpenCode 1 on a machine where both majors are installed, which is the one configuration v4.0.0.13 was written to change.
 
@@ -32,7 +32,7 @@ Asymmetry confirms intent was missed rather than chosen: its sibling `if_cli_cod
 
 ### F2 — P0 on the path to fixing F1 — bug: the same branch passes the v1-only `--pure` flag unconditionally
 
-The branch's argv contains `'--pure'` [SOURCE: .skilled/commands/deep/assets/deep-research-auto.yaml:1619]. The skill says `--pure` is absent from OpenCode 2 `run` and available on OpenCode 1 only [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:180], and says it twice more in its anti-patterns, where disabling plugins "removes the entire point of cli-opencode dispatch" [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:266].
+The branch's argv contains `'--pure'` [SOURCE: .skilled/commands/deep/assets/deep-research-auto.yaml:1619]. The skill says `--pure` is absent from OpenCode 2 `run` and available on OpenCode 1 only [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:180], and says it twice more in its anti-patterns, where disabling plugins "removes the entire point of cli-opencode dispatch" [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:266].
 
 The two defects mask each other. Today the hardcoded `opencode` usually lands on a v1 binary, where `--pure` is accepted (while silently stripping the plugins); the moment F1 is repaired and the resolver picks OpenCode 2, the same argv carries a flag v2 `run` does not accept. Fixing F1 alone converts a silent plugin loss into a hard dispatch failure.
 
@@ -42,7 +42,7 @@ The two defects mask each other. Today the hardcoded `opencode` usually lands on
 
 ### F3 — P1 — bug: the model placeholder reaches argv unguarded, where the sibling branch guards it
 
-`if_cli_opencode` passes `model: '{config.executor.model}'` straight through [SOURCE: .skilled/commands/deep/assets/deep-research-auto.yaml:1600]. `if_cli_codex` guards the same placeholder with `'{config.executor.model}' === 'null' ? null : …` and only then pushes `--model`. The guard exists because a null model is a reachable template state; the OpenCode branch has no equivalent, so an unset model becomes a literal `--model null` argument instead of the documented default `llmgateway/deepseek-v4.1-flash-1017` at variant `max` [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:103]. That default lives only in the skill's prose, not in the branch.
+`if_cli_opencode` passes `model: '{config.executor.model}'` straight through [SOURCE: .skilled/commands/deep/assets/deep-research-auto.yaml:1600]. `if_cli_codex` guards the same placeholder with `'{config.executor.model}' === 'null' ? null : …` and only then pushes `--model`. The guard exists because a null model is a reachable template state; the OpenCode branch has no equivalent, so an unset model becomes a literal `--model null` argument instead of the documented default `llmgateway/deepseek-v4.1-flash-1017` at variant `max` [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:103]. That default lives only in the skill's prose, not in the branch.
 
 - Introduced by: pre-v4.0.0.13 branch, unfixed by it.
 - Confidence: medium-high (guard asymmetry confirmed; the literal-`null` outcome depends on the substitution engine's unknown-token policy, still open from iteration 8).
@@ -50,7 +50,7 @@ The two defects mask each other. Today the hardcoded `opencode` usually lands on
 
 ### F4 — P2 — bug: the working directory is passed as `--dir`/`cwd` only, which v2 does not honour
 
-The branch passes `'--dir', '{repo_root}'` [SOURCE: .skilled/commands/deep/assets/deep-research-auto.yaml:1620] plus `cwd` to the audit wrapper. The skill states OpenCode 2 takes the model's working directory from `PWD`, not the process directory, and that a Node `spawn()` with `cwd` must also set `PWD` [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:233]. This is the third defect in the same five-line argv block and the second one that only fires once F1 is repaired.
+The branch passes `'--dir', '{repo_root}'` [SOURCE: .skilled/commands/deep/assets/deep-research-auto.yaml:1620] plus `cwd` to the audit wrapper. The skill states OpenCode 2 takes the model's working directory from `PWD`, not the process directory, and that a Node `spawn()` with `cwd` must also set `PWD` [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:233]. This is the third defect in the same five-line argv block and the second one that only fires once F1 is repaired.
 
 - Introduced by: v4.0.0.13.
 - Confidence: medium-high.
@@ -74,7 +74,7 @@ So either the priority routing is encoded in the model uid (as the OpenCode comm
 
 - Introduced by: v4.0.0.16.
 - Confidence: medium (one iteration of grep; the pi builder argv was not read).
-- Verify: `grep -n "serviceTier" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs | grep -i pi` and read the `cli-pi` builder's argv construction; then `grep -rn "fast" .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md`.
+- Verify: `grep -n "serviceTier" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs | grep -i pi` and read the `cli-pi` builder's argv construction; then `grep -rn "fast" .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md`.
 
 ### Verified aligned (no finding)
 

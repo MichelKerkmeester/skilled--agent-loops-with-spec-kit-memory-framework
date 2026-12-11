@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/049-cline-provider-roster",
+  "spec_folder": "system-cli-orchestration/z_archive/049-cline-provider-roster",
+  "parent_id": null,
+  "children_ids": [
+    "system-cli-orchestration/z_archive/049-cline-provider-roster/001-cline-deepseek-flash-cli-opencode",
+    "system-cli-orchestration/z_archive/049-cline-provider-roster/002-cline-support-pi-investigation",
+    "system-cli-orchestration/z_archive/049-cline-provider-roster/003-cline-pi-config-build",
+    "system-cli-orchestration/z_archive/049-cline-provider-roster/004-cline-cli-pi-roster",
+    "system-cli-orchestration/z_archive/049-cline-provider-roster/005-cline-pro-and-pi-default",
+    "system-cli-orchestration/z_archive/049-cline-provider-roster/006-cline-pi-model-id-format-fix",
+    "system-cli-orchestration/z_archive/049-cline-provider-roster/007-cline-model-dispatch-playbook-scenario",
+    "system-cli-orchestration/z_archive/049-cline-provider-roster/008-cli-pi-cline-xhigh-thinking-tiers",
+    "system-cli-orchestration/z_archive/049-cline-provider-roster/009-cline-pi-apikey-env-syntax-fix"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cline provider roster cli-opencode",
+      "cline-pass deepseek v4 flash opencode",
+      "add cline support to cli pi",
+      "cli pi cline login parity",
+      "cline provider phase parent 049"
+    ],
+    "key_topics": [
+      "cline",
+      "provider",
+      "roster",
+      "cli-opencode",
+      "cline-pass",
+      "deepseek",
+      "flash",
+      "opencode",
+      "support",
+      "cli",
+      "login",
+      "parity"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      ".opencode/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
+      ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+      ".opencode/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md",
+      ".pi/models.json",
+      ".pi/settings.json",
+      ".pi/custom-providers.md",
+      ".opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
+      ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/manual-testing-playbook.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "providers-and-models.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-reference.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md",
+        "source": "derived"
+      },
+      {
+        "name": "models.json",
+        "kind": "config",
+        "path": ".pi/models.json",
+        "source": "derived"
+      },
+      {
+        "name": "settings.json",
+        "kind": "config",
+        "path": ".pi/settings.json",
+        "source": "derived"
+      },
+      {
+        "name": "custom-providers.md",
+        "kind": "doc",
+        "path": ".pi/custom-providers.md",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Cline Provider Roster",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The operator authenticated the Cline provider inside opencode (it registers as `cline-pass`, not `cline`), which exposes `cline-pass/cline-pass/deepseek-v4-flash`",
+    "created_at": "2026-08-18T08:28:10Z",
+    "last_save_at": "2026-12-11T15:09:14.970Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md"
+    ],
+    "source_fingerprint": "sha256:6071e85f17e5a52e3dbf7c55c4b100ecfa4b565cf58b19d2765287ff8f6c7d4f",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "1f96165a77a60c3cfd39713f570587591157b757f52357bd1bec7ac106cdcd47"
+    },
+    "last_active_child_id": "system-cli-orchestration/049-cline-provider-roster/002-cline-support-pi-investigation",
+    "last_active_at": null
+  }
+}

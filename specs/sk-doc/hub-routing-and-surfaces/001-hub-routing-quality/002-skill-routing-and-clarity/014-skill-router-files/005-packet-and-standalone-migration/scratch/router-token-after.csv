@@ -1,11 +1,11 @@
 skill,skill_md_words_before,skill_md_words_after,skill_md_words_saved,router_md_words
-cli-external-orchestration/cli-claude-code,3766,3023,743,1285
-cli-external-orchestration/cli-codex,4284,3758,526,1035
-cli-external-orchestration/cli-cursor,4797,4214,583,1168
-cli-external-orchestration/cli-devin,4933,4430,503,1006
-cli-external-orchestration/cli-hermes,2951,2385,566,1038
-cli-external-orchestration/cli-opencode,5057,4162,895,1290
-cli-external-orchestration/cli-pi,3179,2774,405,888
+system-cli-orchestration/cli-claude-code,3766,3023,743,1285
+system-cli-orchestration/cli-codex,4284,3758,526,1035
+system-cli-orchestration/cli-cursor,4797,4214,583,1168
+system-cli-orchestration/cli-devin,4933,4430,503,1006
+system-cli-orchestration/cli-hermes,2951,2385,566,1038
+system-cli-orchestration/cli-opencode,5057,4162,895,1290
+system-cli-orchestration/cli-pi,3179,2774,405,888
 cli-orca,2961,2243,718,1183
 mcp-code-mode,2524,1701,823,1221
 mcp-tooling/mcp-aside-devtools,2969,2207,762,1238
@@ -25,7 +25,6 @@ system-deep-loop/deep-research,3316,2430,886,1293
 system-deep-loop/deep-review,3493,2791,702,1074
 system-skill-advisor,3455,1435,2020,2563
 system-spec-kit,4925,3328,1597,2258
-cli-classifier/cli-jev,3575,2792,783,1183
 sk-design/sk-design-chart,1865,1576,289,715
 sk-design/sk-design-diagram,4640,4082,558,1036
 sk-design/sk-design-fundamentals,4812,3902,910,1521

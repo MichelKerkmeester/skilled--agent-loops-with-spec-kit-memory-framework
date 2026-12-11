@@ -31,7 +31,7 @@ ck R19 "three benchmark scorers" 'grep -q "\`pattern\` \\\\| \`5dim\` \\\\| \`re
 ck R20 "15 skills, sk-communication excluded from routing" '[ "$(git ls-files ".skilled/skills/*/SKILL.md" | awk -F/ "NF==4" | wc -l | tr -d " ")" = 15 ] && grep -q sk-communication .skilled/skills/system-skill-advisor/runtime/config/route-exclusions.json'
 ck R21 "sk-code-obsidian is read-only Note Database evidence" 'grep -q "Read-only Obsidian-plugin design-system and source-convention evidence for the Note Database plugin" .skilled/skills/sk-code/sk-code-obsidian/SKILL.md'
 ck R22 "sk-git three phases and their references" 'grep -q "Git development flows through 3 phases" .skilled/skills/sk-git/SKILL.md && ls .skilled/skills/sk-git/references/worktree-workflows.md .skilled/skills/sk-git/references/commit-workflows.md .skilled/skills/sk-git/references/finish-workflows.md'
-ck R23 "cli-pi is the self-dispatch exception" 'grep -q "cli-pi. is the exception" .skilled/skills/cli-external-orchestration/SKILL.md'
+ck R23 "cli-pi is the self-dispatch exception" 'grep -q "cli-pi. is the exception" .skilled/skills/system-cli-orchestration/SKILL.md'
 ck R24 "orchestrate keeps write and edit" 'sed -n 1,20p .skilled/agents/orchestrate.md | grep -q "write: allow" && sed -n 1,20p .skilled/agents/orchestrate.md | grep -q "edit: allow"'
 ck R25 "prompt improve and its mirrors" 'test -f .skilled/commands/prompt/improve.md && grep -q -- "--agent" .skilled/commands/prompt/improve.md && ls .codex/prompts/prompt-improve.md .cursor/commands/prompt-improve.md .pi/prompts/prompt-improve.md .hermes/prompts/prompt-improve.md'
 ck R26 "goal checker flags a child with no binding row" 'grep -q "no binding-table target row for" .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs'

@@ -131,8 +131,8 @@ All paths above are relative to this child folder. Live hub packages are evidenc
 |----|-------------|---------------------|
 | REQ-001 | Define exactly two root-router states. | The schema accepts only `router_state: active` and `router_state: stage1-only`; any missing, unknown, duplicate, or malformed state fails. |
 | REQ-002 | Separate stage-one and stage-two authority. | `hub-router.json` plus `mode-registry.json` own mode resolution; only active root `ROUTER.md` owns leaf selection; no leaf map moves into stage one. |
-| REQ-003 | Freeze the seven-hub adoption baseline. | The matrix names exactly cli-external-orchestration, sk-design, sk-prompt, sk-doc, system-deep-loop, sk-code, and mcp-tooling, with target state `active` for each. |
-| REQ-004 | Freeze default-resource behavior per hub. | Exactly cli-external-orchestration, sk-design, and system-deep-loop repoint literal legacy default entries to `ROUTER.md`; sk-prompt, sk-doc, and sk-code preserve stage-one defaults; mcp-tooling remains unchanged. |
+| REQ-003 | Freeze the seven-hub adoption baseline. | The matrix names exactly system-cli-orchestration, sk-design, sk-prompt, sk-doc, system-deep-loop, sk-code, and mcp-tooling, with target state `active` for each. |
+| REQ-004 | Freeze default-resource behavior per hub. | Exactly system-cli-orchestration, sk-design, and system-deep-loop repoint literal legacy default entries to `ROUTER.md`; sk-prompt, sk-doc, and sk-code preserve stage-one defaults; mcp-tooling remains unchanged. |
 | REQ-005 | Capture reproducible machine hashes. | One documented command hashes the UTF-8 bytes inside each machine-readable Python fence, excluding fence lines and the terminal newline before the closing fence; seven baseline values are recorded. |
 | REQ-006 | Classify every old-path occurrence. | Every match has path, line, class, owner phase, action, rationale, and pre-change hash; no occurrence remains unclassified. |
 | REQ-007 | Resolve the sk-code root-location exception. | The later migration removes `references/smart-routing.md` from sk-code's stage-two `DEFAULT_RESOURCE`, normalizes ten legacy-file-relative hub-shared paths to explicit `shared/...` paths, declares the eight mapped shared paths in `SHARED_CONTROL_RESOURCES`, and adds neither `ROUTER.md` nor a fabricated owner to any leaf set or manifest pair. |
@@ -191,7 +191,7 @@ A stage1-only router must keep `INTENT_SIGNALS`, `RESOURCE_MAP`, and stage-two `
 
 | Hub | Current Stage-Two Source | Intent / Map Keys | `hub-router.json` Default | Frozen Target State | Machine SHA-256 |
 |-----|--------------------------|-------------------|---------------------------|---------------------|----------------|
-| cli-external-orchestration | `shared/references/smart-routing.md` | 6 / 6 | `shared/references/smart-routing.md`, `mode-registry.json` | active | `8899785a6bbbb8887003dad7a399491afadf4acd89bd4734305cb42ec063851a` |
+| system-cli-orchestration | `shared/references/smart-routing.md` | 6 / 6 | `shared/references/smart-routing.md`, `mode-registry.json` | active | `8899785a6bbbb8887003dad7a399491afadf4acd89bd4734305cb42ec063851a` |
 | sk-design | `shared/references/smart-routing.md` | 4 / 4 | `shared/references/smart-routing.md`, `mode-registry.json` | active | `0a7870889e4886c0cfc209ebc9eeb74565d033cf8f46e79b1590d857f4fd7a26` |
 | sk-prompt | `shared/references/smart-routing.md` | 13 / 13 | `sk-prompt-improve/SKILL.md` | active | `f3212fb827ceb840ad2fdb4849aa4d0d388158f0fd85aac1eeb3eb40ea0216d0` |
 | sk-doc | `shared/references/smart-routing.md` | 14 / 14 | `shared/references/quick-reference.md` | active | `2ad1469cccf36f44a358ed57b891e55dd16adbc7db2d51de853c7e186f92742a` |
@@ -205,7 +205,7 @@ These values are the ratified baseline. Execution reproduced all seven machine h
 
 | Hub | Stage-One Baseline | Phase 003 Disposition | Reason |
 |-----|--------------------|-----------------------|--------|
-| cli-external-orchestration | legacy router plus registry | Replace only the literal legacy path with `ROUTER.md`; keep registry entry | Existing fallback explicitly names the migrated control document |
+| system-cli-orchestration | legacy router plus registry | Replace only the literal legacy path with `ROUTER.md`; keep registry entry | Existing fallback explicitly names the migrated control document |
 | sk-design | legacy router plus registry | Replace only the literal legacy path with `ROUTER.md`; keep registry entry | Existing fallback explicitly names the migrated control document |
 | system-deep-loop | legacy router plus registry | Replace only the literal legacy path with `ROUTER.md`; keep registry entry | Existing fallback explicitly names the migrated control document |
 | sk-prompt | `sk-prompt-improve/SKILL.md` | Preserve byte-for-byte unless independent route-gold evidence approves a change | Fallback does not name the legacy router |

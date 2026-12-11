@@ -44,15 +44,6 @@
       "goal.md",
       "implementation-summary.md",
       "scratch/findings.md",
-      ".skilled/skills/mcp-tooling/mcp-aside-devtools/README.md",
-      ".skilled/skills/mcp-tooling/mcp-aside-devtools/ROUTER.md",
-      ".skilled/skills/mcp-tooling/mcp-aside-devtools/SKILL.md",
-      ".skilled/skills/mcp-tooling/mcp-aside-devtools/assets/utcp-aside-manual.md",
-      ".skilled/skills/mcp-tooling/mcp-aside-devtools/references/aside-cli-reference.md",
-      ".skilled/skills/mcp-tooling/mcp-aside-devtools/references/aside-online-research-2026-07-17.md",
-      ".skilled/skills/mcp-tooling/mcp-aside-devtools/references/mcp-wiring.md",
-      ".skilled/skills/mcp-tooling/mcp-aside-devtools/references/session-management.md",
-      ".skilled/skills/mcp-tooling/mcp-aside-devtools/references/troubleshooting.md",
       "scratch/scope.txt",
       "scratch/gate-after.txt",
       "scratch/inbound-anchors.txt",
@@ -93,60 +84,6 @@
         "name": "findings.md",
         "kind": "doc",
         "path": "scratch/findings.md",
-        "source": "derived"
-      },
-      {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-aside-devtools/README.md",
-        "source": "derived"
-      },
-      {
-        "name": "ROUTER.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-aside-devtools/ROUTER.md",
-        "source": "derived"
-      },
-      {
-        "name": "SKILL.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-aside-devtools/SKILL.md",
-        "source": "derived"
-      },
-      {
-        "name": "utcp-aside-manual.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-aside-devtools/assets/utcp-aside-manual.md",
-        "source": "derived"
-      },
-      {
-        "name": "aside-cli-reference.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-aside-devtools/references/aside-cli-reference.md",
-        "source": "derived"
-      },
-      {
-        "name": "aside-online-research-2026-07-17.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-aside-devtools/references/aside-online-research-2026-07-17.md",
-        "source": "derived"
-      },
-      {
-        "name": "mcp-wiring.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-aside-devtools/references/mcp-wiring.md",
-        "source": "derived"
-      },
-      {
-        "name": "session-management.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-aside-devtools/references/session-management.md",
-        "source": "derived"
-      },
-      {
-        "name": "troubleshooting.md",
-        "kind": "doc",
-        "path": ".skilled/skills/mcp-tooling/mcp-aside-devtools/references/troubleshooting.md",
         "source": "derived"
       },
       {
@@ -202,11 +139,65 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Read",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The docs of the `.skilled/skills/mcp-tooling/mcp-aside-devtools` mode were never read as a whole for readability, layout and structure",
     "created_at": "2026-11-04T07:16:27Z",
-    "last_save_at": "2026-11-10T05:26:11.099Z",
+    "last_save_at": "2026-12-11T15:11:19.165Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

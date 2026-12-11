@@ -17,8 +17,6 @@ const emptyCwd = path.join(workDir, 'cwd');
 fs.mkdirSync(emptyCwd);
 
 const FILES = [
-  'classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs',
-  'classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs',
   'dispatch/claude/dispatch-preflight-lint.mjs', 'dispatch/codex/dispatch-preflight-lint.mjs',
   'dispatch/cursor/dispatch-preflight-lint.mjs', 'dispatch/devin/dispatch-preflight-lint.mjs',
   'dispatch/claude/dispatch-audit-posttooluse.mjs', 'dispatch/codex/dispatch-audit-posttooluse.mjs',

@@ -73,8 +73,8 @@ An orchestrator reading cli-codex knows which dispatches go through the fan-out 
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` | Modify | Rule 2, Execution Ownership, a fifth gotcha, version |
-| `.skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.4.0.md` | Create | Changelog entry |
+| `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` | Modify | Rule 2, Execution Ownership, a fifth gotcha, version |
+| `.skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.4.0.md` | Create | Changelog entry |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -93,7 +93,7 @@ An orchestrator reading cli-codex knows which dispatches go through the fan-out 
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-003 | The change is versioned and routing stays fresh. | `version: 1.9.4.0` with a matching changelog; `compiled-route-guard.cjs` reports the cli-external-orchestration hub fresh. |
+| REQ-003 | The change is versioned and routing stays fresh. | `version: 1.9.4.0` with a matching changelog; `compiled-route-guard.cjs` reports the system-cli-orchestration hub fresh. |
 <!-- /ANCHOR:requirements -->
 
 ---

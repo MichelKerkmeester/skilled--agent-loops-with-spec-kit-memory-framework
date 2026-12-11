@@ -19,14 +19,14 @@ Compare the two authoritative Cursor catalog entries with the updated shared-cor
 
 ### P1 — detailed Cursor catalog omits the load-bearing delivery contract (must-fix)
 
-- **File/lines:** `.opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:28-36,48-60`.
+- **File/lines:** `.opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:28-36,48-60`.
 - **Current statement:** the catalog describes confirmed event paths, the generic pre-tool event, Gate-3 prebinding/enforcement, the dormant prompt classifier, and a current hook matrix.
 - **Contradicted/incomplete contract:** it omits that `gate3DeliveryConfirmed` requires an object receipt with `hostReceiptStatus: observed`, matching question hash, and `lifecycleEpoch >= 1`; epoch 0 never confirms. It also omits that the stdout adapters observe only after the question has been written, Pi/return-based hooks observe at final pre-return, and `MK_SPEC_GATE_3_DELIVERY_SUPPRESSION` is opt-in/default-off and fail-open.
 - **Why must-fix:** this is the detailed current-state catalog and names the exact classifier/enforcement adapters. A follow-on maintainer can otherwise infer that registration or a configured receipt is sufficient for delivery confirmation.
 
 ### P2 — root Cursor catalog summary omits the same contract (optional)
 
-- **File/lines:** `.opencode/skills/cli-external-orchestration/feature-catalog/feature-catalog.md:69-77`.
+- **File/lines:** `.opencode/skills/system-cli-orchestration/feature-catalog/feature-catalog.md:69-77`.
 - **Current statement:** the root inventory says the Cursor layer maps lifecycle/tool events to policy and that several paths have confirmed delivery, while prompt-submit/pre-compact remain unconfirmed.
 - **Inaccuracy/omission:** it does not identify the observed-receipt epoch floor, post-emission observer placement, or the default-off suppression flag.
 - **Why optional:** this is a high-level index that explicitly delegates details to the detailed catalog at line 77. It should be aligned for discoverability, but the detailed catalog is the must-fix authority.

@@ -52,7 +52,7 @@
       "classification": "must-fix",
       "status": "verified",
       "title": "Detailed Cursor catalog omits observed-delivery invariants",
-      "file": ".opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md",
+      "file": ".opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md",
       "lines": "28-36,48-70",
       "contradictedOrOmitted": "The entry omits observed hostReceiptStatus, lifecycleEpoch >= 1 with epoch-0 rejection, post-emission observer placement, default-off/fail-open suppression, byte-identical baseline, and the new shared-core exports.",
       "requiredFollowOn": "Document the existing contract and source/test anchors without changing runtime behavior."
@@ -63,7 +63,7 @@
       "classification": "optional",
       "status": "verified",
       "title": "Root Cursor catalog omits delivery-contract summary",
-      "file": ".opencode/skills/cli-external-orchestration/feature-catalog/feature-catalog.md",
+      "file": ".opencode/skills/system-cli-orchestration/feature-catalog/feature-catalog.md",
       "lines": "69-77",
       "contradictedOrOmitted": "The high-level current-reality paragraph omits the observed receipt, epoch floor, observer timing, suppression flag, and byte-identity guarantees.",
       "requiredFollowOn": "Add a concise summary or pointer; detailed behavior remains owned by the linked Cursor catalog."

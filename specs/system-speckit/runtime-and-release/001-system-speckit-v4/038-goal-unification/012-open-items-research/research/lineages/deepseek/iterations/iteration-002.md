@@ -64,7 +64,7 @@ wiring, and the plugin test tree is where command-wiring tests already live.
 and `.opencode/hooks/goal/goal-plugin.md`, and honoured by both engines (see F3) — the C8
 remediation held. `OPENCODE_GOAL_RUNTIME_LABEL` is read on the CLI path
 (`.opencode/hooks/goal/bin/goal.cjs:391`) and used by a published re-run recipe
-(`.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/README.md:51`), but its only
+(`.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/README.md:51`), but its only
 description is the comment line `.env.example:306`; neither engine README mentions it.
 **Verdict: drifted documentation — one line owed, not a generator.** [SOURCE: `rg -ln
 OPENCODE_GOAL_RUNTIME_LABEL`, the three files read, 2026-09-12]

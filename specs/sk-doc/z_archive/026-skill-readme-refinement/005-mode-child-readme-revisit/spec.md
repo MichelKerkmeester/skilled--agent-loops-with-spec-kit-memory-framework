@@ -65,7 +65,7 @@ _memory:
 
 The mcp-obsidian README pilot proved the standard for mode (child) skill READMEs too: narrative, purpose-first documents in the Human Voice Rules, validated by the sk-doc README validator. The other child-mode skills in the repo still carry the older tabular reference-card style and predate the pilot learnings.
 
-This parent coordinates one child phase per mode skill across every hub in the repo: cli-external-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, sk-prompt and system-deep-loop. Each child owns its own README: inventory, rewrite or verify-only, version bump, changelog entry and validation.
+This parent coordinates one child phase per mode skill across every hub in the repo: system-cli-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, sk-prompt and system-deep-loop. Each child owns its own README: inventory, rewrite or verify-only, version bump, changelog entry and validation.
 <!-- /ANCHOR:problem -->
 
 ---
@@ -75,12 +75,12 @@ This parent coordinates one child phase per mode skill across every hub in the r
 
 | Phase | Mode skill README it revisits |
 |-------|-------------------------------|
-| `001-cli-claude-code` | `.opencode/skills/cli-external-orchestration/cli-claude-code/README.md` |
-| `002-cli-codex` | `.opencode/skills/cli-external-orchestration/cli-codex/README.md` |
-| `003-cli-cursor` | `.opencode/skills/cli-external-orchestration/cli-cursor/README.md` |
-| `004-cli-devin` | `.opencode/skills/cli-external-orchestration/cli-devin/README.md` |
-| `005-cli-opencode` | `.opencode/skills/cli-external-orchestration/cli-opencode/README.md` |
-| `006-cli-pi` | `.opencode/skills/cli-external-orchestration/cli-pi/README.md` |
+| `001-cli-claude-code` | `.opencode/skills/system-cli-orchestration/cli-claude-code/README.md` |
+| `002-cli-codex` | `.opencode/skills/system-cli-orchestration/cli-codex/README.md` |
+| `003-cli-cursor` | `.opencode/skills/system-cli-orchestration/cli-cursor/README.md` |
+| `004-cli-devin` | `.opencode/skills/system-cli-orchestration/cli-devin/README.md` |
+| `005-cli-opencode` | `.opencode/skills/system-cli-orchestration/cli-opencode/README.md` |
+| `006-cli-pi` | `.opencode/skills/system-cli-orchestration/cli-pi/README.md` |
 | `007-mcp-aside-devtools` | `.opencode/skills/mcp-tooling/mcp-aside-devtools/README.md` |
 | `008-mcp-chrome-devtools` | `.opencode/skills/mcp-tooling/mcp-chrome-devtools/README.md` |
 | `009-mcp-click-up` | `.opencode/skills/mcp-tooling/mcp-click-up/README.md` |

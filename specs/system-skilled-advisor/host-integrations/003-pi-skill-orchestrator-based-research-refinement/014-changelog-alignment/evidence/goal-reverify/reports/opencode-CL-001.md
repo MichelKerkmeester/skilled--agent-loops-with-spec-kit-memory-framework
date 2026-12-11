@@ -6,7 +6,7 @@ Step 2 matches all expected signals. Running step 3 (inner hook stderr).
 Step 3 matches. Now the casual-prompt run (task addition).
 All scenario steps match. Cleaning up temp artifacts and confirming no repo writes.
 RESULT: PASS | scenario=CL-001 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

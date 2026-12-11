@@ -168,17 +168,17 @@
     ],
     "causal_summary": "The sk-code refinement epic kept hitting the same skill-authoring errors: generated artifacts drifting from their sources, a hub version carried in six files with a changelog number that collided at merge, advisor routes pulled off course by named files and generic words, a surface hint the advisor never passes, and doctor checks that fire only after a change lands",
     "created_at": "2026-10-10T18:39:32Z",
-    "last_save_at": "2026-11-10T05:20:20.660Z",
+    "last_save_at": "2026-12-11T10:18:55.697Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:c1b86ff56579c780bf07ecb6c9009b3d58366149369ff7336eb234ae4cbc7c34",
+    "source_fingerprint": "sha256:2054474891d1b1d9140f74df12f847b6d8e6290712a5e0fcc15ea283616ffe03",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "87d0c2606547b59505223957623ea3ce6c9d2adecb77d46f7a3efab2776d5d48"
+      "spec.md": "0cab442a934feb5f03295d9308399aaec4567f95d8685bb9b5d0058dfb4a996d"
     },
     "last_active_at": null
   }

@@ -42,15 +42,6 @@
       "tasks.md",
       "acceptance-criteria.md",
       "implementation-summary.md",
-      ".skilled/skills/system-skill-advisor/runtime/lib/scorer/doctor-helper-handoff.ts",
-      ".skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts",
-      ".skilled/skills/system-skill-advisor/runtime/tests/doctor-helper-handoff.vitest.ts",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/doctor-prompts.jsonl",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/README.md",
-      ".skilled/skills/system-skill-advisor/feature-catalog/scorer-fusion/doctor-command-routing.md",
-      ".skilled/manual-testing-playbook/doctor-commands/doctor-routing-helper-handoff.md",
-      ".skilled/manual-testing-playbook/manual-testing-playbook.md",
-      ".skilled/manual-testing-playbook/doctor-commands/doctor-routing-contested-second-line.md",
       ".skilled/commands/doctor/scripts/doctor-helper-match.cjs"
     ],
     "entities": [
@@ -82,60 +73,6 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "doctor-helper-handoff.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skill-advisor/runtime/lib/scorer/doctor-helper-handoff.ts",
-        "source": "derived"
-      },
-      {
-        "name": "fusion.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts",
-        "source": "derived"
-      },
-      {
-        "name": "doctor-helper-handoff.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skill-advisor/runtime/tests/doctor-helper-handoff.vitest.ts",
-        "source": "derived"
-      },
-      {
-        "name": "doctor-prompts.jsonl",
-        "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/doctor-prompts.jsonl",
-        "source": "derived"
-      },
-      {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/README.md",
-        "source": "derived"
-      },
-      {
-        "name": "doctor-command-routing.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skill-advisor/feature-catalog/scorer-fusion/doctor-command-routing.md",
-        "source": "derived"
-      },
-      {
-        "name": "doctor-routing-helper-handoff.md",
-        "kind": "doc",
-        "path": ".skilled/manual-testing-playbook/doctor-commands/doctor-routing-helper-handoff.md",
-        "source": "derived"
-      },
-      {
-        "name": "manual-testing-playbook.md",
-        "kind": "doc",
-        "path": ".skilled/manual-testing-playbook/manual-testing-playbook.md",
-        "source": "derived"
-      },
-      {
-        "name": "doctor-routing-contested-second-line.md",
-        "kind": "doc",
-        "path": ".skilled/manual-testing-playbook/doctor-commands/doctor-routing-contested-second-line.md",
         "source": "derived"
       },
       {
@@ -197,11 +134,65 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Test Files",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Post",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Verification Checklist",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Verification Protocol",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Acceptance Criteria",
+        "kind": "proper_noun",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "`requireDoctorPhraseAnchor` in `lib/scorer/fusion.ts` lets a doctor bridge pass only when the prompt carries one of its manifest phrases or its slash command",
     "created_at": "2026-10-31T22:05:32Z",
-    "last_save_at": "2026-10-31T22:29:18.041Z",
+    "last_save_at": "2026-12-11T15:08:49.744Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,10 +202,10 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8b65af716909ff6de5bbc9b534418ffe7851a86bfa3b77686c5b469e51e65937",
+    "source_fingerprint": "sha256:8d0949730cf5805e4dd656d5fdff4d3b402ae88d0cbd1d396018c8024654b2ab",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "bd47d6712ef86eaf629f766b731f2ff2a0684783782da1a2b0b563e0691494e3",
+      "spec.md": "bbcc00cec9371cfb62791b99466a36cfdbb5e73a7983cb7e4aa56830ca0c59ee",
       "plan.md": "30731438110e7decfde7a3b89ecc4574e36fc9a9221f186861b2e10e326c5a44",
       "tasks.md": "bb7d56766feb235b6398a0b0b9ec863b0a618ae607f4b4896830b1b0b4372014",
       "implementation-summary.md": "c9aed52147d310ee48b379985078a57a25d12c5a8b9c39569cb228f48609fdc4"

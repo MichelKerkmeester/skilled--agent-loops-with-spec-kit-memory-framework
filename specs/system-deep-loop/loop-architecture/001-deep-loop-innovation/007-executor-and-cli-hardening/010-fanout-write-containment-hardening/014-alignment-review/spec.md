@@ -73,7 +73,7 @@ Fifteen review iterations read the remediated tree along six alignment dimension
 
 ### Out of Scope
 - Re-reviewing the seven original fixes and six remediations line by line - the first review did that
-- Surfaces outside deep-loop, cli-external-orchestration, sk-code and the repo rules - named only where a dimension crosses into them
+- Surfaces outside deep-loop, system-cli-orchestration, sk-code and the repo rules - named only where a dimension crosses into them
 
 ### Files to Change
 

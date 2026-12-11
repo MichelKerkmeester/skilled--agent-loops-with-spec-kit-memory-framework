@@ -116,7 +116,7 @@ Already covered, no action: `38b21354722`, `61e0054010a`, `0b2730da909`, `ecf289
   - **Write a body on every commit.** A subject with trailers alone is refused.
   - **Trust another repository's hooks explicitly.** Run `git config --local skilled.trustRepoHooks true` in it.
 - **Header.** Add the doctor and hook theme to the title, description and opening paragraph. The description must stay within its 250-character guard. Add `specs/system-speckit/048-doctor-command-audit`, `specs/system-speckit/049-doctor-audit-followups` and `specs/sk-git/commit-standards/002-commit-body-always-required` to the spec line.
-- **Glance list.** Merge to at most 12 bullets while adding the doctor bullets. The Jev hub and Pi transport bullets (lines 36-37) and the two plain-language bullets (lines 43-44) merge without losing a fact.
+- **Glance list.** Merge to at most 12 bullets while adding the doctor bullets. The two routing bullets (lines 36-37) and the two plain-language bullets (lines 43-44) merge without losing a fact.
 
 ## 10. FINDINGS: PLACEMENT
 
@@ -129,7 +129,7 @@ Iteration 3 proposed a `## Doctor Commands` H2 between Repository Checks and Cla
 5. Retrieval staleness.
 6. Routers that ask instead of guess.
 
-The hook fixes stay in Repository Checks as new H4 items after the worktree paragraph. The `--scoring-only` paragraph (lines 134-136) stays as it is: it shipped in `specs/cli-jev/003-cli-jev-workflow-integration/010-trigger-index-search-fixes`, not in the doctor work. Per the changelog skill's omission rule, leave out test counts, index document counts and phase or commit ids.
+The hook fixes stay in Repository Checks as new H4 items after the worktree paragraph. The `--scoring-only` paragraph (lines 134-136) stays as it is: it shipped before the doctor work. Per the changelog skill's omission rule, leave out test counts, index document counts and phase or commit ids.
 
 ## 11. RECOMMENDATIONS
 
@@ -145,7 +145,7 @@ The hook fixes stay in Repository Checks as new H4 items after the worktree para
 |---|---|---|---|
 | An upgrade note repointing users from `/doctor:rebuild` | It never shipped in a tag. It lived from 2026-10-02 to 2026-10-04 | `b0be233a6b9`, `46ecac338c`, `git ls-tree v4.0.0.2 .skilled/commands/doctor/` | 3 (corrected in verification) |
 | Quoting "14 gates" or "12 hook variables" | The two counts describe different sets | `gates.tsv`, `ENV-REFERENCE.md` section 5 | 2, 3 |
-| Crediting `--scoring-only` to the doctor work | It shipped in `cli-jev/003/010` | its `spec.md` REQ-006 | 2, 3 |
+| Crediting `--scoring-only` to the doctor work | It shipped before the doctor work | REQ-006 of its originating packet | 2, 3 |
 | Appending doctor bullets to the 16 existing ones | That breaks the 12-bullet ceiling further | `sk-create-changelog/SKILL.md` checklist step 9 | 3 |
 | Per-sentence origin notes inside paragraphs | House style keeps one spec pointer in the header | changelog template section 3 | 3 |
 | Listing the speckit command-contract fix as a user change | It changes a generator contract, not a command's behavior | `119c4ffb07` | 1, 3 |
@@ -161,7 +161,6 @@ The hook fixes stay in Repository Checks as new H4 items after the worktree para
 ## 12. OPEN QUESTIONS
 
 - Whether the title should name the doctor theme, or the description and opening paragraph should carry it alone. This is the author's call.
-- Whether `specs/cli-jev/003-cli-jev-workflow-integration/010-trigger-index-search-fixes` belongs on the spec line. It is accurate, but outside this question.
 - Whether the doctor drift-check line earns a place, given the omission rule for process detail.
 
 ## 13. REFERENCES

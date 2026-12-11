@@ -210,7 +210,7 @@
     ],
     "causal_summary": "`SPECKITSKIPVALIDATION` exists but traps commits",
     "created_at": "2026-09-28T07:19:12Z",
-    "last_save_at": "2026-11-10T05:26:18.148Z",
+    "last_save_at": "2026-12-11T10:19:36.199Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,13 +220,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:89b53a5fea26c727ca9e92c1c7c750398cc287dd5602bf9857123b8cb71529cc",
+    "source_fingerprint": "sha256:9f0ce35db475130b548386dfecc84be72704c99312b15e6d297744c7eb63fdb1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "b925e05553a2405b20413c4861aaf6c6ab23a19f6aee7f3449f3497aeb1a1ad7",
       "plan.md": "5618ff9311d4a8b5334533576d37bcef52a010624f07f884e5479005518be624",
       "tasks.md": "bd3fda0853985b1615fd1153b88392103e3efe944ef0b4a8146060d9c3b36bf5",
-      "implementation-summary.md": "ba4446ed7fc58693b631834702255bb5d9492e085955ddfe6f38636dc3cd5ede"
+      "implementation-summary.md": "b15e6b2319be1a05038191ab1248e1fbcc4958dbc03a17a2d0498b0911e622a6"
     },
     "last_active_at": null
   }

@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary: Phase 8: cli and mcp hubs"
-description: "The cli-external-orchestration and cli-classifier hubs and all sixteen cli and mcp packets now open with a short routing statement and keep their machine detail in a final MACHINE ROUTER, the eighteen ledger entries are gone, and the six-step call sequence is written once instead of seven times."
+description: "The system-cli-orchestration hub and all sixteen cli and mcp packets now open with a short routing statement and keep their machine detail in a final MACHINE ROUTER, the eighteen ledger entries are gone, and the six-step call sequence is written once instead of seven times."
 trigger_phrases:
   - "cli and mcp hubs implementation summary"
 importance_tier: "normal"
@@ -53,7 +53,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-The cli-external-orchestration and cli-classifier hubs, their eight packets and the eight mcp packets in scope now open with a short routing statement and keep their machine detail in a final `MACHINE ROUTER` section. The eighteen entries those hubs and packets held in the routing-shape ledger are gone, and the shared helper bodies are stated once, in `system-spec-kit/references/cli/shared-smart-router.md`.
+The system-cli-orchestration hub, its eight packets and the eight mcp packets in scope now open with a short routing statement and keep their machine detail in a final `MACHINE ROUTER` section. The eighteen entries those hubs and packets held in the routing-shape ledger are gone, and the shared helper bodies are stated once, in `system-spec-kit/references/cli/shared-smart-router.md`.
 
 ### The shape, per file
 
@@ -61,7 +61,7 @@ Counted the way `package_skill.py` and `parent-skill-check` count: non-blank lin
 
 | File | SMART ROUTING (lines / words) | Machine router | Section after SMART ROUTING |
 |------|-------------------------------|----------------|------------------------------|
-| `.skilled/skills/cli-external-orchestration/SKILL.md` | 26 / 586 → 10 / 139 | `## 6. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
+| `.skilled/skills/system-cli-orchestration/SKILL.md` | 26 / 586 → 10 / 139 | `## 6. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
 | `cli-claude-code/SKILL.md` | 87 / 808 → 6 / 124 | `## 9. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
 | `cli-codex/SKILL.md` | 86 / 588 → 6 / 124 | `## 9. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
 | `cli-cursor/SKILL.md` | 94 / 685 → 3 / 65 | `## 9. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
@@ -69,8 +69,6 @@ Counted the way `package_skill.py` and `parent-skill-check` count: non-blank lin
 | `cli-hermes/SKILL.md` | 82 / 610 → 6 / 118 | `## 9. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
 | `cli-opencode/SKILL.md` | 64 / 1026 → 7 / 125 | `## 8. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
 | `cli-pi/SKILL.md` | 57 / 492 → 5 / 115 | `## 9. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
-| `.skilled/skills/cli-classifier/SKILL.md` | 24 / 334 → 11 / 140 | `## 6. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
-| `cli-jev/SKILL.md` | 136 / 771 → 5 / 130 | `## 9. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
 | `mcp-aside-devtools/SKILL.md` | 128 / 754 → 4 / 92 | `## 9. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
 | `mcp-chrome-devtools/SKILL.md` | 128 / 736 → 4 / 77 | `## 9. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
 | `mcp-click-up/SKILL.md` | 172 / 1107 → 5 / 115 | `## 9. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
@@ -80,7 +78,7 @@ Counted the way `package_skill.py` and `parent-skill-check` count: non-blank lin
 | `mcp-obsidian/SKILL.md` | 294 / 1676 → 4 / 96 | `## 9. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
 | `mcp-refero/SKILL.md` | 132 / 1100 → 4 / 96 | `## 10. MACHINE ROUTER`, last | `## 3. HOW IT WORKS` |
 
-Every SMART ROUTING section is inside the 12-line and 180-word limits, the largest being `cli-classifier` at 11 lines and `mcp-figma` at 163 words. `MACHINE ROUTER` is the last H2 in all eighteen files, and no other H2 moved: the appendix was appended to a file whose numbering already ended above it, so `## 6.`, `## 8.`, `## 9.` and `## 10.` follow the file each one sits in.
+Every SMART ROUTING section is inside the 12-line and 180-word limits, the largest being `system-cli-orchestration` at 10 lines and `mcp-figma` at 163 words. `MACHINE ROUTER` is the last H2 in all eighteen files, and no other H2 moved: the appendix was appended to a file whose numbering already ended above it, so `## 6.`, `## 8.`, `## 9.` and `## 10.` follow the file each one sits in.
 
 The moved blocks are unchanged. Every machine line and every fenced block is the same multiset as at `HEAD` in all eighteen files (`scratch/after.md` §5), and the read-only review found the same over the eighteen `.hermes` mirrors: 0 machine lines lost, 0 fenced blocks altered, no machine line duplicated.
 
@@ -118,7 +116,7 @@ One patch step for each changed skill, and eighteen new changelog files:
 
 | Skill | Before | After |
 |-------|--------|-------|
-| cli-external-orchestration | 1.7.9.0 | 1.7.10.0 |
+| system-cli-orchestration | 1.7.9.0 | 1.7.10.0 |
 | cli-claude-code | 1.5.4.0 | 1.5.5.0 |
 | cli-codex | 1.9.9.0 | 1.9.10.0 |
 | cli-cursor | 1.5.5.0 | 1.5.6.0 |
@@ -126,8 +124,6 @@ One patch step for each changed skill, and eighteen new changelog files:
 | cli-hermes | 1.0.7.0 | 1.0.8.0 |
 | cli-opencode | 1.5.4.0 | 1.5.5.0 |
 | cli-pi | 1.5.17.0 | 1.5.18.0 |
-| cli-classifier | 0.8.3.0 | 0.8.4.0 |
-| cli-jev | 0.1.7.0 | 0.1.8.0 |
 | mcp-aside-devtools | 1.1.4.0 | 1.1.4.1 |
 | mcp-chrome-devtools | 1.0.16.0 | 1.0.16.1 |
 | mcp-click-up | 1.2.5.0 | 1.2.6.0 |

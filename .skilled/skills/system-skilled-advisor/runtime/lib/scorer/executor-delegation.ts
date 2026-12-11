@@ -44,11 +44,11 @@ import type {
 // is the one skill this resolver deliberately demotes so the executor wins.
 const CODE_HUB_SKILL_ID = 'sk-code';
 
-// The cli-external-orchestration parent hub. After
+// The system-cli-orchestration parent hub. After
 // the cli-opencode/cli-claude-code fold-in, this is the only top-level
 // family:'cli' projection entry — a non-executor hub identity that must never
 // win a delegation route or survive an abstain suppression pass.
-const CLI_HUB_SKILL_ID = 'cli-external-orchestration';
+const CLI_HUB_SKILL_ID = 'system-cli-orchestration';
 
 // A route lift must clear the strict dual threshold and sit clearly above the
 // capped code hub so the executor is the unambiguous top.
@@ -137,7 +137,7 @@ export interface ExecutorAliasTable {
   readonly suppressedAliases: ReadonlySet<string>;
   /** orchestrator noun -> active executor skill id (used only with a delegation cue). */
   readonly orchestratorNouns: ReadonlyMap<string, string>;
-  /** Live executor-kind ids sourced from cli-external-orchestration's mode-registry.json. */
+  /** Live executor-kind ids sourced from system-cli-orchestration's mode-registry.json. */
   readonly activeExecutorIds: ReadonlySet<string>;
   readonly delegationCues: RegExp;
   readonly negativeGuard: RegExp;
@@ -158,7 +158,7 @@ interface ArchivedGraphMetadata {
   readonly derived?: { readonly trigger_phrases?: unknown } | unknown;
 }
 
-// The cli-external-orchestration hub's mode-registry.json packets (keyed by
+// The system-cli-orchestration hub's mode-registry.json packets (keyed by
 // packetSkillName), NOT the top-level family==='cli' projection filter, are
 // the executor-delegation scorer's source of truth. After the fold-in,
 // cli-opencode/cli-claude-code are workflow modes nested under one hub
@@ -176,7 +176,7 @@ interface CliHubRegistry {
   readonly modes?: unknown;
 }
 
-/** One cli-external-orchestration workflow-mode executor, sourced from mode-registry.json. */
+/** One system-cli-orchestration workflow-mode executor, sourced from mode-registry.json. */
 interface HubExecutorEntry {
   readonly id: string;
   readonly aliases: readonly string[];
@@ -197,7 +197,7 @@ interface FilesystemAliasCacheEntry {
 // 4. HELPERS
 // ───────────────────────────────────────────────────────────────────
 
-// Reads cli-external-orchestration's mode-registry.json workflow-mode packets as the
+// Reads system-cli-orchestration's mode-registry.json workflow-mode packets as the
 // executor-delegation source of truth. A missing or malformed
 // registry degrades to zero hub executors, never a hard failure — mirrors the
 // model_profiles.json degrade-on-error convention below.
@@ -264,7 +264,7 @@ function loadFilesystemAliasData(workspaceRoot: string | undefined): FilesystemA
   const cacheKey = workspaceRoot ?? '';
   const skillsRoot = join(workspaceRoot ?? process.cwd(), '.skilled', 'skills');
   const archiveRoot = join(skillsRoot, 'z_archive');
-  const cliHubRegistryPath = join(skillsRoot, 'cli-external-orchestration', 'mode-registry.json');
+  const cliHubRegistryPath = join(skillsRoot, 'system-cli-orchestration', 'mode-registry.json');
   const cached = filesystemAliasCache.get(cacheKey);
   // Long-lived advisor daemons must observe source edits without a restart;
   // mtimes keep the common cache-hit path stat-only instead of re-reading JSON.
@@ -321,13 +321,13 @@ function loadFilesystemAliasData(workspaceRoot: string | undefined): FilesystemA
  * Build (memoized filesystem part) the alias tables from metadata.
  *
  * Executors are enumerated from
- * cli-external-orchestration's mode-registry.json workflow-mode packets (keyed by
+ * system-cli-orchestration's mode-registry.json workflow-mode packets (keyed by
  * packetSkillName), NOT the top-level `family === 'cli'` projection filter.
  * After the cli-opencode/cli-claude-code fold-in, that filter would select
- * the HUB (cli-external-orchestration) instead of the two leaf executors — the hub's
+ * the HUB (system-cli-orchestration) instead of the two leaf executors — the hub's
  * folded graph-metadata carries the union of both modes' signals with no
  * per-mode attribution, so a projection-filter read would (a) map every
- * folded alias to the non-executor id 'cli-external-orchestration', and (b) derive the
+ * folded alias to the non-executor id 'system-cli-orchestration', and (b) derive the
  * orchestrator noun 'external' from the hub id. Sourcing from the registry's
  * per-mode `aliases[]` instead avoids both failure modes, and no noun is
  * ever derived from the hub id itself (only from each mode's
@@ -545,11 +545,11 @@ export function applyExecutorDelegationOverride(
 
   if (decision.action === 'abstain') {
     // A named retired executor cannot be honored and must not silently reroute:
-    // suppress the code-hub fallback, every live cli-external-orchestration executor mode
+    // suppress the code-hub fallback, every live system-cli-orchestration executor mode
     // (sourced from table.activeExecutorIds, the hub's
     // mode-registry.json, not a projection family scan — cli-opencode/
     // cli-claude-code are no longer separate top-level projection skills),
-    // and the non-executor hub identity itself (cli-external-orchestration must never win a
+    // and the non-executor hub identity itself (system-cli-orchestration must never win a
     // fallback route, same invariant as the route path below). Whatever
     // non-executor skill legitimately passes becomes the top, else none.
     const suppressed = new Set<string>([CODE_HUB_SKILL_ID, CLI_HUB_SKILL_ID, ...table.activeExecutorIds]);

@@ -36,7 +36,7 @@ description: "Auto-generated research resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .skilled/skills/cli-external-orchestration/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/SKILL.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-code/hub-router.json | Cited | OK | Citations=2; Iterations=2 |
 | .skilled/skills/sk-code/leaf-manifest.json | Cited | OK | Citations=2; Iterations=2 |
 | .skilled/skills/sk-code/mode-registry.json | Cited | OK | Citations=2; Iterations=2 |

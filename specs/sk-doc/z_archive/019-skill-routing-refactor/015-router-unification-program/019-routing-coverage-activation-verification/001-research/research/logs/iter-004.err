@@ -190,7 +190,7 @@ Skill graph: SQLite unavailable; JSON export ignored for runtime
 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/0089-sk-doc-default-routing-cutover/.opencode/skills/sk-code/code-webflow/benchmark
 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/0089-sk-doc-default-routing-cutover/.opencode/skills/sk-design/benchmark
 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/0089-sk-doc-default-routing-cutover/.opencode/skills/sk-doc/benchmark
-/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/0089-sk-doc-default-routing-cutover/.opencode/skills/cli-external-orchestration/benchmark
+/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/0089-sk-doc-default-routing-cutover/.opencode/skills/system-cli-orchestration/benchmark
 /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/0089-sk-doc-default-routing-cutover/.opencode/skills/sk-git/benchmark
 [0m
 [0m✱ [0mGlob "*/benchmark/*/skill-benchmark-report.json"[90m in .opencode/skills · 22 matches[0m

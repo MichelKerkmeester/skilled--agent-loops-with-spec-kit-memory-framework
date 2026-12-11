@@ -66,7 +66,7 @@ The charter asked how system-skill-advisor works today, how genuinely useful it 
 | Env overrides freeze at module load (constants); call overrides stay dynamic | contract.ts:17; test-isolation caveat, not live drift |
 | Ambiguity incoherence: attribution pre-override, boolean post-override | fusion.ts:759-770 vs 839-868; executor-delegation.ts:411-498 |
 | Frozen executor fixture: 8:0 injection-to-existing split; existing-candidate branch (lines 470-477) has zero e2e coverage; 7/8 routes reproduce the mismatch | executor-delegation-cases.json + iteration-10 source-loaded probe |
-| Stale Codex fixture: revived `cli-codex` + `delegate to codex` alias now routes where `suppressed-codex-abstain` expects `none` — 3 test failures | cli-external-orchestration/hub-router.json:26-49; executor-delegation.vitest.ts:165-228 |
+| Stale Codex fixture: revived `cli-codex` + `delegate to codex` alias now routes where `suppressed-codex-abstain` expects `none` — 3 test failures | system-cli-orchestration/hub-router.json:26-49; executor-delegation.vitest.ts:165-228 |
 | Both committed calibration baselines stale vs clean corpus (193 rows, SHA a270d01a... vs recorded 200/4b50b4ad... and 193/b2c3a869...) | bench/scorer-calibration-baseline.json:3-7; scorer-eval-baseline.json:3-7 |
 | Older calibration baseline: ECE 0.138314; 0.8-0.9 bucket at 0.8457 confidence / 0.7059 accuracy | bench/scorer-calibration-baseline.json:6-67 |
 | CLI fallback forwards both thresholds and reconstructs `passes_threshold` from daemon-echoed effective thresholds | skill-advisor-cli-fallback.ts:269-373 |
@@ -201,7 +201,7 @@ No divergent pivots were recorded: convergence_mode was `default` and stop_polic
 - Shared RRF: `.opencode/skills/system-spec-kit/shared/algorithms/rrf-fusion.ts`
 - Tests + fixtures: `tests/routing-registry-drift-guard.vitest.ts`, `tests/vocabulary-agreement.vitest.ts`, `tests/hooks/*`, `tests/scorer/executor-delegation.vitest.ts`, `tests/parity/scorer-eval-baseline-ratchet.vitest.ts`, `tests/parity/fixtures/executor-delegation-cases.json`
 - Baselines + corpora: `bench/scorer-calibration-baseline.json`, `scripts/routing-accuracy/*.jsonl`, `scripts/routing-accuracy/scorer-eval-baseline.json`
-- Hub artifacts: `.opencode/skills/sk-doc/hub-router.json`, `.opencode/skills/sk-doc/mode-registry.json`, `.opencode/skills/sk-doc/graph-metadata.json`, `.opencode/skills/cli-external-orchestration/hub-router.json`
+- Hub artifacts: `.opencode/skills/sk-doc/hub-router.json`, `.opencode/skills/sk-doc/mode-registry.json`, `.opencode/skills/sk-doc/graph-metadata.json`, `.opencode/skills/system-cli-orchestration/hub-router.json`
 - Structural checker: `.opencode/commands/doctor/scripts/parent-skill-check.cjs`
 - Resource map: `.opencode/specs/sk-doc/019-skill-routing-refactor/001-research/002-skill-advisor-routing-research/research/resource-map.md`
 - Sibling FOUNDATION packet: `.opencode/specs/sk-doc/019-skill-routing-refactor/001-research/001-sk-doc-routing-research/research/research.md`

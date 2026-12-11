@@ -200,7 +200,7 @@
     ],
     "causal_summary": "Phase 007 renames the surviving design-reference command to /design:extract (file, owned assets, all six runtime mirrors), and closes the interface->design mirror residue that 016/006 documented but did not fully clean: broken .claude/commands/interface symlinks and stale, never-synced .codex/.pi interface-*.md prompt copies.",
     "created_at": "2026-08-20T18:58:22.797Z",
-    "last_save_at": "2026-10-07T18:12:34.161Z",
+    "last_save_at": "2026-12-11T15:08:53.236Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -209,13 +209,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4fff7437a34c6ed013d228d138bda2a8a9c9922fd04e67776b64c6bdffc8a59f",
+    "source_fingerprint": "sha256:2e14dc65c2ea8ef024b291028b00f28f71675902eb8f4793a30c0e5c2d72a03d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "3f6fd62d849e083d78fae3da66ac4086ba2a50e864c93073be7b096803022142",
+      "spec.md": "e1c4c8c7d040dac53dc91aeb0c673216cfcda3aea81de69075d26a3112a15663",
       "plan.md": "7f193d2a3f9d45b78f790ee8ae250bd75bf73b11aee1d79f9ae2dccbbbfbe258",
       "tasks.md": "d7c9ab4ec5cd0aaebe80263fee2dc5273c8d0dd45a59840e279208130b9a6657",
-      "implementation-summary.md": "c6261f67bb69a96985d83f29e25b5701a4ddfc13b04b01ab5d0165b1402e8104"
+      "implementation-summary.md": "bda6b71a159af6f2d7766a897bbb86fe50a28c2d033aed89fca68d9e88ec7aff"
     },
     "last_active_child_id": null,
     "last_active_at": null

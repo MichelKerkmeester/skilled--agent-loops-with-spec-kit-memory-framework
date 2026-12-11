@@ -40,7 +40,6 @@ PROMPT: answer the bot's open question with yes
     }
   },
   {
-    "skill": "cli-classifier",
     "kind": "skill",
     "confidence": 0.5871,
     "uncertainty": 0.34,
@@ -51,7 +50,6 @@ PROMPT: answer the bot's open question with yes
     "dominant_lane": "lexical",
     "status": "active",
     "_shadow": {
-      "skillId": "cli-classifier",
       "liveScore": 0.118667,
       "shadowScore": 0.105556,
       "delta": -0.013111,

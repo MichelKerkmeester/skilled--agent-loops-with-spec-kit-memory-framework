@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Phase 004 cannot choose what `.opencode/` becomes until nine runtime and git behaviors are measured, and the two research phases left every one of them open",
     "created_at": "2026-09-16T17:54:06Z",
-    "last_save_at": "2026-11-10T05:48:20.480Z",
+    "last_save_at": "2026-12-11T15:09:22.564Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,11 +221,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:54d479622621f33a73365c4f1b95d14c0ee02a6162b50daf7c52a8d0a6d1012f",
+    "source_fingerprint": "sha256:6c6b36193141bcaa979824702e8cb0a8d05d139e0793f1efa09b430cf6a74674",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8fc02545536e781a2f7c51b90bfbc07591bca585b9fff3e58f79539f37d3af70",
-      "plan.md": "d1d7048cde7c95e5d0e0bf30e84ba3eb87e9cf678a4e7bed0b04ef78a634fe52",
+      "spec.md": "35d82078f8b51da12bf024ee3587207ea4005cb352503050acd6c66e5b8a7fe8",
+      "plan.md": "a59641679fc70a4ca6078e16335cd7cfd6bbedd7d898de72ce54dd580f35dd2b",
       "tasks.md": "b3416f23600c894119047cbfd7c3b03618ed26650a07e755102f7fa2646bb660",
       "implementation-summary.md": "b1e17f852754772720d9a37db2ba2a2b9df2cde78f0350f9ee81241b38a4ea40"
     },

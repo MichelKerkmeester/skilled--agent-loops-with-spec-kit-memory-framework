@@ -66,7 +66,7 @@ The labels the bug had already written were rebuilt too. Phases 5 and 7 to 11 of
 
 **Private metrics logs (O7).** Of the 53 advisor metrics logs, 46 predated phase 10's private-mode fix and kept mode 0644. Each is now 0600, and `evidence/metrics-log-modes.txt` lists every changed file for rollback. The directory was already 0700, so no other user could have opened them. A log written after the change was created at 0600.
 
-**Dependabot alerts dismissed (O5).** On the operator's yes, the six alerts were dismissed as `not_used`, each with a comment naming its vendored snapshot. Five sit in the `supercov-main` lock file under cli-jev and one in the `orca-main` Gemfile lock under cli-orca. Nothing installs or runs either snapshot. The open count reads 0, and `evidence/dependabot-dismissals.txt` holds each number and the command that reopens it.
+**Dependabot alerts dismissed (O5).** On the operator's yes, the six alerts were dismissed as `not_used`, each with a comment naming its vendored snapshot. Five sit in the `supercov-main` lock file and one in the `orca-main` Gemfile lock under cli-orca. Nothing installs or runs either snapshot. The open count reads 0, and `evidence/dependabot-dismissals.txt` holds each number and the command that reopens it.
 
 **O6 was never a defect.** `advisor-tool-schemas.ts:293` bounds `maxMetadataFiles` with a literal `10_000`, which phase 10 took for the prompt limit. It caps how many metadata files one status call may scan, and `advisor-status.ts:34` defaults it to 5,000. No code changed.
 
@@ -91,9 +91,8 @@ Paths in the first eight rows sit under `.skilled/skills/` unless they start wit
 
 The 18 folders, under `specs/`:
 
-- `cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/013-close-silent-preflight-holes`
-- `cli-external-orchestration/runtime-lifecycle/001-cli-hermes-creation/016-dispatch-enforcement-ci-guard`, found at final state
-- `cli-classifier/001-cli-jev-creation/001-jev-contract-research-and-pin`
+- `system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/013-close-silent-preflight-holes`
+- `system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/016-dispatch-enforcement-ci-guard`, found at final state
 - `sk-doc/authoring-modes-and-playbooks/002-create-goal-mode/004-parent-and-nested-goal-authoring/scratch/001-parent-and-nested-goals-fixture/001-source-audit`
 - `system-speckit/runtime-and-release/001-system-speckit-v4/038-goal-unification/009-close-open-decisions`
 - `system-speckit/runtime-and-release/001-system-speckit-v4/038-goal-unification/011-goal-drift-remediation`, numbered

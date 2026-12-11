@@ -25,7 +25,7 @@
     "exit": 0,
     "result": "VALIDATION PASSED: all metadata files are valid",
     "discoveredRoots": 11,
-    "roster": ["cli-external-orchestration", "mcp-code-mode", "mcp-tooling", "sk-code", "sk-design", "sk-doc", "sk-git", "sk-prompt", "system-deep-loop", "system-skill-advisor", "system-spec-kit"],
+    "roster": ["system-cli-orchestration", "mcp-code-mode", "mcp-tooling", "sk-code", "sk-design", "sk-doc", "sk-git", "sk-prompt", "system-deep-loop", "system-skill-advisor", "system-spec-kit"],
     "note": "Includes derived.key_files / derived.source_docs path-existence checks; 11/11 clean.",
     "evidence": "compiler-validate-only.txt"
   },

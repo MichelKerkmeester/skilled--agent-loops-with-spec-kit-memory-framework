@@ -72,7 +72,7 @@ Hermes: probe D showed the existing plugin already binds `HERMES_SPEC_FOLDER` to
 | `.opencode/plugins/tests/opencode-goal-handover.test.cjs` | Created | 9 tests (11 after remediation: a dispatched child, and a goal that lands while the bind waits for the lock) |
 | `.skilled/skills/.state/goal/README.md` | Modified | The continuation checks no longer list the retired caps |
 | `.skilled/hooks/goal/goal-plugin.md`, `.skilled/hooks/goal/README.md` | Modified | When a hop binds and when it does not, two variables, the import line |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md` | Modified | Stated suite count 155/155 across eight files, now 166/166 across nine (164/164 before the remediation) |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md` | Modified | Stated suite count 155/155 across eight files, now 166/166 across nine (164/164 before the remediation) |
 
 ### Review remediation
 

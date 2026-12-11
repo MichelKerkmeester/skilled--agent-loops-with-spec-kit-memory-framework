@@ -32,7 +32,7 @@ Reducer-generated observability surface for the active research packet.
 | # | Focus | Track | Ratio | Findings | Status |
 |---|-------|-------|-------|----------|--------|
 | 1 | Map 049 phases 001-010 and the git-hook gate surfaces against the v4.0.0.3 entry to separate missing, partial and stale items. | - | 0.90 | 0 | insight |
-| 2 | Reconcile the 14 ENV-REFERENCE section 5 hook variables against the 12 gates.tsv gate rows, and attribute the entry's trigger-lookup paragraph between cli-jev/003/010, the 048 audit and 049. | - | 0.60 | 0 | insight |
+| 2 | Reconcile the 14 ENV-REFERENCE section 5 hook variables against the 12 gates.tsv gate rows, and attribute the entry's trigger-lookup paragraph between the 048 audit and 049. | - | 0.60 | 0 | insight |
 | 3 | Draft the exact entry edit plan with line anchors, settle the trigger-lookup attribution and hook-count wording, and correct the worktree sentence that the trustRepoHooks opt-in makes wrong. | - | 0.50 | 0 | insight |
 
 - iterationsCompleted: 3

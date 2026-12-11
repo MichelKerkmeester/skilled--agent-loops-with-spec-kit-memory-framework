@@ -18,7 +18,6 @@
  209 [system-spec-kit
  193 skilled-agent-orchestration
  189 "scaffold-scaffold
- 176 cli-classifier
  174 session-turn-boundaries
  170 "system-speckit
  166 ...
@@ -32,13 +31,12 @@
  106 quality-and-review-modes
  100 .
   99 system-speckit
-  97 "cli-classifier
   93 "scaffold
   89 `system-deep-loop
   86 hooks
   80 spec-folder-tooling
   80 <numbered>
-  76 cli-external-orchestration
+  76 system-cli-orchestration
   69 `...
   68 `sk-design
   66 runtime-lifecycle
@@ -48,7 +46,7 @@
   60 document-standards
   56 hub-routing-and-surfaces
   54 opencode-platform
-  54 `cli-external-orchestration
+  54 `system-cli-orchestration
   51 research
   50 routing-and-scoring
   49 "sk-design
@@ -86,7 +84,7 @@
   19 scaffold
   19 03--commands-and-skills
   19 `007-code-audit-per-feature-catalog
-  19 [cli-external-orchestration
+  19 [system-cli-orchestration
   18 review
   18 research-governance-contracts
   18 changelog
@@ -125,7 +123,6 @@
   10 live-sync-and-publishing
   10 05--lifecycle
   10 `specs
-  10 `cli-classifier
   10 `116-deep-skill-evolution
   10 `028
   10 `022-...
@@ -261,7 +258,7 @@
    3 `001-spec-memory-cli
    3 `001-research-inputs-and-architecture
    3 [007-code-audit-per-feature-catalog
-   3 "cli-external-orchestration
+   3 "system-cli-orchestration
    3 "116-deep-skill-evolution
    3 "...tem-spec-kit
    3 "...it
@@ -457,7 +454,6 @@
    1 `002-mode-and-lane-migrations
    1 `002-memory-store-and-search
    1 `002-deep-loop-runtime
-   1 `002-cli-jev-hub-migration
    1 `002
    1 `001-local-embeddings-foundation
    1 `001-fork-and-package

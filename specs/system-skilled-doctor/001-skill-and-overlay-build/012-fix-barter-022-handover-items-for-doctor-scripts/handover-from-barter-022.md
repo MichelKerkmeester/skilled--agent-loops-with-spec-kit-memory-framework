@@ -33,7 +33,7 @@ Barter re-pinned from `320e7b64d4` to `edf921316c` on 2026-11-13. The seven fixe
 
 **1. The alignment guard fails on 23 of Skilled's own files (confirmed in both trees).**
 - `python3 .skilled/skills/sk-code/sk-code-skilled/assets/scripts/verify_alignment_drift.py --check-router` prints `[alignment-drift] FAIL`, `Errors: 23`, in the Skilled checkout at `edf921316c` and in Barter. The two error lists are identical.
-- 22 are `[TS-MODULE-HEADER]` on files under `.pi/extensions/`: `ask-surface-guard`, `classifier-injection-screen`, `completion-evidence`, `decision-capture`, `dispatch-audit`, `dispatch-preflight-lint`, `env-secret-guard`, `git-message-gate`, `git-preflight-advisory`, `goal-context`, `mcp-route-guard`, `overlay-guard`, `post-edit-quality`, `prompt-advisor`, `session-compact-context`, `session-relaunch`, `session-start-advisories`, `session-start-context`, `session-stop-context`, `spec-gate-classify`, `spec-gate-enforce`, `task-dispatch-guard` (each `.ts`).
+- 22 are `[TS-MODULE-HEADER]` on files under `.pi/extensions/`: `ask-surface-guard`, `completion-evidence`, `decision-capture`, `dispatch-audit`, `dispatch-preflight-lint`, `env-secret-guard`, `git-message-gate`, `git-preflight-advisory`, `goal-context`, `mcp-route-guard`, `overlay-guard`, `post-edit-quality`, `prompt-advisor`, `session-compact-context`, `session-relaunch`, `session-start-advisories`, `session-start-context`, `session-stop-context`, `spec-gate-classify`, `spec-gate-enforce`, `task-dispatch-guard` (each `.ts`).
 - Each of those is a one-line re-export, for example `export { default } from '../../.skilled/hooks/overlay-guard/pi/overlay-guard.ts';`.
 - 1 is `[SH-STRICT-MODE]` on `.skilled/bin/skilled-loop-shell.sh`, whose header says it is sourced from `~/.zshrc` or `~/.bashrc`.
 - Effect: `run-all-drift-guards.sh` fails, so `/doctor:sk-code setup` reports `drift-guards` as failed in any tree at this pin. It is the one row still failing in Barter's sk-code battery.
@@ -50,7 +50,7 @@ Barter re-pinned from `320e7b64d4` to `edf921316c` on 2026-11-13. The seven fixe
 - Barter's `pre-commit` is its own script: it runs the overlay engine's `status` and `pre-commit` and does not run Skilled's. It is installed, so `skilled.omitHook` does not cover it, and it hands over to nothing, so the marker does not either. The `hooks` row fails on that one line.
 
 **4. Two captured routing fixtures differ in a host (measured).**
-- `runtime/scripts/routing-accuracy/command-routing-baseline.json`, row `cmd-create-skill-plain-holdout-01`: three skills tie at 0.82 and Barter's `sk-code` leads where the capture has `cli-external-orchestration`. The row misses its expected command in both.
+- `runtime/scripts/routing-accuracy/command-routing-baseline.json`, row `cmd-create-skill-plain-holdout-01`: three skills tie at 0.82 and Barter's `sk-code` leads where the capture has `system-cli-orchestration`. The row misses its expected command in both.
 - `runtime/tests/parity/fixtures/local-native-approved-divergences.json`, entry `rr-hub6-205`: the local scorer returns no skill in Barter where the ledger records `sk-git`. The native top matches gold in both.
 - Barter carries a `json-entry` overlay for each, one value apiece. Both follow from Barter's hub vocabulary, not from a scorer difference.
 

@@ -119,7 +119,7 @@ SA after:        0
 check-markdown-links: 7606 files, 14907 links checked, 5 broken (before: 5, the pre-existing BAT-06 links)
 
 ## scenario reruns after lane R (NC-012, CL-009, CL-010)
-NC refusal: [["sk-doc",null,null],["system-spec-kit",null,null],["cli-external-orchestration",null,null]]
+NC refusal: [["sk-doc",null,null],["system-spec-kit",null,null],["system-cli-orchestration",null,null]]
 NC question: [["sk-doc",null,null],["system-spec-kit",null,null],["mcp-tooling",null,null]]
 NC plain: [["sk-doc","/create:readme","start"],["system-spec-kit",null,null],["mcp-tooling",null,null]]
 NC no-edit: [["sk-doc",null,null],["system-spec-kit",null,null],["mcp-tooling",null,null]]

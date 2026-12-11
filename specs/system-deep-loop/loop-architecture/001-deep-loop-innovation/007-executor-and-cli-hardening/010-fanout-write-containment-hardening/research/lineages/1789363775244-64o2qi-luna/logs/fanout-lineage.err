@@ -225,7 +225,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/README.md",
       "phrases": [
         "deep reasoning"
       ],
@@ -233,7 +233,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/integration-patterns.md",
       "phrases": [
         "claude code deep reasoning delegation"
       ],
@@ -241,7 +241,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/providers-and-models.md",
       "phrases": [
         "claude code effort thinking lever",
         "which model for claude code dispatch"
@@ -250,7 +250,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/assets/prompt-templates.md",
       "phrases": [
         "codex web research template"
       ],
@@ -258,7 +258,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/cli-reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/cli-reference.md",
       "phrases": [
         "codex reasoning effort",
         "codex session resume fork"
@@ -267,7 +267,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/providers-and-models.md",
       "phrases": [
         "codex exec model reasoning effort",
         "codex reasoning effort lever",
@@ -277,7 +277,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-cursor/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-cursor/references/providers-and-models.md",
       "phrases": [
         "cursor grok glm effort suffix",
         "which model for cursor dispatch"
@@ -286,7 +286,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/integration-patterns.md",
       "phrases": [
         "devin subagent fan out"
       ],
@@ -294,7 +294,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/providers-and-models.md",
       "phrases": [
         "devin glm swe grok deepseek dispatch",
         "devin permission mode effort lever",
@@ -304,7 +304,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/cli-reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md",
       "phrases": [
         "opencode variant reasoning effort"
       ],
@@ -312,7 +312,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/destructive-scope-violations.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md",
       "phrases": [
         "opencode deep loop dispatch safety"
       ],
@@ -320,7 +320,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/permissions-matrix.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/permissions-matrix.md",
       "phrases": [
         "deep loop permissions gate"
       ],
@@ -328,7 +328,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
       "phrases": [
         "opencode variant reasoning effort",
         "which model for opencode dispatch"
@@ -3406,7 +3406,7 @@ exec
 .opencode/commands/deep/assets/deep-research-confirm.yaml
 .opencode/commands/deep/assets/legacy/deep-research.body.md
 .opencode/commands/deep/research.md
-.opencode/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-research-agent-iterations.md
+.opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-research-agent-iterations.md
 .opencode/skills/system-deep-loop/deep-research/README.md
 .opencode/skills/system-deep-loop/deep-research/SKILL.md
 .opencode/skills/system-deep-loop/deep-research/assets/deep-research-dashboard.md
@@ -3889,7 +3889,7 @@ Cross-CLI delegation (a running executor invoking other CLIs via its shell) is d
 
 Two containment rules bind every CLI lineage (any `cli-*` executor kind):
 
-- **The lineage is the executor, so it works in-process.** A CLI lineage performs each iteration itself, with its own tools, inside the session the driver already started. The YAML's per-iteration executor dispatch steps are satisfied by the lineage. Spawning a second CLI process for the same iteration is a route violation, not an optimization, and on codex it also fails outright (see `cli-external-orchestration/cli-codex/SKILL.md` Rule 18).
+- **The lineage is the executor, so it works in-process.** A CLI lineage performs each iteration itself, with its own tools, inside the session the driver already started. The YAML's per-iteration executor dispatch steps are satisfied by the lineage. Spawning a second CLI process for the same iteration is a route violation, not an optimization, and on codex it also fails outright (see `system-cli-orchestration/cli-codex/SKILL.md` Rule 18).
 - **Write containment attributes every new dirty path outside the lineage directory to the lineage, and reports it rather than undoing it.** Attribution on a shared checkout is a guess: a tracked file changed anywhere in the same checkout during a lineage window looks identical whether the lineage, an operator, or another session wrote it. So the default remedy is preserve. The file is left byte-for-byte as it stands, the finding is recorded on the status ledger and the observability stream, and a lane that produced its artifacts still settles as complete, carrying `completed_with_containment_advisory`. Restoring is opt-in and safe only on a checkout with a single writer; under it a path that was already dirty when the lineage started is put back to its pre-dispatch bytes, never to HEAD, and a path whose baseline could not be captured is preserved regardless. Untracked files are never deleted in either mode. One exemption still applies to attribution: another run's lineage directory under the same top-level packet is treated as that run's own write surface while its loop lock is live, so two lineages can run in sibling phases of one packet at the same time; a directory with no lock, or a stale one, is still attributed here. The runtime records each finding's diff under the lineage directory, in `containment-out-of-scope/` on the default preserve path and `containment-reverted/` only under restore, where bytes really were rolled back, and the pre-dispatch baseline bytes to `<lineage dir>/containment/baseline/`, so an out-of-scope change stays recoverable either way.
 
 Failure handling remains unchanged from spec 018: `schema_mismatch` → conflict event → 3 consecutive failures → `stuck_recovery`.

@@ -103,7 +103,7 @@
         "source": "derived"
       },
       {
-        "name": "The Jev",
+        "name": "Problem Statement The",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -187,9 +187,9 @@
         "source": "derived"
       }
     ],
-    "causal_summary": "The test required every uncommented example line to turn its switch on, but `JEVFEATURE=0` lines are kill switches whose written value turns a feature off",
+    "causal_summary": "The test required every uncommented example line to turn its switch on, but a `0` kill switch is a line whose written value turns a feature off",
     "created_at": "2026-10-05T09:02:30Z",
-    "last_save_at": "2026-10-31T15:21:54.209Z",
+    "last_save_at": "2026-12-11T10:18:01.212Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -198,13 +198,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:1034043e1f77b610064860d1f971bc34c447011bce5fcd9093cdf3bc29db058a",
+    "source_fingerprint": "sha256:ba7610d360d731898618f7198dd561bebca7d1d0d2250e35933b1200897b4610",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9891c4bf6ec846f812a54a47ecf2ff950d1a79e3b40bbb698bc6ac28b6d35b91",
+      "spec.md": "29d3e5f16bd6b5135e67ecb2fe2dc5bbba5f6177ff9fc3fa8bf0e546cde1a207",
       "plan.md": "5bd4f15bb675eb63ca7e860c0f5fb0ed7b9a2da00a75a0afe5142af73f930dcc",
       "tasks.md": "092ac64ff5ff45d370eb702837fff34abcc0a38b8b09ad243cacc88a10e443c9",
-      "implementation-summary.md": "ec1ef8e2b52892438d0e617a3141d8347e309633b468b965f9fb861f0575d195"
+      "implementation-summary.md": "4299841e4c94eb93dcdf30b961a6b569864efef53d2b7a8462b8b35359ca887f"
     },
     "last_active_at": null
   }

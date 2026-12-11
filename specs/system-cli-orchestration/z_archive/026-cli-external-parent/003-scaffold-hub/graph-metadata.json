@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/026-cli-external-parent/003-scaffold-hub",
+  "spec_folder": "system-cli-orchestration/z_archive/026-cli-external-parent/003-scaffold-hub",
+  "parent_id": "system-cli-orchestration/z_archive/026-cli-external-parent",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli-external scaffold hub",
+      "cli parent hub scaffold",
+      "cli-opencode cli-claude-code scaffold",
+      "cli-external scaffold plan",
+      "hub skeleton plan",
+      "mode-registry hub-router scaffold",
+      "phase 003 plan",
+      "cli-external scaffold tasks",
+      "hub skeleton tasks",
+      "phase 003 tasks"
+    ],
+    "key_topics": [
+      "cli-external",
+      "scaffold",
+      "hub",
+      "cli",
+      "parent",
+      "cli-opencode",
+      "cli-claude-code",
+      "plan",
+      "skeleton",
+      "mode-registry",
+      "hub-router",
+      "phase"
+    ],
+    "importance_tier": "normal",
+    "status": "planned",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement No",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview This",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Additive",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "two",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "base-three",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "empty-packet",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "No parent-hub skeleton exists yet for the approved `cli-external` merge",
+    "created_at": "2026-07-09T18:58:26Z",
+    "last_save_at": "2026-12-11T15:09:11.137Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md"
+    ],
+    "source_fingerprint": "sha256:bd7d4e2e5619e77c104f8cf2c40c5e08f2d2087c722a23be909ef9126efe5b0c",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "e876785bbb21e1b2e5b1c28396cc552b8d00c91b33a36459c971a500b565e754",
+      "plan.md": "402f153684fc28101cf07683bc081bb6c1b2dcc3c6f1df18aa5a58f57862881e",
+      "tasks.md": "08917a191d358819bf05886207a82828e950eaa13fef6142e97adf972705dc9e"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

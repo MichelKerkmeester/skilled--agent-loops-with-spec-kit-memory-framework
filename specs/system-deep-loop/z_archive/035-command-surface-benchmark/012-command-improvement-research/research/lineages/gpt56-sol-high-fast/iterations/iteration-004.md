@@ -36,7 +36,7 @@ Acceptance criterion: `memory/save` renders an optional hint with documented fal
 
 ### F15 — Detached fan-out conflates lineage host and leaf executor
 
-The Codex executor contract prohibits Codex self-invocation, while the detached fan-out prompt identifies `cli-codex` as executor and instructs the receiving Codex lineage to run the loop. [SOURCE: .opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:20-45] [SOURCE: .opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:1003-1084] The workflow needs to distinguish “this process owns the lineage” from “this process must spawn a leaf executor.”
+The Codex executor contract prohibits Codex self-invocation, while the detached fan-out prompt identifies `cli-codex` as executor and instructs the receiving Codex lineage to run the loop. [SOURCE: .opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:20-45] [SOURCE: .opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:1003-1084] The workflow needs to distinguish “this process owns the lineage” from “this process must spawn a leaf executor.”
 
 Candidate delta: introduce `lineageHost` and `leafExecutor` fields; resolve self-invocation before dispatch. A detached lineage already running in the requested runtime executes as the leaf and must not recursively launch itself.
 

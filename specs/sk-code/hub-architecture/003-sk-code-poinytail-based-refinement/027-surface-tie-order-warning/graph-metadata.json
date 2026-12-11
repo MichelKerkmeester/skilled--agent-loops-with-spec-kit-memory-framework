@@ -199,7 +199,7 @@
     ],
     "causal_summary": "`routerPolicy.tieBreak` decides a keyword tie: the mode listed first wins",
     "created_at": "2026-10-13T15:21:06Z",
-    "last_save_at": "2026-11-10T05:20:37.950Z",
+    "last_save_at": "2026-12-11T15:08:52.301Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,7 +211,7 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e6461746f43bbf18a681c2f8bc4ed3c24d08a8a0486c6def9d5ef231848d87c2",
+    "source_fingerprint": "sha256:6c71bedff8012684d3d6f336f0482fb5cd5e01af31b63314ea7c968eb399196b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "615fbe106eb72738a7a5c61d75292d6536bf53d4afaad1d7722c0ed7371ab2ba",

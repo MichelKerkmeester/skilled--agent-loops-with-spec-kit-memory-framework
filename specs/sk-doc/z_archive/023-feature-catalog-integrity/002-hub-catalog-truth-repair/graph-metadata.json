@@ -174,7 +174,7 @@
     ],
     "causal_summary": "These are the catalogs an agent reads to learn what a hub does, and their leaves are indexed in the `leaf-manifest.json`",
     "created_at": "2026-07-30T19:29:14.798Z",
-    "last_save_at": "2026-10-08T19:30:10.318Z",
+    "last_save_at": "2026-12-11T15:09:01.771Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -182,12 +182,12 @@
       "plan.md",
       "tasks.md"
     ],
-    "source_fingerprint": "sha256:69049e088871de2e10d90165f0126fe89666b48d12d699b0d98fbcebce8acec9",
+    "source_fingerprint": "sha256:53ae31f2fd5c4cbe755ea6b5b943ddf93f63a269c58c9874b20fc5603ececbbd",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "f7b75808676ff20d2d6336f3624f4c18e35eeee57672a984dc818e3ab6da30d8",
+      "spec.md": "9723d26a16443f6ae3ed1d64f9a76fbed0cc1b34b9f45b5e71a1e3ba6d12ccf6",
       "plan.md": "0bf0632518f29a073842c0e38727f5517d498b94f15801c5e9b5f9e6a93ed18d",
-      "tasks.md": "b09e060ab31ae9563fa21a1840186d223b593cd094e6914a044289a318d94f08"
+      "tasks.md": "c6d9afeae48a7dd66bc3265add2ff1425a646e4db23f386fcfa833c872aa2aed"
     },
     "last_active_child_id": null,
     "last_active_at": null

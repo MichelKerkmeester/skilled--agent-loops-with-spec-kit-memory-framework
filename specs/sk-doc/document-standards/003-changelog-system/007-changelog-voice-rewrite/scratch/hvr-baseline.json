@@ -5383,936 +5383,6 @@
     {
       "findings": [
         {
-          "line": 16,
-          "column": 101,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The rest makes the framework easier to find your way around. Every changelog can be found by version, and a spec goal ha"
-        },
-        {
-          "line": 16,
-          "column": 198,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The rest makes the framework easier to find your way around. Every changelog can be found by version, and a spec goal ha"
-        },
-        {
-          "line": 22,
-          "column": 44,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The advisor's hook runs before every prompt, and running the advisor's own scenarios in five CLIs showed where it failed"
-        },
-        {
-          "line": 32,
-          "column": 81,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The advisor holds up under load.** A slow advisor no longer empties the turn, and a second launcher no longer shuts "
-        },
-        {
-          "line": 33,
-          "column": 79,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The hook does less and says more.** Casual prompts never reach the advisor, and a turn without a suggestion names th"
-        },
-        {
-          "line": 35,
-          "column": 78,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Any changelog entry is one lookup away.** Ask for a component and version, and that entry comes back first."
-        },
-        {
-          "line": 36,
-          "column": 109,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Release notes have their own folder.**                               holds one entry per Skilled release, and older "
-        },
-        {
-          "line": 37,
-          "column": 89,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **A goal has one limit, one command and one send rule.** Up to 4,000 characters passes, and                writes and "
-        },
-        {
-          "line": 38,
-          "column": 72,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Goals behave the same on every runtime.** Goal commands fail loudly, and live runs fixed Hermes, Pi and OpenCode."
-        },
-        {
-          "line": 39,
-          "column": 82,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Doc validation has safe off switches.** A switched-off run reports as skipped, and the README explains the git hooks"
-        },
-        {
-          "line": 40,
-          "column": 30,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Codex runs each hook once, and Cursor gains Grok 4.7.** Smaller fixes reach Hermes, Pi, cli-jev and the deep loops."
-        },
-        {
-          "line": 50,
-          "column": 72,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "In Claude, Codex, Cursor and Devin a shim stops the hook after 2,500 ms, and the hook gave its advisor call the same 2,5"
-        },
-        {
-          "line": 50,
-          "column": 248,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "In Claude, Codex, Cursor and Devin a shim stops the hook after 2,500 ms, and the hook gave its advisor call the same 2,5"
-        },
-        {
-          "line": 50,
-          "column": 337,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "In Claude, Codex, Cursor and Devin a shim stops the hook after 2,500 ms, and the hook gave its advisor call the same 2,5"
-        },
-        {
-          "line": 54,
-          "column": 152,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The check that keeps casual prompts away from the advisor had lost its only caller, so every prompt started an advisor c"
-        },
-        {
-          "line": 56,
-          "column": 89,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The hook also asked for a compiled route, a precomputed routing decision for a skill hub, and threw it away. It now tell"
-        },
-        {
-          "line": 60,
-          "column": 196,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A turn with no suggestion used to carry the bare fallback text, so the model could not tell an outage from a prompt that"
-        },
-        {
-          "line": 60,
-          "column": 342,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A turn with no suggestion used to carry the bare fallback text, so the model could not tell an outage from a prompt that"
-        },
-        {
-          "line": 64,
-          "column": 49,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The advisor moved from             to           , and three parts of it kept the old habits. The hook's fast path looked"
-        },
-        {
-          "line": 66,
-          "column": 106,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The scorer also dropped every word of two characters or fewer, so \"delegate this to pi\" got no suggestion, and it now ro"
-        },
-        {
-          "line": 74,
-          "column": 139,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "OpenCode refused the advisor plugin because the file exported helpers beside the factory it expects. The file now export"
-        },
-        {
-          "line": 78,
-          "column": 120,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The hook now waits up to 100 ms for pending log writes, so a hook run as a separate process keeps its diagnostic record,"
-        },
-        {
-          "line": 86,
-          "column": 104,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Every entry opens with the five keys a spec document carries:        ,              ,                  ,                "
-        },
-        {
-          "line": 86,
-          "column": 247,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Every entry opens with the five keys a spec document carries:        ,              ,                  ,                "
-        },
-        {
-          "line": 98,
-          "column": 71,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The system-spec-kit changelog had become the framework's release notes, and the skill's own history stopped at 3.9.0.0. "
-        },
-        {
-          "line": 98,
-          "column": 180,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The system-spec-kit changelog had become the framework's release notes, and the skill's own history stopped at 3.9.0.0. "
-        },
-        {
-          "line": 98,
-          "column": 287,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The system-spec-kit changelog had become the framework's release notes, and the skill's own history stopped at 3.9.0.0. "
-        },
-        {
-          "line": 110,
-          "column": 93,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A top-level or phase-parent           used to warn past 3,000 characters and fail past 4,000, and the lower number read "
-        },
-        {
-          "line": 112,
-          "column": 154,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The tools also disagreed on which folders the limit covers. They now agree that it applies to a top-level packet and to "
-        },
-        {
-          "line": 122,
-          "column": 186,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Section 4 of                         is now the one rule for a goal sent in chat. A sent goal carries no frontmatter, co"
-        },
-        {
-          "line": 126,
-          "column": 56,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "writes child goals only, and                                    writes the parent goal. The runtime injects a pointer to"
-        },
-        {
-          "line": 130,
-          "column": 305,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "used to store                   as an objective and exit 0 on every failure. It now refuses an unknown action with      "
-        },
-        {
-          "line": 134,
-          "column": 56,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Each runtime without a native goal command was run live, and every defect found there is fixed at its source."
-        },
-        {
-          "line": 148,
-          "column": 55,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A switched-off validator prints one notice and exits 0, and a caller that asked for JSON still gets JSON. A set environm"
-        },
-        {
-          "line": 148,
-          "column": 159,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A switched-off validator prints one notice and exits 0, and a caller that asked for JSON still gets JSON. A set environm"
-        },
-        {
-          "line": 156,
-          "column": 36,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Four programs read                 , and each took a comment after a value as part of the value, so a line uncommented a"
-        },
-        {
-          "line": 164,
-          "column": 91,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The first AI session in a fresh clone installs git hooks that can block a commit or a push, and nothing a new user reads"
-        },
-        {
-          "line": 164,
-          "column": 234,
-          "category": "soft-deduction",
-          "severity": "soft1",
-          "term": "good",
-          "text": "The first AI session in a fresh clone installs git hooks that can block a commit or a push, and nothing a new user reads"
-        },
-        {
-          "line": 164,
-          "column": 331,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The first AI session in a fresh clone installs git hooks that can block a commit or a push, and nothing a new user reads"
-        },
-        {
-          "line": 174,
-          "column": 65,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Codex already loads a trusted checkout's own                    , and the hook installer also copied every repository ho"
-        },
-        {
-          "line": 174,
-          "column": 196,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Codex already loads a trusted checkout's own                    , and the hook installer also copied every repository ho"
-        },
-        {
-          "line": 178,
-          "column": 67,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Hermes reads each skill from a generated copy in                  , and the copies kept every relative link as written, "
-        },
-        {
-          "line": 182,
-          "column": 67,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Pi numbers the empty string after a file's final newline as a line, and a model that took it for an artifact asked      "
-        },
-        {
-          "line": 182,
-          "column": 289,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Pi numbers the empty string after a file's final newline as a line, and a model that took it for an artifact asked      "
-        },
-        {
-          "line": 186,
-          "column": 141,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Eight Grok 4.7 models joined the Cursor models a deep loop may send work to, each confirmed by a live run:              "
-        },
-        {
-          "line": 188,
-          "column": 33,
-          "category": "soft-deduction",
-          "severity": "soft1",
-          "term": "do",
-          "text": "#### cli-jev and the Deep Loops Do What They Say"
-        },
-        {
-          "line": 192,
-          "column": 111,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **                              ** keeps review confirm and both research workflows running to their ceiling, and rese"
-        },
-        {
-          "line": 202,
-          "column": 137,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **An advisor daemon started before this release.** Restart it once. Until then it rejects the hook's new              "
-        },
-        {
-          "line": 203,
-          "column": 159,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Scripts that call the advisor.** Pass the prompt over standard input, with            for                     or    "
-        },
-        {
-          "line": 206,
-          "column": 57,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **                          values.** Only    ,       ,       or      skip now, where any non-empty value did."
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 2,
-      "mechanicalCeiling": 98,
-      "path": ".skilled/changelog/skilled/v4.0.0.2.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 14,
-          "column": 98,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "v4.0.0.3 lets you move your copy of Skilled to a newer release with one command,                 , and it never overwrit"
-        },
-        {
-          "line": 14,
-          "column": 194,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "v4.0.0.3 lets you move your copy of Skilled to a newer release with one command,                 , and it never overwrit"
-        },
-        {
-          "line": 16,
-          "column": 128,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The other doctor commands are split so each one checks one part of the framework. The standalone communication skill is "
-        },
-        {
-          "line": 31,
-          "column": 147,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Repositories own their message rules.** The commit hook, the push check and CI read each repository's own templates."
-        },
-        {
-          "line": 32,
-          "column": 108,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The hooks trust only their own checkout.** A cloned repository can no longer run its code in your hooks, and one git"
-        },
-        {
-          "line": 33,
-          "column": 73,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Fresh copies build what they need.** Code Mode builds its own server, and a new worktree arrives ready to use."
-        },
-        {
-          "line": 35,
-          "column": 106,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Plain-language requests keep every claim.** The communication skill and its rewrite commands are gone, and the rules"
-        },
-        {
-          "line": 36,
-          "column": 98,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Every AI tool sees the hard rules.** They fit inside the part of             every tool reads, and a new gate loads "
-        },
-        {
-          "line": 37,
-          "column": 164,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Deep-loop runs finish their work.** Review runs keep every step and hold their lock against a second run until they "
-        },
-        {
-          "line": 38,
-          "column": 103,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Jev features turn on with a stored key.** Four features that beat their baselines run on their own, and each has an "
-        },
-        {
-          "line": 39,
-          "column": 89,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Checks catch broken links and stale files.** One shared list decides metadata values, and a scan tells a moved file "
-        },
-        {
-          "line": 40,
-          "column": 94,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Security fixes arrive on their own.** Small security updates merge once their checks pass, and vulnerability reports"
-        },
-        {
-          "line": 48,
-          "column": 120,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "compares your copy of Skilled with a framework release and brings it up to date. Run it with no action, or with        ,"
-        },
-        {
-          "line": 54,
-          "column": 286,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A file you have not touched takes the release version directly. A file you changed waits for your decision.         walk"
-        },
-        {
-          "line": 60,
-          "column": 213,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "shows its full plan and asks once before it writes anything. It brings in the release's changes to files you never touch"
-        },
-        {
-          "line": 64,
-          "column": 118,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A copy of Skilled placed in another repository has no git history to compare against. The first         there says so, a"
-        },
-        {
-          "line": 64,
-          "column": 337,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A copy of Skilled placed in another repository has no git history to compare against. The first         there says so, a"
-        },
-        {
-          "line": 76,
-          "column": 278,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The commit hook used to ask for a body only when a commit touched four or more files, so small commits said what changed"
-        },
-        {
-          "line": 84,
-          "column": 81,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A nickname for a scope, such as            for                  , is now blocked, and the message names the right one. A"
-        },
-        {
-          "line": 84,
-          "column": 154,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A nickname for a scope, such as            for                  , is now blocked, and the message names the right one. A"
-        },
-        {
-          "line": 84,
-          "column": 347,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A nickname for a scope, such as            for                  , is now blocked, and the message names the right one. A"
-        },
-        {
-          "line": 92,
-          "column": 63,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The git hooks usually run for every repository on your machine, and they used to load their checks from whichever reposi"
-        },
-        {
-          "line": 100,
-          "column": 168,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Turning off an optional check used to mean adding its                  variable to every command. Setting               "
-        },
-        {
-          "line": 116,
-          "column": 104,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The hooks that keep each session's copy in step with the shared live branch now run on Cursor and Devin, and Hermes runs"
-        },
-        {
-          "line": 132,
-          "column": 123,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A fresh clone or worktree had no Code Mode server built, so it could not start. The server's package file is now committ"
-        },
-        {
-          "line": 134,
-          "column": 256,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The config check, the docs and the MCP doctor now name each key the way Code Mode reads it: the tool's name with each un"
-        },
-        {
-          "line": 142,
-          "column": 416,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "used to front ten checks owned by different skills. It now checks spec-kit search only: the trigger index, its lookup an"
-        },
-        {
-          "line": 154,
-          "column": 62,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "treated any weak search phrase as a problem, and every real set of documents has a few, so it never came back healthy. W"
-        },
-        {
-          "line": 168,
-          "column": 249,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The repository rules now tell two requests apart. \"I don't follow\" asks for a new explanation, with an example, numbered"
-        },
-        {
-          "line": 180,
-          "column": 63,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The reply rules used to load from one line deep in            , and sessions often missed them.             now has Gate"
-        },
-        {
-          "line": 184,
-          "column": 48,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Devin reads only the first 16 KB of            , and the hard rules ran past that point, so Devin never saw rules such a"
-        },
-        {
-          "line": 184,
-          "column": 193,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Devin reads only the first 16 KB of            , and the hard rules ran past that point, so Devin never saw rules such a"
-        },
-        {
-          "line": 194,
-          "column": 98,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A deep review runs in rounds and keeps a log of each one. The log is rebuilt from a master record, and both review workf"
-        },
-        {
-          "line": 200,
-          "column": 25,
-          "category": "soft-deduction",
-          "severity": "soft1",
-          "term": "take",
-          "text": "A second run could also take a live run's lock, because the lock named a process that had already exited. Every deep loo"
-        },
-        {
-          "line": 200,
-          "column": 181,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A second run could also take a live run's lock, because the lock named a process that had already exited. Every deep loo"
-        },
-        {
-          "line": 208,
-          "column": 184,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A deep loop can split its work across parallel workers, each in its own folder. A worker used to stop on rules written f"
-        },
-        {
-          "line": 208,
-          "column": 373,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "A deep loop can split its work across parallel workers, each in its own folder. A worker used to stop on rules written f"
-        },
-        {
-          "line": 212,
-          "column": 197,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Deep research now opens its run through the same record system as review, releases its lock correctly, ticks off the que"
-        },
-        {
-          "line": 212,
-          "column": 253,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Deep research now opens its run through the same record system as review, releases its lock correctly, ticks off the que"
-        },
-        {
-          "line": 220,
-          "column": 287,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "An agent started by another agent used to give up when an edit could not find the text it meant to change. That rule exi"
-        },
-        {
-          "line": 228,
-          "column": 213,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The cli-claude-code skill told a Claude Code session only to \"use native capabilities\", so a session that wanted another"
-        },
-        {
-          "line": 247,
-          "column": 25,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "None of them blocks work, and a failed call leaves things as they would be without Jev. Tools built for Jev ideas that d"
-        },
-        {
-          "line": 247,
-          "column": 148,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "None of them blocks work, and a failed call leaves things as they would be without Jev. Tools built for Jev ideas that d"
-        },
-        {
-          "line": 251,
-          "column": 94,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "turns all four off.                         ,                               ,                                and        "
-        },
-        {
-          "line": 259,
-          "column": 358,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "is now the one entry point for classifier answers, with           as its only mode, so a future classifier can join with"
-        },
-        {
-          "line": 271,
-          "column": 165,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "reported 20 skills while                      reported all 14 skills as changed, though nothing was out of date. The two"
-        },
-        {
-          "line": 271,
-          "column": 444,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "reported 20 skills while                      reported all 14 skills as changed, though nothing was out of date. The two"
-        },
-        {
-          "line": 279,
-          "column": 54,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "MiMo v2.6 Flash joins the Pi and OpenCode model lists, and MiMo Pro and Flash gain routes through OpenCode Go and Cline "
-        },
-        {
-          "line": 279,
-          "column": 416,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "MiMo v2.6 Flash joins the Pi and OpenCode model lists, and MiMo Pro and Flash gain routes through OpenCode Go and Cline "
-        },
-        {
-          "line": 287,
-          "column": 35,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Every document opens with metadata, and its               field had 31 different values across spec docs while four tool"
-        },
-        {
-          "line": 287,
-          "column": 292,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Every document opens with metadata, and its               field had 31 different values across spec docs while four tool"
-        },
-        {
-          "line": 291,
-          "column": 220,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The new               warning checks each                       reference in the research and review files of packets cr"
-        },
-        {
-          "line": 295,
-          "column": 292,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The evidence check now lists each             reference that does not lead to a real file and line. The reference scan, "
-        },
-        {
-          "line": 299,
-          "column": 217,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The search index is a file of trigger phrases that lets a session find past work. The index builder's           now comp"
-        },
-        {
-          "line": 303,
-          "column": 99,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Document checking now warns when it could not tell a document's type and fell back to README rules, and it blocks a skil"
-        },
-        {
-          "line": 331,
-          "column": 252,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Copies of other projects kept as research material under                     caused most of the serious findings in plug"
-        },
-        {
-          "line": 337,
-          "column": 76,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Update with                 .** Run it to see what this release changes, and on a copied install run                "
-        },
-        {
-          "line": 339,
-          "column": 84,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Write a body on every commit.** Commits marked as breaking also need           ,            and                 sect"
-        },
-        {
-          "line": 339,
-          "column": 125,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Write a body on every commit.** Commits marked as breaking also need           ,            and                 sect"
-        },
-        {
-          "line": 341,
-          "column": 96,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Repoint doctor targets.**                   checks search only. Use                        ,                     and"
-        },
-        {
-          "line": 341,
-          "column": 160,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Repoint doctor targets.**                   checks search only. Use                        ,                     and"
-        },
-        {
-          "line": 345,
-          "column": 101,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Restart open sessions and deep-review runs.** Each AI tool reads its hooks when a session starts, and a review opene"
-        },
-        {
-          "line": 351,
-          "column": 100,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Save hook switches instead of retyping them.** Set                       to       in git config, or use             "
-        },
-        {
-          "line": 353,
-          "column": 68,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Turn Jev features off where you need to.** Set                 , or one feature's own switch, in the environment or "
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 1,
-      "mechanicalCeiling": 99,
-      "path": ".skilled/changelog/skilled/v4.0.0.3.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
           "line": 14,
           "column": 145,
           "category": "oxford-comma-candidate",
@@ -8112,209 +7182,11 @@
       "templatePayload": false
     },
     {
-      "findings": [
-        {
-          "line": 18,
-          "column": 103,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **            is the hub's first mode and its only                          .** Its       ,         ,         and     "
-        },
-        {
-          "line": 18,
-          "column": 174,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **            is the hub's first mode and its only                          .** Its       ,         ,         and     "
-        },
-        {
-          "line": 19,
-          "column": 256,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The                  extension registers            .** The hub declares                                            "
-        },
-        {
-          "line": 24,
-          "column": 105,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The transport names its new hub.** Its prose names           instead of                             , and its packet"
-        }
-      ],
+      "findings": [],
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.1.0.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 18,
-          "column": 113,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **A compiled-routing shadow child covers          .**                                      compiles           ,       "
-        },
-        {
-          "line": 19,
-          "column": 269,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Generation 1 activates compiled serving.**                                                        pins the compiled "
-        },
-        {
-          "line": 21,
-          "column": 117,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The routing files use version          .** The version applies across           ,            ,                  ,   "
-        },
-        {
-          "line": 24,
-          "column": 127,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The transport contract and judgment surface are unchanged.** The transport contract has one                         "
-        },
-        {
-          "line": 24,
-          "column": 192,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The transport contract and judgment surface are unchanged.** The transport contract has one                         "
-        },
-        {
-          "line": 24,
-          "column": 225,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The transport contract and judgment surface are unchanged.** The transport contract has one                         "
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.2.0.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 21,
-          "column": 249,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The                  extension registers           .** The hub declares                                             "
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.3.0.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 13,
-          "column": 92,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The Jev transport moves into                  as mode           over the             packet, and the hub joins the compi"
-        },
-        {
-          "line": 21,
-          "column": 120,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The hub serves compiled routes.** The rollout child                                             compiles both modes,"
-        },
-        {
-          "line": 23,
-          "column": 84,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The hub files merge.**           ,            ,            ,                   ,                       and          "
-        },
-        {
-          "line": 23,
-          "column": 206,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The hub files merge.**           ,            ,            ,                   ,                       and          "
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.4.0.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 20,
-          "column": 198,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Each backend gets its own verdict.** Behind         or          and that backend's own gate, the scorer asks one    "
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.5.0.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 20,
-          "column": 192,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The surface router is live.**             moves from                             to         . Its seven intents (   "
-        },
-        {
-          "line": 20,
-          "column": 294,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The surface router is live.**             moves from                             to         . Its seven intents (   "
-        },
-        {
-          "line": 22,
-          "column": 144,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The script folders gained code-folder READMEs.**                  ,                        ,                    ,   "
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.6.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.0.0.0.md",
       "templatePayload": false
     },
     {
@@ -8322,81 +7194,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.7.0.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 14,
-          "column": 53,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Jev questions now reach Pi's native classifier first, and the       CLI answers wherever Pi cannot. Every call record sa"
-        },
-        {
-          "line": 14,
-          "column": 194,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Jev questions now reach Pi's native classifier first, and the       CLI answers wherever Pi cannot. Every call record sa"
-        },
-        {
-          "line": 21,
-          "column": 97,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Every answer names its route and model.** Outcomes carry             and the answering model, and a Pi answer carrie"
-        },
-        {
-          "line": 23,
-          "column": 150,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **A reproducible injection screen.** The scorer pins its corpus and ships a trust package, adds a probability-aware ve"
-        },
-        {
-          "line": 24,
-          "column": 127,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Clearer docs and narrower routing.** The cli-jev references gained Overview sections, the README says how to install"
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.8.0.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 15,
-          "column": 209,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "v0.8.1.0 removes the                   comment that sat under the heading of 3 feature catalog files. The comment named "
-        },
-        {
-          "line": 25,
-          "column": 162,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The rest of the catalog track ships here too.** Older changelog entries gain their           key, the injection-scre"
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.8.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.1.0.0.md",
       "templatePayload": false
     },
     {
@@ -8404,7 +7202,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.8.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.2.0.0.md",
       "templatePayload": false
     },
     {
@@ -8412,420 +7210,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.8.3.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.8.4.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 16,
-          "column": 198,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Three lines in            each carried a whole section in one sentence: the offline measurement note, the mode reference"
-        },
-        {
-          "line": 26,
-          "column": 127,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The measurement note reads in three parts.** One sentence says what the benchmark asks, the next says what it costs "
-        },
-        {
-          "line": 34,
-          "column": 72,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "No action is needed. Every path, command, score and keyword is the same, and routing and behavior are unchanged."
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.8.5.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 15,
-          "column": 139,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The routing rules for cli-classifier moved out of SKILL.md and into a final MACHINE ROUTER section of ROUTER.md. That ke"
-        },
-        {
-          "line": 24,
-          "column": 83,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Routing is unchanged.** The map from intent to files is byte for byte the same, and every route the hub selects matc"
-        },
-        {
-          "line": 27,
-          "column": 240,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **A read-only alignment pass corrected the front page, the playbook anchors and one router sentence.** The changelog p"
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.8.6.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 15,
-          "column": 34,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The hub's           ,            ,             and its           READMEs were read file by file for readability, layout "
-        },
-        {
-          "line": 25,
-          "column": 94,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The router reads in order.** It says how the hub picks the mode before the two-stage rule, and its Related Resources"
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.8.7.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 22,
-          "column": 126,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **OVERVIEW comes first.** The four-row scan table moved from its own AT A GLANCE section into OVERVIEW as             "
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.8.8.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 22,
-          "column": 143,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Duplicate removed.** The                     sentence about                           and                 appeared t"
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/changelog/v0.8.9.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 19,
-          "column": 331,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The hub gains its first                           mode,          .** Through the hub's                  extension, i"
-        },
-        {
-          "line": 20,
-          "column": 88,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Eight hard rules have implemented checks.** They cover availability, stdin bounding,          and         cardinalit"
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/cli-jev/changelog/v0.1.0.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 17,
-          "column": 83,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The operator stored an            credential in the machine's credential store, and the two previously SKIP rows now"
-        },
-        {
-          "line": 17,
-          "column": 250,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The operator stored an            credential in the machine's credential store, and the two previously SKIP rows now"
-        },
-        {
-          "line": 20,
-          "column": 105,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The key lives only in the machine's credential store.** No packet file or captured stream carries it, and the no-key"
-        },
-        {
-          "line": 21,
-          "column": 17,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The         ,              and          response bodies remain unconfirmed.** So do their pinned-default-model curre"
-        },
-        {
-          "line": 21,
-          "column": 86,
-          "category": "soft-deduction",
-          "severity": "soft1",
-          "term": "do",
-          "text": "- **The         ,              and          response bodies remain unconfirmed.** So do their pinned-default-model curre"
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 1,
-      "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-classifier/cli-jev/changelog/v0.1.1.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 23,
-          "column": 119,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Overviews open with their purpose and when to use them.** Four references and assets rename \"Usage\" to When to Use, "
-        },
-        {
-          "line": 24,
-          "column": 133,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The README's provenance section is its contract basis.** It keeps the tag legend, the vendored-source path and the s"
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/cli-jev/changelog/v0.1.10.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 15,
-          "column": 125,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The feature catalog's dispatch guards entry said the       shape sits beside seven executors. DeepSeek Harness made it e"
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/cli-jev/changelog/v0.1.11.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/cli-jev/changelog/v0.1.2.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 17,
-          "column": 79,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The switch is                 and the             option.** An unset value,      or       means the CLI,      means "
-        },
-        {
-          "line": 17,
-          "column": 146,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The switch is                 and the             option.** An unset value,      or       means the CLI,      means "
-        },
-        {
-          "line": 18,
-          "column": 45,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **         only.**       ,       ,        ,       and a          call with an unmappable flag stay on the CLI unchange"
-        },
-        {
-          "line": 18,
-          "column": 203,
-          "category": "soft-deduction",
-          "severity": "soft1",
-          "term": "make",
-          "text": "- **         only.**       ,       ,        ,       and a          call with an unmappable flag stay on the CLI unchange"
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 1,
-      "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-classifier/cli-jev/changelog/v0.1.3.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/cli-jev/changelog/v0.1.4.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 13,
-          "column": 46,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The cli-classifier hub now registers one mode, and this packet's SKILL.md says so."
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/cli-jev/changelog/v0.1.5.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/cli-jev/changelog/v0.1.6.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/cli-jev/changelog/v0.1.7.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 15,
-          "column": 312,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The routing section carried the availability probe, the phase tree, the resource domains, the loading levels and the who"
-        },
-        {
-          "line": 31,
-          "column": 12,
-          "category": "soft-deduction",
-          "severity": "soft1",
-          "term": "do",
-          "text": "Nothing to do. Nothing about a judgment call changed."
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 1,
-      "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-classifier/cli-jev/changelog/v0.1.8.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 25,
-          "column": 187,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **A read-only alignment pass took the packet's own front page and catalog counts next.** The README now lists         "
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-classifier/cli-jev/changelog/v0.1.9.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.0.0.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.1.0.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.2.0.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.3.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.3.0.0.md",
       "templatePayload": false
     },
     {
@@ -8842,7 +7227,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.4.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.4.0.0.md",
       "templatePayload": false
     },
     {
@@ -8850,7 +7235,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.4.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.4.1.0.md",
       "templatePayload": false
     },
     {
@@ -8883,7 +7268,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.4.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.4.2.0.md",
       "templatePayload": false
     },
     {
@@ -8891,7 +7276,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.4.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.4.3.0.md",
       "templatePayload": false
     },
     {
@@ -8932,7 +7317,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.4.4.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.4.4.0.md",
       "templatePayload": false
     },
     {
@@ -8940,7 +7325,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.4.5.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.4.5.0.md",
       "templatePayload": false
     },
     {
@@ -8957,7 +7342,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.5.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.5.0.0.md",
       "templatePayload": false
     },
     {
@@ -9030,7 +7415,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 2,
       "mechanicalCeiling": 98,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.6.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.6.0.0.md",
       "templatePayload": false
     },
     {
@@ -9038,7 +7423,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.0.0.md",
       "templatePayload": false
     },
     {
@@ -9055,7 +7440,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.1.0.md",
       "templatePayload": false
     },
     {
@@ -9063,7 +7448,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.10.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.10.0.md",
       "templatePayload": false
     },
     {
@@ -9071,7 +7456,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.11.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.11.0.md",
       "templatePayload": false
     },
     {
@@ -9082,7 +7467,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "The routing rules for cli-external-orchestration moved out of SKILL.md and into a final MACHINE ROUTER section of ROUTER"
+          "text": "The routing rules for system-cli-orchestration moved out of SKILL.md and into a final MACHINE ROUTER section of ROUTER"
         },
         {
           "line": 24,
@@ -9104,7 +7489,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.12.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.12.0.md",
       "templatePayload": false
     },
     {
@@ -9145,7 +7530,7 @@
       "hardBlockers": 1,
       "mechanicalDeductions": 5,
       "mechanicalCeiling": 95,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.13.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.13.0.md",
       "templatePayload": false
     },
     {
@@ -9170,7 +7555,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.14.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.14.0.md",
       "templatePayload": false
     },
     {
@@ -9187,7 +7572,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.2.0.md",
       "templatePayload": false
     },
     {
@@ -9195,7 +7580,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.3.0.md",
       "templatePayload": false
     },
     {
@@ -9203,7 +7588,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.4.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.4.0.md",
       "templatePayload": false
     },
     {
@@ -9211,7 +7596,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.5.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.5.0.md",
       "templatePayload": false
     },
     {
@@ -9219,7 +7604,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.6.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.6.0.md",
       "templatePayload": false
     },
     {
@@ -9227,7 +7612,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.7.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.7.0.md",
       "templatePayload": false
     },
     {
@@ -9235,7 +7620,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.8.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.8.0.md",
       "templatePayload": false
     },
     {
@@ -9243,7 +7628,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.7.9.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.7.9.0.md",
       "templatePayload": false
     },
     {
@@ -9300,7 +7685,7 @@
       "hardBlockers": 2,
       "mechanicalDeductions": 11,
       "mechanicalCeiling": 89,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.8.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.8.0.0.md",
       "templatePayload": false
     },
     {
@@ -9365,7 +7750,7 @@
       "hardBlockers": 2,
       "mechanicalDeductions": 10,
       "mechanicalCeiling": 90,
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v2.0.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v2.0.0.0.md",
       "templatePayload": false
     },
     {
@@ -9373,7 +7758,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.0.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.0.0.0.md",
       "templatePayload": false
     },
     {
@@ -9381,7 +7766,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.1.0.md",
       "templatePayload": false
     },
     {
@@ -9389,7 +7774,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.10.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.10.0.md",
       "templatePayload": false
     },
     {
@@ -9397,7 +7782,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.11.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.11.0.md",
       "templatePayload": false
     },
     {
@@ -9414,7 +7799,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.12.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.12.0.md",
       "templatePayload": false
     },
     {
@@ -9422,7 +7807,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.13.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.13.0.md",
       "templatePayload": false
     },
     {
@@ -9430,7 +7815,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.2.0.md",
       "templatePayload": false
     },
     {
@@ -9438,7 +7823,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.3.0.md",
       "templatePayload": false
     },
     {
@@ -9479,7 +7864,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.4.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.4.0.md",
       "templatePayload": false
     },
     {
@@ -9496,7 +7881,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.5.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.5.0.md",
       "templatePayload": false
     },
     {
@@ -9513,7 +7898,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.6.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.6.0.md",
       "templatePayload": false
     },
     {
@@ -9521,7 +7906,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.7.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.7.0.md",
       "templatePayload": false
     },
     {
@@ -9538,7 +7923,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.8.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.8.0.md",
       "templatePayload": false
     },
     {
@@ -9546,7 +7931,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.9.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.9.0.md",
       "templatePayload": false
     },
     {
@@ -9571,7 +7956,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.2.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.2.0.0.md",
       "templatePayload": false
     },
     {
@@ -9588,7 +7973,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.3.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.3.0.0.md",
       "templatePayload": false
     },
     {
@@ -9605,7 +7990,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.4.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.4.0.0.md",
       "templatePayload": false
     },
     {
@@ -9613,7 +7998,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.5.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.5.0.0.md",
       "templatePayload": false
     },
     {
@@ -9630,7 +8015,7 @@
       "hardBlockers": 1,
       "mechanicalDeductions": 5,
       "mechanicalCeiling": 95,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.5.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.5.1.0.md",
       "templatePayload": false
     },
     {
@@ -9647,7 +8032,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.5.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.5.2.0.md",
       "templatePayload": false
     },
     {
@@ -9655,7 +8040,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.5.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.5.3.0.md",
       "templatePayload": false
     },
     {
@@ -9680,7 +8065,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.5.4.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.5.4.0.md",
       "templatePayload": false
     },
     {
@@ -9713,7 +8098,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.5.5.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.5.5.0.md",
       "templatePayload": false
     },
     {
@@ -9721,7 +8106,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.5.6.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.5.6.0.md",
       "templatePayload": false
     },
     {
@@ -9729,7 +8114,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.5.7.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.5.7.0.md",
       "templatePayload": false
     },
     {
@@ -9746,7 +8131,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.5.8.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.5.8.0.md",
       "templatePayload": false
     },
     {
@@ -9803,7 +8188,7 @@
       "hardBlockers": 1,
       "mechanicalDeductions": 6,
       "mechanicalCeiling": 94,
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.5.9.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.5.9.0.md",
       "templatePayload": false
     },
     {
@@ -9820,7 +8205,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.0.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.0.0.0.md",
       "templatePayload": false
     },
     {
@@ -9828,7 +8213,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.0.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.0.1.0.md",
       "templatePayload": false
     },
     {
@@ -9836,7 +8221,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.1.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.1.0.0.md",
       "templatePayload": false
     },
     {
@@ -9844,7 +8229,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.3.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.3.1.0.md",
       "templatePayload": false
     },
     {
@@ -9852,7 +8237,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.3.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.3.2.0.md",
       "templatePayload": false
     },
     {
@@ -9877,7 +8262,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.3.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.3.3.0.md",
       "templatePayload": false
     },
     {
@@ -9894,7 +8279,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.4.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.4.0.0.md",
       "templatePayload": false
     },
     {
@@ -9935,7 +8320,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 3,
       "mechanicalCeiling": 97,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.4.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.4.1.0.md",
       "templatePayload": false
     },
     {
@@ -9943,7 +8328,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.4.10.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.4.10.0.md",
       "templatePayload": false
     },
     {
@@ -9976,7 +8361,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.4.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.4.2.0.md",
       "templatePayload": false
     },
     {
@@ -9984,7 +8369,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.4.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.4.3.0.md",
       "templatePayload": false
     },
     {
@@ -9992,7 +8377,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.4.4.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.4.4.0.md",
       "templatePayload": false
     },
     {
@@ -10017,7 +8402,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.4.5.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.4.5.0.md",
       "templatePayload": false
     },
     {
@@ -10025,7 +8410,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.4.6.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.4.6.0.md",
       "templatePayload": false
     },
     {
@@ -10033,7 +8418,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.4.7.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.4.7.0.md",
       "templatePayload": false
     },
     {
@@ -10041,7 +8426,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.4.8.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.4.8.0.md",
       "templatePayload": false
     },
     {
@@ -10058,7 +8443,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.4.9.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.4.9.0.md",
       "templatePayload": false
     },
     {
@@ -10075,7 +8460,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.5.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.5.0.0.md",
       "templatePayload": false
     },
     {
@@ -10108,7 +8493,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.6.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.6.0.0.md",
       "templatePayload": false
     },
     {
@@ -10116,7 +8501,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.6.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.6.1.0.md",
       "templatePayload": false
     },
     {
@@ -10133,7 +8518,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.7.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.7.0.0.md",
       "templatePayload": false
     },
     {
@@ -10141,7 +8526,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.7.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.7.1.0.md",
       "templatePayload": false
     },
     {
@@ -10149,7 +8534,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.8.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.8.0.0.md",
       "templatePayload": false
     },
     {
@@ -10157,7 +8542,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.0.0.md",
       "templatePayload": false
     },
     {
@@ -10182,7 +8567,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.1.0.md",
       "templatePayload": false
     },
     {
@@ -10215,7 +8600,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.10.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.10.0.md",
       "templatePayload": false
     },
     {
@@ -10256,7 +8641,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.11.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.11.0.md",
       "templatePayload": false
     },
     {
@@ -10273,7 +8658,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.12.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.12.0.md",
       "templatePayload": false
     },
     {
@@ -10290,7 +8675,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.13.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.13.0.md",
       "templatePayload": false
     },
     {
@@ -10339,7 +8724,7 @@
       "hardBlockers": 1,
       "mechanicalDeductions": 7,
       "mechanicalCeiling": 93,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.14.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.14.0.md",
       "templatePayload": false
     },
     {
@@ -10380,7 +8765,7 @@
       "hardBlockers": 2,
       "mechanicalDeductions": 10,
       "mechanicalCeiling": 90,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.15.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.15.0.md",
       "templatePayload": false
     },
     {
@@ -10388,7 +8773,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.15.1.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.15.1.md",
       "templatePayload": false
     },
     {
@@ -10413,7 +8798,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.16.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.16.0.md",
       "templatePayload": false
     },
     {
@@ -10462,7 +8847,7 @@
       "hardBlockers": 1,
       "mechanicalDeductions": 5,
       "mechanicalCeiling": 95,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.2.0.md",
       "templatePayload": false
     },
     {
@@ -10470,7 +8855,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.3.0.md",
       "templatePayload": false
     },
     {
@@ -10487,7 +8872,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.4.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.4.0.md",
       "templatePayload": false
     },
     {
@@ -10528,7 +8913,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.5.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.5.0.md",
       "templatePayload": false
     },
     {
@@ -10536,7 +8921,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.6.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.6.0.md",
       "templatePayload": false
     },
     {
@@ -10544,7 +8929,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.7.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.7.0.md",
       "templatePayload": false
     },
     {
@@ -10569,7 +8954,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.8.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.8.0.md",
       "templatePayload": false
     },
     {
@@ -10594,7 +8979,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.9.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.9.0.md",
       "templatePayload": false
     },
     {
@@ -10602,7 +8987,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.0.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.0.0.0.md",
       "templatePayload": false
     },
     {
@@ -10610,7 +8995,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.1.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.1.0.0.md",
       "templatePayload": false
     },
     {
@@ -10659,7 +9044,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.2.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.2.0.0.md",
       "templatePayload": false
     },
     {
@@ -10708,7 +9093,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.3.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.3.0.0.md",
       "templatePayload": false
     },
     {
@@ -10725,7 +9110,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.4.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.4.0.0.md",
       "templatePayload": false
     },
     {
@@ -10733,7 +9118,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.4.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.4.1.0.md",
       "templatePayload": false
     },
     {
@@ -10741,7 +9126,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.4.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.4.2.0.md",
       "templatePayload": false
     },
     {
@@ -10749,7 +9134,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.5.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.5.0.0.md",
       "templatePayload": false
     },
     {
@@ -10757,7 +9142,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.5.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.5.1.0.md",
       "templatePayload": false
     },
     {
@@ -10798,7 +9183,7 @@
       "hardBlockers": 1,
       "mechanicalDeductions": 5,
       "mechanicalCeiling": 95,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.5.10.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.5.10.0.md",
       "templatePayload": false
     },
     {
@@ -10806,7 +9191,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.5.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.5.2.0.md",
       "templatePayload": false
     },
     {
@@ -10814,7 +9199,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.5.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.5.3.0.md",
       "templatePayload": false
     },
     {
@@ -10839,7 +9224,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.5.4.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.5.4.0.md",
       "templatePayload": false
     },
     {
@@ -10847,7 +9232,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.5.5.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.5.5.0.md",
       "templatePayload": false
     },
     {
@@ -10855,7 +9240,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.5.6.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.5.6.0.md",
       "templatePayload": false
     },
     {
@@ -10863,7 +9248,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.5.7.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.5.7.0.md",
       "templatePayload": false
     },
     {
@@ -10871,7 +9256,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.5.8.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.5.8.0.md",
       "templatePayload": false
     },
     {
@@ -10896,7 +9281,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.5.9.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.5.9.0.md",
       "templatePayload": false
     },
     {
@@ -10969,7 +9354,7 @@
       "hardBlockers": 2,
       "mechanicalDeductions": 10,
       "mechanicalCeiling": 90,
-      "path": ".skilled/skills/cli-external-orchestration/cli-deepseek-harness/changelog/v1.0.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/changelog/v1.0.0.0.md",
       "templatePayload": false
     },
     {
@@ -10986,7 +9371,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-deepseek-harness/changelog/v1.0.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/changelog/v1.0.1.0.md",
       "templatePayload": false
     },
     {
@@ -10994,7 +9379,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.0.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.0.0.0.md",
       "templatePayload": false
     },
     {
@@ -11051,7 +9436,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.1.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.1.0.0.md",
       "templatePayload": false
     },
     {
@@ -11068,7 +9453,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.2.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.2.0.0.md",
       "templatePayload": false
     },
     {
@@ -11085,7 +9470,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.3.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.3.0.0.md",
       "templatePayload": false
     },
     {
@@ -11093,7 +9478,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.0.0.md",
       "templatePayload": false
     },
     {
@@ -11118,7 +9503,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.1.0.md",
       "templatePayload": false
     },
     {
@@ -11175,7 +9560,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.10.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.10.0.md",
       "templatePayload": false
     },
     {
@@ -11192,7 +9577,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.11.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.11.0.md",
       "templatePayload": false
     },
     {
@@ -11200,7 +9585,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.12.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.12.0.md",
       "templatePayload": false
     },
     {
@@ -11225,7 +9610,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.13.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.13.0.md",
       "templatePayload": false
     },
     {
@@ -11242,7 +9627,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.2.0.md",
       "templatePayload": false
     },
     {
@@ -11250,7 +9635,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.3.0.md",
       "templatePayload": false
     },
     {
@@ -11275,7 +9660,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.4.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.4.0.md",
       "templatePayload": false
     },
     {
@@ -11292,7 +9677,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.5.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.5.0.md",
       "templatePayload": false
     },
     {
@@ -11309,7 +9694,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.6.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.6.0.md",
       "templatePayload": false
     },
     {
@@ -11317,7 +9702,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.7.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.7.0.md",
       "templatePayload": false
     },
     {
@@ -11342,7 +9727,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.8.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.8.0.md",
       "templatePayload": false
     },
     {
@@ -11350,7 +9735,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.9.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.9.0.md",
       "templatePayload": false
     },
     {
@@ -11367,7 +9752,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.0.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.0.0.0.md",
       "templatePayload": false
     },
     {
@@ -11375,7 +9760,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.1.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.1.0.0.md",
       "templatePayload": false
     },
     {
@@ -11434,7 +9819,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "updates its activation triggers, override and model-selection tables, seven Essential Commands examples, Rule \u00a73 default"
+          "text": "updates its activation triggers, override and model-selection tables, seven Essential Commands examples, Rule §3 default"
         },
         {
           "line": 76,
@@ -11442,7 +9827,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "updates the \u00a74 default invocation row and the \u00a75 Model Selection and variant matrix. Default-position invocation example"
+          "text": "updates the §4 default invocation row and the §5 Model Selection and variant matrix. Default-position invocation example"
         },
         {
           "line": 76,
@@ -11450,7 +9835,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "updates the \u00a74 default invocation row and the \u00a75 Model Selection and variant matrix. Default-position invocation example"
+          "text": "updates the §4 default invocation row and the §5 Model Selection and variant matrix. Default-position invocation example"
         },
         {
           "line": 81,
@@ -11472,7 +9857,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.2.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.2.0.0.md",
       "templatePayload": false
     },
     {
@@ -11480,7 +9865,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.0.0.md",
       "templatePayload": false
     },
     {
@@ -11505,7 +9890,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.10.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.10.0.md",
       "templatePayload": false
     },
     {
@@ -11513,7 +9898,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.11.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.11.0.md",
       "templatePayload": false
     },
     {
@@ -11530,7 +9915,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.12.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.12.0.md",
       "templatePayload": false
     },
     {
@@ -11538,7 +9923,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.13.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.13.0.md",
       "templatePayload": false
     },
     {
@@ -11571,7 +9956,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.14.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.14.0.md",
       "templatePayload": false
     },
     {
@@ -11612,7 +9997,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.15.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.15.0.md",
       "templatePayload": false
     },
     {
@@ -11693,7 +10078,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.15.2.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.15.2.md",
       "templatePayload": false
     },
     {
@@ -11726,7 +10111,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.15.3.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.15.3.md",
       "templatePayload": false
     },
     {
@@ -11743,7 +10128,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.2.0.md",
       "templatePayload": false
     },
     {
@@ -11751,7 +10136,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.3.0.md",
       "templatePayload": false
     },
     {
@@ -11776,7 +10161,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.4.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.4.0.md",
       "templatePayload": false
     },
     {
@@ -11817,7 +10202,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.5.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.5.0.md",
       "templatePayload": false
     },
     {
@@ -11825,7 +10210,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.6.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.6.0.md",
       "templatePayload": false
     },
     {
@@ -11850,7 +10235,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.7.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.7.0.md",
       "templatePayload": false
     },
     {
@@ -11858,7 +10243,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.8.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.8.0.md",
       "templatePayload": false
     },
     {
@@ -11899,7 +10284,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.3.9.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.3.9.0.md",
       "templatePayload": false
     },
     {
@@ -11907,7 +10292,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.0.0.md",
       "templatePayload": false
     },
     {
@@ -11932,7 +10317,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.1.0.md",
       "templatePayload": false
     },
     {
@@ -11957,7 +10342,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.10.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.10.0.md",
       "templatePayload": false
     },
     {
@@ -12006,7 +10391,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.11.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.11.0.md",
       "templatePayload": false
     },
     {
@@ -12014,7 +10399,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.12.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.12.0.md",
       "templatePayload": false
     },
     {
@@ -12031,7 +10416,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.13.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.13.0.md",
       "templatePayload": false
     },
     {
@@ -12064,7 +10449,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.14.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.14.0.md",
       "templatePayload": false
     },
     {
@@ -12072,7 +10457,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.2.0.md",
       "templatePayload": false
     },
     {
@@ -12097,7 +10482,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.3.0.md",
       "templatePayload": false
     },
     {
@@ -12114,7 +10499,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.4.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.4.0.md",
       "templatePayload": false
     },
     {
@@ -12139,7 +10524,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.5.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.5.0.md",
       "templatePayload": false
     },
     {
@@ -12147,7 +10532,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.6.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.6.0.md",
       "templatePayload": false
     },
     {
@@ -12164,7 +10549,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.7.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.7.0.md",
       "templatePayload": false
     },
     {
@@ -12189,7 +10574,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.8.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.8.0.md",
       "templatePayload": false
     },
     {
@@ -12197,7 +10582,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.9.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.9.0.md",
       "templatePayload": false
     },
     {
@@ -12262,7 +10647,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.5.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.5.0.0.md",
       "templatePayload": false
     },
     {
@@ -12295,7 +10680,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.5.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.5.1.0.md",
       "templatePayload": false
     },
     {
@@ -12303,7 +10688,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.5.10.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.5.10.0.md",
       "templatePayload": false
     },
     {
@@ -12328,7 +10713,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.5.11.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.5.11.0.md",
       "templatePayload": false
     },
     {
@@ -12353,7 +10738,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.5.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.5.2.0.md",
       "templatePayload": false
     },
     {
@@ -12378,7 +10763,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.5.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.5.3.0.md",
       "templatePayload": false
     },
     {
@@ -12386,7 +10771,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.5.4.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.5.4.0.md",
       "templatePayload": false
     },
     {
@@ -12411,7 +10796,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.5.5.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.5.5.0.md",
       "templatePayload": false
     },
     {
@@ -12419,7 +10804,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.5.6.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.5.6.0.md",
       "templatePayload": false
     },
     {
@@ -12436,7 +10821,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.5.7.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.5.7.0.md",
       "templatePayload": false
     },
     {
@@ -12485,7 +10870,7 @@
       "hardBlockers": 1,
       "mechanicalDeductions": 5,
       "mechanicalCeiling": 95,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.5.8.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.5.8.0.md",
       "templatePayload": false
     },
     {
@@ -12510,7 +10895,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.5.9.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.5.9.0.md",
       "templatePayload": false
     },
     {
@@ -12518,7 +10903,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.0.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.0.0.0.md",
       "templatePayload": false
     },
     {
@@ -12543,7 +10928,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.1.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.1.0.0.md",
       "templatePayload": false
     },
     {
@@ -12600,7 +10985,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.2.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.2.0.0.md",
       "templatePayload": false
     },
     {
@@ -12617,7 +11002,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.3.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.3.0.0.md",
       "templatePayload": false
     },
     {
@@ -12625,7 +11010,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.4.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.4.0.0.md",
       "templatePayload": false
     },
     {
@@ -12658,7 +11043,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.4.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.4.1.0.md",
       "templatePayload": false
     },
     {
@@ -12691,7 +11076,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.0.0.md",
       "templatePayload": false
     },
     {
@@ -12724,7 +11109,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.1.0.md",
       "templatePayload": false
     },
     {
@@ -12741,7 +11126,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.10.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.10.0.md",
       "templatePayload": false
     },
     {
@@ -12749,7 +11134,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.11.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.11.0.md",
       "templatePayload": false
     },
     {
@@ -12766,7 +11151,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.11.1.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.11.1.md",
       "templatePayload": false
     },
     {
@@ -12783,7 +11168,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.12.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.12.0.md",
       "templatePayload": false
     },
     {
@@ -12832,7 +11217,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.13.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.13.0.md",
       "templatePayload": false
     },
     {
@@ -12849,7 +11234,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.14.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.14.0.md",
       "templatePayload": false
     },
     {
@@ -12857,7 +11242,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.15.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.15.0.md",
       "templatePayload": false
     },
     {
@@ -12882,7 +11267,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.16.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.16.0.md",
       "templatePayload": false
     },
     {
@@ -12907,7 +11292,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.17.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.17.0.md",
       "templatePayload": false
     },
     {
@@ -12940,7 +11325,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.18.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.18.0.md",
       "templatePayload": false
     },
     {
@@ -12981,7 +11366,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 2,
       "mechanicalCeiling": 98,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.19.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.19.0.md",
       "templatePayload": false
     },
     {
@@ -12998,7 +11383,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.2.0.md",
       "templatePayload": false
     },
     {
@@ -13023,7 +11408,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.20.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.20.0.md",
       "templatePayload": false
     },
     {
@@ -13064,7 +11449,7 @@
       "hardBlockers": 1,
       "mechanicalDeductions": 9,
       "mechanicalCeiling": 91,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.21.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.21.0.md",
       "templatePayload": false
     },
     {
@@ -13081,7 +11466,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.22.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.22.0.md",
       "templatePayload": false
     },
     {
@@ -13106,7 +11491,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.3.0.md",
       "templatePayload": false
     },
     {
@@ -13114,7 +11499,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.4.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.4.0.md",
       "templatePayload": false
     },
     {
@@ -13122,7 +11507,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.5.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.5.0.md",
       "templatePayload": false
     },
     {
@@ -13130,7 +11515,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.6.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.6.0.md",
       "templatePayload": false
     },
     {
@@ -13147,7 +11532,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.7.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.7.0.md",
       "templatePayload": false
     },
     {
@@ -13164,7 +11549,7 @@
       "hardBlockers": 0,
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.8.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.8.0.md",
       "templatePayload": false
     },
     {
@@ -13213,7 +11598,7 @@
       "hardBlockers": 1,
       "mechanicalDeductions": 5,
       "mechanicalCeiling": 95,
-      "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.9.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.9.0.md",
       "templatePayload": false
     },
     {
@@ -16801,7 +15186,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "- **           adds                         as an additive-only router intent.** It mirrors                   across \u00a72 "
+          "text": "- **           adds                         as an additive-only router intent.** It mirrors                   across §2 "
         },
         {
           "line": 31,
@@ -16899,7 +15284,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "Before this release, \u00a78 References omitted seven older plugin folders (        ,           ,             ,      ,       "
+          "text": "Before this release, §8 References omitted seven older plugin folders (        ,           ,             ,      ,       "
         },
         {
           "line": 98,
@@ -16907,7 +15292,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "The additions cover \u00a72 Resource Loading Levels and \u00a78 References. They also update                  and               . "
+          "text": "The additions cover §2 Resource Loading Levels and §8 References. They also update                  and               . "
         }
       ],
       "hardBlockers": 0,
@@ -17143,7 +15528,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "The frontmatter description,            comment, activation triggers and \u00a78 reference inventory in            were reduc"
+          "text": "The frontmatter description,            comment, activation triggers and §8 reference inventory in            were reduc"
         },
         {
           "line": 76,
@@ -17151,7 +15536,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "The frontmatter description,            comment, activation triggers and \u00a78 reference inventory in            were reduc"
+          "text": "The frontmatter description,            comment, activation triggers and §8 reference inventory in            were reduc"
         },
         {
           "line": 78,
@@ -17673,7 +16058,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "In the Routes block (\u00a72) of           , NEXTJS and GO change from \"full live content\" to \"scaffolded stub content\". In R"
+          "text": "In the Routes block (§2) of           , NEXTJS and GO change from \"full live content\" to \"scaffolded stub content\". In R"
         }
       ],
       "hardBlockers": 0,
@@ -19355,7 +17740,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "- **One document names the routing authority.**            \u00a72 says                   is the mode vocabulary and         "
+          "text": "- **One document names the routing authority.**            §2 says                   is the mode vocabulary and         "
         },
         {
           "line": 26,
@@ -19363,7 +17748,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "- **            \u00a72 stops repeating the keyword table.** It points at the                  block in \u00a79, and the phase boo"
+          "text": "- **            §2 stops repeating the keyword table.** It points at the                  block in §9, and the phase boo"
         },
         {
           "line": 26,
@@ -19371,7 +17756,7 @@
           "category": "soft-deduction",
           "severity": "soft1",
           "term": "boost",
-          "text": "- **            \u00a72 stops repeating the keyword table.** It points at the                  block in \u00a79, and the phase boo"
+          "text": "- **            §2 stops repeating the keyword table.** It points at the                  block in §9, and the phase boo"
         }
       ],
       "hardBlockers": 0,
@@ -28322,7 +26707,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "- **           describes both benchmark families.** The release adds \u00a78 BEHAVIOR BENCHMARK PACKAGES, the in-contract sum"
+          "text": "- **           describes both benchmark families.** The release adds §8 BEHAVIOR BENCHMARK PACKAGES, the in-contract sum"
         }
       ],
       "hardBlockers": 0,
@@ -30756,7 +29141,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "- **Each scenario's style is chosen by one rule.**            \u00a76 Choosing the Scenario Style asks four ordered questions"
+          "text": "- **Each scenario's style is chosen by one rule.**            §6 Choosing the Scenario Style asks four ordered questions"
         },
         {
           "line": 27,
@@ -30913,7 +29298,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "- **                    is for directories, not files.**            \u00a74 Step 6 said to run it               , and        "
+          "text": "- **                    is for directories, not files.**            §4 Step 6 said to run it               , and        "
         },
         {
           "line": 24,
@@ -32253,23 +30638,6 @@
       "mechanicalDeductions": 1,
       "mechanicalCeiling": 99,
       "path": ".skilled/skills/sk-doc/sk-create-skill/changelog/v1.5.0.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 15,
-          "column": 67,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The Deem arm and its docs are removed from                        , and cli-jev is the only classifier the scorer calls."
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/sk-doc/sk-create-skill/changelog/v1.5.1.0.md",
       "templatePayload": false
     },
     {
@@ -34685,7 +33053,7 @@
           "category": "oxford-comma-candidate",
           "severity": "review",
           "term": ", and",
-          "text": "- **Design-generation pointers now lead to Open Design.** The design-generation use case, resource list and \u00a79 reference"
+          "text": "- **Design-generation pointers now lead to Open Design.** The design-generation use case, resource list and §9 reference"
         }
       ],
       "hardBlockers": 0,
@@ -35513,31 +33881,6 @@
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
       "path": ".skilled/skills/system-deep-loop/changelog/v1.5.2.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 14,
-          "column": 154,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The deep-loop scorers measured a Deem backend beside Jev. The Deem arm and the Deem docs are removed, so cli-jev is the "
-        },
-        {
-          "line": 25,
-          "column": 99,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "Drop          from any command that still passes it. A run that keeps it stops at the unknown flag, and the Jev arm prin"
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/system-deep-loop/changelog/v1.5.3.0.md",
       "templatePayload": false
     },
     {
@@ -39546,23 +37889,6 @@
     {
       "findings": [
         {
-          "line": 14,
-          "column": 161,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The offline replay scorers measured a Deem backend beside Jev. The Deem arm and the Deem docs are removed, so cli-jev is"
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/system-deep-loop/runtime/changelog/v1.9.2.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
           "line": 12,
           "column": 210,
           "category": "oxford-comma-candidate",
@@ -40073,23 +38399,6 @@
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
       "path": ".skilled/skills/system-skill-advisor/changelog/v0.14.1.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 15,
-          "column": 34,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The reference docs name Jev alone, and           is the only classifier."
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/system-skill-advisor/changelog/v0.14.2.0.md",
       "templatePayload": false
     },
     {
@@ -41211,47 +39520,6 @@
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
       "path": ".skilled/skills/system-skill-advisor/changelog/v0.17.6.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 16,
-          "column": 206,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The advisor called a prompt ambiguous far more often than it was, because a confidence floor lifts any skill with modest"
-        },
-        {
-          "line": 28,
-          "column": 85,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **Mode suffixes are not prompt words.** After a slash command,        ,           ,              and               are"
-        },
-        {
-          "line": 29,
-          "column": 75,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "- **The brief trusts the scorer.** It uses the scorer's             answer, and \"vs\" names a skill inside the cluster."
-        },
-        {
-          "line": 36,
-          "column": 61,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "No action is needed. Typed commands now route to their owner, and a cli-classifier replay baseline built from           "
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/system-skill-advisor/changelog/v0.17.7.0.md",
       "templatePayload": false
     },
     {
@@ -42881,7 +41149,7 @@
           "category": "soft-deduction",
           "severity": "soft1",
           "term": "good",
-          "text": "- **                references are corrected.** YAML key references in the \u00a74 REFERENCE table were fixed. The update ali"
+          "text": "- **                references are corrected.** YAML key references in the §4 REFERENCE table were fixed. The update ali"
         }
       ],
       "hardBlockers": 0,
@@ -46403,23 +44671,6 @@
       "mechanicalDeductions": 0,
       "mechanicalCeiling": 100,
       "path": ".skilled/skills/system-spec-kit/changelog/v2.6.1.0.md",
-      "templatePayload": false
-    },
-    {
-      "findings": [
-        {
-          "line": 15,
-          "column": 34,
-          "category": "oxford-comma-candidate",
-          "severity": "review",
-          "term": ", and",
-          "text": "The reference docs name Jev alone, and           is the only classifier."
-        }
-      ],
-      "hardBlockers": 0,
-      "mechanicalDeductions": 0,
-      "mechanicalCeiling": 100,
-      "path": ".skilled/skills/system-spec-kit/changelog/v2.6.2.0.md",
       "templatePayload": false
     },
     {

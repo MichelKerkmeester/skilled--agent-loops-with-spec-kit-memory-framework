@@ -1,13 +1,13 @@
-# Iteration 6: Angle 6 — CLI-EXTERNAL-ORCHESTRATION
+# Iteration 6: Angle 6 — SYSTEM-CLI-ORCHESTRATION
 
 ## Focus
-Inventory the cli-external-orchestration hub: the six executor packets and their model rosters, auth models, sandbox/permission flags, the child-dispatch preamble, self-invocation rules, pi's native bridges, and the fan-out reachability facts.
+Inventory the system-cli-orchestration hub: the six executor packets and their model rosters, auth models, sandbox/permission flags, the child-dispatch preamble, self-invocation rules, pi's native bridges, and the fan-out reachability facts.
 
 ## INVENTORY
 
 | Surface | Value | SOURCE |
 |---|---|---|
-| Hub | cli-external-orchestration: 6 workflow modes, all primary/independently-routable; family cli; zero extensions | hub SKILL.md:3,53 |
+| Hub | system-cli-orchestration: 6 workflow modes, all primary/independently-routable; family cli; zero extensions | hub SKILL.md:3,53 |
 | Executor leaves | 6 dirs all present: cli-opencode, cli-codex, cli-cursor, cli-devin, cli-pi, cli-claude-code | hub/ ls |
 | cli-opencode | "OpenCode CLI orchestrator: external dispatch, in-OpenCode parallel sessions, cross-AI handback"; baseline binary v1.3.17 | SKILL.md:1-3,272 |
 | cli-codex auth | ChatGPT OAuth only (codex login, browser flow; Plus/Pro/Business/Edu/Enterprise); no API key; `-c approval_policy=never` | SKILL.md:164,208 |

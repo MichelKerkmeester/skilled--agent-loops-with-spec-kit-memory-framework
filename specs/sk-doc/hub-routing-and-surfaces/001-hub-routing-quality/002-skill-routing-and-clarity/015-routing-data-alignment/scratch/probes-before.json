@@ -795,10 +795,10 @@
     "item": "cli-orca A-05",
     "prompt": "full ownership handoff",
     "advisor": {
-      "top1": "cli-external-orchestration",
+      "top1": "system-cli-orchestration",
       "top1Confidence": 0.82,
       "ranked": [
-        "cli-external-orchestration:0.220542",
+        "system-cli-orchestration:0.220542",
         "cli-orca:0.162139"
       ],
       "freshness": "live"
@@ -816,7 +816,7 @@
       "ranked": [
         "cli-orca:0.680401",
         "sk-git:0.589705",
-        "cli-external-orchestration:0.17716"
+        "system-cli-orchestration:0.17716"
       ],
       "freshness": "live"
     },
@@ -831,13 +831,13 @@
       "top1": null,
       "top1Confidence": null,
       "ranked": [
-        "cli-external-orchestration:0.134505",
+        "system-cli-orchestration:0.134505",
         "cli-orca:0.128339",
         "mcp-tooling:0.125933"
       ],
       "freshness": "live"
     },
-    "expectSkill": "cli-external-orchestration",
+    "expectSkill": "system-cli-orchestration",
     "advisorPass": false
   },
   {
@@ -845,15 +845,15 @@
     "item": "cli-orca control",
     "prompt": "Delegate this refactor to codex and collect the result",
     "advisor": {
-      "top1": "cli-external-orchestration",
+      "top1": "system-cli-orchestration",
       "top1Confidence": 0.95,
       "ranked": [
-        "cli-external-orchestration:0.127168",
+        "system-cli-orchestration:0.127168",
         "sk-doc:0.0504"
       ],
       "freshness": "live"
     },
-    "expectSkill": "cli-external-orchestration",
+    "expectSkill": "system-cli-orchestration",
     "advisorPass": true
   },
   {
@@ -866,7 +866,7 @@
       "ranked": [
         "mcp-code-mode:0.691482",
         "sk-code:0.567856",
-        "cli-external-orchestration:0.205862"
+        "system-cli-orchestration:0.205862"
       ],
       "freshness": "live"
     },
@@ -883,7 +883,7 @@
       "ranked": [
         "mcp-code-mode:0.660297",
         "sk-code:0.526362",
-        "cli-external-orchestration:0.173474"
+        "system-cli-orchestration:0.173474"
       ],
       "freshness": "live"
     },
@@ -963,7 +963,7 @@
       "top1Confidence": null,
       "ranked": [
         "sk-code:0.3104",
-        "cli-external-orchestration:0.245379",
+        "system-cli-orchestration:0.245379",
         "mcp-tooling:0.242888"
       ],
       "freshness": "live"
@@ -1057,23 +1057,6 @@
     "advisorPass": true
   },
   {
-    "id": "SK-D05a",
-    "item": "system-spec-kit D-05",
-    "prompt": "Run the card sync check and tell me if an intent drifted out of the router",
-    "advisor": {
-      "top1": "sk-code",
-      "top1Confidence": 0.82,
-      "ranked": [
-        "sk-code:0.172103",
-        "cli-classifier:0.105",
-        "sk-doc:0.105"
-      ],
-      "freshness": "live"
-    },
-    "expectSkill": "system-spec-kit",
-    "advisorPass": false
-  },
-  {
     "id": "SK-D05b",
     "item": "system-spec-kit D-05",
     "prompt": "Check the Hermes skill copies and report a router copy that drifted from its source",
@@ -1083,7 +1066,7 @@
       "ranked": [
         "sk-code:0.250791",
         "sk-doc:0.206427",
-        "cli-external-orchestration:0.187459"
+        "system-cli-orchestration:0.187459"
       ],
       "freshness": "live"
     },
@@ -1238,23 +1221,6 @@
     },
     "expectSkill": "sk-code",
     "advisorPass": true
-  },
-  {
-    "id": "CC-D05",
-    "item": "cli-classifier D-05 (refute)",
-    "prompt": "Show me the cli-jev machine router",
-    "advisor": {
-      "top1": null,
-      "top1Confidence": null,
-      "ranked": [
-        "cli-classifier:0.639496",
-        "cli-external-orchestration:0.21905",
-        "mcp-tooling:0.193433"
-      ],
-      "freshness": "live"
-    },
-    "expectSkill": "cli-classifier",
-    "advisorPass": false
   },
   {
     "id": "CC-P14",

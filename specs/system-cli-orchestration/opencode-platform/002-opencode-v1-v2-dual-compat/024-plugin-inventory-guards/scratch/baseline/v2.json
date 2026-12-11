@@ -1,0 +1,26 @@
+{
+  "root": "/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.worktrees/161-plugin-inventory-guards",
+  "family": "v2",
+  "results": [
+    {
+      "leg": "family-present",
+      "family": "v2",
+      "status": "PASS",
+      "reason": "a v2 binary is installed",
+      "details": [
+        "/Users/michelkerkmeester/.local/bin/opencode2"
+      ]
+    },
+    {
+      "leg": "skill-visible",
+      "family": "v2",
+      "status": "PASS",
+      "reason": "57 skill entries visible",
+      "details": [
+        "entries: 74",
+        "visible: 57"
+      ]
+    }
+  ],
+  "exit": 1
+}

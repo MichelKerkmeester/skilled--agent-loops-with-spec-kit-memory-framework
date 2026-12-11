@@ -204,7 +204,7 @@
     ],
     "causal_summary": "After phase 001 the launcher imports, the build freshness registry, the hook entry paths of each runtime and the doctor commands point at a folder that no longer exists, so they error",
     "created_at": "2026-11-29T11:38:25Z",
-    "last_save_at": "2026-11-29T20:03:10.386Z",
+    "last_save_at": "2026-12-11T15:09:17.858Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,12 +214,12 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ba43e74230e71d2d6cf70dab48454f10023ea1326dcd930282bc0bf85e968f6d",
+    "source_fingerprint": "sha256:c599203de0dd7527620fd7793d0f07761a5fc022c90070bd2bc66a30d0cf4b9e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "0fb1592d273494cd6f4571ddec16e00ee27ee37588517fea36aa5f7fb0cbec36",
       "plan.md": "8d6cb6719a9bfccb51b1198a83b2772fc1586bf9277ed751b6e64620de5157fd",
-      "tasks.md": "93cbc7ae3472dd225c1b77d5607c1cee51fa8bcddab9faad62ac849d8f944608",
+      "tasks.md": "4a826bbab9b9a66fcad87f81a5b3ff6244f002b1393623057e6500045f59d7cb",
       "implementation-summary.md": "699cf54ebc958e8f25df629ae9de570b3c80c56b91769c7c09db4bc3702e62fe"
     },
     "last_active_at": null

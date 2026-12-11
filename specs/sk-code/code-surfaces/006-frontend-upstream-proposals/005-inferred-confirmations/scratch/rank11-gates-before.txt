@@ -5,8 +5,7 @@ sk-doc: OK: parent-skill-check — all hard invariants passed, 0 warnings
 sk-design: OK: parent-skill-check — all hard invariants passed, 0 warnings 
 mcp-tooling: OK: parent-skill-check — all hard invariants passed, 0 warnings 
 system-deep-loop: OK: parent-skill-check — all hard invariants passed, 0 warnings 
-cli-external-orchestration: OK: parent-skill-check — all hard invariants passed, 0 warnings 
-cli-classifier: OK: parent-skill-check — all hard invariants passed, 0 warnings 
+system-cli-orchestration: OK: parent-skill-check — all hard invariants passed, 0 warnings 
 ## compiled-route tests
 ℹ fail 1
 ✖ failing tests:

@@ -77,7 +77,7 @@ A refused or questioned command carries no offer, every run line records where i
 # Probe output went to a session scratch folder outside the repository. git status printed nothing after each run.
 
 $ bash $PRB/cli-rows.sh "do not run /create:agent or /create:readme" "never use /create:readme or /create:feature-catalog" "do not run /deep:review, or /deep:research" "use /create:agent or /create:readme" "use /speckit:plan, not /speckit:complete" "Is the /doctor:update command safe?" "The /doctor:update command is documented in the README"
-do not run /create:agent or /create:readme => [["sk-doc","/create:readme","start"],["system-spec-kit","-","-"],["cli-external-orchestration","-","-"]]
+do not run /create:agent or /create:readme => [["sk-doc","/create:readme","start"],["system-spec-kit","-","-"],["system-cli-orchestration","-","-"]]
 never use /create:readme or /create:feature-catalog => [["sk-doc","/create:feature-catalog","start"],["sk-design","-","-"],["mcp-tooling","-","-"]]
 do not run /deep:review, or /deep:research => [["system-deep-loop","/deep:research","ask"],["sk-code","-","-"],["command-doctor-deep-loop","/doctor:deep-loop","run"]]
 use /create:agent or /create:readme => [["sk-doc","/create:readme","start"],["create:agent","/create:agent","start"],["system-spec-kit","-","-"]]

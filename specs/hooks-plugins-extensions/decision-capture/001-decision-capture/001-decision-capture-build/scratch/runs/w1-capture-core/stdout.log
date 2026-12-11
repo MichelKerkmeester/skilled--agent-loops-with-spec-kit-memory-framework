@@ -54,7 +54,6 @@ I'll start by reading the style reference files and the gate requirements.
   ],
 > build · deepseek-v4.1-flash-1017
 [0m$ [0mls .skilled/hooks/ 2>&1; echo "---"; ls .skilled/hooks/decision-capture 2>&1; echo "---"; ls "specs/system-speckit/042-decision-capture" 2>&1 | head -20
-classifier-injection-screen
 codex-watchdog
 completion
 coverage-rationale.md
@@ -101,10 +100,6 @@ timeline.md
 [0m$ [0mls "REPO RULES.md" 2>&1; echo "---"; find .skilled/hooks -name "*.test.mjs" -not -path "*/node_modules/*" | head -20
 REPO RULES.md
 ---
-.skilled/hooks/classifier-injection-screen/devin/classifier-injection-screen-posttooluse.test.mjs
-.skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.test.mjs
-.skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.test.mjs
-.skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.test.mjs
 .skilled/hooks/dispatch/devin/devin-dispatch-audit.test.mjs
 .skilled/hooks/dispatch/codex/codex-shell-tool.test.mjs
 .skilled/hooks/dispatch/lib/dispatch-rule-checks.test.mjs
@@ -115,7 +110,6 @@ REPO RULES.md
 .skilled/hooks/goal/pi/goal-pi.test.mjs
 > build · deepseek-v4.1-flash-1017
 [0m→ [0mRead REPO RULES.md 
-[0m→ [0mRead .skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.test.mjs [90m[limit=60][0m
 > build · deepseek-v4.1-flash-1017
 [0m→ [0mRead .skilled/repo-rules/prevent-overengineering.md [90m[limit=80][0m
 [0m→ [0mRead specs/system-speckit/042-decision-capture/spec.md [90m[limit=120][0m
@@ -178,7 +172,6 @@ description: Holds the local queue of captured operator answers, the consumed-ke
 > build · deepseek-v4.1-flash-1017
 [0m→ [0mRead .skilled/skills/.state/decision-capture/README.md 
 > build · deepseek-v4.1-flash-1017
-[0m→ [0mRead .skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs 
 > build · deepseek-v4.1-flash-1017
 Now I'll write the capture core module.
 [0m← [0mWrite .skilled/hooks/decision-capture/lib/capture-core.mjs

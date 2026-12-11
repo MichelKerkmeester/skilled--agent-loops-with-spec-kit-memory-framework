@@ -25,7 +25,7 @@ _memory:
     completion_pct: 100
     open_questions: []
     answered_questions:
-      - "Serial order held: mcp-tooling golden, then cli-external-orchestration, sk-design, sk-prompt, sk-doc, system-deep-loop, sk-code last."
+      - "Serial order held: mcp-tooling golden, then system-cli-orchestration, sk-design, sk-prompt, sk-doc, system-deep-loop, sk-code last."
       - "Four hubs byte-equal; sk-prompt one adjudicated stale-leaf replacement; sk-code one adjudicated repair."
       - "Zero live legacy files remain; seven active root routers."
 ---
@@ -57,7 +57,7 @@ _memory:
 Phase 003 adopted root `ROUTER.md` with `router_state: active` across all seven canonical hubs in the frozen serial order, with per-hub receipts at `scratch/checkpoints/<hub>/checkpoint-close.md`:
 
 - **CP1 mcp-tooling (golden)**: existing root `ROUTER.md` verified active with 7/7 keys; machine hash equals the Phase 001 baseline (`8477b664…`); verification idempotent with zero changed paths.
-- **CP2 cli-external-orchestration**: legacy `shared/references/smart-routing.md` moved to root `ROUTER.md`; machine block byte-equal (`8899785a…`); literal legacy `defaultResource` repointed to `ROUTER.md` with the registry entry kept; legacy deleted after all five gates; zero live residue.
+- **CP2 system-cli-orchestration**: legacy `shared/references/smart-routing.md` moved to root `ROUTER.md`; machine block byte-equal (`8899785a…`); literal legacy `defaultResource` repointed to `ROUTER.md` with the registry entry kept; legacy deleted after all five gates; zero live residue.
 - **CP3 sk-design**: byte-equal move (`0a787088…`); literal legacy default repointed; legacy deleted after gates.
 - **CP4 sk-prompt**: byte-preserving move with exactly one adjudicated routing repair — the deleted `design-generation-patterns.md` leaf replaced by the live typed leaf `sk-prompt-improve/references/patterns-evaluation.md` (new machine hash `7d828850…`); stage-one default `sk-prompt-improve/SKILL.md` preserved byte-for-byte; versions 1.0.1.0; changelog `v1.1.1.0.md` added.
 - **CP5 sk-doc**: byte-equal move (`2ad1469c…`); stage-one default `shared/references/quick-reference.md` preserved; changelog `v2.0.1.0.md` added.
@@ -85,7 +85,7 @@ Adoption ran serially in the isolated 010 worktree, one checkpoint at a time, re
 Observed results (re-verified 2026-08-16 in this worktree):
 
 - Seven hubs: `router_state: active` in every `.opencode/skills/<hub>/ROUTER.md`.
-- Machine-fence hashes: cli-external-orchestration `8899785a…`, sk-design `0a787088…`, sk-prompt `7d828850…` (adjudicated leaf replacement), sk-doc `2ad1469c…`, system-deep-loop `f9f410c1…`, sk-code `9a5716cc…` (adjudicated repair), mcp-tooling `8477b664…` (unchanged).
+- Machine-fence hashes: system-cli-orchestration `8899785a…`, sk-design `0a787088…`, sk-prompt `7d828850…` (adjudicated leaf replacement), sk-doc `2ad1469c…`, system-deep-loop `f9f410c1…`, sk-code `9a5716cc…` (adjudicated repair), mcp-tooling `8477b664…` (unchanged).
 - Legacy files: 0 (all six deleted after gates; mcp-tooling never had one).
 - Parent doctors and package validators: 7/7 exit 0.
 - Frozen trio: byte-identical before and after every checkpoint.

@@ -76,7 +76,7 @@ Make the sweep's default safe and its judgement fresh, and stop a playbook from 
 |-----------|-------------|-------------|
 | `.opencode/skills/system-spec-kit/scripts/ops/process-sweep.ts` | Modify | Fail-closed default; fresh-evidence candidate selection |
 | `.opencode/skills/system-spec-kit/mcp-server/tests/orphan-daemon-reaping.vitest.ts` | Modify | Two negative controls; explicit decisions; tightened safety assertion |
-| `.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md` | Modify | Version-scoped precondition |
+| `.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md` | Modify | Version-scoped precondition |
 <!-- /ANCHOR:scope -->
 
 ---

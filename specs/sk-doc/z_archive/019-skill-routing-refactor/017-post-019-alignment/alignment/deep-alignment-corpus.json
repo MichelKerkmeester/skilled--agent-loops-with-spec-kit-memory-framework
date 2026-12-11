@@ -26,10 +26,10 @@
           "path": ".opencode/bin/lib/compiled-route-manifest.cjs"
         },
         {
-          "path": ".opencode/bin/lib/compiled-routing/010-live-activation/activation/cli-external-orchestration/fence-state.json"
+          "path": ".opencode/bin/lib/compiled-routing/010-live-activation/activation/system-cli-orchestration/fence-state.json"
         },
         {
-          "path": ".opencode/bin/lib/compiled-routing/010-live-activation/activation/cli-external-orchestration/manifest.json"
+          "path": ".opencode/bin/lib/compiled-routing/010-live-activation/activation/system-cli-orchestration/manifest.json"
         },
         {
           "path": ".opencode/bin/lib/compiled-routing/010-live-activation/activation/mcp-tooling/fence-state.json"
@@ -89,16 +89,16 @@
       },
       "artifacts": [
         {
-          "path": ".opencode/skills/cli-external-orchestration/feature-catalog/cli-executor-dispatch-routing/cli-executor-dispatch-routing.md"
+          "path": ".opencode/skills/system-cli-orchestration/feature-catalog/cli-executor-dispatch-routing/cli-executor-dispatch-routing.md"
         },
         {
-          "path": ".opencode/skills/cli-external-orchestration/feature-catalog/compiled-routing-and-legacy-fallback/compiled-routing-and-legacy-fallback.md"
+          "path": ".opencode/skills/system-cli-orchestration/feature-catalog/compiled-routing-and-legacy-fallback/compiled-routing-and-legacy-fallback.md"
         },
         {
-          "path": ".opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md"
+          "path": ".opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md"
         },
         {
-          "path": ".opencode/skills/cli-external-orchestration/feature-catalog/feature-catalog.md"
+          "path": ".opencode/skills/system-cli-orchestration/feature-catalog/feature-catalog.md"
         },
         {
           "path": ".opencode/skills/mcp-tooling/feature-catalog/compiled-routing-and-legacy-fallback/compiled-routing-and-legacy-fallback.md"
@@ -1503,7 +1503,7 @@
       },
       "artifacts": [
         {
-          "path": ".opencode/skills/cli-external-orchestration/SKILL.md"
+          "path": ".opencode/skills/system-cli-orchestration/SKILL.md"
         },
         {
           "path": ".opencode/skills/mcp-code-mode/SKILL.md"

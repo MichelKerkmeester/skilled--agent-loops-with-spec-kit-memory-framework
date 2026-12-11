@@ -84,5 +84,5 @@ and findings belong here.
 | Item | Note |
 |------|------|
 | Parent `graph-metadata.json` | `create.sh` added this packet to the sub-track's `children_ids`. That write is the script's, as the spec authoring card states. |
-| Iteration 1 redispatch | The first cli-codex dispatch stopped at Gate 3 and wrote nothing, because `dispatch-iteration.cjs` sends no child-dispatch preamble. The one allowed redispatch, and iterations 2 to 5, carried the preamble from the cli-external-orchestration shared reference. |
+| Iteration 1 redispatch | The first cli-codex dispatch stopped at Gate 3 and wrote nothing, because `dispatch-iteration.cjs` sends no child-dispatch preamble. The one allowed redispatch, and iterations 2 to 5, carried the preamble from the system-cli-orchestration shared reference. |
 <!-- /ANCHOR:log -->

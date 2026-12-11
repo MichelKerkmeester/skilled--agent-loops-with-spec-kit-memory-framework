@@ -55,7 +55,6 @@
       ".skilled/commands/doctor/assets/doctor-speckit-retrieval.yaml",
       ".skilled/commands/doctor/_routes.yaml",
       "scratch/doctor-citation-summary.md",
-      ".skilled/skills/sk-doc/shared/scripts/cite-drift-labels.jsonl",
       ".skilled/commands/doctor/speckit.md",
       "shared/scripts/README.md"
     ],
@@ -145,12 +144,6 @@
         "source": "derived"
       },
       {
-        "name": "cite-drift-labels.jsonl",
-        "kind": "file",
-        "path": ".skilled/skills/sk-doc/shared/scripts/cite-drift-labels.jsonl",
-        "source": "derived"
-      },
-      {
         "name": "speckit.md",
         "kind": "doc",
         "path": ".skilled/commands/doctor/speckit.md",
@@ -203,11 +196,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "`cite-drift-scan.mjs` reads tracked skill docs only",
     "created_at": "2026-10-04T08:04:51Z",
-    "last_save_at": "2026-11-10T05:47:55.228Z",
+    "last_save_at": "2026-12-11T10:21:13.765Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,14 +218,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:98241e264dbed9f896107a541fca422d08bc45ae4c38fc78fdd56ce932730c63",
+    "source_fingerprint": "sha256:20a3e236151080ad033bd5f9c380f4ef342ddc2712ecf85cb63234a39658b8d6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "b82b3f451c2e0fed38b4acb1adf7fbce9d1509b17697af0ad6fa8d1950f1b2d6",
       "plan.md": "568f518d860c17d9e4c65a8599fa975320fe5be5d272528d290accd17d677659",
       "tasks.md": "8e5bf8808d2ac76a1fa0dd879d2455ad488ddf1bd5bafcaef7d21de310f05290",
       "decision-record.md": "7b5425b3ef0e707002282e038172af0cfdd72eca3548280ff53a094273132ab5",
-      "implementation-summary.md": "418a69d2c4a97cd3e7a31fe4a1268241950730c904678b9dbaf8a229f1cc1209"
+      "implementation-summary.md": "34e6720d8f0a6e958f64689aff0a534b5e73507941a705548a801e69c1b7819d"
     },
     "last_active_at": null
   }

@@ -174,7 +174,7 @@
       "feature-catalog": 5,
       "references": 7,
       "commands-doctor": 2,
-      "cli-external-orchestration": 1,
+      "system-cli-orchestration": 1,
       "README.md": 2,
       "runtime": 6
     }

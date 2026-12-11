@@ -53,8 +53,8 @@
       ".skilled/commands/doctor/scripts/tests/parent-skill-check-command-column.test.cjs",
       ".skilled/commands/doctor/scripts/tests/parent-skill-check-leaf-manifest.test.cjs",
       ".skilled/commands/doctor/scripts/tests/parent-skill-check-root-router.test.cjs",
-      ".skilled/skills/system-skill-advisor/runtime/tests/parent-skill-check-fixtures.vitest.ts",
-      ".skilled/skills/sk-code/sk-code-skilled/scripts/run-all-drift-guards.sh"
+      ".skilled/skills/sk-code/sk-code-skilled/scripts/run-all-drift-guards.sh",
+      "scratch/canary-assert.cjs"
     ],
     "entities": [
       {
@@ -154,15 +154,15 @@
         "source": "derived"
       },
       {
-        "name": "parent-skill-check-fixtures.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skill-advisor/runtime/tests/parent-skill-check-fixtures.vitest.ts",
-        "source": "derived"
-      },
-      {
         "name": "run-all-drift-guards.sh",
         "kind": "script",
         "path": ".skilled/skills/sk-code/sk-code-skilled/scripts/run-all-drift-guards.sh",
+        "source": "derived"
+      },
+      {
+        "name": "canary-assert.cjs",
+        "kind": "file",
+        "path": "scratch/canary-assert.cjs",
         "source": "derived"
       },
       {
@@ -204,7 +204,7 @@
     ],
     "causal_summary": "At stage two, requests that ask for restraint reach no sk-code mode",
     "created_at": "2026-10-10T06:56:28Z",
-    "last_save_at": "2026-11-10T05:20:13.705Z",
+    "last_save_at": "2026-12-11T15:08:51.265Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,12 +214,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:0bf5bbabcbcd8ab24bec3cd5fae971c8946b6d0d700ccbd9d64edf04fda7a115",
+    "source_fingerprint": "sha256:c11cf81a00cbe3870d199444861d10f22e037770b16113479b517b9d5fc5f6d5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "dff630d6440e62b5471c8052e1e24b5e8c41eddc278814e7f4a468a677a17317",
-      "plan.md": "6da9859003290a877746430688261939594737f68cd692878f622f27b2d602bb",
-      "tasks.md": "2f507171c5907cdd5842010d761a1cf6c46f907159b64e04e08c2e724bc0c821",
+      "plan.md": "0899d8c403e5193c030ba01eb66f496792c071ec704fd8b64cace3360fa3ae7b",
+      "tasks.md": "55fde41c836163ebe4c5130aa64ce08f4a8ab6c2436eedabb0dfd59b52afdd54",
       "implementation-summary.md": "19e531dafcb368c2901c9f25acafb8cbcc719fa96f6112bbfe4982ff04af3a42"
     },
     "last_active_at": null

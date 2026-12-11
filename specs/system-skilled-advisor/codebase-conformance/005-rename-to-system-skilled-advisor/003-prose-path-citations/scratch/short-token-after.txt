@@ -23,9 +23,7 @@
 .skilled/hooks/directive-lifecycle/README.md:1
 .skilled/hooks/injection-contract.md:2
 .skilled/skills/.state/advisor/README.md:3
-.skilled/skills/cli-classifier/manual-testing-playbook/hub-routing/jev-request-stays-with-cli-jev.md:2
-.skilled/skills/cli-classifier/manual-testing-playbook/hub-routing/out-of-domain-resolves-nothing.md:2
-.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-advisor-uptake.md:2
+.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-advisor-uptake.md:2
 .skilled/skills/mcp-browser-use/mcp-chrome-devtools/SKILL.md:1
 .skilled/skills/mcp-code-mode/SKILL.md:2
 .skilled/skills/sk-code/sk-code-review/manual-testing-playbook/user-authored-modes/user-security-surface-two-stage.md:2

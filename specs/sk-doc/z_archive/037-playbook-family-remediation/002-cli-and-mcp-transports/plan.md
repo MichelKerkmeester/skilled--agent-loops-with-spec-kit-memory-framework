@@ -18,7 +18,7 @@ _memory:
     next_safe_action: "None; phase complete"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration"
+      - ".opencode/skills/system-cli-orchestration"
       - ".opencode/skills/mcp-tooling"
     session_dedup:
       fingerprint: "sha256:abfad6186f12cc308d551ea603bfd80a74ad5ef97d0dd3a5b1f526ba465ba16b"

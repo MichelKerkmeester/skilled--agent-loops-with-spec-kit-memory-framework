@@ -18,7 +18,7 @@ _memory:
     key_files:
       - ".opencode/skills/system-deep-loop/deep-alignment/assets/command-benchmark/command-benchmark-matrix.json"
       - ".opencode/skills/system-deep-loop/deep-alignment/scripts/command-benchmark/run-command-behavior-matrix.cjs"
-      - ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md"
+      - ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "deep-loop-035-015-command-benchmark-opencode-session"
@@ -84,5 +84,5 @@ isolated worktree with the frozen legs held byte-stable throughout. Resume follo
 ## 7. RELATED DOCUMENTS
 
 - Parent program: `../` (`035-command-surface-benchmark`).
-- Dispatch contract: `.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md`.
+- Dispatch contract: `.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md`.
 - Phase children: `001-driver-leg-and-matrix-schema/`, `002-scheduler-opencode-dispatch/`, `003-integration-evidence-and-tests/`.

@@ -59,15 +59,15 @@ $ node specs/system-skill-advisor/routing-and-scoring/012-deep-loop-command-offe
 V6 [exit 0 live] n=3 amb=false | system-deep-loop c=0.9471 u=0.12 route/single/review cmd=- pol=- kind=skill || 2: sk-code c=0.82 cmd=- pol=- || 3: system-spec-kit c=0.82
 H1a [exit 0 live] n=3 amb=true | system-deep-loop c=0.95 u=0.16 route/single/review cmd=- pol=- kind=skill || 2: sk-doc c=0.9449 cmd=- pol=- || 3: sk-code c=0.9316
 H1b [exit 0 live] n=3 amb=false | system-deep-loop c=0.9008 u=0.12 route/single/research cmd=- pol=- kind=skill || 2: system-spec-kit c=0.82 cmd=- pol=- || 3: mcp-tooling c=0.82
-E1 [exit 0 live] n=3 amb=true | system-deep-loop c=0.82 u=0.2 defer/-/- cmd=- pol=- kind=skill FLOORED || 2: cli-external-orchestration c=0.819 cmd=- pol=- || 3: sk-code c=0.82
-E3 [exit 0 live] n=3 amb=true | system-deep-loop c=0.8756 u=0.16 defer/-/- cmd=- pol=- kind=skill || 2: cli-external-orchestration c=0.8746 cmd=- pol=- || 3: sk-code c=0.8651
+E1 [exit 0 live] n=3 amb=true | system-deep-loop c=0.82 u=0.2 defer/-/- cmd=- pol=- kind=skill FLOORED || 2: system-cli-orchestration c=0.819 cmd=- pol=- || 3: sk-code c=0.82
+E3 [exit 0 live] n=3 amb=true | system-deep-loop c=0.8756 u=0.16 defer/-/- cmd=- pol=- kind=skill || 2: system-cli-orchestration c=0.8746 cmd=- pol=- || 3: sk-code c=0.8651
 R2 [exit 0 live] n=1 amb=false | system-spec-kit c=0.82 u=0.18 -/-/- cmd=- pol=- kind=skill FLOORED
 V2 [exit 0 live] n=3 amb=false | sk-code c=0.95 u=0.12 route/single/sk-code-review cmd=- pol=- kind=skill || 2: sk-git c=0.8435 cmd=- pol=- || 3: system-deep-loop c=0.82
 V4 [exit 0 live] n=1 amb=false | sk-code c=0.82 u=0.16 route/single/sk-code-review cmd=- pol=- kind=skill FLOORED
 H7 [exit 0 live] n=0 amb=false | NONE
 H10 [exit 0 live] n=1 amb=false | sk-code c=0.82 u=0.16 route/single/sk-code-review cmd=- pol=- kind=skill FLOORED
 R7 [exit 0 live] n=2 amb=true | system-deep-loop c=0.8545 u=0.16 route/single/research cmd=/deep:research pol=ask kind=skill || 2: sk-code c=0.8349 cmd=- pol=-
-N9 [exit 0 live] n=3 amb=false | system-deep-loop c=0.9073 u=0.12 route/single/research cmd=/deep:research pol=ask kind=skill || 2: cli-external-orchestration c=0.82 cmd=- pol=- || 3: sk-doc c=0.82
+N9 [exit 0 live] n=3 amb=false | system-deep-loop c=0.9073 u=0.12 route/single/research cmd=/deep:research pol=ask kind=skill || 2: system-cli-orchestration c=0.82 cmd=- pol=- || 3: sk-doc c=0.82
 V3 [exit 0 live] n=2 amb=true | system-deep-loop c=0.8619 u=0.16 defer/-/- cmd=- pol=- kind=skill needsMode || 2: system-spec-kit c=0.8261 cmd=- pol=-
 V8 [exit 0 live] n=2 amb=true | system-deep-loop c=0.95 u=0.16 defer/-/- cmd=- pol=- kind=skill needsMode || 2: sk-code c=0.95 cmd=- pol=-
 V5 [exit 0 live] n=3 amb=false | sk-code c=0.95 u=0.12 route/single/sk-code-review cmd=- pol=- kind=skill || 2: system-deep-loop c=0.82 cmd=- pol=- || 3: sk-doc c=0.82
@@ -80,26 +80,26 @@ A4 [exit 0 live] n=0 amb=false | NONE
 A8 [exit 0 live] n=0 amb=false | NONE
 H6 [exit 0 live] n=2 amb=false | sk-doc c=0.8866 u=0.12 route/single/sk-create-quality-control cmd=- pol=- kind=skill || 2: sk-code c=0.82 cmd=- pol=-
 H8 [exit 0 live] n=1 amb=false | system-spec-kit c=0.82 u=0.16 -/-/- cmd=- pol=- kind=skill FLOORED
-H9 [exit 0 live] n=3 amb=false | system-spec-kit c=0.82 u=0.22 -/-/- cmd=- pol=- kind=skill FLOORED || 2: cli-external-orchestration c=0.82 cmd=- pol=- || 3: sk-doc c=0.82
-R1 [exit 0 live] n=3 amb=false | system-deep-loop c=0.9407 u=0.12 route/single/research cmd=/deep:research pol=ask kind=skill || 2: cli-external-orchestration c=0.82 cmd=- pol=- || 3: system-spec-kit c=0.82
+H9 [exit 0 live] n=3 amb=false | system-spec-kit c=0.82 u=0.22 -/-/- cmd=- pol=- kind=skill FLOORED || 2: system-cli-orchestration c=0.82 cmd=- pol=- || 3: sk-doc c=0.82
+R1 [exit 0 live] n=3 amb=false | system-deep-loop c=0.9407 u=0.12 route/single/research cmd=/deep:research pol=ask kind=skill || 2: system-cli-orchestration c=0.82 cmd=- pol=- || 3: system-spec-kit c=0.82
 R5 [exit 0 live] n=1 amb=false | system-deep-loop c=0.9089 u=0.12 route/single/research cmd=/deep:research pol=ask kind=skill
 V1 [exit 0 live] n=3 amb=true | system-deep-loop c=0.95 u=0.12 route/single/review cmd=/deep:review pol=ask kind=skill || 2: system-skill-advisor c=0.8838 cmd=- pol=- || 3: sk-code c=0.95
-E2 [exit 0 live] n=3 amb=true | system-deep-loop c=0.9372 u=0.16 route/single/review cmd=/deep:review pol=ask kind=skill || 2: cli-external-orchestration c=0.9362 cmd=- pol=- || 3: sk-doc c=0.9006
-E4 [exit 0 live] n=3 amb=true | system-deep-loop c=0.881 u=0.12 route/single/research cmd=/deep:research pol=ask kind=skill || 2: cli-external-orchestration c=0.88 cmd=- pol=- || 3: sk-prompt c=0.82
-E5 [exit 0 live] n=3 amb=true | system-deep-loop c=0.914 u=0.12 route/single/research cmd=/deep:research pol=ask kind=skill || 2: cli-external-orchestration c=0.913 cmd=- pol=- || 3: mcp-tooling c=0.82
-E6 [exit 0 live] n=3 amb=true | system-deep-loop c=0.95 u=0.16 route/single/review cmd=/deep:review pol=ask kind=skill || 2: cli-external-orchestration c=0.949 cmd=- pol=- || 3: sk-code c=0.88
+E2 [exit 0 live] n=3 amb=true | system-deep-loop c=0.9372 u=0.16 route/single/review cmd=/deep:review pol=ask kind=skill || 2: system-cli-orchestration c=0.9362 cmd=- pol=- || 3: sk-doc c=0.9006
+E4 [exit 0 live] n=3 amb=true | system-deep-loop c=0.881 u=0.12 route/single/research cmd=/deep:research pol=ask kind=skill || 2: system-cli-orchestration c=0.88 cmd=- pol=- || 3: sk-prompt c=0.82
+E5 [exit 0 live] n=3 amb=true | system-deep-loop c=0.914 u=0.12 route/single/research cmd=/deep:research pol=ask kind=skill || 2: system-cli-orchestration c=0.913 cmd=- pol=- || 3: mcp-tooling c=0.82
+E6 [exit 0 live] n=3 amb=true | system-deep-loop c=0.95 u=0.16 route/single/review cmd=/deep:review pol=ask kind=skill || 2: system-cli-orchestration c=0.949 cmd=- pol=- || 3: sk-code c=0.88
 F3 [exit 0 live] n=2 amb=true | system-deep-loop c=0.9283 u=0.16 route/single/review cmd=/deep:review pol=ask kind=skill || 2: sk-code c=0.95 cmd=- pol=-
 F4 [exit 0 live] n=1 amb=false | system-deep-loop c=0.9059 u=0.12 route/single/research cmd=/deep:research pol=ask kind=skill
-F5 [exit 0 live] n=3 amb=false | system-deep-loop c=0.95 u=0.12 route/single/review cmd=/deep:review pol=ask kind=skill || 2: sk-code c=0.832 cmd=- pol=- || 3: cli-external-orchestration c=0.82
-F6 [exit 0 live] n=3 amb=false | system-deep-loop c=0.95 u=0.12 route/single/review cmd=/deep:review pol=ask kind=skill || 2: sk-code c=0.878 cmd=- pol=- || 3: cli-external-orchestration c=0.82
+F5 [exit 0 live] n=3 amb=false | system-deep-loop c=0.95 u=0.12 route/single/review cmd=/deep:review pol=ask kind=skill || 2: sk-code c=0.832 cmd=- pol=- || 3: system-cli-orchestration c=0.82
+F6 [exit 0 live] n=3 amb=false | system-deep-loop c=0.95 u=0.12 route/single/review cmd=/deep:review pol=ask kind=skill || 2: sk-code c=0.878 cmd=- pol=- || 3: system-cli-orchestration c=0.82
 F8 [exit 0 live] n=1 amb=false | system-deep-loop c=0.9356 u=0.12 route/single/research cmd=/deep:research pol=ask kind=skill
 F12 [exit 0 live] n=3 amb=true | system-deep-loop c=0.934 u=0.16 defer/-/- cmd=/deep:review pol=ask kind=skill || 2: sk-code c=0.95 cmd=- pol=- || 3: sk-doc c=0.82
-F13 [exit 0 live] n=3 amb=true | system-deep-loop c=0.82 u=0.16 defer/-/- cmd=/deep:research pol=ask kind=skill FLOORED || 2: cli-external-orchestration c=0.819 cmd=- pol=- || 3: sk-prompt c=0.82
+F13 [exit 0 live] n=3 amb=true | system-deep-loop c=0.82 u=0.16 defer/-/- cmd=/deep:research pol=ask kind=skill FLOORED || 2: system-cli-orchestration c=0.819 cmd=- pol=- || 3: sk-prompt c=0.82
 H1e [exit 0 live] n=3 amb=false | system-deep-loop c=0.95 u=0.12 route/single/review cmd=/deep:review pol=ask kind=skill || 2: system-spec-kit c=0.8938 cmd=- pol=- || 3: sk-code c=0.82
-X1 [exit 0 live] n=2 amb=false | system-deep-loop c=0.9438 u=0.12 route/single/research cmd=/deep:research pol=ask kind=skill || 2: cli-external-orchestration c=0.82 cmd=- pol=-
+X1 [exit 0 live] n=2 amb=false | system-deep-loop c=0.9438 u=0.12 route/single/research cmd=/deep:research pol=ask kind=skill || 2: system-cli-orchestration c=0.82 cmd=- pol=-
 X2 [exit 0 live] n=2 amb=false | system-deep-loop c=0.9494 u=0.12 route/single/review cmd=/deep:review pol=ask kind=skill || 2: sk-code c=0.8312 cmd=- pol=-
 N1 [exit 0 live] n=3 amb=false | sk-doc c=0.95 u=0.12 route/single/sk-create-readme cmd=- pol=- kind=skill || 2: sk-code c=0.82 cmd=- pol=- || 3: system-spec-kit c=0.82
-N2 [exit 0 live] n=2 amb=false | system-deep-loop c=0.8706 u=0.16 defer/-/- cmd=- pol=- kind=skill || 2: cli-external-orchestration c=0.82 cmd=- pol=-
+N2 [exit 0 live] n=2 amb=false | system-deep-loop c=0.8706 u=0.16 defer/-/- cmd=- pol=- kind=skill || 2: system-cli-orchestration c=0.82 cmd=- pol=-
 N3 [exit 0 live] n=1 amb=false | sk-code c=0.899 u=0.12 route/surfaceBundle/sk-code-review+sk-code-skilled cmd=- pol=- kind=skill
 N4 [exit 0 live] n=1 amb=false | sk-git c=0.8608 u=0.12 -/-/- cmd=- pol=- kind=skill
 N5 [exit 0 live] n=1 amb=false | sk-git c=0.9451 u=0.12 -/-/- cmd=- pol=- kind=skill
@@ -118,7 +118,7 @@ H5 [exit 0 live] n=3 amb=true | sk-code c=0.95 u=0.16 route/single/sk-code-revie
 H3b [exit 0 live] n=1 amb=false | system-deep-loop c=0.82 u=0.16 defer/-/- cmd=- pol=- kind=skill FLOORED
 K1 [exit 0 live] n=1 amb=false | sk-prompt c=0.8217 u=0.12 -/-/- cmd=- pol=- kind=skill
 K2 [exit 0 live] n=0 amb=false | NONE
-K3 [exit 0 live] n=3 amb=false | system-deep-loop c=0.82 u=0.2 defer/-/- cmd=- pol=- kind=skill FLOORED || 2: cli-external-orchestration c=0.82 cmd=- pol=- || 3: system-spec-kit c=0.82
+K3 [exit 0 live] n=3 amb=false | system-deep-loop c=0.82 u=0.2 defer/-/- cmd=- pol=- kind=skill FLOORED || 2: system-cli-orchestration c=0.82 cmd=- pol=- || 3: system-spec-kit c=0.82
 K5 [exit 0 live] n=3 amb=false | sk-code c=0.9023 u=0.12 route/single/sk-code-review cmd=- pol=- kind=skill || 2: system-deep-loop c=0.82 cmd=- pol=- || 3: sk-doc c=0.82
 K6 [exit 0 live] n=3 amb=true | system-spec-kit c=0.95 u=0.16 -/-/- cmd=- pol=- kind=skill || 2: sk-code c=0.9003 cmd=- pol=- || 3: system-deep-loop c=0.82
 N7 [exit 0 live] n=1 amb=false | command-doctor-deep-loop c=0.8 u=0.34 -/-/- cmd=/doctor:deep-loop pol=run kind=command

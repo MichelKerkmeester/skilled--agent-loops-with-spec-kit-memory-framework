@@ -195,7 +195,7 @@
     ],
     "causal_summary": "A hub's `ROUTER.md` advertises the phrases that reach it, and for 173 of 439 such phrases across six hubs that claim was false",
     "created_at": "2026-09-07T05:02:02Z",
-    "last_save_at": "2026-11-29T20:03:25.978Z",
+    "last_save_at": "2026-12-11T15:09:18.467Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,11 +206,11 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9032978836cabffdf5a564011abec6970a9100079ececa70e9fe12ea85b82769",
+    "source_fingerprint": "sha256:651ec529592913e90cde4c2b39bd0ab01fc34f7c1abcc7f4762c342de4211a7d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "1e0727f74f9ef4ac8e2adf87558617790c79ae91fb4d7875142fa3d9a76321fb",
-      "plan.md": "d92be42afc48206add889ad42647fc8ea30f814013e0622dabe7c306ef633814",
+      "plan.md": "721f847f3ff422ac2c106327d8ca10cdfea2be734189f32d3d4086d277e5a319",
       "tasks.md": "6ce3c8849ff77564db5b80b42f1611d7de3ece0102e2cfa4db9bdbfa866875c4",
       "decision-record.md": "b39a6246f714c33352d93955a17083c8ec16c6c360bbde242ea007f2ddec53aa",
       "implementation-summary.md": "e5ad1f9304233e00dfb373d9d81fc96b12c1ed7b578d00c3d05f24094fcdc589"

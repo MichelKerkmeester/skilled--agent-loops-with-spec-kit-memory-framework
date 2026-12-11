@@ -26,7 +26,6 @@ Actionable findings:
 - .opencode/plugins/lib/opencode-goal-core.js:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
 - .opencode/plugins/lib/tool-identity.js:1 [JS-USE-STRICT] [WARN] Missing `'use strict';` near file top. Fix: Add `'use strict';` within the first 40 lines for JS runtime scripts.
 - .pi/extensions/ask-surface-guard.ts:1 [TS-MODULE-HEADER] [ERROR] Missing TypeScript module header marker (`MODULE:`) near file top. Fix: Add the standard TS header block with `MODULE:` in the first 40 lines.
-- .pi/extensions/classifier-injection-screen.ts:1 [TS-MODULE-HEADER] [ERROR] Missing TypeScript module header marker (`MODULE:`) near file top. Fix: Add the standard TS header block with `MODULE:` in the first 40 lines.
 - .pi/extensions/completion-evidence.ts:1 [TS-MODULE-HEADER] [ERROR] Missing TypeScript module header marker (`MODULE:`) near file top. Fix: Add the standard TS header block with `MODULE:` in the first 40 lines.
 - .pi/extensions/decision-capture.ts:1 [TS-MODULE-HEADER] [ERROR] Missing TypeScript module header marker (`MODULE:`) near file top. Fix: Add the standard TS header block with `MODULE:` in the first 40 lines.
 - .pi/extensions/dispatch-audit.ts:1 [TS-MODULE-HEADER] [ERROR] Missing TypeScript module header marker (`MODULE:`) near file top. Fix: Add the standard TS header block with `MODULE:` in the first 40 lines.

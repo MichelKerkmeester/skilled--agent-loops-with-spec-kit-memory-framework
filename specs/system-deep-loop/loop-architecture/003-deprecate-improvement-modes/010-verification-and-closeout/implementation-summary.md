@@ -45,7 +45,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-The derived surfaces that still named the retired modes are regenerated: the trigger index and its three sidecar fixtures, eight Hermes skill mirrors and the advisor skill graph. The three compiled deep command contracts and the deep-loop and cli-external-orchestration activation manifests are refreshed after late source edits. The zero-reference search found four live files no earlier phase owned; they are fixed.
+The derived surfaces that still named the retired modes are regenerated: the trigger index and its three sidecar fixtures, eight Hermes skill mirrors and the advisor skill graph. The three compiled deep command contracts and the deep-loop and system-cli-orchestration activation manifests are refreshed after late source edits. The zero-reference search found four live files no earlier phase owned; they are fixed.
 
 ### Phase 10: verification-and-closeout
 
@@ -57,7 +57,7 @@ The derived surfaces that still named the retired modes are regenerated: the tri
 | `.hermes/skills/*/SKILL.md` (8) | Regenerated | Mirrors of edited skills |
 | Advisor `skill-graph.json` | Regenerated | Eight retired routing signals dropped, nothing added |
 | `deep-{ai-council,research,review}.contract.md` | Regenerated | Fresh source digests after the hub version bump |
-| Deep-loop and cli-external-orchestration activation manifests and their authored copies | Refreshed | Late source edits |
+| Deep-loop and system-cli-orchestration activation manifests and their authored copies | Refreshed | Late source edits |
 | `.skilled/bin/agent-mirror-crosswalk.md` | Modified | Retired agent and dead link removed |
 | sk-create-skill parent-skill template and nested-packets reference | Modified | Unsupported `improvement-host`, `loopHostMode` and `externalLoopOwner` removed |
 | `lifecycle-taxonomy-yaml-parity.vitest.ts` | Modified | Stale comment |
@@ -91,7 +91,7 @@ The orchestrator ran each generator after checking its output against the commit
 | Deep-loop runtime vitest | 0 (2896 passed) | 0 (164 files, 2710 passed; lane tests deleted) |
 | Advisor vitest | 7 failed | 2 failed, both pre-existing and improved |
 | Advisor regression | 92/94 | 82/84, same `P0-CHROME-002` |
-| Bin vitest | 1 failure (`cli-classifier` move simulation) | Same exit code, but the move simulation also lost `system-deep-loop`; found and fixed in phase 011 |
+| Bin vitest | 1 failure (move simulation) | Same exit code, but the move simulation also lost `system-deep-loop`; found and fixed in phase 011 |
 | Broken-move drill | 2 (symlink loop) | Same |
 | Runtime validators | doc drift + `verify-authority` 2 | `verify-authority` 2 only |
 | Deleted packet suite | 5 timeouts | Packet gone |

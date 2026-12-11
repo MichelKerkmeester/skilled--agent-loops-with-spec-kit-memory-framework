@@ -198,7 +198,7 @@
     ],
     "causal_summary": "The 549 legacy skill changelogs span several older styles, and a model asked to rewrite them can drop or invent facts",
     "created_at": "2026-09-24T16:53:59Z",
-    "last_save_at": "2026-11-10T05:26:23.757Z",
+    "last_save_at": "2026-12-11T15:08:56.828Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -209,13 +209,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e8aa642df9f4763884e5c51b667e6cc665f1177915861b6d23ab95988bc61b3d",
+    "source_fingerprint": "sha256:90b1cbef3648d8b5d985c8d174277a073396d232fc40d8cde01446a292109ec4",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "288396f64f2de2746ba93011a6ef73abe7ea681d8c309fd133e3741ea65c1db9",
+      "spec.md": "0330b9785d52fceefce28ea8c4367daa9591f963467446a81c9f88cb42e93a49",
       "plan.md": "3cb7593455cb5462cbe37d6b87207cffe4e3fad6aafae3277d35b957a621f86b",
       "tasks.md": "b4e27281cd7827f0906852fbb227733cd202b1ddf59774eb40d8b000a6dffccd",
-      "implementation-summary.md": "831a06091a647953cee2bfafb5843dbf375adde3952a61f8cf9b851198b6af8e"
+      "implementation-summary.md": "d937f1e52dc99b5d413f48753823936b3d8c6c0b967e137b9a1acdf72a5427fc"
     },
     "last_active_at": null
   }

@@ -45,10 +45,9 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".opencode/skills/cli-external-orchestration/cli-cursor/README.md",
-      ".opencode/skills/cli-external-orchestration/cli-cursor/changelog/v1.2.0.0.md",
-      ".opencode/skills/mcp-tooling/mcp-obsidian/README.md",
-      ".opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md"
+      ".opencode/skills/system-cli-orchestration/cli-cursor/README.md",
+      ".opencode/skills/system-cli-orchestration/cli-cursor/changelog/v1.2.0.0.md",
+      ".opencode/skills/mcp-tooling/mcp-obsidian/README.md"
     ],
     "entities": [
       {
@@ -78,19 +77,13 @@
       {
         "name": "README.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-cursor/README.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-cursor/README.md",
         "source": "derived"
       },
       {
         "name": "v1.2.0.0.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-cursor/changelog/v1.2.0.0.md",
-        "source": "derived"
-      },
-      {
-        "name": "skill-readme-template.md",
-        "kind": "doc",
-        "path": ".opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-cursor/changelog/v1.2.0.0.md",
         "source": "derived"
       },
       {
@@ -194,11 +187,17 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
       }
     ],
-    "causal_summary": "The cli-cursor skill README at `.opencode/skills/cli-external-orchestration/cli-cursor/README.md` still carries the older tabular reference-card style",
+    "causal_summary": "The cli-cursor skill README at `.opencode/skills/system-cli-orchestration/cli-cursor/README.md` still carries the older tabular reference-card style",
     "created_at": "2026-08-04T08:34:39.785Z",
-    "last_save_at": "2026-10-07T18:14:19.463Z",
+    "last_save_at": "2026-12-11T15:09:02.350Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +206,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:7a0231c80db1ff8150021682e5d6d49fc7464c99c578c7909bd16abbce306677",
+    "source_fingerprint": "sha256:7e9518657ede25f706bd27b556d34b1e5a57c8ebf5c4345f197bedd879fdab25",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e992c17798e2bfb7f70d5f950f8aa47c1a374ede3ac45e51980a315869a4f69e",
-      "plan.md": "c4717d972e1dd74c530ca4a35802da355f9ab78af1930d57ecd51ab5c6638d08",
-      "tasks.md": "983fbf5c7b8e7d561cc15515233ea8ecbb75a9429c202c9873c43866ad2202d1",
-      "implementation-summary.md": "52cd28838271fc09100fb70da75776ba191c6876d56a359efe81b4815a44856c"
+      "spec.md": "471cec87f3d1ccc87300b8dc9500bdd39bc3acd84fce7d095fcdb1e8dba6be20",
+      "plan.md": "374fd5292a0a5924c4506f52d0cb99bd667d04c4cf801dec9be4671cee1e165c",
+      "tasks.md": "d5b3374d7e24f48d4ba468a11e0394bfbd0927becf9ed122761daaa2c0f9b9fd",
+      "implementation-summary.md": "8badaef039a3cb8876b22cbcbd25901809d109acb521f5d890ea41fcaea85707"
     },
     "last_active_child_id": null,
     "last_active_at": null

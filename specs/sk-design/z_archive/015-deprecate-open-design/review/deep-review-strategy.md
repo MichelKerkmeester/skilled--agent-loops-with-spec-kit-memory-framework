@@ -143,7 +143,7 @@ Deprecate `sk-design-mcp-open-design` completely: confirm the FULL live referenc
 
 ### Bounded Context Snapshot
 
-- **Target pointers:** `.opencode/skills/sk-design/sk-design-mcp-open-design/` (45 files); `.utcp_config.json` (`open_design` entry); sk-design hub docs/JSONs; agents (design, deep-alignment × 4 runtimes); commands (interface/design*, doctor/mcp*, install-guides); deep-alignment adapters; sibling skills (mcp-code-mode, mcp-figma, cli-external-orchestration, sk-code, sk-prompt, sk-doc, system-spec-kit, system-skill-advisor); root docs (README, AGENTS, BARTER); compiled-routing canary fixture.
+- **Target pointers:** `.opencode/skills/sk-design/sk-design-mcp-open-design/` (45 files); `.utcp_config.json` (`open_design` entry); sk-design hub docs/JSONs; agents (design, deep-alignment × 4 runtimes); commands (interface/design*, doctor/mcp*, install-guides); deep-alignment adapters; sibling skills (mcp-code-mode, mcp-figma, system-cli-orchestration, sk-code, sk-prompt, sk-doc, system-spec-kit, system-skill-advisor); root docs (README, AGENTS, BARTER); compiled-routing canary fixture.
 - **Behavior claims to verify:** REQ-001..009 acceptance criteria; zero-residue gate scope; historical-exclusion list correctness; ADR-002 native-dispatch adaptation.
 - **Reuse/conventions:** deep-review state machine (config/JSONL/registry/strategy/deltas/iterations/dashboard/report); LEAF iteration contract (iteration-NNN.md + delta + single JSONL append + strategy edit); final-line verdict contract.
 - **Review risks/gaps:** inventory derived from grep sweeps (variants: hyphen/underscore/spaced/camel); `.pi-subagents/` artifacts and sqlite DBs contain historical matches (excluded); benchmark corpora classification needs adjudication; memory graph unavailable (stale caveat).
@@ -185,7 +185,7 @@ Per-file table populated during initialization (grouped; full allowlist in scrat
 | `.opencode/skills/system-deep-loop/deep-alignment/**` (adapters, catalog, playbook, scripts, tests) | - | - | - | pending |
 | `.opencode/skills/mcp-code-mode/**` | - | - | - | pending |
 | `.opencode/skills/mcp-tooling/mcp-figma/**` | - | - | - | pending |
-| `.opencode/skills/cli-external-orchestration/**` | - | - | - | pending |
+| `.opencode/skills/system-cli-orchestration/**` | - | - | - | pending |
 | `.opencode/skills/sk-code/sk-code-skilled/assets/checklists/mcp-server-authoring.md` | - | - | - | pending |
 | `.opencode/skills/sk-prompt/sk-prompt-improve/**` | - | - | - | pending |
 | `.opencode/skills/sk-doc/**` (fixtures, tests, templates) | - | - | - | pending |

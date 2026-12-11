@@ -131,8 +131,7 @@ Read from each hub's `mode-registry.json` at `8081b58630f`.
 
 | Hub | Packet prefix | `workflowMode` | Commands |
 |---|---|---|---|
-| `cli-external-orchestration` | `cli-` | equals the packet (`cli-codex`) | none |
-| `cli-classifier` | `cli-` | equals the packet (`cli-jev`) | none |
+| `system-cli-orchestration` | `cli-` | equals the packet (`cli-codex`) | none |
 | `mcp-tooling` | `mcp-` | equals the packet (`mcp-figma`) | none |
 | `mcp-browser-use` | `mcp-` | equals the packet (`mcp-chrome-devtools`) | none |
 | `sk-code` | `sk-code-` | equals the packet (`sk-code-review`) | none |
@@ -144,7 +143,7 @@ Read from each hub's `mode-registry.json` at `8081b58630f`.
 What this shows:
 
 - The prefix is a family stem, not always the hub name: `deep-` under `system-deep-loop` and `sk-create-` under `sk-doc`. `skilled-bot-` under `system-skilled-bots` fits that pattern.
-- Seven hubs use `workflowMode` equal to the packet. `system-deep-loop` is the only other hub with short ids beside prefixed packets, and the bots hub mirrors it today.
+- Six hubs use `workflowMode` equal to the packet. `system-deep-loop` is the only other hub with short ids beside prefixed packets, and the bots hub mirrors it today.
 - No hub puts a packet name in a command. All four command-owning hubs keep a short word after the namespace. `/create:sk-skill` does not read `/create:sk-create-skill`, and `/deep:research` does not read `/deep:deep-research`. So option C's `/bots:skilled-bot-creation` has no precedent.
 - The doctrine in `.skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md` calls `workflowMode` the "stable public hub/mode key" (section 4) and says "Workflow packet folders use the hub's naming convention. Prefix workflow packets when the hub family uses a prefix" (section 8). The packet carries the family name and the mode id is the stable key.
 

@@ -45,7 +45,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-The root README describes three deep-loop families and two self-running Jev features. The env examples drop the two Jev switches whose readers are gone. Three benchmark READMEs keep their history but no longer link into the deleted packet. `system-deep-loop` is 1.6.0.0, with a changelog entry, and the operator cheat sheet `BARTER.md` drops the retired command row.
+The root README describes three deep-loop families. The env examples drop two orphan switches. Three benchmark READMEs keep their history but no longer link into the deleted packet. `system-deep-loop` is 1.6.0.0, with a changelog entry, and the operator cheat sheet `BARTER.md` drops the retired command row.
 
 ### Phase 8: docs-and-readmes
 
@@ -53,8 +53,8 @@ The root README describes three deep-loop families and two self-running Jev feat
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `README.md` | Modified | Three loop families; improvement and benchmark sections and commands removed; Jev feature count 2 |
-| `.env.example`, `.skilled/hooks/hook-flags.env.example` | Modified | Two orphan Jev switches removed; `DEEP_LOOP_MIN_OBSERVATIONS` kept with an accurate comment |
+| `README.md` | Modified | Three loop families; improvement and benchmark sections and commands removed |
+| `.env.example`, `.skilled/hooks/hook-flags.env.example` | Modified | Two orphan switches removed; `DEEP_LOOP_MIN_OBSERVATIONS` kept with an accurate comment |
 | Three `benchmark/README.md` files | Modified | Dead links to the deleted packet made plain text |
 | `.skilled/skills/system-deep-loop/changelog/v1.6.0.0.md` | Created | Release note |
 | `.skilled/skills/system-deep-loop/SKILL.md` | Modified | Version 1.6.0.0 |

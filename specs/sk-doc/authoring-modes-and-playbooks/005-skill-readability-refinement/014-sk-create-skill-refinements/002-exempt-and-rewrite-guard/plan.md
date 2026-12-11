@@ -263,7 +263,7 @@ Setup ──► Implementation ──► Verification
 
 - [ ] Read the task's row in `tasks.md`, the requirement it serves in `spec.md` and the review item it cites in `../scratch/review-report.md`
 - [ ] Confirm phase 001 has handed off, shown by its `goal.md` criteria all ticked
-- [ ] Before a worker dispatch, read `.skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md`, `cli-pi/SKILL.md` or `cli-codex/SKILL.md`
+- [ ] Before a worker dispatch, read `.skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md`, `cli-pi/SKILL.md` or `cli-codex/SKILL.md`
 
 ### Execution Rules
 

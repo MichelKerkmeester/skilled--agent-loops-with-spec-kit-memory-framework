@@ -1,9 +1,9 @@
 <!-- dispatch: devin CL-006; ledger: 2026-09-26T22:22:17Z 2026-09-26T22:22:45Z 0 28 -->
 
-STEP 0 — Advisor line captured: `Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
+STEP 0 — Advisor line captured: `Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
 
 Now reading the scenario file.Running the command block exactly as written from the repository root.RESULT: PASS | scenario=CL-006 | runtime=devin-cli
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `mktemp -d` + export `SPECKIT_IPC_SOCKET_DIR`, `SPECKIT_DAEMON_REELECTION=0` | 0 | sandbox socket dir exported | sandbox setup, no host daemon contact | yes |

@@ -100,7 +100,7 @@
       "promptHash": "sha256:f9690ab10a2661b33c183c9981d910a50aa40f5f675e9559f7c9fcf4379b05e5",
       "localTop": "none",
       "nativeTop": "system-deep-loop",
-      "reason": "reviewed 2026-09-23: cli-jev dropped its bare run keyword, so native now reaches the gold system-deep-loop while local still abstains",
+      "reason": "reviewed 2026-09-23: a CLI executor skill dropped its bare run keyword, so native now reaches the gold system-deep-loop while local still abstains",
       "approvedAt": "2026-09-23"
     },
     {
@@ -543,7 +543,7 @@
       "promptHash": "sha256:fdbff56355f1f78508a39aca210cc297428bbc93c7803c31d45b13a9310ee4f2",
       "localTop": "command-speckit-save",
       "nativeTop": "system-spec-kit",
-      "reason": "reviewed 2026-11-05: cli-jev dropped its bare run keyword, so native sits on system-spec-kit; local fires the consolidated save-command bridge command-speckit-save, and the gold system-deep-loop is still reached by neither side",
+      "reason": "reviewed 2026-11-05: a CLI executor skill dropped its bare run keyword, so native sits on system-spec-kit; local fires the consolidated save-command bridge command-speckit-save, and the gold system-deep-loop is still reached by neither side",
       "approvedAt": "2026-09-23"
     },
     {
@@ -554,7 +554,7 @@
       "promptHash": "sha256:5576f5ea921dd63d46f93b988a6b31b973957d9805326aac406fabf100b925cb",
       "localTop": "none",
       "nativeTop": "system-deep-loop",
-      "reason": "reviewed 2026-09-23: cli-jev dropped its bare run keyword, so local moved from cli-jev to abstaining while native still reaches the gold system-deep-loop",
+      "reason": "reviewed 2026-09-23: a CLI executor skill dropped its bare run keyword, so local moved from a CLI executor skill to abstaining while native still reaches the gold system-deep-loop",
       "approvedAt": "2026-09-23"
     },
     {

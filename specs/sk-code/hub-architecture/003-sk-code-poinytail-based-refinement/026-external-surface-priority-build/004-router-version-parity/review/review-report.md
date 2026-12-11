@@ -25,7 +25,7 @@ Review of commits `9d1168bf3a` and `95698b591b` on branch `worktrees/128-router-
   "specSeed": ["the same-class inventory covers every hub SKILL.md and the sk-doc release instructions, not only the files the build edits"],
   "planSeed": ["drop ROUTER.md from the version-authority note of four hub SKILL.md files, from sk-create-changelog step 6 and from examples-and-maintenance.md; regenerate the Hermes copies"],
   "findingClasses": ["class-of-bug"],
-  "affectedSurfacesSeed": ["sk-doc/SKILL.md", "system-deep-loop/SKILL.md", "cli-external-orchestration/SKILL.md", "sk-code/SKILL.md", "sk-create-changelog/SKILL.md", "examples-and-maintenance.md", ".hermes/skills copies"],
+  "affectedSurfacesSeed": ["sk-doc/SKILL.md", "system-deep-loop/SKILL.md", "system-cli-orchestration/SKILL.md", "sk-code/SKILL.md", "sk-create-changelog/SKILL.md", "examples-and-maintenance.md", ".hermes/skills copies"],
   "fixCompletenessRequired": true
 }
 ```
@@ -35,7 +35,7 @@ Review of commits `9d1168bf3a` and `95698b591b` on branch `worktrees/128-router-
 | ID | Sev | Title | Dimension | Evidence | Disposition |
 |----|-----|-------|-----------|----------|-------------|
 | R1-P1-001 | P1 | Three live sk-doc docs still state a hub ROUTER.md carries the release version | correctness, traceability | `sk-create-changelog/SKILL.md:261`, `sk-doc/SKILL.md:17`, `examples-and-maintenance.md:181` | Fix (`695335c9b7`) |
-| R3-P1-001 | P1 | Three more hub SKILL.md version-authority notes make the same claim | traceability | `sk-code/SKILL.md:17`, `system-deep-loop/SKILL.md:14`, `cli-external-orchestration/SKILL.md:17` | Fix (`695335c9b7`) |
+| R3-P1-001 | P1 | Three more hub SKILL.md version-authority notes make the same claim | traceability | `sk-code/SKILL.md:17`, `system-deep-loop/SKILL.md:14`, `system-cli-orchestration/SKILL.md:17` | Fix (`695335c9b7`) |
 
 Finding class for both: class-of-bug. Scope proof after the fix: a sweep of `.skilled`, `.hermes`, `.claude` and `.opencode` (changelogs excluded) for release-version claims on `ROUTER.md` returns only the corrected lines. `mcp-tooling/SKILL.md:19` says "Hub metadata files carry the same value" without naming `ROUTER.md`; it is left as is because it names no Markdown doc.
 

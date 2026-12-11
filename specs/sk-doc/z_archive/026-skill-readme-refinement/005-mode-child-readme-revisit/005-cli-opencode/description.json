@@ -1,14 +1,14 @@
 {
   "level": "2",
   "specFolder": "sk-doc/z_archive/026-skill-readme-refinement/005-mode-child-readme-revisit/005-cli-opencode",
-  "description": "The cli-opencode mode README at `.opencode/skills/cli-external-orchestration/cli-opencode/README.md` still carries the older tabular reference-card",
+  "description": "The cli-opencode mode README at `.opencode/skills/system-cli-orchestration/cli-opencode/README.md` still carries the older tabular reference-card",
   "keywords": [
     "cli-opencode",
     "mode",
     "readme",
     "opencode",
     "skills",
-    "cli-external-orchestration",
+    "system-cli-orchestration",
     "still",
     "carries",
     "older",

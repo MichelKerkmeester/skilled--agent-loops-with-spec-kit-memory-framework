@@ -153,7 +153,7 @@ def map_c():
     slug_of = lambda p: os.path.basename(p).replace("map-c-", "").replace("-code.md", "").replace("-docs.md", "")
 
     # skills order
-    skill_order = ["system-spec-kit", "system-deep-loop", "cli-external-orchestration", "system-skill-advisor",
+    skill_order = ["system-spec-kit", "system-deep-loop", "system-cli-orchestration", "system-skill-advisor",
                    "sk-code", "sk-doc", "mcp-tooling", "sk-design", "sk-vision", "sk-git", "sk-prompt",
                    "mcp-code-mode", "sk-communication"]
     for slug in skill_order:

@@ -49,8 +49,6 @@
       "decision-record.md",
       "implementation-summary.md",
       ".skilled/commands/assets/local-doc-alignment/topics.json",
-      ".skilled/crates/bots-tui/README.md",
-      ".skilled/crates/README.md",
       "runtime/vitest.config.ts",
       ".skilled/bin/bots.cjs",
       ".github/workflows/bots-runtime.yml",
@@ -60,7 +58,9 @@
       "runtime/lib/README.md",
       ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md",
       "design/records.md",
-      "evidence/README.md"
+      "evidence/README.md",
+      "design/state-machines.md",
+      "design/sequences.md"
     ],
     "entities": [
       {
@@ -112,12 +112,6 @@
         "source": "derived"
       },
       {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/README.md",
-        "source": "derived"
-      },
-      {
         "name": "vitest.config.ts",
         "kind": "code",
         "path": "runtime/vitest.config.ts",
@@ -154,6 +148,12 @@
         "source": "derived"
       },
       {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/lib/README.md",
+        "source": "derived"
+      },
+      {
         "name": "ENV-REFERENCE.md",
         "kind": "doc",
         "path": ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md",
@@ -163,6 +163,18 @@
         "name": "records.md",
         "kind": "doc",
         "path": "design/records.md",
+        "source": "derived"
+      },
+      {
+        "name": "state-machines.md",
+        "kind": "doc",
+        "path": "design/state-machines.md",
+        "source": "derived"
+      },
+      {
+        "name": "sequences.md",
+        "kind": "doc",
+        "path": "design/sequences.md",
         "source": "derived"
       },
       {
@@ -194,23 +206,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Problem Statement Phases",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Phases 001 to 013 change the bots CLI, the runtime modules and the skill's own docs, and nothing in the packet checks either against the standard it is held to",
     "created_at": "2026-11-25T19:32:29Z",
-    "last_save_at": "2026-12-03T16:05:01.325Z",
+    "last_save_at": "2026-12-11T15:09:20.125Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,11 +222,11 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:43f6451c9354779f1f89dbcaf4f5848347c74c945b1003e230f62c1c9fcf95ba",
+    "source_fingerprint": "sha256:393a5d6d9f903052bf07bbe5d9b6b4084a251bc62bd25f94aebea7fd19e32e72",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "03f1dd79aea7666bead952dd72683723fd74b11f5bfe6e9a80838fc214df5c48",
-      "plan.md": "49af01fc3fd6be9cd3bbfa782e9d74a0bf8c22903c50a955f9de2ba0dd3dc001",
+      "spec.md": "58fd1d382fc6286dd8bca9fe1cffb70c6c54092b0e1853228a12fcde7c5dbe24",
+      "plan.md": "87681c8497641e13f01626b36bd658a3a0994e7567fa5ff62d1285ff53ea04ec",
       "tasks.md": "8116913b4a2f9defe1d796b3316afc61f3818521af7c848a266662c2e52f8f02",
       "decision-record.md": "d4db6bf7c8ef691222ea27ae4f0987b75be068e50f71f250d6ea069de089b370",
       "implementation-summary.md": "ca78a982190defaa964f6ee4dc7c8421af1d7b93ded996bd03d13e44914956dc"

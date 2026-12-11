@@ -43,7 +43,7 @@ Perfect skill routing across the fleet: why a phrase a hub's router advertises f
 - Not lowering the confidence threshold (0.8): considered and rejected upstream; trades one failure mode for a worse one.
 - Not adding vocabulary to any hub. This is research; a later packet implements.
 - Not producing an implementation plan, spec, or task list. Findings only.
-- Not re-deriving the measured facts given as inputs in the dispatch prompt (advisor generation 679: 439 declared phrases, 19 wrong-hub, 136 no-reach; description.json keywords move nothing; 0.8 bar with many passes at exactly 0.82; sk-design 159 intent_signals vs cli-external-orchestration 29 for 51 router phrases).
+- Not re-deriving the measured facts given as inputs in the dispatch prompt (advisor generation 679: 439 declared phrases, 19 wrong-hub, 136 no-reach; description.json keywords move nothing; 0.8 bar with many passes at exactly 0.82; sk-design 159 intent_signals vs system-cli-orchestration 29 for 51 router phrases).
 
 ## 5. STOP CONDITIONS
 - config.maxIterations (5) reached, with stopReason maxIterationsReached recorded at synthesis (forced-depth stop policy).
@@ -130,7 +130,7 @@ Iteration 1: Angle 1 -- the scorer's shape. Locate the scoring function under .o
 
 ### Bounded Context Snapshot
 
-- Source pointers: scorer under .opencode/skills/system-skill-advisor/mcp-server/ (advisor-server.ts, lib/, handlers/); per-hub contracts at .opencode/skills/<hub>/{graph-metadata.json,hub-router.json,ROUTER.md,mode-registry.json} for sk-design, sk-doc, sk-code, mcp-tooling, system-deep-loop, cli-external-orchestration; reachability probe at .opencode/skills/sk-doc/sk-create-skill/scripts/ci-router-vocabulary-reach.cjs; compiled router at .opencode/bin/compiled-route.cjs.
+- Source pointers: scorer under .opencode/skills/system-skill-advisor/mcp-server/ (advisor-server.ts, lib/, handlers/); per-hub contracts at .opencode/skills/<hub>/{graph-metadata.json,hub-router.json,ROUTER.md,mode-registry.json} for sk-design, sk-doc, sk-code, mcp-tooling, system-deep-loop, system-cli-orchestration; reachability probe at .opencode/skills/sk-doc/sk-create-skill/scripts/ci-router-vocabulary-reach.cjs; compiled router at .opencode/bin/compiled-route.cjs.
 - Prior work to read, not repeat: specs/sk-design/018-sk-design-parent-v2/011-router-vocabulary-repair/scratch/ (raw per-hub scans, compiled-routing gap note).
 - Integration points: advisor daemon (skill-graph-daemon-lease.sqlite under .opencode/skills/.state/advisor/), hub hub-router.json INTENT_SIGNALS blocks, graph-metadata.json intent_signals arrays.
 - Constraints and risks: reads anywhere, writes only inside the lineage directory; no generate-context.js, no validate.sh, no git writes; reducer CLI resolves outside the lineage so reducer steps are fulfilled inline.

@@ -40,7 +40,7 @@ contextType: "implementation"
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [x] T003 [P] PP-02 to PP-08: the seven cli-external-orchestration packages, 135 warnings (`.skilled/skills/cli-external-orchestration/*/manual-testing-playbook/`) Evidence: commit `f30918f94b`, all seven packages print 0 except cli-cursor at 1 (RM-1)
+- [x] T003 [P] PP-02 to PP-08: the seven system-cli-orchestration packages, 135 warnings (`.skilled/skills/system-cli-orchestration/*/manual-testing-playbook/`) Evidence: commit `f30918f94b`, all seven packages print 0 except cli-cursor at 1 (RM-1)
 - [x] T004 [P] PP-28: system-spec-kit, 30 warnings (`.skilled/skills/system-spec-kit/manual-testing-playbook/`) Evidence: commit `cd34e1fbbe`, 30 to 0
 - [x] T005 [P] PP-13 to PP-16 and PP-23: sk-code and sk-vision packages Evidence: commit `3be9030128`
 - [x] T006 [P] PP-01, PP-09 to PP-12, PP-17 to PP-22, PP-24 to PP-27: the remaining packages Evidence: commits `3be9030128` and `cd34e1fbbe`

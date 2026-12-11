@@ -31,7 +31,7 @@ Implemented and verified. No production files changed; only the two permitted te
 | `validate.sh` | Own-location `runtime/cli/lib/validator-registry.json`, `runtime/dist/.../orchestrator.js`, `runtime/cli/lib/dist-freshness.cjs`, rules/templates, `.skilled/hooks/shared/hook-flags.sh` | Packet files only during Draft auto-repair; may write a dist-freshness cache beside the dist entry | Temp copy |
 | `sweep-track-roots.mjs` | `../lib/track-roots.mjs`; specs root by walking up from cwd | Nothing (read-only) | Temp copy |
 | `refresh-track-roots.mjs` | `../lib/track-roots.mjs`; specs root from cwd | Track/sub-track `graph-metadata.json`, sub-track `z_archive/.gitkeep`, under cwd’s specs | Temp copy |
-| `cite-drift-scan.mjs` | `./classifier-cite-drift-scan.mjs`, which loads `../../../cli-classifier/shared/scripts/jev-*.mjs`; own-location `REPO_ROOT` and default redirects path | The explicit `--rebuild-redirects` path; runs `git -C <own-location repo root>` | Temp copy |
+| `cite-drift-scan.mjs` | Own-location `REPO_ROOT` and default redirects path | The explicit `--rebuild-redirects` path; runs `git -C <own-location repo root>` | Temp copy |
 | `generate-trigger-index.mjs` | `./lib/*`, `../../hooks/lib/workspace/repo-root.mjs`, `../lib/esm-entry.mjs` | Default index at `<own skill>/runtime/data/trigger-index.json`; sidecars under `<own dir>/fixtures/` | Temp copy |
 
 `generate-trigger-index` and `validate.sh` are the two that can write under their own location (index/sidecars and the freshness cache); both run from copies. `node_modules` is symlinked, with the `@spec-kit` entries pointed at the temp copies.

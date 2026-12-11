@@ -204,7 +204,7 @@
     ],
     "causal_summary": "Section 0.1 of `prompt-improver.md` denies Opus and Fable on any route and tells an ineligible model to refuse the work",
     "created_at": "2026-11-14T20:19:24Z",
-    "last_save_at": "2026-11-19T17:35:19.977Z",
+    "last_save_at": "2026-12-11T10:13:28.694Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,14 +214,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:37da2bf5f8a95b7d4b7f9adce92e101920fdd831ac4d5c615b4deddd1258e2a0",
+    "source_fingerprint": "sha256:5a641c82bd644b963b6d5af7049d14fac7712dd5a4f990f5008e8884ea7648df",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "25e628cf35e8e88d7bbca236dd5c5ff7591c8174ede8dacac6935410505cdc13",
       "plan.md": "0a1ecfe9be20e0606194e537a29122f6eaa7f7a33fe7dbfb2a234a6693422f46",
       "tasks.md": "a455298751258e7e06ecad603d7a1d8a9a8bbc004d5f30e67fea86aabdfbc1d1",
       "decision-record.md": "4cf98a92431521384f947e3981437bc14e8b2b09302c484d8489ba2152717262",
-      "implementation-summary.md": "7c87394ab0f4361173649789a452e4139473969a047191a897e594e8713523d7"
+      "implementation-summary.md": "d0cc6b15a92f6a378489ed2afdee561f93784136bd2e8d0774463ec49c81062f"
     },
     "last_active_at": null
   }

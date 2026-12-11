@@ -63,7 +63,7 @@ Reducer-generated observability surface for the active review packet.
 | 6 | D2 security - spec-kit hooks and trust boundaries | security | 1.00 | 0/0/1 | complete |
 | 7 | D1 correctness - runtime/lib graph metadata, integrity gate, description | correctness | 1.00 | 0/0/1 | complete |
 | 8 | D3 traceability - spec_code, checklist_evidence and lead-sanctioned contract conflict | traceability | 1.00 | 0/0/1 | complete |
-| 9 | D4 maintainability - cli hubs, Jev classifier, skill-advisor root metadata | maintainability | 0.00 | 0/0/0 | complete |
+| 9 | D4 maintainability - cli hubs, skill-advisor root metadata | maintainability | 0.00 | 0/0/0 | complete |
 | 10 | D1 correctness - system-skill-advisor runtime | correctness | 0.00 | 0/0/0 | complete |
 | 11 | D1 correctness - cross-skill contract surface (spec-kit to deep-loop) | correctness | 0.00 | 0/0/0 | complete |
 | 12 | D3 traceability - agent_cross_runtime mirrors, hook registrations, gate pointers | traceability | 0.00 | 0/0/0 | complete |

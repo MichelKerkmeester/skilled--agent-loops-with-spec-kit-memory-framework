@@ -189,7 +189,7 @@ Required inventories:
 |------------|------|--------|-------------------|
 | ADR-001 operator ruling | Internal (decision) | Red (pending) | Phases 1 and 2 cannot change router data or resource gold |
 | Review Planning Packet (finding registry) | Internal (evidence) | Green (committed) | None; frozen source of truth |
-| Shared skill-benchmark harness | Internal (code) | Green | WS2 blocked; other consumers (sk-code, sk-design, sk-git, cli-external-orchestration, system-deep-loop) constrain the change shape per ADR-002 |
+| Shared skill-benchmark harness | Internal (code) | Green | WS2 blocked; other consumers (sk-code, sk-design, sk-git, system-cli-orchestration, system-deep-loop) constrain the change shape per ADR-002 |
 | Frozen `benchmark/baseline/` report | Internal (evidence) | Green (frozen) | Comparison anchor lost if overwritten; new runs use new run-labels |
 | Deep-review loop runtime (terminal re-review) | Internal (workflow) | Green | SC-001 unverifiable; fall back to manual same-scope audit only with operator approval |
 | Phase-007 acceptance docs | Internal (docs) | Green | F010 amendment blocked; spec_code protocol stays failed |

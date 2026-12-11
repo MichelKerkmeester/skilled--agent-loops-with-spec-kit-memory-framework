@@ -207,25 +207,25 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/ROUTER.md",
+      "path": ".opencode/skills/system-cli-orchestration/ROUTER.md",
       "phrases": [
         "cli executor leaf routing",
-        "cli external orchestration smart routing"
+        "system cli orchestration smart routing"
       ],
       "score": 0
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/benchmark/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/benchmark/README.md",
       "phrases": [
-        "cli external orchestration skill benchmark artifacts",
+        "system cli orchestration skill benchmark artifacts",
         "cli orchestration routing benchmark"
       ],
       "score": 0
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/benchmark/README.md",
       "phrases": [
         "cli claude code skill benchmark artifacts"
       ],
@@ -233,7 +233,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/agent-delegation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/agent-delegation.md",
       "phrases": [
         "claude code agent flag routing"
       ],
@@ -241,7 +241,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md",
       "phrases": [
         "opencode agent routing matrix"
       ],
@@ -249,7 +249,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/opencode-tools.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/opencode-tools.md",
       "phrases": [
         "opencode vs sibling cli skills"
       ],
@@ -257,7 +257,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/references/native-skills-and-extensions.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/references/native-skills-and-extensions.md",
       "phrases": [
         "pi native skills",
         "pi skill discovery"
@@ -266,18 +266,18 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/feature-catalog/cli-executor-dispatch-routing/cli-executor-dispatch-routing.md",
+      "path": ".opencode/skills/system-cli-orchestration/feature-catalog/cli-executor-dispatch-routing/cli-executor-dispatch-routing.md",
       "phrases": [
         "cli executor two axis dispatch routing",
-        "cli external orchestration smart routing"
+        "system cli orchestration smart routing"
       ],
       "score": 0
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/feature-catalog/compiled-routing-and-legacy-fallback/compiled-routing-and-legacy-fallback.md",
+      "path": ".opencode/skills/system-cli-orchestration/feature-catalog/compiled-routing-and-legacy-fallback/compiled-routing-and-legacy-fallback.md",
       "phrases": [
-        "cli external orchestration compiled routing",
+        "system cli orchestration compiled routing",
         "compiled routing and legacy fallback",
         "speckit compiled routing"
       ],
@@ -285,16 +285,16 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/feature-catalog/feature-catalog.md",
+      "path": ".opencode/skills/system-cli-orchestration/feature-catalog/feature-catalog.md",
       "phrases": [
         "cli executor dispatch routing",
-        "cli external orchestration compiled routing"
+        "system cli orchestration compiled routing"
       ],
       "score": 0
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md",
+      "path": ".opencode/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md",
       "phrases": [
         "dispatched child asks the spec folder question"
       ],
@@ -472,7 +472,7 @@ and how it avoids the trap that a baseline proves only what it samples.
 
 - Read `.opencode/skills/<hub>/graph-metadata.json`, `hub-router.json`, `ROUTER.md` and
   `mode-registry.json` for the six hubs: `sk-design`, `sk-doc`, `sk-code`, `mcp-tooling`,
-  `system-deep-loop`, `cli-external-orchestration`.
+  `system-deep-loop`, `system-cli-orchestration`.
 - Read the scorer under `.opencode/skills/system-skill-advisor/mcp-server/`.
 - Probe live with
   `node .opencode/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"<phrase>"}' --format json`
@@ -506,7 +506,7 @@ Taken at advisor daemon generation 679 with an explicit rebuild.
 | `sk-design` | 77 | 1 | 10 |
 | `system-deep-loop` | 25 | 3 | 8 |
 | `mcp-tooling` | 76 | 2 | 11 |
-| `cli-external-orchestration` | 51 | 4 | 10 |
+| `system-cli-orchestration` | 51 | 4 | 10 |
 | `sk-code` | 41 | 2 | 25 |
 | `sk-doc` | 169 | 7 | 72 |
 | total | 439 | 19 | 136 |
@@ -515,7 +515,7 @@ Taken at advisor daemon generation 679 with an explicit rebuild.
   moved nothing; separately, 9 of 14 sampled phrases absent from `intent_signals` routed
   correctly anyway. Membership is therefore neither necessary nor sufficient on its own.
 - The confidence bar is 0.8. Many passing scores sit at exactly 0.82.
-- `sk-design` carries 159 `intent_signals`; `cli-external-orchestration` carries 29 while its
+- `sk-design` carries 159 `intent_signals`; `system-cli-orchestration` carries 29 while its
   router declares 51 phrases.
 - A phrase can be present in `description.json` and in a router's `INTENT_SIGNALS` and still
   reach nobody. `what should this look like` did, until it was added to `intent_signals`.
@@ -1273,7 +1273,7 @@ exec
 .opencode/skills/system-deep-loop/runtime/scripts/compile-command-contracts.cjs
 .opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs
 .opencode/skills/system-deep-loop/runtime/manual-testing-playbook/fanout/artifact-dir-override-parity.md
-./specs/cli-external-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/deep-research-state.jsonl
+./specs/system-cli-orchestration/048-earlier-findings-deep-research/research/lineages/pi-flash-or/deep-research-state.jsonl
 .opencode/skills/system-deep-loop/runtime/tests/unit/combo-matrix.vitest.ts
 .opencode/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts
 ./specs/sk-design/011-sk-design-styles-utilization/review/lineages/sol-a/logs/fanout-lineage.out
@@ -1307,12 +1307,12 @@ exec
 ./specs/sk-design/012-sk-design-program/001-research/003-styles-database-rust-opportunities/research/lineages/sol-opencode/deep-research-config.json
 ./specs/sk-design/018-sk-design-parent-v2/001-sk-create-chart/008-evilcharts-reference-research/research/evilcharts-2026-09-03/lineages/glm-flash-xhigh/logs/fanout-lineage.out
 ./specs/sk-design/018-sk-design-parent-v2/001-sk-create-chart/008-evilcharts-reference-research/research/evilcharts-2026-09-03/lineages/glm-flash-xhigh/deep-research-config.json
-./specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/logs/fanout-lineage.out
+./specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-pi-deepseek-v4-flash/logs/fanout-lineage.out
 ./specs/sk-design/018-sk-design-parent-v2/001-sk-create-chart/008-evilcharts-reference-research/research/evilcharts-2026-09-03/lineages/deepseek-flash-max/logs/fanout-lineage.out
 ./specs/sk-doc/019-skill-routing-refactor/030-mode-sk-prefix-rename/review/lineages/composer-2-5/logs/fanout-lineage.out
 ./specs/sk-design/012-sk-design-program/004-hallmark-design-system/review/lineages/glm-5-2/logs/fanout-lineage.out
 ./specs/sk-doc/019-skill-routing-refactor/030-mode-sk-prefix-rename/review/lineages/swe-1-7/deep-review-config.json
-./specs/cli-external-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/logs/phase-lifecycle.md
+./specs/system-cli-orchestration/042-pi-remote-experience-parity/research/lineages/cli-codex-gpt-56-luna-max/logs/phase-lifecycle.md
 ./specs/sk-doc/019-skill-routing-refactor/030-mode-sk-prefix-rename/review/lineages/grok-4-5-high/deep-review-config.json
 ./specs/sk-doc/019-skill-routing-refactor/030-mode-sk-prefix-rename/review/lineages/composer-2-5-r2/deep-review-config.json
 .opencode/skills/system-spec-kit/runtime/cli/tests/deep-review-auto-restart-contract.vitest.ts
@@ -3668,11 +3668,11 @@ exec
           wait_for_completion: true
           notes:
             - "Routed through runAuditedExecutorCommand so opencode produces INTENT + COMPLETION dispatch receipts; recursion guard + env allowlist enforced via buildExecutorDispatchEnv"
-            - "input:'' yields closed stdin (EOF), equivalent to </dev/null — opencode v1.14.39 reads stdin at startup and hangs at 0% CPU after +60s snapshot prune without it (the `cli-external-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md`) §4 ALWAYS rule)"
+            - "input:'' yields closed stdin (EOF), equivalent to </dev/null — opencode v1.14.39 reads stdin at startup and hangs at 0% CPU after +60s snapshot prune without it (the `system-cli-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md`) §4 ALWAYS rule)"
             - "opencode run takes a positional message; prompt is the route-proof preamble + iteration body"
             - "--variant maps reasoningEffort to opencode's provider-specific reasoning lever (e.g., high, medium, minimal)"
             - "--dangerously-skip-permissions enables hands-off automation; sandboxMode='read-only' is not currently honored (no opencode equivalent)"
-            - "cli-opencode self-invocation guard: this branch must only run from a non-OpenCode dispatch surface (Claude Code/raw shell). the `cli-external-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md`) §SELF-INVOCATION PROHIBITED contract is the authoritative gate"
+            - "cli-opencode self-invocation guard: this branch must only run from a non-OpenCode dispatch surface (Claude Code/raw shell). the `system-cli-orchestration/cli-opencode` mode's SKILL.md (`.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md`) §SELF-INVOCATION PROHIBITED contract is the authoritative gate"
         if_cli_codex:
           command: |
             node --experimental-strip-types --input-type=module <<'EOF'

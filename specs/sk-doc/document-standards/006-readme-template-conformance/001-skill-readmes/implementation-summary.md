@@ -110,8 +110,8 @@ Before numbers come from `baseline-001.tsv` on `831a368561a`. After numbers are 
 | Check | Result |
 |-------|--------|
 | `baseline.sh` on 14 READMEs | Before: 13 of 13 tracked files `VALID`, `hard` summing to 20, spec-kit ceiling 38. After: 14 of 14 `✅ VALID issues=0 hard=0 emojiH=0` |
-| Voice ceilings, before then after | cli-classifier 89 to 99, cli-external-orchestration 89 to 99, cli-orca 95 to 99, mcp-code-mode 90 to 99, mcp-tooling 95 to 99, sk-code 97 to 100, sk-doc 89 to 98, sk-git 94 to 99, sk-prompt 81 to 97, system-deep-loop 84 to 100, system-skill-advisor 97 to 100, system-skilled-doctor 96 to 99, system-spec-kit 38 to 99, sk-design new at 99 |
-| Line counts, before then after | cli-classifier 138 to 166, cli-external-orchestration 148 to 181, cli-orca 93 to 225, mcp-code-mode 223 to 196, mcp-tooling 141 to 141, sk-code 228 to 202, sk-doc 247 to 195, sk-git 329 to 218, sk-prompt 238 to 222, system-deep-loop 127 to 148, system-skill-advisor 280 to 180, system-skilled-doctor 144 to 155, system-spec-kit 716 to 183, sk-design new at 145 |
+| Voice ceilings, before then after | system-cli-orchestration 89 to 99, cli-orca 95 to 99, mcp-code-mode 90 to 99, mcp-tooling 95 to 99, sk-code 97 to 100, sk-doc 89 to 98, sk-git 94 to 99, sk-prompt 81 to 97, system-deep-loop 84 to 100, system-skill-advisor 97 to 100, system-skilled-doctor 96 to 99, system-spec-kit 38 to 99, sk-design new at 99 |
+| Line counts, before then after | system-cli-orchestration 148 to 181, cli-orca 93 to 225, mcp-code-mode 223 to 196, mcp-tooling 141 to 141, sk-code 228 to 202, sk-doc 247 to 195, sk-git 329 to 218, sk-prompt 238 to 222, system-deep-loop 127 to 148, system-skill-advisor 280 to 180, system-skilled-doctor 144 to 155, system-spec-kit 716 to 183, sk-design new at 145 |
 | `readme_links.py . <14 READMEs>` | Before and after: `0 problems`. After: 217 outbound and 1 inbound anchored links |
 | `check-markdown-links.cjs` | `7806 files, 14951 links checked, 0 broken`, exit 0 |
 | `test_readme_verdict_parity.py` | `PARITY PASS: verdict diff is empty` over 1246 tracked READMEs |
@@ -119,9 +119,9 @@ Before numbers come from `baseline-001.tsv` on `831a368561a`. After numbers are 
 | Registry count vitest | `Tests 1 passed (1)`, and the spec-kit README keeps the `42-rule registry` phrase |
 | `check-documentation-drift.cjs` | Exit 0 |
 | `check_readme_references.py` | sk-git `unresolved=0`, spec-kit `unresolved=0` |
-| `parent-skill-check.cjs` on the seven hubs | Exit 0 for each, PASS counts equal to baseline: cli-classifier 50, cli-external-orchestration 55, mcp-tooling 57, sk-code 55, sk-doc 62, system-deep-loop 53, sk-design 51 |
+| `parent-skill-check.cjs` on the seven hubs | Exit 0 for each, PASS counts equal to baseline: system-cli-orchestration 55, mcp-tooling 57, sk-code 55, sk-doc 62, system-deep-loop 53, sk-design 51 |
 | `generate-trigger-index.mjs --check` | Every README fresh. The one stale entry is the parent `goal.md`, which stays uncommitted until all child goals exist |
-| Fact checks | cli-orca 104 claims, 1 finding rejected (version). sk-git 128, 7 applied. system-skill-advisor 115, 2 applied. sk-doc 83, 7 applied. sk-prompt 144, none. sk-code 86, 6 applied. system-spec-kit 72, 7 applied and 1 rejected (version). mcp-code-mode 117, 3 applied. mcp-tooling 52, 3 applied. cli-external-orchestration 103, 1 applied. cli-classifier 72, 2 applied. system-deep-loop 66, 1 applied and 1 rejected (version). system-skilled-doctor 96, 3 applied. sk-design 69, none |
+| Fact checks | cli-orca 104 claims, 1 finding rejected (version). sk-git 128, 7 applied. system-skill-advisor 115, 2 applied. sk-doc 83, 7 applied. sk-prompt 144, none. sk-code 86, 6 applied. system-spec-kit 72, 7 applied and 1 rejected (version). mcp-code-mode 117, 3 applied. mcp-tooling 52, 3 applied. system-cli-orchestration 103, 1 applied. system-deep-loop 66, 1 applied and 1 rejected (version). system-skilled-doctor 96, 3 applied. sk-design 69, none |
 | Blocking `@review`, first pass | REQUESTED_CHANGES on one P1, the stale trigger index, plus two P2s on a changing hash and two cli-orca section names. All three fixed |
 | Blocking `@review`, second pass | APPROVED, advisory 96/100, no P0 or P1. Two of its P2s were applied: the spec-kit `DOC_LEVEL` quote and the `.pi/types` note. The third asks for the child `goal.md` to be committed with the phase |
 | sk-doc `run-script-tests.sh` | Exit 0, 57 PASS. Before this program: 55 PASS and 2 FAIL |

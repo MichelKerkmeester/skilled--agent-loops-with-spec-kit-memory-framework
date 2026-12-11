@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation",
+  "parent_id": "system-cli-orchestration/runtime-lifecycle",
+  "children_ids": [
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/001-deep-research",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/002-dsh-offline-contract-pin",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/003-cli-deepseek-harness-skill-packet",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/004-dsh-runtime-folder-and-patches",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/005-dsh-mirror-generators",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/006-deep-loop-executor-kind",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/007-dispatch-recognition-and-stress-adapter",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/008-dsh-repo-guards-safety-wave",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/009-dsh-context-guards-and-goal-bridge",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/010-dsh-mcp-code-mode",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/011-hub-registration-and-routing",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/012-deep-loop-modes-and-commands",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/013-dsh-live-contract-pin",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/014-playbook-docs-and-closeout",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/015-dsh-hook-parity",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/016-ci-red-check-repairs",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/018-dsh-single-executor-loop",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/019-dsh-single-executor-hardening",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/017-dsh-rc3-repin",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/020-dsh-direct-writer-gateway",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/021-dsh-remaining-direct-writers",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/022-dsh-verify-iteration-executor",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/023-dsh-lineage-executor-check",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/024-dsh-docs-alignment",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/025-alignment-open-findings",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/026-alignment-remaining-findings",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/027-ci-red-checks-after-council-retirement",
+    "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/028-ci-red-checks-after-vibe-and-loop-counters"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli deepseek harness creation phase parent spec",
+      "cli-deepseek-harness",
+      "deepseek harness integration",
+      "dsh headless executor",
+      "eighth cli runtime",
+      ".dsh folder",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "002-cli-deepseek-harness-creation operator decisions",
+      "deepseek harness release handover"
+    ],
+    "key_topics": [
+      "cli",
+      "deepseek",
+      "harness",
+      "creation",
+      "phase",
+      "parent",
+      "spec",
+      "cli-deepseek-harness",
+      "integration",
+      "dsh",
+      "headless",
+      "executor"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "decision-record.md",
+      "handover.md",
+      "001-deep-research/research/research.md",
+      "001-deep-research/research/phase-plan.md",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json",
+      ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+      "014-playbook-docs-and-closeout/evidence/final-gate-2026-11-06-r5.txt",
+      "013-dsh-live-contract-pin/evidence/latency-and-tokens.md",
+      ".skilled/changelog/skilled/v4.0.2.0.md",
+      ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "handover.md",
+        "kind": "doc",
+        "path": "handover.md",
+        "source": "derived"
+      },
+      {
+        "name": "phase-plan.md",
+        "kind": "doc",
+        "path": "001-deep-research/research/phase-plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "manifest.json",
+        "kind": "config",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "trigger-index.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+        "source": "derived"
+      },
+      {
+        "name": "final-gate-2026-11-06-r5.txt",
+        "kind": "file",
+        "path": "014-playbook-docs-and-closeout/evidence/final-gate-2026-11-06-r5.txt",
+        "source": "derived"
+      },
+      {
+        "name": "latency-and-tokens.md",
+        "kind": "doc",
+        "path": "013-dsh-live-contract-pin/evidence/latency-and-tokens.md",
+        "source": "derived"
+      },
+      {
+        "name": "v4.0.2.0.md",
+        "kind": "doc",
+        "path": ".skilled/changelog/skilled/v4.0.2.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Code Mode",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions Frozen",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Mistral Vibe",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Cursor Task",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "exit",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decision Record",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Operator Decisions",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Verbatim Operator Answers Each",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "DeepSeek Harness is installed on this machine (`dsh` 0.2.2-rc.1) but the repository cannot dispatch to it",
+    "created_at": "2026-11-05T21:56:17Z",
+    "last_save_at": "2026-12-11T15:09:08.161Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md",
+      "decision-record.md",
+      "handover.md"
+    ],
+    "source_fingerprint": "sha256:5c7cfafb87d6925f6cae7e3fa551fd63d3080a9616d1debb93eca30e02c415f1",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "f4785e0220e9ac2931770e578ddc5226b8d21f17bfa68a97f5e1b2b765005ced",
+      "decision-record.md": "ac12040378166989e6e36212a25e0420c65ec64b3c99d1c17f6802877aa75c66",
+      "handover.md": "a5ae6a651cc29843574e0e9d4f196c8ef2174c177d08a62b78e5aa1c70a1da96"
+    },
+    "last_active_child_id": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/017-dsh-rc3-repin",
+    "last_active_at": "2026-11-19T17:46:57.178Z"
+  }
+}

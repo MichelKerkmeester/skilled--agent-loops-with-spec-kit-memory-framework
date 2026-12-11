@@ -25,7 +25,7 @@ Stuck count: 0
 Provisional Verdict: PENDING hasAdvisories=false
 Stop policy: max-iterations (convergence is telemetry only; broaden the angle, never synthesize early)
 
-ITERATION FOCUS (orchestrator-assigned): sk-code-review checkers and rule canary: 637eeaeb2e, da9ded3b36, 26df6c4a8a, 4dab32444c, 3cf65c519e, eda0cb91e4. Run check-rule-copies.js and its test and the hub canaries read-only. Confirm or refute: the canary jev-transport-single defers (fails) on main
+ITERATION FOCUS (orchestrator-assigned): sk-code-review checkers and rule canary: 637eeaeb2e, da9ded3b36, 26df6c4a8a, 4dab32444c, 3cf65c519e, eda0cb91e4. Run check-rule-copies.js and its test and the hub canaries read-only.
 Before starting, read .skilled/agents/deep-review.md (your agent definition) and follow its contract.
 The repository is a git checkout at main 5d9c970447; use `git show`, `git diff`, `git log` and test commands read-only to prove each finding.
 Every finding must carry a reproducing command or an exact file:line read in its evidence; a claim you could not prove goes under a 'Not proven' heading, never as a finding.

@@ -204,7 +204,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/assets/prompt-quality-card.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/assets/prompt-quality-card.md",
       "phrases": [
         "claude code model overrides"
       ],
@@ -212,7 +212,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/assets/prompt-templates.md",
       "phrases": [
         "claude code review prompt template"
       ],
@@ -220,7 +220,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/integration-patterns.md",
       "phrases": [
         "generate review fix cycle"
       ],
@@ -228,7 +228,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/README.md",
       "phrases": [
         "code review"
       ],
@@ -236,7 +236,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/assets/prompt-templates.md",
       "phrases": [
         "codex review prompt template",
         "codex web research template"
@@ -245,7 +245,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/codex-tools.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/codex-tools.md",
       "phrases": [
         "codex review command"
       ],
@@ -253,7 +253,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/integration-patterns.md",
       "phrases": [
         "codex generate review fix cycle"
       ],
@@ -261,7 +261,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-cursor/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-cursor/references/integration-patterns.md",
       "phrases": [
         "cursor generate review fix cycle"
       ],
@@ -269,7 +269,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/assets/prompt-templates.md",
       "phrases": [
         "devin review prompt template"
       ],
@@ -277,7 +277,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/integration-patterns.md",
       "phrases": [
         "devin generate review fix cycle"
       ],
@@ -285,7 +285,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/assets/prompt-quality-card.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/assets/prompt-quality-card.md",
       "phrases": [
         "opencode model overrides"
       ],
@@ -293,7 +293,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/assets/prompt-templates.md",
       "phrases": [
         "opencode memory epilogue"
       ],
@@ -301,7 +301,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/assets/prompt-templates.md",
       "phrases": [
         "pi review prompt template"
       ],
@@ -309,7 +309,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/references/native-skills-and-extensions.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/references/native-skills-and-extensions.md",
       "phrases": [
         "pi skill discovery"
       ],
@@ -317,7 +317,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md",
+      "path": ".opencode/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md",
       "phrases": [
         "dispatched child asks the spec folder question"
       ],
@@ -2672,7 +2672,7 @@ It is not. It has no memory of this session, and no access to what you already r
 Five things, in order. None is optional, and the first is a hard rule elsewhere.
 
 1. **Read the executor's own contract.** `AGENTS.md` Dispatch Rules require reading
-   `cli-external-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
+   `system-cli-orchestration/cli-X/SKILL.md` before composing any `cli-X` prompt.
    This file does not repeat what those documents say, and neither should you, a
    dispatch flag copied into prose goes stale the next time the CLI changes.
 2. **Bind the write authority.** Say where the delegate may write before it starts.
@@ -4242,7 +4242,7 @@ Verification ran from the repository root against the new paths only.
 | 19 registered hook adapters, one empty payload each | PASS - every exit 0, zero missing-module errors |
 | `sweep-memory-residue.mjs --json` | PASS - `counts.live` 0 |
 | doctor route-validate, command references, skill-root audit, derived freshness | PASS - exit 0 each |
-| `compiled-route-guard.cjs` | PASS - exit 0 after re-minting `cli-external-orchestration` |
+| `compiled-route-guard.cjs` | PASS - exit 0 after re-minting `system-cli-orchestration` |
 | scripts lanes: trigger-index, parity-check, workflow-invariance, daemon-detect, retrofit-convention-pipeline | PASS - 111 tests, exit 0 each |
 | `cd runtime && npm test` | INCONCLUSIVE - the runner terminated itself at its own 600000ms bound; no failure appeared before it did |
 | `cd runtime && npx vitest run tests` | INCONCLUSIVE - stopped past the 20-minute cap at 98 files, 669 passing and 24 failing; every failure attributed below |

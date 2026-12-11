@@ -92,7 +92,7 @@ Run each iteration with the spec folder `specs/sk-code/quality-and-review-modes/
 /deep:research:auto "How to make sk-code-review more repo-agnostic, more useful and better integrated with sibling and user-authored modes" --spec-folder=specs/sk-code/quality-and-review-modes/001-code-modes-research/002-review-mode-research --max-iterations=10 --stop-policy=max-iterations
 ```
 
-Read `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` and `.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md` before composing a dispatch brief for either executor.
+Read `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` and `.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md` before composing a dispatch brief for either executor.
 <!-- /ANCHOR:architecture -->
 
 ---

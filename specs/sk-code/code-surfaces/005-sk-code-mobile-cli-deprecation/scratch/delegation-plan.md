@@ -7,7 +7,7 @@ record; each lane's return lands beside it as `<change-id>-return.md`.
 
 | Field | Value |
 |-------|-------|
-| Executor | `pi` CLI through the `cli-pi` packet (`.skilled/skills/cli-external-orchestration/cli-pi/SKILL.md`) |
+| Executor | `pi` CLI through the `cli-pi` packet (`.skilled/skills/system-cli-orchestration/cli-pi/SKILL.md`) |
 | Model | `llmgateway/deepseek-v4.1-flash` (DevPass), `--thinking max`, `--mode text` |
 | Command shape | `SYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 PI_BLACKHOLE_PASSIVE=true pi -p "<brief>" --model llmgateway/deepseek-v4.1-flash --thinking max --mode text --offline </dev/null` |
 | Depth | 1 (leaf) |

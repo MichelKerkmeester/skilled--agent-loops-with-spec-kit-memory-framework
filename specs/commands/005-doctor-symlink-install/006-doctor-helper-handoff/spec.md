@@ -69,7 +69,7 @@ Measured on `main` at `41a3db3854` with the built scorer, semantic lane off. One
 ```text
 /doctor:agents-md        pass=[]
 /doctor:ci               pass=[sk-code,sk-git]
-/doctor:deep-loop        pass=[system-deep-loop,cli-external-orchestration,mcp-code-mode]
+/doctor:deep-loop        pass=[system-deep-loop,system-cli-orchestration,mcp-code-mode]
 /doctor:env              pass=[system-spec-kit,mcp-tooling]
 /doctor:git              pass=[sk-git]
 /doctor:helper           pass=[sk-doc,mcp-code-mode,D:helper]

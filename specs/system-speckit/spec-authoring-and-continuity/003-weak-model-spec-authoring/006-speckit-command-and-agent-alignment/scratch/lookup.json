@@ -80,15 +80,7 @@
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-classifier/cli-jev/assets/question-shaping-card.md",
-      "phrases": [
-        "jev prompt card"
-      ],
-      "score": 0
-    },
-    {
-      "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/assets/prompt-quality-card.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/assets/prompt-quality-card.md",
       "phrases": [
         "claude code prompt quality card"
       ],
@@ -96,7 +88,7 @@
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.10.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.10.0.md",
       "phrases": [
         "prompt quality card related resources",
         "prompt quality card template"
@@ -105,7 +97,7 @@
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.11.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.11.0.md",
       "phrases": [
         "prompt quality card moved"
       ],
@@ -113,7 +105,7 @@
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.3.0.md",
       "phrases": [
         "active spec folder handoff"
       ],
@@ -121,7 +113,7 @@
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/assets/prompt-quality-card.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/assets/prompt-quality-card.md",
       "phrases": [
         "codex prompt quality card"
       ],
@@ -129,7 +121,7 @@
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.3.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.3.3.0.md",
       "phrases": [
         "approved spec folder",
         "codex spec folder handoff"
@@ -138,7 +130,7 @@
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.4.1.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.4.1.0.md",
       "phrases": [
         "playbook authoring bugs"
       ],
@@ -146,7 +138,7 @@
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.4.5.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.4.5.0.md",
       "phrases": [
         "canonical card cross link",
         "prompt card precedence"
@@ -155,7 +147,7 @@
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.4.7.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.4.7.0.md",
       "phrases": [
         "prompt quality card template"
       ],
@@ -163,7 +155,7 @@
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/assets/prompt-quality-card.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/assets/prompt-quality-card.md",
       "phrases": [
         "cursor prompt quality card"
       ],
@@ -171,7 +163,7 @@
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-devin/assets/prompt-quality-card.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-devin/assets/prompt-quality-card.md",
       "phrases": [
         "devin prompt quality card"
       ],

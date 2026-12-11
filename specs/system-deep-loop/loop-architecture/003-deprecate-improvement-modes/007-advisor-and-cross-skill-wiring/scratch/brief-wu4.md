@@ -25,23 +25,20 @@ EDIT RULES
 - Keep everything else word for word. No "removed" notes, no tombstone comments.
 
 FILES (lines are where the mentions are today)
-  .skilled/skills/cli-classifier/README.md: 72,73
-  .skilled/skills/cli-classifier/feature-catalog/feature-catalog.md: 63
-  .skilled/skills/cli-classifier/feature-catalog/measurements/pi-transport-integration.md: 95,96,97,115,116
-  .skilled/skills/cli-external-orchestration/cli-claude-code/README.md: 57
-  .skilled/skills/cli-external-orchestration/cli-claude-code/references/agent-delegation.md: 102,132
-  .skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md: 247
-  .skilled/skills/cli-external-orchestration/cli-codex/README.md: 138
-  .skilled/skills/cli-external-orchestration/cli-cursor/SKILL.md: 255
-  .skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/agents-skills-rules/agent-roster-enumeration.md: 27
-  .skilled/skills/cli-external-orchestration/cli-devin/SKILL.md: 294
-  .skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/subagents/roster-enumeration.md: 35
-  .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md: 30,197
-  .skilled/skills/cli-external-orchestration/cli-opencode/assets/prompt-templates.md: 188
-  .skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md: 31,50
-  .skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md: 360
-  .skilled/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md: 80,134,231
-  .skilled/skills/cli-external-orchestration/cli-opencode/references/cli-reference.md: 294
+  .skilled/skills/system-cli-orchestration/cli-claude-code/README.md: 57
+  .skilled/skills/system-cli-orchestration/cli-claude-code/references/agent-delegation.md: 102,132
+  .skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md: 247
+  .skilled/skills/system-cli-orchestration/cli-codex/README.md: 138
+  .skilled/skills/system-cli-orchestration/cli-cursor/SKILL.md: 255
+  .skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/agents-skills-rules/agent-roster-enumeration.md: 27
+  .skilled/skills/system-cli-orchestration/cli-devin/SKILL.md: 294
+  .skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/subagents/roster-enumeration.md: 35
+  .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md: 30,197
+  .skilled/skills/system-cli-orchestration/cli-opencode/assets/prompt-templates.md: 188
+  .skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/orchestrate-agent-multi-agent.md: 31,50
+  .skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md: 360
+  .skilled/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md: 80,134,231
+  .skilled/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md: 294
   .skilled/skills/sk-code/sk-code-skilled/SKILL.md: 175
   .skilled/skills/sk-code/sk-code-skilled/references/shared/alignment-verification-automation.md: 73
   .skilled/skills/sk-code/sk-code-skilled/scripts/run-all-drift-guards.sh: 58
@@ -49,7 +46,6 @@ FILES (lines are where the mentions are today)
 
 SPECIAL CASES
 - Agent rosters and counts (cursor, devin, opencode, claude-code docs and playbooks): drop `deep-improvement` and lower any stated agent count by one.
-- cli-classifier measurement doc pi-transport-integration.md: if it records a past measurement run that used a removed mode, it is history; keep the measurement and only drop present-tense instructions that send the reader to a removed mode or command.
 - sk-code-skilled/scripts/run-all-drift-guards.sh: if it runs a guard that lived in the deleted packet, delete that call; if it calls the agent mirror checker by its old path, point it at `.skilled/bin/check-agent-mirror-sync.cjs`.
 
 DON'T
@@ -60,6 +56,6 @@ DON'T
 
 VERIFY (report each exit status)
   bash -n .skilled/skills/sk-code/sk-code-skilled/scripts/run-all-drift-guards.sh
-  rg -n -i "agent-improvement|model-benchmark|deep-improvement" .skilled/skills/cli-classifier .skilled/skills/cli-external-orchestration .skilled/skills/sk-code --glob '!**/changelog/**' --glob '!**/benchmark/reports/**'
+  rg -n -i "agent-improvement|model-benchmark|deep-improvement" .skilled/skills/system-cli-orchestration .skilled/skills/sk-code --glob '!**/changelog/**' --glob '!**/benchmark/reports/**'
 
 HANDBACK: list every file you changed, then each VERIFY result. Name any remaining rg hit you left on purpose and why.

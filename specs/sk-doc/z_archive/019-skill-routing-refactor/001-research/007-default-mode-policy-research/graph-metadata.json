@@ -166,17 +166,17 @@
     ],
     "causal_summary": "`defaultMode = <child>` auto-commits the hub to one mode when nothing specific fires",
     "created_at": "2026-07-18T14:47:46.181Z",
-    "last_save_at": "2026-10-07T18:12:11.460Z",
+    "last_save_at": "2026-12-11T15:08:59.111Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:2815cdcf2c0c3969269288f7812d6c604662dc0904801b714ce4624f22554ffa",
+    "source_fingerprint": "sha256:ce544d08aeed5535c2b9fc96c36f158d34571c5649e32be6b0f67eb658c17bf8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "bd3f3e9446ba9ba55c5dc67445d2fe1f76f41bd92cbc0dccdefd00cb9529fe66",
+      "spec.md": "250b5f4423686b783856a7fef1e11f3439247e8aeea57bdb8ee02bf2060b541e",
       "research/research.md": "1c90820f9d0f4dd41a3460d08a9619f9ec13556fe36e36fedfc37bdb79c538b9"
     },
     "last_active_child_id": null,

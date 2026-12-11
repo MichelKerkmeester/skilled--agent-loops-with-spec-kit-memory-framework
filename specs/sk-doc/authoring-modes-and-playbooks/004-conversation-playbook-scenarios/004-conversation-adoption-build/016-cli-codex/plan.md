@@ -41,7 +41,7 @@ Write each scenario from `.skilled/skills/sk-doc/sk-create-manual-testing-playbo
 
 ### Definition of Done
 - [ ] All acceptance criteria met
-- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook` prints PASS with 0 violations
+- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook` prints PASS with 0 violations
 - [ ] Each live run's `result.json` reports every turn PASS and `repo.changed` false
 <!-- /ANCHOR:quality-gates -->
 
@@ -54,7 +54,7 @@ Write each scenario from `.skilled/skills/sk-doc/sk-create-manual-testing-playbo
 Scripted conversation scenarios
 
 ### Key Components
-- **CX-017** (`.skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork-conversation.md`): plant a fact, `restart`, ask for it, check it returns
+- **CX-017** (`.skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork-conversation.md`): plant a fact, `restart`, ask for it, check it returns
 
 ### Data Flow
 The runner reads the scenario's `json conversation` block, plays each `send` into a live codex session in a scratch project, runs each `check` after the turn, and writes `result.json` with per-turn verdicts.

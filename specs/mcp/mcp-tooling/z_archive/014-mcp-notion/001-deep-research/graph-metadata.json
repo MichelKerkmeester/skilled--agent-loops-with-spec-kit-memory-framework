@@ -46,7 +46,7 @@
       "tasks.md",
       "implementation-summary.md",
       "research/research.md",
-      ".opencode/skills/cli-external-orchestration/cli-devin/SKILL.md"
+      ".opencode/skills/system-cli-orchestration/cli-devin/SKILL.md"
     ],
     "entities": [
       {
@@ -82,7 +82,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-devin/SKILL.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-devin/SKILL.md",
         "source": "derived"
       },
       {
@@ -196,7 +196,7 @@
     ],
     "causal_summary": "The `mcp-tooling` hub covers ClickUp, Chrome DevTools, Obsidian, and several design transports, but has no Notion support",
     "created_at": "2026-08-21T10:59:48.443Z",
-    "last_save_at": "2026-11-21T07:55:10.206Z",
+    "last_save_at": "2026-12-11T15:08:51.104Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,12 +206,12 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:6ea14ecb2f84f2e55c9fa582fb1a2df6468a3beb81600cb85575a2023f35bee9",
+    "source_fingerprint": "sha256:ad868d781968ed136223305bf5d9fbc3fb833a6262aabbda4cea89bdde558eed",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2e1dc6454ddda20eb1b33d053cad8b1e2542c2de8fdf2f597335de5b4dd3fb45",
+      "spec.md": "8f2f6ef7a1092ae03894befa6b7fd02c0761a0a8e3cb6e3e48c3ed1d3644efb7",
       "plan.md": "f7506ee2aa9f5f3031a0fc83436fdda766c03d638c6d214a963cf56bd9ebcc3e",
-      "tasks.md": "2f9027bc3b357f857fcef82a46c3cb4f1d0130611b783ae8c306902a5c79b751",
+      "tasks.md": "8456476cc4f88cb9f615184360721fc505b0aab2a72504e77269b2a146c72820",
       "implementation-summary.md": "bd244466d7f0f20f7f548171a88efbd9c87e44f9cdaa028af8a91521222c2319",
       "research/research.md": "7728300ce4b804ebcc2f28cafb5ab31b4ce39047965af2891dc2107cbe47ae19"
     },

@@ -93,7 +93,7 @@ Fix repair-derived (Recommended)
 
 Question:
 ```text
-Phase 005 has a row (AC-008, task T013) that requires suggest-subtracks.mjs to run on a real flat track with more than eight packets. No such track exists: the largest real flat track, cli-classifier, holds 6. On a committed 10-packet fixture track in a throwaway clone, the tool printed a 10-entry map and relocate.mjs accepted it in preflight. How should this row close?
+Phase 005 has a row (AC-008, task T013) that requires suggest-subtracks.mjs to run on a real flat track with more than eight packets. No such track exists: no real flat track holds more than eight. On a committed 10-packet fixture track in a throwaway clone, the tool printed a 10-entry map and relocate.mjs accepted it in preflight. How should this row close?
 ```
 
 Options:
@@ -142,7 +142,7 @@ Fresh session runs lanes (Recommended)
 
 ### Context
 
-`acceptance-criteria.md` AC-008 and `tasks.md` T013 ask for `suggest-subtracks.mjs` to run on a real flat track with more than eight live packets. No real flat track is that large. The largest, `cli-classifier`, holds 6. The row could not be met as written without growing a real track for the sake of the check.
+`acceptance-criteria.md` AC-008 and `tasks.md` T013 ask for `suggest-subtracks.mjs` to run on a real flat track with more than eight live packets. No real flat track is that large. The row could not be met as written without growing a real track for the sake of the check.
 
 ### Decision
 

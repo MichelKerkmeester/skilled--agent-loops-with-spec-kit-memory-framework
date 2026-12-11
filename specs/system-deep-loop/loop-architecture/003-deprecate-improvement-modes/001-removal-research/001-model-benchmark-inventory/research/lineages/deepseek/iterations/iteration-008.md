@@ -12,14 +12,12 @@ The repository-level surfaces named by the dispatch: hook trees and configs, `sc
 
 ## Findings
 
-1. `.skilled/hooks/hook-flags.env.example:54-55` documents JEV feature flags in terms of model-benchmark usage (reviewer verdict fallback, D4 hallucination grader). **EDIT** both comments [SOURCE: .skilled/hooks/hook-flags.env.example:55]
-2. `.env.example:451-452` documents the same two JEV features with benchmark wording. **EDIT** both comment lines [SOURCE: .env.example:451-452]
-3. Root `README.md` references the mode at lines 555-556 (loop family description), 649-651 (Lane A/Lane B paragraph), 867-869 (JEV feature bullet), 1242-1243 (command bullet `/deep:model-benchmark`), and 1431-1433 (skills table row). **EDIT** all five sites [SOURCE: README.md:650]
-4. Every changelog mention is historical: `.skilled/changelog/skilled/v3+/v3.5.0.0.md:37,129-131`, `v4.0.0.3.md:244,255,353`, `v4.0.0.0.md:111`, `.skilled/skills/system-deep-loop/changelog/v1.5.0.0.md:36`, `v1.5.1.0.md:20`, and the deep-improvement changelogs v1.9.0.0 through v1.19.1.0. **KEEP-AS-HISTORY** (no edits) [SOURCE: .skilled/changelog/skilled/v3+/v3.5.0.0.md:131]
-5. `.skilled/skills/system-deep-loop/deep-ai-council/README.md:134` describes `deep-improvement` as running both command lanes. **EDIT** [SOURCE: .skilled/skills/system-deep-loop/deep-ai-council/README.md:134]
-6. `.skilled/skills/system-deep-loop/deep-review/README.md:176` describes the two lanes. **EDIT** [SOURCE: .skilled/skills/system-deep-loop/deep-review/README.md:176]
-7. All seven runtime hook configuration sets and `.skilled/scripts/git-hooks/**` contain no model-benchmark reference (verified sweep) — nothing to change there [SOURCE: .skilled/scripts/git-hooks/pre-commit]
-8. External consumption: no publish manifest (root, `.skilled`, `.opencode`, `system-deep-loop` package.json) references the mode, and its identifiers are internal routing keys (command, workflowMode, loopHostMode). Nothing outside the repository consumes it; the only copies are the in-repo mirror trees already classified [INFERENCE: based on the publish-manifest probe plus the repo-wide master sweep]
+1. Root `README.md` references the mode at lines 555-556 (loop family description), 649-651 (Lane A/Lane B paragraph), 1242-1243 (command bullet `/deep:model-benchmark`), and 1431-1433 (skills table row). **EDIT** all four sites [SOURCE: README.md:650]
+2. Every changelog mention is historical: `.skilled/changelog/skilled/v3+/v3.5.0.0.md:37,129-131`, `v4.0.0.3.md:244,255,353`, `v4.0.0.0.md:111`, `.skilled/skills/system-deep-loop/changelog/v1.5.0.0.md:36`, `v1.5.1.0.md:20`, and the deep-improvement changelogs v1.9.0.0 through v1.19.1.0. **KEEP-AS-HISTORY** (no edits) [SOURCE: .skilled/changelog/skilled/v3+/v3.5.0.0.md:131]
+3. `.skilled/skills/system-deep-loop/deep-ai-council/README.md:134` describes `deep-improvement` as running both command lanes. **EDIT** [SOURCE: .skilled/skills/system-deep-loop/deep-ai-council/README.md:134]
+4. `.skilled/skills/system-deep-loop/deep-review/README.md:176` describes the two lanes. **EDIT** [SOURCE: .skilled/skills/system-deep-loop/deep-review/README.md:176]
+5. All seven runtime hook configuration sets and `.skilled/scripts/git-hooks/**` contain no model-benchmark reference (verified sweep) — nothing to change there [SOURCE: .skilled/scripts/git-hooks/pre-commit]
+6. External consumption: no publish manifest (root, `.skilled`, `.opencode`, `system-deep-loop` package.json) references the mode, and its identifiers are internal routing keys (command, workflowMode, loopHostMode). Nothing outside the repository consumes it; the only copies are the in-repo mirror trees already classified [INFERENCE: based on the publish-manifest probe plus the repo-wide master sweep]
 
 ## Ruled Out
 

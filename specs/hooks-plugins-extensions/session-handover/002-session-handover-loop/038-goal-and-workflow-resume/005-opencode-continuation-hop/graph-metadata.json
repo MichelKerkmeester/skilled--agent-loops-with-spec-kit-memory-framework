@@ -45,7 +45,7 @@
       ".opencode/plugins/opencode-goal.js",
       ".skilled/hooks/goal/opencode/opencode-goal.js",
       ".opencode/plugins/tests/opencode-goal-lifecycle.test.cjs",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
       "scratch/red.txt",
       "scratch/green.txt",
       ".opencode/plugins/tests/opencode-goal-handover.test.cjs",
@@ -103,7 +103,7 @@
       {
         "name": "goal-hook.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
         "source": "derived"
       },
       {
@@ -199,7 +199,7 @@
     ],
     "causal_summary": "A prepared OpenCode hop can be withdrawn by the goal continuation",
     "created_at": "2026-11-12T22:42:05Z",
-    "last_save_at": "2026-11-15T14:28:42.507Z",
+    "last_save_at": "2026-12-11T15:08:50.694Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,13 +210,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b94920fdd5db192094ca2298fbaa03a23857500b237eb2ceb89893cb75148a72",
+    "source_fingerprint": "sha256:24d2cc80362fa9a46b7b8cabd6f7ab4306ecb3653d92be0910ada5a1aa49392d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "2dbe9ded44371986d58af060927352fe24efebb18a4e2699a411d0ccb5c104d0",
       "plan.md": "586ae90d9f4a4ba81c1483f46aa339b28e88581f023bba6ac4212502c5f24c8b",
       "tasks.md": "ceebe0b72e3c9d689f3146a5079f1e743cff6e3da740ffd4c31f05301a33164e",
-      "implementation-summary.md": "0ff5a760d74ba038046c2e072c434bf07797d5e82fa31d75f8d14351117e61d7"
+      "implementation-summary.md": "49106e8c5fd0e9bfe323b564278441d327f42a1351f56a1fdb8082213612fbfc"
     },
     "last_active_at": null
   }

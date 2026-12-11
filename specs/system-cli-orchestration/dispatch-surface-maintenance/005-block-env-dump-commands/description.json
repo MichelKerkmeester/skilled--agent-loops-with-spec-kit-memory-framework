@@ -1,0 +1,28 @@
+{
+  "specFolder": "system-cli-orchestration/dispatch-surface-maintenance/005-block-env-dump-commands",
+  "description": "Block shell commands that print a process environment, so an agent can never put an API key in a transcript",
+  "keywords": [
+    "block",
+    "shell",
+    "commands",
+    "print",
+    "process",
+    "environment",
+    "agent",
+    "never",
+    "put",
+    "api",
+    "key",
+    "transcript"
+  ],
+  "lastUpdated": "2026-12-05T11:37:29.792Z",
+  "specId": "005",
+  "folderSlug": "block-env-dump-commands",
+  "parentChain": [
+    "system-cli-orchestration",
+    "dispatch-surface-maintenance"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

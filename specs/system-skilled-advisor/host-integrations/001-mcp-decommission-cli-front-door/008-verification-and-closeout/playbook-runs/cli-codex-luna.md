@@ -516,7 +516,7 @@ Scenario file read: .opencode/skills/system-skill-advisor/manual-testing-playboo
 The current old and recent candidates were identified with:
 
     2026-08-29T19:13:10+0200 .opencode/skills/mcp-tooling/mcp-magicpath/SKILL.md
-    2026-09-11T22:12:25+0200 .opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md
+    2026-09-11T22:12:25+0200 .opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md
     LC001_STAT_EXIT_STATUS=0
 
 The old-prompt fallback returned no recommendation:
@@ -545,7 +545,7 @@ The recent-prompt fallback began with:
       "data": {
         "recommendations": [
           {
-            "skillId": "cli-external-orchestration",
+            "skillId": "system-cli-orchestration",
             "confidence": 0.95,
             "uncertainty": 0.15,
             "reason": "Matched: !cross-ai(keyword), !graph:sibling(sk-code,0.4), !opencode cli(keyword), !opencode cli(signal), cli(name) [disambiguation: explicit executor delegation]"
@@ -612,7 +612,7 @@ The historical prompt was still run through the normal CLI fallback:
       "data": {
         "recommendations": [
           {
-            "skillId": "cli-external-orchestration",
+            "skillId": "system-cli-orchestration",
             "confidence": 0.95,
             "uncertainty": 0.2,
             "reason": "Matched: dispatch, external(name) [disambiguation: explicit executor delegation]"

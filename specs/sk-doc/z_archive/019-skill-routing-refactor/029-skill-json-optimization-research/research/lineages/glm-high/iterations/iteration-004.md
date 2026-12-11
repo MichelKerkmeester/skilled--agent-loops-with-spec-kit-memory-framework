@@ -13,7 +13,7 @@ Fleet-wide intent-signal coverage evenness, how the JSON fields combine into a s
 Fleet measurement (graph-metadata.json field counts):
 | skill | dom | intSig | dTrig | kTop | kFile | ent | srcDoc |
 |-------|----|--------|-------|------|-------|-----|--------|
-| cli-external-orchestration | 10 | 29 | 114 | 70 | 54 | 7 | 16 |
+| system-cli-orchestration | 10 | 29 | 114 | 70 | 54 | 7 | 16 |
 | mcp-code-mode | 4 | 3 | 12 | 10 | 7 | 7 | 5 |
 | mcp-tooling | 20 | 50 | 41 | 31 | 12 | 7 | 15 |
 | sk-code | 28 | 64 | 20 | 17 | 21 | 4 | 15 |

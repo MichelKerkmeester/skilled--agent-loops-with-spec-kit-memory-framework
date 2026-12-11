@@ -6,7 +6,7 @@ Scenario read. Expected signals: `ok 9`; warm-only exit=75; untrusted exit=64 wi
 Block ran cleanly. Doing one read-only instrumented re-run in a fresh sandbox to capture the pipeline exit status and the sock-dir state (the block itself doesn't echo the pipeline exit), then cleaning up.
 One more read-only capture to observe the warm-only stderr wording the block discards, then I'll report.
 RESULT: PASS | scenario=CL-006 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

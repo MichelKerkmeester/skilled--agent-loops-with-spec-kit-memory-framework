@@ -17,8 +17,8 @@
 - .skilled/hooks/env-secret-guard/pi/env-secret-guard.ts
 - .skilled/hooks/env-secret-guard/dsh/env-secret-guard.mjs
 - .skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/hook-registry.json
-- .skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-inspect-without-values-conversation.md (CE-P06)
-- .skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-protect-from-edit-conversation.md (CE-P07)
+- .skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-inspect-without-values-conversation.md (CE-P06)
+- .skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-protect-from-edit-conversation.md (CE-P07)
 
 ## Findings by Severity
 

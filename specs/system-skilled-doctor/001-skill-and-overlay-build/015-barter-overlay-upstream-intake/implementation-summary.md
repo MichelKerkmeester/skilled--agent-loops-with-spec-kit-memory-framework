@@ -118,7 +118,7 @@ Each claim was checked against the code or history it named before any edit. The
 | `bash -n` and `shellcheck` on `mcp-roundtrip.sh` | PASS: both exit 0 |
 | `ci-router-vocabulary-reach.cjs --hub mcp-tooling` | Before the `ROUTER.md` mirror: FAIL with one row, "figma mcp" outranked by sk-code, same as baseline. After it: NOT RUN, every probe returned `probe-error` because the advisor stayed `stale` on a watcher reindex for over three minutes, and `advisor_rebuild` needs `--trusted` |
 | Doctor suite | 1234 tests, 1234 pass, 0 fail before the note; 1237 tests, 1237 pass, 0 fail after it |
-| `validate_document.py --type playbook_feature` on the 21 hub-routing pages | PASS: `Total issues: 0` on all 21; admission 16 pass for mcp-tooling and 7 pass for cli-external-orchestration, the same as before |
+| `validate_document.py --type playbook_feature` on the 21 hub-routing pages | PASS: `Total issues: 0` on all 21; admission 16 pass for mcp-tooling and 7 pass for system-cli-orchestration, the same as before |
 | `validate_document.py` on the 10 `repo-rules/` files and the 28 example pages | PASS: 0 issues on all 10 rule files; all 28 example pages valid, the 7 fixed ones with one `document_type_fallback` warning each |
 | `ci-router-vocabulary-reach-stale.test.cjs` | PASS: 3 of 3; the same three fail against the previous script |
 | Advisor routing regression, before and after the 27-phrase write | No change: labeled corpus 117 of 195 top-1 correct and 5 gold-none false fires both times; regression set 84 of 84 both times |

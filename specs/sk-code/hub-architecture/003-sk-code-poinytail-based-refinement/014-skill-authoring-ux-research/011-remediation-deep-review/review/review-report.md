@@ -40,7 +40,7 @@ Evidence: `python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_ad
 
 `.skilled/commands/doctor/scripts/skill-graph-freshness.cjs:188-191` decides staleness from timestamps only, and family mismatches are reported but never set `strictProblem` (`:252-262`). The CI step is named "compiled json matches graph-metadata" (`.github/workflows/routing-registry-drift.yml:220-226`).
 
-Probe: a copy of the tree (via `SKILL_GRAPH_FRESHNESS_ROOT`) with one signal added to sk-code's graph-metadata and its derived stamp left alone. `--strict` exited 0 while the compiled `signals["sk-code"]` no longer matched disk. The cli-classifier edit in 827e44abc8 itself left the newest source stamp at 2026-10-04, and `skill_graph_compiler.py --validate-only` returns before compiling (`:1135`).
+Probe: a copy of the tree (via `SKILL_GRAPH_FRESHNESS_ROOT`) with one signal added to sk-code's graph-metadata and its derived stamp left alone. `--strict` exited 0 while the compiled `signals["sk-code"]` no longer matched disk. The graph-metadata edits in 827e44abc8 itself left the newest source stamp at 2026-10-04, and `skill_graph_compiler.py --validate-only` returns before compiling (`:1135`).
 
 **Fix:** under `--strict`, compare compiled `signals` and `families` with disk, or compile to a temp file and diff.
 
@@ -48,7 +48,7 @@ Probe: a copy of the tree (via `SKILL_GRAPH_FRESHNESS_ROOT`) with one signal add
 
 `.skilled/skills/sk-doc/sk-create-feature-catalog/scripts/validate_catalog_package.py:438-459` has three problems:
 - **Any gitignored path passes.** `_present_or_ignored(root, root/'.skilled/skills/system-skill-advisor/runtime/dist/runtime/hanlders/typo-never-existed.js')` returns `True`.
-- **Any dangling link passes** through `lexists`, including the genuinely broken `.skilled/changelog/cli-jev/{parent,cli-usage}`.
+- **Any dangling link passes** through `lexists`, with no check that the resolved target exists.
 - **The result depends on the machine,** because `git check-ignore` also reads `.git/info/exclude` and `core.excludesFile`.
 
 **Fix:** pass a dangling link only when its resolved target is ignored by the repository's `.gitignore`. Report an absent ignored path as a note, not a pass. Run `check-ignore` with `-c core.excludesFile=/dev/null`.
@@ -101,11 +101,7 @@ The doctor treats a failed `python3 --dump-routing-maps` as a hard fail (`parent
 
 **Fix:** `git update-index --chmod=+x`.
 
-## 4. Predating the Range
-
-- `.skilled/changelog/cli-jev/parent` and `cli-usage` are dangling links (the `cli-jev` skill folder does not exist). P2-02 makes them invisible to the catalog validator.
-
-## 5. Refuted or Clean
+## 4. Refuted or Clean
 
 - **surfaceHint injection:** the front door parses with first-match `indexOf` and the prompt arrives on stdin, so a hint such as `--hub` cannot change the hub. Unknown values are ignored.
 - **Upstream changelog grep matching mode folders:** the local and upstream maxima were equal for every component at HEAD. No remote or no upstream branch falls back to local numbering as written.
@@ -117,7 +113,7 @@ The doctor treats a failed `python3 --dump-routing-maps` as a hard fail (`parent
 - **Claims reproduced:** the T3 TS battery reads 14/17 and 0/5. Goal budgets: the 011 parent at 3,798 and 014 at 3,246, both `ok`. Version carriers match their newest changelog for system-skill-advisor 0.15.0.0, sk-create-changelog 1.3.4.0 and sk-create-skill 1.5.2.0.
 - **Known gaps, not defects:** sk-vision dist, `create-journey-proof.test.cjs`. `test_rename_tooling_fixture_harness.py` and its harness are unchanged in `main..HEAD`, so this range cannot have caused its hang. Whether it hangs at main was not run.
 
-## 6. Verification From the Final State
+## 5. Verification From the Final State
 
 - `bash .skilled/scripts/git-hooks/tests/pre-commit.test.sh`: 85 passed, 0 failed.
 - Advisor vitest, the three new files: 22 passed. The full suite: 1024 passed, 6 skipped (137 files), equal to the 827e44abc8 baseline.
@@ -125,7 +121,7 @@ The doctor treats a failed `python3 --dump-routing-maps` as a hard fail (`parent
 - `generate-router-intent-signals.cjs --check`: missing=0, RESULT: PASSED. `skill-graph-freshness.cjs --strict`: exit 0.
 - Fail-without-fix for each new test was established by the lineage reading the pre-change sources at `bb3878b570`, not by executing the suites against them.
 
-## 7. Run Notes
+## 6. Run Notes
 
 - `fanout-run.cjs` with one cli-pi lineage, 22:14Z to 22:34Z. Summary: succeeded 1, containment advisory 0. `fanout-merge.cjs`: verdict CONDITIONAL, active P0 0, P1 1.
 - The lineage's state log holds iteration 5 twice, so `grep -c '"type":"iteration"'` prints 6 for 5 iterations.

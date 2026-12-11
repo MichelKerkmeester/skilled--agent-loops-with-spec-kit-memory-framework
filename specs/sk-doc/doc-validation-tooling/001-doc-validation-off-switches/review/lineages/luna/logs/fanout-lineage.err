@@ -224,7 +224,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.2.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.2.0.0.md",
       "phrases": [
         "audited deep loop runtime"
       ],
@@ -232,7 +232,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/changelog/v1.4.3.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/changelog/v1.4.3.0.md",
       "phrases": [
         "deepseek v4 flash"
       ],
@@ -240,7 +240,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/README.md",
       "phrases": [
         "deep reasoning"
       ],
@@ -248,7 +248,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/assets/prompt-templates.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/assets/prompt-templates.md",
       "phrases": [
         "claude code review prompt template"
       ],
@@ -256,7 +256,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/references/integration-patterns.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/references/integration-patterns.md",
       "phrases": [
         "claude code deep reasoning delegation",
         "generate review fix cycle"
@@ -265,7 +265,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/README.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/README.md",
       "phrases": [
         "code review"
       ],
@@ -273,7 +273,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/assets/prompt-templates.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/assets/prompt-templates.md",
       "phrases": [
         "codex review prompt template"
       ],
@@ -281,7 +281,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.1.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.1.0.0.md",
       "phrases": [
         "reasoning depth workflow"
       ],
@@ -289,7 +289,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.5.0.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.5.0.0.md",
       "phrases": [
         "nested workflow packet"
       ],
@@ -297,7 +297,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.4.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.4.0.md",
       "phrases": [
         "fan out rule lineages"
       ],
@@ -305,7 +305,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/references/codex-tools.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/references/codex-tools.md",
       "phrases": [
         "codex review command"
       ],
@@ -313,7 +313,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-codex/references/integration-patterns.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-codex/references/integration-patterns.md",
       "phrases": [
         "codex generate review fix cycle"
       ],
@@ -321,7 +321,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.4.2.0.md",
+      "path": ".skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.4.2.0.md",
       "phrases": [
         "fan out rule research review"
       ],
@@ -4014,11 +4014,11 @@ workflow:
           notes:
             - "Routed through runAuditedExecutorCommand so opencode produces INTENT + COMPLETION dispatch receipts; recursion guard + env allowlist enforced via buildExecutorDispatchEnv"
             - "Fail closed before dispatch unless the rendered containment sections exist, --dir is an isolated linked worktree, the primary worktree is clean, and current-worktree changes are confined to artifact_dir both by name and after every path component is resolved through symlinks; append the recovery-baseline commit to state_log"
-            - "input:'' yields closed stdin (EOF), equivalent to </dev/null — opencode v1.14.39 reads stdin at startup and hangs at 0% CPU after +60s snapshot prune without it (the `cli-external-orchestration/cli-opencode` mode's SKILL.md (`.skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md`) §4 ALWAYS rule)"
+            - "input:'' yields closed stdin (EOF), equivalent to </dev/null — opencode v1.14.39 reads stdin at startup and hangs at 0% CPU after +60s snapshot prune without it (the `system-cli-orchestration/cli-opencode` mode's SKILL.md (`.skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md`) §4 ALWAYS rule)"
             - "opencode run takes a positional message; prompt is the route-proof preamble + iteration body"
             - "--variant maps reasoningEffort to opencode's provider-specific reasoning lever (e.g., high, medium, minimal)"
             - "--dangerously-skip-permissions enables hands-off automation; sandboxMode='read-only' is not currently honored (no opencode equivalent)"
-            - "cli-opencode self-invocation guard: this single-executor branch must only run from a non-OpenCode dispatch surface (Claude Code/raw shell). Explicit parallel-detached cli-opencode fan-out is handled by step_fanout_spawn_cli/fanout-run.cjs, not this branch. the `cli-external-orchestration/cli-opencode` mode's SKILL.md (`.skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md`) §SELF-INVOCATION PROHIBITED contract is the authoritative gate"
+            - "cli-opencode self-invocation guard: this single-executor branch must only run from a non-OpenCode dispatch surface (Claude Code/raw shell). Explicit parallel-detached cli-opencode fan-out is handled by step_fanout_spawn_cli/fanout-run.cjs, not this branch. the `system-cli-orchestration/cli-opencode` mode's SKILL.md (`.skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md`) §SELF-INVOCATION PROHIBITED contract is the authoritative gate"
         if_cli_codex:
           command: |
             node --import "$(node -p "require.resolve('tsx', { paths: ['.skilled/skills/system-deep-loop/runtime'] })")" --input-type=module <<'EOF'

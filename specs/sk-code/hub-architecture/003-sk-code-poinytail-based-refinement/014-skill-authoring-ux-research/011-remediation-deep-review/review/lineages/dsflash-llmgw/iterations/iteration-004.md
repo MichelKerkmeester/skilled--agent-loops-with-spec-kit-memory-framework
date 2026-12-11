@@ -60,7 +60,7 @@ Case: edit `.skilled/skills/sk-code/graph-metadata.json` `family` without touchi
 
 - Both new CI steps sit in the existing lean job that already ran `parent-skill-check`, `ci-skill-root-metadata`, `ci-leaf-manifest-freshness`, `ci-skill-derived-freshness` and `skill_graph_compiler.py --validate-only`, so they extend an existing gate chain rather than adding a new job.
 - `skill-graph-freshness.cjs` remains report-only by default (exit 0) for `/doctor` use; `--strict` is opt-in and the contract is documented in the file header.
-- The regenerated `runtime/scripts/skill-graph.json` (generated_at 2026-10-10T21:18:08) carries the cli-classifier signals added to `graph-metadata.json`, and `generate-router-intent-signals --check` reports zero missing for all seven hubs.
+- The regenerated `runtime/scripts/skill-graph.json` (generated_at 2026-10-10T21:18:08) carries the signals added to the hub `graph-metadata.json` files, and `generate-router-intent-signals --check` reports zero missing for all seven hubs.
 - The two validator changes run inside `validate_skill_package.py`/catalog validation, which the pre-commit and CI chains invoke; their test suites are the existing stdlib `python3` tests.
 
 ## Edge Cases

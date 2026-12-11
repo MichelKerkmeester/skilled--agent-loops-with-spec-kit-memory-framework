@@ -12,8 +12,8 @@ sealed P0-UNC-001 (words 3): 2 hits in 1 files
   code .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py line 4051 full
   code .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py line 5354 full
 sealed P1-ABSTAIN-001 (words 1): 41 hits in 8 files
-  data .skilled/skills/cli-external-orchestration/SKILL.md line 183 full
-  data .skilled/skills/cli-external-orchestration/SKILL.md line 184 full
+  data .skilled/skills/system-cli-orchestration/SKILL.md line 183 full
+  data .skilled/skills/system-cli-orchestration/SKILL.md line 184 full
   data .skilled/skills/cli-orca/SKILL.md line 93 full
   data .skilled/skills/cli-orca/SKILL.md line 165 full
   data .skilled/skills/cli-orca/SKILL.md line 185 full
@@ -79,10 +79,10 @@ sealed P1-REVIEW-006 (words 4): 2 hits in 2 files
   code .skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts line 102 full
   code .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py line 3987 full
 sealed suppressed-codex-abstain (words 3): 7 hits in 4 files
-  data .skilled/skills/cli-external-orchestration/graph-metadata.json ["intent_signals"][9] full
-  data .skilled/skills/cli-external-orchestration/graph-metadata.json ["derived"]["trigger_phrases"][29] full
-  data .skilled/skills/cli-external-orchestration/graph-metadata.json ["derived"]["intent_signals"][12] full
-  data .skilled/skills/cli-external-orchestration/graph-metadata.json ["intent_signals_generated"][9] full
-  data .skilled/skills/cli-external-orchestration/hub-router.json ["vocabularyClasses"]["cli-codex-aliases"]["keywords"][2] full
-  data .skilled/skills/cli-external-orchestration/mode-registry.json ["modes"][2]["aliases"][2] full
-  data .skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json ["signals"]["cli-external-orchestration"][9] full
+  data .skilled/skills/system-cli-orchestration/graph-metadata.json ["intent_signals"][9] full
+  data .skilled/skills/system-cli-orchestration/graph-metadata.json ["derived"]["trigger_phrases"][29] full
+  data .skilled/skills/system-cli-orchestration/graph-metadata.json ["derived"]["intent_signals"][12] full
+  data .skilled/skills/system-cli-orchestration/graph-metadata.json ["intent_signals_generated"][9] full
+  data .skilled/skills/system-cli-orchestration/hub-router.json ["vocabularyClasses"]["cli-codex-aliases"]["keywords"][2] full
+  data .skilled/skills/system-cli-orchestration/mode-registry.json ["modes"][2]["aliases"][2] full
+  data .skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json ["signals"]["system-cli-orchestration"][9] full

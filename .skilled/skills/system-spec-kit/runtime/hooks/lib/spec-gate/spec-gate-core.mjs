@@ -91,7 +91,7 @@ export const GATE_3_DELIVERY_SUPPRESSION_ENV = 'SYSTEM_SPEC_GATE_3_DELIVERY_SUPP
 export const GATE_3_DELIVERY_SHADOW_ID = 'shadow.gate3-delivery-suppression.v1';
 /**
  * Cross-runtime convention for an orchestrated child/dispatched sub-session
- * (see worktree-session.sh's own child-detection branch and the cli-external-orchestration
+ * (see worktree-session.sh's own child-detection branch and the system-cli-orchestration
  * dispatch recipes). A dispatched session has no user turn to answer Gate 3,
  * so it must never be denied even when the enforce env leaks into its
  * environment -- only the exact value '1' reads as a child; every other
@@ -926,7 +926,7 @@ const PATH_REDACTED_PLACEHOLDER = '[REDACTED]';
 // The target filePath itself can carry a secret-shaped segment (e.g. a file
 // or directory literally named "token=sk_live_...") even though command
 // contents are already excluded from this telemetry line entirely -- mirrors
-// the secret-scrub idiom cli-external-orchestration/cli-opencode's dispatch-audit core uses
+// the secret-scrub idiom system-cli-orchestration/cli-opencode's dispatch-audit core uses
 // (see scripts/lib/dispatch-audit.mjs SECRET_PATTERNS), scoped down to the
 // two shapes that actually occur in a filesystem path: a key=value-style
 // segment naming a token/key/secret/password, and a bare known provider

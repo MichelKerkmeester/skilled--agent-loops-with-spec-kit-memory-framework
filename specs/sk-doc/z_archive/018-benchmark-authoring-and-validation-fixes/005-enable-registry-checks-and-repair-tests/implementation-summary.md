@@ -50,7 +50,7 @@ Closed the two limitations packet 004 documented and left out of scope. A GPT-5.
 
 ### Fix 2 — skill-benchmark suite green again
 The 8 failing tests broke down as two independent pre-existing causes:
-- **6 tests** resolved `cli-opencode` / `cli-claude-code` at their pre-relocation top-level path; repaired to `cli-external-orchestration/…` (bare path-string substitutions, no assertion changed).
+- **6 tests** resolved `cli-opencode` / `cli-claude-code` at their pre-relocation top-level path; repaired to `system-cli-orchestration/…` (bare path-string substitutions, no assertion changed).
 - **2 `/design:*` command-recipe tests** were regressed by an unrelated thin-router restructure of the `/design:*` commands that dropped the `## CHOREOGRAPHY` wrapper prose section — the choreography check (reachable only for `/design:*` commands) had become unsatisfiable. Aligned the check in `score-skill-benchmark.cjs` so an absent wrapper prose section is no longer a miss; the substantive `recipe.choreography` vs command-metadata match is unchanged.
 - A test also pointed at a non-existent `fixtures/deep-improvement` (hyphen); corrected to the real on-disk `fixtures/deep_improvement`.
 

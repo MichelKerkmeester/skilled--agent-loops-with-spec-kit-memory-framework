@@ -679,9 +679,9 @@ $ git diff --stat 4669db6522 -- .skilled/bin/worktree-session.sh .skilled/bin/wo
 [exit=0]
 -- B10. Docs that describe the signal (agree or not)
 
-$ rg -n 'AI_SESSION_CHILD' .skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md .skilled/skills/cli-external-orchestration/cli-cursor/SKILL.md | cut -c1-200
-.skilled/skills/cli-external-orchestration/cli-cursor/SKILL.md:304:16. **Set `AI_SESSION_CHILD=1` in the dispatched child's env AND state the exemption in the prompt.** The variable makes the waiver t
-.skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:237:17. **Set `AI_SESSION_CHILD=1` in the dispatched session's env AND state the exemption in the prompt.** The variable makes the waiv
+$ rg -n 'AI_SESSION_CHILD' .skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md .skilled/skills/system-cli-orchestration/cli-cursor/SKILL.md | cut -c1-200
+.skilled/skills/system-cli-orchestration/cli-cursor/SKILL.md:304:16. **Set `AI_SESSION_CHILD=1` in the dispatched child's env AND state the exemption in the prompt.** The variable makes the waiver t
+.skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:237:17. **Set `AI_SESSION_CHILD=1` in the dispatched session's env AND state the exemption in the prompt.** The variable makes the waiv
 [exit=0]
 
 $ awk 'NR==162||NR==174 {printf "%d: %s\n", NR, substr($0,1,260)}' .skilled/changelog/skilled/v4.0.0.4.md

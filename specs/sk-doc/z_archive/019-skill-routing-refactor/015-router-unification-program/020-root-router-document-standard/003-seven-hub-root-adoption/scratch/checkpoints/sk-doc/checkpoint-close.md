@@ -19,7 +19,7 @@ trigger_phrases: []
 - Root-router contract (post-deletion state): `state: active, ok: true`
 - Parent doctor: `OK: parent-skill-check — all hard invariants passed, 0 warnings`
 - Package gate: `package_skill.py --check: PASS`; `compiled routing readiness: FAIL (stale-manifest)`
-  — sole failure is the downstream Phase-004 manifest refresh (same as cli-external-orchestration).
+  — sole failure is the downstream Phase-004 manifest refresh (same as system-cli-orchestration).
 - Frozen replay: `loadSurfaceRouter` resolves `sourceRel: ROUTER.md`; intents 14, resources 14, default [].
 
 ## Metadata

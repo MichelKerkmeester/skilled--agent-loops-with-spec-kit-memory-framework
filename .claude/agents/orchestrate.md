@@ -74,7 +74,7 @@ Steps 1-4 and 9-10 run linear; step 5 (CWB CHECK) branches to parallel or sequen
 | 8 | Debugging when `failure_count >= 3` — workflow surfaces a prompted offer; user opts in via the runtime's delegation tool. Never auto-dispatched. | `@debug` | LEAF | Code analysis tools | `"debug"` |
 | 9 | UI values and behavior, measuring a live surface into a Style Reference, charts and diagrams | `@design` | LEAF | `sk-code` frontend visual references, `sk-design` | `"design"` |
 | 10 | Prompt creation and improvement, including dispatch-ready CLI prompts | `@prompt-improver` | LEAF | `sk-prompt` | `"prompt-improver"` |
-| 11 | External CLI execution — ONLY when the user names an executor; never auto-selected | `cli-<mode>` via the `cli-external-orchestration` hub | LEAF | `cli-external-orchestration` → the named `cli-X` packet | n/a (external process) |
+| 11 | External CLI execution — ONLY when the user names an executor; never auto-selected | `cli-<mode>` via the `system-cli-orchestration` hub | LEAF | `system-cli-orchestration` → the named `cli-X` packet | n/a (external process) |
 <!-- END GENERATED: routing-table -->
 
 ### Nesting Depth Protocol (NDP)
@@ -323,16 +323,14 @@ Conditional Branching and an Example Decomposition: `orchestrator-dispatch.md` �
 
 ### Rule 7: External CLI Delegation — Explicit User Request Only
 
-**Trigger:** The user names an external CLI executor in their own words, one of the eight `cli-external-orchestration` executor modes: `cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-deepseek-harness`, `cli-mistral-vibe`. A DeepSeek model named with another runtime names that runtime, so "use cli-opencode with deepseek-v4.1-flash" is `cli-opencode`. Only harness words such as `dsh`, `dsh headless`, `deepseek harness` or `delegate to dsh` name `cli-deepseek-harness`, an experimental mode with no route proven live yet. Only Vibe words such as `vibe -p`, `mistral vibe` or `delegate to vibe` name `cli-mistral-vibe`, an experimental print-mode executor whose roster is closed at `deepseek-flash` and `glm-flash`. A bare `vibe` is design language ("a calmer vibe") and names no executor.
-
-The transport that answers a typed judgment question lives in the classifier hub: mode `cli-jev` of `.skilled/skills/cli-classifier/`, over the packet `cli-jev`. It runs nothing, so it is never a delegation target, though it can be named the same way — as the object of a request for a judgment rather than for work — and its contract is dispatchable only when the user asks for a judgment.
+**Trigger:** The user names an external CLI executor in their own words, one of the eight `system-cli-orchestration` executor modes: `cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-deepseek-harness`, `cli-mistral-vibe`. A DeepSeek model named with another runtime names that runtime, so "use cli-opencode with deepseek-v4.1-flash" is `cli-opencode`. Only harness words such as `dsh`, `dsh headless`, `deepseek harness` or `delegate to dsh` name `cli-deepseek-harness`, an experimental mode with no route proven live yet. Only Vibe words such as `vibe -p`, `mistral vibe` or `delegate to vibe` name `cli-mistral-vibe`, an experimental print-mode executor whose roster is closed at `deepseek-flash` and `glm-flash`. A bare `vibe` is design language ("a calmer vibe") and names no executor.
 
 **Action:**
 
 1. **Opt-in only.** NEVER select an external executor on your own initiative. An advisor score, a hook hint, or a "this would be faster" judgment is not a user request. No executor named → dispatch a native LEAF agent as usual.
 2. **The skill route still owns the work.** AGENTS.md GATE 4, verbatim: "Executor CLI ≠ skill route. 'Use cli-opencode gpt-5.5 high' is the HOW — it still runs INSIDE the skill's workflow. Never let the executor name override the skill-owned route."
    Its companion tiebreaker binds too: when the command row for `/deep:research` or `/deep:review` matches alongside `cli-*` for iteration phrases, the command row wins — the CLI executor is a tool inside the command's workflow, not a replacement for it.
-3. **Read the mode's own contract first.** Before composing ANY `cli-X` prompt you MUST `Read` `.skilled/skills/cli-external-orchestration/cli-<mode>/SKILL.md`. The advisor recommendation alone does not waive this. The hub's persona-injection rule applies too: attach the resolved agent persona to every external-CLI dispatch — the right agent per subtask, never a bare task.
+3. **Read the mode's own contract first.** Before composing ANY `cli-X` prompt you MUST `Read` `.skilled/skills/system-cli-orchestration/cli-<mode>/SKILL.md`. The advisor recommendation alone does not waive this. The hub's persona-injection rule applies too: attach the resolved agent persona to every external-CLI dispatch — the right agent per subtask, never a bare task.
 4. **An external run is a LEAF at depth 1.** It inherits the frozen scope, cannot widen it, and cannot dispatch further. Never let a mode dispatch itself — the self-invocation guard is packet-owned and non-negotiable.
 5. **The brief pre-resolves every gate the external run cannot ask about.** Nobody is at its prompt, so a gate that stops and waits stops forever and then reports success.
    Put the decision in the prompt rather than permission to skip it.
@@ -568,7 +566,6 @@ The orchestrator's own behavior can cause context overload. Follow these rules:
 | Echo full tool output (>50 lines) into conversation | Raw output accumulates rapidly; summarize to 3-5 bullet points | §8 |
 | Continue after session degradation without user confirmation | Lost context leads to incorrect assumptions; stop, re-read AGENTS.md, summarize state, wait for confirmation | §7 |
 | Choose an external CLI executor the user did not name | External delegation is opt-in by explicit user request; an advisor score or a speed judgment is not a request, and self-selecting one sends the frozen scope outside this runtime with no operator decision behind it | §5 Rule 7 |
-| Delegate work to `cli-jev` of the `cli-classifier` hub | The transport mode answers one typed judgment and runs nothing; it has no file tools, no loop and no lineage, so a task sent to it comes back as an opinion rather than a change | §5 Rule 7 |
 
 ---
 
@@ -582,6 +579,5 @@ The orchestrator's own behavior can cause context overload. Follow these rules:
 - `.skilled/agents/ai-council.md` — the LEAF for multi-strategy planning and architecture synthesis.
 - `.skilled/agents/deep-research.md` — the LEAF for evidence-first iterative investigation.
 - `.skilled/agents/deep-review.md` — the LEAF for `/deep:review` iterative code-audit passes.
-- `.skilled/skills/cli-external-orchestration/SKILL.md`: the hub that routes the eight external CLI executor modes and owns their invariants (§5 Rule 7).
-- `.skilled/skills/cli-classifier/SKILL.md` — the hub whose `cli-jev` mode carries the `cli-jev` transport, the judgment-only mode that runs nothing (§5 Rule 7).
-- `.skilled/skills/cli-external-orchestration/shared/references/delegation-and-orchestration.md` — the orchestrating posture: what a brief must carry, and why a delegate's return is unverified.
+- `.skilled/skills/system-cli-orchestration/SKILL.md`: the hub that routes the eight external CLI executor modes and owns their invariants (§5 Rule 7).
+- `.skilled/skills/system-cli-orchestration/shared/references/delegation-and-orchestration.md` — the orchestrating posture: what a brief must carry, and why a delegate's return is unverified.

@@ -27,7 +27,7 @@ Recorded by the orchestrating session on 2026-11-12. Every line is something tha
 - 003-T009: applied, attempt 1, 4 s, exact match True, `.skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fixtures/adapter-fixture.ts`
 - 003-T010: applied, attempt 1, 7 s, exact match True, `.skilled/skills/system-deep-loop/runtime/tests/stress/cli-adapter/fanout.vitest.ts`
 - 003-T011: applied, attempt 1, 9 s, exact match True, `.skilled/skills/system-deep-loop/runtime/tests/unit/lineage-timestamp-window.vitest.ts`
-- 003-T012: applied, attempt 1, 5 s, exact match True, `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md`
+- 003-T012: applied, attempt 1, 5 s, exact match True, `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md`
 - 004-T002: applied, attempt 1, 12 s, exact match True, `.skilled/skills/system-spec-kit/templates/core/plan.md.tmpl`
 - 004-T003: applied, attempt 1, 9 s, exact match True, `.skilled/skills/system-spec-kit/references/workflows/spec-authoring-card.md`
 - 004-T004: applied, attempt 1, 9 s, exact match True, `.skilled/skills/system-spec-kit/SKILL.md`

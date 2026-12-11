@@ -1,6 +1,6 @@
 # cli-claude-code changelog digest
 
-Skill path: `.opencode/skills/cli-external-orchestration/cli-claude-code/`
+Skill path: `.opencode/skills/system-cli-orchestration/cli-claude-code/`
 Versions covered: v1.1.8.0 (oldest) through v1.5.0.0 (newest), 10 of the 18 entries in `changelog/`.
 Date range: only the two oldest entries carry a release date, 2026-06-02 (`v1.1.8.0.md`) to 2026-06-03 (`v1.1.9.0.md`). Entries `v1.1.10.0.md` through `v1.5.0.0.md` carry no date field.
 
@@ -68,4 +68,4 @@ REMOVED: the duplicated sk-prompt framework table and CLEAR scoring rubric from 
 
 - `SKILL.md` frontmatter version: **1.4.0.0**.
 - `README.md` frontmatter version: **1.5.0.0**, and the newest changelog entry is `v1.5.0.0.md`. The gap is expected rather than a defect, because `v1.5.0.0.md` states it changed the README only and moved no `SKILL.md` content, so `SKILL.md` never took the bump. Anything reading the mode's version off `SKILL.md` will report 1.4.0.0.
-- Identity: **a mode**, not a hub and not standalone. There is no `mode-registry.json`, `hub-router.json`, `description.json` or `graph-metadata.json` at `cli-claude-code/`, whose root holds only `README.md`, `SKILL.md`, `assets/`, `benchmark/`, `changelog/`, `manual-testing-playbook/` and `references/`. The parent `cli-external-orchestration/` holds the hub metadata set, and its `mode-registry.json` registers `cli-claude-code` with `"workflowMode": "cli-claude-code"` and `"packetKind"` classified as a workflow axis packet. Hub registry version is 1.2.0.2.
+- Identity: **a mode**, not a hub and not standalone. There is no `mode-registry.json`, `hub-router.json`, `description.json` or `graph-metadata.json` at `cli-claude-code/`, whose root holds only `README.md`, `SKILL.md`, `assets/`, `benchmark/`, `changelog/`, `manual-testing-playbook/` and `references/`. The parent `system-cli-orchestration/` holds the hub metadata set, and its `mode-registry.json` registers `cli-claude-code` with `"workflowMode": "cli-claude-code"` and `"packetKind"` classified as a workflow axis packet. Hub registry version is 1.2.0.2.

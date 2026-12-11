@@ -35,9 +35,7 @@ before the release is called done.
 | sw2m-P2-003 | P2 | `v8.setFlagsFromString` runs before the protective try/catch — unsupported flag disables the gate silently | `git-message-gate.mjs:380-406` |
 | sw2m-P2-004 | P2 | `check-repo-rules.cjs` stemmer diverges on its own documented example; coverage under-counts | `check-repo-rules.cjs:38-41` |
 | sw2m-P2-005 | P2 | `validate_document.py` dereferences the shared frontmatter-values map unguarded — malformed/missing structure hard-crashes | `validate_document.py:1607-1652` |
-| sw2m-P2-006 | P2 | citation-drift advisory excludes moved/renamed citations from the check pool and the unchecked count | `classifier-cite-drift-scan.mjs:862-983` |
 | sw2m-P2-007 | P2 | goal verifier tail-windows evidence to the last 1200 chars — mid-transcript blockers invisible to the verdict | `goal/lib/goal-core.cjs:592-605` |
-| sw2m-P2-008 | P2 | injection-screen `UNKNOWN_SESSION` bucket strands advisories or attributes them to an unrelated session | `classifier-injection-screen.js:31-96` |
 | sw2m-P2-009 | P2 | `frontmatter-values.json` has two consumers with asymmetric failure semantics (spec-kit warns, sk-doc crashes) | `check-frontmatter-values-helper.cjs:100-107` ↔ `validate_document.py` (extends P2-005) |
 
 ## 4. Remediation Workstreams
@@ -51,10 +49,8 @@ before the release is called done.
    `setFlagsFromString` inside the guard.
 3. **Runtime tool-map parity** (P1-005): add `write` to `DEVIN_TOOL_MAP` +
    hooks.v1.json, mirroring the cursor mapping.
-4. **Advisory completeness** (P2-006, P2-007, P2-008): count
-   moved/unresolved citations as unchecked; widen the verifier window or
-   checkpoint mid-transcript; route UNKNOWN_SESSION advisories to a visible
-   sink.
+4. **Advisory completeness** (P2-007): widen the verifier window or
+   checkpoint mid-transcript.
 5. **Shared-contract hardening** (P2-005, P2-009, P2-004): give
    `validate_document.py` the spec-kit helper's degrade-to-warn behavior;
    align the stemmer with its own documented example.
@@ -78,8 +74,8 @@ named files plus their test surfaces (which exist for every one of them).
 Every finding carries file:line or commit evidence and a concrete failure
 scenario in its iteration narrative (`iterations/iteration-001..010.md`).
 Two candidates were adjudicated and withdrawn with reasons recorded
-(iterations 3 and 5). One prior finding was re-adjudicated on later evidence
-(P2-006 narrowed to reporting precision in iteration 5). The mirror-drift
+Two candidates were adjudicated and withdrawn with reasons recorded
+(iterations 3 and 5). The mirror-drift
 signal that opened iteration 6 was fully disproven by the generators'
 `--check` modes (12/12 in sync on both Pi and Codex) — recorded as
 adjudicated, not as a finding.

@@ -171,7 +171,7 @@ the prompt-pack renderer returning the identity fields, and `validate.sh --stric
 this touched.
 
 Two adjacent documentation defects were repaired at the operator's direction and are recorded in
-their own tracks: the roster line in `cli-external-orchestration/cli-devin/SKILL.md`, and the stale
+their own tracks: the roster line in `system-cli-orchestration/cli-devin/SKILL.md`, and the stale
 continuity block in the migration packet under the v4 track.
 <!-- /ANCHOR:follow-up -->
 

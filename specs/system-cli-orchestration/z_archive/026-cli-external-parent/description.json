@@ -1,0 +1,28 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/026-cli-external-parent",
+  "description": "`cli-opencode` (full-runtime OpenCode dispatch orchestrator: external dispatch, parallel detached sessions, cross-AI handback) and `cli-claude-code`",
+  "keywords": [
+    "cli-opencode",
+    "full-runtime",
+    "opencode",
+    "dispatch",
+    "orchestrator",
+    "external",
+    "parallel",
+    "detached",
+    "sessions",
+    "cross-ai",
+    "handback",
+    "cli-claude-code"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.443Z",
+  "specId": "026",
+  "folderSlug": "cli-external-parent",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

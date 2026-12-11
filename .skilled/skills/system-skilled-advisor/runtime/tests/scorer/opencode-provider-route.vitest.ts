@@ -35,7 +35,7 @@ function skill(id: string, keywords: readonly string[] = []): SkillProjection {
 // mention still reaches it at that weight, not at a token boost.
 const projection = createFixtureProjection([
   skill('sk-code', ['opencode']),
-  skill('cli-external-orchestration'),
+  skill('system-cli-orchestration'),
 ]);
 
 function scoreOf(matches: ReturnType<typeof scoreExplicitLane>, skillId: string): number {
@@ -50,8 +50,8 @@ describe('opencode provider route', () => {
   it('gives the provider phrase to the CLI hub, above the code hub', () => {
     const matches = scoreExplicitLane('opencode go route this task', projection);
 
-    expect(evidenceOf(matches, 'cli-external-orchestration')).toContain('phrase:opencode go');
-    expect(scoreOf(matches, 'cli-external-orchestration')).toBeGreaterThan(scoreOf(matches, 'sk-code'));
+    expect(evidenceOf(matches, 'system-cli-orchestration')).toContain('phrase:opencode go');
+    expect(scoreOf(matches, 'system-cli-orchestration')).toBeGreaterThan(scoreOf(matches, 'sk-code'));
   });
 
   it('keeps an authoring surface on the code hub', () => {
@@ -60,6 +60,6 @@ describe('opencode provider route', () => {
     expect(evidenceOf(matches, 'sk-code')).toEqual(
       expect.arrayContaining(['phrase:opencode plugin', 'author:opencode']),
     );
-    expect(scoreOf(matches, 'sk-code')).toBeGreaterThan(scoreOf(matches, 'cli-external-orchestration'));
+    expect(scoreOf(matches, 'sk-code')).toBeGreaterThan(scoreOf(matches, 'system-cli-orchestration'));
   });
 });

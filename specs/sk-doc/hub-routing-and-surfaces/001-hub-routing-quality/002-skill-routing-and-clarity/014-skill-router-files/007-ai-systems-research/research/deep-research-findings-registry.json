@@ -309,21 +309,6 @@
       ]
     },
     {
-      "id": "finding-2-2-opencode-skills-is-a-symlink-out-of-the-repository-and-holds-none-of-the-16-it-r",
-      "text": "**`.opencode/skills` is a symlink out of the repository and holds none of the 16.** It resolves to `/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills` and lists 17 entries (`cli-classifier`, `cli-external-orchestration`, `cli-orca`, `local-obsidian`, `local-webflow`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-communication`, `sk-design`, `sk-doc`, `sk-git`, `sk-prompt`, `system-deep-loop`, `system-skill-advisor`, `system-spec-kit`, `README.txt`). [SOURCE: .opencode/skills]",
-      "addedAtIteration": 2,
-      "sources": [
-        "`opencode.json`, `.opencode/skills`, `.claude/skills`, `Commands/agent-router.md`, `AGENTS.md`.",
-        "`AI Systems/*/benchmark/router/differential.py`, `AI Systems/Product Owner/benchmark/gates/check_hub.py`, `check_leaf_map_parity.py`.",
-        "`AI Systems/Moneybird Accountant/sk-moneybird-accountant/scripts/{check-skill-words.py,check-route-table.py,route-replay/route-replay.py}`, `AI Systems/Moneybird Accountant/cli-moneybird/scripts/exit-code-parity.sh`.",
-        "`AI Systems/z — Claude Project Sync Loop/systems.cjs`, `residency/counts.md`.",
-        "`.skilled/skills/sk-doc/sk-create-skill/scripts/{package_skill.py,ci-router-vocabulary-reach.cjs,generate-router-intent-signals.cjs,routing-shape-known-debt.json}` in the AI Systems checkout."
-      ],
-      "_lineages": [
-        "deepseek"
-      ]
-    },
-    {
       "id": "finding-2-3-claude-skills-is-a-symlink-to-the-same-public-tree-not-to-ai-systems-claude-code",
       "text": "**`.claude/skills` is a symlink to the same Public tree, not to `AI Systems/`.** Claude Code therefore loads the same 17 shared skills and, like OpenCode, never sees the 16 project skills. [SOURCE: .claude/skills]",
       "addedAtIteration": 2,

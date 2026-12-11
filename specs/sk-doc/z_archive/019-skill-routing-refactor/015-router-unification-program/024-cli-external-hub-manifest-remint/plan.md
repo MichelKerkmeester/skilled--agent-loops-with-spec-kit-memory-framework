@@ -1,5 +1,5 @@
 ---
-title: "Implementation Plan: cli-external-orchestration Activation Manifest Re-Mint"
+title: "Implementation Plan: system-cli-orchestration Activation Manifest Re-Mint"
 description: "Reproduce the legacy fallback on pristine main, re-mint the activation manifest through the refresh verb, mirror the authored copy, and prove the repair with the same commands that showed the failure."
 trigger_phrases:
   - "re-mint activation manifest plan"
@@ -26,7 +26,7 @@ _memory:
     open_questions: []
     answered_questions: []
 ---
-# Implementation Plan: cli-external-orchestration Activation Manifest Re-Mint
+# Implementation Plan: system-cli-orchestration Activation Manifest Re-Mint
 
 <!-- SPECKIT_TEMPLATE_SOURCE: plan-core | v2.2 -->
 <!-- SPECKIT_LEVEL: 2 -->
@@ -109,7 +109,7 @@ selected identity was stale. The repair therefore moves one field and touches no
 
 ### Phase 2: Core Implementation
 
-- [x] Re-mint with `refresh --hub cli-external-orchestration --skill-root .opencode/skills/cli-external-orchestration`.
+- [x] Re-mint with `refresh --hub system-cli-orchestration --skill-root .opencode/skills/system-cli-orchestration`.
 - [x] Copy the refreshed manifest over the authored program copy and confirm the two are byte-identical.
 
 ### Phase 3: Verification
@@ -126,8 +126,8 @@ selected identity was stale. The repair therefore moves one field and touches no
 
 | Test Type | Scope | Tool | Pass Signal |
 |-----------|-------|------|-------------|
-| Reproduction | The shipped failure | `resolve.cjs --hub cli-external-orchestration` | Returns the legacy sentinel before the fix |
-| Serving identity | The repaired hub | `resolve.cjs --hub cli-external-orchestration` | Returns `action: "route"` carrying `d307e097…` |
+| Reproduction | The shipped failure | `resolve.cjs --hub system-cli-orchestration` | Returns the legacy sentinel before the fix |
+| Serving identity | The repaired hub | `resolve.cjs --hub system-cli-orchestration` | Returns `action: "route"` carrying `d307e097…` |
 | Fleet freshness | All five hubs | `compiled-route-guard.cjs` | Exit 0, every hub `fresh` |
 | Manifest freshness | The repaired hub | `compiled-route-manifest.cjs freshness` | `fresh: true`, selected hash equals current |
 | Closure integrity | Promoted serving graph | `compiled-route-sync.cjs --verify` | All five hubs resolve, 0 reads under the spec tree |

@@ -9,9 +9,9 @@ trigger_phrases: []
 The advisory mechanism is built and proven. Do not redesign it; research what should go *into* it.
 
 - `.claude/settings.json` runs a `PreToolUse` hook with `matcher: Bash` on every Bash command.
-- `.opencode/skills/cli-external-orchestration/cli-opencode/scripts/lib/dispatch-rule-checks.mjs`
+- `.opencode/skills/system-cli-orchestration/cli-opencode/scripts/lib/dispatch-rule-checks.mjs`
   exports `parseHardRules(text)`, `readHardRules(skillMdPath)`, `evaluate(command, rules)`.
-- `.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md` declares the frontmatter schema:
+- `.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md` declares the frontmatter schema:
   `hard_rules:` with `id`, `check`, `message`, `severity`.
 - `.opencode/skills/sk-git/SKILL.md` holds the rules as prose and declares **no** `hard_rules:`.
 

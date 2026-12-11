@@ -5027,7 +5027,6 @@ def route_speckit_resources(task):
 .skilled/skills/sk-doc/shared/scripts/naming_root_resolver.py
 .skilled/skills/sk-doc/shared/scripts/skill_contract.py
 .skilled/skills/sk-doc/shared/scripts/check_no_numbered_snippet_files.py
-.skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs
 .skilled/skills/sk-doc/shared/scripts/cite-drift-labels.jsonl
 .skilled/skills/sk-doc/shared/scripts/quick_validate.py
 .skilled/skills/sk-doc/shared/scripts/cite-drift-gate.mjs
@@ -5298,7 +5297,7 @@ def route_speckit_resources(task):
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/compiled-route-status-all.json
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/mcp-tooling.md
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/sk-code.md
-.skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/cli-external-orchestration.json
+.skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.json
 .skilled/skills/sk-doc/scripts/tests/security-policy/SECURITY.md
 .skilled/skills/sk-doc/scripts/tests/code-folder/negative/unnumbered-h2/module.py
 .skilled/skills/sk-doc/scripts/tests/code-folder/negative/unnumbered-h2/README.md
@@ -5310,7 +5309,7 @@ def route_speckit_resources(task):
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/sk-doc.md
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/sk-design.json
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-deep-loop.md
-.skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/cli-external-orchestration.md
+.skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.md
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/sk-code.json
 .skilled/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/sk-prompt.md
 .skilled/skills/sk-doc/scripts/tests/code-folder/negative/non-sequential-h2/module.py
@@ -7235,9 +7234,7 @@ Each packet is self-contained (its own `SKILL.md`, `README.md`, `changelog/`, an
 
 The generic validator `shared/scripts/cite-drift-scan.mjs` counts and resolves the `<path>.<ext>:<line>` citations in every tracked skill doc.
 It makes zero model calls by default.
-`--jev` runs the backend and needs `--out <dir>`, so every call is recorded, and the Jev arm and the advisory live in the sibling `shared/scripts/classifier-cite-drift-scan.mjs`.
 `validate_document.py` runs the same check as a non-blocking advisory on the document it validates.
-It prints `cite-drift advisory:` lines only when a Jev credential is stored, never changes the exit code, and `JEV_FEATURE_CITE_DRIFT=0` (older name: `SKDOC_CITE_DRIFT_CHECK=0`) skips it.
 The `sk-doc/scripts/` root directory keeps facade symlinks pointing inward to `shared/` and the owning packets so tool paths resolve.
 There are no hub-root `assets/` or `references/` aggregation directories: consumers reference each packet's own `assets/`/`references/` or the `shared/` backbone directly.
 

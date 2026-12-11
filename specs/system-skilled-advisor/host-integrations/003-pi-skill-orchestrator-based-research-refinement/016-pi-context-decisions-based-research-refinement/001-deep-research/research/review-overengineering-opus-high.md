@@ -59,10 +59,10 @@ I read every code path cited below. I did not re-run the reviewer's live probes.
 ## Group 3: research only, no phase
 
 **R6 shadow tie-break. KEEP as research, with N2 and N8 merged in.**
-- N2 corrects R6's design: a single `choice` question, which the Jev transport already supports (`cli-classifier/shared/scripts/jev-transport.mjs:4-5`, `:606-611`). No failure today. It needs operator consent before any prompt leaves the machine.
+- N2 corrects R6's design: a single `choice` question. No failure today. It needs operator consent before any prompt leaves the machine.
 
 **N8 budget gates. SHRINK and MERGE into R6.**
-- If a paid run is ever approved, use one explicit opt-in and a hard request cap. My search of `cli-classifier` found neither today. The other two gates wait for a multi-run benchmark.
+- If a paid run is ever approved, use one explicit opt-in and a hard request cap. My search found neither today. The other two gates wait for a multi-run benchmark.
 
 ## Group 4: cut
 

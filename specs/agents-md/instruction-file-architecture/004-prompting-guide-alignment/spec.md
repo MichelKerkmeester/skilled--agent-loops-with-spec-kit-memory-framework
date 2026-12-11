@@ -70,7 +70,7 @@ Each finding in the vendor guides that the repository does not already honor is 
 | `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts` | Modify | Add the two GPT-6 Luna ids to `DEVIN_SUPPORTED_MODELS` |
 | `.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` | Modify | Add the same ids to the hand-copied devin allowlist |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts` | Modify | Add the ids to the hardcoded expected roster |
-| `.skilled/skills/cli-external-orchestration/cli-devin/{SKILL.md,README.md,references/*.md}` | Modify | List the new ids where the GPT-5.6 Luna pair is listed |
+| `.skilled/skills/system-cli-orchestration/cli-devin/{SKILL.md,README.md,references/*.md}` | Modify | List the new ids where the GPT-5.6 Luna pair is listed |
 | `.hermes/skills/cli-devin/SKILL.md` | Regenerate | Generated mirror, rebuilt by `sync-skills-hermes.cjs` |
 | `AGENTS.md`, `.codex/AGENTS.md` | Modify | Only the edits the synthesis accepts |
 | `REPO RULES.md`, `.skilled/repo-rules/*.md` | Modify | Only the edits the synthesis accepts |

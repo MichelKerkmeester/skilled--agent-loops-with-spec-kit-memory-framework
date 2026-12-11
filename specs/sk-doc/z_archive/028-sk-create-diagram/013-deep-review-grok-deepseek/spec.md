@@ -23,7 +23,7 @@ _memory:
     completion_pct: 100
     open_questions: []
     answered_questions:
-      - "First attempt halted at preflight (a second, mirrored cli-cursor model allowlist in fanout-run.cjs was missing the Grok 4.6 tiers) — fixed in packet cli-external-orchestration/043's second pass, then relaunched clean."
+      - "First attempt halted at preflight (a second, mirrored cli-cursor model allowlist in fanout-run.cjs was missing the Grok 4.6 tiers) — fixed in packet system-cli-orchestration/043's second pass, then relaunched clean."
 ---
 
 <!-- SPECKIT_TEMPLATE_SOURCE: spec-core | v2.2 -->
@@ -135,7 +135,7 @@ Run `/deep:review:auto` on `skill:sk-create-diagram` with a 2-executor fan-out (
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Risk | A dispatched executor's model may be blocked by a stale enforced allowlist. | Medium (realized) | First attempt halted correctly rather than degrading silently; the real blocker (a second, mirrored allowlist in `fanout-run.cjs`) was fixed before relaunching. |
-| Dependency | Packet `cli-external-orchestration/043`'s allowlist fix | High | Confirmed both TS canonical and JS-mirror allowlists accept `cursor-grok-4.6-high` before relaunching. |
+| Dependency | Packet `system-cli-orchestration/043`'s allowlist fix | High | Confirmed both TS canonical and JS-mirror allowlists accept `cursor-grok-4.6-high` before relaunching. |
 <!-- /ANCHOR:risks -->
 
 ---

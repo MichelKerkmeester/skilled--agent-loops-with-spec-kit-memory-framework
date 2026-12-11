@@ -214,22 +214,6 @@
       ]
     },
     {
-      "id": "finding-1-12-the-component-cross-reference-is-one-sentence-placed-in-the-last-body-section-na",
-      "text": "**The component cross-reference is one sentence, placed in the last body section, naming every component and mode that has its own entry.** It sits at the end of \"Every Skill Doc, Read by Hand\", before the last two H4 items of that section, and names cli-classifier (cli-jev), cli-external-orchestration (seven CLI modes), cli-orca, mcp-code-mode, mcp-tooling (eight modes), sk-code (four modes), sk-design (three modes), sk-doc (thirteen modes), sk-git, sk-prompt, system-deep-loop (three modes) and system-spec-kit. [SOURCE: .skilled/changelog/skilled/v4.0.1.0.md:167]",
-      "addedAtIteration": 1,
-      "sources": [
-        "`.skilled/changelog/skilled/v4.0.1.0.md:1-196` (short entry at HEAD, `6a93a2cfeb`)",
-        "`git show bc28fcbbba:.skilled/changelog/skilled/v4.0.1.0.md` (long entry, 338 lines, headings and lines 1-40 read in full)",
-        "`git show b6147d785b:.skilled/changelog/skilled/v4.0.1.0.md` (194 lines, line count only)",
-        "`git show a8cc47730b:.skilled/changelog/skilled/v4.0.1.0.md` (196 lines, line count only)",
-        "`.skilled/changelog/skilled/v4.0.0.0.md:1-535` (exemplar, full read plus heading tree)",
-        "`.skilled/skills/sk-doc/sk-create-changelog/assets/changelog-template.md:1-264` (sections 2-5 with line numbers)",
-        "`.skilled/skills/sk-doc/sk-create-changelog/SKILL.md:100,105,106,199,218,255,259,260,329,342`",
-        "`.skilled/skills/sk-doc/sk-create-changelog/ROUTER.md:16,23,33`",
-        "`.skilled/skills/sk-doc/sk-create-changelog/references/` (directory listing: README.md, topology-edge-cases.md, version-bump-rules.md, worked-examples.md)"
-      ]
-    },
-    {
       "id": "finding-1-2-the-cut-is-42-percent-of-the-file-and-all-of-it-lands-in-one-commit-bc28fcbbba-i",
       "text": "**The cut is 42 percent of the file and all of it lands in one commit.** `bc28fcbbba` is 338 lines, `b6147d785b` is 194, `a8cc47730b` is 196 and HEAD is 196. The reduction is structural, not editorial: no later commit restores a cut section. [SOURCE: .skilled/changelog/skilled/v4.0.1.0.md:21]",
       "addedAtIteration": 1,

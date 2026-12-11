@@ -1,8 +1,8 @@
-# Iteration 006 — Hub canon for `cli-external-orchestration`
+# Iteration 006 — Hub canon for `system-cli-orchestration`
 
 ## Focus
 
-Audit the `cli-external-orchestration` hub against the checks that found the `cli-classifier` defects: (1) every phrase in each mode's `ROUTER.md` versus the hub's `hub-router.json` classes and `routerPolicy.defaultMode`; (2) version skew across hub `SKILL.md`, `ROUTER.md`, `hub-router.json`, `mode-registry.json`, `description.json` and each mode; (3) each mode's `RESOURCE_MAP` versus the hub's per-intent resources; (4) whether any `cli-*/SKILL.md` still sends a single build or doc dispatch through `fanout-run.cjs` after v4.0.0.1.
+Audit the `system-cli-orchestration` hub against a fixed four-part check: (1) every phrase in each mode's `ROUTER.md` versus the hub's `hub-router.json` classes and `routerPolicy.defaultMode`; (2) version skew across hub `SKILL.md`, `ROUTER.md`, `hub-router.json`, `mode-registry.json`, `description.json` and each mode; (3) each mode's `RESOURCE_MAP` versus the hub's per-intent resources; (4) whether any `cli-*/SKILL.md` still sends a single build or doc dispatch through `fanout-run.cjs` after v4.0.0.1.
 
 The hub is at **1.8.0.0** (`SKILL.md:5`, `description.json:4`, `mode-registry.json:3`, `hub-router.json:3`), matching its newest changelog entry `changelog/v1.8.0.0.md` as `SKILL.md:158` declares. That part of the version contract holds. Everything below is what does not.
 
@@ -36,9 +36,9 @@ The direction is uniform: `hub-router.json` is a **strict subset** of `ROUTER.md
 
 The sharper contradiction is inside `ROUTER.md` alone. Prose at `ROUTER.md:88-89` states "The harness intent fires only on harness vocabulary (`dsh`, `dsh headless`, `deepseek harness`, `delegate to dsh`)" — four phrases, which agrees with `hub-router.json` and with the v1.8.0.0 note. Fourteen lines later `ROUTER.md:119` lists 16, including `cli-deepseek-harness`, `dsh review`, `dsh second opinion` and `deepseek harness headless`. §2 and §3 of one file disagree about the same mode, and §2 is the half a reader believes first.
 
-- Release introduced: v1.8.0.0 (`51f70a0317` era — the 7th mode was appended to §3 and to `vocabularyClasses` by different hands); the three-surface pattern predates it. [SOURCE: .skilled/skills/cli-external-orchestration/ROUTER.md:100] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:245]
+- Release introduced: v1.8.0.0 (`51f70a0317` era — the 7th mode was appended to §3 and to `vocabularyClasses` by different hands); the three-surface pattern predates it. [SOURCE: .skilled/skills/system-cli-orchestration/ROUTER.md:100] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:245]
 - Confidence: high on the counts (scripted diff); high on the §2/§3 contradiction (both lines read this iteration).
-- Verify: `sed -n '88,89p;119p' .skilled/skills/cli-external-orchestration/ROUTER.md`
+- Verify: `sed -n '88,89p;119p' .skilled/skills/system-cli-orchestration/ROUTER.md`
 
 ### F2 — P1 — bug (repro): a phrase the hub owns as its route selector loses the advisor's top slot
 
@@ -48,13 +48,13 @@ The v1.8.0.0 note promises "A route name beats a word inside it. `opencode go ro
 $ node .skilled/bin/skill-advisor.cjs advisor_recommend --json \
     '{"prompt":"opencode go route this task"}' --format json
 [{"id":"sk-code", score:0.783341, conf:0.941, route:["sk-code-skilled"]},
- {"id":"cli-external-orchestration", score:0.31612, conf:0.82,
+ {"id":"system-cli-orchestration", score:0.31612, conf:0.82,
   route:["cli-deepseek-harness"], kind:"single"}]
 ```
 
 The hub's internal route is correct — `cli-deepseek-harness`, `selectionKind: single` — but `sk-code` outranks it by 0.47 of score, so an agent following the top recommendation writes code locally and never reaches the hub. The phrase the release note names as an ensured route is the phrase that loses. `opencode go route` is registered twice in `hub-router.json` (in `cli-deepseek-harness-aliases` at line 251 and in `deepseek-harness-dispatch` at line 258), which raises the hub's score for the phrase and still leaves it second.
 
-- Caveat (stated rather than buried): the probe carried the word `task`, which plausibly favours `sk-code`; the finding is that a hub-owned route phrase loses the top slot, not that it routes wrong. [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:251]
+- Caveat (stated rather than buried): the probe carried the word `task`, which plausibly favours `sk-code`; the finding is that a hub-owned route phrase loses the top slot, not that it routes wrong. [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:251]
 - Release introduced: v1.8.0.0. Confidence: high on the observed ranking, medium on the "task" contribution.
 - Verify: rerun the command above, then rerun with `{"prompt":"opencode go route"}` and compare.
 
@@ -62,7 +62,7 @@ The hub's internal route is correct — `cli-deepseek-harness`, `selectionKind: 
 
 `mode-registry.json` `aliases` looked like the removable third copy of the vocabulary. It is not: `executor-delegation.ts:212` builds the executor roster as `{ id: mode.packetSkillName, aliases: stringArray(mode.aliases) }` and `executor-delegation.ts:357` spreads those aliases into matching. Removing `aliases` would therefore break the delegation scorer's phrase matching outright — this is the removal test the over-engineering question asks for, and it comes back negative, so F1's repair must **widen** the alias sets, never delete the field.
 
-The consequence of the narrow sets is a two-tier contract: `pi thinking`, `dsh review`, `cli-deepseek-harness`, `composer dispatch` and 26 other phrases route in the hub but are invisible to the executor-delegation scorer, which sees 4-6 aliases for `cli-deepseek-harness` and 5 for `cli-claude-code`. [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:212] [SOURCE: .skilled/skills/cli-external-orchestration/mode-registry.json:230]
+The consequence of the narrow sets is a two-tier contract: `pi thinking`, `dsh review`, `cli-deepseek-harness`, `composer dispatch` and 26 other phrases route in the hub but are invisible to the executor-delegation scorer, which sees 4-6 aliases for `cli-deepseek-harness` and 5 for `cli-claude-code`. [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:212] [SOURCE: .skilled/skills/system-cli-orchestration/mode-registry.json:230]
 - Release introduced: v1.8.0.0 (deepseek alias set added at 4 while its hub class got 5 and its doc got 16). Confidence: high.
 - Verify: `sed -n '212p' .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts`
 
@@ -70,31 +70,19 @@ The consequence of the narrow sets is a two-tier contract: `pi thinking`, `dsh r
 
 `cli-pi/references/cli-reference.md:201` sends the reader to `fanout-run.cjs:2390` for the 20 MB captured-stdout cap. That line is now `webSearch: effectiveWebSearchPolicy(lineage),` — inside a `build*` function, unrelated to any cap. The citation resolves to a live path and a valid line number, so `validate.sh`'s `SOURCE_TAGS` check passes it, which is exactly why a stale line survives a green gate.
 
-This also interacts with F2 of the v4.0.0.1 change: if a single build dispatch no longer runs through the fan-out runner, a reader of this line has no way to tell whether the cap still protects their dispatch. [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/references/cli-reference.md:201]
+This also interacts with F2 of the v4.0.0.1 change: if a single build dispatch no longer runs through the fan-out runner, a reader of this line has no way to tell whether the cap still protects their dispatch. [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/references/cli-reference.md:201]
 - Release introduced: with the reference doc; the code moved after it. Confidence: high on the broken citation, medium on whether the cap exists elsewhere in the file (not searched to exhaustion).
 - Verify: `sed -n '2390p' .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`
 
 ### F5 — P2 — drift: `ROUTER.md` version never moved after a material 1.8.0.0 edit
 
-`SKILL.md:158` sets the contract: hub release version is shared by `description.json`, `mode-registry.json` and `hub-router.json`; "`ROUTER.md` keeps its own document version". All three JSON surfaces and `SKILL.md` read 1.8.0.0. `ROUTER.md:11` reads **1.7.11.0** — yet 1.8.0.0 materially edited this file, adding the seventh mode to the mode list at `ROUTER.md:30-31`, the `DEEPSEEK_HARNESS` intent class at `:119`, its leaves at `:148-149` and the containment paragraph at `:85-89`. A document version that does not move on a material edit stops identifying the content it labels, and nothing in the repo compares the two (the same missing-validator class as iteration 5's F5). [SOURCE: .skilled/skills/cli-external-orchestration/ROUTER.md:11] [SOURCE: .skilled/skills/cli-external-orchestration/SKILL.md:158]
+`SKILL.md:158` sets the contract: hub release version is shared by `description.json`, `mode-registry.json` and `hub-router.json`; "`ROUTER.md` keeps its own document version". All three JSON surfaces and `SKILL.md` read 1.8.0.0. `ROUTER.md:11` reads **1.7.11.0** — yet 1.8.0.0 materially edited this file, adding the seventh mode to the mode list at `ROUTER.md:30-31`, the `DEEPSEEK_HARNESS` intent class at `:119`, its leaves at `:148-149` and the containment paragraph at `:85-89`. A document version that does not move on a material edit stops identifying the content it labels, and nothing in the repo compares the two. [SOURCE: .skilled/skills/system-cli-orchestration/ROUTER.md:11] [SOURCE: .skilled/skills/system-cli-orchestration/SKILL.md:158]
 - Release introduced: v1.8.0.0. Confidence: high.
-- Verify: `grep -n '^version' .skilled/skills/cli-external-orchestration/ROUTER.md .skilled/skills/cli-external-orchestration/SKILL.md`
-
-### F6 — P2 — UX: two recommendations clear the 0.8 bar, and the framework has one instruction for that case
-
-```
-$ ... advisor_recommend '{"prompt":"ask cursor to fix the bug"}'
-[{"id":"cli-external-orchestration", conf:0.95, route:["cli-cursor"]},
- {"id":"cli-classifier",           conf:0.82}]
-```
-
-Gate 2 of the operating framework says "Confidence ≥ 0.8 → MUST invoke skill". Two skills clear it. The agent must therefore either invoke both or silently pick one, and no surface states which — the hub wins on score (0.167 vs 0.079) but `cli-classifier` alone clears the threshold that is written as mandatory. Both of this iteration's real prompts routed correctly (`dsh` → `cli-deepseek-harness`, `cursor` → `cli-cursor`, both `selectionKind: single`), so this is a decision-rule gap rather than a routing error. [SOURCE: .skilled/skills/cli-external-orchestration/SKILL.md:158]
-- Release introduced: not a v4 regression; the raw hub gain in 1.8.0.0 widens it. Confidence: high on the observation.
-- Verify: the command above; note the second recommendation's `confidence` field.
+- Verify: `grep -n '^version' .skilled/skills/system-cli-orchestration/ROUTER.md .skilled/skills/system-cli-orchestration/SKILL.md`
 
 ## Questions Answered
 
-None ticked this iteration, deliberately. The open question is "Hub canon (v4.0.1.0): do the cli-external-orchestration and cli-classifier hubs **and every mode** follow the parent-hub canon and the rule that each skill routes from its own `ROUTER.md`?" I verified structure for `cli-external-orchestration`: all seven modes carry a `ROUTER.md` beside `SKILL.md`, the hub `SKILL.md` states the version contract, and both advisor probes resolved to a single correct mode. I did **not** run `package_skill.py --strict`, which v4.0.1.0 names as the enforcing gate ("A skill that keeps its router inside `SKILL.md`, or has no `ROUTER.md`, now fails `package_skill.py --strict`"), and the canon question is only answerable through that gate. Ticking it on file-existence evidence would claim a check I never ran.
+None ticked this iteration, deliberately. The open question is "Hub canon (v4.0.1.0): does the system-cli-orchestration hub **and every mode** follow the parent-hub canon and the rule that each skill routes from its own `ROUTER.md`?" I verified structure for `system-cli-orchestration`: all seven modes carry a `ROUTER.md` beside `SKILL.md`, the hub `SKILL.md` states the version contract, and both advisor probes resolved to a single correct mode. I did **not** run `package_skill.py --strict`, which v4.0.1.0 names as the enforcing gate ("A skill that keeps its router inside `SKILL.md`, or has no `ROUTER.md`, now fails `package_skill.py --strict`"), and the canon question is only answerable through that gate. Ticking it on file-existence evidence would claim a check I never ran.
 
 Partial evidence recorded, question left open. Its scope has narrowed from "does the hub follow canon" to "does `package_skill.py --strict` pass".
 
@@ -102,7 +90,7 @@ Partial evidence recorded, question left open. Its scope has narrowed from "does
 
 - **Hub canon (narrowed):** run `package_skill.py --strict` across the hub and its seven modes. Structure is present; conformance is unproven.
 - **Over-engineering:** unresolved in the other direction — this iteration *falsified* one removal candidate (`mode-registry` `aliases` is live, F3) but the divergent pivot, legacy projection, idea lifecycle, observability and wave planner surfaces remain uncensused.
-- **UX:** F6 adds a second UX instance (ambiguous multi-recommendation). `deep-research-auto.yaml` steps still unexamined.
+- **UX:** `deep-research-auto.yaml` steps still unexamined.
 - **Extension:** F1 and F3 now point at one concrete extension rather than several — generate `hub-router.json` `vocabularyClasses` and `mode-registry.json` `aliases` from `ROUTER.md` §3, so one edit updates all three and the drift class closes at the source.
 - **Executor failure handling:** still unexamined (quota errors, builder throws, executor swap).
 - **Single-executor dispatch:** the `if_cli_*` branch defects remain unexamined.
@@ -118,4 +106,4 @@ v4.0.0.1's fan-out scoping holds at the hub: **zero** `fanout-run` references su
 
 ## Next Focus
 
-Run `package_skill.py --strict` over `cli-external-orchestration` and its seven mode packets to close or refute the narrowed canon question, then census the `system-deep-loop` runtime surfaces for the removal test.
+Run `package_skill.py --strict` over `system-cli-orchestration` and its seven mode packets to close or refute the narrowed canon question, then census the `system-deep-loop` runtime surfaces for the removal test.

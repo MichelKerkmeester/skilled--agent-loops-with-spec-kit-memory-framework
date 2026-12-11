@@ -45,7 +45,6 @@
       ".skilled/skills/sk-doc/scripts/tests/test_frontmatter_yaml.py",
       ".skilled/skills/sk-doc/scripts/tests/test_frontmatter_fleet.py",
       ".skilled/skills/sk-doc/manual-testing-playbook/unknown-fallback/disambiguation-required.md",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json",
       ".skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json"
     ],
     "entities": [
@@ -101,12 +100,6 @@
         "name": "disambiguation-required.md",
         "kind": "doc",
         "path": ".skilled/skills/sk-doc/manual-testing-playbook/unknown-fallback/disambiguation-required.md",
-        "source": "derived"
-      },
-      {
-        "name": "skill-graph.json",
-        "kind": "config",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json",
         "source": "derived"
       },
       {
@@ -192,11 +185,17 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The operator opened the quality skill and found its frontmatter was not valid YAML: `description` held a sentence with `: ` in it, unquoted, so a strict parser read the rest of the line as a nested mapping",
     "created_at": "2026-10-28T05:17:32Z",
-    "last_save_at": "2026-11-10T05:20:47.234Z",
+    "last_save_at": "2026-12-11T15:08:52.673Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,13 +205,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:593a68077a4424dd504ac0def6f5583ff52b097163442f9a29eb39a9c01d7893",
+    "source_fingerprint": "sha256:c22ac97a7c08c76afc4c37d215c643b765ca91e2645fd6050f87fbf4c4b64458",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "6946e68740abeddbb60e707fa9a175e24711689a9c51c8f1e9ef4eb81c3936d9",
+      "spec.md": "9dda7e1f6b3fe32a2232c3f5e4b8d5d958117507c914befdb9b40c7fe4cf8d73",
       "plan.md": "60f8bc3ed1c2073b2bd2a4e510887061c53471f93eb511bb8d953e12c4624508",
       "tasks.md": "52369d01692a5abaa0c51c5b946facd9354fc0cfdb47372f237008cb257e1f27",
-      "implementation-summary.md": "134a5b2a994f69c97aeb155fcb873e5191446ab879dbf6d20865c9583e657a49"
+      "implementation-summary.md": "2396732d50c09d15db6a9a6e5e6b87ee768a27bfd7cacf30737f2ef500eb6e1f"
     },
     "last_active_at": null
   }

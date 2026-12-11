@@ -59,7 +59,7 @@ Reducer-generated observability surface for the active review packet.
 | 1 | correctness — .skilled/commands/deep workflow machinery (ledger-gateway cutover) | correctness | 1.00 | 0/2/2 | complete |
 | 2 | correctness — sk-git message-contract gate, hooks, validators | correctness | 1.00 | 0/2/1 | complete |
 | 3 | correctness — sk-doc shared scripts (validate_document + cite-drift) + system-spec-kit shared/test surface | correctness | 1.00 | 0/0/3 | complete |
-| 4 | security — hooks/plugins/scripts enforcement surface (injection screen, message gate, dispatch guard, completion sentinel, gate killswitches) | security | 1.00 | 0/1/2 | complete |
+| 4 | security — hooks/plugins/scripts enforcement surface (message gate, dispatch guard, completion sentinel, gate killswitches) | security | 1.00 | 0/1/2 | complete |
 | 5 | traceability — spec↔code claims: contract digests, version authority, feature-catalog constants, gates.tsv, packet-047 file claims, SOURCE_TAGS/FRONTMATTER_VALUES wiring | traceability | 1.00 | 0/0/1 | complete |
 | 6 | traceability — agent cross-runtime mirrors (.skilled/.claude/.pi/.codex/.cursor/.devin) + root docs (AGENTS.md prefix guard, REPO RULES.md triggers, README claims) | traceability | 0.00 | 0/0/0 | complete |
 | 7 | maintainability — repo-rules corpus tightening + AGENTS.md reorder + README rewrite: cross-reference survival, section-number consistency | maintainability | 0.00 | 0/0/0 | complete |

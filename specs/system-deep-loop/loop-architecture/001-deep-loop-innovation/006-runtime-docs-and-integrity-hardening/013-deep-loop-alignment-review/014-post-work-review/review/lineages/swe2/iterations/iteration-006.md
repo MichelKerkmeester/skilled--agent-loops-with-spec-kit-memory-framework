@@ -30,7 +30,7 @@
 
 ### Ambiguous-root citations
 
-- `cli-external-orchestration/manual-testing-playbook.md:55` verifies a scorer behavior "by `tests/scorer/executor-delegation.vitest.ts` and `tests/parity/fixtures/executor-delegation-cases.json`" — bare `tests/` resolves under no ancestor of the citing file; the files live at `system-skill-advisor/runtime/tests/...`. The doc does fully name the scorer path, so a reader can triangulate — weaker than a dead link, still not "a reader arrives at the file it names."
+- `system-cli-orchestration/manual-testing-playbook.md:55` verifies a scorer behavior "by `tests/scorer/executor-delegation.vitest.ts` and `tests/parity/fixtures/executor-delegation-cases.json`" — bare `tests/` resolves under no ancestor of the citing file; the files live at `system-skill-advisor/runtime/tests/...`. The doc does fully name the scorer path, so a reader can triangulate — weaker than a dead link, still not "a reader arrives at the file it names."
 - `deep-improvement/README.md:108` names `benchmark/model-benchmark/{run_label}/` as lane B's output root; `benchmark/` contains only README.md + reports/ — a runtime-created write-target rather than a readable citation.
 
 ## Findings
@@ -43,7 +43,7 @@ The phase's P0 requirement was "No catalog, README or playbook in the three hubs
 
 ### F005 (P2 — traceability): two citations name paths only resolvable through unstated foreign roots, and one names a not-yet-created write-target
 
-`tests/scorer/executor-delegation.vitest.ts` + `tests/parity/fixtures/executor-delegation-cases.json` in the cli-external-orchestration playbook resolve only under `system-skill-advisor/runtime/`; `benchmark/model-benchmark/` in the deep-improvement README names a directory no run has created. Weaker than F004 — the first names its owner file fully, the second describes an output location — but both sit inside the swept surface.
+`tests/scorer/executor-delegation.vitest.ts` + `tests/parity/fixtures/executor-delegation-cases.json` in the system-cli-orchestration playbook resolve only under `system-skill-advisor/runtime/`; `benchmark/model-benchmark/` in the deep-improvement README names a directory no run has created. Weaker than F004 — the first names its owner file fully, the second describes an output location — but both sit inside the swept surface.
 
 ## Verdict rationale
 

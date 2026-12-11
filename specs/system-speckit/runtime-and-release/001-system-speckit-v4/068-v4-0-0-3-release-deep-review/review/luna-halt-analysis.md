@@ -65,7 +65,7 @@ The environment is the same for all of them. The runner sets `SYSTEM_SPEC_GATE_D
 - `deep-review-auto.yaml:299` (the **auto** workflow) says "stale-lock override is confirm-only or explicit recovery-only."
 - `deep-review/SKILL.md:390` says NEVER "Ask the user", and `:392` says NEVER "Modify config after init", while `deep-review-auto.yaml:2322-2325` sets `status: complete` on the config.
 
-The repository already knows about this gap. `cli-external-orchestration/shared/references/child-dispatch-preamble.md` §3 says: "Any instruction that tells a session to stop and ask becomes a silent hang in a dispatched child ... pre-resolve every one that expects an answer from a human." Every `cli-*/SKILL.md` makes the preamble mandatory (for example `cli-pi/SKILL.md:217`, `cli-opencode/SKILL.md:237`, `cli-codex/SKILL.md:276`). `buildLoopPrompt` in `fanout-run.cjs:1442-1597` carries neither the preamble nor the general pre-resolution. Grep result: no `preamble` or `child-dispatch` string in `fanout-run.cjs`.
+The repository already knows about this gap. `system-cli-orchestration/shared/references/child-dispatch-preamble.md` §3 says: "Any instruction that tells a session to stop and ask becomes a silent hang in a dispatched child ... pre-resolve every one that expects an answer from a human." Every `cli-*/SKILL.md` makes the preamble mandatory (for example `cli-pi/SKILL.md:217`, `cli-opencode/SKILL.md:237`, `cli-codex/SKILL.md:276`). `buildLoopPrompt` in `fanout-run.cjs:1442-1597` carries neither the preamble nor the general pre-resolution. Grep result: no `preamble` or `child-dispatch` string in `fanout-run.cjs`.
 
 ### 2.3 Why Luna obeys and the others did not
 

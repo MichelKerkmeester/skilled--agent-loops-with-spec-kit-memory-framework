@@ -160,7 +160,7 @@ D1 Correctness: compare the rename-map.json against the four hub mode-registries
 - Target pointers: \`.opencode/specs/sk-doc/019-skill-routing-refactor/030-mode-sk-prefix-rename\`, \`.opencode/skills/sk-code/mode-registry.json\`, \`.opencode/skills/sk-design/mode-registry.json\`, \`.opencode/skills/sk-doc/mode-registry.json\`, \`.opencode/skills/sk-prompt/mode-registry.json\`, and corresponding hub-routers/leaf-manifests.
 - Behavior claims: 20 packets renamed with sk- prefix; 21 workflowMode keys renamed; one shared-packet exception for sk-create-skill/sk-create-skill-parent.
 - Reuse and conventions: Hub registry schema with workflowMode, packet, packetSkillName, grandfatheredFolderMismatch.
-- Review risks and gaps: Out-of-scope hubs (cli-external-orchestration, mcp-tooling, system-deep-loop) may still hold old references; benchmark gold may be stale; historical reports intentionally keep old names.
+- Review risks and gaps: Out-of-scope hubs (system-cli-orchestration, mcp-tooling, system-deep-loop) may still hold old references; benchmark gold may be stale; historical reports intentionally keep old names.
 
 ## 14. CROSS-REFERENCE STATUS
 <!-- MACHINE-OWNED: START -->

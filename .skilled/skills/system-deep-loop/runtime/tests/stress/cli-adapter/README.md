@@ -107,4 +107,4 @@ Expected result: the hermetic suites pass. Live provider probes report as skippe
 - [`tests` overview](../../README.md)
 - [`runtime` overview](../../../README.md)
 - [`system-deep-loop` skill](../../../../README.md)
-- [`cli-external-orchestration` skill](../../../../../cli-external-orchestration/README.md)
+- [`system-cli-orchestration` skill](../../../../../system-cli-orchestration/README.md)

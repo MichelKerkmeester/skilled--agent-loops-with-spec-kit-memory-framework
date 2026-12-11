@@ -56,7 +56,7 @@ This is **Phase 2** of the doc version and playbook paths packet. Phase `../../0
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-`node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict` exits 0 and prints 258 `BACKTICK_PATH_UNRESOLVED` warnings from 113 distinct paths across 28 packages at the scaffold commit (the operator brief measured 252 from 110 on an earlier tree). About a third name files that exist under another base: mostly `tests/...` written relative to a skill's `runtime/`, or `../` chains off by a level. The rest exist nowhere: renamed or archived spec packets, playbook files that lost an old `004-` style number, removed files such as `.opencode/agents/general.md`. Part of those were never meant as repo paths: sandbox examples like `src/untracked.txt`, placeholders like `001-alpha/goal.md`, and paths into an external Webflow project. The seven cli-external-orchestration packages hold 135 of the warnings.
+`node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict` exits 0 and prints 258 `BACKTICK_PATH_UNRESOLVED` warnings from 113 distinct paths across 28 packages at the scaffold commit (the operator brief measured 252 from 110 on an earlier tree). About a third name files that exist under another base: mostly `tests/...` written relative to a skill's `runtime/`, or `../` chains off by a level. The rest exist nowhere: renamed or archived spec packets, playbook files that lost an old `004-` style number, removed files such as `.opencode/agents/general.md`. Part of those were never meant as repo paths: sandbox examples like `src/untracked.txt`, placeholders like `001-alpha/goal.md`, and paths into an external Webflow project. The seven system-cli-orchestration packages hold 135 of the warnings.
 
 ### Purpose
 Every playbook reference that names a repo file resolves, and every warning left has a written reason.
@@ -112,20 +112,19 @@ Every playbook reference that names a repo file resolves, and every warning left
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.
 
-### Path Ledger (29 rows)
+### Path Ledger (28 rows)
 
 Counts are from the validator at the scaffold commit. A package row is Fixed when its warning count is 0, with the command that shows it. It is Closed when warnings remain and each is a Remaining row; the reason then says "see Remaining" and names prevent-overengineering or an operator decision.
 
 | ID | Package | Warnings | Distinct paths |
 |----|---------|----------|----------------|
-| PP-01 | `cli-classifier/cli-jev` | 1 | 1 |
-| PP-02 | `cli-external-orchestration/cli-claude-code` | 16 | 3 |
-| PP-03 | `cli-external-orchestration/cli-codex` | 21 | 8 |
-| PP-04 | `cli-external-orchestration/cli-cursor` | 21 | 8 |
-| PP-05 | `cli-external-orchestration/cli-devin` | 22 | 9 |
-| PP-06 | `cli-external-orchestration/cli-hermes` | 15 | 1 |
-| PP-07 | `cli-external-orchestration/cli-opencode` | 21 | 8 |
-| PP-08 | `cli-external-orchestration/cli-pi` | 19 | 6 |
+| PP-02 | `system-cli-orchestration/cli-claude-code` | 16 | 3 |
+| PP-03 | `system-cli-orchestration/cli-codex` | 21 | 8 |
+| PP-04 | `system-cli-orchestration/cli-cursor` | 21 | 8 |
+| PP-05 | `system-cli-orchestration/cli-devin` | 22 | 9 |
+| PP-06 | `system-cli-orchestration/cli-hermes` | 15 | 1 |
+| PP-07 | `system-cli-orchestration/cli-opencode` | 21 | 8 |
+| PP-08 | `system-cli-orchestration/cli-pi` | 19 | 6 |
 | PP-09 | `cli-orca` | 8 | 3 |
 | PP-10 | `mcp-tooling/mcp-click-up` | 1 | 1 |
 | PP-11 | `mcp-tooling/mcp-figma` | 1 | 1 |

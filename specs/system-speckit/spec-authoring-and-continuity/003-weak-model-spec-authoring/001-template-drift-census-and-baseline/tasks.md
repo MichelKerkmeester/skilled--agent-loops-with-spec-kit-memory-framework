@@ -240,7 +240,7 @@ Shell variables used below, set once by the conductor:
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [x] T011 Frontier review of the ledger (`scratch/review/T011.txt`). Read `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` first. Save the brief block below to `scratch/briefs/T011.txt`, then run the command block after it from `$WORKTREE`. The command block runs one read-only `codex exec` dispatch and writes the reply to `scratch/review/T011.txt`. Verify: `test -s "$PHASE/scratch/review/T011.txt" && awk 'NF && $0 != "NO FINDINGS" && $0 !~ /^(P0|P1|P2) /{bad++} END{print bad+0}' "$PHASE/scratch/review/T011.txt"` prints `0`.
+- [x] T011 Frontier review of the ledger (`scratch/review/T011.txt`). Read `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` first. Save the brief block below to `scratch/briefs/T011.txt`, then run the command block after it from `$WORKTREE`. The command block runs one read-only `codex exec` dispatch and writes the reply to `scratch/review/T011.txt`. Verify: `test -s "$PHASE/scratch/review/T011.txt" && awk 'NF && $0 != "NO FINDINGS" && $0 !~ /^(P0|P1|P2) /{bad++} END{print bad+0}' "$PHASE/scratch/review/T011.txt"` prints `0`.
 
   ```text
   You are a read-only reviewer. Do not edit, create or delete any file.

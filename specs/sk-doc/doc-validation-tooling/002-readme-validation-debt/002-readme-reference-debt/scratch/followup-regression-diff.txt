@@ -1,10 +1,10 @@
 references: files=987 pass 597->615 failures 1864->1695 new_failing_lines=0 newly_failing_files=0
   NEWLY PASS .pi/extensions/README.md
   NEWLY PASS .skilled/bin/README.md
-  NEWLY PASS .skilled/skills/cli-external-orchestration/README.md
-  NEWLY PASS .skilled/skills/cli-external-orchestration/cli-claude-code/README.md
-  NEWLY PASS .skilled/skills/cli-external-orchestration/cli-codex/README.md
-  NEWLY PASS .skilled/skills/cli-external-orchestration/cli-cursor/README.md
+  NEWLY PASS .skilled/skills/system-cli-orchestration/README.md
+  NEWLY PASS .skilled/skills/system-cli-orchestration/cli-claude-code/README.md
+  NEWLY PASS .skilled/skills/system-cli-orchestration/cli-codex/README.md
+  NEWLY PASS .skilled/skills/system-cli-orchestration/cli-cursor/README.md
   NEWLY PASS .skilled/skills/mcp-code-mode/README.md
   NEWLY PASS .skilled/skills/mcp-code-mode/mcp-server/README.md
   NEWLY PASS .skilled/skills/mcp-code-mode/scripts/README.md

@@ -37,5 +37,5 @@ ALLOWED WRITE PATHS:
 VERIFY (run from the repo root, paste output):
   python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/render-gate.py | grep -F -e 'skill-reference-template.md' ; python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/render-gate.py | tail -1
   python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/check-anchors.py . | tail -1   (baseline is broken=21, all example links in templates; it must not rise)
-  for f in <each file you edited>; do JEV_FEATURES=0 python3 -B .skilled/skills/sk-doc/scripts/validate_document.py $f --json | head -3; done
+  for f in <each file you edited>; do python3 -B .skilled/skills/sk-doc/scripts/validate_document.py $f --json | head -3; done
 Expected: no render_* hit in the files you edited, broken stays 21, every file valid true.

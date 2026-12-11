@@ -326,7 +326,7 @@ None of these blocks P0-P3; each would upgrade a P4 adapter from observe-only to
 - `.pi/types/pi-coding-agent.d.ts`, `.pi/settings.json`, `.pi/PLUGINS.md`
 - `.opencode/plugins/ARCHITECTURE.md`, `.opencode/plugins/system-completion-sentinel.js`
 - `.dsh/plugins/repo-guards/README.md`
-- `.skilled/skills/cli-external-orchestration/{cli-codex,cli-cursor,cli-devin,cli-deepseek-harness}/references/*`
+- `.skilled/skills/system-cli-orchestration/{cli-codex,cli-cursor,cli-devin,cli-deepseek-harness}/references/*`
 - `.skilled/changelog/skilled/v4.0.2.0.md`
 
 ---

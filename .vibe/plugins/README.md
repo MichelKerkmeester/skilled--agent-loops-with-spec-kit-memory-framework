@@ -17,7 +17,7 @@ version: 1.1.0.0
 
 `.vibe/plugins/` is the plugin folder a Vibe session scans at the project root. The scan is not what runs these scripts. Vibe treats each direct subdirectory as a plugin and needs a `plugin.json` inside it. `repo-guards/` carries no manifest, so nothing in this folder loads as a plugin.
 
-The scripts run because `.vibe/hooks.toml` names each one as a hook command. That file declares 18 entries. Thirteen run a script in `repo-guards/`. Five run an adapter under `.skilled/hooks/<concern>/vibe/`.
+The scripts run because `.vibe/hooks.toml` names each one as a hook command. That file declares 17 entries. Twelve run a script in `repo-guards/`. Five run an adapter under `.skilled/hooks/<concern>/vibe/`.
 
 Every hook script here is a thin adapter. It reads one JSON object from stdin and maps the payload onto the shape its core judges. It never decides anything itself. Empty stdout allows the call. A deny object refuses it. An `additional_context` line adds text to the result.
 
@@ -65,7 +65,7 @@ The entry decides nothing. It translates the payload, calls the core and prints 
 .vibe/plugins/
 +-- README.md                    # this index
 `-- repo-guards/
-    +-- <guard>.mjs              # 12 hook scripts, one row each in the entry map
+    +-- <guard>.mjs              # 11 hook scripts, one row each in the entry map
     +-- render-home-hooks.cjs    # writes hooks.toml into a dispatch's VIBE_HOME
     +-- lib/
     |   `-- hook-io.mjs          # the stdin reader and the reply writer
@@ -91,7 +91,6 @@ One row per script the hook file loads, then the files that support them. The Ev
 | `deep-loop-guard.mjs` | Thin adapter | `pre_tool` on `agents_spawn`, strict | `.skilled/hooks/subagent-dispatch-guard/lib/subagent-dispatch-guard.cjs` | Refuses a spawn whose declared Deep Route mode disagrees with the registry. A repeated loop hand-off is refused too. |
 | `post-edit-quality.mjs` | Thin adapter | `post_tool` on write and edit, strict | `.skilled/hooks/post-edit-quality/lib/post-edit-router.cjs` | Appends quality findings to the tool result. It never refuses. |
 | `dist-freshness.mjs` | Thin adapter | `post_tool` on write, edit and shell calls | `.skilled/skills/sk-code/sk-code-quality/scripts/check-dist-staleness.sh` | Appends a staleness banner when a build falls behind its sources. It also fires when a command is about to trust the build. |
-| `classifier-injection-screen.mjs` | Thin adapter | `post_tool` on `web_fetch` and `open_url` | `.skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.mjs` | Appends one advisory when fetched text reads as instructions aimed at the agent. |
 | `session-cleanup.mjs` | Thin adapter | `session_end`, plus `session_start` as a child of the session-start hook | `.opencode/plugins/session-cleanup.js` | Runs the startup guards on session start and the cleanup script with a process sweep at session end. |
 | `render-home-hooks.cjs` | Render helper, not a hook | None, run before a dispatch | `.vibe/hooks.toml` | Writes a copy of the hook file into a dispatch's `VIBE_HOME` with every command anchored to the checkout. |
 | `lib/hook-io.mjs` | Shared seam, not an entry | None, imported by every script | None. It re-exports `.skilled/hooks/shared/payload-dir.mjs` | Reads the payload, maps Vibe tool names onto the short names every runtime shares. It also writes the reply. |
@@ -100,7 +99,7 @@ One row per script the hook file loads, then the files that support them. The Ev
 
 ## 5. PLUGIN MAP
 
-One row per plugin in `.opencode/plugins/`, which holds 20. The Vibe entry column names a `name` in `.vibe/hooks.toml`. Paths in the script column are relative to this folder, unless they start with a dot. Plugin paths start at the repository root.
+One row per plugin in `.opencode/plugins/`, which holds 19. The Vibe entry column names a `name` in `.vibe/hooks.toml`. Paths in the script column are relative to this folder, unless they start with a dot. Plugin paths start at the repository root.
 
 | OpenCode plugin | Vibe entry | Event | Script |
 |---|---|---|---|
@@ -113,7 +112,6 @@ One row per plugin in `.opencode/plugins/`, which holds 20. The Vibe entry colum
 | `.opencode/plugins/system-deep-loop-guard.js` | `deep-loop-guard`, matched on `agents_spawn` | `pre_tool` | `repo-guards/deep-loop-guard.mjs` |
 | `.opencode/plugins/sk-code-post-edit-quality.js` | `post-edit-quality` | `post_tool` | `repo-guards/post-edit-quality.mjs` |
 | `.opencode/plugins/system-dist-freshness-guard.js` | `session-start`, `dist-freshness-edit`, `dist-freshness-shell` | `session_start`, `post_tool` | `.skilled/hooks/session-lifecycle/vibe/session-start.mjs`, `repo-guards/dist-freshness.mjs` |
-| `.opencode/plugins/classifier-injection-screen.js` | `classifier-injection-screen` | `post_tool` | `repo-guards/classifier-injection-screen.mjs` |
 | `.opencode/plugins/opencode-goal.js` | `session-start`, which injects the bound packet's goal slice | `session_start` | `.skilled/hooks/session-lifecycle/vibe/session-start.mjs` |
 | `.opencode/plugins/session-cleanup.js` | `session-start` for the startup guards, `session-cleanup-end` for the cleanup | `session_start`, `session_end` | `.skilled/hooks/session-lifecycle/vibe/session-start.mjs`, `repo-guards/session-cleanup.mjs` |
 | `.opencode/plugins/system-skilled-advisor.js` | `turn-start` | `pre_agent` | `.skilled/hooks/session-lifecycle/vibe/turn-start.mjs` |
@@ -159,7 +157,6 @@ Every script in this folder is on by default. A switch is truthy as `1`, `true`,
 | `SYSTEM_TASK_DISPATCH_DISABLED=1` | `deep-loop-guard`. |
 | `SK_CODE_POST_EDIT_QUALITY_DISABLED=1` | `post-edit-quality`. |
 | `SYSTEM_DIST_FRESHNESS_DISABLED=1` | Both `dist-freshness` entries. |
-| `SYSTEM_INJECTION_SCREEN_DISABLED=1` | `classifier-injection-screen`. |
 | `SYSTEM_SESSION_CLEANUP_DISABLED=1` | `session-cleanup`, on both lifecycle halves. |
 | `SYSTEM_ENV_SECRET_GUARD_DISABLED=1` | `env-secret-guard`, read by its own core rather than the shared resolver. |
 
@@ -199,17 +196,17 @@ done
 echo "count=$(grep -c '^\[\[hooks\]\]' .vibe/hooks.toml)"
 ```
 
-Expected result: 17 lines, each starting `ok`, plus a final `count=18`. The loop proves every hook command still names a file on disk. The count proves the hook file still declares 18 entries.
+Expected result: 16 lines, each starting `ok`, plus a final `count=17`. The loop proves every hook command still names a file on disk. The count proves the hook file still declares 17 entries.
 
 ---
 
 ## 9. RELATED
 
 - [`../SYNC.md`](../SYNC.md): what in `.vibe/` is generated, derived or authored here
-- [`../hooks.toml`](../hooks.toml): the 18 hook entries this folder serves
+- [`../hooks.toml`](../hooks.toml): the 17 hook entries this folder serves
 - [`../../.skilled/hooks/README.md`](../../.skilled/hooks/README.md): the hook cores and the switch index
 - [`../../.opencode/plugins/README.md`](../../.opencode/plugins/README.md): the OpenCode plugins the plugin map covers
-- [`guards-and-hooks.md`](../../.skilled/skills/cli-external-orchestration/cli-mistral-vibe/references/guards-and-hooks.md): the wire format and the reason behind each plugin map row
+- [`guards-and-hooks.md`](../../.skilled/skills/system-cli-orchestration/cli-mistral-vibe/references/guards-and-hooks.md): the wire format and the reason behind each plugin map row
 
 <!-- readme-check
 allow-ref plugin.json | the manifest Vibe looks for in a plugin folder, which repo-guards/ deliberately lacks

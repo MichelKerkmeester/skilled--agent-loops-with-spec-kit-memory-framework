@@ -61,7 +61,7 @@ Execution begins with a roster and source-contract check, then freezes the 14-ro
 ### Definition of Ready
 
 - [x] WS1 handoff and its required artifacts are present and readable. [Evidence: isolated worktree resolves; `cli-codex.vitest.ts:158-199` reads the source contracts; cli-codex exits 0]
-- [x] `EXECUTOR_KINDS` and the six `cli-external-orchestration` skill packets reconcile exactly. [Evidence: `cli-codex.vitest.ts:158-164`; cli-codex 26 passed + 1 gated-live skip]
+- [x] `EXECUTOR_KINDS` and the six `system-cli-orchestration` skill packets reconcile exactly. [Evidence: `cli-codex.vitest.ts:158-164`; cli-codex 26 passed + 1 gated-live skip]
 - [x] The 14 edge-case rows and seven subjects are frozen in the matrix manifest. [Evidence: `matrix-manifest.ts:5-59`; bijection validator PASS, 98 cells]
 - [x] ADR-001 through ADR-003 are reviewed by the execution owner. [Evidence: `decision-record.md`; CHK-050 and CHK-100 through CHK-103 are evidenced]
 - [x] The test harness can create isolated temporary worktrees without cross-linking `node_modules`. [Evidence: `fixtures/adapter-suite.ts:397-421`; `fanout.vitest.ts:638-677`; cited files exit 0]
@@ -87,7 +87,7 @@ Hermetic adapter stress plus gated live probes, executed serially per file and r
 
 ### Key Components
 
-- **Roster reconciler**: Reads `executor-config.ts`'s Zod kind enum and `cli-external-orchestration/mode-registry.json`; fails closed on drift.
+- **Roster reconciler**: Reads `executor-config.ts`'s Zod kind enum and `system-cli-orchestration/mode-registry.json`; fails closed on drift.
 - **Adapter stress files**: One file per adapter subject under `runtime/tests/stress/cli-adapter/`, with common fixtures and per-kind command expectations.
 - **Fan-out stress file**: Exercises the scheduler separately, including the worker pool, budget rejection, lineage death, artifact checks, ledger events, and final summary.
 - **Transport shims**: Temporary executables placed first in `PATH` to return deterministic auth, model, throttle, timeout, stdin, and artifact outcomes without credentials.
@@ -112,7 +112,7 @@ This child builds a verification program, not a production fix. The source runti
 | `runtime/lib/deep-loop/executor-config.ts` | Canonical kind enum, flag support, model lists, sandbox mappings | read-only contract source | Roster and per-kind capability snapshot |
 | `runtime/scripts/fanout-run.cjs` | Fan-out parser, pool, command builders, budgets, timeout, cleanup, aggregation | read-only contract source | Fan-out stress file and ledger/summary assertions |
 | `runtime/scripts/codex-dispatch.cjs` | Single-shot Codex transport and PID-scoped cleanup reference | read-only contract source | Codex stdin, timeout, transport, and orphan checks |
-| `cli-external-orchestration/mode-registry.json` | Six adapter packet roster | read-only contract source | Exact set equality check |
+| `system-cli-orchestration/mode-registry.json` | Six adapter packet roster | read-only contract source | Exact set equality check |
 | `runtime/tests/stress/cli-adapter/` | Future adapter/fan-out stress suite | create later | Serial per-file Vitest runs; no full aggregate gate |
 | `cli-*/manual-testing-playbook/stress/` | Future adapter-specific operator snippets | create later | Package validator and matrix bijection |
 | `manual-testing-playbook/fanout-stress/` | Future shared orchestration snippets | create later | Root playbook link and scenario contract |
@@ -121,7 +121,7 @@ This child builds a verification program, not a production fix. The source runti
 Required source inventories before execution:
 
 - `EXECUTOR_KINDS` and `EXECUTOR_KIND_FLAG_SUPPORT` from `executor-config.ts`.
-- The six `workflowMode` entries in `cli-external-orchestration/mode-registry.json`.
+- The six `workflowMode` entries in `system-cli-orchestration/mode-registry.json`.
 - Fan-out schema and exported helpers for `count`, `iterations`, `assignment_model`, `concurrency`, budgets, and stop policy.
 - Command builder availability probes and self-invocation checks for each adapter.
 - Existing manual-playbook structure and validators in each CLI skill.

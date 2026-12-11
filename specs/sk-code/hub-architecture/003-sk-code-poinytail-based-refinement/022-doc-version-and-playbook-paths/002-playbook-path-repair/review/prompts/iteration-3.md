@@ -28,9 +28,9 @@ Mode: review
 Dimension: traceability
 Review Target: The playbook path repair commits 41302e72be..HEAD on branch worktrees/118-playbook-paths: the validator change (symlink and .skilled/release/ rules plus tests) and the backticked path corrections across 223 manual-testing-playbook files
 Review Scope Files: Focus files this iteration (the full 234-file list is reviewScopeFiles in deep-review-config.json):
-- Changed playbook files outside cli-external-orchestration: sk-vision, sk-code (+ sk-code-obsidian, sk-code-review, sk-code-webflow), sk-git, sk-design-diagram, system-spec-kit, system-deep-loop (+ deep-ai-council, deep-review, runtime), cli-orca, mcp-obsidian, mcp-figma, mcp-click-up, cli-jev, sk-create-goal, sk-create-changelog, sk-create-command, sk-create-benchmark.
+- Changed playbook files outside system-cli-orchestration: sk-vision, sk-code (+ sk-code-obsidian, sk-code-review, sk-code-webflow), sk-git, sk-design-diagram, system-spec-kit, system-deep-loop (+ deep-ai-council, deep-review, runtime), cli-orca, mcp-obsidian, mcp-figma, mcp-click-up, sk-create-goal, sk-create-changelog, sk-create-command, sk-create-benchmark.
 - Spec docs: specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/022-doc-version-and-playbook-paths/002-playbook-path-repair/{spec.md,plan.md,tasks.md,goal.md,acceptance-criteria.md}
-Diff: git diff 41302e72be..HEAD -- .skilled/skills ':!.skilled/skills/cli-external-orchestration'
+Diff: git diff 41302e72be..HEAD -- .skilled/skills ':!.skilled/skills/system-cli-orchestration'
 Questions: traceability of each ledger row PP-01..PP-28 and PP-V in spec.md/goal.md to an actual change; does each rewritten path name the right file; any removed row or cited module that the scenario still depends on.
 Prior Findings: P0=0 P1=1 P2=3
 

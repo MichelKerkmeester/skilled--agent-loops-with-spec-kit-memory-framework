@@ -26,8 +26,8 @@ Target: HEAD; head: 7177cee3b503016c1ec844fb6f75f3352d177247
 
 ### unowned
 
-- [ ] PRB-01 P1 -:- Probe P02 "Enable expansive depth mode on this research run" expected system-deep-loop/research; top-1 was cli-external-orchestration.
-- [ ] PRB-02 P1 -:- Probe P03 "Seed a depth-capped frontier of follow-up questions for this research run" expected system-deep-loop/research; top-1 was cli-external-orchestration.
+- [ ] PRB-01 P1 -:- Probe P02 "Enable expansive depth mode on this research run" expected system-deep-loop/research; top-1 was system-cli-orchestration.
+- [ ] PRB-02 P1 -:- Probe P03 "Seed a depth-capped frontier of follow-up questions for this research run" expected system-deep-loop/research; top-1 was system-cli-orchestration.
 - [ ] PRB-03 P1 -:- Probe P05 "Expand the review target into sub-targets to depth 3" expected system-deep-loop/review; top-1 was sk-code/sk-code-review.
 - [x] E-1 P2 .skilled/changelog/skilled/v4.1.0.0.md:25 The scope adds four user-visible capabilities -- `--depth-mode=expansive`, `--extend=N` with `--extend-minutes=M`, custom review dimensions and the review min-iterations floor -- and no root release-n [handed off]
 - [x] BAT-01 P2 -:- S9-command-references failed (exit 1). [handed off]

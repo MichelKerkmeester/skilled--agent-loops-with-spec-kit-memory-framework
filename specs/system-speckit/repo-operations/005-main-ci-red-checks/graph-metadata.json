@@ -49,9 +49,8 @@
       ".skilled/skills/sk-design/sk-design-diagram/scripts/families/README.md",
       ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
       ".skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json",
-      ".skilled/skills/cli-external-orchestration/ROUTER.md",
-      ".skilled/skills/cli-external-orchestration/graph-metadata.json",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json",
+      ".skilled/skills/system-cli-orchestration/ROUTER.md",
+      ".skilled/skills/system-cli-orchestration/graph-metadata.json",
       ".skilled/skills/system-spec-kit/runtime/cli/tests/hook-registration-sync.vitest.ts",
       ".skilled/skills/system-spec-kit/runtime/cli/tests/upgrade-legacy-host-root.vitest.ts",
       ".skilled/skills/system-spec-kit/runtime/cli/spec/check-template-staleness.sh",
@@ -127,19 +126,13 @@
       {
         "name": "ROUTER.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/ROUTER.md",
+        "path": ".skilled/skills/system-cli-orchestration/ROUTER.md",
         "source": "derived"
       },
       {
         "name": "graph-metadata.json",
         "kind": "config",
-        "path": ".skilled/skills/cli-external-orchestration/graph-metadata.json",
-        "source": "derived"
-      },
-      {
-        "name": "skill-graph.json",
-        "kind": "config",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json",
+        "path": ".skilled/skills/system-cli-orchestration/graph-metadata.json",
         "source": "derived"
       },
       {
@@ -201,11 +194,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Five workflows fail on every push to main: Chart Corpus, Diagram Corpus, sk-doc Script Tests, Routing Registry Drift Guard and Spec-Kit Check",
     "created_at": "2026-11-11T07:47:57Z",
-    "last_save_at": "2026-11-11T10:29:06.155Z",
+    "last_save_at": "2026-12-11T15:09:21.429Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +215,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:300da41e6f44a480ba64a24218522a8fc351c159cf558c10c99bff6f0ab11452",
+    "source_fingerprint": "sha256:86e0a1bb959289857c646d978b2ab2fbc105c22e8fd5a4ec053d5265448aba32",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "a776cc2b607341250eeb13a9b5a08b2bf225c77287d375e934ff34c1687c8ff8",
+      "spec.md": "4f8c714e722307121e718b1ac8248f891c4b7b288fab9407e131223372b2a9d6",
       "plan.md": "d2c53c387d0230ebe3c71699da3a0b50877976c6af0b50db67877f4f25bba632",
-      "tasks.md": "ee7246a3be8e5ab2d4c6e2be9f311be37fc98858fcaa4dc23166b5d5fa1926cd",
-      "implementation-summary.md": "1677c5155f2b62280c724a58d48cc7f63a52d96693da92e9531c9863cd943c5e"
+      "tasks.md": "37fd44f30ca99a4f520dee92a8725409eded6578a2ef1c93eb54579c38195a0f",
+      "implementation-summary.md": "ff81a334f6c7f18634c0c2bed4293898d1a2896532c60003c8888f8bfb4749de"
     },
     "last_active_at": null
   }

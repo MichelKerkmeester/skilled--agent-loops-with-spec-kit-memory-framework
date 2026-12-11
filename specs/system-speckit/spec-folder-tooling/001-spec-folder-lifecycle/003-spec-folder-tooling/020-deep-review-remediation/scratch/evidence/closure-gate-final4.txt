@@ -60,8 +60,7 @@ playbook-pkg:mcp-code-mode 0
 catalog-system-spec-kit-text 0
 catalog-system-spec-kit-json 0
 catalog-fleet-text 0
-leaf-check:.skilled/skills/cli-classifier 0
-leaf-check:.skilled/skills/cli-external-orchestration 0
+leaf-check:.skilled/skills/system-cli-orchestration 0
 leaf-check:.skilled/skills/cli-orca 0
 leaf-check:.skilled/skills/mcp-code-mode 0
 leaf-check:.skilled/skills/mcp-tooling 0
@@ -103,8 +102,7 @@ rule-canary 0
 advisor-drift-parity-vitest 0
 compiled-route-guard 0
 compiled-route-admission-warn-only 0
-parent-skill-check:.skilled/skills/cli-classifier 0
-parent-skill-check:.skilled/skills/cli-external-orchestration 0
+parent-skill-check:.skilled/skills/system-cli-orchestration 0
 parent-skill-check:.skilled/skills/mcp-tooling 0
 parent-skill-check:.skilled/skills/sk-code 0
 parent-skill-check:.skilled/skills/sk-design 0
@@ -209,8 +207,7 @@ Root scratch/ absent after G4 (it is task-created output of the ci-rule-set test
 catalog-system-spec-kit-text 0
 catalog-system-spec-kit-json 0
 catalog-fleet-text 0
-leaf-check:.skilled/skills/cli-classifier 0
-leaf-check:.skilled/skills/cli-external-orchestration 0
+leaf-check:.skilled/skills/system-cli-orchestration 0
 leaf-check:.skilled/skills/cli-orca 0
 leaf-check:.skilled/skills/mcp-code-mode 0
 leaf-check:.skilled/skills/mcp-tooling 0
@@ -231,8 +228,7 @@ markdown-link-integrity 0
 advisor-drift-parity-vitest 0
 compiled-route-guard 0
 compiled-route-admission-warn-only 0
-parent-skill-check:.skilled/skills/cli-classifier 0
-parent-skill-check:.skilled/skills/cli-external-orchestration 0
+parent-skill-check:.skilled/skills/system-cli-orchestration 0
 parent-skill-check:.skilled/skills/mcp-tooling 0
 parent-skill-check:.skilled/skills/sk-code 0
 parent-skill-check:.skilled/skills/sk-design 0

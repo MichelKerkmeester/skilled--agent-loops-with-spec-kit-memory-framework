@@ -25,7 +25,7 @@ contextType: "general"
 
 **Task Format**: `T### [P?] Description (file path). Verify: <command> prints <expected output>`
 
-`H` is `.skilled/hooks`. `C` is `.skilled/skills/cli-external-orchestration`. The coverage scan is a session script that resolves every file under the eight runtime hook folders and checks it against `H`.
+`H` is `.skilled/hooks`. `C` is `.skilled/skills/system-cli-orchestration`. The coverage scan is a session script that resolves every file under the eight runtime hook folders and checks it against `H`.
 <!-- /ANCHOR:notation -->
 
 ---
@@ -45,7 +45,7 @@ contextType: "general"
 - [x] T003 Add the twelve Vibe links (`H/<concern>/vibe/`). Verify: `[ -e <link> ]` holds for each. Evidence (2026-11-15): all twelve print `ok`.
 - [x] T004 Add the OpenCode links (`H/ask-surface-guard/opencode/`, `H/decision-capture/opencode/`). Verify: both resolve. Evidence (2026-11-15): both print `ok`.
 - [x] T005 Update the hub tree and wiring text (`H/README.md`). Verify: `rg -c 'vibe/' H/README.md` rises. Evidence (2026-11-15): the tree, the skill-owned index paragraph, the OpenCode mirror paragraph, the Key Files row and the runtime wiring row name the links.
-- [x] T006 [P] Add the `vibe/` line to eight concern README trees (`H/{classifier-injection-screen,dispatch,dist-freshness,mcp-route-guard,overlay-guard,post-edit-quality,session-cleanup,task-dispatch}/README.md`). Verify: `validate_document.py` reports 0 issues each. Evidence (2026-11-15): 0 issues on all eight.
+- [x] T006 [P] Add the `vibe/` line to seven concern README trees (`H/{dispatch,dist-freshness,mcp-route-guard,overlay-guard,post-edit-quality,session-cleanup,task-dispatch}/README.md`). Verify: `validate_document.py` reports 0 issues each. Evidence (2026-11-15): 0 issues on all seven.
 - [x] T007 Rename the 29 scenarios with `git mv` and rewrite the references that resolve to them (`C/**/manual-testing-playbook/`, `system-spec-kit/manual-testing-playbook/plugins-and-hooks/session-handover-vibe.md`). Verify: no live file outside `specs/` names an old path. Evidence (2026-11-15): the grep printed nothing after the two hub index link labels were fixed.
 - [x] T008 Regenerate the trigger index (`generate-trigger-index.mjs`). Verify: exit 0. Evidence (2026-11-15): exit 0.
 <!-- /ANCHOR:phase-2 -->

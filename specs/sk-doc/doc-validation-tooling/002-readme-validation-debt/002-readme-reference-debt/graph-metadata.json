@@ -206,7 +206,7 @@
     ],
     "causal_summary": "`checkreadmereferences.py` and `checkderivedreadmecounts.py` fail on all 12 root and hub READMEs",
     "created_at": "2026-10-27T19:44:37Z",
-    "last_save_at": "2026-11-10T05:26:20.236Z",
+    "last_save_at": "2026-12-11T15:08:56.518Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +216,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2d15bcc7e06a21c19c8d25f73efed406f37116bca971507d2abaa54fb82ef1e9",
+    "source_fingerprint": "sha256:dfd8b2cf6ffd5f3f0feb8f1e30a360c94dc846c968d880b7786afbe57d2f2149",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b291a0dfe6f89a016c3e5e72691e527bd100d53fa603cbd182c88ce8f3bff40d",
+      "spec.md": "0764a7b7bea691e6ce43f036172a3abce73f2267bf1afe48047b1d6d86f03a7c",
       "plan.md": "ad1ef5a8f898bd795dcb2943f3cdb2e830b4ef6f4f4d0f497f1f2d56b0dfd9cf",
       "tasks.md": "c7f49cc82377fe38edab6c07f4e27a740feaab0a8d88661e260db082276f0060",
-      "implementation-summary.md": "b8a39b2961705c3c2548c18948419cc219785bb343c4b813dd744d42f4142708"
+      "implementation-summary.md": "efd3cb562f360325aa3ccd9d731e0b1011cbc4be57407c016af2dea869d7b056"
     },
     "last_active_at": null
   }

@@ -87,8 +87,8 @@ Every playbook run ends with its verdicts saved in the skill's benchmark folder 
 | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/{record-playbook-run,run-conversation-scenario}.cjs` and their tests | Modify | 003-hub-reports-destination | `--reports` flag, its refusal rules and the hub-reports test |
 | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/{SKILL.md,assets/*.md}` and `changelog/v1.3.0.0.md` | Modify and Create | 003-hub-reports-destination | `--reports` documented; changelog entry for this phase |
 | `.skilled/skills/sk-code/sk-code-ci` and `sk-code-frontend` playbook roots | Modify | 003-hub-reports-destination | The result block's save command names `--reports` |
-| `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/` (root and 25 scenario files) | Modify | 003-hub-reports-destination | 25 `Recorded Result` blocks moved out of the scenario files; the root names `--reports` |
-| `.skilled/skills/cli-external-orchestration/benchmark/reports/` (two run folders and `README.md`) | Create | 003-hub-reports-destination | Recorder-written reports for the moved blocks |
+| `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/` (root and 25 scenario files) | Modify | 003-hub-reports-destination | 25 `Recorded Result` blocks moved out of the scenario files; the root names `--reports` |
+| `.skilled/skills/system-cli-orchestration/benchmark/reports/` (two run folders and `README.md`) | Create | 003-hub-reports-destination | Recorder-written reports for the moved blocks |
 <!-- /ANCHOR:scope -->
 
 ---

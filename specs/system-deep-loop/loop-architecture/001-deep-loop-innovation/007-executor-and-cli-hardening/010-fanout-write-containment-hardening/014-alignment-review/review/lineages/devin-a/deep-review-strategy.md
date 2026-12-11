@@ -19,7 +19,7 @@ Packet alignment lanes (from spec.md scope): sk-code+OpenCode alignment, feature
 ## 4. NON-GOALS
 
 - Re-reviewing the seven original fixes and six remediations line by line (the first review did that).
-- Surfaces outside deep-loop, cli-external-orchestration, sk-code and the repo rules.
+- Surfaces outside deep-loop, system-cli-orchestration, sk-code and the repo rules.
 - Implementing fixes: this lineage reports findings only.
 
 ## 5. STOP CONDITIONS
@@ -90,7 +90,7 @@ Iteration 5: general architecture — the shared-checkout containment model, the
 
 ### Bounded Context Snapshot
 
-- Target pointers: `014-alignment-review` packet docs (spec.md lanes 1-6, goal.md decisions D1-D3); review surfaces `.opencode/skills/sk-code/`, `.opencode/skills/system-deep-loop/` (hub + deep-research + deep-review + runtime + feature-catalog + manual-testing-playbook), `.opencode/skills/cli-external-orchestration/`, `.opencode/commands/deep/assets/` (deep-{research,review,ai-council,agent-improvement,model-benchmark}-{auto,confirm}.yaml + compiled/ + presentation txt), `.opencode/agents/` + mirrors (`.claude/agents/`, `.codex/agents/`, `.pi/agents/`) for deep-research, deep-review, deep-improvement, orchestrate; `opencode.json`, `.opencode/plugins/`; `REPO RULES.md` + `repo-rules/`.
+- Target pointers: `014-alignment-review` packet docs (spec.md lanes 1-6, goal.md decisions D1-D3); review surfaces `.opencode/skills/sk-code/`, `.opencode/skills/system-deep-loop/` (hub + deep-research + deep-review + runtime + feature-catalog + manual-testing-playbook), `.opencode/skills/system-cli-orchestration/`, `.opencode/commands/deep/assets/` (deep-{research,review,ai-council,agent-improvement,model-benchmark}-{auto,confirm}.yaml + compiled/ + presentation txt), `.opencode/agents/` + mirrors (`.claude/agents/`, `.codex/agents/`, `.pi/agents/`) for deep-research, deep-review, deep-improvement, orchestrate; `opencode.json`, `.opencode/plugins/`; `REPO RULES.md` + `repo-rules/`.
 - Behavior claims: packet REQ-001 requires every iteration state record to carry `target_agent`, `resolved_route`, `agent_definition_loaded`, `mode`; REQ-002 fallback order cli-devin -> cli-codex LUNA -> cli-pi via gateway; REQ-003 every P0/P1 finding verified against the repository. Parent packet 045 changed the deep-loop runtime, command YAMLs, deep-research references and compiled contract, and skill docs across 13 phases.
 - Reuse and conventions: deep-review loop protocol (phase init/iteration/synthesis/save), review-mode contract (4 dimensions, P0/P1/P2, verdicts, 6 cross-reference protocols), fan-out runner contract (lineage dir state log, iterations/, deltas/, review-report.md, synthesis stopReason=maxIterationsReached).
 - Review risks and gaps: packet docs are scaffold templates (no checklist.md; Level 2 with implementation-summary.md still template). `resource-map.md` absent at init -> resource map coverage gate skipped. Other lineages devin-b/devin-c run concurrently on the same packet; this lineage writes only inside its own lineage dir.
@@ -117,7 +117,7 @@ Iteration 5: general architecture — the shared-checkout containment model, the
 | specs/system-deep-loop/045-fanout-write-containment-hardening/014-alignment-review/goal.md | - | - | - | pending |
 | .opencode/skills/sk-code/ (SKILL.md, ROUTER.md, mode-registry.json, sk-code-quality/, sk-code-review/) | D4, D3 | 1 | 0 P0, 0 P1, 2 P2 (F001, F002) | partial |
 | .opencode/skills/system-deep-loop/ (SKILL.md, deep-research/, deep-review/, runtime/, feature-catalog/, manual-testing-playbook/) | D3, D4 | 4 | 0 P0, 1 P1 (F008), 2 P2 (F009 + catalog-adjacent) | partial |
-| .opencode/skills/cli-external-orchestration/ | D3 | 4 | 0 P0, 0 P1, 1 P2 (F010) | partial |
+| .opencode/skills/system-cli-orchestration/ | D3 | 4 | 0 P0, 0 P1, 1 P2 (F010) | partial |
 | .opencode/commands/deep/assets/ (YAMLs, compiled/, presentation) | D1, D3 | 2 | 0 P0, 2 P1 (F003, F005), 1 P2 (F004) | partial |
 | .opencode/agents/ + .claude/agents/ + .codex/agents/ + .pi/agents/ (deep-research, deep-review, deep-improvement, orchestrate) | D1, D3, D2 | 3 | 0 P0, 1 P1 (F006), 1 P2 (F007) | complete |
 | .opencode/skills/system-deep-loop/runtime/ (fanout-run.cjs, fanout-merge.cjs, append-mode-event.cjs) | D1, D2, D3 | 2,5 | 0 P0, 3 P1 (F003, F005, F011), 1 P2 (F004) | complete |

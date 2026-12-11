@@ -203,7 +203,7 @@
     ],
     "causal_summary": "`compiled-route-admission.test.cjs` pins 96 gold scenarios, but the live corpus holds 84, because the doctor scenarios moved to the central playbook in `28b388e81b` without a re-pin",
     "created_at": "2026-11-03T14:26:31Z",
-    "last_save_at": "2026-11-10T08:36:44.876Z",
+    "last_save_at": "2026-12-11T15:08:51.162Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -213,10 +213,10 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9e693dfbd98a9d7db23a756936ffe562542cc11ad39e7eed7b6ae0edee173d33",
+    "source_fingerprint": "sha256:ed2917b374bc2c422bd90de4fe1fd9f8e4331876a2d34215680a4671418197a3",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "cc491b90e847718e5c8007d3f15a644e201962d99a4a16e7aff1dcf9946b0e5a",
+      "spec.md": "e2c5272e5da897f23b30a95ad3b615204ae0d01a8679acc7f8938e61e2881eb8",
       "plan.md": "804f74e8dd1c5fe87328b1f6255c32586a13620f524f634604c6d93fdcecc4b9",
       "tasks.md": "11d0e4f516fe2f997a54984c70c3517a5278bca9bae6c6a10482636e4e062844",
       "implementation-summary.md": "b497b98b202527aed834995e6a9f1b154a1e4096dc4ee0323d93a9313b2a4a07"

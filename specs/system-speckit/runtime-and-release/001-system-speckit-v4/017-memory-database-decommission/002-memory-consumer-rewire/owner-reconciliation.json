@@ -684,82 +684,82 @@
       "reason": "Process cleanup seam; the memory daemon branch is removed in the removal phase."
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json",
+      "path": ".opencode/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json",
       "state": "historical",
       "reason": "Dated benchmark run evidence; rewriting it falsifies the record."
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json",
+      "path": ".opencode/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json",
       "state": "historical",
       "reason": "Dated benchmark run evidence; rewriting it falsifies the record."
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/SKILL.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/SKILL.md",
       "state": "rewired",
       "reason": null
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.4.0.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.4.0.md",
       "state": "historical",
       "reason": "Released changelog entries are a record of what shipped and are never rewritten to hide a retired tool name."
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/SKILL.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/SKILL.md",
       "state": "rewired",
       "reason": null
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-cursor/SKILL.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-cursor/SKILL.md",
       "state": "rewired",
       "reason": null
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/SKILL.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/SKILL.md",
       "state": "rewired",
       "reason": null
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md",
       "state": "rewired",
       "reason": null
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/assets/prompt-templates.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/assets/prompt-templates.md",
       "state": "rewired",
       "reason": null
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/external-dispatch/from-claude-code.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/external-dispatch/from-claude-code.md",
       "state": "rewired",
       "reason": null
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/intra-routing-recall/cross-ai-handback.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/intra-routing-recall/cross-ai-handback.md",
       "state": "rewired",
       "reason": null
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md",
       "state": "rewired",
       "reason": null
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/integration-patterns.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/integration-patterns.md",
       "state": "rewired",
       "reason": null
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/extension-auto-discovery.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/extension-auto-discovery.md",
       "state": "rewired",
       "reason": null
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/session-lifecycle-bridges.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/session-lifecycle-bridges.md",
       "state": "rewired",
       "reason": null
     },
     {
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/references/mcp-and-third-party-packages.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/references/mcp-and-third-party-packages.md",
       "state": "historical",
       "reason": "Dated transport confirmation kept as evidence with a retirement clause."
     },

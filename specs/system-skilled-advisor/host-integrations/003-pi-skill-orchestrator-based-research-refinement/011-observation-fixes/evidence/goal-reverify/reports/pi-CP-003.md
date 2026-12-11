@@ -3,7 +3,7 @@
 All four steps match the expected signals. No repository files were written; the step-1 sandbox was removed by its own block.
 
 RESULT: PASS | scenario=CP-003 | runtime=pi
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | sandboxed skill-advisor.cjs advisor_recommend w/ HOOK_DISABLED=1 | 0 | `recommendations: []`, `freshness: "unavailable"`, `trustState.reason: "ADVISOR_DISABLED"`, warning `ADVISOR_DISABLED`; no prompt literal in output | `recommendations: []`, `freshness: "unavailable"`, `ADVISOR_DISABLED` | YES |

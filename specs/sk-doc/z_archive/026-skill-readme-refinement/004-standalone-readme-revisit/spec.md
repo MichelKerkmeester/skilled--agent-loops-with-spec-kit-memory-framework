@@ -75,7 +75,7 @@ This parent coordinates one child phase per standalone skill root. Each child ow
 
 | Phase | Skill README it revisits |
 |-------|--------------------------|
-| `001-cli-external-orchestration` | `.opencode/skills/cli-external-orchestration/README.md` |
+| `001-system-cli-orchestration` | `.opencode/skills/system-cli-orchestration/README.md` |
 | `002-mcp-code-mode` | `.opencode/skills/mcp-code-mode/README.md` |
 | `003-mcp-tooling` | `.opencode/skills/mcp-tooling/README.md` |
 | `004-sk-code` | `.opencode/skills/sk-code/README.md` |

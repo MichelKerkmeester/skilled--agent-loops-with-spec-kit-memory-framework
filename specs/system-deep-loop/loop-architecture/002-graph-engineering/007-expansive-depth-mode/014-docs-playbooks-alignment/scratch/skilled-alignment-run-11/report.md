@@ -284,7 +284,7 @@ None.
 
 - **D-01** P1 judgment `.skilled/skills/system-deep-loop/deep-research/SKILL.md:34`: The packet advertises eight `Keyword triggers:` terms (lines 30-39) and five are absent from `hub-router.json` `vocabularyClasses.research-aliases`: `autonomous research` (34), `iterative research` (36), `multi-round research` (37), `deep investigation` (38), `comprehensive research` (39). Four of the five route to another skill: `autonomous research`, `multi-round research`, `deep investigation` ... [handed off]
   - Disposition: Text this program did not write (blame at the cited line predates the program base 21c4b325b5a). Owner: system-deep-loop hub routing. deep-research/SKILL.md Keyword triggers (commit 9eeebf9d9f7) and hub-router.json research-aliases predate the program, as does ci-hub-vocabulary-source.cjs reading only same-line triggers.
-  - Evidence: `printf '%s' '{"prompt":"Run a comprehensive research pass on the topic"}' | node .skilled/bin/skill-advisor.cjs advisor_recommend --json - --format json` exit 0: top1=cli-external-orchestration score=0.158705; candidates=['cli-external-orchestration', 'sk-doc', 'system-deep-loop']
+  - Evidence: `printf '%s' '{"prompt":"Run a comprehensive research pass on the topic"}' | node .skilled/bin/skill-advisor.cjs advisor_recommend --json - --format json` exit 0: top1=system-cli-orchestration score=0.158705; candidates=['system-cli-orchestration', 'sk-doc', 'system-deep-loop']
 - **D-02** P1 judgment `.skilled/skills/system-deep-loop/deep-review/SKILL.md:76`: The packet advertises twelve trigger terms and six are absent from `hub-router.json` `vocabularyClasses.review-aliases`: `spec folder review`, `quality audit`, `find misalignments`, `verify cross-references`, `pre-release review`, `audit spec folder`. All six route elsewhere: `spec folder review` and `audit spec folder` to `system-spec-kit`, `quality audit` and `pre-release review` to `sk-code`, `... [handed off]
   - Disposition: Text this program did not write (blame at the cited line predates the program base 21c4b325b5a). Owner: system-deep-loop hub routing. deep-review/SKILL.md Keyword Triggers heading (commit b3e27b84255) and hub-router.json review-aliases predate the program.
   - Evidence: `printf '%s' '{"prompt":"Audit the spec folder for completeness"}' | node .skilled/bin/skill-advisor.cjs advisor_recommend --json - --format json` exit 0: top1=system-spec-kit score=0.888604; candidates=['system-spec-kit', 'sk-code', 'sk-doc']
@@ -292,11 +292,11 @@ None.
 ### S8 Skill integrated in system-skill-advisor
 
 - **D-03** P1 judgment `.skilled/skills/system-deep-loop/hub-router.json:32`: The new feature `--depth-mode=expansive` added no router vocabulary. `hub-router.json` `vocabularyClasses` (line 32) and `graph-metadata.json` `intent_signals` carry no `expansive`, `depth mode`, `frontier` or `sub-target` term, and `skill_advisor.py` has no matching pattern, so the feature is routable only when the prompt also names a pre-existing alias. Probes that name the feature alone route e...
-  - Evidence: `printf '%s' '{"prompt":"Enable expansive depth mode on this research run"}' | node .skilled/bin/skill-advisor.cjs advisor_recommend --json - --format json` exit 0: top1=cli-external-orchestration score=0.181817; candidates=['cli-external-orchestration', 'mcp-code-mode', 'mcp-tooling']
-- **PRB-01** P1 judgment: Probe P02 "Enable expansive depth mode on this research run" expected system-deep-loop/research; top-1 was cli-external-orchestration.
-  - Evidence: `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"Enable expansive depth mode on this research run"}' --format json` exit 0: top-1 was cli-external-orchestration
-- **PRB-02** P1 judgment: Probe P03 "Seed a depth-capped frontier of follow-up questions for this research run" expected system-deep-loop/research; top-1 was cli-external-orchestration.
-  - Evidence: `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"Seed a depth-capped frontier of follow-up questions for this research run"}' --format json` exit 0: top-1 was cli-external-orchestration
+  - Evidence: `printf '%s' '{"prompt":"Enable expansive depth mode on this research run"}' | node .skilled/bin/skill-advisor.cjs advisor_recommend --json - --format json` exit 0: top1=system-cli-orchestration score=0.181817; candidates=['system-cli-orchestration', 'mcp-code-mode', 'mcp-tooling']
+- **PRB-01** P1 judgment: Probe P02 "Enable expansive depth mode on this research run" expected system-deep-loop/research; top-1 was system-cli-orchestration.
+  - Evidence: `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"Enable expansive depth mode on this research run"}' --format json` exit 0: top-1 was system-cli-orchestration
+- **PRB-02** P1 judgment: Probe P03 "Seed a depth-capped frontier of follow-up questions for this research run" expected system-deep-loop/research; top-1 was system-cli-orchestration.
+  - Evidence: `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"Seed a depth-capped frontier of follow-up questions for this research run"}' --format json` exit 0: top-1 was system-cli-orchestration
 - **PRB-03** P1 judgment: Probe P05 "Expand the review target into sub-targets to depth 3" expected system-deep-loop/review; top-1 was sk-code/sk-code-review.
   - Evidence: `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"Expand the review target into sub-targets to depth 3"}' --format json` exit 0: top-1 was sk-code/sk-code-review
 
@@ -329,8 +329,8 @@ None.
 | Probe | Expected | Top-1 | Status |
 |---|---|---|---|
 | P01 | system-deep-loop/research | system-deep-loop/research | pass |
-| P02 | system-deep-loop/research | cli-external-orchestration | fail |
-| P03 | system-deep-loop/research | cli-external-orchestration | fail |
+| P02 | system-deep-loop/research | system-cli-orchestration | fail |
+| P03 | system-deep-loop/research | system-cli-orchestration | fail |
 | P04 | system-deep-loop/review | system-deep-loop/review | pass |
 | P05 | system-deep-loop/review | sk-code/sk-code-review | fail |
 | P06 | system-deep-loop/review | system-deep-loop/review | pass |

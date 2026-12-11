@@ -98,7 +98,7 @@ Delete `sk-create-flowchart` outright and purge every live reference to it, so t
 
 - Rewriting historical `specs/` docs from other, already-completed packets (026, 016, 014, 019) that mention `sk-create-flowchart` — append-only history, not live surface.
 - Fixing the `.opencode/bin/lib/compiled-routing/` generated artifacts — a separate, complex compiled-routing program; flagged as a follow-up.
-- Fully re-syncing `durable-directory-manifest.json`'s 284-entry pre-existing drift (unrelated to this deletion, dominated by `cli-external-orchestration` benchmark reports) or generating fresh `sk-create-diagram` verdicts for `baseline-readme-verdicts.json` — both are separate, larger bodies of work.
+- Fully re-syncing `durable-directory-manifest.json`'s 284-entry pre-existing drift (unrelated to this deletion, dominated by `system-cli-orchestration` benchmark reports) or generating fresh `sk-create-diagram` verdicts for `baseline-readme-verdicts.json` — both are separate, larger bodies of work.
 - Fixing the repo-wide `.opencode/changelog/sk-doc/*` symlink prefix bug (every packet's global changelog symlink is missing its `sk-` prefix, not just flowchart's) — a systemic, pre-existing bug; only the dead flowchart entry itself was removed.
 
 ### Aggregate File Scope

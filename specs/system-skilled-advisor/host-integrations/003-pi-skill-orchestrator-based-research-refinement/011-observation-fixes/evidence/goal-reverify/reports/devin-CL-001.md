@@ -1,7 +1,7 @@
 <!-- dispatch: devin CL-001; ledger: 2026-09-27T13:26:44Z 2026-09-27T13:28:00Z 0 76 -->
 
 STEP 0 — captured the Advisor line from context. Now reading the scenario file.Checking the scenario contract preconditions first: hook script exists and `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED` is unset.Preconditions met. Running step 2 (shim invocation with debug diagnostics):Step 2 matches all expected signals. Now step 3 — inner hook stderr capture:Step 3 matches. Now the task's additional step — casual prompt through the same compiled shim hook:All steps pass. Cleaning up the temp evidence directory, then reporting.RESULT: PASS | scenario=CL-001 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

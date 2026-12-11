@@ -1,5 +1,4 @@
 .skilled/hooks/README.md
-.skilled/hooks/classifier-injection-screen/README.md
 .skilled/hooks/completion/README.md
 .skilled/hooks/directive-lifecycle/README.md
 .skilled/hooks/dispatch/README.md

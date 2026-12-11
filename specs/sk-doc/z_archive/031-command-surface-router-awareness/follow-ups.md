@@ -46,7 +46,7 @@ Fixed: the three comments now reference `sk-code/ROUTER.md`; `grep -c smart_rout
 
 ## FU-3 — Root ROUTER.md prose-structure drift + no enforcement — DONE (main `5f0ad0fcb8`, v4 `93acb4c8b7`)
 
-Four class-H hubs had drifted from the canonical root-ROUTER.md section shape the conformant hubs (sk-code, sk-design, sk-prompt) carry: OVERVIEW → INTENT MODEL → MACHINE-READABLE ROUTER → HOW TO READ. sk-doc had lost both OVERVIEW and INTENT MODEL and mis-numbered its sections; cli-external-orchestration, mcp-tooling, and system-deep-loop each lacked OVERVIEW.
+Four class-H hubs had drifted from the canonical root-ROUTER.md section shape the conformant hubs (sk-code, sk-design, sk-prompt) carry: OVERVIEW → INTENT MODEL → MACHINE-READABLE ROUTER → HOW TO READ. sk-doc had lost both OVERVIEW and INTENT MODEL and mis-numbered its sections; system-cli-orchestration, mcp-tooling, and system-deep-loop each lacked OVERVIEW.
 
 - **Root cause:** the parent-skill root-router authoring template never prescribed the prose sections, and `root-router-contract.cjs` validated only the machine block (RRC-001..008), so the drift was invisible to the fleet gate.
 - **Fix (landed on both branches):** added the missing OVERVIEW / INTENT MODEL sections and renumbered the four hubs (every frozen python machine block byte-identical); restructured the authoring template to lead with the four canonical sections (two-state guidance folded into the machine-readable section); added `RRC-009` so an active router missing OVERVIEW or INTENT MODEL now fails the fleet gate (stage1-only stubs exempt; heading match tolerates section numbers and leading glyphs) + a negative test.

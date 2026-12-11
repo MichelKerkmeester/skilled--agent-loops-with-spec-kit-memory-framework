@@ -65,7 +65,6 @@ The affected files dropped from 512 to 10. Skill docs, playbooks and recorded be
 | `.skilled/scripts/launchagents/com.skilled.orphan-sweep.plist` | Renamed and modified | New file name, label and path placeholders |
 | `.skilled/scripts/launchagents/README.md` | Modified | New label, placeholder install step and the upgrade sentence |
 | `.skilled/skills/system-spec-kit/runtime/cli/continuity/migrate-trigger-phrase-residual.ts` | Modified | Derives the Claude Code project folder name from the repository root |
-| `.skilled/skills/cli-classifier/cli-jev/benchmark/reports/2026-09-20-post-migration-reverification/raw/leak-check.py` | Modified | Expands its home path with `os.path.expanduser` |
 | `.skilled/skills/system-deep-loop/runtime/database/council-graph.sqlite` | Modified | Two `spec_folder` values made repository-relative, then vacuumed |
 | `.skilled/changelog/skilled/v4.0.1.0.md` | Extended | Framework changelog entry for the rename, folded into the v4.0.1.0 release |
 | 498 other docs, playbooks, benchmark reports and fixtures outside `specs/` | Modified | Repository-relative and `~/` paths |

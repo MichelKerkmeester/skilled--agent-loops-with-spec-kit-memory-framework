@@ -56,7 +56,7 @@ A changelog reader cannot resolve `CX-008` or weigh "48 tests", so the omission 
 | File | Action | Purpose |
 |------|--------|---------|
 | 50 entries under `.skilled/skills/*/changelog/` and `.skilled/skills/*/*/changelog/` | Modified | Ids reworded, test counts dropped |
-| 10 new `changelog/v<next>.md` entries | Created | cli-external-orchestration 1.7.5.0, mcp-tooling 1.8.4.0, sk-code 3.9.3.0, sk-design 2.0.4.0, sk-doc 2.3.16.0, sk-git 1.9.8.0, sk-prompt 3.0.5.0, system-deep-loop 1.6.9.0, system-skill-advisor 0.17.5.0, system-spec-kit 2.12.4.0 |
+| 10 new `changelog/v<next>.md` entries | Created | system-cli-orchestration 1.7.5.0, mcp-tooling 1.8.4.0, sk-code 3.9.3.0, sk-design 2.0.4.0, sk-doc 2.3.16.0, sk-git 1.9.8.0, sk-prompt 3.0.5.0, system-deep-loop 1.6.9.0, system-skill-advisor 0.17.5.0, system-spec-kit 2.12.4.0 |
 | SKILL.md, description.json, mode-registry.json, hub-router.json | Modified | Version carriers |
 | 10 `.hermes/skills/*/SKILL.md` copies | Regenerated | Version line, by `sync-skills-hermes.cjs` |
 <!-- /ANCHOR:what-built -->

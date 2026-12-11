@@ -29,7 +29,7 @@
       "implementation",
       "summary",
       "citationre",
-      "classifier-cite-drift-scan",
+      "cite-drift-scan",
       "mjs"
     ],
     "importance_tier": "normal",
@@ -40,9 +40,9 @@
       "tasks.md",
       "acceptance-criteria.md",
       "implementation-summary.md",
-      ".skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs",
+      ".skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs",
       ".skilled/skills/system-spec-kit/runtime/cli/tests/check-source-tags.vitest.ts",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
       ".github/workflows/agent-mirror-sync.yml",
       "scratch/brief-wu1.md",
       ".skilled/changelog/skilled/v3+/v3.5.0.0.md",
@@ -80,9 +80,9 @@
         "source": "derived"
       },
       {
-        "name": "classifier-cite-drift-scan.mjs",
+        "name": "cite-drift-scan.mjs",
         "kind": "file",
-        "path": ".skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs",
+        "path": ".skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs",
         "source": "derived"
       },
       {
@@ -94,7 +94,7 @@
       {
         "name": "providers-and-models.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
         "source": "derived"
       },
       {
@@ -194,9 +194,9 @@
         "source": "derived"
       }
     ],
-    "causal_summary": "`CITATIONRE` in `classifier-cite-drift-scan.mjs` leaves `+` out of its path characters, so a citation of `.skilled/changelog/skilled/v3+/v3.5.0.0.md` reads as `/v3.5.0.0.md` and the SOURCETAGS rule reports it as unresolved",
+    "causal_summary": "`CITATIONRE` in `cite-drift-scan.mjs` leaves `+` out of its path characters, so a citation of `.skilled/changelog/skilled/v3+/v3.5.0.0.md` reads as `/v3.5.0.0.md` and the SOURCETAGS rule reports it as unresolved",
     "created_at": "2026-10-10T19:17:46Z",
-    "last_save_at": "2026-11-10T05:41:04.282Z",
+    "last_save_at": "2026-12-11T15:09:17.139Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,13 +206,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:27abc05a78198f66802d1320adaa85d10bd39b91ce33e0693c33547bd75cba87",
+    "source_fingerprint": "sha256:f60c0c768df0daaa0a57781f261ffe52683f5deebebb1f4b62449569b00a02f5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e1d00b586e35b6f8d3efc3f022a8ddb74224debc9e7857511683c20f87a51c90",
-      "plan.md": "4fa78320f2a613949e013542bdc1a08a19a594cfb73939859ca6dd10cabec503",
+      "spec.md": "0df3ca75f70a50ea78e4610a00bf8e30c0be0c0b764b5f3d16d6ec6016539007",
+      "plan.md": "0062c4948e092b3ac31a24239008e441a102232a3ecd8ddb3e10db6eb200057d",
       "tasks.md": "77982a40a92a649627124e0e2093dae6ef8e5bd32fbfb297d9a55a868a0310e9",
-      "implementation-summary.md": "61f11d03ac4b9f005828cac497d6b46cafcc6d3bace1444e1bd688092fff34ac"
+      "implementation-summary.md": "8c38ebb88983d5443a705c2a6d0f2715d2f589c308c871ca7b6fcf5b82a2f655"
     },
     "last_active_at": null
   }

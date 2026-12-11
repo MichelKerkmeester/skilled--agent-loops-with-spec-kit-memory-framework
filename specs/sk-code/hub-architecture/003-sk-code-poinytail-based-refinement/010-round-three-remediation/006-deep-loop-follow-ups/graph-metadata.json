@@ -48,9 +48,9 @@
       ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
       ".skilled/skills/system-deep-loop/runtime/tests/unit/executor-audit.vitest.ts",
       ".skilled/skills/system-deep-loop/runtime/changelog/v1.9.3.0.md",
-      ".skilled/skills/cli-external-orchestration/cli-pi/SKILL.md",
-      ".skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md",
-      ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.14.0.md",
+      ".skilled/skills/system-cli-orchestration/cli-pi/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
+      ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.14.0.md",
       ".skilled/skills/system-deep-loop/deep-review/assets/review-mode-contract.yaml",
       ".skilled/skills/system-deep-loop/deep-review/README.md",
       ".skilled/skills/system-deep-loop/deep-review/SKILL.md",
@@ -123,19 +123,19 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-pi/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-pi/SKILL.md",
         "source": "derived"
       },
       {
         "name": "providers-and-models.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
         "source": "derived"
       },
       {
         "name": "v1.5.14.0.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.14.0.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.14.0.md",
         "source": "derived"
       },
       {
@@ -207,7 +207,7 @@
     ],
     "causal_summary": "`parseFindingsBlock` in `reduce-state.cjs` (line 258 when read) keeps only trimmed lines that match `^-\\s+\\\\F\\d+\\\\`, but Step 7 of `.skilled/agents/deep-review.md` tells the agent to write `N",
     "created_at": "2026-10-10T10:07:22Z",
-    "last_save_at": "2026-11-10T05:20:17.080Z",
+    "last_save_at": "2026-12-11T15:08:51.468Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:87ed7427fd24a51c35080b13d7f195be7fc477862583208a2b3fdd75b69dee6c",
+    "source_fingerprint": "sha256:c7d431372f7770170320c174617a4d6f49f96d4885e0eda81fadaf45c12fc320",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d90c17f4628f3cdf98c460920662d88706a3bf2507a774edc8351ec3123fa266",
-      "plan.md": "7da7568804075412ea8ac8157727d07d77901800b3c10f61f07f07d512577536",
-      "tasks.md": "bc35d86575c7719f4060396ff2d4924bea83b097b19a92ff62e9dc221c7c59ec",
-      "implementation-summary.md": "150ce32d769e10785f66d70cfc642bfb337462b7c256875c1782e34103275132"
+      "spec.md": "57a57aaf3116c8e609d5ded4d2b868b08b5aa15adfa36fa29508aca4bb346fcc",
+      "plan.md": "b71c0b80b6626d8865221f8e81b86230f5a0ca6270a91d28e7c8301558804f73",
+      "tasks.md": "a1c71ed994dcea3886b5f569b39ee3612c39559689e43b96b1e00898408800a0",
+      "implementation-summary.md": "1293ab60c665d8b1a2ed04c80ae221839f2450a349a587b151041a2421ab79a9"
     },
     "last_active_at": null
   }

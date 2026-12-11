@@ -5,7 +5,7 @@ Step 1 matches expected signals. Running step 2 (Python shim):
 Step 2 returns `[]`. Running step 3 (OpenCode plugin test):
 Step 3: 3 opt-out tests passed. Running step 4 (hook adapter):
 RESULT: PASS | scenario=CP-003 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | --- | --- | --- | --- | --- | --- |

@@ -44,7 +44,7 @@ contextType: "implementation"
 
 - [x] T004 Name what a deep-review wave produces in the deep-loop hub keywords (`.skilled/skills/system-deep-loop/SKILL.md`)
 - [x] T005 [P] Set sk-design's router version to its release authority (`.skilled/skills/sk-design/ROUTER.md`)
-- [x] T006 [P] State the seven-model Hermes roster in the hub summary (`.skilled/skills/cli-external-orchestration/graph-metadata.json`)
+- [x] T006 [P] State the seven-model Hermes roster in the hub summary (`.skilled/skills/system-cli-orchestration/graph-metadata.json`)
 - [x] T007 [P] Fix the eleven playbook violations in five scenario files
 - [x] T008 [P] Add the `hermes-mirror` job and its README row (`.github/workflows/command-tree-parity.yml`)
 - [x] T009 Delete the lane's template, storage guide, serving-snapshot schema, two scripts and two scenarios (`.skilled/skills/sk-doc/sk-create-benchmark/`)

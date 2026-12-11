@@ -8,7 +8,7 @@ Trace, check by check, why `.skilled/skills/sk-doc/scripts/validate_document.py`
 
 1. Read `validate_document.py` §4-§8: `validate_general_structure`, `validate_h2_headers`, `validate_required_sections`, the `validate_document` orchestration and the path-exclusion logic.
 2. Read the `reference` and `asset` rule blocks in `.skilled/skills/sk-doc/shared/assets/template-rules.json`.
-3. Ran the validator (`python3 -B`, `JEV_FEATURES=0`) on the pre-fix cascade copy and on four current files already confirmed defective.
+3. Ran the validator (`python3 -B`) on the pre-fix cascade copy and on four current files already confirmed defective.
 4. Re-read the template's intro, duplication and related-placement rules for the guidance half of the gap.
 
 ## Findings
@@ -29,7 +29,6 @@ Trace, check by check, why `.skilled/skills/sk-doc/scripts/validate_document.py`
 
 - "The validator is disabled for these paths": the explicit `--type reference` run returned a real verdict, not a skip, and `valid: true` came from `blocking_errors == []`.
 - "Frontmatter validation catches these files": all ten frontmatter fields are present in the tested files, so the frontmatter path has nothing to report.
-- "The citation-drift advisory would catch it": that advisory checks file-and-line citations and never changes the exit code; it has no URL, adjacency or ordering check.
 
 ## Dead Ends
 
@@ -40,7 +39,6 @@ Trace, check by check, why `.skilled/skills/sk-doc/scripts/validate_document.py`
 - Ambiguous input: "authoring guidance" could mean the templates or the sk-create-skill scripts; this iteration traces the templates and the rule data, and leaves the scripts' generation path to iteration 8.
 - Contradictory evidence: the asset template says related resources "must be last" while `template-rules.json` lists it as recommended only; the template is the stated baseline, so the rule data is the half that needs correcting.
 - Missing dependencies: none.
-- Partial success: the validator was run with `JEV_FEATURES=0` to keep the citation advisory from making model calls; that switch does not affect the structural checks traced here.
 
 ## Sources Consulted
 

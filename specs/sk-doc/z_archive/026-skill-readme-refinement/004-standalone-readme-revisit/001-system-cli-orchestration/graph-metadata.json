@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "packet_id": "sk-doc/z_archive/026-skill-readme-refinement/004-standalone-readme-revisit/001-system-cli-orchestration",
+  "spec_folder": "sk-doc/z_archive/026-skill-readme-refinement/004-standalone-readme-revisit/001-system-cli-orchestration",
+  "parent_id": "sk-doc/z_archive/026-skill-readme-refinement/004-standalone-readme-revisit",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "system cli orchestration readme",
+      "system-cli-orchestration readme rewrite",
+      "hub readme revisit",
+      "external cli dispatch readme",
+      "phase 1 plan",
+      "system cli orchestration readme plan",
+      "hub readme rewrite plan",
+      "phase 1 tasks",
+      "system cli orchestration readme tasks",
+      "hub readme rewrite tasks",
+      "hub readme rewrite summary"
+    ],
+    "key_topics": [
+      "system",
+      "cli",
+      "orchestration",
+      "readme",
+      "system-cli-orchestration",
+      "rewrite",
+      "hub",
+      "revisit",
+      "external",
+      "dispatch",
+      "phase",
+      "plan"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".opencode/skills/system-cli-orchestration/README.md",
+      ".opencode/skills/system-cli-orchestration/changelog/v1.3.0.0.md",
+      ".opencode/skills/mcp-tooling/mcp-obsidian/README.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "v1.3.0.0.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-cli-orchestration/changelog/v1.3.0.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specifica",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "a WHY THIS HUB EXISTS",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "per-mode",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "1. SUMMARY",
+        "kind": "heading",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Why This Hub Exists",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria The",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "evidence",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "zero",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The system-cli-orchestration README still carries the older tabular reference-card style: a dense AT A GLANCE table, a feature-heavy pitch blockquote and numbered sections that read as an inventory of dispatch surfaces",
+    "created_at": "2026-08-04T08:34:34.992Z",
+    "last_save_at": "2026-12-11T15:09:02.305Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:423bb4c8e287d20ae143553ca35bebb32c61f0c7f914d410ced225fc12f48e03",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "8c837c5bfa3b9f467656dcd9935a1ad6ff7f9aa2e2cd8adb7c75a4ed9bb7f1ec",
+      "plan.md": "f2dc856519fb61c48014d96bbb308b43df484c92e444ed2ac1cb29b1053f6c9c",
+      "tasks.md": "347065572be706ae9058398aa8d17a35ec9c344e5498aff325a16de19b1eb596",
+      "implementation-summary.md": "52a9a15feba8b4289ddf859cffb81a21a3a203394f801ec5cbcc70c30498fb51"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

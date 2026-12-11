@@ -31,7 +31,7 @@ DOC RULES (all must hold in the target file)
   <!-- ANCHOR:x --> / <!-- /ANCHOR:x --> line exactly, in the same order. Fill the content between them.
 - Replace every bracketed template placeholder. No Table of Contents.
 - Frontmatter: title and description specific to this packet; 3 to 6 lower-case trigger_phrases that name this
-  work (for example "pi gate-3 live proof", "ci cleanup pi proof", "cli-jev run keyword").
+  work (for example "pi gate-3 live proof", "ci cleanup pi proof").
 - Prose: plain words, one idea per sentence, no em dash, no semicolon, no marketing words.
 - Use the REQ, AC and T ids exactly as listed in evidence.md.
 

@@ -55,7 +55,7 @@
       ".skilled/skills/.state/goal/README.md",
       ".skilled/hooks/goal/goal-plugin.md",
       ".skilled/hooks/goal/README.md",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md"
+      ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md"
     ],
     "entities": [
       {
@@ -157,7 +157,7 @@
       {
         "name": "goal-hook.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
         "source": "derived"
       },
       {
@@ -205,7 +205,7 @@
     ],
     "causal_summary": "A goal record is keyed by the session id, and a hop creates a new session, so the Pi, Devin, Cursor, Hermes and OpenCode receivers start with no record",
     "created_at": "2026-10-24T19:03:13Z",
-    "last_save_at": "2026-11-15T14:28:41.956Z",
+    "last_save_at": "2026-12-11T15:08:50.602Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,13 +215,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:836d9e9ba64ed50739779748586d14ddc68b395190c492b38d852013f7eee64a",
+    "source_fingerprint": "sha256:9e92885b4ea4fb02fe436db461bd41addac10a69dbdc665f80d3c66a5ef36604",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "23e5603dcf4beaae7b7b9796b2937cf7d593526241b15733ea2e5a1bd479e1a1",
+      "spec.md": "ba83500bbb4acefbee60030035c22f888e719783baf5a6f527e4721720d264a4",
       "plan.md": "ed6d630a7724367d0c6047d6e634976d2ab8f1d6216615c1eada3be8db2a5cda",
       "tasks.md": "d746031df429135a6fe1d6b1f3c6a7f934378d6790b2982a41322423935194ba",
-      "implementation-summary.md": "1db454700c8b31b0800e5a4befae10078821779c36f746f7d2a131c470a505c3"
+      "implementation-summary.md": "bb5404e8254ad7228b628432ff7b5940cd8be04547b4637a8df1b45241eaf7c0"
     },
     "last_active_at": null
   }

@@ -1,7 +1,7 @@
 {
   "level": "2",
   "specFolder": "system-skilled-advisor/routing-and-scoring/005-executor-workflow-owner-guard",
-  "description": "A prompt such as \"run a deep research loop with the cli-pi executor\" made the advisor rank `cli-external-orchestration` (confidence 0.95) above",
+  "description": "A prompt such as \"run a deep research loop with the cli-pi executor\" made the advisor rank `system-cli-orchestration` (confidence 0.95) above",
   "keywords": [
     "prompt",
     "run",
@@ -12,7 +12,7 @@
     "executor",
     "advisor",
     "rank",
-    "cli-external-orchestration",
+    "system-cli-orchestration",
     "confidence"
   ],
   "lastUpdated": "2026-11-13T10:05:01.508Z",

@@ -45,8 +45,7 @@
       "implementation-summary.md",
       "references/compiled-routing-canary-profile.md",
       "verification/rollback-audit-drill.cjs",
-      "verification/non-hub-eligibility-fixtures.cjs",
-      ".opencode/commands/speckit/assets/speckit-resume-auto.yaml"
+      "verification/non-hub-eligibility-fixtures.cjs"
     ],
     "entities": [
       {
@@ -89,12 +88,6 @@
         "name": "non-hub-eligibility-fixtures.cjs",
         "kind": "file",
         "path": "verification/non-hub-eligibility-fixtures.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "speckit-resume-auto.yaml",
-        "kind": "config",
-        "path": ".opencode/commands/speckit/assets/speckit-resume-auto.yaml",
         "source": "derived"
       },
       {
@@ -192,11 +185,17 @@
         "kind": "proper_noun",
         "path": "implementation-summary.md",
         "source": "derived"
+      },
+      {
+        "name": "Files Delivered",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Three related integrity gaps sit at the P1 rollback/audit/policy layer of the activation program",
     "created_at": "2026-07-20T21:51:45.508Z",
-    "last_save_at": "2026-10-07T18:13:02.574Z",
+    "last_save_at": "2026-12-11T15:11:20.519Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

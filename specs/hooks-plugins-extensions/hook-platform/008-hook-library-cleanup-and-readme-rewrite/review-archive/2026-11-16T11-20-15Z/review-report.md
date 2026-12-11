@@ -191,7 +191,6 @@ contextType: review
 These are advisory only and do not change the verdict.
 
 - **Code not opened in depth:** the phase 3 renamed code under `.skilled/hooks/cli-dispatch/`, `decision-capture/`, `completion-evidence/` and `subagent-dispatch-guard/` was covered by path-existence checks, both sync checks and a comment-hygiene search, not by a file-by-file read. The hook test suites that passed at the last commit (Vitest 506 of 506, `node --test` 1898 passed) are the remaining evidence.
-- **Historical probes:** two dated benchmark probe scripts still name the removed `dispatch/` folder (`cli-classifier/cli-jev/benchmark/reports/2026-09-20-post-migration-reverification/raw/preflight-probe.sh:18`, `preflight-probe2.sh:13`). They are raw evidence from September, and decision D3 keeps historical artifacts as written.
 - **Installer hardening (iteration 2):** a symlinked `~/.codex/hooks.json` is replaced by the atomic rename rather than written through; it is backed up first. Two runs in the same millisecond could share a backup name.
 - **DSH advisory:** the detached reconcile child is not awaited, so a spawn error goes unreported. The advisory is warn-only by design.
 - **Concern-key naming:** Pi uses concern `session-lifecycle` for the primary-reconcile check, while DSH uses `primary-reconcile`. Decision D1 freezes concern keys.

@@ -64,7 +64,7 @@ type RefusedFixture = Fixture & { kind: 'refused'; shape: WrapperShape };
 
 const FIXTURES_DIR = path.join(__dirname, 'fixtures', 'anchor-repair-sample');
 const HEAL_SPEC_DOCS = path.resolve(__dirname, '..', 'spec', 'heal-spec-docs.cjs');
-const REPAIRABLE_COUNT = 50;
+const REPAIRABLE_COUNT = 48;
 const REFUSED_COUNT = 10;
 const DRY_RUN_BUDGET_MS = 60_000;
 

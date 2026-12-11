@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary: v4 changelog in the root README voice"
-description: "The v4 changelog rewritten into benefit-led bullets and short paragraphs, four counts corrected against the tree, and the jev and orca arrivals surfaced in the glance list without a single other fact moving."
+description: "The v4 changelog rewritten into benefit-led bullets and short paragraphs, four counts corrected against the tree, and the orca arrival surfaced in the glance list without a single other fact moving."
 trigger_phrases:
   - "v4 changelog voice summary"
   - "changelog rewrite evidence"
@@ -50,7 +50,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-`specs/system-speckit/runtime-and-release/001-system-speckit-v4/CHANGELOG-v4.0.0.0.md` now reads the way the root README's §8 reads. Every long paragraph became benefit-led bullets or a short paragraph, four counts the tree contradicts were corrected, and the two late-cycle skill moves reached the glance list where a reader skims first.
+`specs/system-speckit/runtime-and-release/001-system-speckit-v4/CHANGELOG-v4.0.0.0.md` now reads the way the root README's §8 reads. Every long paragraph became benefit-led bullets or a short paragraph, four counts the tree contradicts were corrected, and the late-cycle skill move reached the glance list where a reader skims first.
 
 ### What the reader gains
 
@@ -66,7 +66,7 @@ Four numbers changed, each measured from the thing it describes:
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `../CHANGELOG-v4.0.0.0.md` | Modified | Voice rewrite, four count corrections, two glance bullets |
+| `../CHANGELOG-v4.0.0.0.md` | Modified | Voice rewrite, four count corrections, one glance bullet |
 | `spec.md`, `plan.md`, `tasks.md`, `implementation-summary.md` | Created | The packet and its evidence |
 | `../spec.md` | Modified | Phase map row 45 and its handoff row |
 | `../timeline.md` | Modified | Milestone for this packet |

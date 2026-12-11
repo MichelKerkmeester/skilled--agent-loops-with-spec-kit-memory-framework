@@ -211,7 +211,6 @@ constructed-06 claim_unit=line old-path line hash 3a6d96e0fe3a MATCH
 constructed-17 claim_unit=line old-path line hash 5e311512750d MATCH
 $ git log --format='%h %ad %s' --date=short -- $SD/shared/scripts/cite-drift-labels.jsonl
 be234e6f946 2026-10-18 refactor(sk-code): rename the sk-code-opencode surface to sk-code-skilled
-1ea8730ddb7 2026-10-01 docs(cli-jev): fill the eleven label gates and close the labeling phase
 $ node $SD/shared/scripts/cite-drift-scan.mjs --labels $T/labels-repaired.jsonl > r.txt 2> r-err.txt; echo "scan with repaired labels exit=$?"
 scan with repaired labels exit=0
 $ node $SD/shared/scripts/cite-drift-gate.mjs > cdg.txt 2>&1; echo "gate exit=$?"; cat cdg.txt

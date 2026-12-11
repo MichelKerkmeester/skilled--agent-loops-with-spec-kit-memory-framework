@@ -78,13 +78,12 @@ This plan answers a review observation and changes a shared gate's pinned input,
 | `capture-scorer-eval-baseline.mjs` | Producer of the baseline | unchanged | T004 runs it with `--write` and no date variable |
 | `build-holdout.mjs` | The builder, no longer the file's writer | unchanged | It already omits the id (`probe-rebuild-drift.mjs`) |
 | `capture-command-routing-baseline.mjs`, `doctor-phrase-reach.cjs` and four advisor tests | Read the scoring date, and the ambiguity-slice test the ambiguity values | unchanged | `FLOOR` equals before and `VALL` reports 0 failed |
-| `cli-classifier/benchmark/pi-transport/replay-helpers.mjs` | Pins 70 rows, stale since 2026-10-11 | unchanged, out of scope | Named in `spec.md` section 3 |
-| `cli-external-orchestration` metadata, hub router, mode registry and `skill-graph.json` | Hold the cli-codex alias text | unchanged | `G diff --quiet BASE` over them exits 0 in T008 |
+| `system-cli-orchestration` metadata, hub router, mode registry and `skill-graph.json` | Hold the cli-codex alias text | unchanged | `G diff --quiet BASE` over them exits 0 in T008 |
 | Routing-accuracy `README.md` | Describes the sealed file | update: one sentence | T005 `rg` checks |
 
 Required inventories, run at planning:
 - Same-class producers: `PL/probe-leak-scan.mjs` checks every sealed row and every command holdout row against 50 data files and 100 scorer source files. At planning only `suppressed-codex-abstain` hits a data file at three words or more (`spec.md` section 2).
-- Consumers of the changed files: `rg -l --hidden "holdout-prompts" -g '!**/node_modules/**' -g '!**/dist/**' -g '!specs/**' -g '!.git/**' .` lists the builder, the capture, the ratchet, the independence gate, the README and the classifier census helper. `rg -l --hidden "scorer-eval-baseline" -g '!**/node_modules/**' -g '!**/dist/**' -g '!specs/**' -g '!.git/**' .` adds the command capture, `doctor-phrase-reach.cjs` and its test, six advisor tests, the CI workflow, two changelogs, a reference doc and a retrieval allowlist, none of which pins a holdout value.
+- Consumers of the changed files: `rg -l --hidden "holdout-prompts" -g '!**/node_modules/**' -g '!**/dist/**' -g '!specs/**' -g '!.git/**' .` lists the builder, the capture, the ratchet, the independence gate and the README. `rg -l --hidden "scorer-eval-baseline" -g '!**/node_modules/**' -g '!**/dist/**' -g '!specs/**' -g '!.git/**' .` adds the command capture, `doctor-phrase-reach.cjs` and its test, six advisor tests, the CI workflow, two changelogs, a reference doc and a retrieval allowlist, none of which pins a holdout value.
 - Matrix axes: the row is a miss or a hit at T001, and phase 016 kept or moved the scoring date. Both are covered by the rules in REQ-002, which the T004 verify spells out.
 - Algorithm invariants: every line other than the retired one is unchanged byte for byte, `capturedAt` is unchanged, every metric other than `holdout_top1` is unchanged and `holdoutSha256` equals the trimmed file's hash.
 <!-- /ANCHOR:affected-surfaces -->

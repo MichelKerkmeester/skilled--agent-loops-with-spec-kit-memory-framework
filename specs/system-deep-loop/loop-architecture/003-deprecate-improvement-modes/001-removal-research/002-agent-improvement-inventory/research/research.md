@@ -89,7 +89,7 @@
 | `.pi/agents/deep-improvement.md` (hand copy, outside checker coverage) | **DELETE** | [SOURCE: .pi/agents/deep-improvement.md] |
 | `.cursor/agents/deep-improvement.md`, `.devin/agents/deep-improvement/AGENT.md` (symlinks to `.claude` copy) | die with the `.claude` copy | [SOURCE: .devin/agents/deep-improvement/AGENT.md] |
 | `.hermes/skills/agent-deep-improvement/SKILL.md` (generated) | **DELETE via regeneration** | [SOURCE: .hermes/skills/agent-deep-improvement/SKILL.md:6] |
-| OpenCode/Claude task-dispatch docs (`cli-opencode` SKILL/agent-delegation/prompt-templates/cli-reference; `cli-claude-code` README/agent-delegation/claude-tools) | EDIT | [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:231] |
+| OpenCode/Claude task-dispatch docs (`cli-opencode` SKILL/agent-delegation/prompt-templates/cli-reference; `cli-claude-code` README/agent-delegation/claude-tools) | EDIT | [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:231] |
 
 ### 2.5 Advisor projection surface (`.skilled/skills/system-skill-advisor/`)
 
@@ -148,7 +148,7 @@
 | Hub `feature-catalog/` (+ mode-classification entry) | EDIT | [SOURCE: .skilled/skills/system-deep-loop/feature-catalog/feature-catalog.md:15] |
 | Hub `manual-testing-playbook/` (root + advisor-integration + runtime-and-backend); `improvement-lane-routing/agent-improvement.md` = IL-001 | EDIT; IL-001 scenario **DELETE** | [SOURCE: .skilled/skills/system-deep-loop/manual-testing-playbook/improvement-lane-routing/agent-improvement.md:6] |
 | Hub `benchmark/` reports + README | KEEP-AS-HISTORY (README index EDIT) | [SOURCE: .skilled/skills/system-deep-loop/benchmark/README.md:3] |
-| Cross-skill benchmark reports (sk-code, mcp-tooling, cli-external-orchestration, sk-prompt) | KEEP-AS-HISTORY | [SOURCE: .skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29] |
+| Cross-skill benchmark reports (sk-code, mcp-tooling, system-cli-orchestration, sk-prompt) | KEEP-AS-HISTORY | [SOURCE: .skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:29] |
 | Hermes generated `skills/deep-improvement`, `skills/system-deep-loop`, `skills/cli-*`, `skills/sk-create-benchmark`, `prompts/deep-agent-improvement.md` | EDIT/regenerate | [SOURCE: .hermes/SYNC.md:63] |
 
 ---
@@ -237,5 +237,5 @@ Checks the orchestrator ran on 2026-10-10 against the lineage output, not the li
   - `.skilled/skills/system-spec-kit/references/workflows/agent-io-contract.md`
   - `.skilled/skills/sk-doc/sk-create-feature-catalog/scripts/validate_catalog_package.py`
   - `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/playbook-failclosed-allowlist.txt`
-  - `.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/agents-skills-rules/agent-roster-enumeration.md`
-  - `.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/subagents/roster-enumeration.md`
+  - `.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/agents-skills-rules/agent-roster-enumeration.md`
+  - `.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/subagents/roster-enumeration.md`

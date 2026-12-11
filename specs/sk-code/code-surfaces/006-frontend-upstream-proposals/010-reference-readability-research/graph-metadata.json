@@ -197,7 +197,7 @@
     ],
     "causal_summary": "Phase 009 found layout defects in the frontend references that every gate had passed: rule fields written as consecutive bold-label lines that Markdown joins into one paragraph, text lines directly above `---` that render as headings, and first sections titled `OVERVIEW AND <topic>` with no overview in them",
     "created_at": "2026-11-03T21:43:32Z",
-    "last_save_at": "2026-11-10T08:36:49.901Z",
+    "last_save_at": "2026-12-11T10:18:29.525Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -208,14 +208,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:3007833e330501cc6f415a03fc85a979f29ccbc03bbb5955810d78876ae26dc9",
+    "source_fingerprint": "sha256:1fda3f8e064f396bb9557db4d00869b3965d8755459b20844dcfeefe5cae2720",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "678159052ec897f8d3ff664d78279d0c261bc39ce54a3f2f3c5c933bdc9da1ab",
       "plan.md": "fcd9a6f6e301c6ff45471988ccdfff5672b4cd543b3071e31001c088149d5c7b",
-      "tasks.md": "e68aded429c4833d26d44d18381d2d28c138f76f46ab75f24570ffd5f5df2fb2",
+      "tasks.md": "e1455a4eba938f71613b56ee6094fdeda24b59b7390634efa5a2b74a84e1773a",
       "implementation-summary.md": "cc9af08f490c9dd0cea0a180dd904b40d45e7142077baab9de373468249c54cb",
-      "research/research.md": "45c88265f8268468cfbc91fe4b5d905f7e7f2d106e95832ab384c4cb57510a38"
+      "research/research.md": "19337f04f6809e2a0606f77b80c1d3f47bc787926df4c235b12ad53cfab7d278"
     },
     "last_active_at": null
   }

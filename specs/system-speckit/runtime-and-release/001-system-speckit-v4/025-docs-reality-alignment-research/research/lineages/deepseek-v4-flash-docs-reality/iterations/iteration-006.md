@@ -10,10 +10,10 @@ Hold focus F6: find places where two or more docs contradict each other about th
 
 **Doc claim (quoted):** `references/cli/memory-handback.md:16` — "When a calling AI delegates a task to one of the cli-* skills (`cli-claude-code`, `cli-opencode`, `cli-opencode`)... The procedure is identical across all three sibling skills." `:3` and `:22` repeat "the three cli-* sibling skills."
 
-**Actual behavior:** `cli-opencode` is listed twice and `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi` are omitted. The cli-* family is **six** modes: `cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi` (authoritative roster: `cli-external-orchestration/SKILL.md:25-30,52`).
+**Actual behavior:** `cli-opencode` is listed twice and `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi` are omitted. The cli-* family is **six** modes: `cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi` (authoritative roster: `system-cli-orchestration/SKILL.md:25-30,52`).
 
 - Doc: [SOURCE: references/cli/memory-handback.md:3,16,22]
-- Actual (authoritative roster): [SOURCE: cli-external-orchestration/SKILL.md:25-30]
+- Actual (authoritative roster): [SOURCE: system-cli-orchestration/SKILL.md:25-30]
 - Severity: P2
 - One-line fix: replace the parenthetical with the real family `(cli-opencode, cli-claude-code, cli-codex, cli-cursor, cli-devin, cli-pi)` and drop the duplicate; change "three" to the actual applicable count.
 
@@ -40,7 +40,7 @@ Hold focus F6: find places where two or more docs contradict each other about th
 ## Sources Consulted
 
 - references/cli/memory-handback.md:3,16,22
-- cli-external-orchestration/SKILL.md:25-30,52
+- system-cli-orchestration/SKILL.md:25-30,52
 - feature-catalog/doctor-commands/category-overview.md:27
 - feature-catalog/maintenance/doctor-router-and-manifest-dispatch.md:19
 - manual-testing-playbook/doctor-commands/README.md:22
@@ -56,7 +56,7 @@ Hold focus F6: find places where two or more docs contradict each other about th
 
 ## Reflection
 
-- What worked: comparing a doc to the same text's own cross-referenced authority (ENV-REFERENCE, cli-external-orchestration roster, manifest) surfaces internal inconsistency without needing code.
+- What worked: comparing a doc to the same text's own cross-referenced authority (ENV-REFERENCE, system-cli-orchestration roster, manifest) surfaces internal inconsistency without needing code.
 - What failed: several apparent "contradictions" resolved to two distinct consumers (e.g. embedder-pluggability scope note vs "consumers index prose" are the Gate-1 lexical path and the skill-advisor embedding path respectively — not a bug), so were correctly not flagged.
 - Ruled out: embedder-pluggability.md:21 vs :41 — reconcilable, not a defect.
 

@@ -14,14 +14,13 @@ That is the net of the move and every other SKILL.md edit since 6a9946a800.
   reader finds it. This section is the last in the file, and it holds the only pseudocode.").
 
 The other routers, words / tokens, and why:
-   +32 /  +40  cli-classifier/ROUTER.md: hub section: phase 004 heading prose
-   +32 /  +35  cli-external-orchestration/ROUTER.md: hub section: phase 004 heading prose
-   +49 /  +68  cli-external-orchestration/cli-claude-code/ROUTER.md: header plus NO_LOAD_INTENTS = ("DESIGN",)
-   +49 /  +68  cli-external-orchestration/cli-codex/ROUTER.md: header plus NO_LOAD_INTENTS = ("DESIGN",)
-   +49 /  +68  cli-external-orchestration/cli-cursor/ROUTER.md: header plus NO_LOAD_INTENTS = ("DESIGN",)
-   +49 /  +68  cli-external-orchestration/cli-devin/ROUTER.md: header plus NO_LOAD_INTENTS = ("DESIGN",)
-   +49 /  +68  cli-external-orchestration/cli-opencode/ROUTER.md: header plus NO_LOAD_INTENTS = ("DESIGN",)
-   +49 /  +69  cli-external-orchestration/cli-pi/ROUTER.md: header plus NO_LOAD_INTENTS = ("CLASSIFIER",)
+   +32 /  +35  system-cli-orchestration/ROUTER.md: hub section: phase 004 heading prose
+   +49 /  +68  system-cli-orchestration/cli-claude-code/ROUTER.md: header plus NO_LOAD_INTENTS = ("DESIGN",)
+   +49 /  +68  system-cli-orchestration/cli-codex/ROUTER.md: header plus NO_LOAD_INTENTS = ("DESIGN",)
+   +49 /  +68  system-cli-orchestration/cli-cursor/ROUTER.md: header plus NO_LOAD_INTENTS = ("DESIGN",)
+   +49 /  +68  system-cli-orchestration/cli-devin/ROUTER.md: header plus NO_LOAD_INTENTS = ("DESIGN",)
+   +49 /  +68  system-cli-orchestration/cli-opencode/ROUTER.md: header plus NO_LOAD_INTENTS = ("DESIGN",)
+   +49 /  +69  system-cli-orchestration/cli-pi/ROUTER.md: header plus NO_LOAD_INTENTS = ("CLASSIFIER",)
    +40 /  +55  mcp-tooling/ROUTER.md: hub section: phase 004 heading prose
    +34 /  +45  mcp-tooling/mcp-obsidian/ROUTER.md: header; ALWAYS row names SKILL.md and this ROUTER.md
    +22 /  +36  sk-code/ROUTER.md: hub section: phase 004 heading prose

@@ -91,7 +91,7 @@ conformance.
 | `sk-doc` / docs - hub routing metadata | **FAIL** | 0 / 12 | none observed |
 | `sk-design` / designs | **FAIL** | 0 / 1,298 | none observed |
 
-The runtime lane's one P1 is the reproducibility defect in `compiled-route-sync.cjs`: the active manifests resolve compiled, but the sync check targets a missing authored runtime root. The other ten P1s are `reality-drift` and `creation-standard-drift` findings in feature catalogs across `cli-external-orchestration`, `sk-code`, and `sk-design`.
+The runtime lane's one P1 is the reproducibility defect in `compiled-route-sync.cjs`: the active manifests resolve compiled, but the sync check targets a missing authored runtime root. The other ten P1s are `reality-drift` and `creation-standard-drift` findings in feature catalogs across `system-cli-orchestration`, `sk-code`, and `sk-design`.
 
 The reducer now consumes canonical iteration `findingDetails`, deduplicates them with delta findings, and fails closed on every non-empty partially checked lane. The registry and report agree on all 11 P1 findings; corruption count is zero.
 

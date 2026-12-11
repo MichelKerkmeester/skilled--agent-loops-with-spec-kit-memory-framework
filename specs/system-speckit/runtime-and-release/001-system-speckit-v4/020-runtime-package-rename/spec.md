@@ -27,7 +27,7 @@ contextType: "general"
 
 **Key Decisions**: the package becomes `system-spec-kit/runtime` shaped like `system-deep-loop/runtime`; dependencies are kept only when a resolution trace, not an import grep, proves a live consumer; the move lands in one commit with every reference, so no intermediate state serves a broken path
 
-**Critical Dependencies**: the first review loop under packet 052 must finish, because its scope list names the old paths; the operator's live edits under system-deep-loop and cli-external-orchestration must be committed before files they touch are moved
+**Critical Dependencies**: the first review loop under packet 052 must finish, because its scope list names the old paths; the operator's live edits under system-deep-loop and system-cli-orchestration must be committed before files they touch are moved
 
 ---
 <!-- ANCHOR:metadata -->
@@ -97,7 +97,7 @@ The review reads a bounded list, never a tree. The change set is the rename comm
 | `.opencode/skills/system-spec-kit/runtime/tests/**` | 28 | Tests resolve the moved modules and fixtures; no path or package name from the old location |
 | `.opencode/skills/system-spec-kit/scripts/**` | 103 | Freshness table, retrieval lane, evals and test helpers point at `runtime/`; the vitest config is found at its new path |
 | `.opencode/skills/system-spec-kit/{shared,references,templates,*.md,*.json}` | 75 | Workspace manifests and lockfile, tsconfig, skill docs and references name the runtime package; the shared embedding seam still resolves its providers |
-| `.opencode/skills/{system-deep-loop,cli-external-orchestration,system-skill-advisor,sk-doc,sk-code,sk-git,mcp-*}/**` | 86 | Compiled routing and leaf manifests re-minted; instructions name the new path; advisor and model-server behaviour unchanged |
+| `.opencode/skills/{system-deep-loop,system-cli-orchestration,system-skill-advisor,sk-doc,sk-code,sk-git,mcp-*}/**` | 86 | Compiled routing and leaf manifests re-minted; instructions name the new path; advisor and model-server behaviour unchanged |
 | `.opencode/{hooks,bin,plugins,scripts,install-guides,commands}/**` | 82 | Hook symlinks, launchers, doctor assets and install guides resolve on the new tree; no launcher starts a server |
 | `.{claude,pi,codex,cursor,devin}/**`, `.github/**`, `AGENTS.md`, `README.md`, `opencode.json`, `.env.example`, `.gitignore`, `.opencode/logs/README.md` | 43 | Runtime mirrors and CI workflows consistent with the move; ignore rules cover the new dist and database paths |
 

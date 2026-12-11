@@ -67,8 +67,7 @@ Run all 10 iterations. The max-iterations policy treats convergence as telemetry
 
 <!-- /ANCHOR:running-findings -->
 ## 8. WHAT WORKED
-- Following fetched bytes through section preparation and classifier stdin exposed a resource bound not covered by the line cap. (iteration 2)
-- Bounded the review to the lead-steered injection-screen hook path; diff, registration, adapters and consumer tests identify the same payload and delivery surfaces. (iteration 1)
+
 - [Approach]: [Why it worked] (iteration N)
 
 ---
@@ -86,45 +85,16 @@ Run all 10 iterations. The max-iterations policy treats convergence as telemetry
 - Why blocked: Repeated iteration evidence ruled this direction out.
 - Do NOT retry: Core spec_code and checklist_evidence: not exercised in this correctness pass.
 
-### Cursor and Codex do not register this local screen; the hook README records their fetch-text limitations. This is an explicit scope choice, not a missing binding. -- BLOCKED (iteration 1, 1 attempts)
-- What was tried: Cursor and Codex do not register this local screen; the hook README records their fetch-text limitations. This is an explicit scope choice, not a missing binding.
-- Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: Cursor and Codex do not register this local screen; the hook README records their fetch-text limitations. This is an explicit scope choice, not a missing binding.
-
-### No credential value is read by this screen or emitted in its hook output. -- BLOCKED (iteration 2, 1 attempts)
-- What was tried: No credential value is read by this screen or emitted in its hook output.
-- Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: No credential value is read by this screen or emitted in its hook output.
-
-### No feature-switch bypass found across the shared adapter path. -- BLOCKED (iteration 2, 1 attempts)
-- What was tried: No feature-switch bypass found across the shared adapter path.
-- Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: No feature-switch bypass found across the shared adapter path.
-
 ### No finding was supported by the checked code paths. The tests were read as evidence of intended cases but were not executed. -- BLOCKED (iteration 1, 1 attempts)
 - What was tried: No finding was supported by the checked code paths. The tests were read as evidence of intended cases but were not executed.
 - Why blocked: Repeated iteration evidence ruled this direction out.
 - Do NOT retry: No finding was supported by the checked code paths. The tests were read as evidence of intended cases but were not executed.
-
-### No formal traceability protocol was required for this security pass. The hook documentation’s 12-section/four-concurrent/20-second limits match the constants and scheduling, but do not describe or implement a byte limit. -- BLOCKED (iteration 2, 1 attempts)
-- What was tried: No formal traceability protocol was required for this security pass. The hook documentation’s 12-section/four-concurrent/20-second limits match the constants and scheduling, but do not describe or implement a byte limit.
-- Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: No formal traceability protocol was required for this security pass. The hook documentation’s 12-section/four-concurrent/20-second limits match the constants and scheduling, but do not describe or implement a byte limit.
 
 ### No mismatch found between registration paths and the inspected adapters. -- BLOCKED (iteration 1, 1 attempts)
 - What was tried: No mismatch found between registration paths and the inspected adapters.
 - Why blocked: Repeated iteration evidence ruled this direction out.
 - Do NOT retry: No mismatch found between registration paths and the inspected adapters.
 
-### No shell command construction from fetched page text found in the reviewed adapter/transport path. -- BLOCKED (iteration 2, 1 attempts)
-- What was tried: No shell command construction from fetched page text found in the reviewed adapter/transport path.
-- Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: No shell command construction from fetched page text found in the reviewed adapter/transport path.
-
-### Overlay agent_cross_runtime: PASS for the reviewed screen surface. The canonical hook registry binds Claude and Devin adapters and the Pi extension; the OpenCode plugin and Hermes bridge are present at their declared paths. Runtime-specific registrations use the same tool names and delivery points described in the hook documentation. -- BLOCKED (iteration 1, 1 attempts)
-- What was tried: Overlay agent_cross_runtime: PASS for the reviewed screen surface. The canonical hook registry binds Claude and Devin adapters and the Pi extension; the OpenCode plugin and Hermes bridge are present at their declared paths. Runtime-specific registrations use the same tool names and delivery points described in the hook documentation.
-- Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: Overlay agent_cross_runtime: PASS for the reviewed screen surface. The canonical hook registry binds Claude and Devin adapters and the Pi extension; the OpenCode plugin and Hermes bridge are present at their declared paths. Runtime-specific registrations use the same tool names and delivery points described in the hook documentation.
 
 <!-- /ANCHOR:exhausted-approaches -->
 ## 10A. SATURATED / SWEPT DIMENSIONS AND EXPANSION FRONTIER
@@ -184,16 +154,9 @@ Do not inline full source bodies. Do not dispatch the retired standalone context
 
 | File | Dimensions Reviewed | Last Iteration | Findings | Status |
 |------|-------------------|----------------|----------|--------|
-| .skilled/skills/cli-classifier/shared/scripts/jev-features.mjs | D2 | 2 | 0 P0, 0 P1, 1 P2 | complete |
-| .skilled/skills/cli-classifier/shared/scripts/jev-transport.mjs | D2 | 2 | 0 P0, 0 P1, 1 P2 | complete |
-| .skilled/skills/cli-classifier/benchmark/injection-screen/score-injection-screen.mjs | D2 | 2 | 0 P0, 0 P1, 1 P2 | complete |
+
 | .skilled/hooks/shared/hook-flags.cjs | D2 | 2 | 0 P0, 0 P1, 1 P2 | complete |
-| .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs | D1 | 1 | 0 P0, 0 P1, 0 P2 | complete |
-| .skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.mjs | D1 | 1 | 0 P0, 0 P1, 0 P2 | complete |
-| .skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs | D1 | 1 | 0 P0, 0 P1, 0 P2 | complete |
-| .skilled/hooks/classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs | D1 | 1 | 0 P0, 0 P1, 0 P2 | complete |
-| .opencode/plugins/classifier-injection-screen.js | D1 | 1 | 0 P0, 0 P1, 0 P2 | complete |
-| .skilled/hooks/classifier-injection-screen/pi/classifier-injection-screen.ts | D1 | 1 | 0 P0, 0 P1, 0 P2 | complete |
+
 <!-- MACHINE-OWNED: END -->
 
 ---

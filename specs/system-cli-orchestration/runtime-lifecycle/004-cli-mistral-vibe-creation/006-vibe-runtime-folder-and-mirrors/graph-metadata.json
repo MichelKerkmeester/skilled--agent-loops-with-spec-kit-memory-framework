@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/006-vibe-runtime-folder-and-mirrors",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/006-vibe-runtime-folder-and-mirrors",
+  "parent_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "vibe runtime folder and mirrors",
+      "phase 6 vibe runtime folder and mirrors",
+      "vibe sync generators",
+      "vibe runtime folder and mirrors plan",
+      "vibe runtime folder and mirrors tasks",
+      "vibe runtime folder and mirrors goal",
+      "vibe runtime folder implementation summary"
+    ],
+    "key_topics": [
+      "vibe",
+      "runtime",
+      "folder",
+      "mirrors",
+      "phase",
+      "sync",
+      "generators",
+      "plan",
+      "tasks",
+      "goal",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".vibe/config.toml",
+      ".vibe/SYNC.md",
+      "scratch/validate-config.py",
+      "scratch/allowed-models-probe.md",
+      "scratch/trust-probe.md",
+      ".dsh/SYNC.md",
+      ".vibe/hooks.toml",
+      ".skilled/skills/system-spec-kit/runtime/cli/vibe/sync-agents-vibe.cjs",
+      ".skilled/skills/system-spec-kit/runtime/cli/vibe/sync-skills-vibe.cjs",
+      ".skilled/skills/system-spec-kit/runtime/cli/vibe/sync-prompts-vibe.cjs",
+      "scratch/strict-load/export.json",
+      "scratch/allowed-models/export.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "config.toml",
+        "kind": "file",
+        "path": ".vibe/config.toml",
+        "source": "derived"
+      },
+      {
+        "name": "SYNC.md",
+        "kind": "doc",
+        "path": ".vibe/SYNC.md",
+        "source": "derived"
+      },
+      {
+        "name": "validate-config.py",
+        "kind": "file",
+        "path": "scratch/validate-config.py",
+        "source": "derived"
+      },
+      {
+        "name": "allowed-models-probe.md",
+        "kind": "doc",
+        "path": "scratch/allowed-models-probe.md",
+        "source": "derived"
+      },
+      {
+        "name": "trust-probe.md",
+        "kind": "doc",
+        "path": "scratch/trust-probe.md",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.toml",
+        "kind": "file",
+        "path": ".vibe/hooks.toml",
+        "source": "derived"
+      },
+      {
+        "name": "sync-agents-vibe.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/vibe/sync-agents-vibe.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "sync-skills-vibe.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/vibe/sync-skills-vibe.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "sync-prompts-vibe.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/vibe/sync-prompts-vibe.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "export.json",
+        "kind": "config",
+        "path": "scratch/strict-load/export.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Mistral Vibe",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Create",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Without a `.vibe/` folder, a Vibe run in this repository has an open model list and none of the repository's agents, skills or command prompts",
+    "created_at": "2026-11-14T12:56:18Z",
+    "last_save_at": "2026-12-11T15:09:08.925Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:f61a9f42d4ed38f46e584d0a52dd3e6d24e5ae65e71ae6d89bf386197f3f479d",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b7344ab2139d9725c4922d67a1deaeb0e6f6971d124f6c7c44a3e6481d556e40",
+      "plan.md": "7487c958ea9d4b345e780ef0c31963ea44d9a091d8b63b2d23af0260b4eb9db1",
+      "tasks.md": "039c118f990966fd96c8f9b2908771cbdd9f5753958f724ed44cadb14a997ba8",
+      "implementation-summary.md": "b86b9bc2256ffcbd006a0be3c758aa0b0f93917770998cd20d4fa0f639712d27"
+    },
+    "last_active_at": null
+  }
+}

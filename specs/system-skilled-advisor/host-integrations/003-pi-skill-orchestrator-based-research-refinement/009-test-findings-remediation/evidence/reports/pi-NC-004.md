@@ -7,7 +7,7 @@ All steps complete. Judging against the scenario's expected signals:
 - Lane breakdown fields contain only lanes/scores/evidence-type tokens — no prompt literal ✓
 
 RESULT: PASS | scenario=NC-004 | runtime=pi
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

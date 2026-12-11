@@ -55,8 +55,7 @@ Reducer-generated observability surface for the active review packet.
 
 | # | Focus | Dimensions | Ratio | P0/P1/P2 | Status |
 |---|-------|------------|-------|----------|--------|
-| 1 | Correctness — cross-runtime fetched-text screening | correctness | 0.00 | 0/0/0 | complete |
-| 2 | Security — classifier transport and hook process boundary | security | 1.00 | 0/0/1 | complete |
+
 
 <!-- /ANCHOR:progress -->
 <!-- ANCHOR:dimension-coverage -->
@@ -100,28 +99,16 @@ No corrupt JSONL lines detected.
 <!-- ANCHOR:search-debt -->
 ## 10. SEARCH DEBT
 - graphCoverageMode: graphless_fallback
-- candidateCoverage: covered=8, ruledOut=7, deferred=0, blocked=0
+- candidateCoverage: covered=0, ruledOut=0, deferred=0, blocked=0
 
 ### Search Debt
 [None yet]
 
 ### Ruled-Out Candidates
-- iteration 1 adapter_registration (ruled_out): No registration, path, or tool-name mismatch found in inspected runtime bindings.; evidence=.skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/hook-registry.json:680, .claude/settings.json:220, .devin/hooks.v1.json:155, .opencode/plugins/classifier-injection-screen.js:70
-- iteration 1 payload_shape (ruled_out): No unsupported or cross-wired payload shape found in the inspected paths.; evidence=.skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.mjs:27, .skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.mjs:45, .skilled/hooks/classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs:60, .hermes/plugins/repo-guards/__init__.py:379
-- iteration 1 session_isolation (ruled_out): No cross-session or duplicate-delivery defect found; tests were not executed.; evidence=.opencode/plugins/classifier-injection-screen.js:36, .opencode/plugins/classifier-injection-screen.js:56, .opencode/plugins/classifier-injection-screen.js:82, .opencode/plugins/tests/classifier-injection-screen.test.cjs:74, .opencode/plugins/tests/classifier-injection-screen.test.cjs:117, .opencode/plugins/tests/classifier-injection-screen.test.cjs:135
-- iteration 1 bounded_failure (ruled_out): No partial-result-as-flag or unbounded scheduling path found in inspected code.; evidence=.skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs:125, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs:147, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs:202, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs:215, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.test.mjs:69, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.test.mjs:88, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.test.mjs:111, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.test.mjs:155
-- iteration 2 shell_command_injection (ruled_out): No shell interpolation path was found in this call chain.; evidence=.skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs:147, .skilled/skills/cli-classifier/shared/scripts/jev-transport.mjs:455, .skilled/skills/cli-classifier/shared/scripts/jev-transport.mjs:473
-- iteration 2 secret_logging (ruled_out): No credential value or fetched body is written to the adapter’s output/log path.; evidence=.skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs:153, .skilled/skills/cli-classifier/shared/scripts/jev-features.mjs:149, .skilled/skills/cli-classifier/shared/scripts/jev-features.mjs:156, .skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs:60
-- iteration 2 feature_switch_bypass (ruled_out): No bypass found in the shared adapter path.; evidence=.skilled/hooks/shared/hook-flags.cjs:151, .skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs:46, .skilled/skills/cli-classifier/shared/scripts/jev-features.mjs:181
+[None yet]
 
 ### Clean Search Proof
-- iteration 1 adapter_registration (ruled_out): No registration, path, or tool-name mismatch found in inspected runtime bindings.; evidence=.skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/hook-registry.json:680, .claude/settings.json:220, .devin/hooks.v1.json:155, .opencode/plugins/classifier-injection-screen.js:70
-- iteration 1 payload_shape (ruled_out): No unsupported or cross-wired payload shape found in the inspected paths.; evidence=.skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.mjs:27, .skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.mjs:45, .skilled/hooks/classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs:60, .hermes/plugins/repo-guards/__init__.py:379
-- iteration 1 session_isolation (ruled_out): No cross-session or duplicate-delivery defect found; tests were not executed.; evidence=.opencode/plugins/classifier-injection-screen.js:36, .opencode/plugins/classifier-injection-screen.js:56, .opencode/plugins/classifier-injection-screen.js:82, .opencode/plugins/tests/classifier-injection-screen.test.cjs:74, .opencode/plugins/tests/classifier-injection-screen.test.cjs:117, .opencode/plugins/tests/classifier-injection-screen.test.cjs:135
-- iteration 1 bounded_failure (ruled_out): No partial-result-as-flag or unbounded scheduling path found in inspected code.; evidence=.skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs:125, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs:147, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs:202, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs:215, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.test.mjs:69, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.test.mjs:88, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.test.mjs:111, .skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.test.mjs:155
-- iteration 2 shell_command_injection (ruled_out): No shell interpolation path was found in this call chain.; evidence=.skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs:147, .skilled/skills/cli-classifier/shared/scripts/jev-transport.mjs:455, .skilled/skills/cli-classifier/shared/scripts/jev-transport.mjs:473
-- iteration 2 secret_logging (ruled_out): No credential value or fetched body is written to the adapter’s output/log path.; evidence=.skilled/hooks/classifier-injection-screen/lib/classifier-screen-fetched-text.mjs:153, .skilled/skills/cli-classifier/shared/scripts/jev-features.mjs:149, .skilled/skills/cli-classifier/shared/scripts/jev-features.mjs:156, .skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs:60
-- iteration 2 feature_switch_bypass (ruled_out): No bypass found in the shared adapter path.; evidence=.skilled/hooks/shared/hook-flags.cjs:151, .skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs:46, .skilled/skills/cli-classifier/shared/scripts/jev-features.mjs:181
+[None yet]
 
 <!-- /ANCHOR:search-debt -->
 <!-- ANCHOR:next-focus -->

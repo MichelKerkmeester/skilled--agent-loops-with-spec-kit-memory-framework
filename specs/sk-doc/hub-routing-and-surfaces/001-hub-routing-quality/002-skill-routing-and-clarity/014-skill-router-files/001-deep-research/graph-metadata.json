@@ -199,7 +199,7 @@
     ],
     "causal_summary": "The machine router takes 22% of all SKILL.md words, and five skills sit within 25 words of the 5,000-word cap",
     "created_at": "2026-10-29T07:52:41Z",
-    "last_save_at": "2026-11-10T05:26:36.224Z",
+    "last_save_at": "2026-12-11T15:11:20.411Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,14 +211,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:d42fe283442707e5d71961d1d667106f70c4a3bdd451a7ddaef1730360c4800d",
+    "source_fingerprint": "sha256:797b2868b20723708389d8170b24e19bd3349e3fdae7498ff361535b077a83b9",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "dadc187f632bb9cdd134fb04cf129dab3211c3be168fcc458c427482ac569e74",
       "plan.md": "ff1ae63b70cd077da64c0e141c3ef3f4f68f40d005c7ba7de44348a444bf3911",
       "tasks.md": "e0b8ccfc715f99c3ee69845b3e3c3b51460a827d71633830061e023319c36edd",
       "implementation-summary.md": "2aab5babd632883910e0853b8a6502b701cc84dc84104b1de388557cf2c449ec",
-      "research/research.md": "a91f5609edc0829cf1921aefd376150b1de3db94e28d14617824f3827dd2bf6f"
+      "research/research.md": "64e9ea43e21662e0f9759eff253c539c5c2423444c3db28f8a7bfa377d71307a"
     },
     "last_active_at": null
   }

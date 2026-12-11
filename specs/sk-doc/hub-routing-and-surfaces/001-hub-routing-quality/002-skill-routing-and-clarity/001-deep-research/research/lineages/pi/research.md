@@ -16,7 +16,7 @@ The starting hypothesis in `scratch/sk-code-advisor-report.md` survives testing 
 
 **In scope:** `.skilled/skills/{sk-code,sk-doc,sk-design,system-deep-loop}` — their hub `SKILL.md`, `ROUTER.md`, `hub-router.json`, `mode-registry.json`, every mode packet, and the checks/generators that pin them.
 
-**Out of scope (assigned to the sibling lineage by `steer.md`):** `cli-external-orchestration`, `mcp-tooling`, `cli-classifier`, the seven standalone skills, the command and agent docs, the Hermes and other runtime mirrors, and the advisor's `graph-metadata.json` routing inputs.
+**Out of scope (assigned to the sibling lineage by `steer.md`):** `system-cli-orchestration`, `mcp-tooling`, the seven standalone skills, the command and agent docs, the Hermes and other runtime mirrors, and the advisor's `graph-metadata.json` routing inputs.
 
 **Non-goals:** implementing any change. This run is read-only outside its lineage directory.
 
@@ -71,7 +71,7 @@ The two architectures are visible in the last two rows: sk-code duplicates D4 in
 
 **Class 2 — packet line versus JSON projection, across a hub.** `sk-doc/SKILL.md:53` makes each packet's `Keyword triggers:` line the source of truth and `hub-router.json` "synchronized projections". Comparing all 173 backticked terms across 14 packets to the union of `hub-router.json` `vocabularyClasses` finds 17 absent; `sk-create-diff` is missing 5 of its 7 (`SKILL.md:30`), and every `/create:*` and `/doc:quality` slash form is absent. No code reads `Keyword triggers:` at all — the declared source of truth has no parser.
 
-**Class 3 — one rule copied into four hubs, paraphrased once.** "The machine block must not move into `SKILL.md` … or into `hub-router.json`" appears verbatim at `sk-doc/SKILL.md:65`, `system-deep-loop/SKILL.md:50` and `cli-external-orchestration/SKILL.md:78`; `sk-design/SKILL.md:74` drops the reason ("schema handoff-ambiguity rule") and substitutes "which is a different schema".
+**Class 3 — one rule copied into four hubs, paraphrased once.** "The machine block must not move into `SKILL.md` … or into `hub-router.json`" appears verbatim at `sk-doc/SKILL.md:65`, `system-deep-loop/SKILL.md:50` and `system-cli-orchestration/SKILL.md:78`; `sk-design/SKILL.md:74` drops the reason ("schema handoff-ambiguity rule") and substitutes "which is a different schema".
 
 **Class 4 — the no-match outcome has three names.** `defer` (`system-deep-loop/SKILL.md:48`, `hub-router.json:11`), `UNKNOWN_FALLBACK` (`sk-code/SKILL.md:110`, `sk-doc/ROUTER.md:405`), "UNKNOWN fallback" (`sk-design/SKILL.md:71`). No shared enum; a consumer joining hub decisions cannot key on one value.
 

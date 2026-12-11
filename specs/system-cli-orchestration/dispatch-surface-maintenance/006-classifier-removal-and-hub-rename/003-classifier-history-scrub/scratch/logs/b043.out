@@ -1,0 +1,40 @@
+Classifier scrub is complete across all 20 assigned files, and the verification regex prints `LEFT: none`.
+
+What I removed, by kind:
+- Whole lines or rows whose only purpose was the retired classifier: the `Next focus` and `Focus Area` lines in the iteration-5 prompt pack, the classifier key-question bullets in nine prompt, dashboard and strategy files, the two Jev findings (B11, M2) and the O8 Jev clause in `research.md`, the classifier hub-router row in its Eliminated Alternatives table, the release-coverage row for the classifier and Jev transport, seven `cli-classifier` rows in the 003 resource map, one in the 004 resource map, the third-ranked classifier row in the iteration-008 advisor table, and AC-001 plus AC-002 in the 015 acceptance criteria.
+- Mentions rewritten inside surviving content: every "Research Topic" scope path list, the scope boundary and measured `git diff` path list in the 003 spec, its description, the hub-canon questions (now naming only `cli-external-orchestration`), the carried-forward lines that grouped the classifier with convergence, the D6 ROUTER version comparison, the D14 inert-switches sentence, the finding-3 evidence cell, the 008 measured-behavior block and the 005 lead-correction row (both now say `<skill>.zip`), the 015 baseline row, and the stray Pi-route sentence in the 003 executive summary.
+- One structural consequence I fixed rather than left stale: deleting one question from the archived dashboard made its derived counts wrong, so `Answered: 2/12`, `openQuestions: 10` and `Count: 10` now read 11, 9 and 9. The iteration-021 adapter list lost one filename and now its own "Twelve files" total is arithmetically true (ten adapters plus two helpers).
+
+Structural checks on all 20 files pass: frontmatter parses as YAML, code fences are balanced, every `<!-- ANCHOR:x -->` has its closing pair, and no heading or table row was left empty.
+
+Two things I could not close, both outside my write authority:
+1. `validate.sh --strict` on the four packets whose source docs I edited (003, 005, 008, 015) now reports `GENERATED_METADATA_INTEGRITY: SOURCE_FINGERPRINT_MISMATCH`. Any edit to `spec.md` or `decision-record.md` invalidates the fingerprint stored in `graph-metadata.json`. The remedy is `node .skilled/skills/system-spec-kit/runtime/cli/spec/repair-derived.cjs --folder <packet> --apply`, which rewrites `description.json` and `graph-metadata.json`, files not on my list.
+2. Every packet in this environment, including ones I never opened, fails `SOURCE_TAGS` with "the repository or the redirect table could not be read" from `check-source-tags-helper.mjs:25`. That is a pre-existing tool failure, not a content defect.
+
+One residual content item an operator should know about: `015-cli-hub-routing-and-classifier/graph-metadata.json` still stores the causal summary "the installed Pi 1.5.0 is a managed install whose launcher has no package above it, so the route never runs". It is generated metadata, already modified elsewhere in this branch, and contains no literal `jev` or `classifier` token, so the same `repair-derived.cjs` run regenerates it.
+
+Your next action is to run `repair-derived.cjs --apply` over packets 003, 005, 008 and 015, then rerun `validate.sh --strict` on those four to confirm only the systemic `SOURCE_TAGS` failure remains.
+
+FILES:
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/research/prompts/iteration-5.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/research/prompts/iteration-6.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/research/prompts/iteration-7.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/research/prompts/iteration-8.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/research/prompts/iteration-9.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/research/research.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/research/resource-map.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/research_archive/20261108T201434Z/deep-research-dashboard.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/research_archive/20261108T201434Z/deep-research-strategy.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/research_archive/20261108T201434Z/iterations/iteration-002.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/research_archive/20261108T201434Z/prompts/iteration-1.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/research_archive/20261108T201434Z/prompts/iteration-2.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/research_archive/20261108T201434Z/prompts/iteration-3.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/003-cli-and-deep-loop/spec.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/004-advisor-hooks-relaunch/research/iterations/iteration-008.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/004-advisor-hooks-relaunch/research/iterations/iteration-021.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/004-advisor-hooks-relaunch/research/resource-map.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/005-doctor-git-ci-runtime/decision-record.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/008-write-containment-scoping/spec.md
+- specs/system-speckit/runtime-and-release/004-v4-release-line-research/015-cli-hub-routing-and-classifier/acceptance-criteria.md
+
+LEFT: none

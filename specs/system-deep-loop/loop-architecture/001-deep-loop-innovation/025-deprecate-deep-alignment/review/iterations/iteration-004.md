@@ -10,7 +10,7 @@ trigger_phrases: []
 
 ## Files Reviewed
 
-- `.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md:7-16` (hard_rules block — `explicit-model-required` added by e0d726c6de5) and `:185-189` (troubleshooting note)
+- `.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md:7-16` (hard_rules block — `explicit-model-required` added by e0d726c6de5) and `:185-189` (troubleshooting note)
 - `.opencode/hooks/task-dispatch/lib/dispatch-guard.cjs` (check-id enforcement scan — `stdin-redirect`/`no-bare-agent`/`explicit-model` all absent)
 - `README.md:641,684,907,1174,1277` (counts/families edited by ef0a30b94fb) vs disk inventory of `.opencode/commands/**/*.md` and `.opencode/skills/*/`
 - `.opencode/skills/system-deep-loop/{README,ROUTER,SKILL}.md`, `runtime/README.md:15`, `shared/progress/README.md:12`, `deep-research/README.md`, `deep-review/{README,SKILL}.md`, `deep-ai-council/{SKILL,scripts/README.md}`, `deep-improvement/README.md` (alignment-mention sweep)

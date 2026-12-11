@@ -249,7 +249,7 @@ None open for research. The run's deliverables are complete and frozen against t
 
 ### Continuity ladder and prior work
 
-- Packet 045-v4-changelog-voice-rewrite is complete: it rewrote `../CHANGELOG-v4.0.0.0.md` into the root README voice (42 census walls to 0), corrected four counts (7 hubs, 9 mcp-tooling modes, 9 modes both places, 6 compiled-routing hubs), and added two glance bullets for cli-jev and cli-orca. Evidence: implementation-summary.md verification table.
+- Packet 045-v4-changelog-voice-rewrite is complete: it rewrote `../CHANGELOG-v4.0.0.0.md` into the root README voice (42 census walls to 0), corrected four counts (7 hubs, 9 mcp-tooling modes, 9 modes both places, 6 compiled-routing hubs), and added a glance bullet for cli-orca. Evidence: implementation-summary.md verification table.
 - The changelog target: `specs/system-speckit/033-system-speckit-v4/CHANGELOG-v4.0.0.0.md`, 747 lines, 18 H2 sections from "What's New at a Glance" through "After This Draft".
 - Packet scratch assets: `scratch/changelog-prose-audit.py` (wall census + HVR scan), `scratch/rewrite-changelog.py` (line-numbered rewrite), `scratch/facts-before.json` / `scratch/facts-after.json` (backtick/hex/numeral extraction), `scratch/changelog-before.md`.
 - Parent: `033-system-speckit-v4/spec.md` (Level 2 phase parent over 45 children) and `timeline.md`; the changelog is their release-facing counterpart.

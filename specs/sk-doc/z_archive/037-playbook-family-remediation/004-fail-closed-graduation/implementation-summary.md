@@ -55,7 +55,7 @@ _memory:
 
 The zero the first three phases reached is now a state the fleet has to keep rather than a snapshot it happened to be in.
 
-1. **The grandfather list is empty.** `playbook-corpus-manifest.json` shipped ten `warnPackages` entries — `cli-external-orchestration`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-doc`, `sk-git`, `sk-prompt`, `system-deep-loop`, `system-skill-advisor`, `system-spec-kit` — and each was removed as its package measured zero. The list now parses as `[]`, and the fleet run's own header line reads `warn_packages=` with nothing after it.
+1. **The grandfather list is empty.** `playbook-corpus-manifest.json` shipped ten `warnPackages` entries — `system-cli-orchestration`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-doc`, `sk-git`, `sk-prompt`, `system-deep-loop`, `system-skill-advisor`, `system-spec-kit` — and each was removed as its package measured zero. The list now parses as `[]`, and the fleet run's own header line reads `warn_packages=` with nothing after it.
 
 2. **All ten entries were parent identifiers.** That is what made the list far larger than ten packages: a fleet run resolves a nested package to its parent, so every mode package beneath those ten inherited a warn entry nobody assigned it and stopped blocking silently. Emptying the list is therefore an enforcement change across the whole nested tree, not across ten roots.
 
@@ -101,7 +101,7 @@ The control matters more than the green run. A gate that has only ever been obse
 | Check | Result |
 |-------|--------|
 | Grandfather list emptied | PASS — `warnPackages` parses as an empty list; the fleet header reports `warn_packages=` with no entries |
-| Ten graduated entries identified | PASS — the prior list held `cli-external-orchestration`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-doc`, `sk-git`, `sk-prompt`, `system-deep-loop`, `system-skill-advisor`, `system-spec-kit`, all parent ids |
+| Ten graduated entries identified | PASS — the prior list held `system-cli-orchestration`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-doc`, `sk-git`, `sk-prompt`, `system-deep-loop`, `system-skill-advisor`, `system-spec-kit`, all parent ids |
 | Allowlist coverage | PASS — `playbook-failclosed-allowlist.txt` carries 41 root paths outside its comment header, in a 55-line file |
 | Fleet census | PASS — a `--strict` fleet run emits 41 package result lines, their `violations` fields sum to 0, and no `FAIL` line appears |
 | Fleet exit status | PASS — exit 0, captured from the process directly rather than read through a pipe |

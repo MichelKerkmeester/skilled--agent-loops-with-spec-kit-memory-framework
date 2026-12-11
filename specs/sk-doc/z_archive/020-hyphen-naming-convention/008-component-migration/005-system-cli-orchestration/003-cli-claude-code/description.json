@@ -1,0 +1,29 @@
+{
+  "level": "2",
+  "specFolder": "sk-doc/z_archive/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/003-cli-claude-code",
+  "description": "The cli-claude-code component has underscore-separated reference and prompt-asset filenames with active links from its skill and README.",
+  "keywords": [
+    "cli-claude-code",
+    "component",
+    "underscore-separated",
+    "reference",
+    "prompt-asset",
+    "filenames",
+    "active",
+    "links",
+    "skill",
+    "readme"
+  ],
+  "lastUpdated": "2026-11-13T10:04:53.718Z",
+  "specId": "003",
+  "folderSlug": "cli-claude-code",
+  "parentChain": [
+    "sk-doc",
+    "z_archive",
+    "020-hyphen-naming-convention",
+    "008-component-migration",
+    "005-system-cli-orchestration"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

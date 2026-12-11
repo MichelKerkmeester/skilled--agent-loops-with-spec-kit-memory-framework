@@ -1,0 +1,3 @@
+latest matching post_tool_call result does not carry the second text
+benign-page-earned-no-advisory
+[exit 0]

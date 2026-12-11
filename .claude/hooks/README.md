@@ -60,7 +60,7 @@ The link in `.claude/hooks/` points at the same adapter. It sits beside that pat
 One row per link. The Event column names the Claude Code event and matcher that carries the entry. The core column is the file the link resolves to, written from the repository root.
 
 <details>
-<summary>All 33 entries</summary>
+<summary>All 32 entries</summary>
 
 | Entry | Event | Real file or core | Effect |
 |---|---|---|---|
@@ -88,7 +88,6 @@ One row per link. The Event column names the Claude Code event and matcher that 
 | `env-secret-guard.cjs` | PreToolUse Read, Write, Edit, MultiEdit, NotebookEdit, Grep, Bash | `.skilled/hooks/env-secret-guard/command-hook/env-secret-guard.cjs` | Denies a call that would print or change a guarded dotenv value. |
 | `post-edit-quality.cjs` | PostToolUse Write, Edit | `.skilled/hooks/post-edit-quality/claude/post-edit-quality.cjs` | Adds the quality warning for the edited file. |
 | `dispatch-audit-posttooluse.mjs` | PostToolUse Bash | `.skilled/hooks/cli-dispatch/claude/dispatch-audit-posttooluse.mjs` | Appends a redacted audit line for a completed dispatch. |
-| `classifier-injection-screen-posttooluse.mjs` | PostToolUse WebFetch | `.skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs` | Adds a warning when fetched text carries instructions. |
 | `decision-capture-posttooluse.mjs` | PostToolUse AskUserQuestion | `.skilled/hooks/decision-capture/claude/decision-capture-posttooluse.mjs` | Queues the answered question for the capture log. |
 | `env-secret-guard-after.cjs` | PostToolUse Bash | `.skilled/hooks/env-secret-guard/command-hook/env-secret-guard-after.cjs` | Runs the after-call branch of the guard, undoing a dotenv write and reporting a leaked value. |
 | `session-stop.js` | Stop | `.skilled/skills/system-spec-kit/runtime/dist/hooks/claude/session-stop.js` | Stores the token snapshot and updates session state. |

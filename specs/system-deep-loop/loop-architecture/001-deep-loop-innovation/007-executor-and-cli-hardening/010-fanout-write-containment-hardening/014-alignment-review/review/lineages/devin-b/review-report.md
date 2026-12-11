@@ -25,7 +25,7 @@ The verdict is CONDITIONAL: no P0, one confirmed P1 (F006). Per the verdict cont
 | F004 | P2 | maintainability | Runtime catalog fanout-run entry lists stale executor kinds | runtime/feature-catalog/fanout/fanout-run.md:42 vs executor-config.ts:11 | 2/2 |
 | F005 | P2 | traceability | Runtime feature catalog lacks write-containment entry | runtime/feature-catalog/feature-catalog.md:19 vs hub catalog:57 | 2/2 |
 | F007 | P2 | maintainability | system-deep-loop hub SKILL.md improvement-lane and mode-count contradictions | SKILL.md:27/58/80/131/161 vs mode-registry.json:30-152 | 3/3 |
-| F008 | P2 | maintainability | cli-external-orchestration SKILL.md says all six modes, seven registered | SKILL.md:74 vs leaf-manifest.json:14-108 | 3/3 |
+| F008 | P2 | maintainability | system-cli-orchestration SKILL.md says all six modes, seven registered | SKILL.md:74 vs leaf-manifest.json:14-108 | 3/3 |
 | F009 | P2 | maintainability | Stale inline containment comments in auto YAML codex branches | deep-review-auto.yaml:1517-1519; deep-research-auto.yaml:1622-1624 vs write-containment.ts:1603 | 4/4 |
 | F010 | P2 | maintainability | Compiled-contracts README contradicts itself on contract count | compiled/README.md:171 vs 175 | 4/4 |
 | F011 | P2 | maintainability | deep-review loop protocol shared fan-out adapter list omits cli-hermes | deep-review loop-protocol.md:281 vs fanout-run.cjs:479,2616-2643 | 5/5 |
@@ -35,7 +35,7 @@ All findings carry file:line evidence; the single P1 (F006) carries a typed clai
 ## 4. Remediation Workstreams
 
 1. **WS-1 (P1, blocking) — Review-loop containment documentation migration** → proposed phase `016-review-containment-doc-alignment` under the parent packet. Constituents: F006. Copy the two containment rules from `deep-research/references/protocol/loop-protocol.md:287-290` into `deep-review/references/protocol/loop-protocol.md` Executor Resolution; amend the hub pointer at `system-deep-loop/SKILL.md:128` to name both protocols; verify by grepping the deep-review skill tree for `Two containment rules`.
-2. **WS-2 (P2) — Hub prose count alignment** (folds into the same or a follow-on doc pass). Constituents: F001, F003, F007, F008, F010. Align every numeric/prose claim in sk-code, system-deep-loop, cli-external-orchestration hubs and the compiled README to their registries.
+2. **WS-2 (P2) — Hub prose count alignment** (folds into the same or a follow-on doc pass). Constituents: F001, F003, F007, F008, F010. Align every numeric/prose claim in sk-code, system-deep-loop, system-cli-orchestration hubs and the compiled README to their registries.
 3. **WS-3 (P2) — Catalog completeness** (runtime inventory). Constituents: F004, F005. Add the write-containment entry to the runtime feature catalog and correct the executor-kind list in the fanout-run entry.
 4. **WS-4 (P2) — Containment-surface hygiene**. Constituents: F002, F009, F011. Either carve `.opencode/.code-review-cache/` out of containment attribution or document the interaction; refresh the stale codex-branch comments in the two auto YAMLs; add cli-hermes to the deep-review loop-protocol adapter list.
 
@@ -49,7 +49,7 @@ All findings carry file:line evidence; the single P1 (F006) carries a typed clai
 
 1. `016-review-containment-doc-alignment` phase: edit `deep-review/references/protocol/loop-protocol.md` (insert two-rules paragraph), edit `system-deep-loop/SKILL.md:128` (name both protocols), verify with grep + `validate.sh` on the parent packet. (F006)
 2. Update `runtime/feature-catalog/fanout/fanout-run.md:42` kind list to the 7 CLI kinds; add `fanout-write-containment.md` entry to the runtime catalog index. (F004, F005)
-3. Correct hub prose: sk-code SKILL.md §2/§3 (four surfaces), ROUTER.md §1 (four surfaces), system-deep-loop SKILL.md (5 modes, 2 improvement lanes), cli-external-orchestration SKILL.md:74 (seven), compiled/README.md:171 (three). (F001, F003, F007, F008, F010)
+3. Correct hub prose: sk-code SKILL.md §2/§3 (four surfaces), ROUTER.md §1 (four surfaces), system-deep-loop SKILL.md (5 modes, 2 improvement lanes), system-cli-orchestration SKILL.md:74 (seven), compiled/README.md:171 (three). (F001, F003, F007, F008, F010)
 4. Containment hygiene: decide carve-out vs documentation for `.opencode/.code-review-cache/`; update YAML codex-branch comments; add cli-hermes to the loop-protocol adapter list. (F002, F009, F011)
 
 ## 7. Traceability Status
@@ -102,7 +102,7 @@ Core gate note: the spec_code partial/fail stems from documentation surfaces (lo
 | .opencode/skills/system-deep-loop/deep-review/* (loop-protocol.md, feature-catalog, SKILL.md) | 2, 3, 4, 5 |
 | .opencode/skills/system-deep-loop/deep-research/references/protocol/loop-protocol.md | 2 |
 | .opencode/skills/system-deep-loop/feature-catalog/*, manual-testing-playbook/* | 2 |
-| .opencode/skills/cli-external-orchestration/* (SKILL.md, mode-registry.json, leaf-manifest.json) | 3 |
+| .opencode/skills/system-cli-orchestration/* (SKILL.md, mode-registry.json, leaf-manifest.json) | 3 |
 | .opencode/commands/deep/assets/*.yaml, compiled/*, review.md | 4 |
 | .opencode/agents/*, .claude/agents/*, .codex/agents/*, .pi/agents/* | 1, 5 |
 | opencode.json | 1 |

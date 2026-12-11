@@ -22,7 +22,7 @@ trigger_phrases: []
 - `.opencode/bin/lib/compiled-routing/`
 - `.opencode/commands/doctor/scripts/parent-skill-check.cjs`
 - `.opencode/skills/system-spec-kit/shared/gate-3-classifier.ts`
-- Seven hubs: `sk-code`, `system-deep-loop`, `mcp-tooling`, `cli-external-orchestration`, `sk-prompt`, `sk-design`, `sk-doc`
+- Seven hubs: `sk-code`, `system-deep-loop`, `mcp-tooling`, `system-cli-orchestration`, `sk-prompt`, `sk-design`, `sk-doc`
 
 ## Lineage Evidence
 - `iterations/iteration-001.md` through `iteration-010.md`

@@ -73,7 +73,7 @@
       "scratch/agent-review/agents-review.out.md",
       ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
       ".skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts",
-      ".skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md",
       ".skilled/agents/orchestrate.md",
       ".skilled/skills/sk-doc/sk-create-agent/SKILL.md",
       ".skilled/skills/sk-doc/sk-create-agent/assets/agent-template.md",
@@ -124,7 +124,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md",
         "source": "derived"
       },
       {
@@ -232,17 +232,17 @@
     ],
     "causal_summary": "The packet `agents/006-agent-contract-and-registry-alignment` closed on 2026-11-14 and recorded four findings outside its scope",
     "created_at": "2026-11-14T15:48:56Z",
-    "last_save_at": "2026-11-19T17:46:50.539Z",
+    "last_save_at": "2026-12-11T15:08:49.185Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:91a104c24f13128ab59bcfcf58e197e3eddec1a512c550d58c18eef4fe71e4f0",
+    "source_fingerprint": "sha256:0ab8624d97fd6f71e57b529c98096589010c10111bdefc6ce2fee5fece4b117c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b104860795508770fbd5c8fea2189a6c2270f9434655b832c4b15cf73def0202",
+      "spec.md": "a3ecf90f20a84fc18360a51a73302a084926afd5bd332c1374ac2d36c9b9a774",
       "decision-record.md": "7aee08f777db5666122c31993bf9f3112314e257edf7b0c515496ea3812a23ec"
     },
     "last_active_child_id": "agents/007-agent-alignment-follow-ups/014-prompt-improver-model-eligibility",

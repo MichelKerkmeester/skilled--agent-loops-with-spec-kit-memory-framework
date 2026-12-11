@@ -6,7 +6,7 @@ trigger_phrases: []
 
 ## 1. TOPIC
 
-Angle-driven alignment review of the deep-loop system, its neighbours and its hubs. This lane runs wave one, angles 1 to 5, one angle per iteration: hub routing-artifact parity for `system-deep-loop`; the same parity question for `sk-code` and `cli-external-orchestration`; SKILL.md-to-resource reachability; feature catalogs against the runtime; playbooks and READMEs against the runtime.
+Angle-driven alignment review of the deep-loop system, its neighbours and its hubs. This lane runs wave one, angles 1 to 5, one angle per iteration: hub routing-artifact parity for `system-deep-loop`; the same parity question for `sk-code` and `system-cli-orchestration`; SKILL.md-to-resource reachability; feature catalogs against the runtime; playbooks and READMEs against the runtime.
 
 ---
 
@@ -36,7 +36,7 @@ Angle-driven alignment review of the deep-loop system, its neighbours and its hu
 - No changes to any reviewed file: SKILL.md, registries, routers, manifests, catalogs, playbooks, READMEs, runtime code or the phase spec itself.
 - No fixes. Every confirmed finding routes to a parent phase in a separate follow-up.
 - No re-run of wave two's repo-rule angles; this lane owns wave-one angles 1 to 5 only.
-- No structural review of surfaces outside the deep-loop, sk-code, cli-external-orchestration and sk-doc trees except where an angle crosses into them.
+- No structural review of surfaces outside the deep-loop, sk-code, system-cli-orchestration and sk-doc trees except where an angle crosses into them.
 
 ---
 
@@ -78,7 +78,7 @@ Angle-driven alignment review of the deep-loop system, its neighbours and its hu
 
 ## 7A. WHAT WORKED
 
-- **Using a sibling hub as a control (iteration 1).** Reading the same artifact set in `sk-code` and `cli-external-orchestration` converted a bare "versions differ" observation into a hub-local defect, because both siblings keep the pairs this hub splits. Reuse for angle 2 and any future parity claim.
+- **Using a sibling hub as a control (iteration 1).** Reading the same artifact set in `sk-code` and `system-cli-orchestration` converted a bare "versions differ" observation into a hub-local defect, because both siblings keep the pairs this hub splits. Reuse for angle 2 and any future parity claim.
 - **Programmatic set difference over sampled greps (iteration 1).** Computing registry-minus-vocabulary and lane-minus-lane as actual set operations found F006 and F004, which eyeballing the files had not exposed. Reuse wherever two declared sets must agree.
 - **Tracing a contradicting field to its consuming validator (iteration 1).** Reading the compiled-routing authored validator bounded F003 honestly instead of letting it read as a live route failure.
 - **Tracing an unreachable artifact to the generator that omitted it (iteration 3).** Following 12 untyped `sk-code` leaves back to `walkLeafFiles`' `entry.isFile()` guard produced a single root cause and explained why the drift gate stays green. The same move bounded the severity honestly: the files are loadable, they are simply untyped.
@@ -119,7 +119,7 @@ Angle-driven alignment review of the deep-loop system, its neighbours and its hu
 
 ## 11A. HAND-OFF NOTES FOR WAVE TWO
 
-- **Angle 15 (hooks and gates against their docs).** `parent-skill-check.cjs` exits 0 on all three in-scope hubs and its `10c`/`10d` checks do reconcile the manifest against the registry — but it never reads `ROUTER.md`'s roster statements. That is why `cli-external-orchestration` passes its own gate while F007 leaves a registered mode missing from every roster statement in its surface document, and why both `system-deep-loop` (F002) and `cli-external-orchestration` (F008) pass while misstating their own mode counts in `SKILL.md`. This lane did not investigate the gate's contract and does not assert it is defective; the gap and its evidence are recorded so the wave-two lane does not rediscover it.
+- **Angle 15 (hooks and gates against their docs).** `parent-skill-check.cjs` exits 0 on all three in-scope hubs and its `10c`/`10d` checks do reconcile the manifest against the registry — but it never reads `ROUTER.md`'s roster statements. That is why `system-cli-orchestration` passes its own gate while F007 leaves a registered mode missing from every roster statement in its surface document, and why both `system-deep-loop` (F002) and `system-cli-orchestration` (F008) pass while misstating their own mode counts in `SKILL.md`. This lane did not investigate the gate's contract and does not assert it is defective; the gap and its evidence are recorded so the wave-two lane does not rediscover it.
 - **Angle 13 (dead code and duplication after the worktree removal).** F014's four superseded compiled-routing generation references (`010-live-activation`, `011-runtime-engine` against the live `013`/`014`) are the only stale-generation sites angle 4 found in the catalogs. Whether the retired generation directories were removed cleanly, or leave residue elsewhere in the runtime, is squarely angle 13's question and was not in this lane's angles.
 - **Angle 12 (scope and evidence, comment hygiene).** F016 and F018 are both hand-maintained counts or inventory claims that the tree already answers. The durable-why question — whether these numbers should be derived rather than written — is a repo-rule restraint question, not a documentation one, and belongs with the wave-two restraint angle.
 
@@ -178,11 +178,11 @@ All five wave-one angles are complete and the lane is synthesized. `review-repor
 
 | File | Dimensions Reviewed | Last Iteration | Findings | Status |
 |------|-------------------|----------------|----------|--------|
-| `.opencode/skills/cli-external-orchestration/ROUTER.md` | D3 | 2 | 1 P0, 1 P1 | partial |
-| `.opencode/skills/cli-external-orchestration/SKILL.md` | D3 | 2 | 1 P1 | partial |
-| `.opencode/skills/cli-external-orchestration/mode-registry.json` | D3 | 2 | 1 P1 | partial |
-| `.opencode/skills/cli-external-orchestration/leaf-manifest.json` | D3 | 2 | 1 P2 | partial |
-| `.opencode/skills/cli-external-orchestration/{hub-router.json,description.json,README.md}` | D3 | 2 | 0 | complete |
+| `.opencode/skills/system-cli-orchestration/ROUTER.md` | D3 | 2 | 1 P0, 1 P1 | partial |
+| `.opencode/skills/system-cli-orchestration/SKILL.md` | D3 | 2 | 1 P1 | partial |
+| `.opencode/skills/system-cli-orchestration/mode-registry.json` | D3 | 2 | 1 P1 | partial |
+| `.opencode/skills/system-cli-orchestration/leaf-manifest.json` | D3 | 2 | 1 P2 | partial |
+| `.opencode/skills/system-cli-orchestration/{hub-router.json,description.json,README.md}` | D3 | 2 | 0 | complete |
 | `.opencode/skills/sk-code/**` (all seven routing artifacts) | D3 | 2 | 0 | complete |
 | `.opencode/skills/system-deep-loop/SKILL.md` | D3, D1 | 1 | 2 P1, 1 P2 | partial |
 | `.opencode/skills/system-deep-loop/mode-registry.json` | D3, D1 | 1 | 1 P1, 1 P2 | partial |
@@ -203,11 +203,11 @@ All five wave-one angles are complete and the lane is synthesized. `review-repor
 | `.opencode/commands/deep/assets/compiled/manifest.jsonl` | D3 | 5 | 0 | complete |
 | `.opencode/skills/system-deep-loop/deep-review/manual-testing-playbook/**` | D3, D4 | 5 | 1 P1 | partial |
 | `.opencode/skills/system-deep-loop/{deep-research,deep-ai-council,deep-improvement}/manual-testing-playbook/**` | D3 | 5 | 0 | complete |
-| `.opencode/skills/{sk-code,cli-external-orchestration}/manual-testing-playbook/**` | D3 | 5 | 0 | complete |
+| `.opencode/skills/{sk-code,system-cli-orchestration}/manual-testing-playbook/**` | D3 | 5 | 0 | complete |
 | `.opencode/skills/system-deep-loop/runtime/scripts/{compile-command-contracts,render-command-contract,check-contract-drift}.cjs` | D3 | 5 | 0 | complete |
 | `.opencode/skills/system-deep-loop/{README.md,SKILL.md}` | D3, D4 | 5 | 1 P1 (ref F002), 1 P2 (ref F005) | partial |
 | `.opencode/skills/sk-code/README.md` | D3 | 5 | 0 | complete |
-| `.opencode/skills/cli-external-orchestration/README.md` | D3 | 5 | 0 (DRAFT-005-A withdrawn) | complete |
+| `.opencode/skills/system-cli-orchestration/README.md` | D3 | 5 | 0 (DRAFT-005-A withdrawn) | complete |
 <!-- /ANCHOR:files-under-review -->
 
 ---

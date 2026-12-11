@@ -1,0 +1,21 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/007-install-guidance-and-setup-helper",
+  "description": "The cli-opencode skill has no install guidance",
+  "keywords": [
+    "cli-opencode",
+    "skill",
+    "install",
+    "guidance"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.246Z",
+  "specId": "007",
+  "folderSlug": "install-guidance-and-setup-helper",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

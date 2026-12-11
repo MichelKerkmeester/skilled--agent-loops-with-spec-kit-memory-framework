@@ -37,7 +37,7 @@ contextType: "general"
 
 This is **Phase 15** of the conversation adoption build: one phase per skill or mode that the adoption research ranked.
 
-**Scope Boundary**: The playbook package `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/` only. No skill code, hook or runner change.
+**Scope Boundary**: The playbook package `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/` only. No skill code, hook or runner change.
 
 **Dependencies**:
 - The conversation snippet template `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/assets/manual-testing-playbook-conversation-snippet-template.md`
@@ -45,8 +45,8 @@ This is **Phase 15** of the conversation adoption build: one phase per skill or 
 - The ranking in `specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/003-conversation-adoption-research/research/research.md`
 
 **Deliverables**:
-- CC-016: `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/resume-specific-session-by-id.md`
-- CC-015: `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/continue-previous-conversation.md`
+- CC-016: `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/resume-specific-session-by-id.md`
+- CC-015: `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/continue-previous-conversation.md`
 <!-- /ANCHOR:phase-context -->
 
 ---
@@ -64,9 +64,9 @@ Add the missing turns as `json conversation` scenarios the shared runner can rep
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 ```text
-$ grep -c '```json conversation' .skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/resume-specific-session-by-id.md .skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/continue-previous-conversation.md
-.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/resume-specific-session-by-id.md:0
-.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/continue-previous-conversation.md:0
+$ grep -c '```json conversation' .skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/resume-specific-session-by-id.md .skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/continue-previous-conversation.md
+.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/resume-specific-session-by-id.md:0
+.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/continue-previous-conversation.md:0
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -88,9 +88,9 @@ $ grep -c '```json conversation' .skilled/skills/cli-external-orchestration/cli-
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/resume-specific-session-by-id-conversation.md` | Create | Conversation companion for CC-016 |
-| `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/continue-previous-conversation-conversation.md` | Create | Conversation companion for CC-015 |
-| `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/manual-testing-playbook.md` | Modify | Index the new or changed scenarios |
+| `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/resume-specific-session-by-id-conversation.md` | Create | Conversation companion for CC-016 |
+| `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/continue-previous-conversation-conversation.md` | Create | Conversation companion for CC-015 |
+| `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/manual-testing-playbook.md` | Modify | Index the new or changed scenarios |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -110,7 +110,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-003 | The package stays valid | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook` prints PASS with 0 violations, and the root index lists every scenario file |
+| REQ-003 | The package stays valid | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook` prints PASS with 0 violations, and the root index lists every scenario file |
 <!-- /ANCHOR:requirements -->
 
 ---

@@ -82,7 +82,7 @@ artifact `[SOURCE: .opencode/commands/doctor/assets/doctor-memory.yaml:34-40]`.
   names a checklist anchor absent from the packet `[SOURCE: .opencode/commands/doctor/assets/doctor-memory.yaml:34-40]`.
 - **F005 — executor documentation coherence, P2:** the cli-codex hard rule and
   default non-interactive example still disagree about stdin closure
-  `[SOURCE: .opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:7-10,207-218]`.
+  `[SOURCE: .opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:7-10,207-218]`.
 - **F006 — forced-depth iteration sequence, P1:** completion still uses a count
   of matching filenames and a max-family stop reason, not a contiguous sequence
   reconciled to state `[SOURCE: .opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:675-683,779-789,827-834]`.

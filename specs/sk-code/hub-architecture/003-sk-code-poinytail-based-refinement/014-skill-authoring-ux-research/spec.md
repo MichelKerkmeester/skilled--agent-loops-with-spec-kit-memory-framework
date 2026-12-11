@@ -87,7 +87,7 @@ Fix every finding from phase 001 with the smallest change that stops the error w
 | sk-create-skill `SKILL.md`, a maintenance reference, two scripts, its changelog | Modify | 006-create-skill-guidance | Correct the routing-field sentence and sharpen generator messages |
 | Advisor `explicit.ts`, `executor-delegation.ts` and tests | Modify | 007-advisor-name-mention-scoring | Stop a named file or path from pulling the route |
 | Advisor schema, recommend handler, test, `SKILL.md`, changelog | Modify | 008-advisor-surface-hint | Pass the surface hint to the compiled-route front door |
-| cli-classifier graph metadata, compiled skill graph, freshness panel, routing CI job | Modify | 009-advisor-vocabulary-freshness | Clear the two live drifts and make the panel able to fail |
+| Graph metadata, compiled skill graph, freshness panel, routing CI job | Modify | 009-advisor-vocabulary-freshness | Clear the two live drifts and make the panel able to fail |
 | `validate_catalog_package.py`, `package_skill.py` and their tests | Modify | 010-validator-false-positives | Clear validator false positives handed off by the feature-catalog track |
 | Advisor `explicit.ts`, its vitest, runtime `package.json` and lockfile | Modify | 012-advisor-doc-target-and-engines | Changelog doc-target rule and engines range |
 | `skill_advisor.py`, its pytest, two battery scripts | Modify | 013-python-advisor-native-and-parity | Native bridge eligibility, Python parity, battery source check |

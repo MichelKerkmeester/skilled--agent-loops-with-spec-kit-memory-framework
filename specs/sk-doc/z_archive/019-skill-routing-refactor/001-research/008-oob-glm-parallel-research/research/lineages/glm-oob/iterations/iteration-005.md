@@ -35,7 +35,7 @@ different corners. Killing the field and naming the triple dissolves the debate.
 
 ### F1. Naming the smell: router-policy fields today conflate three orthogonal concerns.
 
-Reading every `routerPolicy` block in the fleet (`sk-doc`, `sk-design`, `cli-external-orchestration`,
+Reading every `routerPolicy` block in the fleet (`sk-doc`, `sk-design`, `system-cli-orchestration`,
 `system-deep-loop`, `mcp-tooling`, `sk-prompt`, `sk-code`) against iter 4's (T, R, P) decomposition:
 
 - `defaultMode` is a **(T, R)** joint: setting it to X says "threshold is low (just pick X)"
@@ -60,7 +60,7 @@ The honest reframe is: `defaultMode` is not a knob, it is a corner.
 
 [SOURCE: .opencode/skills/sk-doc/hub-router.json:3-24 (routerPolicy block)]
 [SOURCE: .opencode/skills/sk-design/hub-router.json:3-24]
-[SOURCE: .opencode/skills/cli-external-orchestration/hub-router.json:3-15]
+[SOURCE: .opencode/skills/system-cli-orchestration/hub-router.json:3-15]
 [SOURCE: iterations/iteration-004.md#F5 (T,R,P)]
 
 ### F2. The minimal router: `(T, R, P)` + a vocabulary table.

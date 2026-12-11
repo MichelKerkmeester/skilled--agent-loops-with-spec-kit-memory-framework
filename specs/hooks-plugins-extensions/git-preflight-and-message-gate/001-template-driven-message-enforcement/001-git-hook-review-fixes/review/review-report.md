@@ -131,7 +131,7 @@ Ruled out with evidence (from the deltas): `validate-message` rev-list record sp
 - newFindingsRatio by iteration: 1.0, 0.5, 0.13, 0.14, 0.02. Stop reason: maxIterationsReached.
 - Dimension coverage: 4 of 4.
 - Every iteration passed `verify-iteration.cjs` (narrative, route proof, delta) and `reduce-state.cjs`. After each dispatch, the worktree diff and status and the main checkout diff and status were compared with their baselines and found unchanged, apart from the run directory.
-- **Executor deviation, operator-approved:** the dispatches ran `opencode run` directly rather than through the workflow's `if_cli_opencode` branch. That branch refuses to run while the primary checkout is dirty (an unrelated `specs/cli-jev/003-cli-jev-workflow-integration/description.json` change) and while worktree 075 holds uncommitted work.
+- **Executor deviation, operator-approved:** the dispatches ran `opencode run` directly rather than through the workflow's `if_cli_opencode` branch. That branch refuses to run while the primary checkout is dirty and while worktree 075 holds uncommitted work.
 - **Workflow defect found:** in review mode the state gateway `append-mode-event.cjs` refuses the `{"type":"iteration"}` record that `prompt-pack-iteration.md.tmpl` tells workers to send ("Unrecognized event format: expected object with stem or event_type"). Only deep-research has a legacy upcaster. In this run the orchestrator copied each iteration record from its delta file into `deep-review-state.jsonl`.
 
 ### Core Protocols

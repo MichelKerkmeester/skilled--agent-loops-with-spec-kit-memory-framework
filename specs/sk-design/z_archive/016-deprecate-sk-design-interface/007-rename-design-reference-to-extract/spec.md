@@ -80,7 +80,7 @@ Separately, the operator now wants the surviving command renamed from `design-re
 ### Out of Scope
 
 - **Renaming the skill** — `sk-design-md-generator` stays verbatim (matches 016's own decision).
-- **Descriptive prose** that uses "design-reference" as a generic capability description rather than a literal command path (`README.md`, `README.txt` agent-index one-liners, `cli-external-orchestration` docs, `sk-code-handoff.md`) — left as-is; the capability is still literally a design-reference extraction regardless of what the command is called.
+- **Descriptive prose** that uses "design-reference" as a generic capability description rather than a literal command path (`README.md`, `README.txt` agent-index one-liners, `system-cli-orchestration` docs, `sk-code-handoff.md`) — left as-is; the capability is still literally a design-reference extraction regardless of what the command is called.
 - **`sk-doc/sk-create-command/assets/command-contract.json`** — a worked example already carrying the pre-016 `/interface:design-reference` alias; 016/006 already classified command-contract worked examples as illustrative, not a live route. Left untouched.
 - **Generated diagnostic/routing artifacts not keyed to this command** — `command-bridges.generated.json` currently carries zero `design`/`sk-design` entries (confirmed by grep before editing), so no regen is needed there; compiled-routing and `skill-graph.json` remain 016's documented main-side-regen residual.
 - **Frozen evidence** — benchmark reports, `manual-testing-playbook` scenario fixtures that merely contain the substring "design-reference" as descriptive keyword text (not a literal command invocation), and prior `specs/**` history.

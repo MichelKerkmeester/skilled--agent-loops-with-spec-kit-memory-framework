@@ -49,7 +49,7 @@ This weakens any proposal to erase every named value immediately. It does not va
 | Hub | Current research implication | Evidence gap |
 |---|---|---|
 | `sk-prompt` | Preserve the named value as a recommendation candidate; do not infer silent selection | Natural mode frequency |
-| `cli-external-orchestration` | Runtime dependence argues for `defer` or detector evidence, with no static selection default | Live wrong-provider commitment rate |
+| `system-cli-orchestration` | Runtime dependence argues for `defer` or detector evidence, with no static selection default | Live wrong-provider commitment rate |
 | `system-deep-loop` | Seven materially different lanes make wrong default selection costly | Live wrong-loop launch rate |
 | `mcp-tooling` | Existing defer plus fallback-only suggestion is already the third archetype in practice | Helper-shape effect |
 | `sk-design` | Six modes need empirical comparison of defer, detector cues, and compressed helper | Whether design intent can be detected reliably |

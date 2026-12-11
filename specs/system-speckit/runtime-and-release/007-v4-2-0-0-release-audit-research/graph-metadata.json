@@ -58,8 +58,8 @@
       ".skilled/commands/README.txt",
       ".skilled/bin/compiled-route.cjs",
       ".skilled/skills/sk-git/scripts/worktree-naming.sh",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py",
-      ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs"
+      ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+      ".skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs"
     ],
     "entities": [
       {
@@ -165,15 +165,15 @@
         "source": "derived"
       },
       {
-        "name": "skill_advisor.py",
-        "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py",
-        "source": "derived"
-      },
-      {
         "name": "fanout-run.cjs",
         "kind": "file",
         "path": ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-merge.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs",
         "source": "derived"
       },
       {
@@ -209,7 +209,7 @@
     ],
     "causal_summary": "The v4.2.0.0 release notes at `.skilled/changelog/skilled/v4.2.0.0.md` describe a release that is not tagged yet, while work kept landing after the notes were drafted",
     "created_at": "2026-11-25T07:59:08Z",
-    "last_save_at": "2026-11-27T07:00:55.621Z",
+    "last_save_at": "2026-12-11T15:09:25.614Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,15 +222,15 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:79b0a6df969057c7cb4f6f7432f3e282f977a3992f1f54a7b179b5a3bb2ae642",
+    "source_fingerprint": "sha256:0f8481b5618c8262bdf334ac6392d67325f5029fe35dbd60c7651f1b31ceb59a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "c9ce910389d6202bf39e92cae3921de444a34da770071770432ac3146d40b85d",
       "plan.md": "f9cbb06ccdacf61d0d03174e012ed05f29c6020da573461779e6e422441b9fef",
       "tasks.md": "779150067306d5a814f40a395430842d22044072c71cda9c7c842af369afd73b",
-      "decision-record.md": "70d6636c211d7236bd8b77aa197320b98181f165add6dc79f4e847f083e4ba5f",
-      "implementation-summary.md": "b0dd204cd830ecffb6d7469cfe6758e017abbf73f6dbf1e0894e616344100769",
-      "research/research.md": "0e85dde35ec7c432850535cafba932f43314931585c4b2fb2700ecc71ced73d6"
+      "decision-record.md": "3bcd24b36b1901072786f8b0cc0e2c28606b0062b58ef2d988c47a956734564b",
+      "implementation-summary.md": "6d020950affca3b9caf710587df6167e876e901a10b86e20401547541c56e088",
+      "research/research.md": "c51ed54d23e31d839df657b28635f6ca802930ab9e8319d1edd9633e53769fe7"
     },
     "last_active_at": null
   }

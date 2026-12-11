@@ -82,7 +82,7 @@ Each lane runs five iterations. Its label names its angle block below: lane `wav
 
 ### Wave one angles
 1. **Routing artifact parity, system-deep-loop hub**: the SKILL.md mode table, `mode-registry.json`, `hub-router.json`, `ROUTER.md`, `leaf-manifest.json`, `graph-metadata.json` and `description.json` must agree on mode names, counts, routing classes, versions and leaf sets. Every disagreement is a finding.
-2. **Routing artifact parity, sk-code and cli-external-orchestration hubs**: the same seven artifacts for each; cli-external-orchestration now registers seven modes including cli-hermes, and its ROUTER.md and SKILL.md say six.
+2. **Routing artifact parity, sk-code and system-cli-orchestration hubs**: the same seven artifacts for each; system-cli-orchestration now registers seven modes including cli-hermes, and its ROUTER.md and SKILL.md say six.
 3. **SKILL.md against references and assets**: for the three hubs and every mode under them, each path a SKILL.md cites exists, each file under `references/` and `assets/` is reachable from its router, and version fields agree across the mode's files.
 4. **Feature catalogs against the runtime**: the hub catalog, the runtime catalog and each mode catalog; every entry names a live file or function, no entry names a removed one (worktrees, retired executor kinds), and the runtime's own write containment has an entry.
 5. **Playbooks and READMEs against the runtime**: every playbook command and flag exists; every README claim about scripts, contracts, hooks or counts matches the code, including the compiled-contracts README.
@@ -93,7 +93,7 @@ Each lane runs five iterations. Its label names its angle block below: lane `wav
 10. **Architecture, state and ledger**: the gateway, ledger schemas, projections and reducers as one write path; exemptions, stems without producers, producers without stems, and the projection's replace semantics.
 
 ### Wave two angles (rewritten from wave one's forty findings)
-11. **Version authority across routing artifacts**: wave one found seven system-deep-loop routing artifacts carrying six disagreeing version values, two with no version key, and cli-external-orchestration splitting the registry/router version pair that sk-code keeps paired. Name the version authority per hub, list every disagreement across all three hubs and their modes, and state the one rule that would keep them paired.
+11. **Version authority across routing artifacts**: wave one found seven system-deep-loop routing artifacts carrying six disagreeing version values, two with no version key, and system-cli-orchestration splitting the registry/router version pair that sk-code keeps paired. Name the version authority per hub, list every disagreement across all three hubs and their modes, and state the one rule that would keep them paired.
 12. **Leaf-manifest generation and doctrine reachability**: the generator skips symlinks, leaving twelve sk-code doctrine files untyped and unreachable, and doctrine is reachable only by prose citation in four surfaces. Trace how each hub's leaf manifest is produced, which files it cannot see, and which sentences are the only path to a file.
 13. **Preamble and leaf-set policy contradictions**: hub-router.json and ROUTER.md state opposite always-loaded-preamble policies fleet-wide, and both improvement lanes receive byte-identical sixty-one-leaf sets. Determine from the router code which policy the runtime enforces and whether identical leaf sets are defect or design.
 14. **Roster completeness for the seventh executor**: ROUTER.md omits cli-hermes from all three roster statements, SKILL.md says six modes in one line and seven in another, and the catalogs name three of seven executor kinds. Enumerate every roster statement across the three hubs, their catalogs, playbooks and protocols, and every place a kind is missing.
@@ -106,7 +106,7 @@ Each lane runs five iterations. Its label names its angle block below: lane `wav
 
 ### Out of Scope
 - Fixing anything inside the review; every fix is a phase of the parent
-- Surfaces outside the deep-loop, sk-code, cli-external-orchestration and sk-doc trees, unless an angle crosses into them
+- Surfaces outside the deep-loop, sk-code, system-cli-orchestration and sk-doc trees, unless an angle crosses into them
 
 ### Files to Change
 

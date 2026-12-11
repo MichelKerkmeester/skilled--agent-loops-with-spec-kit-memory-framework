@@ -27,31 +27,29 @@ PASS package=.skilled/manual-testing-playbook tier=FAIL_CLOSED scenarios=66 cate
   WARN BACKTICK_PATH_UNRESOLVED doctor-commands/doctor-update-test-environment.md:20 backticked path resolves from no scenario, playbook, skill, hub or repository base: .skilled/skills/sk-code/sk-code-webflow/SKILL.md
   WARN BACKTICK_PATH_UNRESOLVED doctor-commands/doctor-update-test-environment.md:59 backticked path resolves from no scenario, playbook, skill, hub or repository base: .skilled/skills/sk-code/sk-code-webflow/changelog/v1.0.0.0.md
   WARN BACKTICK_PATH_UNRESOLVED doctor-commands/doctor-update-test-environment.md:59 backticked path resolves from no scenario, playbook, skill, hub or repository base: .skilled/skills/sk-code/sk-code-webflow/changelog/v1.1.0.0.md
-PASS package=cli-classifier tier=FAIL_CLOSED scenarios=7 categories=2 operator=4 routing_gold_excluded=3 violations=0 warnings=0
-PASS package=cli-classifier/cli-jev tier=FAIL_CLOSED scenarios=22 categories=5 operator=22 routing_gold_excluded=0 violations=0 warnings=2
   WARN HAND_TYPED_CENSUS manual-testing-playbook.md root contains a hand-typed census (22 scenarios, 5 categories); derived census is 22 scenarios across 5 categories
   WARN PROMPT_UNSYNCED cli-invocation/one-judgment-per-type-returns-typed-answer.md:59 cli-invocation/one-judgment-per-type-returns-typed-answer.md:29 scenario contract prompt differs from the execution table's Exact Prompt
-PASS package=cli-external-orchestration tier=FAIL_CLOSED scenarios=27 categories=4 operator=14 routing_gold_excluded=13 violations=0 warnings=0
-PASS package=cli-external-orchestration/cli-claude-code tier=FAIL_CLOSED scenarios=54 categories=12 operator=54 routing_gold_excluded=0 violations=0 warnings=2
+PASS package=system-cli-orchestration tier=FAIL_CLOSED scenarios=27 categories=4 operator=14 routing_gold_excluded=13 violations=0 warnings=0
+PASS package=system-cli-orchestration/cli-claude-code tier=FAIL_CLOSED scenarios=54 categories=12 operator=54 routing_gold_excluded=0 violations=0 warnings=2
   WARN HAND_TYPED_CENSUS manual-testing-playbook.md root contains a hand-typed census (54 scenarios, 12 categories); derived census is 54 scenarios across 12 categories
   WARN PROMPT_UNSYNCED manual-testing-playbook.md:650 cost-and-background/max-budget-usd-cap.md:29 scenario contract prompt differs from the root summary prompt
-PASS package=cli-external-orchestration/cli-codex tier=FAIL_CLOSED scenarios=43 categories=11 operator=43 routing_gold_excluded=0 violations=0 warnings=4
+PASS package=system-cli-orchestration/cli-codex tier=FAIL_CLOSED scenarios=43 categories=11 operator=43 routing_gold_excluded=0 violations=0 warnings=4
   WARN HAND_TYPED_CENSUS manual-testing-playbook.md root contains a hand-typed census (43 scenarios, 11 categories); derived census is 43 scenarios across 11 categories
   WARN PROMPT_UNSYNCED manual-testing-playbook.md:235 cli-invocation/codex-exec-review.md:29 scenario contract prompt differs from the root summary prompt
   WARN PROMPT_UNSYNCED manual-testing-playbook.md:733 codex-cloud/codex-cloud-dispatch.md:29 scenario contract prompt differs from the root summary prompt
   WARN PROMPT_UNSYNCED manual-testing-playbook.md:295 sandbox-modes/workspace-write-sandbox.md:29 scenario contract prompt differs from the root summary prompt
-PASS package=cli-external-orchestration/cli-cursor tier=FAIL_CLOSED scenarios=40 categories=13 operator=40 routing_gold_excluded=0 violations=0 warnings=5
+PASS package=system-cli-orchestration/cli-cursor tier=FAIL_CLOSED scenarios=40 categories=13 operator=40 routing_gold_excluded=0 violations=0 warnings=5
   WARN BACKTICK_PATH_UNRESOLVED manual-testing-playbook.md:361 backticked path resolves from no scenario, playbook, skill, hub or repository base: .cursor/worktrees.json
   WARN HAND_TYPED_CENSUS manual-testing-playbook.md root contains a hand-typed census (40 scenarios, 13 categories); derived census is 40 scenarios across 13 categories
   WARN PROMPT_UNSYNCED agents-skills-rules/command-roster-invocation.md:80 agents-skills-rules/command-roster-invocation.md:25 scenario contract prompt differs from the execution table's Exact Prompt
   WARN PROMPT_UNSYNCED mcp-integration/mcp-list-list-tools.md:50 mcp-integration/mcp-list-list-tools.md:29 scenario contract prompt differs from the execution table's Exact Prompt
   WARN BACKTICK_PATH_UNRESOLVED worktree-isolation/worktree-dry-run-inspection.md:15 backticked path resolves from no scenario, playbook, skill, hub or repository base: .cursor/worktrees.json
-PASS package=cli-external-orchestration/cli-deepseek-harness tier=FAIL_CLOSED scenarios=25 categories=7 operator=25 routing_gold_excluded=0 violations=0 warnings=0
-PASS package=cli-external-orchestration/cli-devin tier=FAIL_CLOSED scenarios=38 categories=12 operator=38 routing_gold_excluded=0 violations=0 warnings=2
+PASS package=system-cli-orchestration/cli-deepseek-harness tier=FAIL_CLOSED scenarios=25 categories=7 operator=25 routing_gold_excluded=0 violations=0 warnings=0
+PASS package=system-cli-orchestration/cli-devin tier=FAIL_CLOSED scenarios=38 categories=12 operator=38 routing_gold_excluded=0 violations=0 warnings=2
   WARN HAND_TYPED_CENSUS manual-testing-playbook.md root contains a hand-typed census (38 scenarios, 12 categories); derived census is 38 scenarios across 12 categories
   WARN PROMPT_UNSYNCED hooks/confirmed-events-smoke-matrix.md:55 hooks/confirmed-events-smoke-matrix.md:25 scenario contract prompt differs from the execution table's Exact Prompt
-PASS package=cli-external-orchestration/cli-opencode tier=FAIL_CLOSED scenarios=74 categories=14 operator=74 routing_gold_excluded=0 violations=0 warnings=0
-PASS package=cli-external-orchestration/cli-pi tier=FAIL_CLOSED scenarios=37 categories=11 operator=37 routing_gold_excluded=0 violations=0 warnings=1
+PASS package=system-cli-orchestration/cli-opencode tier=FAIL_CLOSED scenarios=74 categories=14 operator=74 routing_gold_excluded=0 violations=0 warnings=0
+PASS package=system-cli-orchestration/cli-pi tier=FAIL_CLOSED scenarios=37 categories=11 operator=37 routing_gold_excluded=0 violations=0 warnings=1
   WARN HAND_TYPED_CENSUS manual-testing-playbook.md root contains a hand-typed census (37 scenarios, 11 categories); derived census is 37 scenarios across 11 categories
 PASS package=cli-orca tier=FAIL_CLOSED scenarios=8 categories=4 operator=8 routing_gold_excluded=0 violations=0 warnings=1
   WARN HAND_TYPED_CENSUS manual-testing-playbook.md root contains a hand-typed census (8 scenarios, 4 categories); derived census is 8 scenarios across 4 categories
@@ -166,9 +164,7 @@ exit=0
 exit=0
 
 $ python3 .skilled/skills/sk-doc/sk-create-feature-catalog/scripts/validate_catalog_package.py
-PACKAGE cli-classifier/cli-jev: PASS tier=fail violations=0
-PACKAGE cli-classifier: PASS tier=fail violations=0
-PACKAGE cli-external-orchestration: PASS tier=fail violations=0
+PACKAGE system-cli-orchestration: PASS tier=fail violations=0
 PACKAGE cli-orca: PASS tier=fail violations=0
 PACKAGE mcp-tooling: PASS tier=fail violations=0
 PACKAGE mcp-tooling/mcp-aside-devtools: PASS tier=fail violations=0

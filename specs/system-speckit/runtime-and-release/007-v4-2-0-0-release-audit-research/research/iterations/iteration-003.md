@@ -66,11 +66,11 @@ Audited the system-skill-advisor scorer, hook behavior, brief policy, embedding-
 
 ## Questions Remaining
 
-- Q3: Do the changed mcp-browser-use, mcp-tooling, cli-external-orchestration and cli-orca modes hold broken paths, registry or hub-router drift, or executor builder bugs?
+- Q3: Do the changed mcp-browser-use, mcp-tooling, system-cli-orchestration and cli-orca modes hold broken paths, registry or hub-router drift, or executor builder bugs?
 - Q4: Do the changed system-spec-kit runtime and hooks (decision-capture, session-handover, cli-dispatch, overlay-guard, git hooks) hold logic bugs or doc drift against what v4.2.0.0 claims?
 - Q5: Do the doctor commands and skill, sk-doc, sk-code, sk-git, runtime mirrors, CI workflows and the v4.2.0.0 changelog agree with the code they describe?
 - Q1's imported checked state still lacks a recorded decision or event explaining its semantic closure.
 
 ## Recommended Next Focus
 
-Proceed to Q3: inspect the changed mcp-browser-use, mcp-tooling, cli-external-orchestration and cli-orca modes for broken paths, registry or hub-router drift and executor-builder bugs.
+Proceed to Q3: inspect the changed mcp-browser-use, mcp-tooling, system-cli-orchestration and cli-orca modes for broken paths, registry or hub-router drift and executor-builder bugs.

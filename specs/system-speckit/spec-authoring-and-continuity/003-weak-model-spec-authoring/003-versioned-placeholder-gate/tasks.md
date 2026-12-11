@@ -1167,7 +1167,7 @@ cd "$WORKTREE"
 comm -13 "$SC/allowed-files.txt" "$SC/changed-files.txt" | wc -l | tr -d ' '
 ```
 
-- [x] T019 Frontier review of the diff (`scratch/review/T019.txt`). Read `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` first and use its read-only invocation with the `gpt-6-luna` model. Write the brief with the first block and send it with the second block. Verify: `grep -cvE '^(P0|P1|P2) |^NO FINDINGS$' "$SC/review/T019.txt"` prints `0`, which means every line is a finding or the file holds the single line `NO FINDINGS`.
+- [x] T019 Frontier review of the diff (`scratch/review/T019.txt`). Read `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` first and use its read-only invocation with the `gpt-6-luna` model. Write the brief with the first block and send it with the second block. Verify: `grep -cvE '^(P0|P1|P2) |^NO FINDINGS$' "$SC/review/T019.txt"` prints `0`, which means every line is a finding or the file holds the single line `NO FINDINGS`.
 
 ```bash
 cd "$WORKTREE"

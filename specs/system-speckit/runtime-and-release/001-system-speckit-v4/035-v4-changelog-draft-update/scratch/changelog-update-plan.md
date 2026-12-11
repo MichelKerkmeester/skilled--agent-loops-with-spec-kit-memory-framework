@@ -82,9 +82,9 @@ Voice rules bind every sentence added: no em dashes, no semicolons, no Oxford co
 
 6.2 In "Pi Runs the Framework Natively", add that a Pi session may now dispatch `cli-pi` itself, the one carve-out from the self-invocation rule. Keep the native subagents sentence. (cli-pi v1.5.0.0)
 
-6.3 In "Surfaces Retired", qualify Gemini: the standalone bridge is gone, and Gemini 3.7 Flash remains reachable through Devin and Cursor. Add the Ox Alpha routes were retired and Pi's default repointed. (cli-cursor v1.4.1.0, cli-devin v1.4.1.0, cli-external-orchestration v1.4.4.0)
+6.3 In "Surfaces Retired", qualify Gemini: the standalone bridge is gone, and Gemini 3.7 Flash remains reachable through Devin and Cursor. Add the Ox Alpha routes were retired and Pi's default repointed. (cli-cursor v1.4.1.0, cli-devin v1.4.1.0, system-cli-orchestration v1.4.4.0)
 
-6.4 Add one sentence, either here or in the hub paragraph, that the hub itself was renamed from `cli-external` to `cli-external-orchestration`. (cli-external-orchestration v1.1.0.0)
+6.4 Add one sentence, either here or in the hub paragraph, that the hub itself was renamed from `cli-external` to `system-cli-orchestration`. (system-cli-orchestration v1.1.0.0)
 
 ---
 
@@ -160,7 +160,7 @@ Voice rules bind every sentence added: no em dashes, no semicolons, no Oxford co
 
 ## 14. UPGRADE NOTES
 
-14.1 Renames to adopt: add `create-*` packet directories to `sk-create-*`, `ai-council/` to `deep-ai-council/`, `cli-external` to `cli-external-orchestration`, and `sk-prompt-improve` as a retired intermediate name.
+14.1 Renames to adopt: add `create-*` packet directories to `sk-create-*`, `ai-council/` to `deep-ai-council/`, `cli-external` to `system-cli-orchestration`, and `sk-prompt-improve` as a retired intermediate name.
 
 14.2 Repoint what moved: add `smart-routing.md` to root `ROUTER.md` in the hubs, sk-code-review checklists to `assets/`, the HVR rules into `sk-create-with-human-voice/references/`, the deep-loop runtime `storage/` to `database/`, and the deep-review `references/` regrouping.
 

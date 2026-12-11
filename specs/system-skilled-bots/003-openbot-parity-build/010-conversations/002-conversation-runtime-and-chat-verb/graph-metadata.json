@@ -56,11 +56,11 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-      ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
       ".skilled/skills/system-skilled-bots/SKILL.md",
       ".skilled/skills/system-skilled-bots/runtime/tests/conversation.vitest.ts",
       ".skilled/skills/system-skilled-bots/runtime/tests/cli-chat.vitest.ts",
-      ".skilled/skills/system-skilled-bots/runtime/tests/queued-run.vitest.ts"
+      ".skilled/skills/system-skilled-bots/runtime/tests/queued-run.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts"
     ],
     "entities": [
       {
@@ -154,12 +154,6 @@
         "source": "derived"
       },
       {
-        "name": "THIRD_PARTY_NOTICES.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
-        "source": "derived"
-      },
-      {
         "name": "SKILL.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/SKILL.md",
@@ -181,6 +175,12 @@
         "name": "queued-run.vitest.ts",
         "kind": "test",
         "path": ".skilled/skills/system-skilled-bots/runtime/tests/queued-run.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "runner.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Skilled bots is headless by contract",
     "created_at": "2026-11-25T23:17:48Z",
-    "last_save_at": "2026-11-28T11:14:10.753Z",
+    "last_save_at": "2026-12-11T15:09:19.816Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,11 +221,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f35ce593109fbca9b00fc772ae92291c34d243387bf2120a86d9071bbba79bcc",
+    "source_fingerprint": "sha256:64788383a9111b052b8c59530438df5a3c921a80385e1af66f112cfb72a06809",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "57f55e465fffeda37b97337c4660d15ed36049842fc8b4bbc49171b23fbf99d5",
-      "plan.md": "24d562edff50d7953a7f838455a950c185ea26271c1abc5e7fb1be4488960648",
+      "plan.md": "d06695e02e4ca52f986bd70d7618f79e36e8268f18e27b9820c9b6fd53719d81",
       "tasks.md": "72d99aba6c59b0c909ca50383f1e7114970e35c3a9578bedb4e75f0739e5b1f6",
       "implementation-summary.md": "80887aa33ecee461884f3483a490bcb10e430975facc278c6ef399e2dbf2a566"
     },

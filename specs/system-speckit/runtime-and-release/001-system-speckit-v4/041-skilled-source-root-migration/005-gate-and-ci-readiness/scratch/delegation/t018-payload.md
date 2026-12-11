@@ -80,7 +80,7 @@ setup_gate_fixture
 mkdir -p "$TMP/.opencode/skills/sk-code"
 echo "a skill of its own" > "$TMP/.opencode/skills/sk-code/SKILL.md"
 stage_new ".opencode/agents/probe.md" "agent"
-stage_new ".opencode/skills/cli-external-orchestration/cli-x/SKILL.md" "cli"
+stage_new ".opencode/skills/system-cli-orchestration/cli-x/SKILL.md" "cli"
 stage_new ".opencode/skills/mcp-tooling/mcp-x/scripts/doctor.sh" "doctor"
 stage_new "specs/demo/001-demo/spec.md" "# spec"
 stage_new "specs/demo/001-demo/graph-metadata.json" '{"fingerprint":"old"}'

@@ -7,7 +7,7 @@ trigger_phrases:
   - "workflow-owner guard"
   - "delegate this refactor to codex"
   - "split delegation phrasing"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # Executor Delegation and Workflow-Owner Guard
@@ -16,7 +16,7 @@ version: 1.0.4.0
 
 A prompt that hands work to a CLI executor lifts the CLI hub to the route, unless it also names a deep-loop or spec-kit workflow, which then stays first with the hub directly beneath it.
 
-The executor is the HOW of a workflow. "Run a deep review with cli-codex as the executor" asks for the deep-review loop and names the CLI that runs inside it, so the caller must start the loop and not a bare CLI dispatch. A prompt that names only the executor, such as "delegate this refactor to codex", routes to the `cli-external-orchestration` hub, whose compiled route names the executor mode as its target.
+The executor is the HOW of a workflow. "Run a deep review with cli-codex as the executor" asks for the deep-review loop and names the CLI that runs inside it, so the caller must start the loop and not a bare CLI dispatch. A prompt that names only the executor, such as "delegate this refactor to codex", routes to the `system-cli-orchestration` hub, whose compiled route names the executor mode as its target.
 
 ---
 

@@ -4909,8 +4909,6 @@ review-depth-mode-golden.vitest.ts
 .skilled/skills/system-deep-loop/deep-research/manual-testing-playbook/command-flow-stress-tests/spec-fence-writeback.md:32:- Expected signals: `spec_check_result`, `spec_preinit_context_added` or dedupe, `BEGIN GENERATED: deep-research/spe
 .skilled/skills/system-deep-loop/deep-research/manual-testing-playbook/command-flow-stress-tests/spec-fence-writeback.md:75:Acceptance: emit spec_check_result, one spec_mutation or dedupe event, one generated findings fence, research/resear
 .skilled/skills/system-deep-loop/deep-research/manual-testing-playbook/command-flow-stress-tests/spec-fence-writeback.md:89:{ grep -c 'spec_check_result' /tmp/cp-047-B-combined.txt; grep -c 'spec_preinit_context_added\|spec_preinit_context_
-.skilled/skills/cli-classifier/ROUTER.md:40:One dominant judgment intent routes to the `cli-jev` leaf set. Two near-tied Jev intents route to the deduped union of their resource sets. A bare classifier ask that names no registered mode fall
-.skilled/skills/cli-classifier/ROUTER.md:101:- Two near-tied intents route to the deduped union of their leaf sets within that mode.
 .skilled/skills/system-spec-kit/runtime/cli/evals/check-no-mcp-lib-imports-ast.ts:344:  const deduped = new Map<string, ReExportTrace>();
 .skilled/skills/system-spec-kit/runtime/cli/evals/check-no-mcp-lib-imports-ast.ts:346:    deduped.set(`${trace.viaFile}::${trace.importPath}`, trace);
 .skilled/skills/system-spec-kit/runtime/cli/evals/check-no-mcp-lib-imports-ast.ts:348:  const result = [...deduped.values()];

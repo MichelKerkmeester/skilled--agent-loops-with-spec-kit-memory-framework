@@ -75,7 +75,7 @@ Open this handover to independently check the committed Phase 020 root-router wo
 
 | File or area | Change Summary | Status |
 | --- | --- | --- |
-| `.opencode/skills/{cli-external-orchestration,mcp-tooling,sk-code,sk-design,sk-doc,sk-prompt,system-deep-loop}/ROUTER.md` | Universal root-router adoption | committed |
+| `.opencode/skills/{system-cli-orchestration,mcp-tooling,sk-code,sk-design,sk-doc,sk-prompt,system-deep-loop}/ROUTER.md` | Universal root-router adoption | committed |
 | `.opencode/skills/sk-doc/sk-create-skill/scripts/lib/root-router-contract.cjs` | Fail-closed active/stage1-only contract | committed |
 | `.opencode/bin/compiled-route-manifest.cjs` and library/tests | Safe authored-root manifest support | committed |
 | `.opencode/bin/compiled-route-sync.cjs` | Canonical specs-root closure handling | committed |

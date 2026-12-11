@@ -71,7 +71,7 @@ One ledger names every item with its state and its evidence or reason, and each 
 - The parent-hub scaffold in init_skill.py
 - The deep command contracts
 - The system-deep-loop hub release and README version
-- Lines in the unreleased cli-classifier, mcp-tooling and sk-create-skill entries
+- Lines in the unreleased mcp-tooling and sk-create-skill entries
 
 ### Out of Scope
 - Package findings in 13 units whose files are unchanged since origin/main
@@ -85,7 +85,7 @@ One ledger names every item with its state and its evidence or reason, and each 
 | `.skilled/skills/sk-doc/sk-create-skill/scripts/init_skill.py` | Modify | Scaffold lists its aliases as keywords |
 | `.skilled/commands/deep/assets/compiled/*.contract.md` | Modify | Recompiled |
 | `system-deep-loop carriers, README.md, changelog/v1.5.6.0.md, manifests, Hermes copy` | Modify, Create | Hub release 1.5.6.0 |
-| cli-classifier v0.8.1.0, mcp-tooling v1.8.1.0, sk-create-skill v1.5.2.0 changelogs | Modify | Handed-off work listed |
+| mcp-tooling v1.8.1.0, sk-create-skill v1.5.2.0 changelogs | Modify | Handed-off work listed |
 <!-- /ANCHOR:scope -->
 
 ---

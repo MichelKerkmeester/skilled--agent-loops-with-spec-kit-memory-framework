@@ -194,7 +194,7 @@
     ],
     "causal_summary": "Twenty phases of the containment packet changed the deep-loop runtime, its commands, protocols, catalogs, agents and packet docs",
     "created_at": "2026-09-20T08:33:43.794Z",
-    "last_save_at": "2026-11-10T05:40:45.413Z",
+    "last_save_at": "2026-12-11T15:09:16.273Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,10 +205,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ac778850c80dc12e5cd313a0ab98ee36ec7676e8332d50a01eb785bf72f2c8d8",
+    "source_fingerprint": "sha256:70693650cd7fb1f02156795568a9d9383694c1f64e451b9c823ab0b58e133c75",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "dd9dd21ccb0209f121758b536c9e0cf2bc02b6ac306b5ca6fac88703e5cd3ab8",
+      "spec.md": "6c31f3e31e7c1e565d3fefa6e93c924afb83330faf149f9384e88c5add6f5e30",
       "plan.md": "ecfedd1fa456ee4ff9528af599504d69829c1077ffc22e7aea079871c561b6ec",
       "tasks.md": "385c1dc3d128e7ad2647e73c278ed4cf2ed0370d39e8a0f47f11963889bf21e4",
       "implementation-summary.md": "71493cc34ca8581b983d57308b49bbf4f427d5873e33837880c79b323f1e3985"

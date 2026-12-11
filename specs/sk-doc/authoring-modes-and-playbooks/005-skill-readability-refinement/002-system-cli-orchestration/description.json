@@ -1,0 +1,26 @@
+{
+  "level": "1",
+  "specFolder": "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration",
+  "description": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+  "keywords": [
+    "yourvaluehere",
+    "broken",
+    "missing",
+    "inefficient",
+    "sentences",
+    "describing",
+    "specific",
+    "pain",
+    "point"
+  ],
+  "lastUpdated": "2026-11-24T18:15:40.199Z",
+  "specId": "002",
+  "folderSlug": "system-cli-orchestration",
+  "parentChain": [
+    "sk-doc",
+    "authoring-modes-and-playbooks",
+    "005-skill-readability-refinement"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

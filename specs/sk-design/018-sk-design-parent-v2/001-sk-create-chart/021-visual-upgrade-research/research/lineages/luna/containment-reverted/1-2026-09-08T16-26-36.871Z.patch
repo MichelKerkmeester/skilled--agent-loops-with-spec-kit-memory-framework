@@ -19,14 +19,14 @@ index f228cae7760..f5b44f4ba38 100644
      ".opencode/install-guides/README.md",
      ".opencode/install-guides/install-scripts/README.md",
 @@ -1364,7 +1364,7 @@
-     ".opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.3.0.0.md",
-     ".opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.4.0.0.md",
-     ".opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.4.1.0.md",
--    ".opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/agent-bridge/pi-subagents-agent-parse.md",
-+    ".opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.5.0.0.md",
-     ".opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/agent-bridge/project-agent-override.md",
-     ".opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/cli-invocation/default-invocation-and-settings-merge.md",
-     ".opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/cli-invocation/hallucination-fixture-undocumented-pi-syntax.md",
+     ".opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.3.0.0.md",
+     ".opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.4.0.0.md",
+     ".opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.4.1.0.md",
+-    ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/agent-bridge/pi-subagents-agent-parse.md",
++    ".opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.5.0.0.md",
+     ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/agent-bridge/project-agent-override.md",
+     ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/cli-invocation/default-invocation-and-settings-merge.md",
+     ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/cli-invocation/hallucination-fixture-undocumented-pi-syntax.md",
 @@ -2907,6 +2907,9 @@
      ".opencode/skills/sk-design/sk-design-chart/changelog/v1.0.0.0.md",
      ".opencode/skills/sk-design/sk-design-chart/changelog/v1.1.0.0.md",
@@ -46,20 +46,20 @@ index f228cae7760..f5b44f4ba38 100644
      ".opencode/skills/sk-design/sk-design-chart/scripts/README.md",
      ".opencode/skills/sk-design/sk-design-diagram/README.md",
 @@ -8754,6 +8758,17 @@
-     "specs/cli-external-orchestration/065-retire-gemini-devin-route/plan.md",
-     "specs/cli-external-orchestration/065-retire-gemini-devin-route/spec.md",
-     "specs/cli-external-orchestration/065-retire-gemini-devin-route/tasks.md",
-+    "specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/acceptance-criteria.md",
-+    "specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/decision-record.md",
-+    "specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/implementation-summary.md",
-+    "specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/plan.md",
-+    "specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/spec.md",
-+    "specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/tasks.md",
-+    "specs/cli-external-orchestration/067-deferred-closure/acceptance-criteria.md",
-+    "specs/cli-external-orchestration/067-deferred-closure/implementation-summary.md",
-+    "specs/cli-external-orchestration/067-deferred-closure/plan.md",
-+    "specs/cli-external-orchestration/067-deferred-closure/spec.md",
-+    "specs/cli-external-orchestration/067-deferred-closure/tasks.md",
+     "specs/system-cli-orchestration/065-retire-gemini-devin-route/plan.md",
+     "specs/system-cli-orchestration/065-retire-gemini-devin-route/spec.md",
+     "specs/system-cli-orchestration/065-retire-gemini-devin-route/tasks.md",
++    "specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/acceptance-criteria.md",
++    "specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/decision-record.md",
++    "specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/implementation-summary.md",
++    "specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/plan.md",
++    "specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/spec.md",
++    "specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/tasks.md",
++    "specs/system-cli-orchestration/067-deferred-closure/acceptance-criteria.md",
++    "specs/system-cli-orchestration/067-deferred-closure/implementation-summary.md",
++    "specs/system-cli-orchestration/067-deferred-closure/plan.md",
++    "specs/system-cli-orchestration/067-deferred-closure/spec.md",
++    "specs/system-cli-orchestration/067-deferred-closure/tasks.md",
      "specs/hooks/001-hook-docs-relocation/decision-record.md",
      "specs/hooks/001-hook-docs-relocation/fix-report-preexisting-ghosts.md",
      "specs/hooks/001-hook-docs-relocation/implementation-summary.md",
@@ -651,19 +651,19 @@ index f228cae7760..f5b44f4ba38 100644
        "path": ".opencode/skills/sk-design/sk-design-md-generator/backend/dist",
        "reason": "excluded directory"
 @@ -29334,6 +29407,14 @@
-       "path": "specs/cli-external-orchestration/065-retire-gemini-devin-route/scratch",
+       "path": "specs/system-cli-orchestration/065-retire-gemini-devin-route/scratch",
        "reason": "excluded directory"
      },
 +    {
-+      "path": "specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/scratch",
++      "path": "specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/scratch",
 +      "reason": "excluded directory"
 +    },
 +    {
-+      "path": "specs/cli-external-orchestration/067-deferred-closure/scratch",
++      "path": "specs/system-cli-orchestration/067-deferred-closure/scratch",
 +      "reason": "excluded directory"
 +    },
      {
-       "path": "specs/cli-external-orchestration/z_archive",
+       "path": "specs/system-cli-orchestration/z_archive",
        "reason": "excluded directory"
 @@ -30118,6 +30199,42 @@
        "path": "specs/sk-design/018-sk-design-parent-v2/001-sk-create-chart/013-shadcn-reference-research/scratch",
@@ -894,10 +894,10 @@ index 4560d34989b..f0ae0c8ea0d 100644
      {
        "category": "missing-frontmatter",
 -      "line": 2,
--      "path": ".opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/agent-bridge/pi-subagents-agent-parse.md",
+-      "path": ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/agent-bridge/pi-subagents-agent-parse.md",
 -      "reason": "no trigger_phrases key in frontmatter"
 +      "line": 1,
-+      "path": ".opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.5.0.0.md",
++      "path": ".opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.5.0.0.md",
 +      "reason": "no opening frontmatter delimiter"
      },
      {
@@ -970,19 +970,19 @@ index 4560d34989b..f0ae0c8ea0d 100644
        "path": ".opencode/skills/sk-design/sk-design-md-generator/backend/dist",
        "reason": "excluded directory"
 @@ -98275,6 +98321,14 @@
-       "path": "specs/cli-external-orchestration/065-retire-gemini-devin-route/scratch",
+       "path": "specs/system-cli-orchestration/065-retire-gemini-devin-route/scratch",
        "reason": "excluded directory"
      },
 +    {
-+      "path": "specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/scratch",
++      "path": "specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/scratch",
 +      "reason": "excluded directory"
 +    },
 +    {
-+      "path": "specs/cli-external-orchestration/067-deferred-closure/scratch",
++      "path": "specs/system-cli-orchestration/067-deferred-closure/scratch",
 +      "reason": "excluded directory"
 +    },
      {
-       "path": "specs/cli-external-orchestration/z_archive",
+       "path": "specs/system-cli-orchestration/z_archive",
        "reason": "excluded directory"
 @@ -99059,6 +99113,42 @@
        "path": "specs/sk-design/018-sk-design-parent-v2/001-sk-create-chart/013-shadcn-reference-research/scratch",
@@ -1785,20 +1785,20 @@ index ab2c9d26b68..d17406e3dff 100644
      ".opencode/skills/sk-design/sk-design-chart/scripts/README.md",
      ".opencode/skills/sk-design/sk-design-diagram/README.md",
 @@ -2460,6 +2461,17 @@
-     "specs/cli-external-orchestration/065-retire-gemini-devin-route/plan.md",
-     "specs/cli-external-orchestration/065-retire-gemini-devin-route/spec.md",
-     "specs/cli-external-orchestration/065-retire-gemini-devin-route/tasks.md",
-+    "specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/acceptance-criteria.md",
-+    "specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/decision-record.md",
-+    "specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/implementation-summary.md",
-+    "specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/plan.md",
-+    "specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/spec.md",
-+    "specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/tasks.md",
-+    "specs/cli-external-orchestration/067-deferred-closure/acceptance-criteria.md",
-+    "specs/cli-external-orchestration/067-deferred-closure/implementation-summary.md",
-+    "specs/cli-external-orchestration/067-deferred-closure/plan.md",
-+    "specs/cli-external-orchestration/067-deferred-closure/spec.md",
-+    "specs/cli-external-orchestration/067-deferred-closure/tasks.md",
+     "specs/system-cli-orchestration/065-retire-gemini-devin-route/plan.md",
+     "specs/system-cli-orchestration/065-retire-gemini-devin-route/spec.md",
+     "specs/system-cli-orchestration/065-retire-gemini-devin-route/tasks.md",
++    "specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/acceptance-criteria.md",
++    "specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/decision-record.md",
++    "specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/implementation-summary.md",
++    "specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/plan.md",
++    "specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/spec.md",
++    "specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/tasks.md",
++    "specs/system-cli-orchestration/067-deferred-closure/acceptance-criteria.md",
++    "specs/system-cli-orchestration/067-deferred-closure/implementation-summary.md",
++    "specs/system-cli-orchestration/067-deferred-closure/plan.md",
++    "specs/system-cli-orchestration/067-deferred-closure/spec.md",
++    "specs/system-cli-orchestration/067-deferred-closure/tasks.md",
      "specs/hooks/001-hook-docs-relocation/decision-record.md",
      "specs/hooks/001-hook-docs-relocation/implementation-summary.md",
      "specs/hooks/001-hook-docs-relocation/plan.md",
@@ -31032,120 +31032,120 @@ index ab2c9d26b68..d17406e3dff 100644
 -      4661
 +      4718
      ],
-     "cli external orchestration": [
+     "system cli orchestration": [
 -      1888
 +      1889
      ],
-     "cli external orchestration 4th mode": [
+     "system cli orchestration 4th mode": [
 -      2003,
 -      2074
 +      2004,
 +      2075
      ],
-     "cli external orchestration 6th mode": [
+     "system cli orchestration 6th mode": [
 -      2155
 +      2156
      ],
-     "cli external orchestration benchmark": [
+     "system cli orchestration benchmark": [
        11
      ],
-     "cli external orchestration cli opencode": [
+     "system cli orchestration cli opencode": [
 -      1969
 +      1970
      ],
-     "cli external orchestration compiled routing": [
+     "system cli orchestration compiled routing": [
        82,
        84
      ],
-     "cli external orchestration devin": [
+     "system cli orchestration devin": [
 -      6192
 +      6249
      ],
-     "cli external orchestration feature catalog": [
+     "system cli orchestration feature catalog": [
        84
      ],
-     "cli external orchestration git mv": [
+     "system cli orchestration git mv": [
 -      1960
 +      1961
      ],
-     "cli external orchestration hub capabilities": [
+     "system cli orchestration hub capabilities": [
        84
      ],
-     "cli external orchestration hub rename": [
+     "system cli orchestration hub rename": [
 -      1963,
 -      1992
 +      1964,
 +      1993
      ],
-     "cli external orchestration hub router scoring": [
+     "system cli orchestration hub router scoring": [
        81
      ],
-     "cli external orchestration kebab case migration": [
+     "system cli orchestration kebab case migration": [
 -      5748
 +      5805
      ],
-     "cli external orchestration naming phases": [
+     "system cli orchestration naming phases": [
 -      5748
 +      5805
      ],
-     "cli external orchestration opencode": [
+     "system cli orchestration opencode": [
 -      6196
 +      6253
      ],
-     "cli external orchestration playbook violations": [
+     "system cli orchestration playbook violations": [
 -      6465
 +      6522
      ],
-     "cli external orchestration readme": [
+     "system cli orchestration readme": [
 -      6133,
 -      6135
 +      6190,
 +      6192
      ],
-     "cli external orchestration readme plan": [
+     "system cli orchestration readme plan": [
 -      6134
 +      6191
      ],
-     "cli external orchestration readme rewrite": [
+     "system cli orchestration readme rewrite": [
 -      6135
 +      6192
      ],
-     "cli external orchestration readme tasks": [
+     "system cli orchestration readme tasks": [
 -      6136
 +      6193
      ],
-     "cli external orchestration restored": [
+     "system cli orchestration restored": [
 -      5258
 +      5315
      ],
-     "cli external orchestration rollout plan": [
+     "system cli orchestration rollout plan": [
 -      5093
 +      5150
      ],
-     "cli external orchestration rollout result": [
+     "system cli orchestration rollout result": [
 -      5092
 +      5149
      ],
-     "cli external orchestration rollout tasks": [
+     "system cli orchestration rollout tasks": [
 -      5095
 +      5152
      ],
-     "cli external orchestration router activation": [
+     "system cli orchestration router activation": [
 -      5094
 +      5151
      ],
-     "cli external orchestration skill benchmark artifacts": [
+     "system cli orchestration skill benchmark artifacts": [
        11
 @@ -35753,299 +35858,299 @@
        81
      ],
-     "cli external orchestration stale manifest": [
+     "system cli orchestration stale manifest": [
 -      5251,
 -      5260
 +      5308,
 +      5317
      ],
-     "cli external orchestration test repair": [
+     "system cli orchestration test repair": [
 -      4919
 +      4976
      ],
@@ -146948,7 +146948,7 @@ index ab2c9d26b68..d17406e3dff 100644
 -      5809
 +      5866
      ],
-     "system deep loop cli external orchestration routing": [
+     "system deep loop system cli orchestration routing": [
 -      5251
 +      5308
      ],
@@ -159141,7 +159141,7 @@ index 48c8dba3ccd..00000000000
 -
 -#### One Hub for the External CLIs
 -
--The six CLI-orchestrator skills now live under one canonical `cli-external-orchestration` hub: the hub holds no logic of its own and routes to a mode per executor. The change is invisible where it counts — the concrete executor names like `cli-opencode` keep working — but two of them stop being independently routable top-level identities, so anything that pointed at `cli-opencode` or `cli-claude-code` as standalone skills now resolves through the hub instead.
+-The six CLI-orchestrator skills now live under one canonical `system-cli-orchestration` hub: the hub holds no logic of its own and routes to a mode per executor. The change is invisible where it counts — the concrete executor names like `cli-opencode` keep working — but two of them stop being independently routable top-level identities, so anything that pointed at `cli-opencode` or `cli-claude-code` as standalone skills now resolves through the hub instead.
 -
 -&nbsp;
 -
@@ -168135,7 +168135,7 @@ index 3dae7424d97..00000000000
 +++ /dev/null
 @@ -1,5 +0,0 @@
 -{"type": "iteration", "iteration": 7, "mode": "research", "target_agent": "deep-research", "run": 7, "status": "complete", "focus": "Sync/mirror invocation + optimizer agent-definitions + graph leftover", "findingsCount": 4, "newInfoRatio": 0.9, "noveltyJustification": "Iteration 7 of the round-two lineage: fresh evidence on the post-remediation tree.", "keyQuestions": [], "answeredQuestions": [], "toolsUsed": ["Bash", "Read", "Write"], "timestamp": "2026-09-07T11:07:00.000Z"}
--{"type": "finding", "id": "f-iter007-001", "iteration": 7, "label": "pi/sync-agents-pi.cjs and pi/sync-prompts-pi.cjs have zero executable callers: not in commands/doctor/_routes.yaml runtime-mirrors (six invocations, no pi/), not in spec-kit-check.yml, only cli-pi skill doc references; .pi mirrors drift is CI- and doctor-invisible. Round one's 'codex/, pi/ (9 productive files + doctor wiring)' does not reproduce.", "sources": [".opencode/commands/doctor/_routes.yaml:167-186", ".opencode/skills/system-spec-kit/runtime/cli/pi/README.md", ".opencode/skills/cli-external-orchestration/cli-pi/"], "severity": "P1", "recommendation": "fix", "trust": "confirmed"}
+-{"type": "finding", "id": "f-iter007-001", "iteration": 7, "label": "pi/sync-agents-pi.cjs and pi/sync-prompts-pi.cjs have zero executable callers: not in commands/doctor/_routes.yaml runtime-mirrors (six invocations, no pi/), not in spec-kit-check.yml, only cli-pi skill doc references; .pi mirrors drift is CI- and doctor-invisible. Round one's 'codex/, pi/ (9 productive files + doctor wiring)' does not reproduce.", "sources": [".opencode/commands/doctor/_routes.yaml:167-186", ".opencode/skills/system-spec-kit/runtime/cli/pi/README.md", ".opencode/skills/system-cli-orchestration/cli-pi/"], "severity": "P1", "recommendation": "fix", "trust": "confirmed"}
 -{"type": "finding", "id": "f-iter007-002", "iteration": 7, "label": "optimizer/ (promote, replay-corpus, replay-runner, rubric, search .cjs + manifest) has zero production exec callers in the current tree \u2014 no command, no agent definition (.opencode/agents + /modes: zero optimizer mentions; round one's '3 agent-definition callers' is absent), no workflow; only the five cli vitest suites consume it.", "sources": [".opencode/skills/system-spec-kit/runtime/cli/optimizer/", ".opencode/skills/system-spec-kit/runtime/cli/tests/optimizer-promote.vitest.ts"], "severity": "P1", "recommendation": "remove", "trust": "confirmed"}
 -{"type": "finding", "id": "f-iter007-003", "iteration": 7, "label": "graph/migrate-generated-json.ts is a dead one-time migration: zero production importers (only tests/migrate-generated-json.vitest.ts:14); core/spec-root-registry.ts:105 is a ledger string; README + graph/README rows only \u2014 the same class as 007's removed migrate-deep-research-paths.ts.", "sources": [".opencode/skills/system-spec-kit/runtime/cli/graph/migrate-generated-json.ts", ".opencode/skills/system-spec-kit/runtime/cli/tests/migrate-generated-json.vitest.ts:14", ".opencode/skills/system-spec-kit/runtime/cli/core/spec-root-registry.ts:105"], "severity": "P1", "recommendation": "remove", "trust": "confirmed"}
 -{"type": "finding", "id": "f-iter007-004", "iteration": 7, "label": "codex/generate-command-routers.cjs has no exec caller \u2014 verified against commands/scripts/validate-command-references.cjs (grep 0; round one's 'filename-verified' premise does not hold); references are sk-doc command-contract.json + sk-create-command SKILL.md + codex/README + a fixture.", "sources": [".opencode/skills/system-spec-kit/runtime/cli/codex/generate-command-routers.cjs", ".opencode/commands/scripts/validate-command-references.cjs"], "severity": "P2", "recommendation": "remove", "trust": "confirmed"}
@@ -168453,7 +168453,7 @@ index 9d6e04d8689..00000000000
 -      "sources": [
 -        ".opencode/commands/doctor/_routes.yaml:167-186",
 -        ".opencode/skills/system-spec-kit/runtime/cli/pi/README.md",
--        ".opencode/skills/cli-external-orchestration/cli-pi/"
+-        ".opencode/skills/system-cli-orchestration/cli-pi/"
 -      ],
 -      "trust": "confirmed"
 -    },
@@ -168925,7 +168925,7 @@ index 8128919447e..00000000000
 -
 -1. Inventory: codex/ (README, generate-command-routers.cjs, sync-agents.cjs, sync-prompts.cjs), pi/ (README, sync-agents-pi.cjs, sync-prompts-pi.cjs), runtime-mirrors/ (README, command-scope.cjs, sync-runtime-mirrors.cjs). Exec-caller census for each over .opencode + .github (excluding specs/dist/node_modules).
 -2. Doctor route read (commands/doctor/_routes.yaml:167-186): runtime-mirrors target = SIX invocations — sync-runtime-mirrors.cjs --check, codex/sync-agents.cjs --check, codex/sync-prompts.cjs --check, agent-roster-mirror-check.cjs, command-catalog-mirror-check.cjs, bin/install-codex-hooks.mjs --check — NO pi/ entry. CI (spec-kit-check.yml, verified iteration 2): the first FIVE (no install-codex-hooks --check).
--3. pi/ sync scripts: caller census → only cli-external-orchestration/cli-pi skill docs (manual-testing-playbook ×4, references ×2) and pi/README itself; zero executable callers.
+-3. pi/ sync scripts: caller census → only system-cli-orchestration/cli-pi skill docs (manual-testing-playbook ×4, references ×2) and pi/README itself; zero executable callers.
 -4. optimizer/: exec-caller census for optimizer/{promote,replay-runner,replay-corpus,search,rubric}.cjs + optimizer-manifest.json — over .opencode/.github: zero exec hits (only deep-loop's own unrelated "optimizer"-concept mentions in playbooks/configs and one benchmark JSON). Agents/modes recensus (the round-one "3 agent-definition callers"): .opencode/agents + .opencode/modes contain ZERO mentions of "optimizer". The five cli vitest suites (tests/optimizer-{replay-corpus,search,replay-runner,rubric,promote}.vitest.ts) are the only consumers.
 -5. graph/ per-file: backfill-graph-metadata.ts — production callers confirmed: spec/repair-derived.cjs:40,319 (`run('node', ['--import', TSX_LOADER, BACKFILL, folder])`), doctor/assets/doctor-update.yaml:280 (`dist/graph/backfill-graph-metadata.js --active-only`), doctor/scripts/doctor-runtime-bootstrap.sh:59 (GRAPH_BACKFILL_DIST). migrate-generated-json.ts — importers: ONLY tests/migrate-generated-json.vitest.ts:14; core/spec-root-registry.ts:105 is a string row (ledger text, not an import); README + graph/README + a fixture mention only.
 -6. The dist-path scare (`.js` with no basename) from the first grep read was verified and RETRACTED — sed of the actual YAML lines shows the full path `dist/graph/backfill-graph-metadata.js`; the earlier output was a truncated grep display, not a broken reference.
@@ -168962,7 +168962,7 @@ index 8128919447e..00000000000
 -
 -## Sources
 -
--[SOURCE: .opencode/skills/system-spec-kit/runtime/cli/{codex,pi,runtime-mirrors}/ (ls + pi/README.md)] [SOURCE: .opencode/commands/doctor/_routes.yaml:167-186] [SOURCE: .github/workflows/spec-kit-check.yml (mirrors job)] [SOURCE: .opencode/skills/cli-external-orchestration/cli-pi/ (6 doc files)] [SOURCE: .opencode/skills/system-spec-kit/runtime/cli/optimizer/ (exec-caller census + README)] [SOURCE: .opencode/agents + .opencode/modes (zero optimizer mentions)] [SOURCE: .opencode/skills/system-spec-kit/runtime/cli/tests/optimizer-*.vitest.ts (5 files)] [SOURCE: .opencode/skills/system-spec-kit/runtime/cli/spec/repair-derived.cjs:40,319,465] [SOURCE: .opencode/commands/doctor/assets/doctor-update.yaml:271,280 + scripts/doctor-runtime-bootstrap.sh:59] [SOURCE: .opencode/skills/system-spec-kit/runtime/cli/graph/migrate-generated-json.ts + tests/migrate-generated-json.vitest.ts:14 + core/spec-root-registry.ts:105] [SOURCE: .opencode/skills/system-spec-kit/runtime/cli/codex/generate-command-routers.cjs + .opencode/commands/scripts/validate-command-references.cjs (grep 0)]
+-[SOURCE: .opencode/skills/system-spec-kit/runtime/cli/{codex,pi,runtime-mirrors}/ (ls + pi/README.md)] [SOURCE: .opencode/commands/doctor/_routes.yaml:167-186] [SOURCE: .github/workflows/spec-kit-check.yml (mirrors job)] [SOURCE: .opencode/skills/system-cli-orchestration/cli-pi/ (6 doc files)] [SOURCE: .opencode/skills/system-spec-kit/runtime/cli/optimizer/ (exec-caller census + README)] [SOURCE: .opencode/agents + .opencode/modes (zero optimizer mentions)] [SOURCE: .opencode/skills/system-spec-kit/runtime/cli/tests/optimizer-*.vitest.ts (5 files)] [SOURCE: .opencode/skills/system-spec-kit/runtime/cli/spec/repair-derived.cjs:40,319,465] [SOURCE: .opencode/commands/doctor/assets/doctor-update.yaml:271,280 + scripts/doctor-runtime-bootstrap.sh:59] [SOURCE: .opencode/skills/system-spec-kit/runtime/cli/graph/migrate-generated-json.ts + tests/migrate-generated-json.vitest.ts:14 + core/spec-root-registry.ts:105] [SOURCE: .opencode/skills/system-spec-kit/runtime/cli/codex/generate-command-routers.cjs + .opencode/commands/scripts/validate-command-references.cjs (grep 0)]
 -
 -## Next Iteration
 -
@@ -169316,7 +169316,7 @@ index 1bce4d49fab..00000000000
 -- `.opencode/plugins/` (system-speckit-completion.js) [9]
 -- `.github/workflows/` (spec-kit-check.yml, markdown-link-integrity.yml:29, command-tree-parity.yml, strict-pass-freshness-report.yml, routing-registry-drift.yml:88-96) [4,5,7,8]
 -- `.opencode/agents/` + `.opencode/modes/` (optimizer: zero mentions) [7]
--- Sibling skills (sk-code, sk-doc, system-deep-loop, system-skill-advisor, cli-external-orchestration/cli-pi) [1,4,6,7,9]
+-- Sibling skills (sk-code, sk-doc, system-deep-loop, system-skill-advisor, system-cli-orchestration/cli-pi) [1,4,6,7,9]
 -
 -<!-- /ANCHOR:caller-surfaces -->
 -<!-- ANCHOR:gaps -->
@@ -187305,7 +187305,7 @@ index 4a5a038abd9..00000000000
 -
 -## What exists (the governed corpus, measured)
 -
--- **2,874 packets** carry `implementation-summary.md` under specs/ (excluding research/ subtrees). **1,790 (62.2%)** carry the all-zero `sha256:0000…` fingerprint — the value `validation-rules.md:113` defines as "never recorded". 1,084 (37.8%) carry real fingerprints (samples: `specs/cli-external-orchestration/028-cli-hub-rename/002-advisor-realign` = `sha256:56e8ccee`, `065-retire-gemini-devin-route` = `sha256:64a04b8b`, `z_archive/021-cli-gemini-deprecation/002-…` = `sha256:b93242c5`).
+-- **2,874 packets** carry `implementation-summary.md` under specs/ (excluding research/ subtrees). **1,790 (62.2%)** carry the all-zero `sha256:0000…` fingerprint — the value `validation-rules.md:113` defines as "never recorded". 1,084 (37.8%) carry real fingerprints (samples: `specs/system-cli-orchestration/028-cli-hub-rename/002-advisor-realign` = `sha256:56e8ccee`, `065-retire-gemini-devin-route` = `sha256:64a04b8b`, `z_archive/021-cli-gemini-deprecation/002-…` = `sha256:b93242c5`).
 -- The 035 track (this research's home) = 5 packets (001-005), ALL: `<!-- SPECKIT_LEVEL: 2 -->`, unticked/ticked tasks = 20/3, criteria-mention counts 3/6, all-zero fingerprints, identical 10-doc layouts (spec, plan, tasks, acceptance-criteria, implementation-summary, goal, description.json, graph-metadata.json, research/, scratch/).
 -- 005 (this packet): criteria ledger = 5 AC rows (`grep -cE "^\| *AC-"` = 5); its own protocol: "every row below is `Met`, `Waived` or `Superseded`" (`acceptance-criteria.md:65-73`), waiver requires a named ADR, "an unbacked waiver is treated as an unmet criterion" (:72-74); closure statement: "**Closeable:** No" (:83-84), "Written when the packet is closed, not before" (:85); continuity frontmatter: `recent_action: "Authored the acceptance criteria for this packet"`, `next_safe_action: "Meet the open criteria as the lane runs"` (:22-23), `last_updated_by: "claude-fable-5-1"`, fingerprint = zero (:25-26); placeholder residue in implementation-summary.md: **0**.
 -
@@ -213395,7 +213395,7 @@ index b8f2488b9d9..00000000000
 -
 -Regenerate each of the 27 packets below with the same three-step sequence: stamp the fingerprint, run `generate-description.js`, run `backfill-graph-metadata.js`, then validate `--strict` before moving to the next packet.
 -
--- [x] T006 [P] `specs/cli-external-orchestration/z_archive/006-cli-skill-improved-prompting`
+-- [x] T006 [P] `specs/system-cli-orchestration/z_archive/006-cli-skill-improved-prompting`
 -- [x] T007 [P] `specs/sk-doc/z_archive/005-sk-doc-changelog-template`
 -- [x] T008 [P] `specs/system-deep-loop/z_archive/022-sk-deep-research-evolution/008-sk-deep-research-review-split`
 -- [x] T009 [P] `specs/system-deep-loop/z_archive/029-deep-loop-runtime/013-deep-loop-workflow-integrity-audit`
@@ -214444,7 +214444,7 @@ index 9dfd2f470a3..00000000000
 -
 -| File Path | Change Type | Description |
 -|-----------|-------------|-------------|
--| `title:` line of `spec.md`, `plan.md`, `tasks.md`, `implementation-summary.md` across 929 in-scope packets under `specs/system-speckit/` (742), `specs/system-deep-loop/` excluding 036 (67), `specs/system-skill-advisor/` (31), `specs/cli-external-orchestration/` (31), `specs/sk-prompt/` (20), `specs/sk-doc/` excluding 051 and 052 (12), `specs/sk-git/` (11), `specs/mcp-tooling/` (8), `specs/sk-code/` (7) | Modify | Strip the provenance token, keep the rest of the title |
+-| `title:` line of `spec.md`, `plan.md`, `tasks.md`, `implementation-summary.md` across 929 in-scope packets under `specs/system-speckit/` (742), `specs/system-deep-loop/` excluding 036 (67), `specs/system-skill-advisor/` (31), `specs/system-cli-orchestration/` (31), `specs/sk-prompt/` (20), `specs/sk-doc/` excluding 051 and 052 (12), `specs/sk-git/` (11), `specs/mcp-tooling/` (8), `specs/sk-code/` (7) | Modify | Strip the provenance token, keep the rest of the title |
 -| `description.json`, `graph-metadata.json` per touched packet | Modify | Regenerated so the title stays reflected |
 -| `.opencode/skills/system-spec-kit/runtime/cli/rules/check-placeholders.sh` | Modify | Add the third `PLACEHOLDER_FILLED` class for a `title:` line carrying `[template:level` |
 -| `.opencode/skills/system-spec-kit/runtime/cli/test-fixtures/002-valid-level1/{spec,plan,tasks,implementation-summary}.md` | Modify | Strip the token so the "No placeholders" pass fixture stays a pass |

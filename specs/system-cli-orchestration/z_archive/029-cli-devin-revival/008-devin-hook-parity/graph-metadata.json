@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/029-cli-devin-revival/008-devin-hook-parity",
+  "spec_folder": "system-cli-orchestration/z_archive/029-cli-devin-revival/008-devin-hook-parity",
+  "parent_id": "system-cli-orchestration/z_archive/029-cli-devin-revival",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "devin hook parity",
+      "devin hooks.v1.json",
+      "devin postcompaction adapter",
+      "devin task-dispatch-guard",
+      "devin hook parity plan",
+      "devin hook parity tasks",
+      "devin hook parity adr",
+      "devin hooks.v1.json discovery",
+      "devin hook parity summary",
+      "devin hooks.v1.json full coverage"
+    ],
+    "key_topics": [
+      "devin",
+      "hook",
+      "parity",
+      "hooks",
+      "json",
+      "postcompaction",
+      "adapter",
+      "task-dispatch-guard",
+      "plan",
+      "tasks",
+      "adr",
+      "discovery"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".devin/hooks.v1.json",
+      ".claude/settings.json",
+      "dist/hooks/devin/session-stop.js",
+      "hooks/devin/README.md",
+      ".opencode/skills/system-spec-kit/runtime/hooks/devin/README.md",
+      ".codex/hooks.json",
+      ".devin/config.json",
+      "runtime/hooks/devin/README.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.v1.json",
+        "kind": "config",
+        "path": ".devin/hooks.v1.json",
+        "source": "derived"
+      },
+      {
+        "name": "settings.json",
+        "kind": "config",
+        "path": ".claude/settings.json",
+        "source": "derived"
+      },
+      {
+        "name": "session-stop.js",
+        "kind": "code",
+        "path": "dist/hooks/devin/session-stop.js",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "hooks/devin/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.json",
+        "kind": "config",
+        "path": ".codex/hooks.json",
+        "source": "derived"
+      },
+      {
+        "name": "config.json",
+        "kind": "config",
+        "path": ".devin/config.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Build",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parallel Opportunities",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Success Criteria",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Checklist",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Execution Rules",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Resolve Phase",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "This repo enforces its scope-lock and quality discipline through 7 shared runtime-neutral guard cores, each with existing Claude and OpenCode transports",
+    "created_at": "2026-07-24T06:43:36.045Z",
+    "last_save_at": "2026-12-11T15:09:12.253Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:33c256372a28c7ba1a39aca288565c461ec1f52ef9931bc70060a884b62da3ed",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5c093b7aebb705569fffe4ab13050c17dc074aa36186c8c325b7c44b02f35551",
+      "plan.md": "4ae55388e0c60b4432b279e643da82be47f942787da1b306a49bcd93355b82cc",
+      "tasks.md": "607015009d1a31f62beeea8a77d507bb4e8184091de90c4e22c09ad69927454b",
+      "decision-record.md": "5c6cbb74fbd30a6c216f871c97a5b1a43e387dd8b7242f60f037c4bb0eee1623",
+      "implementation-summary.md": "6f05c9139ef613426f269d21ca5796bcef1852f007c46e4462a4aa6f7c96766f"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

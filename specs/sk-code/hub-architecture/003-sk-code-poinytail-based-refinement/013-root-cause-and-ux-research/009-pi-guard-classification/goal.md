@@ -58,7 +58,7 @@ Frozen choices. Changing one is an amendment.
 - [x] `npx vitest run --config .skilled/hooks/vitest.config.ts .skilled/hooks/dispatch/lib/dispatch-audit.test.mjs .skilled/hooks/dispatch/pi/dispatch-preflight-lint.test.ts 2>&1 | grep -c 'Tests  117 passed (117)'`, run from the repository root, prints 1.
 - [x] `node --test --test-reporter=tap .skilled/hooks/dispatch/lib/dispatch-rule-checks.test.mjs 2>&1 | grep -E '^# (pass|fail)'`, run from the repository root, prints `# pass 20` and `# fail 0`.
 - [x] `grep -c 'alias or path' .skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts`, run from the repository root, prints 0.
-- [x] `grep -c 'shell `-c` wrapper' .skilled/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md .skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md`, run from the repository root, prints 1 for each file.
+- [x] `grep -c 'shell `-c` wrapper' .skilled/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md .skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md`, run from the repository root, prints 1 for each file.
 - [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/009-pi-guard-classification --strict`, run from the repository root, prints RESULT: PASSED.
 <!-- /ANCHOR:completion -->
 
@@ -78,7 +78,7 @@ and findings belong here.
 | Baseline | Done | Inspector plus Pi suites 111 passed |
 | Negative rows | Done | 2 failed, then passed after the command-position rule (113) |
 | Wrapper rows | Done | 4 failed, then passed after the inspector unwrap (117) |
-| Resolver | Done | Rule-checks failed its `bash -c` jev case after the unwrap; passed 20 of 20 after the resolver fix |
+| Resolver | Done | Rule-checks failed its `bash -c` case after the unwrap; passed 20 of 20 after the resolver fix |
 | Deny text | Done | New assertion failed, then passed |
 | Docs | Done | Both validate with 0 issues |
 

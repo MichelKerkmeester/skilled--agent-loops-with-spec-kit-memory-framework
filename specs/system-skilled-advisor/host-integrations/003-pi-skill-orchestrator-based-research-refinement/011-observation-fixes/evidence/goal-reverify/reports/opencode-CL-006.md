@@ -4,7 +4,7 @@ Reading the scenario done. Running preliminary environment checks (read-only), t
 No trust-grant or live socket env vars are set. Running the scenario block verbatim now.
 Block run complete — all four signals printed. One supplementary read-only observation to capture step 1's pipeline exit code explicitly and document sock-dir state, then env restore.
 RESULT: PASS | scenario=CL-006 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

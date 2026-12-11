@@ -15,20 +15,20 @@ Resource map: resource-map.md not present; skipping coverage gate.
 Lineage context refresh: 6 iterations, 29 key findings, 6 open questions in the registry.
 Next focus: Over-engineering in .skilled/skills/system-deep-loop (no release-note claim needed; name the release that added each surface via git log --diff-filter=A --format='%h %ad %s' -- <path> | tail -1). For each candidate, count live production callers (not tests) with rg and say what breaks if it is removed: (a) divergent pivot (runtime/lib/deep-loop/divergent-pivot.ts, deep-research/scripts/divergent-research-pivot.ts); (b) legacy projections and the legacy watermark path; (c) idea lifecycle (idea_observed/promoted/rejected, rejected-pattern cache); (d) observability-events.jsonl plus orchestration-status.log, two telemetry streams; (e) the wave planner and reference_only_appendix wave orchestration; (f) if_cli_copilot branches for a kind that does not exist. Also check deep-ai-council for code with no caller. Report a cut list with evidence.
 
-Research Topic: Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-loop cluster: .skilled/skills/cli-external-orchestration/**, .skilled/skills/cli-classifier/**, .skilled/skills/system-deep-loop/** and .skilled/commands/deep/**. Find seven types: drift (release note vs code vs docs), misalignment with sk-code, sk-doc or Skilled canon, bugs (each with a repro command or failing check), improvement, operator and AI-user UX, over-engineering (name what breaks if removed), extension. Each finding states type, severity P0/P1/P2, a [SOURCE: path:line] you opened this iteration, the release that introduced it, confidence and a verify command. Release notes: .skilled/changelog/skilled/v4.0.*.md. Tags: v4.0.0.0 3fed08373e, .1 bcb775402e, .2 7980001709, .3 c9bd4b156c, .4-.10 4d8f403355, .11 e2b2e393fa, .12 7fecd5f219, .13 42b41dd286, .14 bb9b9d1c09, .15 22c3a9b2c7, .16 f459b06479, v4.0.1.0 6a93a2cfeb, v4.0.2.0 51f70a0317; always path-limit git diff. Read-only outside your research folder.
+Research Topic: Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-loop cluster: .skilled/skills/system-cli-orchestration/**, .skilled/skills/system-deep-loop/** and .skilled/commands/deep/**. Find seven types: drift (release note vs code vs docs), misalignment with sk-code, sk-doc or Skilled canon, bugs (each with a repro command or failing check), improvement, operator and AI-user UX, over-engineering (name what breaks if removed), extension. Each finding states type, severity P0/P1/P2, a [SOURCE: path:line] you opened this iteration, the release that introduced it, confidence and a verify command. Release notes: .skilled/changelog/skilled/v4.0.*.md. Tags: v4.0.0.0 3fed08373e, .1 bcb775402e, .2 7980001709, .3 c9bd4b156c, .4-.10 4d8f403355, .11 e2b2e393fa, .12 7fecd5f219, .13 42b41dd286, .14 bb9b9d1c09, .15 22c3a9b2c7, .16 f459b06479, v4.0.1.0 6a93a2cfeb, v4.0.2.0 51f70a0317; always path-limit git diff. Read-only outside your research folder.
 Iteration: 7 of 10
 Focus Area: Over-engineering in .skilled/skills/system-deep-loop (no release-note claim needed; name the release that added each surface via git log --diff-filter=A --format='%h %ad %s' -- <path> | tail -1). For each candidate, count live production callers (not tests) with rg and say what breaks if it is removed: (a) divergent pivot (runtime/lib/deep-loop/divergent-pivot.ts, deep-research/scripts/divergent-research-pivot.ts); (b) legacy projections and the legacy watermark path; (c) idea lifecycle (idea_observed/promoted/rejected, rejected-pattern cache); (d) observability-events.jsonl plus orchestration-status.log, two telemetry streams; (e) the wave planner and reference_only_appendix wave orchestration; (f) if_cli_copilot branches for a kind that does not exist. Also check deep-ai-council for code with no caller. Report a cut list with evidence.
 Remaining Key Questions: - Single-executor dispatch: which if_cli_* branches in .skilled/commands/deep/assets/deep-research-auto.yaml and deep-review-auto.yaml carry placeholder, field-name or ordering defects that would break or mislabel a run?
-- Hub canon (v4.0.1.0): do the cli-external-orchestration and cli-classifier hubs and every mode follow the parent-hub canon and the rule that each skill routes from its own ROUTER.md?
+- Hub canon (v4.0.1.0): do the system-cli-orchestration hub and every mode follow the parent-hub canon and the rule that each skill routes from its own ROUTER.md?
 - Over-engineering: which system-deep-loop runtime surfaces (divergent pivot, legacy projection, idea lifecycle, observability, wave planner) have no live caller or test, and what would break if each were removed?
 - UX: which steps of deep-research-auto.yaml, deep-research-presentation.txt or the cli-*/SKILL.md dispatch rules are unclear, contradictory or impossible to execute for the operator or an AI user?
 - Extension: which concrete extensions of the fan-out runner, the executor registry or ai-council would remove the manual steps and defects found in this cluster?
 - Executor failure handling (v4.0.0.3, v4.0.0.16): when a CLI executor returns a quota error (devin resource_exhausted) or a builder throws, what does the single-executor workflow record, and can a run change executor without archiving its research tree?
 Carried-Forward Open Questions:
 - Single-executor dispatch: the *ordering* and *missing-branch* defects are now evidenced, but the (iteration 1)
-- Convergence, write containment, cli-classifier/cli-jev, hub canon, over-engineering beyond the (iteration 1)
+- Convergence, write containment, hub canon, over-engineering beyond the (iteration 1)
 - Mode retirement (v4.0.0.7): not started. (iteration 1)
-- Convergence (`convergence.cjs`, `reduce-state.cjs` vs `convergence.md`), write containment/lane resume, `cli-classifier`/`cli-jev`, hub canon, over-engineering beyond the census case — all still open. (iteration 2)
+- Convergence (`convergence.cjs`, `reduce-state.cjs` vs `convergence.md`), write containment/lane resume, hub canon, over-engineering beyond the census case — all still open. (iteration 2)
 - Single-executor dispatch: which `if_cli_*` branches in `deep-research-auto.yaml` and `deep-review-auto.yaml` carry placeholder, field-name or ordering defects? (deferred from iteration 1) (iteration 2)
 - Where does `check-review-findings.js` / `check-review-final-line.js` live (v4.0.0.6 names them in "the review mode's `scripts/` folder"), and does it enforce the `Case:` line on saved reviews? Not found at two guessed `sk-code/scripts` and `sk-code/assets/scripts` paths. (iteration 2)
 - Executor failure handling: quota errors and builder throws under the single-executor workflow. (iteration 2)
@@ -39,10 +39,8 @@ Carried-Forward Open Questions:
 - Write containment and lane resume (v4.0.0.16): does `runtime/lib/deep-loop/write-containment.ts` (iteration 3)
 - NEW — `stopPolicy: max-iterations` makes convergence telemetry-only. Is there a config value or (iteration 3)
 - Extension: what would remove the manual steps and defects found in this cluster. (iteration 3)
-- `cli-classifier` and `cli-jev` (v4.0.0.2, v4.0.0.3, v4.0.1.0): router phrases, Jev feature (iteration 3)
-- Hub canon (v4.0.1.0): parent-hub canon across `cli-external-orchestration` and `cli-classifier`. (iteration 3)
+- Hub canon (v4.0.1.0): parent-hub canon across `system-cli-orchestration`. (iteration 3)
 - UX: which steps of `deep-research-auto.yaml` are unclear, contradictory or impossible. (iteration 3)
-- `cli-classifier` / `cli-jev`: router phrases, Jev feature switches, stored-key behaviour. (iteration 4)
 - UX: which steps of `deep-research-auto.yaml` / `deep-research-presentation.txt` are unclear, (iteration 4)
 - NEW — does anything validate the `containment.mode` value in `deep-research-config.json` for (iteration 4)
 - Executor failure handling: quota errors (devin `resource_exhausted`) and builder throws under (iteration 4)
@@ -50,7 +48,7 @@ Carried-Forward Open Questions:
 - Extension: what concrete change removes the manual steps and defects in this cluster. (iteration 4)
 - NEW — F5's class: is there any validator that compares `ROUTER.md` frontmatter version and the (iteration 5)
 - UX: which steps of `deep-research-auto.yaml`, `deep-research-presentation.txt` or the (iteration 5)
-- Hub canon beyond the classifier: do `cli-external-orchestration` and its seven modes follow the (iteration 5)
+- Hub canon: do `system-cli-orchestration` and its seven modes follow the (iteration 5)
 - Extension: what removes the manual steps and defects in this cluster? F1 and F3 now suggest one: (iteration 5)
 - Over-engineering: which system-deep-loop runtime surfaces have no live caller or test? (iteration 5)
 - **Over-engineering:** unresolved in the other direction — this iteration *falsified* one removal candidate (`mode-registry` `aliases` is live, F3) but the divergent pivot, legacy projection, idea lifecycle, observability and wave planner surfaces remain uncensused. (iteration 6)

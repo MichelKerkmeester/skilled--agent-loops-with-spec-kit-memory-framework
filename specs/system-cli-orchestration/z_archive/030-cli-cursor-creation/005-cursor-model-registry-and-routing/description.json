@@ -1,0 +1,28 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/030-cli-cursor-creation/005-cursor-model-registry-and-routing",
+  "description": "`sk-prompt/prompt-models` is this repo's canonical registry of per-model prompt-craft profiles (`assets/model-profiles.json` +",
+  "keywords": [
+    "sk-prompt",
+    "prompt-models",
+    "repo",
+    "canonical",
+    "registry",
+    "per-model",
+    "prompt-craft",
+    "profiles",
+    "assets",
+    "model-profiles",
+    "json"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.648Z",
+  "specId": "005",
+  "folderSlug": "cursor-model-registry-and-routing",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "030-cli-cursor-creation"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

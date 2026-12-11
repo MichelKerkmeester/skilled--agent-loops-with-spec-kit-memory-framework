@@ -195,7 +195,7 @@
     ],
     "causal_summary": "Make the gate block the thing it can fairly block: the packets a change",
     "created_at": "2026-08-30T06:31:14.942Z",
-    "last_save_at": "2026-11-10T05:48:04.255Z",
+    "last_save_at": "2026-12-11T15:09:21.094Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -204,13 +204,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:29f275cd509098323b38f6382e6b470a9317e7a38a74468aa05dbab65e1cd8d7",
+    "source_fingerprint": "sha256:414e5bef61e0d6f710cba7472cfc62fd22b33f8656999f27eb4003bfed387c19",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "4682a8765e0655d700716596f09e7bde7761a071cfd9054d36b6a6f9b19ce9c2",
       "plan.md": "6c7bcb15ae2f1db7e6d51f27dcd0e8235521296f517aead718dff2eb3bcb8645",
-      "tasks.md": "496f2797d45cf03f352b4ccbf89837e3e7eb9a9f0d98f5489b7312ad407eabb1",
-      "implementation-summary.md": "5c933050e327d1589a2e030cac82edc83b0e9a276eb561685489add43d4790fd"
+      "tasks.md": "28a8d2f87bd60c25bc86787f37919815f1fbe9213027b207c974e1dad1b1bf43",
+      "implementation-summary.md": "dfd38f7b082793fed420f552d5e670ae33415c91e859ac7cdea9631aa6ec8aa6"
     },
     "last_active_child_id": null,
     "last_active_at": null

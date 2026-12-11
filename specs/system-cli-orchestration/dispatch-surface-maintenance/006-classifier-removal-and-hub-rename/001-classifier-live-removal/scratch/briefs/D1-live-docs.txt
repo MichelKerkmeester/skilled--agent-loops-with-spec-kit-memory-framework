@@ -1,0 +1,52 @@
+TASK D1: remove every mention of the retired classifier from these live docs.
+
+FILES (only these):
+- .claude/agents/orchestrate.md
+- .claude/hooks/README.md
+- .codex/agents/orchestrate.toml
+- .devin/hooks/README.md
+- .dsh/agents/orchestrate.patch.yml
+- .dsh/plugins/repo-guards/README.md
+- .dsh/plugins/repo-guards/adapters/README.md
+- .opencode/plugins/ARCHITECTURE.md
+- .opencode/plugins/README.md
+- .opencode/plugins/tests/README.md
+- .pi/agents/orchestrate.md
+- .pi/extensions/README.md
+- .skilled/agents/orchestrate.md
+- .skilled/hooks/README.md
+- .skilled/hooks/coverage-rationale.md
+- .skilled/hooks/injection-contract.md
+- .skilled/skills/README.txt
+- .vibe/agents/orchestrate.toml
+- .vibe/plugins/README.md
+- README.md
+- SECURITY.md
+
+WHAT TO REMOVE: any mention of cli-classifier, cli-jev, Jev / jev / jev-mcp / JEV_* switches,
+Typesafe, the classifier injection screen (classifier-injection-screen, "injection screen",
+SYSTEM_INJECTION_SCREEN_DISABLED, the fetched-web-text injection advisory), and the citation drift
+Jev advisory/arm (--jev, --advise, the labels draw and comparators). These features and files are
+already deleted from the repository.
+
+HOW:
+- A table row, list item, tree line, paragraph or section that exists only for a removed feature:
+  delete it whole. Keep tables, lists and code fences well formed after the deletion.
+- A sentence that mentions a removed feature next to live content: rewrite it so the live content
+  stays and the mention goes. Do not write "was removed", "deprecated" or "no longer" notes.
+- A mention used only as an example (a path, a skill name, a packet name): swap in a real example
+  that still exists in the repository (check with ls), for instance cli-codex or cli-opencode.
+- A count that included a removed item (for example "17 plugins", "eight hubs", "nine modes"):
+  correct the number.
+- The citation drift scan keeps only its census mode (counting dead file:line citations); describe
+  just that in its docs.
+- Agent files (orchestrate.md/.toml/.yml in each runtime folder): remove the classifier route the
+  same way in each copy so the copies stay identical in meaning.
+Do not touch frontmatter version fields. Do not edit any other file.
+
+VERIFY (from the repository root):
+  rg -n -i "cli-classifier|cli-jev|\bjev|jev\b|JEV_|typesafe|classifier-injection|injection[ -_]screen|INJECTION_SCREEN" <each file above>
+  must print nothing. For every edited .md file under .skilled/skills/, also run
+  python3 .skilled/skills/sk-doc/shared/scripts/validate_document.py <file> --blocking-only ; echo exit=$?
+  and report any file whose exit is not 0 together with whether the same command failed on
+  `git show HEAD:<file>` copied to a temp file (pre-existing) or not.

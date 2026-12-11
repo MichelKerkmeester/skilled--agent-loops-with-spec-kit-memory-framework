@@ -63,7 +63,7 @@ _memory:
 - [x] T005 Give the documentation hub the phrasings people use rather than internal labels (`.opencode/skills/sk-doc/graph-metadata.json`) - evidence: `e96760aa3b`, 21 lines
 - [x] T006 Sweep all 84 declared hub signals for the reach-then-drop shape - evidence: five found, four given a stage-two class in `add6602050`
 - [x] T007 Change the executor override to lift the hub instead of inserting a routeless rank-one entry (`.../lib/scorer/executor-delegation.ts`) - evidence: `aa11c2b622`
-- [x] T008 Rebuild executor routing around the compiled route (`.opencode/skills/cli-external-orchestration/hub-router.json`) - evidence: `aa11c2b622`, 47 lines
+- [x] T008 Rebuild executor routing around the compiled route (`.opencode/skills/system-cli-orchestration/hub-router.json`) - evidence: `aa11c2b622`, 47 lines
 - [x] T009 Re-scope the phase after Gate B invalidated its premise (`spec.md`) - evidence: `b3de2effda`, 42 lines
 <!-- /ANCHOR:phase-2 -->
 
@@ -77,7 +77,7 @@ _memory:
 - [x] T012 Regenerate compiled-route manifests with each routing edit - evidence: freshness reports `fresh` for all five hubs, re-run 2026-09-02
 - [x] T013 Re-pin canary digests from the files and confirm a stale digest still fails - evidence: five canaries exit 0, re-run 2026-09-02
 - [x] T014 Record what keyword ownership cannot reach - evidence: the 94-row bucket named in `spec.md` section 2 and in `goal.md`
-- [x] T015 Re-verify the after state of the bare executor names - evidence: six bare names return `cli-external-orchestration` at rank one with a compiled route, re-run 2026-09-02
+- [x] T015 Re-verify the after state of the bare executor names - evidence: six bare names return `system-cli-orchestration` at rank one with a compiled route, re-run 2026-09-02
 <!-- /ANCHOR:phase-3 -->
 
 ---

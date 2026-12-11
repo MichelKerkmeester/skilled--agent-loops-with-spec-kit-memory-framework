@@ -36,7 +36,7 @@ One row for each entry in this folder.
 | `prompts/*.md` | generated pointer stub | `.skilled/commands/**/*.md` | Yes. `sync-prompts-vibe.cjs --check` |
 | `plugins/repo-guards/` | authored here | none | No. Most scripts import a core under `.skilled/` at run time, and `session-cleanup.mjs` loads `.opencode/plugins/session-cleanup.js`, so a core change needs no copy |
 | `plugins/README.md` | authored here | `hooks.toml` and `.opencode/plugins/` | Yes, by hand. It maps each plugin to the entry that does its job, so a new plugin or entry needs a row. Vibe reads each direct subdirectory as a plugin, so this file never loads |
-| `manual-testing-playbook` | hand-made relative symlink | `../.skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook` | No. The link holds no content of its own |
+| `manual-testing-playbook` | hand-made relative symlink | `../.skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook` | No. The link holds no content of its own |
 | `README.md` | authored here | none | Yes, by hand. No check reads it |
 | `SYNC.md` | authored here | none | Yes, by hand. No check reads this table |
 
@@ -176,7 +176,7 @@ The three tree checks print a `PASS` line and exit 0 in sync. The roster check e
 | [`hooks.toml`](./hooks.toml) | The 18 hook entries this folder loads |
 | [`manual-testing-playbook.md`](./manual-testing-playbook/manual-testing-playbook.md) | The Vibe playbook and its scenario verdicts |
 | [`../.skilled/hooks/README.md`](../.skilled/hooks/README.md) | The hook cores and the switch index |
-| [`runtime-folder-and-sync.md`](../.skilled/skills/cli-external-orchestration/cli-mistral-vibe/references/runtime-folder-and-sync.md) | The folder contract, the trust gate, the VIBE_HOME rules and the skill precedence note |
+| [`runtime-folder-and-sync.md`](../.skilled/skills/system-cli-orchestration/cli-mistral-vibe/references/runtime-folder-and-sync.md) | The folder contract, the trust gate, the VIBE_HOME rules and the skill precedence note |
 | [`../.dsh/SYNC.md`](../.dsh/SYNC.md) | A sibling manifest that uses the same split |
 | [`../AGENTS.md`](../AGENTS.md) | The shared instructions a session loads |
 

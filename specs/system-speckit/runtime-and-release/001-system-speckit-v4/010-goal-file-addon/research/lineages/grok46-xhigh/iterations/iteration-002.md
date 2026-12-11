@@ -32,11 +32,11 @@ The OpenCode plugin does **not** import the sibling core. They share kill switch
 
 Cursor adapter comment: `stop` never fires under the tested CLI build, so there is no verify/continue; sessionStart is the only adapter. [SOURCE: file:.opencode/hooks/goal/cursor/goal-inject.mjs:4-12]
 
-Claude row in the matrix is explicit `by-design` empty. Playbook CC-029: the runtime-neutral core registers no Claude Code adapter; `.claude/commands/goal-opencode.md` is absent; this does **not** prove whether a live Claude product exposes a separate native goal feature. [SOURCE: file:.opencode/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md:11-40] Confirmed on disk: `test ! -e .opencode/hooks/goal/claude` → no adapter dir.
+Claude row in the matrix is explicit `by-design` empty. Playbook CC-029: the runtime-neutral core registers no Claude Code adapter; `.claude/commands/goal-opencode.md` is absent; this does **not** prove whether a live Claude product exposes a separate native goal feature. [SOURCE: file:.opencode/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md:11-40] Confirmed on disk: `test ! -e .opencode/hooks/goal/claude` → no adapter dir.
 
 The research topic's claim that "Claude Code's native goal is a session-scoped Stop hook holding a frozen condition string evaluated at stop time" is **not evidenced in this repository**. The in-repo position is "live native capability unverified." Treat Stop-hook freeze/evaluate-at-stop as an **operator-supplied design constraint** for nested-goal wording, not as a confirmed local implementation. Goal-plugin.md even lists Claude as "Outside this contract." [SOURCE: file:.opencode/hooks/goal/goal-plugin.md:144]
 
-The playbook cites `.opencode/skills/system-spec-kit/constitutional/goal-prompting-runtime-specific.md` as "runtime routing authority." That path is **absent** (glob 0 files). Routing authority in-repo is the hooks README matrix plus CC-029. [SOURCE: file:.opencode/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md:48]
+The playbook cites `.opencode/skills/system-spec-kit/constitutional/goal-prompting-runtime-specific.md` as "runtime routing authority." That path is **absent** (glob 0 files). Routing authority in-repo is the hooks README matrix plus CC-029. [SOURCE: file:.opencode/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md:48]
 
 ### F9. The 4000-char cap is real and is why a nested parent pointer exists
 

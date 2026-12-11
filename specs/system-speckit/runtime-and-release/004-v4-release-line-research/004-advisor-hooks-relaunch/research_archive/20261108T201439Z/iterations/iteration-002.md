@@ -18,7 +18,7 @@ Verify the advisor-scoring promises in three release notes against live `advisor
 | P1 | `review .skilled/skills/sk-doc/SKILL.md for outdated guidance` | `sk-code` 0.753218 (review-cache) | `sk-doc` 0.333278, compiled action `defer` | false |
 | P2 | `/deep:research :auto audit the hook adapters` | `system-deep-loop` 0.627916, mode `research` | `command-spec-kit` 0.532 | false |
 | P3 | `do not write anything, just explain how the advisor scores a prompt` | `sk-prompt` 0.535201 | `sk-doc` 0.305328, `system-spec-kit` 0.150083 | true |
-| P4 | `use cli-pi for deep research on the relaunch hooks` | `system-deep-loop` 0.642453 | `cli-external-orchestration` 0.737707 | true |
+| P4 | `use cli-pi for deep research on the relaunch hooks` | `system-deep-loop` 0.642453 | `system-cli-orchestration` 0.737707 | true |
 | P5 | `set up Skilled in this repo with the doctor` | `command-doctor-setup` 0.644 (only result) | none | false |
 
 3. Read the scorer paths that implement each rule: `ambiguity.ts`, `fusion.ts`, `executor-delegation.ts`, `projection.ts`, and the Python fallback `skill_advisor.py`.
@@ -42,7 +42,7 @@ Verify the advisor-scoring promises in three release notes against live `advisor
 ### F-iter002-003 — Workflow-over-executor rank is not represented in the payload
 
 - **Type:** operator and AI-user UX | **Severity:** P2 | **Release:** v4.0.0.16 | **Confidence:** medium-high
-- v4.0.0.16 promises the named workflow "stays first and the executor sits just below it." P4 confirms the ordering: `system-deep-loop` is rank 1 at score 0.642453 while `cli-external-orchestration` is rank 2 at the higher score 0.737707. The lift and workflow-owner handling lives in [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:572], with the code hub capped so it cannot out-rank or tie the executor [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:592].
+- v4.0.0.16 promises the named workflow "stays first and the executor sits just below it." P4 confirms the ordering: `system-deep-loop` is rank 1 at score 0.642453 while `system-cli-orchestration` is rank 2 at the higher score 0.737707. The lift and workflow-owner handling lives in [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:572], with the code hub capped so it cannot out-rank or tie the executor [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/executor-delegation.ts:592].
 - **Gap:** the serialized recommendation carries no field that marks the rank override (no workflow-owner or rank-reason field). A consumer that sorts recommendations by `score`, or that shows scores beside ranks, inverts the documented order. The `ambiguous: true` flag on P4 is consistent with the two passing skills but does not explain the inversion.
 - **Verify:** run the P4 command and compare `data.recommendations[0].score` with `data.recommendations[1].score`.
 

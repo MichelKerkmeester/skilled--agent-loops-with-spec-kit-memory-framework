@@ -194,7 +194,7 @@
     ],
     "causal_summary": "OpenCode sessions carry a passive session-goal system: `mk-goal.js` injects an `[activegoal:<goalId>]…[/activegoal]` block every turn via `experimental.chat.system.transform`, and `/goal:goal-opencode` is the manage surface",
     "created_at": "2026-07-28T17:24:37.208Z",
-    "last_save_at": "2026-11-15T07:08:31.708Z",
+    "last_save_at": "2026-12-11T15:08:50.052Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -203,11 +203,11 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:a5a39fdafed11e84ed53a54a69c06690e75e37ea38fa2c5704ef96adecb8cdfc",
+    "source_fingerprint": "sha256:26d6a45d7a9c6445eefb272d68952c662f9fbc5514b3f98d4b1b5395a00690f5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "111fcbe8e36ae76b5c7f3937d24c994633c122802038faf9182e72fdce579298",
-      "plan.md": "258623df7dbc2dd0b82286ef8cac4a4eead662ed84697179ba17fe630b322ce1",
+      "spec.md": "ef932eb2a037bcfcf843d77f7ff21a3ef8f389a52acbcc8f37d98c8ac7eab5cb",
+      "plan.md": "cbc491e3931d21930b427fb8d1608ce332ccd997b7c47075d5a047655235dd41",
       "tasks.md": "59077bc78025fd3d169937ba57793216fed56f139d6498847cb425098a8f3a55",
       "implementation-summary.md": "7ac4edef5dbc6888ac463f5cf857da81215a352a536a81a86d6339d3d68c7464"
     },

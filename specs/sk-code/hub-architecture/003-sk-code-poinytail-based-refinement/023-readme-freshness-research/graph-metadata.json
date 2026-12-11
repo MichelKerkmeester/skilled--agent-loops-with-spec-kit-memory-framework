@@ -47,18 +47,18 @@
       "research/research.md",
       ".skilled/changelog/skilled/v4.0.0.4.md",
       "research/deep-research-state.jsonl",
-      ".skilled/repo-rules/prevent-overengineering.md",
       ".skilled/bin/README.md",
       ".skilled/scripts/git-hooks/README.md",
       ".skilled/skills/system-spec-kit/README.md",
       ".skilled/skills/system-deep-loop/README.md",
       "runtime/README.md",
-      ".skilled/skills/system-skill-advisor/README.md",
       ".skilled/hooks/README.md",
       ".skilled/skills/system-spec-kit/runtime/README.md",
       ".skilled/scripts/README.md",
       ".skilled/bin/lib/README.md",
-      "spec/README.md"
+      "spec/README.md",
+      ".skilled/skills/system-spec-kit/runtime/cli/spec/README.md",
+      ".skilled/skills/system-cli-orchestration/README.md"
     ],
     "entities": [
       {
@@ -107,12 +107,6 @@
         "name": "deep-research-state.jsonl",
         "kind": "file",
         "path": "research/deep-research-state.jsonl",
-        "source": "derived"
-      },
-      {
-        "name": "prevent-overengineering.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/prevent-overengineering.md",
         "source": "derived"
       },
       {
@@ -204,11 +198,17 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The v4.0.0.4 release note, `.skilled/changelog/skilled/v4.0.0.4.md`, lists changes to install steps and Node 24, per-doc versions, unknown-option refusal, playbook and catalog path checks, advisor agreement in CI, retired deep-loop modes and more",
     "created_at": "2026-10-12T14:34:02Z",
-    "last_save_at": "2026-11-10T05:20:35.824Z",
+    "last_save_at": "2026-12-11T15:11:18.366Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,14 +219,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:c565ac1aa59b8869a782493a026439355115110a7c9031651913ea2e6fe158f2",
+    "source_fingerprint": "sha256:6c0ff369e8c7d087cc4ca681955179dc5de68014f876962579b9100b69f8ae4e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "a2ac1fb4e1c773efefe4f76bcc5848d5f0045f6c46222f754bf3d6d5a4a68c90",
       "plan.md": "55f6c53360686788be9f33ff2ded0710beb4c96aa88cab48d47ce95af772b65f",
       "tasks.md": "8a37b6c26551de1884cbc231bbcdcca59042a863eac738ae4b2eb267e0162345",
       "implementation-summary.md": "56bb58ce999fa680b930fa6fe95167a79cc65029a7212afe6626b4b19729d7e9",
-      "research/research.md": "e64e45de2d4194b0d3fbf51e77cf35d64180e37885b4d2a30f3d8edd59c6aa6c"
+      "research/research.md": "86a43b739ba1eedef0dd529a1e31c7ec8c3c92d2672570b5f7f6ff347a227b5e"
     },
     "last_active_at": null
   }

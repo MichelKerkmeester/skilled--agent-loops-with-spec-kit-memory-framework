@@ -24,8 +24,8 @@
       "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/014-mcp-code-mode-readme/context/seats/iter-001/deepseek.extracted.md"
     ],
     "missing": [
-      "specs/cli-external-orchestration/042-pi-remote-experience-parity/plan.md",
-      "specs/cli-external-orchestration/042-pi-remote-experience-parity/tasks.md",
+      "specs/system-cli-orchestration/042-pi-remote-experience-parity/plan.md",
+      "specs/system-cli-orchestration/042-pi-remote-experience-parity/tasks.md",
       "specs/mcp-tooling/013-mcp-obsidian/025-plugin-coverage-review/implementation-summary.md",
       "specs/mcp-tooling/013-mcp-obsidian/025-plugin-coverage-review/plan.md",
       "specs/mcp-tooling/013-mcp-obsidian/025-plugin-coverage-review/spec.md",
@@ -111,7 +111,7 @@
       "valid-empty": 53,
       "wrong-list-type": 0
     },
-    "specs/cli-external-orchestration": {
+    "specs/system-cli-orchestration": {
       "duplicate": 0,
       "malformed-or-unclosed": 0,
       "missing": 2,

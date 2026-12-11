@@ -59,7 +59,7 @@ At session start **6 of 7 hubs were BLOCKED-BY-ROUTE-GOLD**. This milestone took
 |-----|---------|-----------|-----------|--------|
 | sk-prompt | PASS | 4/4 | 100 | `d1af47f281` |
 | mcp-tooling | PASS | 13/13 | 98 | `f3bfae49c2` |
-| cli-external-orchestration | PASS | 7/7 | 90 | `e4696f771e` |
+| system-cli-orchestration | PASS | 7/7 | 90 | `e4696f771e` |
 | system-deep-loop | PASS | 20/20 | 99 | `d60cc2c755` |
 | sk-code | PASS | 15/15 | 93 | `dfc57cf4f8` |
 | sk-doc | PASS | 32/32 | 98 | `f3c7ce0ec3` |

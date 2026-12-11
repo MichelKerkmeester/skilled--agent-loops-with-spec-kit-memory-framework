@@ -5,7 +5,7 @@ trigger_phrases:
   - "runtime/ feature catalog"
   - "deep-loop runtime inventory"
 importance_tier: "important"
-version: 1.4.20.0
+version: 1.4.21.0
 ---
 
 # runtime/: Feature Catalog
@@ -880,11 +880,11 @@ See [`fanout/persisted-wait-crash-resume.md`](../feature-catalog/fanout/persiste
 
 #### Description
 
-Replays the fan-out merge's own near-line and cross-body pair decisions with dedup on and off and scores a `--jev` backend against the operator's labels through the Keep Rule.
+Replays the fan-out merge's own near-line and cross-body pair decisions with dedup on and off and reads the operator's labels up to a label floor and a headroom stop.
 
 #### How It Works
 
-`score-fanout-pairs.cjs` walks the tracked `{research,review}/lineages/` registries of every deep-research and deep-review run that holds at least two lineages, then prints the pair census and the merge's own decision on each pair with near-duplicate deduplication on and off. `--write-pair-sheet <path>` writes at most 60 pairs per class ordered by the SHA-256 of the pair key for the operator to label `same` or `different`, and `--labels <file>` reads the filled sheet back. The label gate then prints one line: `stop: fewer than 40 labeled pairs`, `stop: fewer than 10 labeled cross-body pairs`, `no headroom` or `planned calls: jev <3K+1>`. Behind `--jev` one arm scores that backend on the labeled pairs, and the Keep Rule then decides in order: coverage `10*M >= 9*K` else `stop (coverage)`, kill when the exact `P(X>=L)` is below 0.05, margin `10*(A-B) >= M` else `stop (margin)`, the sign test `P(X>=W)` below 0.05 with `p = 1` at `W+L = 0` else `stop (sign test)`, flips `10*F <= C` else `stop (flips)`, else `keep`. Every verdict line it builds carries `reader=none named`.
+`score-fanout-pairs.cjs` walks the tracked `{research,review}/lineages/` registries of every deep-research and deep-review run that holds at least two lineages, then prints the pair census and the merge's own decision on each pair with near-duplicate deduplication on and off. `--write-pair-sheet <path>` writes at most 60 pairs per class ordered by the SHA-256 of the pair key for the operator to label `same` or `different`, and `--labels <file>` reads the filled sheet back. The run then ends on one gate line: `stop: fewer than 40 labeled pairs`, `stop: fewer than 10 labeled cross-body pairs`, `no headroom` when the merge's own decisions are already right on more than nine labeled pairs in ten, or `open: <n> labeled pairs`. The run makes no model call and writes no file unless the sheet is asked for; the script exits 0 on a completed run including a gate stop, 2 on a bad invocation or unreadable input and 1 on an unexpected throw.
 
 #### Source Files
 

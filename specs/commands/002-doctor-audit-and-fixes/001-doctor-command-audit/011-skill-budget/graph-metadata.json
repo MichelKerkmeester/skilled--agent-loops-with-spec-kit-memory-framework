@@ -204,7 +204,7 @@
     ],
     "causal_summary": "`/doctor:speckit skill-budget` reports skill description budgets",
     "created_at": "2026-10-02T16:10:24Z",
-    "last_save_at": "2026-11-10T05:34:42.145Z",
+    "last_save_at": "2026-12-11T15:08:49.514Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,13 +215,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:dfd73d952192bead03a6d92fcfdb5cea66863ada4a8b5bd348b5544a6edd112e",
+    "source_fingerprint": "sha256:3a73cb4ffff117f7fba96bf51204562c4bfdcc0c825ec5465475ddd2d742e72e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "2de0d80a9488cbfda7fbbb0afef353d99c38e20995eefda5be1fcb9d002f9588",
       "plan.md": "42aec0fabb025d0d3619cca310e83a1b670b23d43bf556b835e70159590e9918",
       "tasks.md": "47ab4ecf6081a03d0368eaf4f900b55cbef8162c1bf50d0a619e5fa72173ae0e",
-      "implementation-summary.md": "6dbe1d7c7c095413e63f43749e51d44939cc541d0f7c0154ab56187106a6a556"
+      "implementation-summary.md": "92aefcd8fb3c85e0f4ad867d9f3be8660dd1977aa1fa251abbc559d3424ed8b4"
     },
     "last_active_at": null
   }

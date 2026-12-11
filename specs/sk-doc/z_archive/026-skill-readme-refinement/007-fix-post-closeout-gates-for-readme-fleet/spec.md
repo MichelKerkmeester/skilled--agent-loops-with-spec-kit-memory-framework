@@ -102,7 +102,7 @@ Bring the documentation gates to a truthful clean state while preserving deliber
 | `.opencode/skills/system-spec-kit/scripts/check-markdown-links.cjs` | Modify | Preserve intentional fixtures and placeholders without masking active documentation defects. |
 | Broken-link source documents | Modify | Repair actual relative targets across the 44 reported source files. |
 | Six version-gate documents | Modify | Add derived four-part version fields as the last frontmatter key. |
-| `.opencode/skills/cli-external-orchestration/cli-*/README.md` | Modify | Align all six CLI mode READMEs and make `cli-opencode` explicitly distinguishable. |
+| `.opencode/skills/system-cli-orchestration/cli-*/README.md` | Modify | Align all six CLI mode READMEs and make `cli-opencode` explicitly distinguishable. |
 | Affected CLI changelog entries | Create or modify | Record reader-facing README alignment releases. |
 | This phase and `../spec.md` | Modify | Maintain scope, decisions, evidence, metadata, and phase map. |
 <!-- /ANCHOR:scope -->

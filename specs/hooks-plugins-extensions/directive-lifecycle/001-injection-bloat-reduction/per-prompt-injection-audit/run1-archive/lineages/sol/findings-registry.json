@@ -467,8 +467,8 @@
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/lib/spec-gate/spec-gate-core.mjs:103-119]",
         "[SOURCE: .opencode/hooks/goal/cursor/goal-inject.mjs:5-27,57-80]",
         "[SOURCE: .opencode/hooks/goal/lib/goal-core.cjs:250-334]",
-        "[SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/references/hook-contract.md:104-106]",
-        "[SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]"
+        "[SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/references/hook-contract.md:104-106]",
+        "[SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]"
       ]
     },
     {
@@ -487,13 +487,13 @@
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/lib/spec-gate/spec-gate-core.mjs:103-119]",
         "[SOURCE: .opencode/hooks/goal/cursor/goal-inject.mjs:5-27,57-80]",
         "[SOURCE: .opencode/hooks/goal/lib/goal-core.cjs:250-334]",
-        "[SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/references/hook-contract.md:104-106]",
-        "[SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]"
+        "[SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/references/hook-contract.md:104-106]",
+        "[SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]"
       ]
     },
     {
       "id": "finding-4-7-later-token-measurement-needs-separate-observed-live-and-dormant-config-fixture-",
-      "text": "Later token measurement needs separate observed-live and dormant-config fixture sets. Live SessionStart fixtures: startup base; accepted cached continuity; each rejected/missing continuity status that changes the Memory line; warm CLI section present/absent; pressure-truncated output; adapter invalid-input/timeout/nonzero silence; goal disabled/absent/non-active silence; full goal; compact goal. Dormant per-turn fixtures: mutation/non-mutation Gate 3; advisor live/stale single; live/stale ambiguous; directives-only; silent invalid/missing prompt, no recommendation, timeout/nonzero, malformed child envelope; plus combined Gate-3-then-advisor aggregate. Host-capture fixtures must independently retest CLI first turn, CLI `--continue`, and editor prompt submission before assigning any real per-turn token cost. [INFERENCE: based on .opencode/skills/system-spec-kit/mcp-server/hooks/cursor/session-start.ts:15-23; .opencode/skills/system-spec-kit/mcp-server/hooks/cursor/shared.ts:81-212; .opencode/skills/system-spec-kit/mcp-server/hooks/claude/session-prime.ts:150-223,277-360; .opencode/hooks/goal/cursor/goal-inject.mjs:57-80; .opencode/skills/system-skill-advisor/mcp-server/lib/render.ts:156-228; .opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]",
+      "text": "Later token measurement needs separate observed-live and dormant-config fixture sets. Live SessionStart fixtures: startup base; accepted cached continuity; each rejected/missing continuity status that changes the Memory line; warm CLI section present/absent; pressure-truncated output; adapter invalid-input/timeout/nonzero silence; goal disabled/absent/non-active silence; full goal; compact goal. Dormant per-turn fixtures: mutation/non-mutation Gate 3; advisor live/stale single; live/stale ambiguous; directives-only; silent invalid/missing prompt, no recommendation, timeout/nonzero, malformed child envelope; plus combined Gate-3-then-advisor aggregate. Host-capture fixtures must independently retest CLI first turn, CLI `--continue`, and editor prompt submission before assigning any real per-turn token cost. [INFERENCE: based on .opencode/skills/system-spec-kit/mcp-server/hooks/cursor/session-start.ts:15-23; .opencode/skills/system-spec-kit/mcp-server/hooks/cursor/shared.ts:81-212; .opencode/skills/system-spec-kit/mcp-server/hooks/claude/session-prime.ts:150-223,277-360; .opencode/hooks/goal/cursor/goal-inject.mjs:57-80; .opencode/skills/system-skill-advisor/mcp-server/lib/render.ts:156-228; .opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]",
       "addedAtIteration": 4,
       "sources": [
         "[SOURCE: .cursor/hooks.json:4-40,79-90]",
@@ -507,13 +507,13 @@
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/lib/spec-gate/spec-gate-core.mjs:103-119]",
         "[SOURCE: .opencode/hooks/goal/cursor/goal-inject.mjs:5-27,57-80]",
         "[SOURCE: .opencode/hooks/goal/lib/goal-core.cjs:250-334]",
-        "[SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/references/hook-contract.md:104-106]",
-        "[SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]"
+        "[SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/references/hook-contract.md:104-106]",
+        "[SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]"
       ]
     },
     {
       "id": "finding-4-6-the-configured-but-dormant-contradiction-is-real-and-unresolved-at-the-host-boun",
-      "text": "The configured-but-dormant contradiction is real and unresolved at the host boundary: both per-turn entries are present in `.cursor/hooks.json`, their source and compiled adapters are executable, but three `cursor-agent -p` probes (including `--continue`) recorded no `beforeSubmitPrompt` delivery under installed version `2026.07.23-e383d2b`. The README calls both entries registered for forward compatibility, while the classifier header still says “dormant, not wired” and instructs registration only after re-confirmation—even though it is registered now. Thus today's evidence-backed injectable set is SessionStart context plus optional goal brief; advisor/directives and Gate 3 are config-only/dead for Cursor CLI until a new live probe proves the event fires. Editor behavior remains unverified because the project config is shared by CLI and editor. [SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/cursor/shared.ts:17-33] [SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/cursor/spec-gate-classify.mjs:3-20] [SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/cursor/README.md:18-36,51-64] [SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/references/hook-contract.md:104-106] [SOURCE: command `cursor-agent --version`: `2026.07.23-e383d2b`]",
+      "text": "The configured-but-dormant contradiction is real and unresolved at the host boundary: both per-turn entries are present in `.cursor/hooks.json`, their source and compiled adapters are executable, but three `cursor-agent -p` probes (including `--continue`) recorded no `beforeSubmitPrompt` delivery under installed version `2026.07.23-e383d2b`. The README calls both entries registered for forward compatibility, while the classifier header still says “dormant, not wired” and instructs registration only after re-confirmation—even though it is registered now. Thus today's evidence-backed injectable set is SessionStart context plus optional goal brief; advisor/directives and Gate 3 are config-only/dead for Cursor CLI until a new live probe proves the event fires. Editor behavior remains unverified because the project config is shared by CLI and editor. [SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/cursor/shared.ts:17-33] [SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/cursor/spec-gate-classify.mjs:3-20] [SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/cursor/README.md:18-36,51-64] [SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/references/hook-contract.md:104-106] [SOURCE: command `cursor-agent --version`: `2026.07.23-e383d2b`]",
       "addedAtIteration": 4,
       "sources": [
         "[SOURCE: .cursor/hooks.json:4-40,79-90]",
@@ -527,8 +527,8 @@
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/lib/spec-gate/spec-gate-core.mjs:103-119]",
         "[SOURCE: .opencode/hooks/goal/cursor/goal-inject.mjs:5-27,57-80]",
         "[SOURCE: .opencode/hooks/goal/lib/goal-core.cjs:250-334]",
-        "[SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/references/hook-contract.md:104-106]",
-        "[SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]"
+        "[SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/references/hook-contract.md:104-106]",
+        "[SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]"
       ]
     },
     {
@@ -547,8 +547,8 @@
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/lib/spec-gate/spec-gate-core.mjs:103-119]",
         "[SOURCE: .opencode/hooks/goal/cursor/goal-inject.mjs:5-27,57-80]",
         "[SOURCE: .opencode/hooks/goal/lib/goal-core.cjs:250-334]",
-        "[SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/references/hook-contract.md:104-106]",
-        "[SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]"
+        "[SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/references/hook-contract.md:104-106]",
+        "[SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]"
       ]
     },
     {
@@ -567,8 +567,8 @@
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/lib/spec-gate/spec-gate-core.mjs:103-119]",
         "[SOURCE: .opencode/hooks/goal/cursor/goal-inject.mjs:5-27,57-80]",
         "[SOURCE: .opencode/hooks/goal/lib/goal-core.cjs:250-334]",
-        "[SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/references/hook-contract.md:104-106]",
-        "[SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]"
+        "[SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/references/hook-contract.md:104-106]",
+        "[SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]"
       ]
     },
     {
@@ -587,8 +587,8 @@
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/lib/spec-gate/spec-gate-core.mjs:103-119]",
         "[SOURCE: .opencode/hooks/goal/cursor/goal-inject.mjs:5-27,57-80]",
         "[SOURCE: .opencode/hooks/goal/lib/goal-core.cjs:250-334]",
-        "[SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/references/hook-contract.md:104-106]",
-        "[SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]"
+        "[SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/references/hook-contract.md:104-106]",
+        "[SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-non-delivery-documentation.md:27-53]"
       ]
     },
     {
@@ -600,7 +600,7 @@
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/devin/shared.ts:60-172]",
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/claude/session-prime.ts:40-102,150-364]",
         "[SOURCE: .opencode/skills/system-skill-advisor/mcp-server/lib/render.ts:43-69,156-215]",
-        "[SOURCE: .opencode/specs/cli-external-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79]"
+        "[SOURCE: .opencode/specs/system-cli-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79]"
       ]
     },
     {
@@ -612,7 +612,7 @@
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/devin/shared.ts:60-172]",
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/claude/session-prime.ts:40-102,150-364]",
         "[SOURCE: .opencode/skills/system-skill-advisor/mcp-server/lib/render.ts:43-69,156-215]",
-        "[SOURCE: .opencode/specs/cli-external-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79]"
+        "[SOURCE: .opencode/specs/system-cli-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79]"
       ]
     },
     {
@@ -624,7 +624,7 @@
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/devin/shared.ts:60-172]",
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/claude/session-prime.ts:40-102,150-364]",
         "[SOURCE: .opencode/skills/system-skill-advisor/mcp-server/lib/render.ts:43-69,156-215]",
-        "[SOURCE: .opencode/specs/cli-external-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79]"
+        "[SOURCE: .opencode/specs/system-cli-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79]"
       ]
     },
     {
@@ -636,7 +636,7 @@
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/devin/shared.ts:60-172]",
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/claude/session-prime.ts:40-102,150-364]",
         "[SOURCE: .opencode/skills/system-skill-advisor/mcp-server/lib/render.ts:43-69,156-215]",
-        "[SOURCE: .opencode/specs/cli-external-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79]"
+        "[SOURCE: .opencode/specs/system-cli-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79]"
       ]
     },
     {
@@ -648,19 +648,19 @@
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/devin/shared.ts:60-172]",
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/claude/session-prime.ts:40-102,150-364]",
         "[SOURCE: .opencode/skills/system-skill-advisor/mcp-server/lib/render.ts:43-69,156-215]",
-        "[SOURCE: .opencode/specs/cli-external-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79]"
+        "[SOURCE: .opencode/specs/system-cli-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79]"
       ]
     },
     {
       "id": "finding-5-6-registration-is-valid-and-consulted-compiled-artifacts-exist-authenticated-devin",
-      "text": "Registration is valid and consulted compiled artifacts exist. Authenticated Devin 3000.2.17 tests observed six events, genuine SessionStart context, and model-visible Gate 3. Installed Devin is 3000.3.27; this iteration did not re-run authenticated delivery, and interactive delivery remains untested. [SOURCE: .opencode/specs/cli-external-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79] [SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/devin/README.md:14-27] [SOURCE: command `devin --version` => `devin 3000.3.27 (0becb483)`]",
+      "text": "Registration is valid and consulted compiled artifacts exist. Authenticated Devin 3000.2.17 tests observed six events, genuine SessionStart context, and model-visible Gate 3. Installed Devin is 3000.3.27; this iteration did not re-run authenticated delivery, and interactive delivery remains untested. [SOURCE: .opencode/specs/system-cli-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79] [SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/devin/README.md:14-27] [SOURCE: command `devin --version` => `devin 3000.3.27 (0becb483)`]",
       "addedAtIteration": 5,
       "sources": [
         "[SOURCE: .devin/hooks.v1.json:2-50]",
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/devin/shared.ts:60-172]",
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/claude/session-prime.ts:40-102,150-364]",
         "[SOURCE: .opencode/skills/system-skill-advisor/mcp-server/lib/render.ts:43-69,156-215]",
-        "[SOURCE: .opencode/specs/cli-external-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79]"
+        "[SOURCE: .opencode/specs/system-cli-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79]"
       ]
     },
     {
@@ -672,7 +672,7 @@
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/devin/shared.ts:60-172]",
         "[SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/claude/session-prime.ts:40-102,150-364]",
         "[SOURCE: .opencode/skills/system-skill-advisor/mcp-server/lib/render.ts:43-69,156-215]",
-        "[SOURCE: .opencode/specs/cli-external-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79]"
+        "[SOURCE: .opencode/specs/system-cli-orchestration/029-cli-devin-revival/hook-testing-results.md:29-79]"
       ]
     },
     {

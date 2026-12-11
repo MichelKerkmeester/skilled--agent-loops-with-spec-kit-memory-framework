@@ -1,7 +1,7 @@
 <!-- dispatch: devin CP-003; ledger: 2026-09-26T22:18:16Z 2026-09-26T22:19:02Z 0 46 -->
 
 I'll run the scenario steps in order. Step 1 (native CLI, sandboxed):Step 1 matches expected signals. Step 2 (Python shim):Step 3 passed (3 opt-out tests). Step 4 (hook adapter + diagnostics JSONL):RESULT: PASS | scenario=CP-003 | runtime=devin-cli
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `skill-advisor.cjs advisor_recommend` with `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1`, sandboxed DB+socket | 0 | `recommendations: []`, `freshness: "unavailable"`, `trustState.reason: "ADVISOR_DISABLED"`, warning `ADVISOR_DISABLED`, abstain reason "Skill advisor disabled by SPECKIT_SKILL_ADVISOR_HOOK_DISABLED." | `recommendations: []`, `freshness: "unavailable"`, `ADVISOR_DISABLED` | yes |

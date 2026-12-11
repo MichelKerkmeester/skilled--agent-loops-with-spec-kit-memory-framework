@@ -1,4 +1,4 @@
-FAIL cli-external-orchestration   declared= 51 wrong-hub=  4 no-reach= 10
+FAIL system-cli-orchestration   declared= 51 wrong-hub=  4 no-reach= 10
        wrong-hub  full plugin and memory stack               system-spec-kit=0.8200
        wrong-hub  codex diff review                          sk-code=0.9461, sk-design=0.8200
        wrong-hub  pi print mode                              sk-design=0.8200

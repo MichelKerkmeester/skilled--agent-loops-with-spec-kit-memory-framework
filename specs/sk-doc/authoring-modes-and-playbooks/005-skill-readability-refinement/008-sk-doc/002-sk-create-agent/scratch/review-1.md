@@ -10,7 +10,7 @@ LOST-line dispositions:
 
 Checks:
 
-- Render: all eight packet files return zero issues and zero warnings under `JEV_FEATURES=0 python3 -B .skilled/skills/sk-doc/scripts/validate_document.py <file> --json`.
+- Render: all eight packet files return zero issues and zero warnings under `python3 -B .skilled/skills/sk-doc/scripts/validate_document.py <file> --json`.
 - Structure: README related-documents now lists `ROUTER.md`; references index still lists all three reference files; related-resources sections remain last; integer section numbers hold.
 - Inbound anchors: `SKILL.md`, `assets/agent-template.md` and `references/README.md` keep their H2 text and numbering; the cited §9 and §2 references still resolve.
 - Diff scope: six files changed, no frontmatter or code-block changes, no citation loss, `git diff --check` clean.

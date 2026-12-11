@@ -46,7 +46,7 @@ _memory:
 | **Created** | 2026-07-28 |
 | **Completed** | 2026-07-29 |
 | **Branch** | `skilled/v4.0.0.0` (direct, per parent packet operator choice) |
-| **Authority** | `cli-external-orchestration`, with touches in `.opencode/hooks/` concern folders and skill-owned hook trees (`system-spec-kit`, `sk-git`) |
+| **Authority** | `system-cli-orchestration`, with touches in `.opencode/hooks/` concern folders and skill-owned hook trees (`system-spec-kit`, `sk-git`) |
 | **Parent Spec** | ../spec.md |
 | **Predecessor** | `006-dispatch-shape-coverage` |
 | **Successor** | `008-goal-docs-hygiene` |

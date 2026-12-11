@@ -40,7 +40,7 @@
 | pre-commit | 173 | `    "$REPO_ROOT/.opencode/commands/doctor/scripts/command-catalog-mirror-check.cjs\|"` | checker path |
 | pre-commit | 174 | `    "$REPO_ROOT/.opencode/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-hook-registrations.cjs\|--check"` | checker path |
 | pre-commit | 200 | `  CARD_GUARD="${REPO_ROOT}/.opencode/skills/system-skill-advisor/runtime/scripts/check-prompt-quality-card-sync.sh"` | checker path |
-| pre-commit | 202 | `       \| grep -Eq '^\.opencode/skills/(cli-external-orchestration/cli-[a-z-]+/(SKILL\.md\|assets/prompt-quality-card\.md)\|sk-prompt/(assets/cli-prompt-quality-card\.md\|references/patterns-evaluation\.md))'; then` | filter |
+| pre-commit | 202 | `       \| grep -Eq '^\.opencode/skills/(system-cli-orchestration/cli-[a-z-]+/(SKILL\.md\|assets/prompt-quality-card\.md)\|sk-prompt/(assets/cli-prompt-quality-card\.md\|references/patterns-evaluation\.md))'; then` | filter |
 | pre-commit | 207 | `      echo "     .opencode/skills/sk-prompt/assets/cli-prompt-quality-card.md." >&2` | message |
 | pre-commit | 222 | `  MUTCLASS_GUARD="${REPO_ROOT}/.opencode/commands/doctor/scripts/check-mcp-mutation-class.sh"` | checker path |
 | pre-commit | 224 | `       \| grep -Eq '^\.opencode/(skills/(mcp-tooling/)?mcp-[a-z-]+/(scripts/(doctor\|install)[a-z.-]*\.sh\|mcp-servers/[^/]+/setup\.sh)\|commands/doctor/assets/doctor-mcp-install\.yaml)$'; then` | filter |

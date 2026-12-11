@@ -29,9 +29,9 @@ const scenarios = require('./validate-compiled-routing-scenarios.cjs');
 
 const AMBIGUITY_DELTA = 1;
 
-// The eight parent hubs this replay reports, in report order. Each ships a
+// The seven parent hubs this replay reports, in report order. Each ships a
 // ROUTER.md.
-const HUBS = Object.freeze(['sk-doc', 'mcp-tooling', 'system-deep-loop', 'cli-external-orchestration', 'sk-design', 'sk-code', 'cli-classifier', 'mcp-browser-use']);
+const HUBS = Object.freeze(['sk-doc', 'mcp-tooling', 'system-deep-loop', 'system-cli-orchestration', 'sk-design', 'sk-code', 'mcp-browser-use']);
 const REPO_ROOT = path.resolve(__dirname, '..', '..', '..', '..', '..');
 const USAGE = 'usage: leaf-route-replay.cjs [--report <dir>] [--transcripts <dir>] [--prose <file>]';
 

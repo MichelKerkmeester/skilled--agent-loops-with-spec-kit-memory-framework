@@ -298,35 +298,6 @@
       "mergedFindingIds": []
     },
     {
-      "findingId": "R6-COR-001",
-      "severity": "P2",
-      "title": "004 hub canary jev-transport-single stays red on main: the router defers while the fixture expects a cli-jev single route",
-      "file": ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-cli-external-orchestration/fixtures/canary-cases.v1.json",
-      "line": 201,
-      "description": "",
-      "findingClass": null,
-      "deltaStatus": null,
-      "scopeProof": null,
-      "affectedSurfaceHints": [],
-      "contentHash": null,
-      "dimension": "correctness",
-      "firstSeen": 6,
-      "lastSeen": 6,
-      "status": "active",
-      "transitions": [
-        {
-          "iteration": 6,
-          "from": null,
-          "to": "P2",
-          "reason": "Initial discovery (delta)"
-        }
-      ],
-      "dimensions": [
-        "correctness"
-      ],
-      "mergedFindingIds": []
-    },
-    {
       "findingId": "R6-COR-002",
       "severity": "P2",
       "title": "Never-cut pin set covers four of the eight P0 labels in section 3",
@@ -1330,22 +1301,6 @@
     },
     {
       "iteration": 5,
-      "id": "SL-502",
-      "dimension": "security",
-      "targetRefs": [
-        ".skilled/hooks/shared/hook-adapter-shared.cjs"
-      ],
-      "bugClass": "partial_input_handling",
-      "disposition": "ruled_out",
-      "rationale": "re-confirmed by probe, not re-reported",
-      "evidenceRefs": [
-        ".skilled/hooks/shared/hook-adapter-shared.cjs:54",
-        ".skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs:41"
-      ],
-      "reason": "fail-open on partial input is the adapter's stated contract and was already ruled out in iteration 2; no blocking gate depends on the truncated-bytes case for an enforcement boundary"
-    },
-    {
-      "iteration": 5,
       "id": "SL-504",
       "dimension": "security",
       "targetRefs": [
@@ -1846,22 +1801,6 @@
         "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/011-round-four-remediation/006-deep-loop-findings-parser/scratch/reducer-yield-after-review.txt:148"
       ],
       "proof": "per-folder probe arithmetic"
-    },
-    {
-      "iteration": 5,
-      "id": "SL-502",
-      "dimension": "security",
-      "targetRefs": [
-        ".skilled/hooks/shared/hook-adapter-shared.cjs"
-      ],
-      "bugClass": "partial_input_handling",
-      "disposition": "ruled_out",
-      "rationale": "re-confirmed by probe, not re-reported",
-      "evidenceRefs": [
-        ".skilled/hooks/shared/hook-adapter-shared.cjs:54",
-        ".skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs:41"
-      ],
-      "proof": "fail-open on partial input is the adapter's stated contract and was already ruled out in iteration 2; no blocking gate depends on the truncated-bytes case for an enforcement boundary"
     },
     {
       "iteration": 5,

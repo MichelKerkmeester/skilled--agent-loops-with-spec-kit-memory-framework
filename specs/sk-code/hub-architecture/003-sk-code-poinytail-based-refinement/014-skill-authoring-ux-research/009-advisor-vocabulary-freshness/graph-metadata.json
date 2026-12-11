@@ -43,10 +43,7 @@
       "tasks.md",
       "goal.md",
       "implementation-summary.md",
-      ".skilled/skills/cli-classifier/graph-metadata.json",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json",
       ".skilled/commands/doctor/scripts/skill-graph-freshness.cjs",
-      ".skilled/skills/system-skill-advisor/runtime/tests/doctor/skill-graph-freshness-panel.vitest.ts",
       ".github/workflows/routing-registry-drift.yml"
     ],
     "entities": [
@@ -81,27 +78,9 @@
         "source": "derived"
       },
       {
-        "name": "graph-metadata.json",
-        "kind": "config",
-        "path": ".skilled/skills/cli-classifier/graph-metadata.json",
-        "source": "derived"
-      },
-      {
-        "name": "skill-graph.json",
-        "kind": "config",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json",
-        "source": "derived"
-      },
-      {
         "name": "skill-graph-freshness.cjs",
         "kind": "file",
         "path": ".skilled/commands/doctor/scripts/skill-graph-freshness.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "skill-graph-freshness-panel.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skill-advisor/runtime/tests/doctor/skill-graph-freshness-panel.vitest.ts",
         "source": "derived"
       },
       {
@@ -193,11 +172,29 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 2: Implementation",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
-    "causal_summary": "generate-router-intent-signals --check fails today: cli-classifier is missing 23 declared phrases",
+    "causal_summary": "generate-router-intent-signals --check fails today because declared phrases on disk are missing from the compiled graph",
     "created_at": "2026-10-10T19:22:23Z",
-    "last_save_at": "2026-11-10T05:20:23.611Z",
+    "last_save_at": "2026-12-11T10:18:58.534Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +204,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2871d9c23a418a9fec068cc0c2fd77678c520a0fc1d9a623d1525ebe825a2b7a",
+    "source_fingerprint": "sha256:42fbc837a1a5832c93021a6e601ff2c41caed3e076509d9e0e62f83e87c640f8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "1909354184c5cb6de8412a5e4ea0f0c5635d5b9d110e28e1a8aeafb2b41984b5",
+      "spec.md": "b253654445a8ce0c99a1febcb8c62fede03c87570eddb3c79253cfe77f6238bc",
       "plan.md": "f7687a58c1cc845e0bf8898e258c1aaf3f35c00290f9b5f3e500c159796e10cc",
       "tasks.md": "97cdf3c918019bff0b2e4f34833ab6649e0e8a3dcf0e40fd7588004f15dc2e7b",
-      "implementation-summary.md": "2522eef4e8d6e8eb7e351ccc41ae2612b83eb804de80f0e140679c906951256d"
+      "implementation-summary.md": "aa4c9fb17718827677a086a5c68147056bbdb1838dfa242ccd3f00257bfc6a0b"
     },
     "last_active_at": null
   }

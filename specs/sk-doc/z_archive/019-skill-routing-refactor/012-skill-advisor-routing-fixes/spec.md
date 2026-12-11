@@ -109,7 +109,7 @@ Repair the three P0 correctness defects and the P0-4 measurement freshness gap f
 - Public threshold changes to confidence 0.80, uncertainty 0.35 or the 0.05 ambiguity margins. Frozen per decision-record.md ADR-002. Raising confidence to 0.84 alone dropped holdout coverage 24.36 points for 2.85 points of precision in the iteration-8 grid, so this door stays closed.
 - Replacing evidence-string counting with independence-aware uncertainty. Research names this a longer-term follow-up beyond P2-8, not part of this packet.
 - Mirroring the 113 sk-doc hub aliases into `graph-metadata.json`. Eliminated alternative: it duplicates registry-owned vocabulary, inflates lexical evidence and is the wrong invariant for two-stage routing.
-- Any change to `hub-router.json` in `cli-external-orchestration`. The revived `cli-codex` alias there is legitimate. The stale artifact is the parity test fixture, not the hub router.
+- Any change to `hub-router.json` in `system-cli-orchestration`. The revived `cli-codex` alias there is legitimate. The stale artifact is the parity test fixture, not the hub router.
 
 ### Files to Change
 

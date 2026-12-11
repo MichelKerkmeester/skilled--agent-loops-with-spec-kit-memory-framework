@@ -84,7 +84,7 @@ Before write containment restores a tracked file from HEAD, it saves the diff to
 | `.opencode/skills/system-deep-loop/runtime/tests/unit/executor-audit.vitest.ts` | Modified | Seven guard cases: nested refused before spawn, clean top-level proceeds |
 | `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/write-containment.ts` | Modified | Patch capture before revert, `revertedPatchPath` and `revertedPatchError` on the event, `recoveryHint` on the result |
 | `.opencode/skills/system-deep-loop/runtime/tests/unit/write-containment.vitest.ts` | Modified | Five patch cases including a `git apply` round trip, plus seven concurrent-run cases covering live, absent and stale locks |
-| `.opencode/skills/cli-external-orchestration/cli-codex/SKILL.md` | Modified | Rule 18: never dispatch codex from inside a codex session, with the grep-able symptom |
+| `.opencode/skills/system-cli-orchestration/cli-codex/SKILL.md` | Modified | Rule 18: never dispatch codex from inside a codex session, with the grep-able symptom |
 | `.opencode/skills/system-deep-loop/deep-research/references/protocol/loop-protocol.md` | Modified | CLI lineage executes in-process; no tracked-file edits during a live lineage; a sibling-phase run is exempt only while its lock is live |
 | `.opencode/skills/system-deep-loop/SKILL.md` | Modified | One NEVER line pointing at both rules |
 <!-- /ANCHOR:what-built -->

@@ -3,7 +3,7 @@
 Read the full scenario (CL-006). Now running its test execution block exactly as written, from the repository root, via a temp script so the block bytes are preserved.
 All four signals observed. One quick re-run to observe the first pipeline's exit status (the block does not echo it), still in a fresh sandbox:
 RESULT: PASS | scenario=CL-006 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | skill-advisor.cjs list-tools --format json \| python3 parse | 0 | `ok 9` | `ok 9` (manifest parity with TOOL_DEFINITIONS) | yes |

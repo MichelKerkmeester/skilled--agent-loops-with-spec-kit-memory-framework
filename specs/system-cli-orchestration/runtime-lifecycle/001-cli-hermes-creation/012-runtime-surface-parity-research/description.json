@@ -1,0 +1,25 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/runtime-lifecycle/001-cli-hermes-creation/012-runtime-surface-parity-research",
+  "description": "[What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+  "keywords": [
+    "broken",
+    "missing",
+    "inefficient",
+    "sentences",
+    "describing",
+    "specific",
+    "pain",
+    "point"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.992Z",
+  "specId": "012",
+  "folderSlug": "runtime-surface-parity-research",
+  "parentChain": [
+    "system-cli-orchestration",
+    "runtime-lifecycle",
+    "001-cli-hermes-creation"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

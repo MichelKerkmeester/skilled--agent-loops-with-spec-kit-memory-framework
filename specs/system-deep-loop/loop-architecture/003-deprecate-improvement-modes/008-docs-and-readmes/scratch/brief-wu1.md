@@ -27,20 +27,18 @@ EDIT RULES
 PART A. Live docs (apply the EDIT RULES)
   README.md (repo root): lines 556,648,650,821,868,1003,1005,1239,1243,1432
   .env.example: lines 334,452 — delete variables only the deleted packet read, with their comment lines.
-  .skilled/hooks/hook-flags.env.example: lines 54,55 — delete both `JEV_FEATURE_VERDICT_FALLBACK` and `JEV_FEATURE_HALLUCINATION_GRADER` lines; their only readers were in the deleted packet and both switches are gone from the Jev feature registry.
 
 PART B. Benchmark READMEs are HISTORY. They already describe the deep-improvement harness as retired; keep that wording. Change only:
   (a) a link whose target is inside `.skilled/skills/system-deep-loop/deep-improvement/` or to a deleted command file: keep the link text as plain text, drop the link;
   (b) a present-tense sentence telling the reader to run `/deep:agent-improvement`, `/deep:model-benchmark` or the deleted packet today: delete it.
   If a README needs neither, leave it untouched.
   Files:
-    .skilled/skills/cli-classifier/cli-jev/benchmark/README.md: lines 24
-    .skilled/skills/cli-external-orchestration/benchmark/README.md: lines 2,3,6,12,16,23,34,46
-    .skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md: lines 2,3,6,12,16,23,44
-    .skilled/skills/cli-external-orchestration/cli-cursor/benchmark/README.md: lines 3,16,22,24,50
-    .skilled/skills/cli-external-orchestration/cli-hermes/benchmark/README.md: lines 20
-    .skilled/skills/cli-external-orchestration/cli-opencode/benchmark/README.md: lines 3,16,22,53,54
-    .skilled/skills/cli-external-orchestration/cli-pi/benchmark/README.md: lines 3,16,22,53,54
+    .skilled/skills/system-cli-orchestration/benchmark/README.md: lines 2,3,6,12,16,23,34,46
+    .skilled/skills/system-cli-orchestration/cli-claude-code/benchmark/README.md: lines 2,3,6,12,16,23,44
+    .skilled/skills/system-cli-orchestration/cli-cursor/benchmark/README.md: lines 3,16,22,24,50
+    .skilled/skills/system-cli-orchestration/cli-hermes/benchmark/README.md: lines 20
+    .skilled/skills/system-cli-orchestration/cli-opencode/benchmark/README.md: lines 3,16,22,53,54
+    .skilled/skills/system-cli-orchestration/cli-pi/benchmark/README.md: lines 3,16,22,53,54
     .skilled/skills/mcp-tooling/benchmark/README.md: lines 3,13,17
     .skilled/skills/sk-code/benchmark/README.md: lines 2,3,6,10,14,23,89,90,116
     .skilled/skills/sk-design/benchmark/README.md: lines 2,6,12,22
@@ -66,8 +64,8 @@ DON'T
 - Do not edit BARTER.md; it is handled outside this worktree.
 
 VERIFY
-  rg -n -i "/deep:agent-improvement|/deep:model-benchmark|JEV_FEATURE_VERDICT_FALLBACK|JEV_FEATURE_HALLUCINATION_GRADER" README.md .env.example .skilled/hooks/hook-flags.env.example
-  rg -n "deep-improvement/" .skilled/skills/cli-classifier/cli-jev/benchmark/README.md .skilled/skills/cli-external-orchestration/benchmark/README.md .skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md .skilled/skills/cli-external-orchestration/cli-cursor/benchmark/README.md .skilled/skills/cli-external-orchestration/cli-hermes/benchmark/README.md .skilled/skills/cli-external-orchestration/cli-opencode/benchmark/README.md .skilled/skills/cli-external-orchestration/cli-pi/benchmark/README.md .skilled/skills/mcp-tooling/benchmark/README.md .skilled/skills/sk-code/benchmark/README.md .skilled/skills/sk-design/benchmark/README.md .skilled/skills/sk-design/sk-design-fundamentals/benchmark/README.md .skilled/skills/sk-doc/benchmark/README.md .skilled/skills/sk-git/benchmark/README.md .skilled/skills/sk-prompt/benchmark/README.md .skilled/skills/sk-vision/benchmark/README.md 
+  rg -n -i "/deep:agent-improvement|/deep:model-benchmark" README.md .env.example .skilled/hooks/hook-flags.env.example
+  rg -n "deep-improvement/" .skilled/skills/system-cli-orchestration/benchmark/README.md .skilled/skills/system-cli-orchestration/cli-claude-code/benchmark/README.md .skilled/skills/system-cli-orchestration/cli-cursor/benchmark/README.md .skilled/skills/system-cli-orchestration/cli-hermes/benchmark/README.md .skilled/skills/system-cli-orchestration/cli-opencode/benchmark/README.md .skilled/skills/system-cli-orchestration/cli-pi/benchmark/README.md .skilled/skills/mcp-tooling/benchmark/README.md .skilled/skills/sk-code/benchmark/README.md .skilled/skills/sk-design/benchmark/README.md .skilled/skills/sk-design/sk-design-fundamentals/benchmark/README.md .skilled/skills/sk-doc/benchmark/README.md .skilled/skills/sk-git/benchmark/README.md .skilled/skills/sk-prompt/benchmark/README.md .skilled/skills/sk-vision/benchmark/README.md 
   head -12 .skilled/skills/system-deep-loop/changelog/v1.6.0.0.md
 
 HANDBACK: list every file you changed or created, then each VERIFY output. The first two should print nothing.

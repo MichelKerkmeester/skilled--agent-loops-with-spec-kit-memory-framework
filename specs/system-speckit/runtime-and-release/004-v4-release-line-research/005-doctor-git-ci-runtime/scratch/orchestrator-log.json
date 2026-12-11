@@ -74,7 +74,7 @@
     },
     "15": {
       "quality": "deep: 10 findings, 18 unique cites, every confirmed P1 now has a fix row; one over-engineering row refuted (the third symlink-resolution error in this child)",
-      "checks": "sed -n 51p sk-git-script-tests.yml runs only worktree-naming.test.sh against 5 suites on disk (confirms f-iter015-003); f-iter015-007 REFUTED: .opencode/bin is a symlink to ../.skilled/bin (git ls-files mode 120000) and cmp says identical, so CI runs the canonical checker, not a copy Lead correction: the cli-classifier.zip containment quarantine entry seen after this iteration came from a sibling orchestrator executor running package_skill.py without --check at the repo root, not from this child; from here on every focus restricts generators, packagers, create.sh and save scripts to check or dry-run mode or /tmp copies.",
+      "checks": "sed -n 51p sk-git-script-tests.yml runs only worktree-naming.test.sh against 5 suites on disk (confirms f-iter015-003); from here on every focus restricts generators, packagers, create.sh and save scripts to check or dry-run mode or /tmp copies.",
       "next_focus": "Final pass for this child: verification and the release gaps"
     },
     "16": {

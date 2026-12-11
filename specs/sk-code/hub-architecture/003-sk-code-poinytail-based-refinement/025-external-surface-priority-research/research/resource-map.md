@@ -262,7 +262,6 @@ description: "Auto-generated research resource map from convergence evidence."
 | .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/001-sk-code/lib/canary-router.cjs | Cited | OK | Citations=2; Iterations=2 |
 | .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/001-sk-code/lib/registry-compiler.cjs | Cited | OK | Citations=5; Iterations=5 |
 | .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/007-sk-doc/lib/registry-compiler.cjs | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/008-cli-classifier/lib/registry-compiler.cjs | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/bin/lib/compiled-routing/014-runtime-engine/lib/compiled-route.cjs | Cited | OK | Citations=4; Iterations=4 |
 | .skilled/bin/lib/compiled-routing/014-runtime-engine/lib/resolve.cjs | Cited | OK | Citations=2; Iterations=2 |
 | .skilled/bin/skill-advisor.cjs | Cited | OK | Citations=4; Iterations=4 |

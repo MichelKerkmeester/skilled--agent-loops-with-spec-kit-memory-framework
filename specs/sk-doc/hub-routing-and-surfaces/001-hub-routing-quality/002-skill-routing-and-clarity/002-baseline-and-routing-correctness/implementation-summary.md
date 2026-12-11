@@ -61,18 +61,17 @@ Each fix closes a finding in `../001-deep-research/research/research.md` §5.
 | Discovery roots match the hyphenated folders and include `hooks` | `.skilled/skills/system-skill-advisor/SKILL.md:104-110` | 10 |
 | `hooks/` is a leaf root, so the `HOOK` leaf is in the manifest | `.skilled/skills/system-skill-advisor/leaf-manifest.config.json:4`, `leaf-manifest.json`, `leaf-aliases.json` | 11 |
 | The shared router counts seven cli siblings and names cli-hermes | `.skilled/skills/system-spec-kit/references/cli/shared-smart-router.md:3`, `:17`, `:25` | 12 |
-| The hub no longer names benchmarks as a consumer of the machine block | `.skilled/skills/cli-external-orchestration/SKILL.md:75` | 13 |
-| cli-jev loads its baseline only on a scored route, as its hub does | `.skilled/skills/cli-classifier/cli-jev/SKILL.md:104`, `:115`, `:211` | The phase 001 plan row "cli-jev default semantics" (devin lineage finding on `cli-jev/SKILL.md:115`) |
+| The hub no longer names benchmarks as a consumer of the machine block | `.skilled/skills/system-cli-orchestration/SKILL.md:75` | 13 |
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| The seven files in the table above | Modified | The fixes |
+| The six files in the table above | Modified | The fixes |
 | `.skilled/skills/sk-doc/sk-create-skill/scripts/lib/leaf-resource-contract.cjs:58`, `generate-leaf-manifest.cjs:253` | Modified | Admit `hooks` as a standalone leaf root |
 | `.skilled/skills/sk-doc/sk-create-skill/scripts/tests/leaf-resource-contract.test.cjs` | Modified | A test that fails on the old contract |
-| Seven `changelog/v*.md` entries and their version carriers | Created, modified | sk-code 3.9.17.0, mcp-tooling 1.8.8.0, cli-external-orchestration 1.7.7.0, cli-jev 0.1.7.0, system-spec-kit 2.12.18.0, system-skill-advisor 0.17.20.0, sk-create-skill 1.5.13.0 |
-| Five compiled-route manifests, runtime and authored copies | Regenerated | cli-classifier, cli-external-orchestration, mcp-tooling, sk-code, sk-doc |
+| Six `changelog/v*.md` entries and their version carriers | Created, modified | sk-code 3.9.17.0, mcp-tooling 1.8.8.0, system-cli-orchestration 1.7.7.0, system-spec-kit 2.12.18.0, system-skill-advisor 0.17.20.0, sk-create-skill 1.5.13.0 |
+| Four compiled-route manifests, runtime and authored copies | Regenerated | system-cli-orchestration, mcp-tooling, sk-code, sk-doc |
 | Seven `.hermes/skills/*/SKILL.md` copies | Regenerated | Mirror of the changed `SKILL.md` files |
 | `scratch/baseline.md`, `scratch/after.md` | Created | The gate record |
 | `skill-graph.json` | Re-exported | Also picked up three pending sk-git signals from an earlier commit: worktree reaper, worktree cleanup and numbered worktree sweep; accuracy stayed 155/195. |
@@ -99,7 +98,6 @@ The same commit carries a scope amendment the operator asked for during the run:
 | Widen the leaf contract to admit `hooks/` | The HOOK leaf cannot be in the manifest without it. The contract's own comment calls a new root backward-compatible, and no existing manifest changed. The two script files were outside this phase's Files to Change, so this is a recorded deviation. |
 | Edit sk-code `ROUTER.md` §2, not §9 | §9 is what routes. Changing §2 to match it leaves routing behavior as it was. |
 | Add only `health` and `health-md` to `OBSIDIAN` | They are the two terms the research confirmed. The other 27 stage-one terms with no stage-two intent are vocabulary consolidation, which phase 004 owns. |
-| Align cli-jev with its hub rather than the reverse | The hub `ROUTER.md` is the live authority for the first leaf slice (research §5, decision D4). |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -131,7 +129,7 @@ Detail, commands and the intermediate failures are in `scratch/after.md`.
 ## Known Limitations
 
 1. **The `hooks/` leaf root walks every file under it.** The system-skill-advisor manifest gained 14 leaves, including the hook source files (`.ts`, `.py`, `.json`), because a standalone manifest walks whole roots. Only `hooks/skill-advisor-hook.md` is routed. Phase 009 must add standalone leaf-scope support or an extension filter; the standalone generator does not currently read `leaf-scopes.json`.
-2. **Most stage-one terms still have no stage-two intent.** mcp-tooling has 62 left and cli-external-orchestration 36 (`scratch/baseline.md` §2). Phase 004 owns them.
+2. **Most stage-one terms still have no stage-two intent.** mcp-tooling has 62 left and system-cli-orchestration 36 (`scratch/baseline.md` §2). Phase 004 owns them.
 3. **sk-code `ROUTER.md` §4 still has a `LANGUAGE_STANDARDS` row** in its intent overlay. It was outside the §2 and §9 fix. Phase 005 rewrites that hub.
 4. **sk-code `ROUTER.md` §2 and §9 still differ on keywords.** Intent names agree, but §2 includes DEBUGGING `fix`, `bug`, `error`; VERIFICATION `done`, `complete`, `works`, `fixed`, `build`; IMPLEMENTATION `script`; and CONFIG `json`, `config`, which are absent from §9. The phase boost also still names `testing`, which is no longer an intent. Phase 005 owns the alignment.
 <!-- /ANCHOR:limitations -->

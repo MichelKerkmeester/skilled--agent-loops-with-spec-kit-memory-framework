@@ -36,7 +36,7 @@ contextType: "general"
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [x] T001 Precondition held: `git status` carried no tracked modification under system-deep-loop or cli-external-orchestration at start, so no file moved under a live edit
+- [x] T001 Precondition held: `git status` carried no tracked modification under system-deep-loop or system-cli-orchestration at start, so no file moved under a live edit
 - [x] T002 [P] Twelve entries traced in `scratch/inventory.md` §4. `hf-model-server.cjs:452` resolves through `createRequire(system-spec-kit/package.json)`, which lands in the skill-root `node_modules`, so the entry here is not what places it
 - [x] T003 [P] 230 tracked files by `git grep`, 147 more naming the package only relatively, 84 symlinks, and 8 references no path grep reaches. Recorded in `scratch/inventory.md` §1-2
 <!-- /ANCHOR:phase-1 -->
@@ -57,7 +57,7 @@ contextType: "general"
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [x] T008 053 and 049 recursive pass; residue sweep `counts.live` 0; doctor routes, command references, skill-root audit and derived freshness pass; routing guard green after the `cli-external-orchestration` re-mint. 052 fails on a fingerprint staled by commit `92683c97c2`, which is not this packet's change
+- [x] T008 053 and 049 recursive pass; residue sweep `counts.live` 0; doctor routes, command references, skill-root audit and derived freshness pass; routing guard green after the `system-cli-orchestration` re-mint. 052 fails on a fingerprint staled by commit `92683c97c2`, which is not this packet's change
 - [x] T009 Four attempts: stalled launch, Codex usage limit, CONDITIONAL (2 P1, 2 P2 fixed at `90ca479473` and `1b0e512425`), then PASS with 0 P0, 0 P1 and 2 P2 fixed at `a4e85f6ad4`
 - [x] T010 `implementation-summary.md` and `acceptance-criteria.md` carry the move, the audit table and the gate results
 <!-- /ANCHOR:phase-3 -->

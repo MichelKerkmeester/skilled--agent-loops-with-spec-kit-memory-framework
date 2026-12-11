@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A bot that needs a key takes it from the operator's environment or a dotenv file, so every bot on the host can read every key and nothing records which bot used which",
     "created_at": "2026-11-25T07:13:42Z",
-    "last_save_at": "2026-11-28T16:20:19.977Z",
+    "last_save_at": "2026-12-11T15:09:19.911Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,11 +221,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:d4cf012d9671532513875fb0fdef20af3a82144fabb9a30e78e158655a1ea827",
+    "source_fingerprint": "sha256:413849bbaa46685826109216dfda1c196488be6f29582a439ca7bd353598c8a7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "71d64647c853c9d2b98d9f54b729d38e6212eeba566ffd6a8ba60dbebe6cbdff",
-      "plan.md": "808bb461b0abd35695395bc2e47d97ef1966762b4e08308cc2d2add6176ae110",
+      "plan.md": "78481ec38394c6d40abb3ffc23a1e2bf80c38cf1f059e7cc2c616f40da8d29cc",
       "tasks.md": "ca3ea292ab7dbb60fdd4ba4acf4e14dd1597ee163fea3347ba1398db247bb241",
       "implementation-summary.md": "6d307648b1b61f44375e42d39dc3f8c91745ba3c39ae1dd3023f61f4e421e074"
     },

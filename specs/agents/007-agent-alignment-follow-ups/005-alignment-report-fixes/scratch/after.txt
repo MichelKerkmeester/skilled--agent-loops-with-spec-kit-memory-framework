@@ -5,7 +5,7 @@ add my agent to the agent registry -> sk-doc 0.590, sk-code 0.233, mcp-tooling 0
 the agent registry needs a record for my new persona -> sk-doc 0.545
 the roster check fails for my new agent file -> sk-doc 0.632, create:agent 0.476
 build a team roster page in react -> sk-code 0.128, sk-doc 0.112, sk-prompt 0.063
-update the mode registry of the mcp hub with a new mode -> sk-code 0.712, cli-external-orchestration 0.661, mcp-tooling 0.619
+update the mode registry of the mcp hub with a new mode -> sk-code 0.712, system-cli-orchestration 0.661, mcp-tooling 0.619
 register a package in the npm registry -> (none)
 check the staff roster spreadsheet for next week -> (none)
 

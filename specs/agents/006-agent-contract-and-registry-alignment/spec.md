@@ -98,7 +98,7 @@ Every agent file states one contract its permissions allow, reaches skills throu
 | `.skilled/bin/sync-agent-roster.cjs` and its vitest file | Create | 2, 3, 4, 5 | Writes rosters and checks rosters, skill paths, outlines and the shared block |
 | `.github/workflows/agent-mirror-sync.yml` | Modify | 2 | Runs the check |
 | `.skilled/skills/sk-doc/sk-create-agent/assets/agent-template.md` | Modify | 5 | Summary rule and the canonical shared block |
-| `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` | Modify | 6 | Tool-mapping rule and failure signature |
+| `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` | Modify | 6 | Tool-mapping rule and failure signature |
 | `.skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md` | Modify | 6 | Canonical persona-injection contract |
 | `.claude/agents/`, `.codex/agents/`, `.pi/agents/`, `.cursor/agents/`, `.devin/agents/`, `.dsh/agents/` | Regenerate | 1 to 5 | Runtime copies of each changed agent file |
 <!-- /ANCHOR:scope -->

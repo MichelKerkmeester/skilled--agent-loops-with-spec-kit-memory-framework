@@ -207,7 +207,7 @@
     ],
     "causal_summary": "The canary router keeps every mode within the ambiguity delta and sorts the kept set by `routerPolicy.tieBreak` (`.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/001-sk-code/lib/canary-router.cjs:264`)",
     "created_at": "2026-10-10T14:44:43Z",
-    "last_save_at": "2026-11-10T05:20:16.928Z",
+    "last_save_at": "2026-12-11T15:08:51.414Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:fa31751b360d74dc2e62b8e3aeec1cd3763a1b0627bcf59dac33d8df0d6a0580",
+    "source_fingerprint": "sha256:ce1362bcacd72e609cdd7a7e9350a722d4f339e874adb81cc7176072b679be45",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8f9fb819ec3e0c90073bd36ad079fba253b9ffc1079f33431e08762f64cc7072",
-      "plan.md": "64e54360cc2e2f9be0d79b84f42928964c0e4d01da37e7f2adffd28eb9ef883b",
-      "tasks.md": "751db7f533830975326706f953923ed1d56bdcf05a7675e93090e45a54678f01",
-      "implementation-summary.md": "3ae4ac4d8fe3d103d7fe843825d1fa0321c990035a0053e5fc7b06571f64a4c9"
+      "spec.md": "4cfdd348c1596f50f49828612f0544c4986121b9ddcbb4917ea1ba57cfab51ac",
+      "plan.md": "55b70dd1afaabb1ac8362318ce541782e1e5a7adf3d891e2a7b49853686d47dd",
+      "tasks.md": "0880e79a885b894571521d8b7bc579144bf6342ecfa4619f6db9c485223ebef9",
+      "implementation-summary.md": "aef0bdfcc93c43edede3647331fb053013f9ddf502ce7314647e40ee7d9794d7"
     },
     "last_active_at": null
   }

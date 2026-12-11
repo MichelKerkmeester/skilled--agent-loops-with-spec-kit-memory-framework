@@ -98,7 +98,7 @@ Found with `rg -n 'debug-delegation' --glob '!specs/**'` and `rg -n 'agents/debu
 | `.skilled/agents/orchestrate.md:466` | Consumer: exclusive ownership | None. Still true among agents, and phase 8 owns the file. |
 | `.skilled/agents/code.md:93-106` | Consumer: validates the four handoff fields | None. The fields keep their names in `AGENT_IO_HANDOFF v1`. |
 | `.skilled/skills/system-spec-kit/references/workflows/agent-io-contract.md:126-140` | Consumer: the handoff schema | None |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:154`, `:183`, `:391`, `:399`, `:402` | Consumer: example prompts name the file | None. A prompt that names the file is the case the new rule covers. |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:154`, `:183`, `:391`, `:399`, `:402` | Consumer: example prompts name the file | None. A prompt that names the file is the case the new rule covers. |
 | `README.md:339`, `:989` | Consumer: names @debug as the writer | None |
 | `.skilled/agents/agent-registry.json:117-127` and `agent-template.md` REQUIRED-SECTIONS | Read by the roster check | None |
 | `.claude/agents/debug.md` | Hand-kept fork | Same body edits |

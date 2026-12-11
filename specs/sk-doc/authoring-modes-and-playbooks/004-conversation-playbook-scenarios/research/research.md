@@ -61,7 +61,7 @@ Iteration 3's focus text named several of the orchestrator's own hypotheses for 
 2. **[verified] REQ-004 is one more tuple.** `promptSyncChecks` holds its copies as a list, and the Turn 1 copy is already one entry. [SOURCE: .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:619]
 3. **[verified] The test helper cannot check REQ-003's field path.** `expectViolation` asserts only that the code appears, so a rule that blames `turns` instead of `turns[2].questions[0].answer` still passes. Add a helper that asserts a path fragment. [SOURCE: .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/tests/validate-playbook-package.test.cjs:57]
 4. **[iteration] Keep `fixtures/clean-package` byte-identical.** `expectClean` asserts a package-wide exit 0, and REQ-008's before-and-after comparison is taken against it. Put conversation cases in a separate fixture package. [SOURCE: .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/tests/validate-playbook-package.test.cjs:65]
-5. **[verified] Multi-turn scenarios already exist, as headless chains.** CC-015 and CU-015/CU-016 run turn 2 with `-p --continue` or `--resume` and put "Turn 1: ... Turn 2: ..." in the Exact Prompt cell. None uses the `Turn | Exact user input` table. They suit chat-only continuity checks; the tmux runner is needed only where a question tool must render. [SOURCE: .skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/session-continuity/resume-explicit-chat-id.md:50]
+5. **[verified] Multi-turn scenarios already exist, as headless chains.** CC-015 and CU-015/CU-016 run turn 2 with `-p --continue` or `--resume` and put "Turn 1: ... Turn 2: ..." in the Exact Prompt cell. None uses the `Turn | Exact user input` table. They suit chat-only continuity checks; the tmux runner is needed only where a question tool must render. [SOURCE: .skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/session-continuity/resume-explicit-chat-id.md:50]
 6. **[verified] The Turn table rule is documented with no template home and no user.** `SKILL.md` names the Turn 1 cell as a prompt-sync copy, but the snippet template has no Turn table. The new reference should say which multi-turn format to choose, and that a scenario with a conversation block carries no Turn table. [SOURCE: .skilled/skills/sk-doc/sk-create-manual-testing-playbook/SKILL.md:334]
 7. **[verified] 001's measured grep is invalid as written.** `grep -rlI "Exact User Input" .skilled/skills --include=*.md | wc -l` in zsh fails with `no matches found` before grep runs, and `wc` prints 0. Quoted, the grep still prints 0, so the conclusion holds; the recorded command should be quoted. [SOURCE: specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/001-scenario-contract/spec.md:93]
 
@@ -199,7 +199,7 @@ This map documents breadth. The run stopped at its iteration cap, not because th
 - `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/` (SKILL.md, scripts, assets)
 - `specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/001-scenario-contract/`, `002-conversation-runner/`, `decision-record.md`
 - `specs/hooks-plugins-extensions/decision-capture/001-decision-capture/006-live-conversation-test/` (read only)
-- `.skilled/skills/cli-external-orchestration/cli-*/`
+- `.skilled/skills/system-cli-orchestration/cli-*/`
 
 ---
 

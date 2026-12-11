@@ -10,7 +10,7 @@ Enumerate every manual-testing-playbook and feature-catalog file that references
 
 ## Findings
 
-### F1 — The live matched playbook surface is small and concentrated in cli-external-orchestration
+### F1 — The live matched playbook surface is small and concentrated in system-cli-orchestration
 
 Of ~41 manual-testing-playbooks, exactly three match the changed-subject regex at the root file, and their sub-scenario files:
 - `cli-codex/manual-testing-playbook/manual-testing-playbook.md:39` — a single cross-reference note pointing Gate-3 guard-hook parity validation to the hub's shared `plugins-and-hooks/codex-hook-parity.md`. No assertion of delivery-confirmation semantics.
@@ -44,10 +44,10 @@ No feature-catalog entry under `.opencode/skills/system-spec-kit/feature-catalog
 - [SOURCE: grep across all live playbook + catalog files for epoch/confirmation/observer vocabulary — zero matches]
 - [SOURCE: .opencode/skills/system-spec-kit/manual-testing-playbook/plugins-and-hooks/spec-mutation-gate-enforce.md:57-63]
 - [SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/cursor/spec-gate-classify.mjs:5,63-80]
-- [SOURCE: .opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:32,55]
+- [SOURCE: .opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md:32,55]
 - [SOURCE: commit 78ef96ae6b message (spec-gate-core 84/0)]
 - [SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/lib/spec-gate/spec-gate-core.mjs:222-359, 393-489]
-- [SOURCE: .opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/{confirmed-fires-smoke-test,confirmed-non-delivery-documentation,spec-gate-prebind-session-start}.md]
+- [SOURCE: .opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/{confirmed-fires-smoke-test,confirmed-non-delivery-documentation,spec-gate-prebind-session-start}.md]
 
 ## Assessment
 

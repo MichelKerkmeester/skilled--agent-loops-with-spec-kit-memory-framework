@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/031-cli-pi-creation/015-pi-hook-coverage-parity",
+  "spec_folder": "system-cli-orchestration/z_archive/031-cli-pi-creation/015-pi-hook-coverage-parity",
+  "parent_id": "system-cli-orchestration/z_archive/031-cli-pi-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "pi hook coverage parity",
+      "pi extension coverage gap",
+      "pi session lifecycle hooks",
+      "pi hook coverage parity plan",
+      "pi hook coverage parity tasks",
+      "pi hook coverage parity summary"
+    ],
+    "key_topics": [
+      "hook",
+      "coverage",
+      "parity",
+      "extension",
+      "gap",
+      "session",
+      "lifecycle",
+      "hooks",
+      "plan",
+      "tasks",
+      "summary",
+      "phase"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".pi/extensions/lib/claude-hook-adapter.ts",
+      ".pi/extensions/session-start-context.ts",
+      ".pi/extensions/session-start-advisories.ts",
+      ".pi/extensions/session-stop-context.ts",
+      ".pi/extensions/prompt-advisor.ts",
+      ".pi/extensions/session-compact-context.ts",
+      ".devin/hooks.v1.json",
+      ".cursor/hooks.json",
+      ".pi/extensions/README.md",
+      "hooks/devin/shared.ts",
+      ".devin/hooks/README.md",
+      ".cursor/hooks/README.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "claude-hook-adapter.ts",
+        "kind": "code",
+        "path": ".pi/extensions/lib/claude-hook-adapter.ts",
+        "source": "derived"
+      },
+      {
+        "name": "session-start-context.ts",
+        "kind": "code",
+        "path": ".pi/extensions/session-start-context.ts",
+        "source": "derived"
+      },
+      {
+        "name": "session-start-advisories.ts",
+        "kind": "code",
+        "path": ".pi/extensions/session-start-advisories.ts",
+        "source": "derived"
+      },
+      {
+        "name": "session-stop-context.ts",
+        "kind": "code",
+        "path": ".pi/extensions/session-stop-context.ts",
+        "source": "derived"
+      },
+      {
+        "name": "prompt-advisor.ts",
+        "kind": "code",
+        "path": ".pi/extensions/prompt-advisor.ts",
+        "source": "derived"
+      },
+      {
+        "name": "session-compact-context.ts",
+        "kind": "code",
+        "path": ".pi/extensions/session-compact-context.ts",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.v1.json",
+        "kind": "config",
+        "path": ".devin/hooks.v1.json",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.json",
+        "kind": "config",
+        "path": ".cursor/hooks.json",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".pi/extensions/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "shared.ts",
+        "kind": "code",
+        "path": "hooks/devin/shared.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Confirmed Pi",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Read",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Two",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Phase 012 built 6 `.pi/extensions/.ts` files bridging the toolcall/toolresult/input-scoped guard cores (spec-gate, dispatch-preflight, dispatch-audit, post-edit-quality, mcp-route-guard)",
+    "created_at": "2026-07-27T20:39:41.538Z",
+    "last_save_at": "2026-12-11T15:09:13.635Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:c8d783fcfb99a0e1fb72abfd51b2e9d22b86d13f772ad72f80479dfd1cc5b439",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a3994775fb27c70050dbe92e83e19e52d414a8578fdeaf0b057363790032c40b",
+      "plan.md": "fa1c47522f18f300a6cb7654cd8ee6c79c2f17f27b88617f259f8ff396613eb1",
+      "tasks.md": "fdc296c59a2e4cb84a3a85b1958ff8c2cecbc851c4221a246363e0518f3611b5",
+      "implementation-summary.md": "b37d438f9e691099f3c3d934a3e59a2717bff1ff32c6a819dd59e46c79234f3c"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

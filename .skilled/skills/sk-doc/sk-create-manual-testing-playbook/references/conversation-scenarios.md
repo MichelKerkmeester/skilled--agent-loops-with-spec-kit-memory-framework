@@ -9,7 +9,7 @@ trigger_phrases:
   - "conversation script schema"
 importance_tier: normal
 contextType: implementation
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # Manual Testing Playbook Conversation Scenarios
@@ -132,7 +132,7 @@ The raw pane slice and `history.txt` exist when the check runs, so a check can r
 - The validator checks the block but never runs `setup`, `launch_setup` or `check` commands.
 - Checks must only read state. Nothing may write under `$CONVERSATION_REPO_ROOT`.
 - Never match a model reply with `grep -x` or `grep -Fx` on `screen.txt`. Runtime prefixes prevent an exact line match: Claude replies start with `⏺ `, Codex with `• `, Pi with ` ● `, Devin with a leading space and OpenCode with five spaces. Use `grep -F` with a distinctive marker.
-- `screen.txt` shows a visible 50-row pane that retains earlier turns and the current turn's echoed send. Inspect only text after that turn's echoed send by using the `awk` pattern in [the session resume example](../../../../skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/resume-specific-session-by-id-conversation.md), or check a marker the model can learn only by reading a file. Never put the expected marker in a `send`.
+- `screen.txt` shows a visible 50-row pane that retains earlier turns and the current turn's echoed send. Inspect only text after that turn's echoed send by using the `awk` pattern in [the session resume example](../../../../skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/resume-specific-session-by-id-conversation.md), or check a marker the model can learn only by reading a file. Never put the expected marker in a `send`.
 - A check can read the turn's evidence from `$CONVERSATION_TURN_DIR`. The raw pane slice in `raw-pane.log` and the full plain-text scrollback in `history.txt` both exist before the check runs. `history.txt` is the right file to search for text that a long reply may have scrolled off the 50-row `screen.txt`. `raw-pane.log` carries terminal escape codes between words, so a plain `grep` on it is unreliable.
 - The scratch project inherits the global `~/.claude/CLAUDE.md`, so before any file write the model asks the spec-folder question in plain chat. For every turn that writes, add a `questions` entry with `"answer": {"reply": "D"}` and `"optional": true`. An `other` answer belongs only in a runtime question dialog, never in plain chat. Use `reply` for chat questions.
 - The scratch starts without skills. When a scenario needs a skill, setup must copy the repository skills and the runtime project configuration into scratch with `cp -R "$CONVERSATION_REPO_ROOT/.skilled" .skilled` and `cp -R "$CONVERSATION_REPO_ROOT/.claude" .claude`, replacing `.claude` with `.opencode`, `.pi` or `.devin` when that runtime requires it. Their relative symlinks resolve after `.skilled` is copied. Never symlink into the repository because the runner refuses the run with `CONTAINMENT_ESCAPED`.

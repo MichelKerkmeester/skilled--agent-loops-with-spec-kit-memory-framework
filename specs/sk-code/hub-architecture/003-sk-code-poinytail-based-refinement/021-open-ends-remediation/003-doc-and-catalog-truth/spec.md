@@ -86,7 +86,7 @@ Doc-version `verify` fails on every skill because child docs carry a per-doc ver
 | `.skilled/skills/sk-doc/sk-create-frontmatter/references/frontmatter-versioning.md`, `assets/frontmatter-templates.md` | Modify | DV-R3, DV-R4 |
 | `.skilled/hooks/post-edit-quality/lib/post-edit-router.cjs` | Modify | DV-R6 |
 | `.skilled/skills/sk-doc/sk-create-feature-catalog/scripts/validate_catalog_package.py` | Modify | PC-R3 |
-| `.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs` | Modify | PC-R4, PC-R5 |
+| `.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs` | Modify | PC-R4 |
 | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs` | Modify | PC-R6 |
 | The playbook and catalog files PC-R7 names | Modify | PC-R7 |
 <!-- /ANCHOR:scope -->
@@ -116,13 +116,12 @@ Doc-version `verify` fails on every skill because child docs carry a per-doc ver
 | DV-R4 | Remove `version` from the child-doc rows and child templates of the frontmatter template asset, keeping it on the `SKILL.md` template. | `.skilled/skills/sk-doc/sk-create-frontmatter/assets/frontmatter-templates.md:126`, `frontmatter-templates.md:193`, `frontmatter-templates.md:476` | Extend in place |
 | DV-R6 | Narrow the post-edit router's `isVersionedSkillDoc()` to `SKILL.md` in the same change, so its stated mirror of the engine's scope stays true. | `.skilled/hooks/post-edit-quality/lib/post-edit-router.cjs:127`, `post-edit-router.cjs:131` | Extend in place |
 
-### Recommendation Ledger: Playbook and Catalog Truth, Build (5 rows)
+### Recommendation Ledger: Playbook and Catalog Truth, Build (4 rows)
 
 | ID | Recommendation | Evidence | Move |
 |----|----------------|----------|------|
 | PC-R3 | Make the catalog path check read two-column `File` tables, or flag them as off-template so their paths get checked. | `.skilled/skills/sk-doc/sk-create-feature-catalog/scripts/validate_catalog_package.py:306`; missed dead path at `.skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/json-primary-deprecation-posture.md:44`; the template is three-column at `feature-catalog-template.md:223` | Extend in place |
 | PC-R4 | Add the skill's `runtime/` and `scripts/` directories as candidate bases in `resolveCitation`, after the skill root. | `.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs:378`; `advisor-recommend.md:31` cites `schemas/advisor-tool-schemas.ts:221` while `compiledRoute` is declared at `.skilled/skills/system-skill-advisor/runtime/schemas/advisor-tool-schemas.ts:268` | Extend in place |
-| PC-R5 | Print the scanner's existing mechanical identifier-overlap verdict per citation in the census, as an advisory line. This is the token-at-line check the lineage proposed, and it is already written. | `.skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:118`; used only for scoring at `.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs:1062`; live case `.skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/code-standards-alignment.md:76` against `.skilled/skills/system-spec-kit/runtime/handlers/save/spec-folder-mutex.ts:22` | Extend in place |
 | PC-R6 | Extend the playbook validator's `pathChecks` to resolve backticked repo paths in scenario files, report-only, with file-relative, skill-root and repo-root bases and an expected-unresolved list (placeholders, globs, `/tmp`, runtime output). | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:342`; `.skilled/skills/sk-design/sk-design-diagram/manual-testing-playbook/command-and-hub-integration/design-diagram-command.md:30` names a command and asset that moved to `.skilled/commands/design/` | Extend in place |
 | PC-R7 | Correct the live drift this run found, as plain doc edits in the fix phase: triage line 138 (1084 to 1060 and 1636), the truncated Expected warning at line 90, `spec-folder-mutex.ts:10` to `:22`, the three stale advisor anchors, the moved diagram paths, the past-end ranges in `iteration-citation-jsonl.md` and the dead `memory/save.md` row. | `.skilled/skills/system-spec-kit/manual-testing-playbook/tooling-and-scripts/spec-folder-literal-naming-create-sh-fallback.md:90` against `.skilled/skills/system-spec-kit/runtime/cli/spec/create.sh:1637` | Change a value |
 

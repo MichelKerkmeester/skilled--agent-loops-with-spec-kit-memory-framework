@@ -8,9 +8,9 @@ Enumerate the full shipped roster on `skilled/v4.0.0.0`: every skill root (hub v
 | Surface | Value | SOURCE |
 |---|---|---|
 | Skill roots under `.opencode/skills/` | 14 entries: README.txt + 13 skill dirs (6 hubs, 7 standalone) | .opencode/skills/ (ls) |
-| Parent hubs (mode-registry.json + hub-router.json + description.json present) | 6: cli-external-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, system-deep-loop | hub-router/description presence scan |
+| Parent hubs (mode-registry.json + hub-router.json + description.json present) | 6: system-cli-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, system-deep-loop | hub-router/description presence scan |
 | Standalone skills (no mode-registry.json) | 7: mcp-code-mode, sk-communication, sk-git, sk-prompt, sk-vision, system-skill-advisor, system-spec-kit | same scan |
-| cli-external-orchestration modes | 6, all routingClass metadata: cli-opencode, cli-claude-code, cli-codex, cli-cursor, cli-devin, cli-pi | mode-registry.json:19-208 |
+| system-cli-orchestration modes | 6, all routingClass metadata: cli-opencode, cli-claude-code, cli-codex, cli-cursor, cli-devin, cli-pi | mode-registry.json:19-208 |
 | mcp-tooling modes | 9, all metadata: mcp-chrome-devtools, mcp-click-up, mcp-aside-devtools, mcp-figma, mcp-refero, mcp-mobbin, mcp-obsidian, mcp-notion, mcp-magicpath | mode-registry.json:31-384 |
 | sk-code modes | 6, all metadata: sk-code-quality, sk-code-review, sk-code-webflow, sk-code-skilled, sk-code-mobile-cli, sk-code-obsidian | mode-registry.json:24-129 |
 | sk-design modes | 4, all metadata: sk-design-fundamentals, sk-design-md-generator, sk-design-diagram, sk-design-chart | mode-registry.json:13-203 |
@@ -25,7 +25,7 @@ Enumerate the full shipped roster on `skilled/v4.0.0.0`: every skill root (hub v
 
 | Draft line | Claim | Verdict | Actual state | Severity | Correction | SOURCE |
 |---|---|---|---|---|---|---|
-| "seven hubs" / "seven families made the move" | Seven parent hubs exist | STALE | Six hubs (cli-external-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, system-deep-loop); sk-prompt is standalone v3.0.0.0 with no mode-registry | P1 | Count is six hubs, not seven | hub-router/description scan |
+| "seven hubs" / "seven families made the move" | Seven parent hubs exist | STALE | Six hubs (system-cli-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, system-deep-loop); sk-prompt is standalone v3.0.0.0 with no mode-registry | P1 | Count is six hubs, not seven | hub-router/description scan |
 | "sk-prompt ... running two modes over one shared structure: prompt-improve ... and prompt-models" | sk-prompt is a two-mode hub | STALE | sk-prompt is a standalone single-leaf skill (leaf-manifest: only "sk-prompt"); no prompt-models mode dir, no mode-registry.json | P0 | Draft describes a hub surface that no longer exists; sk-prompt is standalone | .opencode/skills/sk-prompt/ layout; leaf-manifest.json |
 | "/prompt is now /prompt-improve" | Command renamed to /prompt-improve | FALSE | Command file is .opencode/commands/prompt/improve.md → /prompt:improve | P1 | The command is /prompt:improve, not /prompt-improve | .opencode/commands/prompt/improve.md |
 | "a set of /interface: commands" / "nine-stage contract under /interface:*" | /interface:* family exists | FALSE | No interface/ dir; design commands are .opencode/commands/design/{chart,diagram,extract}.md | P0 | Design commands live under /design:* (chart, diagram, extract) | .opencode/commands/design/ |

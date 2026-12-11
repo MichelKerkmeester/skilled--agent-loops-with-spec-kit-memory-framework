@@ -16,7 +16,7 @@ contextType: "general"
 <!-- ANCHOR:summary -->
 ## 1. SUMMARY
 
-Run the versioning contract's own generator once over the `cli-external-orchestration` hub, so
+Run the versioning contract's own generator once over the `system-cli-orchestration` hub, so
 every doc declares the era of the skill it belongs to. One pass, one path-scoped commit, no amend.
 <!-- /ANCHOR:summary -->
 
@@ -27,7 +27,7 @@ every doc declares the era of the skill it belongs to. One pass, one path-scoped
 
 | Gate | Threshold |
 |------|-----------|
-| `gate --skill cli-external-orchestration` | `ok=363`, exit 0 |
+| `gate --skill system-cli-orchestration` | `ok=363`, exit 0 |
 | `verify` era mismatches | 0 |
 | Diff composition | 100% of changed lines are `version:` fields |
 | `validate.sh <packet> --strict` | exit 0 |

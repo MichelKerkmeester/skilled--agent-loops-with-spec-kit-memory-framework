@@ -4,7 +4,6 @@ README.md:1166 `ask-surface` | folder named wrongly before this phase (the folde
 README.md:1141 "completion-evidence nudge" | prose, present at HEAD | unchanged
 .skilled/hooks/coverage-rationale.md:47 `completion`, `dispatch` | folder | the list names the same things the section headings do, and the headings read "folder on" | renamed
 .skilled/hooks/coverage-rationale.md:77 heading `task-dispatch` | folder | "folder on all but codex" | renamed to subagent-dispatch-guard
-.skilled/hooks/injection-contract.md:321 `dispatch`, `task-dispatch` | folder | the list names cores by folder (classifier-injection-screen, not injection-screen) | renamed
 .skilled/hooks/README.md:46,52,55 `completion`, `dispatch`, `task-dispatch` | concern key | kill-switch table, column "Concern" | unchanged
 .skilled/hooks/README.md:96,100 `dispatch`, `task-dispatch` | concern key | column "Concern", same table uses ask-surface | unchanged
 .skilled/hooks/README.md:227,233 `dispatch`, `task-dispatch` | concern key | column "Concern" | unchanged

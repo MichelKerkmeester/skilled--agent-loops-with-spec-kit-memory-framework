@@ -64,7 +64,7 @@ $ git grep -il "$(id -un)" HEAD -- ":!specs/" | wc -l
 ### Out of Scope
 - Dated spec records under `specs/` - the operator chose to scrub skills and docs only.
 - GitHub addresses, repository slugs and the donation link in `README.md` - they are real addresses, and changing them breaks the links.
-- The spaced form of the operator's name in `LICENSE`, a `package.json` author field and one injection-screen scorer - it is a different string from the account name this packet removes.
+- The spaced form of the operator's name in `LICENSE` and a `package.json` author field - it is a different string from the account name this packet removes.
 
 ### Files to Change
 

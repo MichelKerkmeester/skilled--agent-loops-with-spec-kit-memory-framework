@@ -108,7 +108,7 @@ Test files by directory (count, path):
   56 .skilled/commands/doctor/scripts
   54 .skilled/skills/sk-doc/scripts
   36 .skilled/skills/sk-design/sk-design-md-generator
- about 110 under specs/ (most in specs/cli-classifier/003-cli-jev-workflow-integration)
+ about 110 under specs/
 ```
 The run times are wall-clock from run creation to last update, so they include queue time. Local hook time (`.skilled/scripts/git-hooks/pre-commit` and `pre-push`) is not measured yet.
 <!-- /ANCHOR:measured-behavior -->

@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/028-cli-hub-rename",
+  "spec_folder": "system-cli-orchestration/z_archive/028-cli-hub-rename",
+  "parent_id": null,
+  "children_ids": [
+    "system-cli-orchestration/z_archive/028-cli-hub-rename/001-hub-dir-rename",
+    "system-cli-orchestration/z_archive/028-cli-hub-rename/002-advisor-realign",
+    "system-cli-orchestration/z_archive/028-cli-hub-rename/003-reference-sweep",
+    "system-cli-orchestration/z_archive/028-cli-hub-rename/004-verify-closeout"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "135-cli-hub-rename",
+      "system-cli-orchestration hub rename"
+    ],
+    "key_topics": [
+      "135-cli-hub-rename",
+      "system-cli-orchestration",
+      "hub",
+      "rename",
+      "external",
+      "cli",
+      "router",
+      "needed",
+      "one",
+      "canonical",
+      "identity",
+      "feature"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "004-verify-closeout/implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "External Hub Rename",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The external CLI router needed one canonical hub identity",
+    "created_at": "2026-07-13T03:34:30Z",
+    "last_save_at": "2026-12-11T15:09:11.575Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md"
+    ],
+    "source_fingerprint": "sha256:c2970c97501aa99076a8cfa3e6cd34afbc9f906422ad69cf9a71725540a916d6",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a08ed3b3f77d28421168fc76968c998744629012ec26df18f426925b80c995a1"
+    },
+    "last_active_child_id": "system-cli-orchestration/028-cli-hub-rename/004-verify-closeout",
+    "last_active_at": "2026-07-13T06:00:00Z"
+  }
+}

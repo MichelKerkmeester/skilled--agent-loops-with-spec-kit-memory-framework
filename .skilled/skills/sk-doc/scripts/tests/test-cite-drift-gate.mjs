@@ -16,13 +16,12 @@ import { brokenCitations, compareBroken, main } from '../../shared/scripts/cite-
 
 const ALPHA_DOC = '.skilled/skills/alpha-skill/SKILL.md';
 
-// A fixture must not inherit the caller's git redirectors or backend endpoints.
+// A fixture must not inherit the caller's git redirectors.
 function cleanEnv() {
   const env = { ...process.env };
   for (const key of [
     'GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY',
     'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_NAMESPACE', 'GIT_CEILING_DIRECTORIES',
-    'JEV_PROVIDER', 'JEV_FEATURES', 'JEV_FEATURE_CITE_DRIFT', 'SKDOC_CITE_DRIFT_CHECK',
   ]) {
     delete env[key];
   }

@@ -3,7 +3,12 @@
   "mode": "review",
   "reviewTarget": "specs/system-speckit/033-system-speckit-v4/068-v4-0-0-3-release-deep-review",
   "reviewTargetType": "spec-folder",
-  "reviewDimensions": ["correctness", "security", "traceability", "maintainability"],
+  "reviewDimensions": [
+    "correctness",
+    "security",
+    "traceability",
+    "maintainability"
+  ],
   "resource_map_present": false,
   "sessionId": "fanout-deepseek-flash-max-1791260058145-vgna23",
   "parentSessionId": null,
@@ -19,8 +24,16 @@
   "stuckThreshold": 2,
   "severityThreshold": "P2",
   "crossReference": {
-    "core": ["spec_code", "checklist_evidence"],
-    "overlay": ["skill_agent", "agent_cross_runtime", "feature_catalog_code", "playbook_capability"]
+    "core": [
+      "spec_code",
+      "checklist_evidence"
+    ],
+    "overlay": [
+      "skill_agent",
+      "agent_cross_runtime",
+      "feature_catalog_code",
+      "playbook_capability"
+    ]
   },
   "qualityGateThreshold": true,
   "releaseReadinessState": "in-progress",
@@ -40,7 +53,6 @@
   "focusArea": [
     ".skilled/skills/system-spec-kit/ (runtime, shared)",
     ".skilled/skills/system-deep-loop/ (fan-out, gateway, locks, dispatch)",
-    ".skilled/skills/cli-external-orchestration/ and .skilled/skills/cli-classifier/ (Jev)",
     ".skilled/skills/system-skill-advisor/"
   ],
   "fileProtection": {
@@ -56,8 +68,16 @@
   },
   "reducer": {
     "enabled": true,
-    "inputs": ["latestJSONLDelta", "newIterationFile", "priorReducedState"],
-    "outputs": ["findingsRegistry", "dashboardMetrics", "strategyUpdates"],
+    "inputs": [
+      "latestJSONLDelta",
+      "newIterationFile",
+      "priorReducedState"
+    ],
+    "outputs": [
+      "findingsRegistry",
+      "dashboardMetrics",
+      "strategyUpdates"
+    ],
     "metrics": [
       "dimensionsCovered",
       "findingsBySeverity",

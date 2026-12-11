@@ -55,7 +55,7 @@ _memory:
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-`system-deep-loop` registers five modes. Two of them, `agent-improvement` and `model-benchmark`, run on the shared `deep-improvement` packet and loop host rather than the runtime convergence loop, and the operator has decided to retire both. Their wiring reaches the hub registry and router, the advisor's projection maps and drift guard, the `/deep:*` commands, the `deep-improvement` agent and its copies in every CLI runtime, other skills such as `sk-doc` and `cli-external-orchestration`, and many READMEs. More than 550 files outside `specs/` mention one of the two modes or the packet.
+`system-deep-loop` registers five modes. Two of them, `agent-improvement` and `model-benchmark`, run on the shared `deep-improvement` packet and loop host rather than the runtime convergence loop, and the operator has decided to retire both. Their wiring reaches the hub registry and router, the advisor's projection maps and drift guard, the `/deep:*` commands, the `deep-improvement` agent and its copies in every CLI runtime, other skills such as `sk-doc` and `system-cli-orchestration`, and many READMEs. More than 550 files outside `specs/` mention one of the two modes or the packet.
 
 ### Purpose
 Remove both modes completely, so that no route, command, agent, mirror, test or document still points at them, and the hub, the advisor and every runtime keep passing their gates afterwards.
@@ -91,7 +91,7 @@ Each phase owns an exact file list in its `scratch/files.txt`; this table summar
 | `.skilled/skills/system-deep-loop/runtime/`, `.opencode/plugins/tests/` | Delete/Modify | 006 | Lane libraries, gateway, tests, plugin guards |
 | `.skilled/skills/system-skill-advisor/`, `sk-doc`, CLI skills, `sk-code`, `system-spec-kit` | Modify/Delete | 007 | Advisor routing and cross-skill wiring |
 | Root `README.md`, env examples, benchmark READMEs, `BARTER.md` | Modify | 008 | Remaining live mentions |
-| `sk-doc/shared/scripts/classifier-cite-drift-scan.mjs`, cli-opencode provider doc | Modify | 009 | Existing defects |
+| `sk-doc/shared/scripts/cite-drift-scan.mjs`, cli-opencode provider doc | Modify | 009 | Existing defects |
 <!-- /ANCHOR:scope -->
 
 ---

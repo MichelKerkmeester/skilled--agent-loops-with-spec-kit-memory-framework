@@ -1,6 +1,6 @@
 ---
 title: "Research Synthesis: Root causes, hardening and external-user experience of the sk-code Ponytail refinement epic (dsflash-llmgw lineage)"
-description: "Ten-iteration synthesis over packet specs/sk-code/011-sk-code-poinytail-based-refinement: every process error traced to its producing mechanism, every named product issue confirmed or bounded, the external-user path read end to end, and eight small implementation phases ranked by external-user impact against cost."
+description: "Ten-iteration synthesis over packet specs/sk-code/011-sk-code-poinytail-based-refinement: every process error traced to its producing mechanism, every named product issue confirmed or bounded, the external-user path read end to end, and seven small implementation phases ranked by external-user impact against cost."
 trigger_phrases:
   - "root cause and ux research synthesis"
   - "ponytail epic process errors"
@@ -22,11 +22,11 @@ The epic shipped and its machine guards are green, but three classes of debt rem
 
 1. **Part 1, process errors.** The duplicated tasks.md tail is the JavaScript replacement-pattern expansion of `$'` in a fix-unit insertion; the same class already shipped to users once in the changelog generator and the repo's fix is the canonical pattern (`nested-changelog.ts:572`). The link-scan error is a class whose guards exist in three scanners today; the specific incident is unrecorded. The wildcard `rm` and the committed regenerated scratch tree both stem from scratch holding run outputs and planner helpers in one namespace, with the packet's evidence-keeping convention committing regenerations beside their first generation. Claims-before-verification survives where tasks encode process steps whose only evidence is a report. Generated-artifact drift is a designed split (round-four D4): builders may not run the writers, so every child accumulates drift the orchestrator clears. The changelog version collision is a branch-local mint with no upstream read.
 
-2. **Part 2, product issues.** The `jev-transport-single` canary defers because it is a stale case left in the hub the transport axis left; its successor lives in the cli-classifier fixture. The admission test fails exactly one test: `LIVE_CORPUS_SIZE` pins 80 against 86 live scenarios. The manifest suite's 16 failures trace to seven assertions pinning `all 6 hubs` while the tree serves seven. The advisor battery fails both aggregates (13 of 17, 2 of 5) because hub-owned tokens outrank intent tokens, and the advisor never passes `--surface-hint`, so multi-surface ties serve a fixed order. The hub `SKILL.md` carries 36 hard blockers (27 semicolons, 9 em dashes). The 500 ms hook deadline is silent on a late payload and has no late-write test. The reducer change is a correct deduplication whose measurement is 146 of 499 review folders changed, none raised. All eight named items are confirmed.
+2. **Part 2, product issues.** The admission test fails exactly one test: `LIVE_CORPUS_SIZE` pins 80 against 86 live scenarios. The manifest suite's 16 failures trace to seven assertions pinning `all 6 hubs` while the tree serves seven. The advisor battery fails both aggregates (13 of 17, 2 of 5) because hub-owned tokens outrank intent tokens, and the advisor never passes `--surface-hint`, so multi-surface ties serve a fixed order. The hub `SKILL.md` carries 36 hard blockers (27 semicolons, 9 em dashes). The 500 ms hook deadline is silent on a late payload and has no late-write test. The reducer change is a correct deduplication whose measurement is 146 of 499 review folders changed, none raised. All seven named items are confirmed.
 
 3. **Part 3, the external-user lens.** Setup is three commands and one verification, with a three-way Node-floor disagreement; a second clone's git hooks silently disable enforcement until trusted; generated-artifact recovery is unevenly discoverable; the pi dispatch guard refuses legitimate commands with a message that names nothing; a slow host loses hook payloads invisibly; version minting can collide at merge for a fork as well.
 
-Eight phases follow, ranked by external-user impact against cost, each one file and one proving command, each checked against `.skilled/repo-rules/prevent-overengineering.md`'s reversal-cost order.
+Seven phases follow, ranked by external-user impact against cost, each one file and one proving command, each checked against `.skilled/repo-rules/prevent-overengineering.md`'s reversal-cost order.
 
 ---
 
@@ -34,7 +34,7 @@ Eight phases follow, ranked by external-user impact against cost, each one file 
 
 **Scope.** Read-only research over packet `specs/sk-code/011-sk-code-poinytail-based-refinement` children 001 to 011, the round-one to round-three research synthesis in `001-ponytail-deep-research/research/research.md`, every child implementation-summary Known Limitations and Deviations, every round goal.md log, and the current tree as the consumers of those records. No product file was modified; every artifact this run wrote is inside the lineage directory `specs/sk-code/011-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/research/lineages/dsflash-llmgw`.
 
-**Method.** Ten iterations, each with one focus no earlier iteration covered; packet records first for Part 1, then code and read-only runs for Part 2, then the front door and guards for Part 3. Runs performed, all read-only in repository terms: the compiled-route-admission suite (writes only to the OS temp dir), the HVR scanner, an in-memory re-implementation of the cli-external canary evaluation, the admission gold-corpus loader, and the voice scanner. One command was refused live by the pi dispatch guard and became evidence for Phase 5.
+**Method.** Ten iterations, each with one focus no earlier iteration covered; packet records first for Part 1, then code and read-only runs for Part 2, then the front door and guards for Part 3. Runs performed, all read-only in repository terms: the compiled-route-admission suite (writes only to the OS temp dir), the HVR scanner, the admission gold-corpus loader, and the voice scanner. One command was refused live by the pi dispatch guard and became evidence for Phase 4.
 
 **Evidence standard.** Every finding in the iteration narratives carries `path:line` evidence, a CONFIRMED/INFERRED mark, a P0/P1/P2 by external-user impact, and a smallest fix. This synthesis keeps the same discipline at summary level and names the settling artifact where a claim stays INFERRED.
 
@@ -98,14 +98,13 @@ Eight phases follow, ranked by external-user impact against cost, each one file 
 
 | # | Issue | Root cause | Evidence | Status |
 |---|-------|-----------|----------|--------|
-| 2.1 | `jev-transport-single` canary defers | Stale case left in the cli-external fixture after the transport axis moved to the cli-classifier hub; the successor `jev-choice-single` covers the same prompt there | Run of the fixture evaluation returned `defer`/`no-match` vs expected route; `mode-registry.json:8`; both fixtures | VERIFIED |
-| 2.2 | `LIVE_CORPUS_SIZE 80` vs 86 | A deliberate change-detector pin not updated when scenarios were added; suite fails 1 of 29 | Read-only run: `tests 29, pass 28, fail 1`, `actual: 86, expected: 80` | VERIFIED |
-| 2.3 | Manifest tests 26 pass / 16 fail | Seven assertions pin `all 6 hubs resolve` while `HUBS` has 7 entries (sk-design added 2026-09-22; test unchanged since 09-20) | `compiled-route-manifest.test.cjs:162,461,474,505,651,881,899`; `compiled-route-sync.cjs:51,1020`; recorded 26/16 over 42 tests | VERIFIED (pinned text and timeline); INFERRED (that these sites account for all 16) |
-| 2.4 | Advisor battery 13 of 17, 2 of 5 false positives | Hub-owned tokens in the prompt outrank intent tokens; the battery's own triage names the shape | Recorded run tsv (P1→cli-external, P4→system-deep-loop, P11→system-spec-kit, P15→sk-doc; N1, N5→sk-code); rule at `advisor-probe-battery.md:60` | VERIFIED |
-| 2.5 | Advisor never passes `--surface-hint` | The handler spawns the front door with only `--hub` and `--prompt-stdin`; without the hint the engine serves the compiled tie order (OPENCODE > OBSIDIAN > WEBFLOW) | `advisor-recommend.ts:372`; `compiled-route.cjs:36`; engine comment at `compiled-route.cjs:99` | VERIFIED |
-| 2.6 | 36 HVR hard blockers in `sk-code/SKILL.md` | 27 semicolons and 9 em dashes left while other files were swept to zero | `hvr_scan.py` -> `x27 hard punctuation ;`, `x9 hard punctuation —`, `hard blockers: 36` | VERIFIED |
-| 2.7 | 500 ms hook deadline, no late-write test | The suite writes payloads at spawn, so a post-deadline write is untested; the child records the loss | `hook-stdin-deadline.test.mjs:116,225`; 011/007 Known Limitation 2 | VERIFIED |
-| 2.8 | Reducer change lowered open findings in 146 folders | Deduplication: F### narrative findings restating structured rows counted twice; the new rule yields numbered findings to their run and F### only to a same-id row. Measured `dirs=499 same=310 changed=146 raised=0 liveErrors=43`; the first draft over-dropped 15 findings in 3 folders and the review restored them | Three probe outputs; `reduce-state.cjs:1002-1004`; changelog v1.9.4.0 | VERIFIED |
+| 2.1 | `LIVE_CORPUS_SIZE 80` vs 86 | A deliberate change-detector pin not updated when scenarios were added; suite fails 1 of 29 | Read-only run: `tests 29, pass 28, fail 1`, `actual: 86, expected: 80` | VERIFIED |
+| 2.2 | Manifest tests 26 pass / 16 fail | Seven assertions pin `all 6 hubs resolve` while `HUBS` has 7 entries (sk-design added 2026-09-22; test unchanged since 09-20) | `compiled-route-manifest.test.cjs:162,461,474,505,651,881,899`; `compiled-route-sync.cjs:51,1020`; recorded 26/16 over 42 tests | VERIFIED (pinned text and timeline); INFERRED (that these sites account for all 16) |
+| 2.3 | Advisor battery 13 of 17, 2 of 5 false positives | Hub-owned tokens in the prompt outrank intent tokens; the battery's own triage names the shape | Recorded run tsv (P1→cli-external, P4→system-deep-loop, P11→system-spec-kit, P15→sk-doc; N1, N5→sk-code); rule at `advisor-probe-battery.md:60` | VERIFIED |
+| 2.4 | Advisor never passes `--surface-hint` | The handler spawns the front door with only `--hub` and `--prompt-stdin`; without the hint the engine serves the compiled tie order (OPENCODE > OBSIDIAN > WEBFLOW) | `advisor-recommend.ts:372`; `compiled-route.cjs:36`; engine comment at `compiled-route.cjs:99` | VERIFIED |
+| 2.5 | 36 HVR hard blockers in `sk-code/SKILL.md` | 27 semicolons and 9 em dashes left while other files were swept to zero | `hvr_scan.py` -> `x27 hard punctuation ;`, `x9 hard punctuation —`, `hard blockers: 36` | VERIFIED |
+| 2.6 | 500 ms hook deadline, no late-write test | The suite writes payloads at spawn, so a post-deadline write is untested; the child records the loss | `hook-stdin-deadline.test.mjs:116,225`; 011/007 Known Limitation 2 | VERIFIED |
+| 2.7 | Reducer change lowered open findings in 146 folders | Deduplication: F### narrative findings restating structured rows counted twice; the new rule yields numbered findings to their run and F### only to a same-id row. Measured `dirs=499 same=310 changed=146 raised=0 liveErrors=43`; the first draft over-dropped 15 findings in 3 folders and the review restored them | Three probe outputs; `reduce-state.cjs:1002-1004`; changelog v1.9.4.0 | VERIFIED |
 
 ---
 
@@ -117,7 +116,7 @@ Eight phases follow, ranked by external-user impact against cost, each one file 
 4. **Generated-artifact recovery is uneven.** `/doctor:speckit` and `/doctor:runtime-mirrors` name their repairs, the pre-commit gate auto-re-mints compiled-route manifests; the compiled-route family is absent from the README, so an adopter meets it through a gate message that does carry the re-mint command. [VERIFIED] [SOURCE: README.md:1254] [SOURCE: README.md:1269]
 5. **Half-applied recovery is designed.** `/doctor:update` exposes rollback; an apply on uncommitted files keeps before-images in the git directory; a stale manifest stops the apply rather than overwriting; refusals are recorded per packet. Crash recovery for loops is ledger-based. [VERIFIED] [SOURCE: README.md:1283] [SOURCE: .skilled/skills/system-spec-kit/changelog/v2.7.1.0.md:58]
 6. **Hook timing on slower hosts is a silent loss.** A payload written after the short deadline is dropped and the hook takes its empty answer; nothing records it, and the value is an unmeasured judgment. [VERIFIED] [SOURCE: specs/sk-code/011-sk-code-poinytail-based-refinement/011-round-four-remediation/007-hook-deadline-margins/implementation-summary.md:4]
-7. **Routing surprises** are the advisor path-owner pull (§4.4) and the unpassed surface hint (§4.5), both documented where the user is not looking.
+7. **Routing surprises** are the advisor path-owner pull (§4.3) and the unpassed surface hint (§4.4), both documented where the user is not looking.
 8. **Error messages are bimodal.** Exemplary: the compiled-route guard's re-mint line, the doc-claims usage error, doctor routes, gateway refusal codes. Outlier, observed live: the pi guard's "the command does not prove one direct executor" names neither the offending nor the acceptable shape, while its sibling branch says what to do. [VERIFIED] [SOURCE: .skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts:249]
 9. **Version collisions are not fork-proof.** The mint is local and unchecked, so a long-lived fork branch meets the same collision at merge. [VERIFIED] [SOURCE: .skilled/skills/system-spec-kit/changelog/v2.7.2.0.md:18]
 
@@ -130,21 +129,20 @@ Eight phases follow, ranked by external-user impact against cost, each one file 
 | 1 | Advisor multi-surface ties serve a fixed order because `--surface-hint` is unpassed | P1 | `advisor-recommend.ts:372` | One argument at an existing call |
 | 2 | Manifest suite pins 6 hubs against 7 (16 red tests) | P1 | `compiled-route-manifest.test.cjs:162` | One count-agnostic regex |
 | 3 | Admission suite pins 80 scenarios against 86 | P1 | `compiled-route-admission.test.cjs:32` | One constant + baseline rerun |
-| 4 | Stale `jev-transport-single` canary defers permanently | P1 | cli-external fixture `:201` | Delete one case (successor exists) |
-| 5 | Pi guard refuses with an unactionable message | P1 | `dispatch-preflight-lint.ts:249` | One clause in one string |
-| 6 | Git hooks silently off in untrusted clones | P1 | `pre-commit:44` | One stderr line in an existing branch |
-| 7 | Late hook payloads dropped silently, untested | P1 | `hook-stdin-deadline.test.mjs:225` | One test case; semantics then decided |
-| 8 | Node floor three-way disagreement | P2 | `package.json:11` | Two values aligned |
-| 9 | Replacement-pattern `$'` class not uniformly guarded | P1 class | `nested-changelog.ts:569`, `005/goal.md:93` | Copy the existing replacer pattern |
-| 10 | Version mint unchecked against upstream | P1 | `v2.7.2.0.md:18` | Contract rule + upstream read |
-| 11 | Advisor battery fails both aggregates | P1 | recorded tsv; rule `:60` | Owner decision on signal additions |
-| 12 | 36 HVR blockers in the hub SKILL.md | P2 | scanner output | One punctuation sweep |
-| 13 | 43 of 499 review folders error during reduction | P2 | probe `liveErrors=43` | Print one named failure in the probe |
-| 14 | Archived route-gold stale (9 vs 18 cases) | P2 | archive vs fixture | One refresh or a frozen note |
-| 15 | F### restatement under another id double-counts | P2 | `reduce-state.cjs:1003` | Reader-side tolerance |
-| 16 | Quality playbook has no Obsidian scenario | P2 | playbook dir search | One scenario file |
+| 4 | Pi guard refuses with an unactionable message | P1 | `dispatch-preflight-lint.ts:249` | One clause in one string |
+| 5 | Git hooks silently off in untrusted clones | P1 | `pre-commit:44` | One stderr line in an existing branch |
+| 6 | Late hook payloads dropped silently, untested | P1 | `hook-stdin-deadline.test.mjs:225` | One test case; semantics then decided |
+| 7 | Node floor three-way disagreement | P2 | `package.json:11` | Two values aligned |
+| 8 | Replacement-pattern `$'` class not uniformly guarded | P1 class | `nested-changelog.ts:569`, `005/goal.md:93` | Copy the existing replacer pattern |
+| 9 | Version mint unchecked against upstream | P1 | `v2.7.2.0.md:18` | Contract rule + upstream read |
+| 10 | Advisor battery fails both aggregates | P1 | recorded tsv; rule `:60` | Owner decision on signal additions |
+| 11 | 36 HVR blockers in the hub SKILL.md | P2 | scanner output | One punctuation sweep |
+| 12 | 43 of 499 review folders error during reduction | P2 | probe `liveErrors=43` | Print one named failure in the probe |
+| 13 | Archived route-gold stale (9 vs 18 cases) | P2 | archive vs fixture | One refresh or a frozen note |
+| 14 | F### restatement under another id double-counts | P2 | `reduce-state.cjs:1003` | Reader-side tolerance |
+| 15 | Quality playbook has no Obsidian scenario | P2 | playbook dir search | One scenario file |
 
-Severity is by external-user impact: a user can observe ranks 1–12 failing (rank 13–16 are archive/coverage hygiene). Full per-finding narratives with CONFIRMED marks live in `iterations/iteration-001.md` to `iteration-010.md` and the delta files.
+Severity is by external-user impact: a user can observe ranks 1–11 failing (ranks 12–15 are archive/coverage hygiene). Full per-finding narratives with CONFIRMED marks live in `iterations/iteration-001.md` to `iteration-010.md` and the delta files.
 
 ---
 
@@ -158,7 +156,7 @@ Each idea below was rejected because the smallest complete fix already exists, o
 | Scratch-lifecycle manager | packet tooling | The convention exists; naming, not machinery, is the gap |
 | Version-reservation service or changelog lock | release tooling | Rare collision; both sides can read `origin/main`; adds a dependency and a failure mode |
 | Residual tracker file | packet docs | The summaries and this synthesis already hold the list; a second copy drifts |
-| Cross-suite pin registry | test tooling | Three literals are cheaper to fix directly; the registry has no caller once fixed |
+| Cross-suite pin registry | test tooling | Two literals are cheaper to fix directly; the registry has no caller once fixed |
 | Guided installer wrapper | setup tooling | The commands are idempotent and copy-pasteable; a wrapper duplicates npm and adds a surface |
 | Intent-beats-artifact scoring mode or path-stripping preprocessor | advisor | Paths are legitimate targets when they are the work item; the signal list and the hint already cover the gap |
 | Per-hook telemetry counter for dropped payloads | hooks | Needs a measured host latency and a test first; adds state to fail-open hooks |
@@ -166,7 +164,7 @@ Each idea below was rejected because the smallest complete fix already exists, o
 | Deadline config option per host | hooks | No host exposes its write latency or budget; the option would have no input |
 | Rewriting existing review registries on upgrade | reducer | Derived state; recomputed on next run; changelog says no migration required |
 
-**Deferred (not rejected):** the HVR sweep behind the P1 phases; advisor battery signal additions behind an owner decision; first-byte deadline semantics behind Phase 7's test and a measured latency; the P2 residuals from §6 ranks 13–16.
+**Deferred (not rejected):** the HVR sweep behind the P1 phases; advisor battery signal additions behind an owner decision; first-byte deadline semantics behind Phase 6's test and a measured latency; the P2 residuals from §6 ranks 12–15.
 
 ---
 
@@ -177,13 +175,12 @@ Ranked by external-user impact against cost. Each phase is small, names the one 
 1. **Pass the session surface hint at the advisor's compiled-route call.** File: `.skilled/skills/system-skill-advisor/runtime/handlers/advisor-recommend.ts`. Change: add `--surface-hint` to the existing spawn, using the detection contract the hub already publishes. Prove: the advisor compiled-route handler suite (`.skilled/skills/system-skill-advisor/runtime/tests/handlers/advisor-recommend-compiled-route-option.vitest.ts`) plus the existing `compiled-route-surface-hint.test.cjs`. Reversal cost: one line.
 2. **De-pin the hub count in the compiled-route manifest test.** File: `.skilled/bin/tests/compiled-route-manifest.test.cjs`. Change: `all 6 hubs` → the count-agnostic `all \d+ hubs` at seven sites. Prove: `node --test .skilled/bin/tests/compiled-route-manifest.test.cjs`.
 3. **Re-pin the live corpus count.** File: `.skilled/bin/tests/compiled-route-admission.test.cjs`. Change: `LIVE_CORPUS_SIZE` 80 → 86; rerun the baseline report the comment names. Prove: `node --test .skilled/bin/tests/compiled-route-admission.test.cjs` (expect `tests 29`, `pass 29`, `fail 0`).
-4. **Remove the stale `jev-transport-single` case.** File: `.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-cli-external-orchestration/fixtures/canary-cases.v1.json`. Change: delete the case; `jev-choice-single` in the cli-classifier fixture covers the prompt. Prove: the hub's canary harness evaluating the fixture.
-5. **Give the pi denial a next step.** File: `.skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts`. Change: one clause naming what makes a command direct, mirroring the sibling branch. Prove: a focused `shouldDenyPiDispatch` case asserting the new text.
-6. **Surface the git-hooks trust state.** File: `.skilled/scripts/git-hooks/pre-commit`. Change: in the untrusted branch, when the repo carries its own installer, print one stderr line naming `git config --local skilled.trustRepoHooks true`. Prove: `bash .skilled/scripts/git-hooks/tests/pre-commit.test.sh` with untrusted-toolchain and foreign-repo cases.
-7. **Pin the late-write loss with one test.** File: `.skilled/skills/system-spec-kit/runtime/hooks/lib/hook-stdin-deadline.test.mjs`. Change: write a short-deadline payload after ~800 ms and assert the observed outcome. Prove: `node --test .skilled/skills/system-spec-kit/runtime/hooks/lib/hook-stdin-deadline.test.mjs`.
-8. **Align the Node floor.** File: `.skilled/skills/system-spec-kit/package.json` (README line as the doc half). Change: `engines.node` to `^20.19.0 || >=22.12.0`. Prove: `npm --prefix .skilled/skills/system-spec-kit install --dry-run` below the floor reports the engine refusal; a supported Node installs.
+4. **Give the pi denial a next step.** File: `.skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts`. Change: one clause naming what makes a command direct, mirroring the sibling branch. Prove: a focused `shouldDenyPiDispatch` case asserting the new text.
+5. **Surface the git-hooks trust state.** File: `.skilled/scripts/git-hooks/pre-commit`. Change: in the untrusted branch, when the repo carries its own installer, print one stderr line naming `git config --local skilled.trustRepoHooks true`. Prove: `bash .skilled/scripts/git-hooks/tests/pre-commit.test.sh` with untrusted-toolchain and foreign-repo cases.
+6. **Pin the late-write loss with one test.** File: `.skilled/skills/system-spec-kit/runtime/hooks/lib/hook-stdin-deadline.test.mjs`. Change: write a short-deadline payload after ~800 ms and assert the observed outcome. Prove: `node --test .skilled/skills/system-spec-kit/runtime/hooks/lib/hook-stdin-deadline.test.mjs`.
+7. **Align the Node floor.** File: `.skilled/skills/system-spec-kit/package.json` (README line as the doc half). Change: `engines.node` to `^20.19.0 || >=22.12.0`. Prove: `npm --prefix .skilled/skills/system-spec-kit install --dry-run` below the floor reports the engine refusal; a supported Node installs.
 
-Phases 1 to 7 each fix a user-observable failure confirmed in this run; Phase 8 removes a first-command contradiction. None adds a module, option or dependency.
+Phases 1 to 6 each fix a user-observable failure confirmed in this run; Phase 7 removes a first-command contradiction. None adds a module, option or dependency.
 
 ---
 

@@ -115,7 +115,7 @@ The substantive runtime gates are recorded in each phase's own implementation su
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-Optional future documentation: a one-line "reachable via the deep-loop fan-out" cross-reference in each `cli-external-orchestration/cli-X` SKILL.md pointing at the frozen 001 matrix — deferred as non-essential polish. The branch awaits an operator ff-merge to v4 at their discretion.
+Optional future documentation: a one-line "reachable via the deep-loop fan-out" cross-reference in each `system-cli-orchestration/cli-X` SKILL.md pointing at the frozen 001 matrix — deferred as non-essential polish. The branch awaits an operator ff-merge to v4 at their discretion.
 <!-- /ANCHOR:limitations -->
 
 <!-- ANCHOR:deviations -->

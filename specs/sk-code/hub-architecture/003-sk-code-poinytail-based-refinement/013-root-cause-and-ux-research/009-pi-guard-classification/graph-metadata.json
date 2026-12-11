@@ -43,12 +43,8 @@
       "tasks.md",
       "goal.md",
       "implementation-summary.md",
-      ".skilled/hooks/dispatch/lib/dispatch-audit.mjs",
-      ".skilled/hooks/dispatch/lib/dispatch-audit.test.mjs",
-      ".skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts",
-      ".skilled/hooks/dispatch/pi/dispatch-preflight-lint.test.ts",
-      ".skilled/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md",
-      ".skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md"
+      ".skilled/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md",
+      ".skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md"
     ],
     "entities": [
       {
@@ -82,39 +78,15 @@
         "source": "derived"
       },
       {
-        "name": "dispatch-audit.mjs",
-        "kind": "file",
-        "path": ".skilled/hooks/dispatch/lib/dispatch-audit.mjs",
-        "source": "derived"
-      },
-      {
-        "name": "dispatch-audit.test.mjs",
-        "kind": "file",
-        "path": ".skilled/hooks/dispatch/lib/dispatch-audit.test.mjs",
-        "source": "derived"
-      },
-      {
-        "name": "dispatch-preflight-lint.ts",
-        "kind": "code",
-        "path": ".skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts",
-        "source": "derived"
-      },
-      {
-        "name": "dispatch-preflight-lint.test.ts",
-        "kind": "test",
-        "path": ".skilled/hooks/dispatch/pi/dispatch-preflight-lint.test.ts",
-        "source": "derived"
-      },
-      {
         "name": "cli-dispatch-authorization.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md",
+        "path": ".skilled/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md",
         "source": "derived"
       },
       {
         "name": "cli-dispatch-preflight-authorization.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md",
+        "path": ".skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md",
         "source": "derived"
       },
       {
@@ -194,11 +166,35 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 2: Implementation",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "`inspectDispatch` tokenizes `bash -c 'devin -p task'` as a bash call with one quoted argument and returned none, so the Pi guard let a wrapped dispatch through unauthorized, although `resolveDispatchPacket` already unwrapped the same form for the other runtimes",
     "created_at": "2026-10-10T23:54:52Z",
-    "last_save_at": "2026-11-10T05:20:20.617Z",
+    "last_save_at": "2026-12-11T15:08:51.799Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -208,13 +204,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:fa8e90bef8d8de70562ed2290413a66612622ed6bcf6b47a4932e8ea3b0cb9fc",
+    "source_fingerprint": "sha256:9facb9a5558816fc8241bab64c7351ee4bb978273de15b776f095c3d7ce84193",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "87d47236ff5bca7c1342e674cf4fe45753af48557324d2ff2224bfe674c5b8ed",
-      "plan.md": "469216c74ee00e89158adc07d44ca8abdd4fc81b924a954422f217c6e4260930",
+      "spec.md": "6844d806296dc2ae31605318e4292766945025f77662c907a7e21814c4434d56",
+      "plan.md": "d39cf6c4fa74365cb1f738dcfb8140871ef623930747a15865cf75e521ddd120",
       "tasks.md": "34fa2695592385d4e329b79995a3bda57b8a4963a4001f8567470d3d99ea2b19",
-      "implementation-summary.md": "327cf5292f7c89bed025000c68f88b7ef2650459dbf94b9e83656925ca292a9d"
+      "implementation-summary.md": "af8a1cfd7c5d470f744e5a5244855c8d4cd94e93b3b9cd15cb7b76c1dd799bd5"
     },
     "last_active_at": null
   }

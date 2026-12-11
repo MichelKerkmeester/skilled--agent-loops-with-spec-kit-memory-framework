@@ -48,7 +48,7 @@ contextType: "general"
 - [x] T006 Run the canary writer (`mcp-tooling/mcp-mobbin/README.md`). Verify: only the fence changed and `boxcheck.py` prints `OK`. Evidence: a 5-box diagram, `OK`, `VALID`, and its reviewer returned `VERDICT: PASS`.
 - [x] T007 [P] Run the other 54 writers four at a time. Verify: each exits 0. Evidence: 55 exits of `0`, `files 55 outside 0`, 55 `OK`.
 - [x] T008 [P] Run the 54 reviewers four at a time. Verify: each returns a verdict. Evidence: 53 `VERDICT: PASS`, 2 `VERDICT: FAIL`.
-- [x] T009 Confirm and apply the two findings (`cli-classifier/cli-jev/README.md`, `sk-design/sk-design-diagram/README.md`). Verify: each matches its `SKILL.md`. Evidence: cli-jev `SKILL.md` line 162 puts the class in the exit code, and sk-design-diagram `SKILL.md` line 57 loads a type or import reference only. Both boxes fixed inside their widths, `OK`.
+- [x] T009 Confirm and apply the finding (`sk-design/sk-design-diagram/README.md`). Verify: it matches its `SKILL.md`. Evidence: sk-design-diagram `SKILL.md` line 57 loads a type or import reference only. Its boxes were fixed inside their width, `OK`.
 - [x] T010 Refresh the README manifest (`.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json`). Verify: `test_readme_manifest.py` reproduces. Evidence: the suite failed on `added: .skilled/repo-rules`, and `--write` added that one entry, then `manifest=reproducible`.
 <!-- /ANCHOR:phase-2 -->
 

@@ -80,7 +80,7 @@ Establish a phase-local activation layer that binds each hub's compiled generati
 
 ### In Scope
 
-- The seven parent hubs, activated in this order: `sk-code → mcp-tooling → system-deep-loop → cli-external-orchestration → sk-prompt → sk-design → sk-doc`.
+- The seven parent hubs, activated in this order: `sk-code → mcp-tooling → system-deep-loop → system-cli-orchestration → sk-prompt → sk-design → sk-doc`.
 - The shared, zero-dependency fenced-CAS activation driver `lib/activate-hub.cjs`.
 - Per-hub activation manifests and audit records under this phase (`activation/<hub>/`), seeded byte-for-byte from each hub's shadow rollout child.
 - The frozen-scorer pin, the canary green gate, and the byte-exact rollback proof that every activation must clear.

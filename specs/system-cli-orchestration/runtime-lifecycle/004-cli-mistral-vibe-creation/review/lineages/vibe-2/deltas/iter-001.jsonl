@@ -1,0 +1,12 @@
+{"type":"finding","id":"R1-P1-001","severity":"P1","title":"The spec-gate advise path never acknowledges delivery, so the notice repeats on every shell call","file":".vibe/plugins/repo-guards/spec-gate.mjs:72-78","iteration":1}
+{"type":"finding","id":"R1-P2-001","severity":"P2","title":"process_start is keyed by its bare name while every other map key is qualified","file":".vibe/plugins/repo-guards/lib/hook-io.mjs:32-38","iteration":1}
+{"type":"finding","id":"R1-P2-002","severity":"P2","title":"The session-cleanup hook imports another runtime's plugin outside the fail-open wrapper","file":".vibe/plugins/repo-guards/session-cleanup.mjs:16","iteration":1}
+{"type":"finding","id":"R1-P2-003","severity":"P2","title":"The dispatch preflight passes the raw payload cwd to the rule engine","file":".vibe/plugins/repo-guards/dispatch-preflight.mjs:22-25","iteration":1}
+{"type":"classification","detail":"correctness: 1 P1 (adapter contract violation with a named parity reference) and 3 P2 (one algorithmic, one cross-consumer, one instance-only)","iteration":1}
+{"type":"traceability_check","protocolId":"spec_code","status":"partial","iteration":1}
+{"type":"traceability_check","protocolId":"checklist_evidence","status":"notApplicable","iteration":1}
+{"type":"ruled_out","direction":"Journal segment ordering in the session reader","reason":"Zero-padded journal names make the lexicographic sort correct","iteration":1}
+{"type":"ruled_out","direction":"deep-loop-guard reading the wrong subagent field","reason":"tool_input.config_name is confirmed by guards-and-hooks.md:126 and VIB-HK-024","iteration":1}
+{"type":"ruled_out","direction":"toCoreCall reading the wrong write path field","reason":"tool_input.file_path is confirmed by the wire-format fixture","iteration":1}
+{"type":"ruled_out","direction":"spec-gate and spec-gate-classify keying different state files","reason":"Both resolve to the same key","iteration":1}
+{"type":"ruled_out","direction":"git-message-gate having no kill switch","reason":"Documented as deliberate at lines 8-9","iteration":1}

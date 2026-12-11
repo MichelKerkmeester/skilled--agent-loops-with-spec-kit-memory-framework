@@ -6,7 +6,7 @@ This map is maintained inside the detached lineage. It records the repository so
 
 - `.opencode/skills/system-skill-advisor/mcp-server/lib/scorer/` — live scoring lanes, fusion, projection, and constants.
 - `.opencode/skills/system-skill-advisor/mcp-server/` — advisor CLI/handler contract.
-- `.opencode/skills/{sk-design,sk-doc,sk-code,mcp-tooling,system-deep-loop,cli-external-orchestration}/` — graph metadata, hub router, router prose, and mode registry.
+- `.opencode/skills/{sk-design,sk-doc,sk-code,mcp-tooling,system-deep-loop,system-cli-orchestration}/` — graph metadata, hub router, router prose, and mode registry.
 - `.opencode/skills/sk-doc/sk-create-skill/scripts/ci-router-vocabulary-reach.cjs` — reachability gate implementation.
 - `.opencode/skills/system-skill-advisor/` compiled route sources — compiled/legacy boundary.
 - `specs/sk-design/018-sk-design-parent-v2/011-router-vocabulary-repair/scratch/` — existing measurements supplied as prior evidence.
@@ -34,7 +34,7 @@ This map is maintained inside the detached lineage. It records the repository so
 - `.opencode/skills/sk-doc/sk-create-skill/scripts/ci-router-vocabulary-reach.cjs:1-118`
 - `.opencode/skills/system-skill-advisor/mcp-server/lib/scorer/projection.ts:711-767,1116-1223`
 - `.opencode/skills/system-skill-advisor/mcp-server/lib/scorer/text.ts:19-34,64-74`
-- `.opencode/skills/{sk-design,sk-doc,sk-code,mcp-tooling,system-deep-loop,cli-external-orchestration}/{graph-metadata.json,ROUTER.md}`
+- `.opencode/skills/{sk-design,sk-doc,sk-code,mcp-tooling,system-deep-loop,system-cli-orchestration}/{graph-metadata.json,ROUTER.md}`
 
 ## Iteration 5 sources
 
@@ -56,7 +56,7 @@ This map is maintained inside the detached lineage. It records the repository so
 
 ## Iteration 2 sources
 
-- `.opencode/skills/{sk-design,sk-doc,sk-code,mcp-tooling,system-deep-loop,cli-external-orchestration}/{graph-metadata.json,hub-router.json,ROUTER.md,mode-registry.json}`
+- `.opencode/skills/{sk-design,sk-doc,sk-code,mcp-tooling,system-deep-loop,system-cli-orchestration}/{graph-metadata.json,hub-router.json,ROUTER.md,mode-registry.json}`
 - `.opencode/skills/system-skill-advisor/mcp-server/lib/scorer/lanes/explicit.ts:18-21,62-65,251-346`
 - `.opencode/skills/system-skill-advisor/mcp-server/lib/scorer/fusion.ts:126-170,542-620`
 - `.opencode/skills/system-skill-advisor/mcp-server/lib/scorer/projection.ts:711-767,1116-1223`

@@ -1,0 +1,30 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/z_archive/019-cli-opencode-minimax-optimization/003-minimax-prompt-framework-benchmark",
+  "description": "120/002's research recommended a prompt framework for MiniMax 2.7 by desk analysis only — it never ran the model, so the recommendation is unvalidated",
+  "keywords": [
+    "research",
+    "recommended",
+    "prompt",
+    "framework",
+    "minimax",
+    "desk",
+    "analysis",
+    "only",
+    "never",
+    "ran",
+    "model",
+    "recommendation",
+    "unvalidated"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.366Z",
+  "specId": "003",
+  "folderSlug": "minimax-prompt-framework-benchmark",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "019-cli-opencode-minimax-optimization"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

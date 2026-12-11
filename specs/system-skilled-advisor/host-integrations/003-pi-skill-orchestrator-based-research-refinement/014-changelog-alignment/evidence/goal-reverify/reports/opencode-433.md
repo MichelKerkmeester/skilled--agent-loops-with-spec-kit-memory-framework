@@ -6,7 +6,7 @@ No pre-existing `/tmp/cli-playbook.*` sandboxes. Writing the block (verbatim, mi
 Block completed in one shell with exit 0. Verifying no leftover sandbox and that the repository was not touched, then removing my temp directory.
 No leftover sandbox. The dirty spec files carry mtimes after this block's teardown ended (concurrent session activity — this run wrote only into its removed `/tmp` sandbox). Cleaning up my temp directory.
 RESULT: PASS | scenario=433 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

@@ -98,7 +98,7 @@
       "findingId": "R4-P2-001",
       "severity": "P2",
       "title": "Codex MCP config snippet puts a literal key slot in a tracked project config file",
-      "file": ".skilled/skills/cli-external-orchestration/cli-codex/references/codex-tools.md",
+      "file": ".skilled/skills/system-cli-orchestration/cli-codex/references/codex-tools.md",
       "line": 142,
       "description": "",
       "findingClass": null,
@@ -546,7 +546,7 @@
       "evidenceRefs": [
         ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:408",
         ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:757",
-        ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:361"
+        ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:361"
       ],
       "reason": "duplicate base inert; no wrong-base case found in code or run output"
     },
@@ -624,13 +624,13 @@
       "id": "SL-007",
       "dimension": "correctness",
       "targetRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook"
+        ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook"
       ],
       "bugClass": "residual_warning_policy",
       "disposition": "ruled_out",
       "rationale": "intentional absence probe, documented remaining row; goal criterion counts it as expected",
       "evidenceRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:15",
+        ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:15",
         "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/022-doc-version-and-playbook-paths/003-playbook-root-and-stale-refs/implementation-summary.md:106",
         "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/022-doc-version-and-playbook-paths/003-playbook-root-and-stale-refs/goal.md:57"
       ],
@@ -649,7 +649,7 @@
       "evidenceRefs": [
         "git diff b4d4e90192..HEAD",
         ".skilled/skills/mcp-tooling/mcp-click-up/feature-catalog",
-        ".skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md"
+        ".skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md"
       ],
       "reason": "all rewritten targets exist and sampled subjects match the citing text"
     },
@@ -715,7 +715,7 @@
       "disposition": "ruled_out",
       "rationale": "no hunk outside the ledger rows was found",
       "evidenceRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:223",
+        ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:223",
         ".skilled/skills/mcp-tooling/mcp-click-up/manual-testing-playbook/manual-testing-playbook.md:826",
         ".skilled/skills/system-spec-kit/manual-testing-playbook/doctor-commands/doctor-update-test-environment.md:19"
       ],
@@ -726,14 +726,14 @@
       "id": "SL-007",
       "dimension": "correctness",
       "targetRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md:366-372"
+        ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md:366-372"
       ],
       "bugClass": "playbook_scenario_mismatch",
       "disposition": "ruled_out",
       "rationale": "rewrite matches scenario objective, expected signals and contract",
       "evidenceRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/general-agent-default.md:19",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:159"
+        ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/general-agent-default.md:19",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:159"
       ],
       "reason": "scenario and SKILL.md agree with the rewritten summary"
     },
@@ -764,7 +764,7 @@
       "disposition": "ruled_out",
       "rationale": "all replayable proof commands match their rows",
       "evidenceRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:361",
+        ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:361",
         ".skilled/skills/system-spec-kit/manual-testing-playbook/doctor-commands/doctor-update-test-environment.md:19"
       ],
       "reason": "package and SR proof outputs reproduce the ledger claims"
@@ -804,13 +804,13 @@
       "id": "SL-006",
       "dimension": "traceability",
       "targetRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:361"
+        ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:361"
       ],
       "bugClass": "rm_row_unjustified",
       "disposition": "ruled_out",
       "rationale": "RM-1 is justified: the path is intentionally absent and the scenario checks presence/absence honestly",
       "evidenceRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:15",
+        ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:15",
         "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/022-doc-version-and-playbook-paths/002-playbook-path-repair/implementation-summary.md:117"
       ],
       "reason": "the row's narrowest-change reasoning holds"
@@ -949,7 +949,7 @@
       "evidenceRefs": [
         ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:408",
         ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:757",
-        ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:361"
+        ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:361"
       ],
       "proof": "duplicate base inert; no wrong-base case found in code or run output"
     },
@@ -1027,13 +1027,13 @@
       "id": "SL-007",
       "dimension": "correctness",
       "targetRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook"
+        ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook"
       ],
       "bugClass": "residual_warning_policy",
       "disposition": "ruled_out",
       "rationale": "intentional absence probe, documented remaining row; goal criterion counts it as expected",
       "evidenceRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:15",
+        ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:15",
         "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/022-doc-version-and-playbook-paths/003-playbook-root-and-stale-refs/implementation-summary.md:106",
         "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/022-doc-version-and-playbook-paths/003-playbook-root-and-stale-refs/goal.md:57"
       ],
@@ -1052,7 +1052,7 @@
       "evidenceRefs": [
         "git diff b4d4e90192..HEAD",
         ".skilled/skills/mcp-tooling/mcp-click-up/feature-catalog",
-        ".skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md"
+        ".skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md"
       ],
       "proof": "all rewritten targets exist and sampled subjects match the citing text"
     },
@@ -1118,7 +1118,7 @@
       "disposition": "ruled_out",
       "rationale": "no hunk outside the ledger rows was found",
       "evidenceRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:223",
+        ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:223",
         ".skilled/skills/mcp-tooling/mcp-click-up/manual-testing-playbook/manual-testing-playbook.md:826",
         ".skilled/skills/system-spec-kit/manual-testing-playbook/doctor-commands/doctor-update-test-environment.md:19"
       ],
@@ -1129,14 +1129,14 @@
       "id": "SL-007",
       "dimension": "correctness",
       "targetRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md:366-372"
+        ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md:366-372"
       ],
       "bugClass": "playbook_scenario_mismatch",
       "disposition": "ruled_out",
       "rationale": "rewrite matches scenario objective, expected signals and contract",
       "evidenceRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/general-agent-default.md:19",
-        ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md:159"
+        ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/general-agent-default.md:19",
+        ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md:159"
       ],
       "proof": "scenario and SKILL.md agree with the rewritten summary"
     },
@@ -1167,7 +1167,7 @@
       "disposition": "ruled_out",
       "rationale": "all replayable proof commands match their rows",
       "evidenceRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:361",
+        ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:361",
         ".skilled/skills/system-spec-kit/manual-testing-playbook/doctor-commands/doctor-update-test-environment.md:19"
       ],
       "proof": "package and SR proof outputs reproduce the ledger claims"
@@ -1207,13 +1207,13 @@
       "id": "SL-006",
       "dimension": "traceability",
       "targetRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:361"
+        ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/manual-testing-playbook.md:361"
       ],
       "bugClass": "rm_row_unjustified",
       "disposition": "ruled_out",
       "rationale": "RM-1 is justified: the path is intentionally absent and the scenario checks presence/absence honestly",
       "evidenceRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:15",
+        ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/worktree-isolation/worktree-dry-run-inspection.md:15",
         "specs/sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/022-doc-version-and-playbook-paths/002-playbook-path-repair/implementation-summary.md:117"
       ],
       "proof": "the row's narrowest-change reasoning holds"

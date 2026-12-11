@@ -1,7 +1,7 @@
 <!-- dispatch: devin NC-001; ledger: 2026-09-26T22:26:45Z 2026-09-26T22:27:34Z 0 49 -->
 
 STEP 0: I have an `Advisor:` line in my context. Now reading the scenario file.Command exited 0. Inspecting the captured JSON.RESULT: PASS | scenario=NC-001 | runtime=Devin CLI (SWE-2 High)
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "save this conversation context to memory" --options '{"topK":1,"includeAttribution":true,"includeAbstainReasons":true}' --format json` | 0 | `status:"ok"`; JSON written to `/tmp/skill-advisor-playbook/sad-001.json` | Envelope `status:"ok"` | yes |

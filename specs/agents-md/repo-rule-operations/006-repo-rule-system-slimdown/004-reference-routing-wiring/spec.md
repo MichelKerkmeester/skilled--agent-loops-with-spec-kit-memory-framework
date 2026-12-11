@@ -39,7 +39,7 @@ contextType: "implementation"
 
 This is **Phase 4** of the repo rule slimdown. Phase 1 moved the action rules into skills, and this phase makes those skills actually load them.
 
-**Scope Boundary**: the routers, docs and moved references of sk-code, cli-external-orchestration, sk-git and sk-doc's sk-create-skill, plus their changelog entries. The three reply rules and Barter are out of scope.
+**Scope Boundary**: the routers, docs and moved references of sk-code, system-cli-orchestration, sk-git and sk-doc's sk-create-skill, plus their changelog entries. The three reply rules and Barter are out of scope.
 
 **Dependencies**:
 - Phase 1 moved the files, and phase 3 retired the router that used to name them.
@@ -97,7 +97,7 @@ router-sync: 4/5 checks passed
 |-----------|-------------|-------------|
 | `.skilled/skills/sk-code/ROUTER.md`, `SKILL.md`, `README.md`, `shared/README.md` | Modify | Load sets, shared controls and listings |
 | `.skilled/skills/sk-code/shared/references/universal/*.md` (four) | Modify | Framing line, heading, version |
-| `.skilled/skills/cli-external-orchestration/SKILL.md`, `README.md`, `shared/references/delegation-and-orchestration.md` | Modify | ALWAYS rule, reference rows, framing |
+| `.skilled/skills/system-cli-orchestration/SKILL.md`, `README.md`, `shared/references/delegation-and-orchestration.md` | Modify | ALWAYS rule, reference rows, framing |
 | `.skilled/skills/sk-git/ROUTER.md`, `SKILL.md`, `README.md`, `references/blast-radius.md` | Modify | FINISH load set, rows, framing |
 | `.skilled/skills/sk-doc/ROUTER.md`, `sk-create-skill/ROUTER.md`, `manual-testing-playbook/token-cost-baseline/max-load.md` | Modify | PARENT_HUB and full-inventory lists |
 <!-- /ANCHOR:scope -->
@@ -113,7 +113,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | ID | Requirement |
 |----|-------------|
 | REQ-001 | `verify-router-sync.cjs` prints `router-sync: 5/5 checks passed` with no orphan line |
-| REQ-002 | `parent-skill-check.cjs` passes with 0 warnings on sk-code, cli-external-orchestration and sk-doc |
+| REQ-002 | `parent-skill-check.cjs` passes with 0 warnings on sk-code, system-cli-orchestration and sk-doc |
 
 ### P1 - Required (complete OR user-approved deferral)
 

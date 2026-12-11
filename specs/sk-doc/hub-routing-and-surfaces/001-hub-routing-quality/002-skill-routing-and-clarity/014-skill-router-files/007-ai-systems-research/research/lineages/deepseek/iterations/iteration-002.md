@@ -10,7 +10,7 @@ RQ-2 (loaders) and RQ-3 (checks). The two belong together: a loader that reads o
 
 1. **`opencode.json` names no skill path at all.** Its whole surface is `$schema`, `permission`, one `mcp.code_mode` entry and one `experimental` flag. There is no `skills`, `instructions`, `agents` or `references` key, so OpenCode is not told about a single one of the 16 skills. [SOURCE: opencode.json:1]
 
-2. **`.opencode/skills` is a symlink out of the repository and holds none of the 16.** It resolves to `/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills` and lists 17 entries (`cli-classifier`, `cli-external-orchestration`, `cli-orca`, `local-obsidian`, `local-webflow`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-communication`, `sk-design`, `sk-doc`, `sk-git`, `sk-prompt`, `system-deep-loop`, `system-skill-advisor`, `system-spec-kit`, `README.txt`). [SOURCE: .opencode/skills]
+2. **`.opencode/skills` is a symlink out of the repository and holds none of the 16.** It resolves to `/Users/michelkerkmeester/MEGA/Development/Code_Environment/Public/.opencode/skills` and lists 16 entries (`system-cli-orchestration`, `cli-orca`, `local-obsidian`, `local-webflow`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-communication`, `sk-design`, `sk-doc`, `sk-git`, `sk-prompt`, `system-deep-loop`, `system-skill-advisor`, `system-spec-kit`, `README.txt`). [SOURCE: .opencode/skills]
 
 3. **`.claude/skills` is a symlink to the same Public tree, not to `AI Systems/`.** Claude Code therefore loads the same 17 shared skills and, like OpenCode, never sees the 16 project skills. [SOURCE: .claude/skills]
 

@@ -1,0 +1,23 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/z_archive/049-cline-provider-roster/009-cline-pi-apikey-env-syntax-fix",
+  "description": "Dispatched and non-interactive pi sessions could not reach the cline-pass models",
+  "keywords": [
+    "dispatched",
+    "non-interactive",
+    "sessions",
+    "reach",
+    "cline-pass",
+    "models"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.916Z",
+  "specId": "009",
+  "folderSlug": "cline-pi-apikey-env-syntax-fix",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "049-cline-provider-roster"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

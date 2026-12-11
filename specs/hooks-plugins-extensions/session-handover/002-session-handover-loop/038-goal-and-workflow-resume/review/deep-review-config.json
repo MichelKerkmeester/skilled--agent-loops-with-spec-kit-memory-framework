@@ -128,7 +128,7 @@
     ".skilled/hooks/session-relaunch/tests/relaunch-core.test.cjs",
     ".skilled/hooks/session-relaunch/tests/session-relaunch-cli.test.cjs",
     ".skilled/hooks/session-relaunch/tests/skilled-loop-shell.test.cjs",
-    ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md"
+    ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md"
   ],
   "stopPolicy": "max-iterations",
   "resource_map": {

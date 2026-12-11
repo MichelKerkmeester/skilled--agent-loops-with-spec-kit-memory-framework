@@ -1,4 +1,4 @@
-.skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md
+.skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md
 .skilled/skills/mcp-code-mode/references/tool-catalog.md
 .skilled/skills/mcp-code-mode/references/workflows.md
 .skilled/skills/mcp-tooling/mcp-obsidian/references/plugins/iconic/iconic.md

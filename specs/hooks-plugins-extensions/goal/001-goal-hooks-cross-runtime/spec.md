@@ -47,7 +47,7 @@ _memory:
 | **Created** | 2026-07-28 |
 | **Completed** | 2026-07-29 |
 | **Branch** | `skilled/v4.0.0.0` (direct, per operator choice) |
-| **Authority** | `cli-external-orchestration`, with touches in the unified `.opencode/hooks/` tree and per-runtime configs |
+| **Authority** | `system-cli-orchestration`, with touches in the unified `.opencode/hooks/` tree and per-runtime configs |
 <!-- /ANCHOR:metadata -->
 
 ---

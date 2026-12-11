@@ -43,7 +43,7 @@ contextType: "general"
 - [x] T003 WU1: Advisor aliases, anchors, projections, Python router, fixtures and tests (`scratch/brief-wu1.md`)
 - [x] T004 WU2: sk-create-benchmark families, docs, playbook, test and changelog (`scratch/brief-wu2.md`)
 - [x] T005 WU3: sk-doc hub, shared tooling and code-folder fixtures; regenerate its leaf manifest (`scratch/brief-wu3.md`)
-- [x] T006 WU4: CLI skills, cli-classifier and sk-code docs and drift-guard script (`scratch/brief-wu4.md`)
+- [x] T006 WU4: CLI skills and sk-code docs and drift-guard script (`scratch/brief-wu4.md`)
 - [x] T007 WU5: system-spec-kit references, ENV reference and two tests (`scratch/brief-wu5.md`)
 - [x] T008a Orchestrator: refresh the `sk-doc` activation manifest with `node .skilled/bin/compiled-route-manifest.cjs refresh --hub sk-doc --skill-root .skilled/skills/sk-doc`, after `freshness` reports it stale
 <!-- /ANCHOR:phase-2 -->
@@ -118,8 +118,8 @@ contextType: "general"
 ## Testing Checklist
 
 - [x] CHK-020 [P0] All acceptance criteria met — AC-001 to AC-003 Met
-- [x] CHK-021 [P0] Manual testing complete — Orchestrator reran advisor, sk-doc, spec-kit and jev-features suites
-- [x] CHK-022 [P1] Edge cases tested — Alias-free and aliased feature cases still covered with `injection-screen` and `cite-drift`
+- [x] CHK-021 [P0] Manual testing complete — Orchestrator reran advisor, sk-doc and spec-kit suites
+- [x] CHK-022 [P1] Edge cases tested — Alias-free and aliased advisor cases still covered
 - [x] CHK-023 [P1] Error scenarios validated — Rule-count test failed on the stale 42 until docs were fixed
 <!-- /ANCHOR:testing -->
 

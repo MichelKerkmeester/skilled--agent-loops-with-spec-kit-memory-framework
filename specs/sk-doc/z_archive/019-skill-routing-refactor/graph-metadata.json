@@ -239,7 +239,7 @@
     ],
     "causal_summary": "Routing across the skill fleet was neither uniform nor measurable",
     "created_at": "2026-07-13T12:05:58.654Z",
-    "last_save_at": "2026-10-07T18:12:07.403Z",
+    "last_save_at": "2026-12-11T15:08:59.100Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -249,14 +249,14 @@
       "implementation-summary.md",
       "handover.md"
     ],
-    "source_fingerprint": "sha256:45b0668750ca9f58f46917b910824d8f0acd94982c04b5a9b1608ab178297892",
+    "source_fingerprint": "sha256:6566b4e2b4f9bd37fba641e570b79580ec8a00766bf8f8928cc332fdb853d1b3",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "bf96c14e030b4987885a96e89982d099ad7a6e7809c54749a41c91a19f9ab06a",
       "plan.md": "57cdfa5b4e58988e71d09c52da69729e699a3ba371659c78d36d7014e295f8fc",
       "tasks.md": "3b0932d8b5724e96213e46973ba4e177257ac43b1cc0dbe9bf717bd761a2aacd",
       "implementation-summary.md": "0047200860843fd582f803843dc6c04c0a5564f1106838d7e13ff4370348e50d",
-      "handover.md": "dbe8b7ae05bdb130c91508adef9253153b90bad3220177e148bb03f92c995f6b"
+      "handover.md": "96cd33ad934862ab75f58b679da8434124185aaf08e126efa42125ca10fb8ef4"
     },
     "last_active_child_id": "sk-doc/019-skill-routing-refactor/032-sk-design-recall-investigation",
     "last_active_at": null

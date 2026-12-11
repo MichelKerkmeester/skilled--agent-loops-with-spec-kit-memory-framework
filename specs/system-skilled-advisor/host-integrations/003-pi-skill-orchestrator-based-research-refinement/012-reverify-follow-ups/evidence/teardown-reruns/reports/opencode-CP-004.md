@@ -6,7 +6,7 @@ Shell is not persistent across calls, so sandbox steps 2–5 must run in one she
 Step 1 matches (JSON array, exit 0). Now steps 2–5 in a single shell so the sandbox exports persist.
 All steps ran. Now post-teardown checksums of both live state files.
 RESULT: PASS | scenario=CP-004 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | FORCE_LOCAL=1 python3 skill_advisor.py "help me commit my changes" | 0 | stderr fallback notice; JSON array, sk-git confidence 0.95, source "local" | Forced-local shim returns a JSON array from the Python scorer | yes |

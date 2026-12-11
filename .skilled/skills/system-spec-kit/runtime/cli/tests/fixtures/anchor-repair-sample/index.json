@@ -15,32 +15,24 @@
       "source": "specs/agents/009-turn-closeout-next-steps/006-synthesis-presentation/spec.md",
       "kind": "repairable"
     },
-    "specs_cli-external-orchestration_071-cli-hermes-creation_001-deep-research_spec.md": {
-      "source": "specs/cli-external-orchestration/071-cli-hermes-creation/001-deep-research/spec.md",
+    "specs_system-cli-orchestration_071-cli-hermes-creation_001-deep-research_spec.md": {
+      "source": "specs/system-cli-orchestration/071-cli-hermes-creation/001-deep-research/spec.md",
       "kind": "repairable"
     },
-    "specs_cli-external-orchestration_071-cli-hermes-creation_012-runtime-surface-parity-research_spec.md": {
-      "source": "specs/cli-external-orchestration/071-cli-hermes-creation/012-runtime-surface-parity-research/spec.md",
+    "specs_system-cli-orchestration_071-cli-hermes-creation_012-runtime-surface-parity-research_spec.md": {
+      "source": "specs/system-cli-orchestration/071-cli-hermes-creation/012-runtime-surface-parity-research/spec.md",
       "kind": "repairable"
     },
-    "specs_cli-external-orchestration_z_archive_021-cli-gemini-deprecation_001-runtime-surface-and-skill-deletion_spec.md": {
-      "source": "specs/cli-external-orchestration/z_archive/021-cli-gemini-deprecation/001-runtime-surface-and-skill-deletion/spec.md",
+    "specs_system-cli-orchestration_z_archive_021-cli-gemini-deprecation_001-runtime-surface-and-skill-deletion_spec.md": {
+      "source": "specs/system-cli-orchestration/z_archive/021-cli-gemini-deprecation/001-runtime-surface-and-skill-deletion/spec.md",
       "kind": "repairable"
     },
-    "specs_cli-external-orchestration_z_archive_030-cli-cursor-creation_009-cursor-hooks-lifecycle_004-hooks-manual-testing-results_spec.md": {
-      "source": "specs/cli-external-orchestration/z_archive/030-cli-cursor-creation/009-cursor-hooks-lifecycle/004-hooks-manual-testing-results/spec.md",
+    "specs_system-cli-orchestration_z_archive_030-cli-cursor-creation_009-cursor-hooks-lifecycle_004-hooks-manual-testing-results_spec.md": {
+      "source": "specs/system-cli-orchestration/z_archive/030-cli-cursor-creation/009-cursor-hooks-lifecycle/004-hooks-manual-testing-results/spec.md",
       "kind": "repairable"
     },
-    "specs_cli-external-orchestration_z_archive_043-roster-update-luna-deepseek-glm-gemini_001-gpt-5-6-luna-max_spec.md": {
-      "source": "specs/cli-external-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini/001-gpt-5-6-luna-max/spec.md",
-      "kind": "repairable"
-    },
-    "specs_cli-jev_003-cli-jev-workflow-integration_047-measure-every-jev-feature_spec.md": {
-      "source": "specs/cli-jev/003-cli-jev-workflow-integration/047-measure-every-jev-feature/spec.md",
-      "kind": "repairable"
-    },
-    "specs_cli-jev_003-cli-jev-workflow-integration_055-alignment-and-hook-parity_spec.md": {
-      "source": "specs/cli-jev/003-cli-jev-workflow-integration/055-alignment-and-hook-parity/spec.md",
+    "specs_system-cli-orchestration_z_archive_043-roster-update-luna-deepseek-glm-gemini_001-gpt-5-6-luna-max_spec.md": {
+      "source": "specs/system-cli-orchestration/z_archive/043-roster-update-luna-deepseek-glm-gemini/001-gpt-5-6-luna-max/spec.md",
       "kind": "repairable"
     },
     "specs_sk-communication_001-sk-communication-creation_027-evaluation-and-release-gate_spec.md": {

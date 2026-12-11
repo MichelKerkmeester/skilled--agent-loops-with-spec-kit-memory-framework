@@ -19,7 +19,7 @@
 
 | Hub | Modes (workflowMode; routingClass) | Count |
 |---|---|---|
-| cli-external-orchestration | cli-opencode, cli-claude-code, cli-codex, cli-cursor, cli-devin, cli-pi (all metadata) | 6 |
+| system-cli-orchestration | cli-opencode, cli-claude-code, cli-codex, cli-cursor, cli-devin, cli-pi (all metadata) | 6 |
 | mcp-tooling | mcp-chrome-devtools, mcp-click-up, mcp-aside-devtools, mcp-figma, mcp-refero, mcp-mobbin, mcp-obsidian, mcp-notion, mcp-magicpath (all metadata) | 9 |
 | sk-code | sk-code-quality, sk-code-review, sk-code-webflow, sk-code-skilled, sk-code-mobile-cli, sk-code-obsidian (all metadata) | 6 |
 | sk-design | sk-design-fundamentals, sk-design-md-generator, sk-design-diagram, sk-design-chart (all metadata) | 4 |

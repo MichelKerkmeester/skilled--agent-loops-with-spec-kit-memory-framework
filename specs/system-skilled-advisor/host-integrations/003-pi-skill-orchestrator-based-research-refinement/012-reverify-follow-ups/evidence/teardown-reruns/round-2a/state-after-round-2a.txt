@@ -2,8 +2,6 @@
 advisor processes (this repo, Barter coder, worktree 069):
   pid=18680 ppid=1 barter/ai-speckit/coder/.skilled/bin/system-skill-advisor-launcher.cjs
   pid=18683 ppid=18680 barter/ai-speckit/coder/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
-  pid=30503 ppid=1 .worktrees/069-cli-jev-workflow-integration/.skilled/bin/system-skill-advisor-launcher.cjs
-  pid=30504 ppid=30503 .worktrees/069-cli-jev-workflow-integration/.skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
   pid=97186 ppid=1 .skilled/bin/system-skill-advisor-launcher.cjs
   pid=97187 ppid=97186 .skilled/skills/system-skill-advisor/runtime/dist/runtime/advisor-server.js
 sandbox folders: 

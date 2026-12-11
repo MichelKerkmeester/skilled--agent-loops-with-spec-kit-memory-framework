@@ -17,8 +17,7 @@ STATUS     CHARS  SURFACE   NAME
 ----------------------------------------------------------------------
 OVER-SOFT    405  skill     sk-code
 OVER-SOFT    267  agent     design  (mirrored: 2 surfaces)
-OVER-SOFT    155  skill     cli-classifier
-OVER-SOFT    149  skill     cli-external-orchestration
+OVER-SOFT    149  skill     system-cli-orchestration
 OVER-SOFT    147  skill     system-spec-kit
 OVER-SOFT    144  skill     sk-doc
 OVER-SOFT    135  skill     sk-design
@@ -79,8 +78,7 @@ OK            62  command   agent-router
 OK            32  command   goal-opencode
 
 OVER-SOFT items (7; non-blocking, trim at next pass):
-  - skill cli-classifier (155 > 130)
-  - skill cli-external-orchestration (149 > 130)
+  - skill system-cli-orchestration (149 > 130)
   - skill sk-code (405 > 130)
   - skill sk-design (135 > 130)
   - skill sk-doc (144 > 130)

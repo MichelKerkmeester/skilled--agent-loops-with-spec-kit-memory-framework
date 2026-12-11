@@ -71,7 +71,7 @@ All 32 workflow YAMLs were read at the step level. Seven get the cone. One alrea
 
 | Workflow | Cone entries |
 |----------|--------------|
-| `prompt-card-sync.yml` | `/.opencode/skills`, `/.skilled/skills/system-skill-advisor/runtime/scripts/`, `/.skilled/skills/sk-prompt/`, `/.skilled/skills/cli-external-orchestration/` |
+| `prompt-card-sync.yml` | `/.opencode/skills`, `/.skilled/skills/system-skill-advisor/runtime/scripts/`, `/.skilled/skills/sk-prompt/`, `/.skilled/skills/system-cli-orchestration/` |
 | `repo-rules-corpus.yml` | `/REPO RULES.md`, `/.skilled/repo-rules/`, `/.skilled/skills/sk-doc/sk-create-repo-rule/scripts/`, `/.skilled/skills/sk-doc/shared/scripts/`, `/.skilled/hooks/shared/` |
 | `runtime-no-spec-import.yml` | `/.skilled/bin/` |
 | `chart-corpus.yml` | `/.opencode/skills`, `/.skilled/skills/sk-design/sk-design-chart/` |
@@ -81,7 +81,7 @@ All 32 workflow YAMLs were read at the step level. Seven get the cone. One alrea
 
 The indirect reads behind each cone:
 
-- `prompt-card-sync.yml` calls the guard through `.opencode/skills`, and the guard reads the canonical card under `sk-prompt` plus seven `cli-*` cards and `SKILL.md` files under `cli-external-orchestration`.
+- `prompt-card-sync.yml` calls the guard through `.opencode/skills`, and the guard reads the canonical card under `sk-prompt` plus seven `cli-*` cards and `SKILL.md` files under `system-cli-orchestration`.
 - `repo-rules-corpus.yml` reads `REPO RULES.md`, the rule bodies and cards under `.skilled/repo-rules/`, the checker and its card builder, and `hook-flags.cjs`, which the validation switch loads.
 - `runtime-no-spec-import.yml` scans `.skilled/bin` and the positive and negative fixtures under `.skilled/bin/tests/fixtures/no-spec-import/`.
 - `chart-corpus.yml` runs `check-corpus.cjs` and the mutation suite inside `sk-design-chart`, and the checker reads only its own package root.

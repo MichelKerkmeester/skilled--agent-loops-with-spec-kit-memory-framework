@@ -84,7 +84,7 @@ harder last-marker corpus=24 changed=0
 
 $ SKILL_ADVISOR_DISABLE_BUILTIN_SEMANTIC=1 node scratch/score-miss-outputs.mjs "$PWD"
 "Create a README with sk-doc. Now: Refactor the session store module to remove duplicated locking code." -> sk-doc [["sk-doc",0.95],["sk-code",0.82],["system-spec-kit",0.82]]
-"Refactor the session store module to remove duplicated locking code." -> sk-code [["sk-code",0.82],["sk-doc",0.82],["cli-external-orchestration",0.82]]
+"Refactor the session store module to remove duplicated locking code." -> sk-code [["sk-code",0.82],["sk-doc",0.82],["system-cli-orchestration",0.82]]
 "also update its tests." -> sk-code [["sk-code",0.82]]
 "Refactor the session store module. Now: also update its tests." -> sk-code [["sk-code",0.82],["sk-doc",0.82]]
 

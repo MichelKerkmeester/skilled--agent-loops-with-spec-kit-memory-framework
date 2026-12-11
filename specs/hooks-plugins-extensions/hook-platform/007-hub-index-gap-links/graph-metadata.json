@@ -195,7 +195,7 @@
     ],
     "causal_summary": "`.skilled/hooks` is the index of every runtime hook, plugin and extension, but twelve Vibe guard scripts in `.vibe/plugins/repo-guards/` and the OpenCode `ask-surface-guard.js` and `decision-capture.js` plugins had no link from it",
     "created_at": "2026-11-15T14:52:32Z",
-    "last_save_at": "2026-11-19T17:35:39.772Z",
+    "last_save_at": "2026-12-11T15:08:50.286Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,14 +205,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:77129bdd25df75c71d19f243cdbe1f47e68e826fb1b22e6e4b6142d0d478be78",
+    "source_fingerprint": "sha256:3fcbd8843f50ef21fc457fb5d657897723ec757c37424f919e997a5125f78cb6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "513fe1add859763b1d568408c23a9338cd604bd185e9ea3b8bae7ef35175b169",
+      "spec.md": "89323cd3125508f6ee9fad22db699564eae5f0113d007716b78f948f6cdf92de",
       "plan.md": "482b30e8dd6aabdf3c96c1a3f02171f16424d7547fabccab330a891934f52616",
-      "tasks.md": "c427978b328a0d7e1f12a008ad35356d60542367e25527c9284c58663186c221",
+      "tasks.md": "1a254027dbcf9e3aa15796174b8955c7ef4a29bc9ddc5d4da117522611a2de58",
       "decision-record.md": "a58a48230f336bfa1a0853de00601214eb6896c036fd4a6dfab0966df0fc10cf",
-      "implementation-summary.md": "cc204104c06e26e86a6e7a65a749e002036daee006c97886da75d178ada887a4"
+      "implementation-summary.md": "8915cc5169f058135dcf97363873c47d5dc0ffdb3fcf23e39377a2edc083041b"
     },
     "last_active_at": null
   }

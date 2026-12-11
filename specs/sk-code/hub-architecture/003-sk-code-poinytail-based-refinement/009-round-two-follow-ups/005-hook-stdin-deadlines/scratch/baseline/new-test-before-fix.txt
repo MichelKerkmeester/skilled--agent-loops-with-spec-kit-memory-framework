@@ -1,6 +1,4 @@
 ▶ every ESM hook exits 0 at the stdin deadline when its host never closes stdin
-  ✖ classifier-injection-screen/claude (0.59825ms)
-  ✖ classifier-injection-screen/devin (0.128541ms)
   ✖ dispatch/claude preflight (0.062125ms)
   ✖ dispatch/codex preflight (0.041459ms)
   ✖ dispatch/cursor preflight (0.045958ms)
@@ -29,7 +27,6 @@
 ✖ failing tests:
 
 test at specs/sk-code/011-sk-code-poinytail-based-refinement/009-round-two-follow-ups/005-hook-stdin-deadlines/scratch/probe-before-tmp/.skilled/hooks/shared/hook-stdin-deadline.test.mjs:86:13
-✖ classifier-injection-screen/claude (0.59825ms)
   AssertionError [ERR_ASSERTION]: the hook must exit on its own, not be killed
   
   'SIGKILL' !== null
@@ -51,7 +48,6 @@ test at specs/sk-code/011-sk-code-poinytail-based-refinement/009-round-two-follo
   }
 
 test at specs/sk-code/011-sk-code-poinytail-based-refinement/009-round-two-follow-ups/005-hook-stdin-deadlines/scratch/probe-before-tmp/.skilled/hooks/shared/hook-stdin-deadline.test.mjs:86:13
-✖ classifier-injection-screen/devin (0.128541ms)
   AssertionError [ERR_ASSERTION]: the hook must exit on its own, not be killed
   
   'SIGKILL' !== null

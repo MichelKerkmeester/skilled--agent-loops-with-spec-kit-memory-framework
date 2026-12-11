@@ -522,7 +522,7 @@
       "scopeProof": "Angle 8 core question (the same kinds, flags, limits across five surfaces — strategy section 13); the surfaces are in-scope trees; the 049 commission aligns to exactly this",
       "affectedSurfaceHints": [
         "system-deep-loop",
-        "cli-external-orchestration"
+        "system-cli-orchestration"
       ],
       "contentHash": null,
       "dimension": "correctness",

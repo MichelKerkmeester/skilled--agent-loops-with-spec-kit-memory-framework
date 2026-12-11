@@ -78,7 +78,7 @@ The operator made three choices through the question tool on 2026-11-14: fix eve
 | `.skilled/skills/system-spec-kit/manual-testing-playbook/retrieval/session-recovery-spec-kit-resume.md` | Modified | The scenario tests the detection order the workflow has |
 | `.skilled/skills/system-spec-kit/feature-catalog/lifecycle/speckit-autopilot-lifecycle.md` | Modified | Plan carries the same autopilot contract as implement and complete |
 | `.skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/spec-folder-literal-naming-ai-derived-slugs.md` | Modified | The literal-naming activity lives in the shared include |
-| `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` | Modified | One fence-rule check per file |
+| `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` | Modified | One fence-rule check per file |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/test-phase-command-workflows.js` | Modified | Pins three shared blocks and their nine pointers |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/speckit-autopilot-contract.vitest.ts` | Modified | Fails when `merge_on_clean` is in a lifecycle sequence |
 | `.skilled/skills/system-spec-kit/graph-metadata.json` | Modified | Four intent signals for autopilot planning and spec search |

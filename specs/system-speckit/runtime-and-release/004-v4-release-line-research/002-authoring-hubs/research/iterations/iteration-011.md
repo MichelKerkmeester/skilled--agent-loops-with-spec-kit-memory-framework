@@ -87,12 +87,11 @@ The tag `creatordate` values differ from the sha list in the run topic (the topi
 | f-iter008-007 | extension | proposed | — | v4.0.2.0 |
 | f-iter009-001 | improvement | v4.0.0.3 (unchanged) | 2026-10-06 | v4.0.0.3 |
 | f-iter009-002 | ux | v4.0.0.1 (unchanged) | 2026-09-25 | v4.0.0.1 |
-| f-iter009-003 | misalignment | **RESOLVED** — `758dadbe1e` "refactor(sk-doc): move the cite drift Jev code into classifier-cite-drift-scan.mjs" | 2026-10-05 | **v4.0.0.3** |
 | f-iter009-004 | ux | v4.0.0.14 (unchanged) | 2026-10-25 | v4.0.0.14 |
 | f-iter009-005 | extension | proposed | — | gap across the line |
 | f-iter010-001…006 | mixed | v4.0.0.11 / .12 / .6 / .11 (unchanged) | — | unchanged |
 
-Two of the carried-forward open questions close on this table: **f-iter008-002** (the sk-design `none` outcome) shipped in `08c9d0605d` on 2026-09-06 → `v4.0.0.0`, so it is a v4-line authoring choice, not a pre-v4 schema leftover; and **f-iter009-003** (the load-time `cli-classifier` import) shipped in `758dadbe1e` on 2026-10-05, five days before `v4.0.0.3` cut, so it belongs to `v4.0.0.3` and not "present at v4.0.2.0".
+One carried-forward open question closes on this table: **f-iter008-002** (the sk-design `none` outcome) shipped in `08c9d0605d` on 2026-09-06 → `v4.0.0.0`, so it is a v4-line authoring choice, not a pre-v4 schema leftover.
 
 ---
 
@@ -119,7 +118,7 @@ That inverts the finding. The v4.0.0.0 release note was **accurate at its own ta
 
 ### F3 — The v4 line inherited these hub defects rather than introducing them: 13 of the 30 code-level findings predate the baseline tag (type: drift; severity P2; release: pre-v4.0.0.0 bulk; confidence: medium-high)
 
-Counting the table above: 13 findings were authored before `v4.0.0.0-beta.1` (f-iter001-001, f-iter002-001, f-iter003-002, f-iter003-003, f-iter003-004, f-iter003-005, f-iter004-002, f-iter004-003, f-iter004-004, f-iter007-003, f-iter007-004, f-iter007-006, f-iter007-007), 6 shipped exactly at `v4.0.0.0` (f-iter001-004, f-iter002-003, f-iter003-001, f-iter007-001, f-iter007-002, f-iter008-002), and 5 shipped later in the line (f-iter009-003 at .3, f-iter004-001 and f-iter007-005 and f-iter008-006 at v4.0.1.0, others unchanged). The v4 notes present these hubs as reworked — v4.0.0.0 is the release that splits sk-code into surfaces, v4.0.1.0 the one that makes skill docs clearer — yet the two defect classes an operator meets first were all authored in the `.opencode` era and carried through untouched.
+Counting the table above: 13 findings were authored before `v4.0.0.0-beta.1` (f-iter001-001, f-iter002-001, f-iter003-002, f-iter003-003, f-iter003-004, f-iter003-005, f-iter004-002, f-iter004-003, f-iter004-004, f-iter007-003, f-iter007-004, f-iter007-006, f-iter007-007), 6 shipped exactly at `v4.0.0.0` (f-iter001-004, f-iter002-003, f-iter003-001, f-iter007-001, f-iter007-002, f-iter008-002), and 4 shipped later in the line (f-iter004-001 and f-iter007-005 and f-iter008-006 at v4.0.1.0, others unchanged). The v4 notes present these hubs as reworked — v4.0.0.0 is the release that splits sk-code into surfaces, v4.0.1.0 the one that makes skill docs clearer — yet the two defect classes an operator meets first were all authored in the `.opencode` era and carried through untouched.
 
 The mechanism is visible in the probes: the `.skilled` rename `330427cf30` (2026-09-17) rewrote paths without rewriting content, so every stale count, wrong relative link and no-op flag crossed the v4 boundary intact. A release-line audit that reads only `git diff <prev>..<tag> -- .skilled/skills/sk-{doc,code,design,prompt}` will see almost none of them, because a rename makes every line changed and nothing reviewed. That is the reusable lesson for the next audit: path-limited diffs across a rename are blind, `-S` with `--follow` is not.
 
@@ -150,10 +149,9 @@ This is the same friction the run recorded at iteration 8 as `f-iter008-005` (a 
 
 None of the twelve strategy key questions was newly ticked — all twelve were already `[x]`. This iteration was the attribution sweep the run's final focus named, and its output is the table above plus F1–F4.
 
-Two carried-forward open items close as a side effect and are recorded here rather than as questions:
+One carried-forward open item closes as a side effect and is recorded here rather than as a question:
 
 - **"Whether `none` in sk-design's outcomes was authored deliberately"** → `08c9d0605d` (2026-09-06, → v4.0.0.0) is the only commit that changed that string. It is a v4-line authoring choice. Whether it was *deliberate* remains unprovable from git; the schema canon in `parent-hub-router-schema.md` still defines three outcomes, so the mismatch stands at `v4.0.0.0` rather than being a leftover from before the line.
-- **"f-iter009-003's load-time import — present at v4.0.2.0"** → `758dadbe1e` (2026-10-05) → `v4.0.0.3`.
 
 ---
 

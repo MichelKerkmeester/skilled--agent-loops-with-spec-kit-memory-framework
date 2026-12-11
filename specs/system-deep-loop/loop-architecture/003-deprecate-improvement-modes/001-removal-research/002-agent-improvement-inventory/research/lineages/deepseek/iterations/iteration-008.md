@@ -71,4 +71,4 @@ Inventory the documentation and history surfaces: root `README.md`, the hub's `c
 
 ## Recommended Next Focus
 
-Iteration 9: consumer and externality checks — callers of every deep-improvement packet script and runtime library from outside the two improvement modes (full sweep), distribution/external-consumption evidence (packages, installs, exports), sk-doc and cli-external-orchestration remaining surfaces, and the compiled/dist freshness surfaces.
+Iteration 9: consumer and externality checks — callers of every deep-improvement packet script and runtime library from outside the two improvement modes (full sweep), distribution/external-consumption evidence (packages, installs, exports), sk-doc and system-cli-orchestration remaining surfaces, and the compiled/dist freshness surfaces.

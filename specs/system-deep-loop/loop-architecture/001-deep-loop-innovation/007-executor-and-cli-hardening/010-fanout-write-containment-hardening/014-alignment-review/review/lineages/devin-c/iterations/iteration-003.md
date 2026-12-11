@@ -2,7 +2,7 @@
 
 ## Focus
 
-Dimension: traceability. Surface: SKILL.md against references/assets (packet scope item 3) plus core protocols `spec_code` and `checklist_evidence` against the packet docs. Files: `.opencode/skills/system-deep-loop/SKILL.md`, `mode-registry.json`, `ROUTER.md`, `hub-router.json`, `leaf-manifest.json`, `.opencode/skills/system-deep-loop/deep-review/SKILL.md` and its `references/`, `.opencode/skills/cli-external-orchestration/SKILL.md` + `mode-registry.json`, `.opencode/skills/sk-code/SKILL.md` + `mode-registry.json`, packet `spec.md`/`tasks.md`/`acceptance-criteria.md`/`goal.md`.
+Dimension: traceability. Surface: SKILL.md against references/assets (packet scope item 3) plus core protocols `spec_code` and `checklist_evidence` against the packet docs. Files: `.opencode/skills/system-deep-loop/SKILL.md`, `mode-registry.json`, `ROUTER.md`, `hub-router.json`, `leaf-manifest.json`, `.opencode/skills/system-deep-loop/deep-review/SKILL.md` and its `references/`, `.opencode/skills/system-cli-orchestration/SKILL.md` + `mode-registry.json`, `.opencode/skills/sk-code/SKILL.md` + `mode-registry.json`, packet `spec.md`/`tasks.md`/`acceptance-criteria.md`/`goal.md`.
 
 ## Scorecard
 
@@ -38,7 +38,7 @@ Dimension: traceability. Surface: SKILL.md against references/assets (packet sco
 
 ## Ruled Out
 
-- Missing mode packets: ruled out — mode-registry.json entries for system-deep-loop (5), cli-external-orchestration (7), and sk-code (6) all resolve to existing packet dirs with SKILL.md files.
+- Missing mode packets: ruled out — mode-registry.json entries for system-deep-loop (5), system-cli-orchestration (7), and sk-code (6) all resolve to existing packet dirs with SKILL.md files.
 - Worktree-mechanism residue in catalogs/playbooks: ruled out — no `worktree` matches in `feature-catalog/`, `manual-testing-playbook/`, hub SKILL.md, or deep-review SKILL.md (the remediation removed it as the packet claims).
 - deep-review SKILL.md vs references drift: ruled out on sampled claims — append-gateway mechanism (SKILL.md:60 vs YAML:99), reducer ownership (SKILL.md:61), generate-context save owner (SKILL.md:377), verdict final-line contract (SKILL.md:339-359 vs review-mode-contract.yaml verdicts), and runtime agent paths (`.opencode/agents/*.md`, `.claude/agents/*.md`) all agree with the referenced assets.
 - checklist_evidence failures: ruled out — no checked items exist to support.

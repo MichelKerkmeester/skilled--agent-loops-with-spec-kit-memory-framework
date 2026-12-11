@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Migrate manual.* into Typed Edges (Gated)"
-description: "Phased plan to migrate graph-metadata.manual.* into edges.*, reconcile the cli-external-orchestration drift, add an unknown-key lint, and verify against the 006 routing-accuracy gate before merge."
+description: "Phased plan to migrate graph-metadata.manual.* into edges.*, reconcile the system-cli-orchestration drift, add an unknown-key lint, and verify against the 006 routing-accuracy gate before merge."
 trigger_phrases:
   - "manual to edges migration plan"
   - "graph-metadata manual migration rollback"
@@ -35,7 +35,7 @@ _memory:
 <!-- ANCHOR:summary -->
 ## 1. SUMMARY
 
-Migrate the dead `graph-metadata.manual.{depends_on,related_to}` field into the typed `edges.{depends_on,siblings}` schema that `parseSkillMetadata` and the scorer's `graph_causal` lane actually read, across the 10 fleet roots that carry it. Reconcile the one confirmed live drift (`cli-external-orchestration`), delete `manual` fleet-wide once migrated, and add an unknown-key lint so the field cannot silently reappear. Because this changes what the graph scorer sees, the change lands only after the sibling 006 phase's routing-accuracy CI gate exists, and is verified against a before/after routing-accuracy run.
+Migrate the dead `graph-metadata.manual.{depends_on,related_to}` field into the typed `edges.{depends_on,siblings}` schema that `parseSkillMetadata` and the scorer's `graph_causal` lane actually read, across the 10 fleet roots that carry it. Reconcile the one confirmed live drift (`system-cli-orchestration`), delete `manual` fleet-wide once migrated, and add an unknown-key lint so the field cannot silently reappear. Because this changes what the graph scorer sees, the change lands only after the sibling 006 phase's routing-accuracy CI gate exists, and is verified against a before/after routing-accuracy run.
 <!-- /ANCHOR:summary -->
 
 ---
@@ -83,7 +83,7 @@ Confirm the 006 routing-accuracy gate is landed and runnable; capture the pre-mi
 
 ### Phase 2: Implementation
 
-For each of the 10 roots: migrate `manual.depends_on` into `edges.depends_on` and `manual.related_to` into `edges.siblings` per the mapping above, reconciling the `cli-external-orchestration` drift as part of the same pass; remove the `manual` key once migrated; add the unknown-key lint; rebuild `skill-graph.sqlite` so the scorer reflects the new edges.
+For each of the 10 roots: migrate `manual.depends_on` into `edges.depends_on` and `manual.related_to` into `edges.siblings` per the mapping above, reconciling the `system-cli-orchestration` drift as part of the same pass; remove the `manual` key once migrated; add the unknown-key lint; rebuild `skill-graph.sqlite` so the scorer reflects the new edges.
 
 ### Phase 3: Verification
 

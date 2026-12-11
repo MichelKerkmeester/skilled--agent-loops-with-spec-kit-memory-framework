@@ -98,8 +98,8 @@ description: "Auto-generated research resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .skilled/skills/cli-external-orchestration/cli-opencode/scripts/opencode-setup.sh | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-opencode/scripts/opencode-setup.sh:28,301-329 | Cited | MISSING | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-opencode/scripts/opencode-setup.sh | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-opencode/scripts/opencode-setup.sh:28,301-329 | Cited | MISSING | Citations=1; Iterations=1 |
 | .skilled/skills/mcp-browser-use/mcp-bladebro/INSTALL-GUIDE.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/mcp-browser-use/mcp-bladebro/mcp-servers/bladebro-cli/README.md:24-27,50-58 | Cited | MISSING | Citations=1; Iterations=1 |
 | .skilled/skills/mcp-browser-use/mcp-bladebro/scripts/install.sh | Cited | OK | Citations=1; Iterations=1 |

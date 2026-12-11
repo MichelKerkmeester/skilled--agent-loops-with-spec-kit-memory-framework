@@ -14,7 +14,7 @@ Dimensions reviewed: correctness, security, traceability, maintainability
 
 **Verdict: CONDITIONAL** — 0 P0, 2 P1, 6 P2 active across 15 iterations.
 
-- **Scope**: the release range `v4.0.0.2..v4.0.0.3` as it touches this lineage's focus areas — `system-spec-kit` runtime and shared code, `system-deep-loop` (fan-out, gateway, locks, dispatch), `cli-external-orchestration` and `cli-classifier` (Jev), and `system-skill-advisor` — read and, wherever possible, executed read-only.
+- **Scope**: the release range `v4.0.0.2..v4.0.0.3` as it touches this lineage's focus areas — `system-spec-kit` runtime and shared code, `system-deep-loop` (fan-out, gateway, locks, dispatch), `system-cli-orchestration` and `system-skill-advisor` — read and, wherever possible, executed read-only.
 - **Headline**: the deep-loop's dispatch, reducer, fencing and trust surfaces hold up under reading and execution; the release's own cross-skill checks pass (43/43 replicated parity assertions, 187 mirrors in sync, 14/14 root-metadata roots, capability matrix clean). The two P1s are both writers that bypass the machinery around them: the fan-out salvage sweep writes the gateway-owned state log directly, and the stale-lock reclaim can hand two runs the same packet lock. Both are narrow-path defects with mechanical failure scenarios, not systemic breakage.
 - **Executor**: `cli-pi`, model `opencode-go/deepseek-v4.1-flash`, effort `max`, one fan-out lineage, in-process iteration execution, stop policy `max-iterations` (15 of 15; stopReason `maxIterationsReached`). All verification is reading plus read-only commands; no test suite was executed inside the lineage (containment), and that limit is stated wherever a suite result would have been the stronger receipt.
 
@@ -109,7 +109,7 @@ Single remediation train, ordered by shared test surface: (1) F001 with its test
 
 - The 7 `STATUS_COMPLETE_EVIDENCE_MISMATCH` folders from the 279-packet sweep resolve to `info` under the default rollout gate; they are recorded here as advisory, not findings.
 - F005's pre-existing `rubric-guard.cjs` instance is folded into the same fix rather than tracked separately.
-- Slices not read in this lineage (continuity lib, optimizer, embeddings, deep-improvement scripts, council assets, classifier benchmark, most playbook prose) are stated in the coverage matrix below; they remain for the other lineages or a follow-up pass.
+- Slices not read in this lineage (continuity lib, optimizer, embeddings, deep-improvement scripts, council assets, most playbook prose) are stated in the coverage matrix below; they remain for the other lineages or a follow-up pass.
 
 ## 9. Search Ledger
 

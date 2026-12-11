@@ -1,0 +1,26 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/030-cli-cursor-creation/009-cursor-hooks-lifecycle/001-cursor-hooks-catalog-and-playbook-coverage",
+  "description": "`system-cli-orchestration/feature-catalog/feature-catalog.md` (the hub-level feature catalog) was never updated for `cli-cursor` at all — it still",
+  "keywords": [
+    "system-cli-orchestration",
+    "feature-catalog",
+    "hub-level",
+    "feature",
+    "catalog",
+    "never",
+    "cli-cursor",
+    "still"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.661Z",
+  "specId": "001",
+  "folderSlug": "cursor-hooks-catalog-and-playbook-coverage",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "030-cli-cursor-creation",
+    "009-cursor-hooks-lifecycle"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

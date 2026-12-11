@@ -26,8 +26,8 @@ trigger_phrases: []
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .opencode/skills/cli-external-orchestration/cli-pi/references/mcp-and-third-party-packages.md | Cited | OK | Citations=1; Iterations=1 |
-| .opencode/skills/cli-external-orchestration/cli-pi/SKILL.md | Cited | OK | Citations=19; Iterations=19 |
+| .opencode/skills/system-cli-orchestration/cli-pi/references/mcp-and-third-party-packages.md | Cited | OK | Citations=1; Iterations=1 |
+| .opencode/skills/system-cli-orchestration/cli-pi/SKILL.md | Cited | OK | Citations=19; Iterations=19 |
 | .opencode/skills/system-deep-loop/deep-research/SKILL.md | Cited | OK | Citations=19; Iterations=19 |
 
 ---

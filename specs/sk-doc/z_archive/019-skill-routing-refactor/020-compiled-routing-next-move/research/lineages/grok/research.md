@@ -11,7 +11,7 @@ trigger_phrases: []
 
 ## Executive recommendation
 
-Adopt a **derived dual-location** activation-manifest contract; fix **live-input / harness skew** (especially `cli-external-orchestration`) so authored closure tracing can succeed; make **`compiled-route-guard` blocking in CI** with a narrow `inputs-do-not-compile` allowlist for hubs mid-restructure; **retain staging + atomic rename + rollback**; sequence CLI harness + dual write-back + CI now, and defer sk-design remint/compiler-contract alignment until the registry restructure finishes.
+Adopt a **derived dual-location** activation-manifest contract; fix **live-input / harness skew** (especially `system-cli-orchestration`) so authored closure tracing can succeed; make **`compiled-route-guard` blocking in CI** with a narrow `inputs-do-not-compile` allowlist for hubs mid-restructure; **retain staging + atomic rename + rollback**; sequence CLI harness + dual write-back + CI now, and defer sk-design remint/compiler-contract alignment until the registry restructure finishes.
 
 ---
 
@@ -42,14 +42,14 @@ Adopt a **derived dual-location** activation-manifest contract; fix **live-input
 
 | Hub | Graph | Exact failure |
 |-----|-------|----------------|
-| cli-external-orchestration | runtime | `ENOENT` …/`cli-devin/SKILL.md` still listed in promoted `sourceInputs` while live registry has 4 modes without cli-devin. [SOURCE: runtime build-artifacts.cjs:82; loadHubEngine] |
-| cli-external-orchestration | authored | Authored `sourceInputs` omits `cli-cursor`; live registry includes it → `undefined.toString`. Authored≠runtime harness (`cmp` differs). [SOURCE: authored build-artifacts.cjs:64-108] |
+| system-cli-orchestration | runtime | `ENOENT` …/`cli-devin/SKILL.md` still listed in promoted `sourceInputs` while live registry has 4 modes without cli-devin. [SOURCE: runtime build-artifacts.cjs:82; loadHubEngine] |
+| system-cli-orchestration | authored | Authored `sourceInputs` omits `cli-cursor`; live registry includes it → `undefined.toString`. Authored≠runtime harness (`cmp` differs). [SOURCE: authored build-artifacts.cjs:64-108] |
 | sk-design | both | `sk-design must declare six modes` (`modes.length !== 6`) but live registry has 4 modes. [SOURCE: registry-compiler.cjs:296; mode-registry] |
 
 **Baseline contradictions (explicit):**
 
 - Claim “runtime resolution succeeds” for these hubs: **FALSE in this checkout** — both graphs fail `loadHubEngine`/`resolveRoute`.
-- Claim manifests are byte-identical for the pair: **TRUE for cli-external-orchestration; FALSE for sk-design** currently.
+- Claim manifests are byte-identical for the pair: **TRUE for system-cli-orchestration; FALSE for sk-design** currently.
 - `--check` also fails `sk-doc` via identity bind (authored selected hash `2833c064…` ≠ live `3ed7c31e…`). `--verify` fails only cli+sk-design.
 
 ---

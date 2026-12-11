@@ -1,0 +1,43 @@
+All twenty files are clean: the supplied verify command prints `LEFT: none`.
+
+What changed, by kind:
+
+1. Deleted the rows and sections that existed only for the retired plugin and its hook: the 034 dependency rows in `plan.md` and `spec.md`, the three live-results matrix rows (034, 035, 046), the 046 summary row, the CO-040 scenario brief, the b02 and b10 per-file sections, the review's per-file rows and its symlink row, and the 019 facts table row and hook-concern entry.
+2. Rewrote sentences that carried other content. The 020 purity-failure accounts now name the first plugin in sorted order rather than the file that reported it, and the b04 finding's fix no longer cites the deleted test as precedent.
+3. Removed the deleted names from two list-valued claims (the b09 omitted check families, the b11 resolver concerns, with its count going 26 to 25) and renumbered the 019 drift list to 16 items, updating the two counts that describe it.
+
+Checks run from the repository root: the grep printed `LEFT: none`, `git diff --check` was clean, and every edited table, fenced block, anchor pair and frontmatter fence is still well formed, with no double blank lines and no ragged table rows.
+
+Two places I deliberately left alone so nothing surprises you:
+
+1. `039.../review.md` section 1 scope and section 2 totals still say 207 real files, 116 symlinks and the original P2 tallies. Those are audit-wide aggregates whose recount I could not verify from the batch files, so they stay as recorded rather than carrying a number I invented.
+2. `019.../scratch/facts.md` line 8 and `019.../implementation-summary.md` line 132 still say 17 plugin files, because both quote a doctor battery run and cite its log. The inventory heading and the two list counts near them now say 16, which is what their rows and names actually contain.
+
+One residual failure, reported rather than hidden: strict validation of 019, 020, 031, 034 and 046 now reports `GENERATED_METADATA_INTEGRITY` with `SOURCE_FINGERPRINT_MISMATCH`, because editing a source doc invalidates the stored fingerprint. Untouched packets in the same family report only the pre-existing `SOURCE_TAGS` skip, so this is one added error per edited packet. The fix is `node .skilled/skills/system-spec-kit/runtime/cli/spec/repair-derived.cjs --folder <packet> --apply`, which rewrites `graph-metadata.json` and `description.json`, both outside the files I was allowed to touch.
+
+Your move: run that repair on those five packets, or leave it to the 004 rebuild-and-verify phase if that phase already owns derived-metadata refresh.
+
+FILES: 20 files under `specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/`
+```
+019-plugins-compat-docs/implementation-summary.md
+019-plugins-compat-docs/scratch/facts.md
+020-plugins-purity-dual-export/implementation-summary.md
+020-plugins-purity-dual-export/scratch/facts.md
+020-plugins-purity-dual-export/spec.md
+020-plugins-purity-dual-export/tasks.md
+031-plugin-scanner-ast/tasks.md
+034-live-plugin-playbook/plan.md
+034-live-plugin-playbook/spec.md
+034-live-plugin-playbook/scratch/briefs/scenario-specs.md
+034-live-plugin-playbook/scratch/live-runs/results-matrix.md
+035-v2-bridge-plugin-effects/scratch/live-runs/results-matrix.md
+039-sk-code-opencode-alignment-audit/review.md
+039-sk-code-opencode-alignment-audit/scratch/batches/b02-plugins-rest.findings.md
+039-sk-code-opencode-alignment-audit/scratch/batches/b04-plugin-tests-rest.findings.md
+039-sk-code-opencode-alignment-audit/scratch/batches/b09-hooks-dispatch.findings.md
+039-sk-code-opencode-alignment-audit/scratch/batches/b10-hooks-quality-screen-task.findings.md
+039-sk-code-opencode-alignment-audit/scratch/batches/b11-hooks-shared-and-small.findings.md
+046-final-two-version-proof/implementation-summary.md
+046-final-two-version-proof/scratch/live-runs/results-matrix.md
+```
+LEFT: none

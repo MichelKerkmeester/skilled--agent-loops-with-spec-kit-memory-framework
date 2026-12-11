@@ -1302,14 +1302,14 @@
       "id": "SL-005",
       "dimension": "maintainability",
       "targetRefs": [
-        ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+        ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md",
         ".opencode/hooks/task-dispatch/lib/dispatch-guard.cjs"
       ],
       "bugClass": "doc_code_drift",
       "disposition": "ruled_out",
       "rationale": "no enforcement asymmetry introduced; the new advisory matches the existing pattern",
       "evidenceRefs": [
-        ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md:11",
+        ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md:11",
         ".opencode/hooks/task-dispatch/lib/dispatch-guard.cjs"
       ],
       "reason": "verified by grep — sibling rules are equally unenforced"
@@ -1592,14 +1592,14 @@
       "id": "SL-005",
       "dimension": "maintainability",
       "targetRefs": [
-        ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+        ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md",
         ".opencode/hooks/task-dispatch/lib/dispatch-guard.cjs"
       ],
       "bugClass": "doc_code_drift",
       "disposition": "ruled_out",
       "rationale": "no enforcement asymmetry introduced; the new advisory matches the existing pattern",
       "evidenceRefs": [
-        ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md:11",
+        ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md:11",
         ".opencode/hooks/task-dispatch/lib/dispatch-guard.cjs"
       ],
       "proof": "verified by grep — sibling rules are equally unenforced"

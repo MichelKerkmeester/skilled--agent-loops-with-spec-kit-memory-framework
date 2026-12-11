@@ -48,9 +48,8 @@
       ".skilled/skills/sk-git/changelog/v1.7.0.0.md",
       ".skilled/skills/system-deep-loop/deep-research/references/protocol/loop-protocol.md",
       ".skilled/scripts/install-git-hooks.sh",
-      ".skilled/hooks/git/README.md",
       ".skilled/skills/system-spec-kit/runtime/cli/references/spec-root-alias-retirement-runbook.md",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/references/destructive-scope-violations.md"
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md"
     ],
     "entities": [
       {
@@ -134,7 +133,7 @@
       {
         "name": "destructive-scope-violations.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/references/destructive-scope-violations.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md",
         "source": "derived"
       },
       {
@@ -200,7 +199,7 @@
     ],
     "causal_summary": "`SKILL.md` section 6 asked for a commit body only when a commit staged four or more paths, and the `commit-msg` hook enforced exactly that by counting staged files",
     "created_at": "2026-09-28T20:37:18Z",
-    "last_save_at": "2026-11-10T05:07:12.758Z",
+    "last_save_at": "2026-12-11T15:09:03.002Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,10 +209,10 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:af6018e1007e6808c54799b606a8fc57b4f6d496f1b5b5cdaef700ce8ee53148",
+    "source_fingerprint": "sha256:1debb1914d9e39ad9fa90af33e27cceb217e3385a5759b52280037179727b902",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4c3a9969bb9c889157bba4dd4326ea104961878c8dc83dda3c0cf3d48ddbbffb",
+      "spec.md": "7b23e3a94d5608241996951fea2edd44e14053a09d71cba5c33b0708803601c5",
       "plan.md": "9da42848bbaf2de7a5618099a31cd085f9387b7d788e632efa3f43a2ca66af9d",
       "tasks.md": "301ed5797d568ee8ed8892686ae0f6a0ee8c5058b15886427cbc56be8780b5b9",
       "implementation-summary.md": "bd75bf7070984c5af5c028e35307d9b460e2175c6359563552fb56cea5918d98"

@@ -59,13 +59,13 @@
       ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs",
       "001-scenario-contract/goal.md",
       "002-conversation-runner/goal.md",
-      ".skilled/manual-testing-playbook/doctor-commands/doctor-routing-helper-handoff.md",
       ".codex/config.toml",
       ".pi/models.json",
       ".pi/settings.json",
       ".claude/settings.json",
       "001-scenario-contract/spec.md",
-      "research/iterations/iteration-001.md"
+      "research/iterations/iteration-001.md",
+      "research/deltas/iter-001.jsonl"
     ],
     "entities": [
       {
@@ -129,12 +129,6 @@
         "source": "derived"
       },
       {
-        "name": "doctor-routing-helper-handoff.md",
-        "kind": "doc",
-        "path": ".skilled/manual-testing-playbook/doctor-commands/doctor-routing-helper-handoff.md",
-        "source": "derived"
-      },
-      {
         "name": "config.toml",
         "kind": "file",
         "path": ".codex/config.toml",
@@ -156,6 +150,12 @@
         "name": "iteration-001.md",
         "kind": "doc",
         "path": "research/iterations/iteration-001.md",
+        "source": "derived"
+      },
+      {
+        "name": "iter-001.jsonl",
+        "kind": "file",
+        "path": "research/deltas/iter-001.jsonl",
         "source": "derived"
       },
       {
@@ -215,7 +215,7 @@
     ],
     "causal_summary": "A manual testing playbook scenario today is one prompt and one answer",
     "created_at": "2026-11-01T21:03:56Z",
-    "last_save_at": "2026-11-15T07:19:01.796Z",
+    "last_save_at": "2026-12-11T15:08:54.135Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -225,13 +225,13 @@
       "research/research.md",
       "handover.md"
     ],
-    "source_fingerprint": "sha256:576372691960a0c40e74fb87685e1643320d450f0b035769117bdc935d555ecf",
+    "source_fingerprint": "sha256:994be4fb972e395e8fc6dd19c2469ed22778293c6d21335e6fe6720e4796c756",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "48de14ea47f8ebd8dfc5a0b13ab50318008ecd50cccd63f7e9e581e166839e5a",
       "decision-record.md": "fa805a179654dc8f4bee964c449f5f42bbf7e9e732838d15e7bca43d83a23e58",
-      "research/research.md": "b4b44713096fcc4550004459b84e1aa9e9f9f5c203ee7491b459b6742e9ab75c",
-      "handover.md": "6629252912bb61a4532c8160c8f86ed197df4b96a91fba62fa29428bbd3f2c83"
+      "research/research.md": "c51387a077edda80df988dcb1e1654a57dfc61b499374d409da9a9f9c800bf9f",
+      "handover.md": "ef7a38afa0f5c9ead32077e4dc0474d6a584b19ee9771334623f76cd7d2ca499"
     },
     "last_active_child_id": "sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/004-conversation-adoption-build",
     "last_active_at": "2026-11-03T11:16:13.807Z"

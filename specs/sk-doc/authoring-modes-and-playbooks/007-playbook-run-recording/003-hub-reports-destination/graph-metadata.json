@@ -55,9 +55,9 @@
       ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/changelog/v1.3.1.0.md",
       ".skilled/skills/sk-code/sk-code-ci/manual-testing-playbook/manual-testing-playbook.md",
       ".skilled/skills/sk-code/sk-code-frontend/manual-testing-playbook/manual-testing-playbook.md",
-      ".skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md",
-      ".skilled/skills/cli-external-orchestration/benchmark/reports/README.md",
-      ".skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/fanout/adapter-stress-cells.md"
+      ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md",
+      ".skilled/skills/system-cli-orchestration/benchmark/reports/README.md",
+      ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/fanout/adapter-stress-cells.md"
     ],
     "entities": [
       {
@@ -153,13 +153,13 @@
       {
         "name": "README.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/benchmark/reports/README.md",
+        "path": ".skilled/skills/system-cli-orchestration/benchmark/reports/README.md",
         "source": "derived"
       },
       {
         "name": "adapter-stress-cells.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-mistral-vibe/manual-testing-playbook/fanout/adapter-stress-cells.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/fanout/adapter-stress-cells.md",
         "source": "derived"
       },
       {
@@ -207,7 +207,7 @@
     ],
     "causal_summary": "A mode packet with no `benchmark/` folder of its own had no place for its runs",
     "created_at": "2026-11-22T11:43:13Z",
-    "last_save_at": "2026-11-22T17:12:09.373Z",
+    "last_save_at": "2026-12-11T15:08:56.185Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,13 +218,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:213f862ddd0346d96d34980f6f39fcf52600494db2b980883fb322cd71b189f3",
+    "source_fingerprint": "sha256:f4ced42d9cf63cdf8e9554c99367185cf076a10aae1466b39d5813fbce9ed0fb",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9f13493f28b42a5b77dc9a5f84d115b5417bc92db569987d374fc5a549fffc7a",
+      "spec.md": "28c0a45687c260e0e778f03c1f2254fd4c9df00c0c857f6a0ce552be8eba0f56",
       "plan.md": "a27d9a35c01c22381b169fdcf67898994197b032f2046c2168c1d61b82320332",
-      "tasks.md": "dc0379804984a3751b2317eae3ae830e8731efd302a3f9377918154ab3d4f4d3",
-      "implementation-summary.md": "840b4134a10a524cb97da439bc85d1842c1f6404b14d8a6c90a514fc6e9e3841"
+      "tasks.md": "4aedcb22505114cbbc1d4bf0193737b0c7cd6449b4c0df9e17e50b0cf2f13e51",
+      "implementation-summary.md": "bb673c7cf93aba1f533df1f791dca4897501b69d3e52066b50ef53fd4b9267f0"
     },
     "last_active_at": null
   }

@@ -15,7 +15,7 @@ trigger_phrases: []
 ## Runtime
 - `.opencode/bin/lib/compiled-routing/014-runtime-engine/lib/resolve.cjs`
 - `.opencode/bin/lib/compiled-routing/014-runtime-engine/lib/compiled-route.cjs`
-- `.opencode/bin/lib/compiled-routing/009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs`
+- `.opencode/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs`
 - `.opencode/bin/lib/compiled-routing/009-parent-hub-rollout/006-sk-design/lib/registry-compiler.cjs`
 - `.opencode/bin/lib/compiled-routing/013-live-activation/activation/*/manifest.json`
 
@@ -23,7 +23,7 @@ trigger_phrases: []
 - `.opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/**` (IMPL_ROOT)
 
 ## Skills (live inputs)
-- `.opencode/skills/cli-external-orchestration/mode-registry.json`
+- `.opencode/skills/system-cli-orchestration/mode-registry.json`
 - `.opencode/skills/sk-design/mode-registry.json`
 
 ## Hooks / CI

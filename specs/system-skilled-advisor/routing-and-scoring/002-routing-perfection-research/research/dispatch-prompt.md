@@ -81,7 +81,7 @@ and how it avoids the trap that a baseline proves only what it samples.
 
 - Read `.opencode/skills/<hub>/graph-metadata.json`, `hub-router.json`, `ROUTER.md` and
   `mode-registry.json` for the six hubs: `sk-design`, `sk-doc`, `sk-code`, `mcp-tooling`,
-  `system-deep-loop`, `cli-external-orchestration`.
+  `system-deep-loop`, `system-cli-orchestration`.
 - Read the scorer under `.opencode/skills/system-skill-advisor/mcp-server/`.
 - Probe live with
   `node .opencode/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"<phrase>"}' --format json`
@@ -115,7 +115,7 @@ Taken at advisor daemon generation 679 with an explicit rebuild.
 | `sk-design` | 77 | 1 | 10 |
 | `system-deep-loop` | 25 | 3 | 8 |
 | `mcp-tooling` | 76 | 2 | 11 |
-| `cli-external-orchestration` | 51 | 4 | 10 |
+| `system-cli-orchestration` | 51 | 4 | 10 |
 | `sk-code` | 41 | 2 | 25 |
 | `sk-doc` | 169 | 7 | 72 |
 | total | 439 | 19 | 136 |
@@ -124,7 +124,7 @@ Taken at advisor daemon generation 679 with an explicit rebuild.
   moved nothing; separately, 9 of 14 sampled phrases absent from `intent_signals` routed
   correctly anyway. Membership is therefore neither necessary nor sufficient on its own.
 - The confidence bar is 0.8. Many passing scores sit at exactly 0.82.
-- `sk-design` carries 159 `intent_signals`; `cli-external-orchestration` carries 29 while its
+- `sk-design` carries 159 `intent_signals`; `system-cli-orchestration` carries 29 while its
   router declares 51 phrases.
 - A phrase can be present in `description.json` and in a router's `INTENT_SIGNALS` and still
   reach nobody. `what should this look like` did, until it was added to `intent_signals`.

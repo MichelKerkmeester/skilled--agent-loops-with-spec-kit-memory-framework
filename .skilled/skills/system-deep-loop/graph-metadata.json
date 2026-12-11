@@ -21,7 +21,7 @@
     ],
     "siblings": [
       {
-        "target": "cli-external-orchestration",
+        "target": "system-cli-orchestration",
         "weight": 0.4,
         "context": "deep-loop iterations dispatch through the cli-* executors"
       }

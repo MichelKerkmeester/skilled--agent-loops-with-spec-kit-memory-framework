@@ -13,8 +13,7 @@
     "sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/014-skill-router-files/007-ai-systems-research",
     "sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/014-skill-router-files/008-ai-systems-migration",
     "sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/014-skill-router-files/009-ai-systems-verification",
-    "sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/014-skill-router-files/010-align-cli-classifier",
-    "sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/014-skill-router-files/011-align-cli-external-orchestration",
+    "sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/014-skill-router-files/011-align-system-cli-orchestration",
     "sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/014-skill-router-files/013-align-mcp-code-mode",
     "sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/014-skill-router-files/014-align-mcp-tooling",
     "sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/014-skill-router-files/015-align-sk-code",
@@ -167,17 +166,17 @@
     ],
     "causal_summary": "Every SKILL.md ends with a `## MACHINE ROUTER` section, and that section loads whenever the skill does",
     "created_at": "2026-10-29T07:52:39Z",
-    "last_save_at": "2026-11-24T18:14:04.103Z",
+    "last_save_at": "2026-12-11T15:08:58.526Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:c44fce4209c69586f328ef1f683bf61948bafe35829ed607ad7b50eb7a7c5558",
+    "source_fingerprint": "sha256:2af258f76dadf1ef3a55640061657c504f8dd011c324a7a2d34c339c31cdb028",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8ac11655b5c2207afa6430e2d4754b438fbcd1be278ae038922c14330d264acd"
+      "spec.md": "0d0445c5499cbdc2b074a4db31ba99705ac235d8bfbcc630e03c4a25201b7c92"
     },
     "last_active_child_id": "sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/014-skill-router-files/009-ai-systems-verification",
     "last_active_at": "2026-10-30T04:49:52.232Z"

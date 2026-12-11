@@ -1,0 +1,21 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/001-classifier-live-removal",
+  "description": "Phase 1: classifier-live-removal",
+  "keywords": [
+    "phase",
+    "classifier-live-removal"
+  ],
+  "lastUpdated": "2026-12-11T11:09:06.890Z",
+  "specId": "001",
+  "folderSlug": "classifier-live-removal",
+  "parentChain": [
+    "system-cli-orchestration",
+    "dispatch-surface-maintenance",
+    "006-classifier-removal-and-hub-rename"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "11-12-26_12-09__removed-the-classifier-skill-hook-and-live.md"
+  ]
+}

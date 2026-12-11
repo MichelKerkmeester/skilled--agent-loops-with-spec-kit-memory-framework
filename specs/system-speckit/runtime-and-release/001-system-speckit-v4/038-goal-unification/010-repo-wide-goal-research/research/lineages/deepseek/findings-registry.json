@@ -145,7 +145,7 @@
         ".opencode/hooks/goal/bin/goal.cjs:394",
         ".env.example:305",
         ".opencode/hooks/goal/lib/goal-core.cjs:51",
-        ".opencode/skills/cli-external-orchestration/cli-cursor/benchmark/README.md:51"
+        ".opencode/skills/system-cli-orchestration/cli-cursor/benchmark/README.md:51"
       ],
       "status": "confirmed-by-read"
     },
@@ -453,11 +453,11 @@
       "text": "CC-029 and its benchmark evidence rest on a constitutional rule file that no longer exists",
       "detail": "A path .opencode/skills/system-spec-kit/constitutional/goal-prompting-runtime-specific.md is cited as CC-029's constitutional routing authority in the playbook and in four benchmark record files including the JSON constitutionalRuleRel field. system-spec-kit has no constitutional/ directory and a repo-wide name search finds only the citations. Provenance INFERRED from a .git/lost-found object that once held the file's text (a runtime-specific rule about the /goal -> /opencode_goal rename). Settling action: restore the file or repoint the citations at the goal_prompting block of speckit-plan.yaml, which the sentence actually names.",
       "sources": [
-        ".opencode/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md:34",
-        ".opencode/skills/cli-external-orchestration/cli-claude-code/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/source.md:13",
-        ".opencode/skills/cli-external-orchestration/cli-claude-code/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.md:36",
-        ".opencode/skills/cli-external-orchestration/cli-claude-code/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.json:34",
-        ".opencode/skills/cli-external-orchestration/cli-claude-code/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/findings-and-recommendations.md:7"
+        ".opencode/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md:34",
+        ".opencode/skills/system-cli-orchestration/cli-claude-code/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/source.md:13",
+        ".opencode/skills/system-cli-orchestration/cli-claude-code/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.md:36",
+        ".opencode/skills/system-cli-orchestration/cli-claude-code/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.json:34",
+        ".opencode/skills/system-cli-orchestration/cli-claude-code/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/findings-and-recommendations.md:7"
       ],
       "status": "confirmed"
     },
@@ -490,7 +490,7 @@
       "text": "CO-039 pins seven suites and 125 tests; the glob matches eight suites and this run reports 137/137",
       "detail": "CO-039 says 'the 7 opencode-goal-*.test.cjs suites exist' and 'the focused suite passes 125/125'. Observed in this iteration: the glob matches 8 files and node --test .opencode/plugins/tests/opencode-goal-*.test.cjs reports tests 137 / pass 137 / fail 0. The playbook's pass criterion cannot be satisfied as written and nothing regenerates its numbers.",
       "sources": [
-        ".opencode/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
+        ".opencode/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
         ".opencode/plugins/tests/opencode-goal-capabilities.test.cjs",
         ".opencode/plugins/tests/opencode-goal-continuation.test.cjs",
         ".opencode/plugins/tests/opencode-goal-export-contract.test.cjs",
@@ -535,7 +535,7 @@
         ".opencode/hooks/injection-contract.md:139-140",
         ".cursor/hooks.json",
         ".opencode/skills/system-spec-kit/runtime/cli/runtime-mirrors/hook-registry.json:506",
-        ".opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/goal-hook/goal-hook.md"
+        ".opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/goal-hook/goal-hook.md"
       ],
       "status": "confirmed"
     },
@@ -563,7 +563,7 @@
       "text": "PI-021 expects the legacy filename shape pi-<sha256>.json for fresh scoped state",
       "detail": "PI-021's expected signals name two opaque pi-<sha256>.json files. A fresh scope writes <sha256-of-[workspace,runtime,sessionId]>.json; pi-<sessionDigest>.json is only the legacy adoption name used when the state dir is the workspace default. An operator validating the playbook by looking for pi-*.json after a fresh set finds none and could record a false FAIL.",
       "sources": [
-        ".opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook.md",
+        ".opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook.md",
         ".opencode/hooks/goal/lib/goal-core.cjs:197",
         ".opencode/hooks/goal/lib/goal-core.cjs:198-210",
         ".opencode/hooks/goal/lib/goal-core.cjs:212"
@@ -595,10 +595,10 @@
       "text": "CE-P03 explains injection-only as 'prompt surfaces do not receive the hook's native session id'; the hooks do, the command does not",
       "detail": "CE-P03's causal clause misplaces the reason: cursor/goal-inject.mjs resolves payload.session_id with conversation_id fallback and both adapters write a turn touch, so the hooks have identity and write. What lacks identity is the command surface, which fails closed with UNSUPPORTED_SESSION_BINDING, as CU-027 states correctly. Extends the R1-F5 injection-only wording cluster to a second document.",
       "sources": [
-        ".opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md",
+        ".opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md",
         ".opencode/hooks/goal/cursor/goal-inject.mjs:31",
         ".opencode/hooks/goal/devin/goal-inject.mjs",
-        ".opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/goal-hook/goal-hook.md"
+        ".opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/goal-hook/goal-hook.md"
       ],
       "status": "confirmed"
     },

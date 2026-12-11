@@ -196,7 +196,7 @@
     ],
     "causal_summary": "The leaf manifest, the doctor parity and structure rules and the router intent-signal carry are checked only by CI or by hand, so drift lands and costs an amend",
     "created_at": "2026-10-10T19:22:08Z",
-    "last_save_at": "2026-11-10T05:20:23.172Z",
+    "last_save_at": "2026-12-11T10:18:57.140Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,13 +206,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2b5c07df2b4c00dd90c5fcafbe241bfe70110d9c66223fcac104399f773db68b",
+    "source_fingerprint": "sha256:5b3b8323e955a1f2cfb6b77ced216ab7b32c7b862ad49f8085ddaaf21a384e07",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "8e70fd195871922e052771753f5a00b2631ec3bd57e34dfb61fd52426e5f88a4",
       "plan.md": "1d81795a8271d19bd1363cd242f9dff34b6092208d2ed725f83a8b6e8f77fb23",
       "tasks.md": "19396ab6f90c1a3b70534cb1d4ff6b6d9bb7389a262533e26a10a7de83417fce",
-      "implementation-summary.md": "7ea4e40cebb1001d92183c9b46f81fffa18d6c0e7d04c2124560769ccbf726c2"
+      "implementation-summary.md": "9eb8367b81f40ed4795e207a96ffee53ee00d37a1b673e704355a1dcd216498d"
     },
     "last_active_at": null
   }

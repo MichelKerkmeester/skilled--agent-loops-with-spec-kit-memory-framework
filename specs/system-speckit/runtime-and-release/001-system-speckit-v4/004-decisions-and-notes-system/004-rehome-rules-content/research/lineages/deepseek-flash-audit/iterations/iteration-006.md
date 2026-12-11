@@ -16,7 +16,7 @@ All 20 rule files confirmed with `importanceTier: constitutional` + `contextType
 | Rule file | Root-doc pointer | Other referrers |
 |---|---|---|
 | comment-hygiene (76L) | CLAUDE:41, AGENTS:41, BARTER:59 | playbook feature-flag-reference/4-memory-and-storage.md |
-| cli-dispatch-skill-preload (63L) | CLAUDE:116, AGENTS:116, BARTER:134 | cli-external-orchestration/SKILL.md |
+| cli-dispatch-skill-preload (63L) | CLAUDE:116, AGENTS:116, BARTER:134 | system-cli-orchestration/SKILL.md |
 | finding-is-a-hypothesis (33L) | CLAUDE:72, AGENTS:72, BARTER:90 | — |
 | gate-tool-routing (78L) | CLAUDE:363, AGENTS:363, BARTER:357 | 4 playbooks (pi-a4, 4-memory-and-storage, result-provenance, progressive-disclosure-v1) |
 | main-branch-direct-push (34L) | CLAUDE:90, AGENTS:90, BARTER:108 | — |

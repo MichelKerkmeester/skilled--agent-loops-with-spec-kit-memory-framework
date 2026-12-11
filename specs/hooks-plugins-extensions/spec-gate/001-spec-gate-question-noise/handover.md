@@ -121,7 +121,7 @@ Post-push refinement (SOL FAST review): `.opencode/plugins/mk-skill-advisor.js`,
 
 | File        | Change Summary | Status                 |
 | ----------- | -------------- | ---------------------- |
-| (new packet `038-...` under `cli-external-orchestration/`) | fresh-session startup latency: session_start non-blocking/parallel + time-boxed advisor injection | not started |
+| (new packet `038-...` under `system-cli-orchestration/`) | fresh-session startup latency: session_start non-blocking/parallel + time-boxed advisor injection | not started |
 
 ### 2.4 Traps & Scar Tissue
 

@@ -111,7 +111,7 @@ $ find .skilled/skills/system-skilled-bots -type f | wc -l
 ### In Scope
 - Run `bots run <id>` in the research.md §8 order: disable switch, lease, pause file, precheck, posture validation, dispatch snapshot, headless dispatch, budget, one result event, lease release on every exit path. Request claim, step 1 of that order, belongs to phase 5.
 - Take the lease on `loop-lock`, keyed by workflow, repository and spec target, never by a worktree path (research.md §8).
-- Dispatch headless through the `cli-external-orchestration` packets with `AI_SESSION_CHILD=1` in the environment and the exemption plus the bound spec folder in the prompt (research.md §8).
+- Dispatch headless through the `system-cli-orchestration` packets with `AI_SESSION_CHILD=1` in the environment and the exemption plus the bound spec folder in the prompt (research.md §8).
 - Pass the child an allowlisted environment and enforce the three secret refusals (research.md §13).
 - Add the run and invocation stop layers. `bots disable`, `bots enable`, `bots pause` and `bots resume` write switches under the state root (research.md §13).
 - Write the failure class beside the raw reason and fill the audit evidence pointers now (research.md §10, §12).

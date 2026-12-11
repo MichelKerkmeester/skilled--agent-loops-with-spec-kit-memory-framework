@@ -1,0 +1,8 @@
+🔍 Validating skill: system-cli-orchestration
+(strict mode)
+==================================================
+
+✅ Skill is valid!
+
+==================================================
+Result: PASS

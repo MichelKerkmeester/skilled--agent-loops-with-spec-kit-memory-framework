@@ -68,14 +68,14 @@
       "003-terminal-screen/goal.md",
       ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
       ".github/workflows/bots-runtime.yml",
-      ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
       ".skilled/skills/system-skilled-bots/SKILL.md",
       ".skilled/commands/assets/local-doc-alignment/topics.json",
       ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
       "contracts/decisions.md",
       "contracts/records.md",
-      "contracts/cli-json.md"
+      "contracts/cli-json.md",
+      "003-terminal-screen/002-architecture-and-contracts/spec.md"
     ],
     "entities": [
       {
@@ -142,12 +142,6 @@
         "name": "bots-runtime.yml",
         "kind": "config",
         "path": ".github/workflows/bots-runtime.yml",
-        "source": "derived"
-      },
-      {
-        "name": "THIRD_PARTY_NOTICES.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
         "source": "derived"
       },
       {
@@ -221,11 +215,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Purpose Close",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Skilled bots already holds the hard half of a bot runtime: approved definitions, an atomic file queue, exact cron, worktree isolation, needs-you decisions, run records and a status index",
     "created_at": "2026-11-25T07:13:37Z",
-    "last_save_at": "2026-12-05T13:18:10.456Z",
+    "last_save_at": "2026-12-11T15:09:19.124Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -233,10 +233,10 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:7e9b0f6cd21d86a4c7fd3ea212efc8284fde51f79379101d9b7af80a36cc55a6",
+    "source_fingerprint": "sha256:1750b23cef3dfea541a5352feac849787507f116ea6df9da236a65387af3f6e1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "1ab1e2d78fc07665f7f7347c57593023bf59109dd7a73f04e3c8457248ea7802",
+      "spec.md": "d74677739141aba5e7647922002cc98309e27f8d66dd7839616f8103beb75607",
       "decision-record.md": "93e8ecfefc644d871fdcfcd4acac80429bd2e4167f3d1ffaa98df62f2594e1da"
     },
     "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",

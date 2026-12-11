@@ -1591,8 +1591,8 @@ describe('fanout-merge.cjs — script', () => {
     writeFileSync(
       join(lineageDir, 'deltas', 'iter-002.jsonl'),
       [
-        '{"type":"finding","id":"N-grok-02-1","label":"Translator in Python jev-cli for criteria to options/levels and value/level back to noul/score","verdict":"next","question":"A"}',
-        '{"type":"finding","id":"N-grok-02-2","label":"Do not treat jevctl TYPESAFE_BASE_URL as cli-deem","verdict":"drop","question":"G"}',
+        '{"type":"finding","id":"N-grok-02-1","label":"Translator in Python cli-wrapper for criteria to options/levels and value/level back to noul/score","verdict":"next","question":"A"}',
+        '{"type":"finding","id":"N-grok-02-2","label":"Do not treat cliwrap CLIWRAP_BASE_URL as cli-deem","verdict":"drop","question":"G"}',
       ].join('\n') + '\n',
       'utf8',
     );
@@ -1676,7 +1676,7 @@ describe('fanout-merge.cjs — script', () => {
           { id: 'f-stop-corroboration', title: 'Stop path already corroborates the self-report against graph novelty' },
           { id: 'f-h14-binding', title: 'Blinded adjudication ships a deep-review severity adapter' },
           { id: 'f-verifier-switch', title: 'OpenCode goal plugin already selects heuristic or llm verifiers by env' },
-          { id: 'f-version-probe', title: 'Exact jev 0.6.2 version probe closes the package collision' },
+          { id: 'f-version-probe', title: 'Exact client 0.6.2 version probe closes the package collision' },
           { id: 'f-no-cache-risk', title: 'No surviving idea touches a provider-cached prompt' },
           { id: 'f-census-first', title: "The routing arm's first output is a no-key census" },
         ],
@@ -1695,14 +1695,14 @@ describe('fanout-merge.cjs — script', () => {
       '{"type":"finding","id":"f-iter001-grader-shape","label":"D4 grader contract is {score, confidence, parse_status, dim_id, rationale, evidence}; only grader.score is consumed","iteration":1,"source":".skilled/skills/system-deep-loop/deep-improvement/scripts/model-benchmark/scorer/score-model-variant.cjs:198-226"}',
       '{"type":"finding","id":"f-iter001-parse-status","label":"Harness parse_status vocabulary is ok/dim_mismatch/fallback_*/failed; failures already return score 0 with parse_status failed","iteration":1,"source":".skilled/skills/system-deep-loop/deep-improvement/scripts/model-benchmark/scorer/grader/harness.cjs:222-284"}',
       '{"type":"finding","id":"f-iter001-refusal-pattern","label":"run-benchmark refuses an unavailable grader at startup with stderr plus exit 2 (family-collision precedent)","iteration":1,"source":".skilled/skills/system-deep-loop/deep-improvement/scripts/model-benchmark/run-benchmark.cjs:610-623"}',
-      '{"type":"finding","id":"f-iter001-exit-map","label":"Exit-code mapping for a Jev grader: 0 judgment, 3 operator step, 4 retryable never a judgment, 2 usage no quota, 1 inspect","iteration":1,"source":".skilled/skills/cli-classifier/cli-usage/SKILL.md:167-174"}',
-      '{"type":"finding","id":"f-iter001-sentinel-budget","label":"Completion sentinel internal check timeout is 1200 ms; live Jev call cannot be shown to fit the live path","iteration":1,"source":".skilled/skills/system-spec-kit/runtime/lib/hooks/completion-evidence-sentinel.cjs:90-94"}',
-      '{"type":"finding","id":"f-iter001-score-normalization","label":"Jev score returns zero-based position possibly fractional; D4 needs caller-owned normalization to [0,1]","iteration":1,"source":".skilled/skills/cli-classifier/cli-usage/SKILL.md:162-164"}',
+      '{"type":"finding","id":"f-iter001-exit-map","label":"Exit-code mapping for a model grader: 0 judgment, 3 operator step, 4 retryable never a judgment, 2 usage no quota, 1 inspect","iteration":1,"source":"context/measurement-digest.md H3 (digest claim)"}',
+      '{"type":"finding","id":"f-iter001-sentinel-budget","label":"Completion sentinel internal check timeout is 1200 ms; live backend call cannot be shown to fit the live path","iteration":1,"source":".skilled/skills/system-spec-kit/runtime/lib/hooks/completion-evidence-sentinel.cjs:90-94"}',
+      '{"type":"finding","id":"f-iter001-score-normalization","label":"Backend score returns zero-based position possibly fractional; D4 needs caller-owned normalization to [0,1]","iteration":1,"source":"context/measurement-digest.md H4 (digest claim)"}',
     ];
     const iter006FindingLines = [
       '{"type":"finding","id":"f-iter006-front-door","label":"Compiled-routing front door stdout carries a single legal JSON shape and fails to a legacy sentinel; synchronous on every dispatch","iteration":6,"source":".skilled/bin/compiled-route.cjs:25-47"}',
-      '{"type":"finding","id":"f-iter006-clarify-set","label":"Clarify decision is formed by modes within ambiguityDelta; contract requires two to four alternatives","iteration":6,"source":".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-cli-external-orchestration/lib/router.cjs:199-218"}',
-      '{"type":"finding","id":"f-iter006-thirteen-rows","label":"Only 13 clarify/defer gold rows across all hubs; too few to prove a Jev win","iteration":6,"source":"context/measurement-digest.md H7 (digest claim)"}',
+      '{"type":"finding","id":"f-iter006-clarify-set","label":"Clarify decision is formed by modes within ambiguityDelta; contract requires two to four alternatives","iteration":6,"source":".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/lib/router.cjs:199-218"}',
+      '{"type":"finding","id":"f-iter006-thirteen-rows","label":"Only 13 clarify/defer gold rows across all hubs; too few to prove a backend win","iteration":6,"source":"context/measurement-digest.md H7 (digest claim)"}',
       '{"type":"finding","id":"f-iter006-offline-permissive","label":"Offline CLI seams (alignment below 50, level flags, post-save review) permit an advisory line; they lack gold and frequency, not permission","iteration":6,"source":".skilled/skills/system-spec-kit/runtime/cli/spec-folder/alignment-validator.ts:503-521"}',
       '{"type":"finding","id":"f-iter006-shortlist","label":"Wave-2 shortlist by wiring cost: advisor arm, stop replay, severity replay, goal mode, alignment suggestion, level flags","iteration":6,"source":"synthesis of iterations 2-6"}',
     ];

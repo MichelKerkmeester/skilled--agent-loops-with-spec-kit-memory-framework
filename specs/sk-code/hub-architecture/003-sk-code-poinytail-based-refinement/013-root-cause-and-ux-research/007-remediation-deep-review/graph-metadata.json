@@ -41,7 +41,6 @@
       "goal.md",
       "implementation-summary.md",
       "review/review-report.md",
-      ".skilled/repo-rules/prevent-overengineering.md",
       "runtime/data/trigger-index.json",
       "review/deep-review-findings-registry.json"
     ],
@@ -80,12 +79,6 @@
         "name": "review-report.md",
         "kind": "doc",
         "path": "review/review-report.md",
-        "source": "derived"
-      },
-      {
-        "name": "prevent-overengineering.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/prevent-overengineering.md",
         "source": "derived"
       },
       {
@@ -189,11 +182,17 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Each fix phase was built by a cli-pi builder and checked by the same orchestrator that wrote its brief",
     "created_at": "2026-10-10T21:17:53Z",
-    "last_save_at": "2026-11-10T05:20:26.354Z",
+    "last_save_at": "2026-12-11T10:18:51.331Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -203,13 +202,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3f5ffef5a0ec0414a567c75e3ce4567bacb3a02ae380667ec293eda0f82270a6",
+    "source_fingerprint": "sha256:2735f680d4e89e9d85afe336d96752958bb94fca2eb93f251647b73b9ba3ab6b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "cf11022675a8979512a25dc766cd488202b00f4dbfc287a01728a80e88b7e8a6",
+      "spec.md": "6648dc42c4111318bd2951e90da355b73986cf585b41c0183e1dced71ca9c46c",
       "plan.md": "7878e0e5536cb0dc120832c7bd9187dae7974264ec82aa4637616f12600f64e4",
       "tasks.md": "2e3811de20df0dd99c91a67fd96336bceafdb7af51f33ba1b3a12ff629c2bcdf",
-      "implementation-summary.md": "2b177f9c0352e6eee27238f0393c9d34cd816775af3db9b91dd2070c4635c77c"
+      "implementation-summary.md": "a27c5382fef36757d3e2e04e910915915a6a07e152e70bc122f9769b9c9e0f6d"
     },
     "last_active_at": null
   }

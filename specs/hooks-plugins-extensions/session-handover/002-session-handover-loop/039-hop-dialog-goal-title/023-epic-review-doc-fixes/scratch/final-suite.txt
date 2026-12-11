@@ -582,7 +582,6 @@ system-speckit-completion.test.cjs: all assertions passed
 ✔ system-skill-advisor clears session transform dedup after compaction (5.040959ms)
 ✔ the inventory names at least one bridged plugin (0.498958ms)
 ✔ ask-surface-guard registers v2 hooks (68.275ms)
-✔ classifier-injection-screen registers v2 hooks (18.221292ms)
 ✔ cli-dispatch-audit registers v2 hooks (6.279208ms)
 ✔ codex-hooks-watchdog registers v2 hooks (0.915292ms)
 ✔ decision-capture registers v2 hooks (3.947084ms)

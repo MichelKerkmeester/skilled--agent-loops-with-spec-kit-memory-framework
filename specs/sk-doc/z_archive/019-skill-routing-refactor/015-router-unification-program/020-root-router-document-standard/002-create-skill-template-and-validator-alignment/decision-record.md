@@ -195,7 +195,7 @@ A tooling alignment is not a fallback-policy change. Phase 001 froze per-hub def
 
 ### Decision
 
-**We chose**: Phase 002 adds no `hub-router.json` or stage-two default change. `defaultResource` is never required to point to `ROUTER.md`. The three literal legacy repoints (cli-external-orchestration, sk-design, system-deep-loop) and the sk-code self-reference amendment belong to Phase 003.
+**We chose**: Phase 002 adds no `hub-router.json` or stage-two default change. `defaultResource` is never required to point to `ROUTER.md`. The three literal legacy repoints (system-cli-orchestration, sk-design, system-deep-loop) and the sk-code self-reference amendment belong to Phase 003.
 
 ### Alternatives Considered
 

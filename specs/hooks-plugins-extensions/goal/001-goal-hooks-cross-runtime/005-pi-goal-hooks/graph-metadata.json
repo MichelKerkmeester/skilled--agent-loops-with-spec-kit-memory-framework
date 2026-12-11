@@ -196,7 +196,7 @@
     ],
     "causal_summary": "The runtime-neutral goal core (phase 001) and the capability-probe matrix (phase 002) give cli-pi sessions everything needed to carry an operator-set goal across turns, but nothing in `.pi/extensions/` currently reads or renders it",
     "created_at": "2026-07-28T17:25:58.782Z",
-    "last_save_at": "2026-11-15T07:08:31.772Z",
+    "last_save_at": "2026-12-11T15:08:50.128Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,11 +205,11 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ef7bf7ac24f2364ee17cd1fed673289a5e3e790117e44543e020933b737d5979",
+    "source_fingerprint": "sha256:baf0647f8e8f6308ad7540351d7341fbbb267aa554b553a356b89912fa54a7ef",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "98b82c9d02e3eb0f381d02754fc654be6d66cae36002528724f2c12e95e3c0fc",
-      "plan.md": "fdc39b4ee33943df36c71937e5d2fb73bdab6631b70fbcf250504b3b9c0fc519",
+      "spec.md": "1747c0338ebd5dbdc51e1a04d3b27a4f16a9cba1953002c74c48214ddac19c5a",
+      "plan.md": "bf0b993abc91879e0053b38406104e6d68105faa4c24df5c5740d6b6e0cbd7ef",
       "tasks.md": "1a73178694e9b020c1181d863d15532067c0ad51ff79e61f8ac17ff80e72f35e",
       "implementation-summary.md": "68f47cdb1d04bc486d97f9deca2f7b55c6f8d830ceb921fb12709fd3ee010a9d"
     },

@@ -69,27 +69,6 @@
     "outside_reason": null
   },
   {
-    "id": "L4-2",
-    "source_id": "L4-2",
-    "lane": "L4",
-    "surface": "compiled-routing",
-    "standard": null,
-    "severity": "P1",
-    "fix_class": "judgment",
-    "file": ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/compiled-routing-architecture.md",
-    "line": "44",
-    "issue": "The doc says the compiled router 'serves exactly eight parent hubs' and its Section 2 table lists eight; the same eight-hub claim recurs at lines 28, 83 and 118. The hub registry now holds nine entries, all with defaultOn true, and the ninth hub `system-skilled-bots` is compiled-serving with its own rollout child and activation manifest. Code: .skilled/bin/lib/compiled-routing/hub-registry.json, 009-parent-hub-rollout/011-system-skilled-bots/, 013-live-activation/activation/system-skilled-bots/manifest.json (servingAuthority 'compiled').",
-    "evidence": {
-      "cmd": "node -e \"const h=require('./.skilled/bin/lib/compiled-routing/hub-registry.json'); console.log(h.hubs.length+': '+h.hubs.map(x=>x.id).join(', '))\"",
-      "exit": 0,
-      "out": "9: sk-code, system-deep-loop, mcp-tooling, cli-external-orchestration, cli-classifier, sk-doc, sk-design, mcp-browser-use, system-skilled-bots"
-    },
-    "fix": null,
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null
-  },
-  {
     "id": "L1-2",
     "source_id": "L1-2",
     "lane": "L1",
@@ -924,27 +903,6 @@
     "outside_reason": null
   },
   {
-    "id": "L4-3",
-    "source_id": "L4-3",
-    "lane": "L4",
-    "surface": "feature-flag",
-    "standard": null,
-    "severity": "P2",
-    "fix_class": "judgment",
-    "file": ".skilled/skills/system-spec-kit/feature-catalog/governance/feature-flag-governance.md",
-    "line": "54",
-    "issue": "The eligibility sentence claims to give 'the hub set listed in the compiled-routing hub registry' but enumerates eight hubs. The registry has nine; `system-skilled-bots` is missing, and it is defaultOn true with a compiled-serving manifest. Code: .skilled/bin/lib/compiled-routing/hub-registry.json.",
-    "evidence": {
-      "cmd": "node -e \"const h=require('./.skilled/bin/lib/compiled-routing/hub-registry.json'); console.log(h.hubs.map(x=>x.id+'='+x.defaultOn).join(' '))\"",
-      "exit": 0,
-      "out": "sk-code=true system-deep-loop=true mcp-tooling=true cli-external-orchestration=true cli-classifier=true sk-doc=true sk-design=true mcp-browser-use=true system-skilled-bots=true"
-    },
-    "fix": null,
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null
-  },
-  {
     "id": "L4-6",
     "source_id": "L4-6",
     "lane": "L4",
@@ -983,27 +941,6 @@
       "cmd": "rg -n \"Generic browser work goes to Aside first|tie-break order is Aside\" .skilled/skills/mcp-browser-use/README.md",
       "exit": 0,
       "out": ".skilled/skills/mcp-browser-use/README.md:32:Generic browser work goes to Aside first. The Aside mode runs `command -v aside` before anything else. When Aside is not installed, unreachable or signed out, the request goes to Bladebro, and to Chrome DevTools when Bladebro is unavailable too.\n.skilled/skills/mcp-browser-use/README.md:46:The tie-break order is Aside, then Bladebro, then Chrome DevTools."
-    },
-    "fix": null,
-    "inferred": false,
-    "outside_scope": false,
-    "outside_reason": null
-  },
-  {
-    "id": "L4-4",
-    "source_id": "L4-4",
-    "lane": "L4",
-    "surface": "skill-root-metadata",
-    "standard": null,
-    "severity": "P2",
-    "fix_class": "judgment",
-    "file": ".skilled/skills/sk-doc/sk-create-skill/references/shared/skill-root-metadata-contract.md",
-    "line": "55",
-    "issue": "The 'Current fleet' rows report 'H (8)' and 'S (5)'. The gate enforcing this contract classifies 15 roots: H is 9, adding `system-skilled-bots` (it carries mode-registry.json and hub-router.json), and S is 6, adding `system-skilled-doctor`. Code: .skilled/skills/sk-doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs byClass output.",
-    "evidence": {
-      "cmd": "node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs --format json",
-      "exit": 0,
-      "out": "\"checked\": 15, \"byClass\": { \"H\": [\"cli-classifier\",\"cli-external-orchestration\",\"mcp-browser-use\",\"mcp-tooling\",\"sk-code\",\"sk-design\",\"sk-doc\",\"system-deep-loop\",\"system-skilled-bots\"], \"S\": [\"mcp-code-mode\",\"sk-git\",\"sk-prompt\",\"system-skilled-advisor\",\"system-skilled-doctor\",\"system-spec-kit\"] }"
     },
     "fix": null,
     "inferred": false,

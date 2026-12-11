@@ -13,7 +13,7 @@ Paths: `ADV` = `.skilled/skills/system-skill-advisor/runtime`, `SHARED` = `.skil
 | Skills with a vector | 8 of 15 |
 | Newest skill vector | 2026-10-16 |
 | Command vectors (`vec_cmd_768`) | 0 |
-| Skills with no vector | `cli-external-orchestration`, `local-webflow`, `mcp-tooling`, `sk-design`, `sk-prompt`, `system-deep-loop`, `system-skilled-doctor` |
+| Skills with no vector | `system-cli-orchestration`, `local-webflow`, `mcp-tooling`, `sk-design`, `sk-prompt`, `system-deep-loop`, `system-skilled-doctor` |
 
 - Impact: the lane only gates on zero vectors (`ADV/lib/scorer/lanes/semantic-shadow.ts:360-362`). With partial coverage, covered skills can earn up to `0.05 × cosine` that uncovered skills and all commands cannot. That is a ranking bias, not a neutral degrade. `advisor_status` still reports `laneEnabled: true` when `embedded > 0` (`ADV/handlers/advisor-status.ts:222`).
 

@@ -43,8 +43,7 @@ Last two lines match the expected output exactly.
 **`node .skilled/bin/compiled-route-sync.cjs --check`** — exit 0. Last 15 lines:
 ```
   009-parent-hub-rollout/009-sk-design/lib/registry-compiler.cjs
-  013-live-activation/activation/cli-classifier/manifest.json
-  013-live-activation/activation/cli-external-orchestration/manifest.json
+  013-live-activation/activation/system-cli-orchestration/manifest.json
   013-live-activation/activation/mcp-tooling/manifest.json
   013-live-activation/activation/sk-code/manifest.json
   013-live-activation/activation/sk-design/manifest.json

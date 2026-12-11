@@ -67,30 +67,6 @@
       "resolved": true
     },
     {
-      "id": "question-6-cli-classifier-and-cli-jev-v4-0-0-2-v4-0-0-3-v4-0-1-0-do-the-router-phrases-jev-",
-      "inboxId": null,
-      "text": "cli-classifier and cli-jev (v4.0.0.2, v4.0.0.3, v4.0.1.0): do the router phrases, Jev feature switches and stored-key behavior in .skilled/skills/cli-classifier/** match the notes and their own hub-router.json, mode-registry.json and ROUTER.md?",
-      "origin": "legacy-import",
-      "source": "key-questions",
-      "injectedAtIteration": 0,
-      "promotedQuestionId": null,
-      "addedAtIteration": 0,
-      "resolvedAtIteration": 5,
-      "resolved": true
-    },
-    {
-      "id": "question-7-hub-canon-v4-0-1-0-do-the-cli-external-orchestration-and-cli-classifier-hubs-and",
-      "inboxId": null,
-      "text": "Hub canon (v4.0.1.0): do the cli-external-orchestration and cli-classifier hubs and every mode follow the parent-hub canon and the rule that each skill routes from its own ROUTER.md?",
-      "origin": "legacy-import",
-      "source": "key-questions",
-      "injectedAtIteration": 0,
-      "promotedQuestionId": null,
-      "addedAtIteration": 0,
-      "resolvedAtIteration": null,
-      "resolved": false
-    },
-    {
       "id": "question-8-over-engineering-which-system-deep-loop-runtime-surfaces-divergent-pivot-legacy-",
       "inboxId": null,
       "text": "Over-engineering: which system-deep-loop runtime surfaces (divergent pivot, legacy projection, idea lifecycle, observability, wave planner) have no live caller or test, and what would break if each were removed?",
@@ -140,17 +116,6 @@
     }
   ],
   "openQuestions": [
-    {
-      "id": "question-7-hub-canon-v4-0-1-0-do-the-cli-external-orchestration-and-cli-classifier-hubs-and",
-      "inboxId": null,
-      "text": "Hub canon (v4.0.1.0): do the cli-external-orchestration and cli-classifier hubs and every mode follow the parent-hub canon and the rule that each skill routes from its own ROUTER.md?",
-      "origin": "legacy-import",
-      "source": "key-questions",
-      "injectedAtIteration": 0,
-      "promotedQuestionId": null,
-      "addedAtIteration": 0,
-      "resolvedAtIteration": null
-    },
     {
       "id": "question-11-executor-failure-handling-v4-0-0-3-v4-0-0-16-when-a-cli-executor-returns-a-quota",
       "inboxId": null,
@@ -220,17 +185,6 @@
       "resolvedAtIteration": 4
     },
     {
-      "id": "question-6-cli-classifier-and-cli-jev-v4-0-0-2-v4-0-0-3-v4-0-1-0-do-the-router-phrases-jev-",
-      "inboxId": null,
-      "text": "cli-classifier and cli-jev (v4.0.0.2, v4.0.0.3, v4.0.1.0): do the router phrases, Jev feature switches and stored-key behavior in .skilled/skills/cli-classifier/** match the notes and their own hub-router.json, mode-registry.json and ROUTER.md?",
-      "origin": "legacy-import",
-      "source": "key-questions",
-      "injectedAtIteration": 0,
-      "promotedQuestionId": null,
-      "addedAtIteration": 0,
-      "resolvedAtIteration": 5
-    },
-    {
       "id": "question-8-over-engineering-which-system-deep-loop-runtime-surfaces-divergent-pivot-legacy-",
       "inboxId": null,
       "text": "Over-engineering: which system-deep-loop runtime surfaces (divergent pivot, legacy projection, idea lifecycle, observability, wave planner) have no live caller or test, and what would break if each were removed?",
@@ -271,18 +225,8 @@
       "source": "iteration-markdown"
     },
     {
-      "text": "Convergence, write containment, cli-classifier/cli-jev, hub canon, over-engineering beyond the",
-      "addedAtIteration": 1,
-      "source": "iteration-markdown"
-    },
-    {
       "text": "Mode retirement (v4.0.0.7): not started.",
       "addedAtIteration": 1,
-      "source": "iteration-markdown"
-    },
-    {
-      "text": "Convergence (`convergence.cjs`, `reduce-state.cjs` vs `convergence.md`), write containment/lane resume, `cli-classifier`/`cli-jev`, hub canon, over-engineering beyond the census case — all still open.",
-      "addedAtIteration": 2,
       "source": "iteration-markdown"
     },
     {
@@ -336,23 +280,8 @@
       "source": "iteration-markdown"
     },
     {
-      "text": "`cli-classifier` and `cli-jev` (v4.0.0.2, v4.0.0.3, v4.0.1.0): router phrases, Jev feature",
-      "addedAtIteration": 3,
-      "source": "iteration-markdown"
-    },
-    {
-      "text": "Hub canon (v4.0.1.0): parent-hub canon across `cli-external-orchestration` and `cli-classifier`.",
-      "addedAtIteration": 3,
-      "source": "iteration-markdown"
-    },
-    {
       "text": "UX: which steps of `deep-research-auto.yaml` are unclear, contradictory or impossible.",
       "addedAtIteration": 3,
-      "source": "iteration-markdown"
-    },
-    {
-      "text": "`cli-classifier` / `cli-jev`: router phrases, Jev feature switches, stored-key behaviour.",
-      "addedAtIteration": 4,
       "source": "iteration-markdown"
     },
     {
@@ -391,7 +320,7 @@
       "source": "iteration-markdown"
     },
     {
-      "text": "Hub canon beyond the classifier: do `cli-external-orchestration` and its seven modes follow the",
+      "text": "Hub canon beyond the classifier: do `system-cli-orchestration` and its seven modes follow the",
       "addedAtIteration": 5,
       "source": "iteration-markdown"
     },
@@ -626,7 +555,7 @@
       "source": "iteration-markdown"
     },
     {
-      "text": "**Hub canon, mode half:** `package_skill.py --check --strict` across the seven `cli-external-orchestration` modes and the three `system-deep-loop` modes. Two of nine packets proven.",
+      "text": "**Hub canon, mode half:** `package_skill.py --check --strict` across the seven `system-cli-orchestration` modes and the three `system-deep-loop` modes. Two of nine packets proven.",
       "addedAtIteration": 14,
       "source": "iteration-markdown"
     },
@@ -653,11 +582,6 @@
     {
       "text": "**UX:** two of three `*-presentation.txt` assets remain unread; the `deep-research-*` twin has never been compared with the `deep-review-*` instances.",
       "addedAtIteration": 14,
-      "source": "iteration-markdown"
-    },
-    {
-      "text": "package_skill.py --strict conformance across the cli-external-orchestration hub, the cli-classifier hub and the deep-loop modes. Structural routing is proven; conformance is not.",
-      "addedAtIteration": 15,
       "source": "iteration-markdown"
     },
     {
@@ -952,7 +876,6 @@
     }
   ],
   "uncoveredQuestions": [
-    "Hub canon (v4.0.1.0): do the cli-external-orchestration and cli-classifier hubs and every mode follow the parent-hub canon and the rule that each skill routes from its own ROUTER.md?",
     "Executor failure handling (v4.0.0.3, v4.0.0.16): when a CLI executor returns a quota error (devin resource_exhausted) or a builder throws, what does the single-executor workflow record, and can a run change executor without archiving its research tree?"
   ],
   "keyFindings": [
@@ -1048,7 +971,7 @@
     },
     {
       "id": "finding-6-4-caveat-stated-rather-than-buried-the-probe-carried-the-word-task-which-plausibly",
-      "text": "Caveat (stated rather than buried): the probe carried the word `task`, which plausibly favours `sk-code`; the finding is that a hub-owned route phrase loses the top slot, not that it routes wrong. [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:251]",
+      "text": "Caveat (stated rather than buried): the probe carried the word `task`, which plausibly favours `sk-code`; the finding is that a hub-owned route phrase loses the top slot, not that it routes wrong. [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:251]",
       "addedAtIteration": 6,
       "sources": []
     },
@@ -1066,7 +989,7 @@
     },
     {
       "id": "finding-6-1-release-introduced-v1-8-0-0-51f70a0317-era-the-7th-mode-was-appended-to-3-and-to",
-      "text": "Release introduced: v1.8.0.0 (`51f70a0317` era — the 7th mode was appended to §3 and to `vocabularyClasses` by different hands); the three-surface pattern predates it. [SOURCE: .skilled/skills/cli-external-orchestration/ROUTER.md:100] [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:245]",
+      "text": "Release introduced: v1.8.0.0 (`51f70a0317` era — the 7th mode was appended to §3 and to `vocabularyClasses` by different hands); the three-surface pattern predates it. [SOURCE: .skilled/skills/system-cli-orchestration/ROUTER.md:100] [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:245]",
       "addedAtIteration": 6,
       "sources": []
     },
@@ -1095,8 +1018,8 @@
       "sources": []
     },
     {
-      "id": "finding-6-12-verify-grep-n-version-skilled-skills-cli-external-orchestration-router-md-skille",
-      "text": "Verify: `grep -n '^version' .skilled/skills/cli-external-orchestration/ROUTER.md .skilled/skills/cli-external-orchestration/SKILL.md`",
+      "id": "finding-6-12-verify-grep-n-version-skilled-skills-system-cli-orchestration-router-md-skille",
+      "text": "Verify: `grep -n '^version' .skilled/skills/system-cli-orchestration/ROUTER.md .skilled/skills/system-cli-orchestration/SKILL.md`",
       "addedAtIteration": 6,
       "sources": []
     },
@@ -1113,8 +1036,8 @@
       "sources": []
     },
     {
-      "id": "finding-6-3-verify-sed-n-88-89p-119p-skilled-skills-cli-external-orchestration-router-md",
-      "text": "Verify: `sed -n '88,89p;119p' .skilled/skills/cli-external-orchestration/ROUTER.md`",
+      "id": "finding-6-3-verify-sed-n-88-89p-119p-skilled-skills-system-cli-orchestration-router-md",
+      "text": "Verify: `sed -n '88,89p;119p' .skilled/skills/system-cli-orchestration/ROUTER.md`",
       "addedAtIteration": 6,
       "sources": []
     },
@@ -1462,7 +1385,7 @@
     },
     {
       "id": "finding-9-18-verify-grep-n-servicetier-skilled-skills-system-deep-loop-runtime-scripts-fanout",
-      "text": "Verify: `grep -n \"serviceTier\" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs | grep -i pi` and read the `cli-pi` builder's argv construction; then `grep -rn \"fast\" .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md`.",
+      "text": "Verify: `grep -n \"serviceTier\" .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs | grep -i pi` and read the `cli-pi` builder's argv construction; then `grep -rn \"fast\" .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md`.",
       "addedAtIteration": 9,
       "sources": []
     },
@@ -1564,13 +1487,7 @@
     },
     {
       "id": "finding-12-4-v4-0-0-1-model-rosters-no-gpt-5-6-luna-gpt-5-6-sol-mimo-v2-5-mimo-v2-6-pro-ultra",
-      "text": "**v4.0.0.1, model rosters** — no `gpt-5.6-luna`, `gpt-5.6-sol`, `mimo-v2.5`, `mimo-v2.6-pro-ultraspeed` or `claude-opus-5-4` on any live dispatch surface in the four cluster paths. The only hits are frozen evidence under `cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--*`, which record what a past run actually dispatched. Correctly left as history, not stale config.",
-      "addedAtIteration": 12,
-      "sources": []
-    },
-    {
-      "id": "finding-12-3-v4-0-0-1-routing-keyword-claim-a-skill-that-answers-judgment-questions-carried-t",
-      "text": "**v4.0.0.1, routing keyword claim** — \"a skill that answers judgment questions carried the bare word `run` among its keywords … the keyword is gone.\" Confirmed: `cli-classifier/description.json` keywords are `cli-classifier, cli-jev, cli-usage, jev, typed judgment, jev-mcp, jev noul, jev choice, jev score, hosted classifier` — no bare `run`.",
+      "text": "**v4.0.0.1, model rosters** — no `gpt-5.6-luna`, `gpt-5.6-sol`, `mimo-v2.5`, `mimo-v2.6-pro-ultraspeed` or `claude-opus-5-4` on any live dispatch surface in the four cluster paths. The only hits are frozen evidence under `system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--*`, which record what a past run actually dispatched. Correctly left as history, not stale config.",
       "addedAtIteration": 12,
       "sources": []
     },
@@ -1612,7 +1529,7 @@
     },
     {
       "id": "finding-13-13-v4-0-0-16-pi-runs-gpt-6-1-terra-in-deep-loops-present-in-the-allowlist-and-the-f",
-      "text": "**v4.0.0.16, \"pi runs GPT-6.1 Terra in deep loops.\"** Present in the allowlist and the fan-out accepts it; the cli-pi reference marks it dispatch-verified. [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md:65] Verified.",
+      "text": "**v4.0.0.16, \"pi runs GPT-6.1 Terra in deep loops.\"** Present in the allowlist and the fan-out accepts it; the cli-pi reference marks it dispatch-verified. [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md:65] Verified.",
       "addedAtIteration": 13,
       "sources": []
     },
@@ -1636,7 +1553,7 @@
     },
     {
       "id": "finding-13-5-release-introduced-v4-0-0-16-whose-083-gpt-6-1-terra-roster-entry-appended-terra",
-      "text": "Release introduced: v4.0.0.16, whose `083-gpt-6-1-terra-roster` entry appended terra and moved the roster from six ids to ten. [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.16.0.md:24]",
+      "text": "Release introduced: v4.0.0.16, whose `083-gpt-6-1-terra-roster` entry appended terra and moved the roster from six ids to ten. [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.16.0.md:24]",
       "addedAtIteration": 13,
       "sources": []
     },
@@ -1757,12 +1674,6 @@
     {
       "id": "finding-15-7-f-iter015-007-over-engineering-p2-branch-leases-waves-has-no-runtime-consumer",
       "text": "f-iter015-007 — over-engineering, P2. branch-leases-waves has no runtime consumer.",
-      "addedAtIteration": 15,
-      "sources": []
-    },
-    {
-      "id": "finding-15-8-f-iter015-008-drift-p2-the-classifier-hub-routes-only-jev",
-      "text": "f-iter015-008 — drift, P2. The classifier hub routes only Jev.",
       "addedAtIteration": 15,
       "sources": []
     },
@@ -2003,18 +1914,6 @@
     {
       "id": "finding-21-1-f-iter021-001-bug-p1-the-pi-classifier-route-is-gated-on-an-exact-pi-version-and",
       "text": "f-iter021-001 — bug, P1. The Pi classifier route is gated on an exact Pi version, and the real install fails that gate.",
-      "addedAtIteration": 21,
-      "sources": []
-    },
-    {
-      "id": "finding-21-2-f-iter021-002-drift-p1-v4-0-0-3-documents-four-jev-features-and-four-off-switche",
-      "text": "f-iter021-002 — drift, P1. v4.0.0.3 documents four Jev features and four off-switches; two of each do not exist.",
-      "addedAtIteration": 21,
-      "sources": []
-    },
-    {
-      "id": "finding-21-3-f-iter021-003-bug-diagnostics-p2-a-hung-or-failed-jev-auth-status-is-reported-as",
-      "text": "f-iter021-003 — bug (diagnostics), P2. A hung or failed `jev auth status` is reported as \"no stored credential\".",
       "addedAtIteration": 21,
       "sources": []
     },

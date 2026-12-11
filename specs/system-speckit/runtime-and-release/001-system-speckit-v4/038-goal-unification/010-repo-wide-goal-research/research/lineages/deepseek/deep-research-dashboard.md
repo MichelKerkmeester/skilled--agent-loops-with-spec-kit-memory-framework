@@ -55,7 +55,7 @@ Stop policy: `max-iterations` (5) · convergence threshold 0.05 (telemetry only)
 | Hook hub | `hooks/README.md` (concern table, matrix, tree), `coverage-rationale.md` | yes |
 | Shared flag docs | `shared/README.md`, `hook-flags.test.cjs`, live vs example env file | yes |
 | Env rosters | `.env.example`, `runtime/ENV-REFERENCE.md` | yes |
-| Catalogues | spec-kit, skill-advisor, cli-external-orchestration feature catalogues | yes |
+| Catalogues | spec-kit, skill-advisor, system-cli-orchestration feature catalogues | yes |
 | Playbooks | 454, CL-007, CE-P03, CC-029, CU-027, DV-022, CO-039, PI-021 | yes |
 | Scaffold metadata | `create.sh`, `template-structure.js`, `graph-metadata-parser.ts`, `check-template-staleness.sh`, template README/EXTENSION-GUIDE | yes |
 | Template tests | `scaffold-golden-snapshots`, `template-version-parity`, `spec-doc-structure` vitest suites | yes |

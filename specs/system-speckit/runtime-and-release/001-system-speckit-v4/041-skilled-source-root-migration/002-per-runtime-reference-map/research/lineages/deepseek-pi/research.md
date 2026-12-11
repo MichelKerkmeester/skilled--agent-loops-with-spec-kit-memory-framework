@@ -85,7 +85,7 @@ Full per-row tables with dangling/absolute columns and long origin citations are
 | `.claude/hooks/task-dispatch-guard.cjs` | `../../.opencode/hooks/task-dispatch/claude/task-dispatch-guard.cjs` | unchanged | `../../.skilled/hooks/task-dispatch/claude/task-dispatch-guard.cjs` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.claude/hooks/user-prompt-submit.js` | `../../.opencode/skills/system-spec-kit/runtime/dist/hooks/claude/user-prompt-submit.js` | unchanged | `../../.skilled/skills/system-spec-kit/runtime/dist/hooks/claude/user-prompt-submit.js` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.claude/hooks/worktree-guard.sh` | `../../.opencode/bin/worktree-guard.sh` | unchanged | `../../.skilled/bin/worktree-guard.sh` | generated: sync-runtime-mirrors.cjs | regenerate |
-| `.claude/manual-testing-playbook` | `../.opencode/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook` | unchanged | `../.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook` | hand-made | mechanical |
+| `.claude/manual-testing-playbook` | `../.opencode/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook` | unchanged | `../.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook` | hand-made | mechanical |
 | `.claude/skills` | `../.opencode/skills` | unchanged | `../.skilled/skills` | hand-made | mechanical |
 
 ### Map A · `.codex` (19 links) — 19 links
@@ -110,7 +110,7 @@ Full per-row tables with dangling/absolute columns and long origin citations are
 | `.codex/hooks/spec-gate-enforce.mjs` | `../../.opencode/skills/system-spec-kit/runtime/hooks/codex/spec-gate-enforce.mjs` | unchanged | `../../.skilled/skills/system-spec-kit/runtime/hooks/codex/spec-gate-enforce.mjs` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.codex/hooks/user-prompt-submit.js` | `../../.opencode/skills/system-spec-kit/runtime/dist/hooks/codex/user-prompt-submit.js` | unchanged | `../../.skilled/skills/system-spec-kit/runtime/dist/hooks/codex/user-prompt-submit.js` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.codex/hooks/worktree-guard.sh` | `../../.opencode/bin/worktree-guard.sh` | unchanged | `../../.skilled/bin/worktree-guard.sh` | generated: sync-runtime-mirrors.cjs | regenerate |
-| `.codex/manual-testing-playbook` | `../.opencode/skills/cli-external-orchestration/cli-codex/manual-testing-playbook` | unchanged | `../.skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook` | hand-made | mechanical |
+| `.codex/manual-testing-playbook` | `../.opencode/skills/system-cli-orchestration/cli-codex/manual-testing-playbook` | unchanged | `../.skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook` | hand-made | mechanical |
 
 ### Map A · `.cursor` (65 links) — 65 links
 
@@ -179,7 +179,7 @@ Full per-row tables with dangling/absolute columns and long origin citations are
 | `.cursor/hooks/task-dispatch-guard.mjs` | `../../.opencode/hooks/task-dispatch/cursor/task-dispatch-guard.mjs` | unchanged | `../../.skilled/hooks/task-dispatch/cursor/task-dispatch-guard.mjs` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.cursor/hooks/user-prompt-submit.js` | `../../.opencode/skills/system-spec-kit/runtime/dist/hooks/cursor/user-prompt-submit.js` | unchanged | `../../.skilled/skills/system-spec-kit/runtime/dist/hooks/cursor/user-prompt-submit.js` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.cursor/hooks/worktree-guard.sh` | `../../.opencode/bin/worktree-guard.sh` | unchanged | `../../.skilled/bin/worktree-guard.sh` | generated: sync-runtime-mirrors.cjs | regenerate |
-| `.cursor/manual-testing-playbook` | `../.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook` | unchanged | `../.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook` | hand-made | mechanical |
+| `.cursor/manual-testing-playbook` | `../.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook` | unchanged | `../.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook` | hand-made | mechanical |
 | `.cursor/rules/sk-vision.md` | `../../.opencode/skills/sk-vision/hooks/cursor/vision-rule.md` | unchanged | `../../.skilled/skills/sk-vision/hooks/cursor/vision-rule.md` | hand-made | mechanical |
 
 ### Map A · `.devin` (34 links) — 34 links
@@ -219,14 +219,14 @@ Full per-row tables with dangling/absolute columns and long origin citations are
 | `.devin/hooks/task-dispatch-guard.cjs` | `../../.opencode/hooks/task-dispatch/devin/task-dispatch-guard.cjs` | unchanged | `../../.skilled/hooks/task-dispatch/devin/task-dispatch-guard.cjs` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.devin/hooks/user-prompt-submit.js` | `../../.opencode/skills/system-spec-kit/runtime/dist/hooks/devin/user-prompt-submit.js` | unchanged | `../../.skilled/skills/system-spec-kit/runtime/dist/hooks/devin/user-prompt-submit.js` | generated: sync-runtime-mirrors.cjs | regenerate |
 | `.devin/hooks/worktree-guard.sh` | `../../.opencode/bin/worktree-guard.sh` | unchanged | `../../.skilled/bin/worktree-guard.sh` | generated: sync-runtime-mirrors.cjs | regenerate |
-| `.devin/manual-testing-playbook` | `../.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook` | unchanged | `../.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook` | hand-made | mechanical |
+| `.devin/manual-testing-playbook` | `../.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook` | unchanged | `../.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook` | hand-made | mechanical |
 
 ### Map A · `.hermes` (2 links) — 2 links
 
 | link | raw target | required target (with `.opencode` compat) | required target (no compat) | origin | class |
 |---|---|---|---|---|---|
 | `.hermes/agents` | `../.opencode/agents` | unchanged | `../.skilled/agents` | hand-made | mechanical |
-| `.hermes/manual-testing-playbook` | `../.opencode/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook` | unchanged | `../.skilled/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook` | hand-made | mechanical |
+| `.hermes/manual-testing-playbook` | `../.opencode/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook` | unchanged | `../.skilled/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook` | hand-made | mechanical |
 
 ### Map A · `.pi` (19 links) — 19 links
 
@@ -249,7 +249,7 @@ Full per-row tables with dangling/absolute columns and long origin citations are
 | `.pi/extensions/spec-gate-classify.ts` | `../../.opencode/skills/system-spec-kit/runtime/hooks/pi/spec-gate-classify.ts` | unchanged | `../../.skilled/skills/system-spec-kit/runtime/hooks/pi/spec-gate-classify.ts` | hand-made | mechanical |
 | `.pi/extensions/spec-gate-enforce.ts` | `../../.opencode/skills/system-spec-kit/runtime/hooks/pi/spec-gate-enforce.ts` | unchanged | `../../.skilled/skills/system-spec-kit/runtime/hooks/pi/spec-gate-enforce.ts` | hand-made | mechanical |
 | `.pi/extensions/task-dispatch-guard.ts` | `../../.opencode/hooks/task-dispatch/pi/task-dispatch-guard.ts` | unchanged | `../../.skilled/hooks/task-dispatch/pi/task-dispatch-guard.ts` | hand-made | mechanical |
-| `.pi/manual-testing-playbook` | `../.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook` | unchanged | `../.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook` | hand-made | mechanical |
+| `.pi/manual-testing-playbook` | `../.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook` | unchanged | `../.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook` | hand-made | mechanical |
 | `.pi/skills` | `../.opencode/skills` | unchanged | `../.skilled/skills` | hand-made | mechanical |
 
 ### Map A · internal `.opencode` — hooks index (101 links) — 101 links
@@ -362,10 +362,10 @@ Full per-row tables with dangling/absolute columns and long origin citations are
 
 | link | raw target | required target (with `.opencode` compat) | required target (no compat) | origin | class |
 |---|---|---|---|---|---|
-| `.opencode/changelog/cli-external-orchestration/cli-claude-code` | `../../skills/cli-external-orchestration/cli-claude-code/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
-| `.opencode/changelog/cli-external-orchestration/cli-codex` | `../../skills/cli-external-orchestration/cli-codex/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
-| `.opencode/changelog/cli-external-orchestration/cli-opencode` | `../../skills/cli-external-orchestration/cli-opencode/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
-| `.opencode/changelog/cli-external-orchestration/parent` | `../../skills/cli-external-orchestration/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
+| `.opencode/changelog/system-cli-orchestration/cli-claude-code` | `../../skills/system-cli-orchestration/cli-claude-code/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
+| `.opencode/changelog/system-cli-orchestration/cli-codex` | `../../skills/system-cli-orchestration/cli-codex/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
+| `.opencode/changelog/system-cli-orchestration/cli-opencode` | `../../skills/system-cli-orchestration/cli-opencode/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
+| `.opencode/changelog/system-cli-orchestration/parent` | `../../skills/system-cli-orchestration/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
 | `.opencode/changelog/mcp-code-mode` | `../skills/mcp-code-mode/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
 | `.opencode/changelog/mcp-tooling/mcp-aside-devtools` | `../../skills/mcp-tooling/mcp-aside-devtools/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
 | `.opencode/changelog/mcp-tooling/mcp-chrome-devtools` | `../../skills/mcp-tooling/mcp-chrome-devtools/changelog` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
@@ -481,7 +481,7 @@ Full per-row tables with dangling/absolute columns and long origin citations are
 
 | link | raw target | required target (with `.opencode` compat) | required target (no compat) | origin | class |
 |---|---|---|---|---|---|
-| `.opencode/manual-testing-playbook` | `skills/cli-external-orchestration/cli-opencode/manual-testing-playbook` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
+| `.opencode/manual-testing-playbook` | `skills/system-cli-orchestration/cli-opencode/manual-testing-playbook` | `unchanged (resolves through .opencode compatibility link)` | unchanged (link and target travel together into .skilled/) | hand-made | mechanical |
 | `.opencode/specs` | `../specs` | `unchanged (target outside .opencode does not move)` | unchanged (target outside .opencode does not move) | hand-made | none |
 
 ### Map A · internal `.opencode` — plugins (1 link) — 1 links
@@ -712,7 +712,7 @@ Live re-measurement in iteration 9 reproduced every root count exactly, and the 
 | `.hermes/skills/cli-codex/SKILL.md` | `.hermes/skills/cli-codex/SKILL.md:18` | 4 | drives discovery: generated markdown-only skill copy names its canonical .opencode skill directory for references/assets/scripts | generated: sync-skills-hermes.cjs (`.hermes/SYNC.md:12-18`) | regenerate after the generator's .opencode source constant is retargeted | regenerate |
 | `.hermes/skills/cli-cursor/SKILL.md` | `.hermes/skills/cli-cursor/SKILL.md:18` | 6 | drives discovery: generated markdown-only skill copy names its canonical .opencode skill directory for references/assets/scripts | generated: sync-skills-hermes.cjs (`.hermes/SYNC.md:12-18`) | regenerate after the generator's .opencode source constant is retargeted | regenerate |
 | `.hermes/skills/cli-devin/SKILL.md` | `.hermes/skills/cli-devin/SKILL.md:18` | 16 | drives discovery: generated markdown-only skill copy names its canonical .opencode skill directory for references/assets/scripts | generated: sync-skills-hermes.cjs (`.hermes/SYNC.md:12-18`) | regenerate after the generator's .opencode source constant is retargeted | regenerate |
-| `.hermes/skills/cli-external-orchestration/SKILL.md` | `.hermes/skills/cli-external-orchestration/SKILL.md:12` | 2 | drives discovery: generated markdown-only skill copy names its canonical .opencode skill directory for references/assets/scripts | generated: sync-skills-hermes.cjs (`.hermes/SYNC.md:12-18`) | regenerate after the generator's .opencode source constant is retargeted | regenerate |
+| `.hermes/skills/system-cli-orchestration/SKILL.md` | `.hermes/skills/system-cli-orchestration/SKILL.md:12` | 2 | drives discovery: generated markdown-only skill copy names its canonical .opencode skill directory for references/assets/scripts | generated: sync-skills-hermes.cjs (`.hermes/SYNC.md:12-18`) | regenerate after the generator's .opencode source constant is retargeted | regenerate |
 | `.hermes/skills/cli-hermes/SKILL.md` | `.hermes/skills/cli-hermes/SKILL.md:42` | 1 | drives discovery: generated markdown-only skill copy names its canonical .opencode skill directory for references/assets/scripts | generated: sync-skills-hermes.cjs (`.hermes/SYNC.md:12-18`) | regenerate after the generator's .opencode source constant is retargeted | regenerate |
 | `.hermes/skills/cli-opencode/SKILL.md` | `.hermes/skills/cli-opencode/SKILL.md:30` | 11 | drives discovery: generated markdown-only skill copy names its canonical .opencode skill directory for references/assets/scripts | generated: sync-skills-hermes.cjs (`.hermes/SYNC.md:12-18`) | regenerate after the generator's .opencode source constant is retargeted | regenerate |
 | `.hermes/skills/cli-pi/SKILL.md` | `.hermes/skills/cli-pi/SKILL.md:26` | 1 | drives discovery: generated markdown-only skill copy names its canonical .opencode skill directory for references/assets/scripts | generated: sync-skills-hermes.cjs (`.hermes/SYNC.md:12-18`) | regenerate after the generator's .opencode source constant is retargeted | regenerate |
@@ -1343,222 +1343,222 @@ Live re-measurement (iteration 9) reproduced 17/50/7/4/103/50 non-symlink files 
 | assets | 8 | 8 | 7 | mechanical | templates and prompt assets; rewrite paths | `.opencode/skills/system-deep-loop/deep-improvement/assets/agent-improvement/README.md`; `.opencode/skills/system-deep-loop/deep-improvement/assets/agent-improvement/improvement-charter.md`; `.opencode/skills/system-deep-loop/deep-improvement/assets/model-benchmark/README.md` |
 | other documentation | 7 | 6 | 6 | manual | classify by hand | `.opencode/skills/system-deep-loop/deep-improvement/scripts/model-benchmark/MODES.md`; `.opencode/skills/system-deep-loop/deep-improvement/scripts/model-benchmark/scorer/cache/grader/5036729e69ce24c3ba32d9bf748e6152.out.md`; `.opencode/skills/system-deep-loop/deep-improvement/scripts/model-benchmark/scorer/cache/grader/8429f8a8a9d13c87e2176d57a49648c5.out.md` |
 
-### Map C · skill `cli-external-orchestration`
+### Map C · skill `system-cli-orchestration`
 
 **Code: 200 non-markdown files.** Compact rows (file:line — class); constructs and origins in the iteration table.
 
-- `.opencode/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--playbook-verify--sonnet/report.json:16` — freeze
-- `.opencode/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/serving-snapshot.json:25` — freeze
-- `.opencode/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:4` — freeze
-- `.opencode/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/serving-snapshot.json:25` — freeze
-- `.opencode/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json:4` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-claude-code/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-claude-code/benchmark/reports/2026-08-08--manual-testing-playbook--claude/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--agent-routing-2/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--agent-routing-3/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--agent-routing-4/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--agent-routing/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--built-in-tools/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-10/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-11/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-12/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-13/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-14/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-15/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-16/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-17/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-18/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-19/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-2/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-20/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-21/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-22/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-23/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-24/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-25/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-26/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-27/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-28/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-29/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-3/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-4/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-5/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-6/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-7/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-8/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-9/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-cloud/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--integration-patterns/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--prompt-templates-2/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--prompt-templates/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--sandbox-modes-2/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--sandbox-modes/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--session-continuity-2/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--session-continuity/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.json:4` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--agents-skills-rules/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-10/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-11/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-12/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-13/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-14/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-15/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-16/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-17/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-18/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-19/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-2/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-20/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-21/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-22/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-23/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-24/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-25/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-26/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-27/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-28/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-3/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-4/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-5/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-6/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-7/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-8/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-9/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--execution-modes/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-integration/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--commands-and-skills-2/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--commands-and-skills/results.csv:2` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--commands-and-skills/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-10/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-11/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-12/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-13/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-14/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-15/results.csv:2` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-15/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-16/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-17/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-18/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-19/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-2/results.csv:2` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-2/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-20/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-21/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-22/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-3/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-4/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-5/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-6/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-7/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-8/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-9/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--hooks-2/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--hooks/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--subagents/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-09--manual-testing-playbook--commands-and-skills/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-09--manual-testing-playbook--hooks/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/2026-08-09--manual-testing-playbook--subagents/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-hermes/benchmark/reports/2026-09-14-phase-008-first-pass/results.csv:10` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-hermes/benchmark/reports/2026-09-14-phase-008-first-pass/skill-benchmark-report.json:4` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-hermes/benchmark/reports/2026-09-14-phase-008-second-pass/skill-benchmark-report.json:4` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-hermes/benchmark/reports/2026-09-15-phase-008-third-pass/skill-benchmark-report.json:4` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/assets/permissions-matrix.example-packet-local.json:13` — mechanical
-- `.opencode/skills/cli-external-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json:3` — mechanical
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.json:4` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-10/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-11/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-12/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-13/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-14/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-15/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-16/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-17/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-18/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-19/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-2/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-20/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-21/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-22/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-23/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-24/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-25/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-26/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-27/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-28/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-29/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-3/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-30/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-31/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-32/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-33/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-34/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-35/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-36/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-37/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-38/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-39/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-4/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-40/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-41/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-42/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-43/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-44/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-45/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-5/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-6/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-7/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-8/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-9/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--prompt-templates/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.json:4` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/skill-benchmark-report.json:7` — freeze
-- `.opencode/skills/cli-external-orchestration/graph-metadata.json:323` — regenerate
+- `.opencode/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--playbook-verify--sonnet/report.json:16` — freeze
+- `.opencode/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/serving-snapshot.json:25` — freeze
+- `.opencode/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json:4` — freeze
+- `.opencode/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/serving-snapshot.json:25` — freeze
+- `.opencode/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json:4` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-claude-code/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-claude-code/benchmark/reports/2026-08-08--manual-testing-playbook--claude/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--agent-routing-2/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--agent-routing-3/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--agent-routing-4/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--agent-routing/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--built-in-tools/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-10/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-11/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-12/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-13/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-14/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-15/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-16/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-17/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-18/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-19/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-2/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-20/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-21/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-22/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-23/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-24/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-25/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-26/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-27/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-28/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-29/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-3/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-4/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-5/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-6/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-7/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-8/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-9/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex-cloud/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--codex/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--integration-patterns/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--prompt-templates-2/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--prompt-templates/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--sandbox-modes-2/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--sandbox-modes/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--session-continuity-2/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/2026-08-08--manual-testing-playbook--session-continuity/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.json:4` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--agents-skills-rules/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-10/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-11/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-12/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-13/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-14/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-15/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-16/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-17/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-18/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-19/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-2/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-20/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-21/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-22/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-23/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-24/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-25/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-26/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-27/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-28/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-3/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-4/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-5/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-6/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-7/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-8/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor-9/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--cursor/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--execution-modes/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-integration/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--commands-and-skills-2/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--commands-and-skills/results.csv:2` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--commands-and-skills/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-10/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-11/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-12/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-13/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-14/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-15/results.csv:2` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-15/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-16/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-17/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-18/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-19/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-2/results.csv:2` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-2/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-20/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-21/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-22/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-3/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-4/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-5/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-6/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-7/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-8/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin-9/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--devin/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--hooks-2/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--hooks/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-08--manual-testing-playbook--subagents/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-09--manual-testing-playbook--commands-and-skills/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-09--manual-testing-playbook--hooks/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/2026-08-09--manual-testing-playbook--subagents/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-hermes/benchmark/reports/2026-09-14-phase-008-first-pass/results.csv:10` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-hermes/benchmark/reports/2026-09-14-phase-008-first-pass/skill-benchmark-report.json:4` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-hermes/benchmark/reports/2026-09-14-phase-008-second-pass/skill-benchmark-report.json:4` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-hermes/benchmark/reports/2026-09-15-phase-008-third-pass/skill-benchmark-report.json:4` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/assets/permissions-matrix.example-packet-local.json:13` — mechanical
+- `.opencode/skills/system-cli-orchestration/cli-opencode/assets/permissions-matrix.example-repo-wide.json:3` — mechanical
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.json:4` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-10/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-11/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-12/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-13/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-14/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-15/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-16/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-17/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-18/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-19/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-2/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-20/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-21/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-22/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-23/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-24/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-25/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-26/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-27/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-28/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-29/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-3/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-30/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-31/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-32/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-33/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-34/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-35/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-36/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-37/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-38/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-39/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-4/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-40/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-41/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-42/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-43/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-44/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-45/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-5/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-6/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-7/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-8/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode-9/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--opencode/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/2026-08-08--manual-testing-playbook--prompt-templates/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.json:4` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/skill-benchmark-report.json:7` — freeze
+- `.opencode/skills/system-cli-orchestration/graph-metadata.json:323` — regenerate
 
 **Documentation classes:**
 
 | documentation class | files | fenced lines (runnable-ish) | inline lines (prose) | class | note | example files |
 |---|---:|---:|---:|---|---|---|
-| manual testing playbook | 227 | 189 | 334 | mechanical | runnable steps; rewrite paths, review by hand | `.opencode/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/agent-routing/context-agent-codebase-exploration.md`; `.opencode/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/agent-routing/handover-agent-context-transfer.md`; `.opencode/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/agent-routing/orchestrate-agent-multi-step.md` |
-| benchmark material | 211 | 0 | 237 | freeze | recorded measurements from past runs | `.opencode/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--playbook-verify--sonnet/report.md`; `.opencode/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/serving-snapshot.md`; `.opencode/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.md` |
-| historical record (changelog) | 63 | 0 | 255 | freeze | may keep historical paths | `.opencode/skills/cli-external-orchestration/changelog/v1.0.0.0.md`; `.opencode/skills/cli-external-orchestration/cli-claude-code/changelog/v1.0.0.0.md`; `.opencode/skills/cli-external-orchestration/cli-claude-code/changelog/v1.1.1.0.md` |
-| references | 21 | 13 | 57 | mechanical | mixed prose and runnable snippets; rewrite paths | `.opencode/skills/cli-external-orchestration/cli-claude-code/references/agent-delegation.md`; `.opencode/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md`; `.opencode/skills/cli-external-orchestration/cli-codex/references/hook-contract.md` |
-| feature catalog | 16 | 0 | 102 | mechanical | prose describing current behavior; rewrite paths | `.opencode/skills/cli-external-orchestration/cli-hermes/feature-catalog/dispatch-guards/dispatch-shape-recognition.md`; `.opencode/skills/cli-external-orchestration/cli-hermes/feature-catalog/dispatch-guards/hard-rule-preflight-checks.md`; `.opencode/skills/cli-external-orchestration/cli-hermes/feature-catalog/fanout-dispatch/closed-model-roster.md` |
-| top-level skill doc | 14 | 17 | 43 | mechanical | load-bearing doc; rewrite paths | `.opencode/skills/cli-external-orchestration/README.md`; `.opencode/skills/cli-external-orchestration/SKILL.md`; `.opencode/skills/cli-external-orchestration/cli-claude-code/README.md` |
-| assets | 4 | 8 | 0 | mechanical | templates and prompt assets; rewrite paths | `.opencode/skills/cli-external-orchestration/cli-claude-code/assets/prompt-templates.md`; `.opencode/skills/cli-external-orchestration/cli-codex/assets/prompt-templates.md`; `.opencode/skills/cli-external-orchestration/cli-devin/assets/prompt-templates.md` |
+| manual testing playbook | 227 | 189 | 334 | mechanical | runnable steps; rewrite paths, review by hand | `.opencode/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/agent-routing/context-agent-codebase-exploration.md`; `.opencode/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/agent-routing/handover-agent-context-transfer.md`; `.opencode/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/agent-routing/orchestrate-agent-multi-step.md` |
+| benchmark material | 211 | 0 | 237 | freeze | recorded measurements from past runs | `.opencode/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--playbook-verify--sonnet/report.md`; `.opencode/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/serving-snapshot.md`; `.opencode/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.md` |
+| historical record (changelog) | 63 | 0 | 255 | freeze | may keep historical paths | `.opencode/skills/system-cli-orchestration/changelog/v1.0.0.0.md`; `.opencode/skills/system-cli-orchestration/cli-claude-code/changelog/v1.0.0.0.md`; `.opencode/skills/system-cli-orchestration/cli-claude-code/changelog/v1.1.1.0.md` |
+| references | 21 | 13 | 57 | mechanical | mixed prose and runnable snippets; rewrite paths | `.opencode/skills/system-cli-orchestration/cli-claude-code/references/agent-delegation.md`; `.opencode/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md`; `.opencode/skills/system-cli-orchestration/cli-codex/references/hook-contract.md` |
+| feature catalog | 16 | 0 | 102 | mechanical | prose describing current behavior; rewrite paths | `.opencode/skills/system-cli-orchestration/cli-hermes/feature-catalog/dispatch-guards/dispatch-shape-recognition.md`; `.opencode/skills/system-cli-orchestration/cli-hermes/feature-catalog/dispatch-guards/hard-rule-preflight-checks.md`; `.opencode/skills/system-cli-orchestration/cli-hermes/feature-catalog/fanout-dispatch/closed-model-roster.md` |
+| top-level skill doc | 14 | 17 | 43 | mechanical | load-bearing doc; rewrite paths | `.opencode/skills/system-cli-orchestration/README.md`; `.opencode/skills/system-cli-orchestration/SKILL.md`; `.opencode/skills/system-cli-orchestration/cli-claude-code/README.md` |
+| assets | 4 | 8 | 0 | mechanical | templates and prompt assets; rewrite paths | `.opencode/skills/system-cli-orchestration/cli-claude-code/assets/prompt-templates.md`; `.opencode/skills/system-cli-orchestration/cli-codex/assets/prompt-templates.md`; `.opencode/skills/system-cli-orchestration/cli-devin/assets/prompt-templates.md` |
 
 ### Map C · skill `system-skill-advisor`
 
@@ -1775,7 +1775,7 @@ Live re-measurement (iteration 9) reproduced 17/50/7/4/103/50 non-symlink files 
 **Code: 73 non-markdown files.** Compact rows (file:line — class); constructs and origins in the iteration table.
 
 - `.opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--acceptance--luna-high/skill-benchmark-report.json:4` — freeze
-- `.opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/cli-external-orchestration.json:9` — freeze
+- `.opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.json:9` — freeze
 - `.opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/mcp-tooling.json:9` — freeze
 - `.opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/sk-code.json:9` — freeze
 - `.opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/sk-design.json:9` — freeze
@@ -2289,7 +2289,7 @@ Live re-measurement (iteration 9) reproduced 17/50/7/4/103/50 non-symlink files 
 - `.opencode/bin/lib/compiled-routing/009-parent-hub-rollout/001-sk-code/harness/build-artifacts.cjs:36` — mechanical
 - `.opencode/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/harness/build-artifacts.cjs:44` — mechanical
 - `.opencode/bin/lib/compiled-routing/009-parent-hub-rollout/003-mcp-tooling/harness/build-artifacts.cjs:30` — mechanical
-- `.opencode/bin/lib/compiled-routing/009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs:41` — mechanical
+- `.opencode/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs:41` — mechanical
 - `.opencode/bin/lib/compiled-routing/009-parent-hub-rollout/007-sk-doc/harness/build-artifacts.cjs:34` — mechanical
 - `.opencode/bin/lib/compiled-routing/serving-closure.manifest.json:4` — mechanical
 - `.opencode/bin/lib/launcher-ipc-bridge.cjs:98` — mechanical

@@ -60,7 +60,7 @@
       ".codex/config.toml",
       ".cursor/mcp.json",
       ".pi/mcp.json",
-      ".opencode/skills/cli-external-orchestration/cli-pi/SKILL.md",
+      ".opencode/skills/system-cli-orchestration/cli-pi/SKILL.md",
       "001-transport-and-consumer-inventory/inventory.md",
       "010-deep-research-residue/research/lineages/deepseek-research/research.md",
       "008-verification-and-closeout/latency-delta.md"
@@ -105,7 +105,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-pi/SKILL.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-pi/SKILL.md",
         "source": "derived"
       },
       {
@@ -195,17 +195,17 @@
     ],
     "causal_summary": "The skill advisor is the last subsystem in this framework's own runtime that ships an MCP server, and that server owns no behavior",
     "created_at": "2026-09-11T06:48:54Z",
-    "last_save_at": "2026-11-29T20:03:09.980Z",
+    "last_save_at": "2026-12-11T15:09:17.856Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:ad9a4db2c9b2261b8d5cdff59d97c1bb2113f0b3f0bac0e6bf5bb43985d323fb",
+    "source_fingerprint": "sha256:cb8904161ee1a987f9615521d45a9d34b0ada349b0dfe7566e3bd6bc5baa9e8c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4d275f786f01bfc625d64ef79f439185ebb45c14d86b891edd1a9154023877e4"
+      "spec.md": "32d68bdc8bf0999e7856e9d6b66ff9fd35ff361ed2756d62cb18bc83def998fd"
     },
     "last_active_at": null
   }

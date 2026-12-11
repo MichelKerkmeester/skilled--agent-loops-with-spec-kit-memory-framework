@@ -192,7 +192,7 @@
     ],
     "causal_summary": "The frontmatter versioning standard requires a four-part `version` key on every changelog entry, but 217 older entries across 14 skills and modes carried the five search keys without it",
     "created_at": "2026-10-10T19:23:34Z",
-    "last_save_at": "2026-11-10T05:26:03.931Z",
+    "last_save_at": "2026-12-11T15:08:54.064Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -203,13 +203,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:892d905090227c7d4d9a113f957f8db00c26f43c31fa09b853844ff6556d3ba7",
+    "source_fingerprint": "sha256:8b91814c5b2262d67255b554335bba6f474793d715e18ba1549f4b9d123a7768",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "52d45889f9c3c4f4c8c6182603db19cadba940254a16bd7338f39cf79ae2b7bb",
       "plan.md": "fdf54591bb4c2edc2d6885815e53d12a6750a8ef28afc9249f2ddb75443b3a0c",
       "tasks.md": "771e4cbe696f00682c2e1a63301c23c817f0ac67a7d697857ac4c76066fc54cd",
-      "implementation-summary.md": "e59e09f48824a39f55e37e28a92620ecf9f5884ef1fa2dada8b7d3d48bb9c778"
+      "implementation-summary.md": "6743ca6e6d301c16cc3a69238d7340be1558dff044cbe431f8076455b8f66d17"
     },
     "last_active_at": null
   }

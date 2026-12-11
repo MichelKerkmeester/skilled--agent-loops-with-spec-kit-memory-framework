@@ -166,15 +166,15 @@ I diagnosed all 19 mechanically (rank of the declaring hub among all candidates,
 | system-deep-loop | review convergence | 2 | conf 0.8918, deleted by uncertainty gate |
 | sk-doc | pass review | 4 | conf 0.82, deleted by uncertainty gate |
 | mcp-tooling | create note | 4 | surfaces at 0.82, outranked by system-spec-kit |
-| cli-external-orchestration | pi multi-provider | – | absent from candidates entirely |
+| system-cli-orchestration | pi multi-provider | – | absent from candidates entirely |
 | sk-doc | review bar / quality bar | 5 / 2 | conf 0.57–0.58, genuine evidence deficit |
 | system-deep-loop | audit the diff | 5 | conf 0.5368, genuine evidence deficit |
 | sk-design | decision branch | 3 | conf 0.5702, genuine evidence deficit |
 | sk-code | plugin data layer | 2 | conf 0.6419 — *nothing* surfaces for this phrase |
 | mcp-tooling | browser agent | 2 | conf 0.6063 |
-| cli-external-orchestration | codex diff review | 3 | conf 0.6484 |
-| cli-external-orchestration | full plugin and memory stack | 4 | conf 0.72 |
-| cli-external-orchestration | pi print mode | 7 | conf 0.5795 |
+| system-cli-orchestration | codex diff review | 3 | conf 0.6484 |
+| system-cli-orchestration | full plugin and memory stack | 4 | conf 0.72 |
+| system-cli-orchestration | pi print mode | 7 | conf 0.5795 |
 | sk-doc | nested packet | 4 | conf 0.5579 |
 | sk-doc | model benchmark | 4 | conf 0.6066, loses to `deep-model-benchmark` |
 | sk-doc | skill benchmark | 2 | conf 0.6228, loses to `system-deep-loop` |
@@ -244,7 +244,7 @@ Every row was checked by me against the live daemon or by opening the cited file
 | "The existing dynamic taxonomy is the right semantic gate" | **contradicted, and now quantified** | `hit` is `above.some(r => r.skillId === hub)` (`:65`) — *presence*, not rank. My full re-run found **18 further phrases** where the declaring hub surfaces above the bar but another hub is ranked first, all scored as passes today. True failures under a rank-1 predicate: **173, not 155**. |
 | "no-reach is almost always length; no amount of vocabulary changes that" (prior work, inherited by luna) | **contradicted** | 20/21 two- and three-word stage-1 members route, incl. `feels off` 0.8382, `hover state` 0.8286, `shade ramp` 0.8382 |
 | A generated stage-1 table would flood the advisor with ambiguous vocabulary | **contradicted** | 438 of 439 declarations are uniquely owned; the only collision is `design tokens` (mcp-tooling + sk-design) |
-| Fleet totals 19 wrong-hub / 136 no-reach at gen 679 | **confirmed, cell for cell** | I re-ran all 439 probes independently at generations 684–688, zero probe errors. Every per-hub cell reproduces the supplied table exactly: `sk-design` 77/1/10, `system-deep-loop` 25/3/8, `mcp-tooling` 76/2/11, `cli-external-orchestration` 51/4/10, `sk-code` 41/2/25, `sk-doc` 169/7/72 → **439 / 19 / 136**. Nine generations on, the numbers have not moved at all. |
+| Fleet totals 19 wrong-hub / 136 no-reach at gen 679 | **confirmed, cell for cell** | I re-ran all 439 probes independently at generations 684–688, zero probe errors. Every per-hub cell reproduces the supplied table exactly: `sk-design` 77/1/10, `system-deep-loop` 25/3/8, `mcp-tooling` 76/2/11, `system-cli-orchestration` 51/4/10, `sk-code` 41/2/25, `sk-doc` 169/7/72 → **439 / 19 / 136**. Nine generations on, the numbers have not moved at all. |
 | Which recommendations survive under relaxed thresholds | **partially confounded — labelled, and bounded** | `options.confidenceThreshold`/`uncertaintyThreshold` feed `passes_threshold`, which feeds `ambiguousCluster` (`ambiguity.ts:25`), which feeds the low-info floor — so a relaxed probe *can* perturb uncertainty. `score` is **not** threshold-dependent: `review the documentation` returns `sk-design score=0.297825` under default, under `uncertaintyThreshold:0.99`, and under `{confidenceThreshold:0.01, uncertaintyThreshold:0.99}` — identical to 6 dp across all three. All score-rank claims above are therefore safe; confidence/uncertainty from relaxed probes are indicative. The single-variable probes in §1 vary only `uncertaintyThreshold` and leave the 0.8 bar untouched. |
 | A third gate exists that neither luna nor the position accounts for | **confirmed** | `readOnlyExplainerFloor: 0.25` (`scoring-constants.ts:171`) pins confidence to 0.25 for a read-only verb unless a hand-written bypass matches. `dom inspect` → **nothing**; `inspect the dom` → **mcp-tooling 0.82**. Same two words, reversed. The bypass regex (`fusion.ts:529`) matches `inspect (the )?dom` but not `dom inspect`, while mcp-tooling scores 0.6613 rank-1 with uncertainty 0.28 in both cases. |
 
@@ -310,8 +310,8 @@ by how much. My full re-run found **18 additional phrases** the checker passes w
 is ranked first. True failures: **173, not 155**. The hidden 18:
 
 ```
-cli-external-orchestration  spec kit runtime       -> system-spec-kit 0.9500
-cli-external-orchestration  spec kit memory        -> system-spec-kit 0.9500
+system-cli-orchestration  spec kit runtime       -> system-spec-kit 0.9500
+system-cli-orchestration  spec kit memory        -> system-spec-kit 0.9500
 mcp-tooling                 browser debug          -> sk-code 0.9132
 mcp-tooling                 design tokens          -> sk-design 0.9173
 sk-design                   design review          -> sk-code 0.9440

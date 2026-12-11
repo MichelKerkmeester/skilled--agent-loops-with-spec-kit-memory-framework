@@ -1,9 +1,7 @@
-CMD: bash -c rc=0; for d in cli-classifier cli-external-orchestration cli-orca mcp-code-mode mcp-tooling sk-code sk-design sk-doc sk-git sk-prompt sk-vision system-deep-loop system-skill-advisor system-spec-kit; do node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs --check ".skilled/skills/$d"; r=$?; echo "DIR=$d EXIT=$r"; [ $r -ne 0 ] && rc=1; done; echo "LEAF_MANIFEST_LOOP_EXIT=$rc"; exit $rc
 START: 2026-10-09T19:54:14Z
 leaf-manifest.json OK (a24927396214ab841312a00a75e03ae22c74b0002f3b1edbd2925288a5002197)
-DIR=cli-classifier EXIT=0
 leaf-manifest.json OK (6b0e8212d0bdcb9d086bf917d4b033bb69f4ba40bff1d2af065d0803572b61e7)
-DIR=cli-external-orchestration EXIT=0
+DIR=system-cli-orchestration EXIT=0
 leaf-manifest.json OK (9193b5032798148726de1eaabf59627d5834ecbadb9592eec7f24247818d7600)
 DIR=cli-orca EXIT=0
 leaf-manifest.json OK (e8614e5a111ea5e51370589f56929693242c8a71496af4f9d6914526dfc79b11)

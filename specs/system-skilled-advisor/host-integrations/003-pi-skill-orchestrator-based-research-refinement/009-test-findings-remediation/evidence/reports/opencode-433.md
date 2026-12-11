@@ -4,7 +4,7 @@ I'll start with STEP 0, then read the scenario file in full before executing any
 Scenario read in full. Preconditions check, then I'll run the block verbatim minus `gtimeout`.
 `gtimeout` absent as stated. Writing the scenario block with only `gtimeout 20` removed from the three hook calls.
 RESULT: PASS | scenario=433 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

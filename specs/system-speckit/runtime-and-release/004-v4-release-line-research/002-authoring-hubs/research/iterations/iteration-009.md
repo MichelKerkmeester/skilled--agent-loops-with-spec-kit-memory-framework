@@ -35,7 +35,7 @@ expected shape, not a coverage hole.
 3. Read the v4.0.0.3 stem change in `check-repo-rules.cjs` and ran the repo's own CHECK 10.
 4. Read the v4.0.0.14 detection-block validator change and ran `ci-skill-root-metadata.cjs`.
 5. Traced the v4.0.0.14 note claim ("sk-doc's citation scan … skips the monitor too") into
-   `cite-drift-scan.mjs` and into the split classifier half.
+   `cite-drift-scan.mjs`.
 
 ## Findings
 
@@ -99,33 +99,6 @@ red is a gate that will next be "fixed" by moving the anchor list, not by trimmi
 
 **Verify:** `node .skilled/skills/sk-code/sk-code-review/scripts/check-rule-copies.js | grep 'end byte'`
 and read the last offset in the table under it.
-
-### F3 — sk-doc's shared validator imports a sibling hub's private scripts, unguarded
-
-**Type:** misalignment (2) · **Severity:** P2 · **Release:** present at v4.0.2.0 (the import is
-in the split classifier half its own README says the host "never gets imported back" from)
-· **Confidence:** high for the coupling, medium for the failure mode
-
-`classifier-cite-drift-scan.mjs` reaches out of sk-doc entirely and into `cli-classifier`'s
-shared scripts [SOURCE: .skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:15]
-and [SOURCE: .skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:16].
-The host re-exports from it [SOURCE: .skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs:39],
-and `validate_document.py` drives the advisory through that path, carrying the legacy
-env-name tuple of its own [SOURCE: .skilled/skills/sk-doc/shared/scripts/validate_document.py:3110].
-
-So a document validator in one hub has a module-load-time dependency on a *different* hub's
-internals, and nothing in sk-doc declares it. Remove or rename `cli-classifier` and the
-advisory does not degrade — the module fails to load, and because the advisory is specified
-to "never change the exit code", the validator stays green with the check silently gone. The
-`featureSwitch` call at the top of `runAdvise` [SOURCE: .skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:909]
-is a runtime guard; the import above it is not.
-
-**What breaks if the coupling is reversed** (sk-doc owns a tiny local switch reader): nothing
-today — `jev-features.mjs` exposes one frozen table and one resolver, and the only feature
-sk-doc needs is `cite-drift`.
-
-**Verify:** `grep -rn "cli-classifier" .skilled/skills/sk-doc/shared/scripts | wc -l` (non-zero),
-then `node --input-type=module -e "import('./.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs').then(()=>console.log('loads'))"`.
 
 ### F4 — The fleet gate skips two of sixteen skills and does not say so
 
@@ -201,19 +174,9 @@ directions.
 
 ## Ruled Out
 
-- **"The legacy `SKDOC_CITE_DRIFT_CHECK` opt-out no longer works, so the READMEs are stale."**
-  False. The alias is declared centrally in the feature table
-  [SOURCE: .skilled/skills/cli-classifier/shared/scripts/jev-features.mjs:41] and resolved
-  before the feature's own name, and `validate_document.py` short-circuits on the same tuple
-  [SOURCE: .skilled/skills/sk-doc/shared/scripts/validate_document.py:3110]. The three docs
-  that name it are accurate [SOURCE: .skilled/skills/sk-doc/SKILL.md:118] and
-  [SOURCE: .skilled/skills/sk-doc/README.md:208]. The behavioural half cannot be re-checked
-  without a stored Jev credential, so confidence is high on the mechanism and the claim stops
-  there.
-- **"v4.0.0.14's fsmonitor fix missed the classifier half of the citation scan."** False.
+- **"v4.0.0.14's fsmonitor fix missed part of the citation scan."** False.
   `cite-drift-scan.mjs` applies one `GIT_NO_FSMONITOR` constant to every git call site
-  [SOURCE: .skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs:145], and the classifier
-  half runs no git at all — its `spawnSync` calls are `jev --version` and `jev auth status`.
+  [SOURCE: .skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs:145].
 - **"v4.0.0.1's canary fix left a stale `CLAUDE.md` reference."** False. The diff shows all
   four sites changed in the one commit (`rule-invariant-canary.md`, `scripts/README.md`,
   `check-rule-copies.js`, `check-rule-copies.test.sh`), and the canary passes from a tree that

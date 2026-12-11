@@ -52,13 +52,13 @@ question (`git show <tag>:<path>`), not against the release note alone.
   [SOURCE: .skilled/skills/sk-code/hub-router.json:73], and the registry aliases repeat the
   same phrases [SOURCE: .skilled/skills/sk-code/mode-registry.json:74].
 - **Why it matters:** a sibling hub claims the same bare token at the same weight —
-  `cli-opencode` is a weight-4 signal [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:33]
-  whose `cli-opencode-aliases` class contains `opencode` [SOURCE: .skilled/skills/cli-external-orchestration/hub-router.json:36].
+  `cli-opencode` is a weight-4 signal [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:33]
+  whose `cli-opencode-aliases` class contains `opencode` [SOURCE: .skilled/skills/system-cli-orchestration/hub-router.json:36].
   Because `sk-code` declares `defaultMode: null` and `outcomes.single` routes "a surface alone
   when no workflow mode scores", the prompt "opencode system code" lands on the read-only
   `sk-code-skilled` surface while "opencode" alone is contested by two hub identities.
 - **Verify:**
-  `rg -n '"opencode"' .skilled/skills/sk-code/hub-router.json .skilled/skills/cli-external-orchestration/hub-router.json`
+  `rg -n '"opencode"' .skilled/skills/sk-code/hub-router.json .skilled/skills/system-cli-orchestration/hub-router.json`
 
 ### F2 — The new fleet gate validates root metadata, not hub routing identity
 

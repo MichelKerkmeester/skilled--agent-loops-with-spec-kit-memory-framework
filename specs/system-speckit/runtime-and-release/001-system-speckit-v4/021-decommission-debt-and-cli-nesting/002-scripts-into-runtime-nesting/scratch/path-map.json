@@ -257,7 +257,7 @@
   "excluded_historical": {
     "specs_outside_this_packet": "5040 files (system-spec-kit/scripts) + 944 (scripts/dist), overlapping; never edited",
     "changelog_dirs_any_depth": ".opencode/skills/system-spec-kit/changelog/ (20 files)",
-    "benchmark_dirs_any_depth": ".opencode/skills/{sk-code,cli-external-orchestration}/benchmark/reports/** (7 files)",
+    "benchmark_dirs_any_depth": ".opencode/skills/{sk-code,system-cli-orchestration}/benchmark/reports/** (7 files)",
     "out_of_scope_gitignored_copies": [
       "barter/ai-speckit/coder/.opencode/install_guides/install_scripts/install-spec-kit-memory.sh (symlink, vendored subproject)",
       ".worktrees/022-012-runtime-enablement-build/.opencode/install-guides/install-scripts/install-spec-kit-memory.sh (symlink, different branch checkout)"

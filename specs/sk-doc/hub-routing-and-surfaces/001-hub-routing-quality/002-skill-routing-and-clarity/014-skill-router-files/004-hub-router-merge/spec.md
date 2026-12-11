@@ -67,13 +67,12 @@ Each hub's routing prose lives in one place, its root `ROUTER.md`, and SKILL.md 
 Run on the current tree before this phase:
 
 ```text
-$ for h in cli-classifier cli-external-orchestration mcp-tooling sk-code sk-design sk-doc system-deep-loop; do
+$ for h in system-cli-orchestration mcp-tooling sk-code sk-design sk-doc system-deep-loop; do
     f=.skilled/skills/$h/SKILL.md
     line=$(grep -n "^## .*MACHINE ROUTER" "$f" | cut -d: -f1)
     printf '%-28s %s\n' "$h" "$(tail -n +"$line" "$f" | wc -w | tr -d ' ')"
   done
-cli-classifier               321
-cli-external-orchestration   467
+system-cli-orchestration   467
 mcp-tooling                  249
 sk-code                      755
 sk-design                    585
@@ -111,8 +110,7 @@ PASS: 12b-routing-shape: hub and 4 packet(s) follow the routing canon (0 known d
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.skilled/skills/cli-classifier/SKILL.md` and `ROUTER.md` | Modify | Pointer line, moved prose, next edition |
-| `.skilled/skills/cli-external-orchestration/SKILL.md` and `ROUTER.md` | Modify | Pointer line, moved prose, next edition |
+| `.skilled/skills/system-cli-orchestration/SKILL.md` and `ROUTER.md` | Modify | Pointer line, moved prose, next edition |
 | `.skilled/skills/mcp-tooling/SKILL.md` and `ROUTER.md` | Modify | Pointer line, moved prose, next edition |
 | `.skilled/skills/sk-code/SKILL.md` and `ROUTER.md` | Modify | Pointer line, moved prose, next edition |
 | `.skilled/skills/sk-design/SKILL.md` and `ROUTER.md` | Modify | Pointer line, moved prose, next edition |

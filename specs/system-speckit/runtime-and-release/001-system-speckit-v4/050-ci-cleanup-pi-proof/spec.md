@@ -4,7 +4,6 @@ description: "Phase 049 closed the Gate-3 residue but left two loose ends. The P
 trigger_phrases:
   - "pi gate-3 live proof"
   - "ci cleanup pi proof"
-  - "cli-jev run keyword"
   - "scorer baseline ratchet"
   - "six ci surfaces"
   - "merged-tree re-verification"
@@ -41,17 +40,15 @@ contextType: "general"
 
 This is **Phase 50** of the system-speckit v4 parent specification, the final phase of the parent.
 
-**Scope Boundary**: Only the six CI surfaces, the two Pi live proofs, the scorer fix at the cli-jev producer, the packet docs and the parent records may change. No gate is weakened. Anything outside that list is recorded, not repaired.
+**Scope Boundary**: Only the six CI surfaces, the two Pi live proofs, the packet docs and the parent records may change. No gate is weakened. Anything outside that list is recorded, not repaired.
 
 **Dependencies**:
 - Phase 049-gate-3-delivery-residue, the predecessor that closed the Gate-3 residue.
 - Worktree .worktrees/061-ci-cleanup-pi-proof on branch worktrees/061-ci-cleanup-pi-proof at base commit 1cc5dfa692.
-- Merged main, because the cli-jev manifest re-mint runs after the merge.
 
 **Deliverables**:
 - A live headless Pi probe and a live TUI Pi run that prove the Gate-3 contract, with their captured artifacts under evidence/.
 - All six CI surfaces green on the worktree and again on the merged tree.
-- The scorer fix at cli-jev with the eval baseline back at the committed 152 of 195 and 27 of 32.
 - The packet docs and the parent records, with strict validation passing.
 
 **Changelog**:
@@ -78,7 +75,6 @@ The Pi Gate-3 contract is proven in a live headless run and a live TUI run, and 
 ### In Scope
 - The six CI surfaces: Hermes mirror drift, skill doc frontmatter, skill graph metadata, the scorer eval baseline ratchet, Markdown links and the spec-kit CLI tests.
 - Both Pi live proofs: the headless parent-mode probe and the TUI run.
-- The scorer fix at the cli-jev producer, with the eval baseline equal to its committed content.
 - The packet docs and the parent records.
 
 ### Out of Scope
@@ -92,16 +88,12 @@ The Pi Gate-3 contract is proven in a live headless run and a live TUI run, and 
 |-----------|-------------|-------------|
 | Four Hermes skill copies (cli-hermes, cli-opencode, cli-pi, deep-ai-council) and `.skilled/commands/deep/assets/compiled/deep-ai-council.contract.md` | Regenerate | Hermes mirror drift. The four skill copies and the compiled command contract with its two sha256 pins are regenerated |
 | 14 cli-orca docs (13 under `references/`, plus `assets/PROVENANCE.md`) | Modify | Skill doc frontmatter. contextType reference becomes contextType general |
-| `cli-orca/graph-metadata.json` and the `graph-metadata.json` of cli-external-orchestration, cli-jev, mcp-tooling and sk-git | Modify | Skill graph metadata. Category cli-tool becomes cli-orchestrator, three derived entries kind doc become reference, sibling weights to cli-external-orchestration and mcp-tooling move 0.3 to 0.4, and reciprocal sibling edges are added |
-| `.skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/scorer-eval-baseline.json` | Modify | Scorer eval baseline ratchet surface. Restored to its committed content after the cli-jev fix returns the counts to 152 of 195 and 27 of 32 |
-| Six link sources (cli-jev manual-testing-playbook (1), system-spec-kit runtime/hooks/cursor/README.md (1), runtime/hooks/devin/README.md (2), sk-doc/sk-create-skill/references/parent-skill/compiled-routing-architecture.md (2)) | Modify | Markdown links. Six broken links are repointed to their z_archive/ locations |
+| `cli-orca/graph-metadata.json` and the `graph-metadata.json` of system-cli-orchestration, mcp-tooling and sk-git | Modify | Skill graph metadata. Category cli-tool becomes cli-orchestrator, three derived entries kind doc become reference, sibling weights to system-cli-orchestration and mcp-tooling move 0.3 to 0.4, and reciprocal sibling edges are added |
+| `.skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/scorer-eval-baseline.json` | Modify | Scorer eval baseline ratchet surface. Restored to its committed content after the scorer fix returns the counts to 152 of 195 and 27 of 32 |
+| Five link sources (system-spec-kit runtime/hooks/cursor/README.md (1), runtime/hooks/devin/README.md (2), sk-doc/sk-create-skill/references/parent-skill/compiled-routing-architecture.md (2)) | Modify | Markdown links. Five broken links are repointed to their z_archive/ locations |
 | `recursive-child-manifest.vitest.ts` | Modify | Spec-kit CLI tests. Two hardcoded .opencode/specs paths are corrected to the tracked specs/ tree |
 | `.github/workflows/routing-registry-drift.yml` | Modify | The corpus gate and two push path filters read the json-optimization baseline from its z_archive/ location. Added with the operator's yes after the first push exposed this failure |
 | `.github/workflows/spec-kit-check.yml` | Modify | The runtime vitest step runs with TMPDIR set to the runner's temp dir, outside the spec gate's /tmp exemption. Added with the operator's yes after the first push exposed this failure |
-| `.skilled/skills/cli-jev/SKILL.md` | Modify | The bare word run is removed from the Keywords comment on line 8 |
-| `.skilled/skills/cli-jev/graph-metadata.json` | Modify | The bare word run is removed from derived.key_topics |
-| `.hermes/skills/cli-jev/SKILL.md` | Regenerate | Regenerated from the skill source after the keyword removal |
-| `.skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-jev/manifest.json` | Regenerate | Re-minted after the merge with the compiled-route-manifest refresh command for hub cli-jev |
 | `specs/system-speckit/runtime-and-release/001-system-speckit-v4/050-ci-cleanup-pi-proof/` packet documents | Modify | The packet documents record the phase outcome and the operator decisions, and handover.md is rebuilt from the template |
 | `specs/system-speckit/runtime-and-release/001-system-speckit-v4/spec.md` | Modify | Phase map row 50 and the 049 to 050 handoff row register this phase |
 | `specs/system-speckit/runtime-and-release/001-system-speckit-v4/048-gate-3-mutation-time-delivery/implementation-summary.md` | Modify | One Verification row records this phase's live Pi proof |
@@ -125,7 +117,7 @@ The Pi Gate-3 contract is proven in a live headless run and a live TUI run, and 
 | ID | Requirement |
 |----|-------------|
 | REQ-004 | The scorer drop is root-caused and fixed at the producer and the eval baseline equals the committed 152 of 195 and 27 of 32. |
-| REQ-005 | The cli-jev compiled routing manifest is re-minted after the merge, the route guard reports fresh and CJ-001 routes compiled. |
+| REQ-005 | The compiled routing manifest is re-minted after the merge, the route guard reports fresh and CJ-001 routes compiled. |
 | REQ-006 | The packet validates strict with RESULT: PASSED and the parent records are reconciled. |
 | REQ-007 | Merged-tree re-verification of Hermes sync, the scorer ratchet, the link check and the route guard runs before any push. |
 
@@ -149,7 +141,6 @@ The Pi Gate-3 contract is proven in a live headless run and a live TUI run, and 
 
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
-| Dependency | Merged main before the cli-jev compiled-routing re-mint | Medium | The re-mint runs after the merge with the refresh command, then the guard must report fresh and CJ-001 must route compiled before any push |
 | Risk | The skill-advisor hook CLI fallback times out and logs CLI_RETRYABLE_UNAVAILABLE exit 75 | Low | The line comes from the advisor fallback in status fail_open and not from the model provider. A later run logged status ok |
 | Risk | The TUI capture carries a tmux extended-keys warning | Low | A future scripted drive configures tmux before Enter-key automation is trusted |
 | Risk | The re-mint refuses while the scorer freeze is stale | Medium | Re-mint after merging main, then require the guard to report fresh and CJ-001 to route compiled before any push |
@@ -193,7 +184,7 @@ The Pi Gate-3 contract is proven in a live headless run and a live TUI run, and 
 - Concurrent access: another session works in the primary checkout at the same time. This phase writes only in worktree 061 and leaves the primary checkout's dirty entries untouched.
 
 ### State Transitions
-- Partial completion: if the merged-tree re-verification fails, nothing is pushed. The phase commit can be reverted and the cli-jev manifest re-minted or restored.
+- Partial completion: if the merged-tree re-verification fails, nothing is pushed. The phase commit can be reverted.
 - Session expiry: N/A - insufficient source context
 <!-- /ANCHOR:edge-cases -->
 

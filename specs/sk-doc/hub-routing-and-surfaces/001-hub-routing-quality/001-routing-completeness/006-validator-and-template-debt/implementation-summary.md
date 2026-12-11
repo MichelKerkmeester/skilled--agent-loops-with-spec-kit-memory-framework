@@ -120,7 +120,7 @@ grep for the phrase still returns one file today.
 | Thirteen reference and readme files under `sk-create-chart`, `sk-create-repo-rule` and `sk-create-with-human-voice` | Modified (`2912ce44a8`) | Overview sections added, ten promoted from existing prose and five authored |
 | Fifty-six `plan.md` files across `specs/` | Modified (`71f1c2f9bc`) | The superseded scaffold line replaced, each dropping exactly one blocker |
 | The document validator and the voice scanner | Modified (`71f1c2f9bc`) | Fixture-tree exemption added, and template payload scanning enabled by name and location |
-| Thirty-seven templates across `sk-doc`, `cli-external-orchestration`, `sk-design-md-generator` and `sk-git` | Modified (2026-09-04) | The authorized sweep. 501 blockers under `.opencode/` fall to 14 exemptions, 354 of them guidance and 147 emitted |
+| Thirty-seven templates across `sk-doc`, `system-cli-orchestration`, `sk-design-md-generator` and `sk-git` | Modified (2026-09-04) | The authorized sweep. 501 blockers under `.opencode/` fall to 14 exemptions, 354 of them guidance and 147 emitted |
 | `.../sk-create-skill/assets/parent-skill/scaffold/hub-skill-scaffold.md` | Modified (2026-09-04) | The compiled-routing directive is asserted byte-identical against the hub template, so it took the same edit |
 | `.../cli-opencode/manual-testing-playbook/prompt-templates/templates-inventory.md` | Modified (2026-09-04) | Its scenario greps for the template heading separator, which the sweep changed |
 <!-- /ANCHOR:what-built -->

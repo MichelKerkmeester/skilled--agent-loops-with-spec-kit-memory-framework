@@ -293,16 +293,6 @@
         ]
       },
       {
-        "matcher": "WebFetch",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash -c 'cd \"${CLAUDE_PROJECT_DIR:-$PWD}\" && { [ -e .skilled/hooks ] || { cd \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)\" && [ -e .skilled/hooks ] && export CLAUDE_PROJECT_DIR=\"$PWD\"; } || exit 0; } && node .skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs || { printf \"%s\\n\" \"mk-hook-drift host=claude event=PostToolUse adapter=classifier-injection-screen-posttooluse.mjs\" >&2; printf %s \"{\\\"hookSpecificOutput\\\":{\\\"hookEventName\\\":\\\"PostToolUse\\\",\\\"additionalContext\\\":\\\"mk claude hook could not resolve; rebuild the spec-kit runtime or restore the missing adapter\\\",\\\"mkHookDrift\\\":true}}\"; }'",
-            "timeout": 30
-          }
-        ]
-      },
-      {
         "matcher": "",
         "hooks": [
           {

@@ -72,8 +72,8 @@ This is **Phase 1** of the 015 Notion→Obsidian flawless-migration packet. It i
 
 **Dependencies**:
 - `/deep:research` loop (system-deep-loop) with its externalized state machine (`deep-research-state.jsonl`, `deltas/`, `logs/`).
-- Executor track A: **cli-devin**, model **GLM-5.2 High** (`glm-5-2`), 10 iterations. Per PLAN-WORKFLOW LOCK, **read `.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md` before any dispatch**.
-- Executor track B: **cli-opencode** (Cline), model **DeepSeek V4 Flash (xhigh)**, 10 iterations. Per PLAN-WORKFLOW LOCK, **read `.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md` before any dispatch** — it owns the fanout flag/env requirements (including the `MK_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1` child-dispatch env).
+- Executor track A: **cli-devin**, model **GLM-5.2 High** (`glm-5-2`), 10 iterations. Per PLAN-WORKFLOW LOCK, **read `.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md` before any dispatch**.
+- Executor track B: **cli-opencode** (Cline), model **DeepSeek V4 Flash (xhigh)**, 10 iterations. Per PLAN-WORKFLOW LOCK, **read `.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md` before any dispatch** — it owns the fanout flag/env requirements (including the `MK_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1` child-dispatch env).
 - `WebFetch` / `WebSearch` for seed sources (Obsidian Importer docs, Obsidian Bases docs, Notion Bases community plugin, Dataview, official Notion API docs, `mcp-notion` / `mcp-obsidian` SKILL.md).
 
 **Deliverables**:

@@ -51,11 +51,9 @@
       ".skilled/skills/sk-git/scripts/validate-message.mjs",
       ".skilled/skills/sk-code/sk-code-quality/scripts/check-comment-hygiene.sh",
       ".skilled/scripts/install-git-hooks.sh",
-      ".skilled/hooks/git/install-hooks.sh",
       ".skilled/skills/sk-git/scripts/worktree-naming.sh",
       "lib/README.md",
-      ".skilled/scripts/git-hooks/README.md",
-      ".skilled/hooks/git/README.md"
+      ".skilled/scripts/git-hooks/README.md"
     ],
     "entities": [
       {
@@ -116,12 +114,6 @@
         "name": "install-git-hooks.sh",
         "kind": "script",
         "path": ".skilled/scripts/install-git-hooks.sh",
-        "source": "derived"
-      },
-      {
-        "name": "install-hooks.sh",
-        "kind": "script",
-        "path": ".skilled/hooks/git/install-hooks.sh",
         "source": "derived"
       },
       {
@@ -201,11 +193,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The hooks are installed machine-wide through `core.hooksPath`, but they choose their source root from a file inside whatever repository they fire in, so a cloned repository can make them run its own code on `pull`, `commit` or `push`",
     "created_at": "2026-10-02T07:45:23Z",
-    "last_save_at": "2026-11-15T07:18:26.233Z",
+    "last_save_at": "2026-12-11T15:11:16.786Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

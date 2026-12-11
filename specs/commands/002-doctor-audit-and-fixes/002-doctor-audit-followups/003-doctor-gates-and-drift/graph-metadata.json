@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Nine defects recorded across the audit remain open",
     "created_at": "2026-10-03T05:27:41Z",
-    "last_save_at": "2026-11-10T08:41:34.651Z",
+    "last_save_at": "2026-12-11T15:08:49.536Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +221,12 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:db1070787e00bbd1ac560e201585009e569072a3650a080a05f5fe73efb8f304",
+    "source_fingerprint": "sha256:4a29a5b7cb4c4b75a0a48f5d297e555121261998879986f00b03dd5b03242ae1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "77d790676f98e699a27cd361165714326911a907ec513c69a0bb95ee42619c10",
       "plan.md": "4619d281242fe70ce5047c46cae2e1758b543a1a32a7ce5a617a692960e0e8f1",
-      "tasks.md": "e2b1fe188bb20a6ef325c70723b6b2c74a052d8894ef451937866208207398ea",
+      "tasks.md": "7d721f93f4bf1c90e66fa8e2f4446f3f888b70f881491e1081e30ceeb4c28b22",
       "decision-record.md": "cf0b220f0439679fd1a753778c45c4e7d26867c6370382af298c5f45fd436cf3",
       "implementation-summary.md": "d422bec57fb45e2ac051d9a899600364de79d86c534784ae9c6da5028cf1aa2c"
     },

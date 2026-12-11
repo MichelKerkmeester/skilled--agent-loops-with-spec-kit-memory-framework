@@ -1,0 +1,21 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/039-sk-code-opencode-alignment-audit",
+  "description": "Phase 009 reviewed 75 changed files",
+  "keywords": [
+    "phase",
+    "reviewed",
+    "changed",
+    "files"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.545Z",
+  "specId": "039",
+  "folderSlug": "sk-code-opencode-alignment-audit",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

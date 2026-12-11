@@ -9,7 +9,7 @@ trigger_phrases:
   - "remove repo parent skill"
 importance_tier: normal
 contextType: implementation
-version: 1.2.13.0
+version: 1.2.14.0
 ---
 
 # Upgrading a Customized Skill to v4
@@ -92,7 +92,7 @@ Keep it single if git work stays one job (worktree, commit, finish under one con
 
 ### Most other skills need no adopter action
 
-`sk-doc`, `sk-design`, `sk-prompt`, `system-spec-kit`, `system-skilled-advisor`, `system-deep-loop`, `mcp-tooling`, and `cli-external-orchestration` are framework internals. They are repo-agnostic. Do not convert them, flatten them, or "upgrade" them to match `sk-code`. Over-migrating those trees is how adopters create rogue advisor identities and routing drift.
+`sk-doc`, `sk-design`, `sk-prompt`, `system-spec-kit`, `system-skilled-advisor`, `system-deep-loop`, `mcp-tooling`, and `system-cli-orchestration` are framework internals. They are repo-agnostic. Do not convert them, flatten them, or "upgrade" them to match `sk-code`. Over-migrating those trees is how adopters create rogue advisor identities and routing drift.
 
 ---
 

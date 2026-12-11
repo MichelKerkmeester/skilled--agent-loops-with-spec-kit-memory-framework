@@ -290,7 +290,7 @@ The live tree currently exposes only two runtime-state nested roots through dire
 .opencode/skills/.spec-gate-state/README.md
 [0m
 [0m→ [0mRead .opencode/skills/system-skill-advisor/mcp-server/lib/freshness/generation.ts
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-opencode/scripts/lib/dispatch-audit.mjs[90m [offset=1, limit=280][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-opencode/scripts/lib/dispatch-audit.mjs[90m [offset=1, limit=280][0m
 [0m→ [0mRead .opencode/skills/system-skill-advisor/mcp-server/lib/utils/workspace-root.ts
 [0m→ [0mRead .opencode/skills/system-spec-kit/runtime/lib/spec-gate/spec-gate-core.mjs[90m [offset=1, limit=300][0m
 [0m
@@ -323,8 +323,8 @@ M .opencode/plugins/tests/mk-skill-advisor.test.cjs
 [0m
 [0m→ [0mRead .gitignore
 [0m
-[0m$ [0mgit check-ignore -v '.opencode/skills/cli-external-orchestration/cli-opencode/.opencode/logs/cli-dispatch-audit.log' '.opencode/specs/system-deep-loop/loop-architecture/001-deep-loop-innovation/.opencode/logs/cli-dispatch-audit.log'
-.gitignore:216:*.log	.opencode/skills/cli-external-orchestration/cli-opencode/.opencode/logs/cli-dispatch-audit.log
+[0m$ [0mgit check-ignore -v '.opencode/skills/system-cli-orchestration/cli-opencode/.opencode/logs/cli-dispatch-audit.log' '.opencode/specs/system-deep-loop/loop-architecture/001-deep-loop-innovation/.opencode/logs/cli-dispatch-audit.log'
+.gitignore:216:*.log	.opencode/skills/system-cli-orchestration/cli-opencode/.opencode/logs/cli-dispatch-audit.log
 .gitignore:216:*.log	.opencode/specs/system-deep-loop/loop-architecture/001-deep-loop-innovation/.opencode/logs/cli-dispatch-audit.log
 [0m
 [0m→ [0mRead .opencode/.gitignore
@@ -580,10 +580,10 @@ Full output saved to: /Users/michelkerkmeester/.local/share/opencode/tool-output
 ./.worktrees/0069-sk-doc-router-refactor-impl/.opencode/skills/.advisor-state/skill-graph-generation.json
 ./.worktrees/0069-sk-doc-router-refactor-impl/.opencode/skills/.advisor-state/README.md
 ./.worktrees/0069-sk-doc-router-refactor-impl/.opencode/skills/system-skill-advisor/mcp-server/.opencode/skills/.advisor-state/skill-graph-generation.json
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/skills/.spec-gate-state/README.md
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/skills/.spec-gate-state/39323065356337312d383163332d343532642d613430362d323938316137306337326132.json
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/skills/.advisor-state/skill-graph-generation.json
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/skills/.advisor-state/README.md
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/skills/.spec-gate-state/README.md
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/skills/.spec-gate-state/39323065356337312d383163332d343532642d613430362d323938316137306337326132.json
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/skills/.advisor-state/skill-graph-generation.json
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/skills/.advisor-state/README.md
 ./.worktrees/0042-sk-doc-017-authoring/.opencode/skills/.spec-gate-state/spec-gate-warnings.log
 ./.worktrees/0042-sk-doc-017-authoring/.opencode/skills/.spec-gate-state/README.md
 ./.worktrees/0042-sk-doc-017-authoring/.opencode/skills/.spec-gate-state/39613138366435332d653135362d343663622d613034332d626633646163613165363037.json
@@ -776,24 +776,24 @@ Full output saved to: /Users/michelkerkmeester/.local/share/opencode/tool-output
 ./.worktrees/0069-sk-doc-router-refactor-impl/.opencode/specs/system-deep-loop/z_archive/008-deep-improvement-skill-benchmark-mode/002-implementation-deep-research/research/.opencode
 ./.worktrees/0069-sk-doc-router-refactor-impl/.opencode/skills/system-deep-loop/deep-improvement/scripts/.opencode
 ./.worktrees/0069-sk-doc-router-refactor-impl/.opencode/skills/system-skill-advisor/mcp-server/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/held-out/held-out-orphan-mirror/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/held-out/held-out-wrong-subaction-mapping/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/held-out/held-out-compound-multi-defect/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/held-out/held-out-destructive-boundary-contradiction/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/clean-control/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-mirror-drift/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-duplicated-presentation-owner/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-destructive-without-confirmation/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-gate-obligation-unmet/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-route-cycle/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-mode-incomplete/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-missing-presentation-target/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-missing-workflow-target/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-missing-mirror/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-capability-mismatch/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/base/clean-command-tree/.opencode
-./.worktrees/0108-cli-external-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/z_archive/008-deep-improvement-skill-benchmark-mode/002-implementation-deep-research/research/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/held-out/held-out-orphan-mirror/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/held-out/held-out-wrong-subaction-mapping/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/held-out/held-out-compound-multi-defect/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/held-out/held-out-destructive-boundary-contradiction/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/clean-control/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-mirror-drift/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-duplicated-presentation-owner/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-destructive-without-confirmation/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-gate-obligation-unmet/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-route-cycle/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-mode-incomplete/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-missing-presentation-target/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-missing-workflow-target/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-missing-mirror/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/public/public-capability-mismatch/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/035-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/base/clean-command-tree/.opencode
+./.worktrees/0108-system-cli-orchestration-cli-pi-creation/.opencode/specs/system-deep-loop/z_archive/008-deep-improvement-skill-benchmark-mode/002-implementation-deep-research/research/.opencode
 ./.worktrees/0042-sk-doc-017-authoring/.opencode
 ./.worktrees/0042-sk-doc-017-authoring/.opencode/specs/system-deep-loop/066-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/held-out/held-out-orphan-mirror/.opencode
 ./.worktrees/0042-sk-doc-017-authoring/.opencode/specs/system-deep-loop/066-command-surface-benchmark/002-deterministic-fixtures-oracle/fixtures/corpus/held-out/held-out-wrong-subaction-mapping/.opencode
@@ -1023,8 +1023,8 @@ TOTAL_ROOTS	17
 .opencode/skills/system-deep-loop/deep-improvement/scripts/.opencode
 .opencode/skills/sk-doc/create-diff/.opencode
 .opencode/skills/sk-doc/create-diff/scripts/.opencode
-.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/.opencode
-.opencode/skills/cli-external-orchestration/cli-opencode/.opencode
+.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/.opencode
+.opencode/skills/system-cli-orchestration/cli-opencode/.opencode
 [0m
 [0m$ [0mfind .opencode -type f \( -path '*/.opencode/skills/.advisor-state/*' -o -path '*/.opencode/skills/.spec-gate-state/*' -o -path '*/.opencode/logs/cli-dispatch-audit.log*' \) -print
 .opencode/specs/system-deep-loop/loop-architecture/001-deep-loop-innovation/002-deep-loop-effectiveness-and-fanout/research/.opencode/skills/.advisor-state/skill-graph-generation.json
@@ -1097,9 +1097,9 @@ TOTAL_ROOTS	17
 .opencode/skills/sk-doc/create-diff/.opencode/skills/.spec-gate-state/spec-gate-warnings.log
 .opencode/skills/sk-doc/create-diff/.opencode/skills/.advisor-state/skill-graph-generation.json
 .opencode/skills/sk-doc/create-diff/scripts/.opencode/skills/.advisor-state/skill-graph-generation.json
-.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/.opencode/skills/.advisor-state/skill-graph-generation.json
-.opencode/skills/cli-external-orchestration/cli-opencode/.opencode/logs/cli-dispatch-audit.log
-.opencode/skills/cli-external-orchestration/cli-opencode/.opencode/skills/.advisor-state/skill-graph-generation.json
+.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/.opencode/skills/.advisor-state/skill-graph-generation.json
+.opencode/skills/system-cli-orchestration/cli-opencode/.opencode/logs/cli-dispatch-audit.log
+.opencode/skills/system-cli-orchestration/cli-opencode/.opencode/skills/.advisor-state/skill-graph-generation.json
 [0m
 The confirmed counts split differently than stated: search root `.opencode/` has exactly 40 nested `.opencode` directories, but the current index has zero tracked runtime-state files. The 160 tracked files belong to 17 deliberate command-test/archive fixture roots; the runtime leaks are ignored working-tree files in other roots. I’m now classifying all 40 so cleanup does not erase fixtures, then tracing every adapter that passes a potentially bad `projectDir`.
 [0m✱ [0mGrep "process\.cwd\(\)|workspaceRoot\s*=|workspaceRoot:|projectDir"[90m in .opencode/skills/system-skill-advisor · 100 matches[0m
@@ -1173,7 +1173,7 @@ Node.js v22.23.1
 [0m→ [0mRead .opencode/plugins/mk-cli-dispatch-audit.js[90m [offset=1, limit=120][0m
 [0m→ [0mRead .opencode/plugins/mk-spec-gate.js[90m [offset=130, limit=140][0m
 [0m→ [0mRead .opencode/skills/system-skill-advisor/mcp-server/handlers/advisor-rebuild.ts[90m [offset=1, limit=120][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-opencode/scripts/hooks/dispatch-audit-posttooluse.mjs[90m [offset=1, limit=110][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-opencode/scripts/hooks/dispatch-audit-posttooluse.mjs[90m [offset=1, limit=110][0m
 [0m→ [0mRead .opencode/skills/system-skill-advisor/mcp-server/handlers/skill-graph/scan.ts
 [0m
 [0m$ [0mnode -e 'const fs=require("fs"),cp=require("child_process"),path=require("path");const dirs=cp.execFileSync("find",[".opencode","-type","d","-name",".opencode","-print0"],{maxBuffer:20*1024*1024}).toString().split("\0").filter(x=>x!==".opencode"&&x);const tracked=new Set(cp.execFileSync("git",["ls-files","-z"],{maxBuffer:50*1024*1024}).toString().split("\0"));function walk(d,a=[]){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p,a);else if(e.isFile()||e.isSymbolicLink())a.push(p)}return a}for(const d of dirs){const f=walk(d),t=f.filter(x=>tracked.has(x)),r=f.filter(x=>/\.opencode\/(?:skills\/\.(?:advisor-state|spec-gate-state)\/|logs\/cli-dispatch-audit\.log)/.test(x));console.log([d,f.length,t.length,r.length,f.length-r.length].join("\t"))}console.log(`TOTAL\t${dirs.length}`)'
@@ -1215,8 +1215,8 @@ Node.js v22.23.1
 .opencode/skills/system-deep-loop/deep-improvement/scripts/.opencode	2	0	2	0
 .opencode/skills/sk-doc/create-diff/.opencode	3	0	3	0
 .opencode/skills/sk-doc/create-diff/scripts/.opencode	1	0	1	0
-.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/.opencode	1	0	1	0
-.opencode/skills/cli-external-orchestration/cli-opencode/.opencode	2	0	2	0
+.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/.opencode	1	0	1	0
+.opencode/skills/system-cli-orchestration/cli-opencode/.opencode	2	0	2	0
 TOTAL	40
 [0m
 [0m→ [0mRead .opencode/skills/system-skill-advisor/mcp-server/lib/daemon/lifecycle.ts
@@ -1280,10 +1280,10 @@ TOTAL	40
 [0m→ [0mRead .opencode/skills/system-code-graph/runtime/hooks/codex/code-graph-freshness.cjs[90m [offset=95, limit=50][0m
 [0m→ [0mRead .opencode/skills/system-code-graph/runtime/hooks/claude/code-graph-freshness.cjs[90m [offset=75, limit=55][0m
 [0m✱ [0mGrep "projectDir =|workspace_roots|PROJECT_DIR|process\.cwd"[90m in .opencode/skills/system-deep-loop/runtime/hooks · 3 matches[0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-opencode/scripts/hooks/devin/dispatch-audit-posttooluse.mjs[90m [offset=55, limit=50][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-opencode/scripts/hooks/codex/dispatch-audit-posttooluse.mjs[90m [offset=65, limit=50][0m
-[0m✱ [0mGlob "**/*dispatch-audit*"[90m in .opencode/skills/cli-external-orchestration/cli-opencode/scripts/hooks · 3 matches[0m
-[0m✱ [0mGrep "DEFAULT_LOG_RELATIVE_PATH|cli-dispatch-audit\.log"[90m in .opencode/skills/cli-external-orchestration · 6 matches[0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-opencode/scripts/hooks/devin/dispatch-audit-posttooluse.mjs[90m [offset=55, limit=50][0m
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-opencode/scripts/hooks/codex/dispatch-audit-posttooluse.mjs[90m [offset=65, limit=50][0m
+[0m✱ [0mGlob "**/*dispatch-audit*"[90m in .opencode/skills/system-cli-orchestration/cli-opencode/scripts/hooks · 3 matches[0m
+[0m✱ [0mGrep "DEFAULT_LOG_RELATIVE_PATH|cli-dispatch-audit\.log"[90m in .opencode/skills/system-cli-orchestration · 6 matches[0m
 The previous regression test explicitly preserves the unsafe behavior for ordinary non-`specs` paths: `tests/utils/workspace-root.vitest.ts:73-79` expects a no-sentinel `skills`-like path to resolve to itself. The broader risk is also confirmed: several independent plugin/hook cores construct runtime paths directly from `ctx.directory`, payload `cwd`, or `process.cwd()`, so fixing only the advisor resolver cannot prevent recurrence.
 [0m→ [0mRead .opencode/specs/z_future/rag-code-index/external/.opencode
 [0m→ [0mRead .opencode/specs/barter/001-reel-video-flicker-expo/research/.opencode
@@ -1293,10 +1293,10 @@ The previous regression test explicitly preserves the unsafe behavior for ordina
 [0m$ [0mgit ls-files '.opencode/**/.opencode/**' | wc -l
 160
 [0m
-[0m$ [0mgit check-ignore -v '.opencode/skills/system-spec-kit/.opencode/skills/.advisor-state/skill-graph-generation.json' '.opencode/skills/system-deep-loop/deep-improvement/scripts/.opencode/skills/.spec-gate-state/spec-gate-warnings.log' '.opencode/skills/cli-external-orchestration/cli-opencode/.opencode/logs/cli-dispatch-audit.log'
+[0m$ [0mgit check-ignore -v '.opencode/skills/system-spec-kit/.opencode/skills/.advisor-state/skill-graph-generation.json' '.opencode/skills/system-deep-loop/deep-improvement/scripts/.opencode/skills/.spec-gate-state/spec-gate-warnings.log' '.opencode/skills/system-cli-orchestration/cli-opencode/.opencode/logs/cli-dispatch-audit.log'
 .gitignore:111:**/.advisor-state/**	.opencode/skills/system-spec-kit/.opencode/skills/.advisor-state/skill-graph-generation.json
 .gitignore:216:*.log	.opencode/skills/system-deep-loop/deep-improvement/scripts/.opencode/skills/.spec-gate-state/spec-gate-warnings.log
-.gitignore:216:*.log	.opencode/skills/cli-external-orchestration/cli-opencode/.opencode/logs/cli-dispatch-audit.log
+.gitignore:216:*.log	.opencode/skills/system-cli-orchestration/cli-opencode/.opencode/logs/cli-dispatch-audit.log
 [0m
 [0m$ [0mgit ls-files '.opencode/**/.opencode/**' | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const a=s.trim().split("\n").filter(Boolean);const r=a.filter(p=>p.includes("/skills/.advisor-state/")||p.includes("/skills/.spec-gate-state/")||p.includes("/logs/cli-dispatch-audit.log"));console.log(`all=${a.length} runtime=${r.length}`)})'
 all=160 runtime=0
@@ -1308,7 +1308,7 @@ all=160 runtime=0
 [0m→ [0mRead .opencode/specs/system-skill-advisor/z_archive/013-advisor-and-codegraph-migrated-items/003-advisor-state-spec-folder-leak/implementation-summary.md[90m [offset=45, limit=80][0m
 [0m
 [0m$ [0mrg -n "['\"]\.opencode/(skills/\.[^'\" ]+|logs/[^'\" ]+)" .opencode/plugins .opencode/skills .opencode/scripts .opencode/bin -g '!**/tests/**' -g '!**/test/**' -g '!**/stress-test/**' -g '!**/node_modules/**' -g '!**/dist/**' -g '*.{ts,js,cjs,mjs,sh,py}'
-.opencode/skills/cli-external-orchestration/cli-opencode/scripts/lib/dispatch-audit.mjs:192:export const DEFAULT_LOG_RELATIVE_PATH = '.opencode/logs/cli-dispatch-audit.log';
+.opencode/skills/system-cli-orchestration/cli-opencode/scripts/lib/dispatch-audit.mjs:192:export const DEFAULT_LOG_RELATIVE_PATH = '.opencode/logs/cli-dispatch-audit.log';
 .opencode/skills/system-code-graph/runtime/lib/code-graph/freshness-core.cjs:41:const STATE_DIR_RELATIVE_PATH = '.opencode/skills/.code-graph-freshness-state';
 .opencode/skills/system-spec-kit/runtime/lib/spec-gate/spec-gate-core.mjs:50:const GATE_STATE_DIR_RELATIVE_PATH = '.opencode/skills/.spec-gate-state';
 .opencode/skills/system-spec-kit/scripts/observability/smart-router-analyze.ts:42:const DEFAULT_INPUT_PATH = '.opencode/skills/.smart-router-telemetry/compliance.jsonl';
@@ -1321,7 +1321,7 @@ all=160 runtime=0
 [0m$ [0mgit log -5 --date=iso-strict --format='%h %ad %s' -- '.opencode/skills/system-skill-advisor/mcp-server/lib/utils/workspace-root.ts' '.opencode/skills/system-skill-advisor/mcp-server/tests/utils/workspace-root.vitest.ts'
 b052f329a73 2026-07-19T06:02:44+02:00 refactor(sk-doc): migrate filesystem names to kebab-case (020, squashed)
 [0m
-[0m$ [0mgit log --all --oneline -- '.opencode/skills/system-spec-kit/.opencode' '.opencode/specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/.opencode' '.opencode/skills/cli-external-orchestration/cli-opencode/.opencode'
+[0m$ [0mgit log --all --oneline -- '.opencode/skills/system-spec-kit/.opencode' '.opencode/specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/.opencode' '.opencode/skills/system-cli-orchestration/cli-opencode/.opencode'
 859e9dc9b22 fix(spec-kit): 028 Phase R audit remediation — 72 tasks swarm-implemented, adversarially verified
 dc7ae595eb2 chore(deep-loops/036): prep 003 generalization-probe scenario cells (WIP)
 fe706ded25d feat(deep-loops/030): land phase 011, deep-review remediation, and dist-freshness enforcement
@@ -1332,8 +1332,8 @@ fe706ded25d feat(deep-loops/030): land phase 011, deep-review remediation, and d
 f14c8c591d0 refactor(opencode): rename .opencode/{skill,agent,command}/ to plural per official docs
 [0m
 [0m$ [0mnode -e 'const fs=require("fs"),cp=require("child_process"),path=require("path");const out=cp.execFileSync("find",[".opencode","-type","f","(","-path","*/.opencode/skills/.advisor-state/*","-o","-path","*/.opencode/skills/.spec-gate-state/*","-o","-path","*/.opencode/logs/cli-dispatch-audit.log*",")","-print0"],{maxBuffer:20*1024*1024}).toString();const files=out.split("\0").filter(Boolean);const m=new Map();for(const f of files){const i=f.indexOf("/.opencode/");const r=f.slice(0,i+10);const s=fs.statSync(f).mtime;const v=m.get(r)||{n:0,min:s,max:s};v.n++;if(s<v.min)v.min=s;if(s>v.max)v.max=s;m.set(r,v)}for(const [r,v] of [...m].sort())console.log(`${v.n}\t${v.min.toISOString()}\t${v.max.toISOString()}\t${r}`)'
-1	2026-07-24T13:12:31.827Z	2026-07-24T13:12:31.827Z	.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/.opencode
-2	2026-07-14T20:59:28.842Z	2026-07-17T16:32:19.373Z	.opencode/skills/cli-external-orchestration/cli-opencode/.opencode
+1	2026-07-24T13:12:31.827Z	2026-07-24T13:12:31.827Z	.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/.opencode
+2	2026-07-14T20:59:28.842Z	2026-07-17T16:32:19.373Z	.opencode/skills/system-cli-orchestration/cli-opencode/.opencode
 3	2026-07-15T18:13:56.351Z	2026-07-17T16:32:19.374Z	.opencode/skills/sk-doc/create-diff/.opencode
 1	2026-07-17T16:32:19.414Z	2026-07-17T16:32:19.414Z	.opencode/skills/sk-doc/create-diff/scripts/.opencode
 2	2026-07-27T15:41:10.367Z	2026-07-27T15:45:11.980Z	.opencode/skills/system-deep-loop/deep-improvement/scripts/.opencode
@@ -1447,8 +1447,8 @@ Full output saved to: /Users/michelkerkmeester/.local/share/opencode/tool-output
 2026-06-23T16:21:50.070Z	LEGACY_ADVISOR_GENERATION_BUMP	.opencode/skills/system-spec-kit/templates/.opencode/skills/.advisor-state/skill-graph-generation.json
 2026-07-15T18:10:12.293Z	LEGACY_ADVISOR_GENERATION_BUMP	.opencode/skills/sk-doc/create-diff/.opencode/skills/.advisor-state/skill-graph-generation.json
 2026-07-16T07:40:21.825Z	LEGACY_ADVISOR_GENERATION_BUMP	.opencode/skills/sk-doc/create-diff/scripts/.opencode/skills/.advisor-state/skill-graph-generation.json
-2026-07-24T13:12:31.823Z	LEGACY_ADVISOR_GENERATION_BUMP	.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/.opencode/skills/.advisor-state/skill-graph-generation.json
-2026-07-15T00:12:34.126Z	LEGACY_ADVISOR_GENERATION_BUMP	.opencode/skills/cli-external-orchestration/cli-opencode/.opencode/skills/.advisor-state/skill-graph-generation.json
+2026-07-24T13:12:31.823Z	LEGACY_ADVISOR_GENERATION_BUMP	.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/.opencode/skills/.advisor-state/skill-graph-generation.json
+2026-07-15T00:12:34.126Z	LEGACY_ADVISOR_GENERATION_BUMP	.opencode/skills/system-cli-orchestration/cli-opencode/.opencode/skills/.advisor-state/skill-graph-generation.json
 [0m
 [0m→ [0mRead .opencode/plugins/mk-skill-advisor.js[90m [offset=300, limit=450][0m
 [0m→ [0mRead .opencode/skills/system-skill-advisor/mcp-server/handlers/advisor-recommend.ts[90m [offset=430, limit=180][0m
@@ -1511,7 +1511,7 @@ outsideNested=0
 3	.opencode/specs/system-deep-loop/z_archive/008-deep-improvement-skill-benchmark-mode/002-implementation-deep-research/research/.opencode
 [0m
 [0m→ [0mRead .opencode/skills/system-skill-advisor/mcp-server/handlers/advisor-status.ts[90m [offset=210, limit=70][0m
-[0m→ [0mRead .opencode/skills/cli-external-orchestration/cli-opencode/.opencode/logs/cli-dispatch-audit.log
+[0m→ [0mRead .opencode/skills/system-cli-orchestration/cli-opencode/.opencode/logs/cli-dispatch-audit.log
 [0m→ [0mRead .opencode/scripts/git-hooks/lib/autostash-orphan-guard.sh[90m [offset=1, limit=70][0m
 [0m✱ [0mGrep "join\(projectDir, ['"]\.opencode|resolve\(projectDir, ['"]\.opencode|join\(dir, ['"]\.opencode|join\(root, ['"]\.opencode"[90m in .opencode · 100 matches[0m
 [0m✱ [0mGrep "appendGuardLog\(|appendQualityLog\(|appendWatchdogLog\(|appendFreshnessLog\(|appendAdvisoryLog\("[90m in .opencode · 26 matches[0m
@@ -1754,7 +1754,7 @@ The fix is documented at `system-spec-kit/changelog/v3.6.0.0.md:151-153`, but th
 
 Post-fix recurrence is confirmed by leaked files dated July 24 and July 27, including:
 
-- `.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/.opencode`
+- `.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/.opencode`
 - `.opencode/skills/system-spec-kit/.opencode`
 - `.opencode/specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/.opencode`
 
@@ -1895,7 +1895,7 @@ rg -n \
   .opencode/skills/system-spec-kit/runtime \
   .opencode/skills/system-code-graph/runtime \
   .opencode/skills/system-deep-loop/runtime \
-  .opencode/skills/cli-external-orchestration \
+  .opencode/skills/system-cli-orchestration \
   -g '*.{js,cjs,mjs,ts}'
 ```
 
@@ -2012,8 +2012,8 @@ The following 19 directories currently contain only runtime state and zero track
 .opencode/skills/system-deep-loop/deep-improvement/scripts/.opencode
 .opencode/skills/sk-doc/create-diff/.opencode
 .opencode/skills/sk-doc/create-diff/scripts/.opencode
-.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/.opencode
-.opencode/skills/cli-external-orchestration/cli-opencode/.opencode
+.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/.opencode
+.opencode/skills/system-cli-orchestration/cli-opencode/.opencode
 ```
 
 The 17 tracked roots must remain:

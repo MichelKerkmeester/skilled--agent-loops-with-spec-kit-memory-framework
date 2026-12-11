@@ -207,7 +207,7 @@
     ],
     "causal_summary": "`grep -rIl '\\[template:level' specs` currently returns 1,178 files, of which 947 `.md` documents carry the token on their own `title:` frontmatter line rather than in prose quoting it elsewhere (verified 2026-09-07 by filtering the raw match list against `^title:.\\[template:level`)",
     "created_at": "2026-09-07T15:05:45Z",
-    "last_save_at": "2026-11-10T05:48:14.281Z",
+    "last_save_at": "2026-12-11T15:09:22.400Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,10 +218,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8b2e6b8470dab789c1b5883cadfab05dcfc2c7eb1288d4a05d3bedbdb6b14eb1",
+    "source_fingerprint": "sha256:5ad07214c80b2b62b82df4665f52287310c4dae4cc7215694faf8fb01579cb02",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "c49177b1c8cecc83f17ec4cefb04aa735673113b52755d6db193f0e5c39f4f86",
+      "spec.md": "6edf043c244251fdb8416b7657ea073621f63591dfa7a9b7f372714199095b4c",
       "plan.md": "4396b66bd03c584eb1c8ccd4eeeff8dd245b31283b5478927a6260ecefdaaa81",
       "tasks.md": "bbc22bfd44a8df4299c624f63347f05df2b69af0e526321c07776499d29afe33",
       "implementation-summary.md": "a11f92dce44a0f04417c7df1a44d71ed25e36055dc9681fb63de5bb59bcb21dd"

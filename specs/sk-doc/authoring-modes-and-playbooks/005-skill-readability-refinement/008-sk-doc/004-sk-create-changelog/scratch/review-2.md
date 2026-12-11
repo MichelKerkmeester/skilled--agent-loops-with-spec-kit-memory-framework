@@ -1,6 +1,6 @@
 VERDICT: PASS
 
-All 12 findings are applied. `JEV_FEATURES=0 validate_document.py --json` returns zero issues on all eight packet documents, `package_skill.py --check` passes, every relative link in the changed files resolves, and frontmatter, code blocks, block counts and citations are unchanged.
+All 12 findings are applied. `validate_document.py --json` returns zero issues on all eight packet documents, `package_skill.py --check` passes, every relative link in the changed files resolves, and frontmatter, code blocks, block counts and citations are unchanged.
 
 The three LOST lines are the intended corrections, not content loss:
 - The README verification cell keeps all four old claims (summary first, tier sections, spec-folder line, upgrade guidance) as by-hand checks against `SKILL.md` section 9. The P1 premise is confirmed: a minimal entry with no summary and no Upgrade section returns `✅ VALID`.

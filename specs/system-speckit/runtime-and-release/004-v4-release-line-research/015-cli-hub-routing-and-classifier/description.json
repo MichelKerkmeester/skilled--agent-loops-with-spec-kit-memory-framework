@@ -1,9 +1,8 @@
 {
   "level": "2",
   "specFolder": "system-speckit/runtime-and-release/004-v4-release-line-research/015-cli-hub-routing-and-classifier",
-  "description": "The Jev Pi transport looks for an npm package above the `pi` executable and pins version 0.99.2",
+  "description": "",
   "keywords": [
-    "jev",
     "transport",
     "looks",
     "npm",

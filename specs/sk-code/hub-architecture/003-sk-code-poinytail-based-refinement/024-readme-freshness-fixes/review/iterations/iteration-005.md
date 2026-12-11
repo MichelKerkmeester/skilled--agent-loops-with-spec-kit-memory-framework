@@ -20,7 +20,7 @@ The whole product diff, read line by line — all 491 lines of `specs/sk-code/01
 | `.skilled/bin/lib/README.md` | :69-75, :90-97 |
 | `.skilled/commands/doctor/scripts/parent-skill-check.cjs` | :1754-1760, :1799-1824, :1862-1868 |
 | `.skilled/commands/doctor/scripts/tests/parent-skill-check-invariants.test.cjs` | :407-414, :430-441 |
-| `.skilled/skills/cli-external-orchestration/README.md` | :17-23, :91-97 |
+| `.skilled/skills/system-cli-orchestration/README.md` | :17-23, :91-97 |
 | `.skilled/skills/mcp-code-mode/INSTALL-GUIDE.md` | :1-13 |
 | `.skilled/skills/sk-doc/README.md` | :19-25, :217-223 |
 | `.skilled/skills/sk-doc/sk-create-frontmatter/references/frontmatter-versioning.md` | :9-15, :119-125 |
@@ -47,7 +47,7 @@ None. The iteration is clean; no finding was fabricated to fill the section.
 ## Security Scan (dimension focus)
 
 - **No secret or token value in any changed line.** Every line of the 491-line product diff was read directly. The only credential-adjacent text is the ClickUp auth rewrite at `README.md:1435`: it names the `cupt auth` command and the `pk_` token prefix, and states the MCP path needs "one OAuth approval" — a command, a prefix and a flow, never a value. The same line removes the old "requires `CLICKUP_API_KEY` and `CLICKUP_TEAM_ID`" claim, which contradicted the skill's own reference that the MCP route reads no API key [SOURCE: README.md:1435] [SOURCE: .skilled/skills/mcp-tooling/mcp-click-up/references/mcp-tools.md:52].
-- **No absolute private path.** Every path mention in the changed lines is repo-relative (`.skilled/...`, `specs/...`, `.opencode/agents/`, `.hermes/agents/`, `.utcp_config.json`); the cli-hermes line names a config key path (`providers.llmgateway.base_url`), not a filesystem location [SOURCE: .skilled/skills/cli-external-orchestration/README.md:94].
+- **No absolute private path.** Every path mention in the changed lines is repo-relative (`.skilled/...`, `specs/...`, `.opencode/agents/`, `.hermes/agents/`, `.utcp_config.json`); the cli-hermes line names a config key path (`providers.llmgateway.base_url`), not a filesystem location [SOURCE: .skilled/skills/system-cli-orchestration/README.md:94].
 - **No secret material in the code hunks.** The checker and test hunks remove the README-version check and add a negative assertion; the INSTALL-GUIDE hunk bumps the frontmatter version and removes the `> **Version:** 2.0.0` body line — no secret or key material in any of them.
 
 ## Maintainability and Adversarial Pass

@@ -135,7 +135,7 @@ The drift round followed an operator instruction to fix any open ends or existin
 | Ceilings stay, a Usually column sets the target | The exemplar must still pass every check it teaches, so the concision pass moved the target and left the gate where it was |
 | The discovery rules were renumbered and two citations repointed | CHG-008 and CHG-009 already cited a stale rule 8. Merging three ownership rules into one left the release-line rule at 7, and both scenarios now cite it |
 | O1 and O2 run in the packet checker, and the workflow applies them as step 5 checks | The spec keeps new runtime scanners out of scope. O2 catches a near-verbatim repeat, and a paraphrased one rests on the writer following Say Each Fact Once |
-| Other sessions' drift stays theirs | The `deep-ai-council` Hermes mirror is fixed in its own worktree, and the `cli-external-orchestration` stale manifest belongs to its live cutover. Touching either would collide with that work |
+| Other sessions' drift stays theirs | The `deep-ai-council` Hermes mirror is fixed in its own worktree, and the `system-cli-orchestration` stale manifest belongs to its live cutover. Touching either would collide with that work |
 | The drafting review (T004) was folded into the consistency review | The approved plan carried one cli-codex review. The blueprint was drafted from the direct v4 analysis, so the dispatched review audited the finished artifacts instead |
 <!-- /ANCHOR:decisions -->
 
@@ -158,7 +158,7 @@ The drift round followed an operator instruction to fix any open ends or existin
 | Hermes mirror (`sync-skills-hermes.cjs --check`) | PASS for `sk-create-changelog` and `sk-design` after regeneration. The check still reports `deep-ai-council`, owned by other work |
 | README.md and `changelog/v1.1.0.0.md` | PASS: README VALID with 0 hard blockers, the changelog PASSED the structural checks with 0 violations, VALID and 0 hard blockers |
 | Frontmatter versions (`frontmatter-version.mjs verify`) | PASS, ok 7 of 7 |
-| sk-doc compiled routing (`compiled-route-status.cjs --hub sk-doc`) | PASS, `compiled-serving` and fresh. A changelog prompt routes to `sk-create-changelog` and a README prompt to `sk-create-readme`. `--all` leaves only `cli-external-orchestration` stale, owned by other work |
+| sk-doc compiled routing (`compiled-route-status.cjs --hub sk-doc`) | PASS, `compiled-serving` and fresh. A changelog prompt routes to `sk-create-changelog` and a README prompt to `sk-create-readme`. `--all` leaves only `system-cli-orchestration` stale, owned by other work |
 | Codex hooks (`install-codex-hooks.mjs --check`) | PASS. The reinstall kept every hook group, reordered them and dropped 12 empty matchers |
 | cli-codex consistency review | 9 confirmed findings, all applied. The post-close review found the further gaps listed above, all fixed |
 | REQ-004 stale-reference check | PASS: no stale usage remains. SKILL.md and topology-edge-cases.md keep explanatory retirement notes (the retired `Search` and `Saving Memories` vocabulary, the stale `NN--` and `00--` patterns) by design |

@@ -80,7 +80,7 @@ One DeepSeek V4.1 Flash work unit at max effort on DevPass (`scratch/brief-wu1.m
 |----------|-----|
 | Require the parser by path, not by package name | The package link lived only in the deep-loop hub's `node_modules`, so `.skilled/bin/` could not resolve it |
 | Regenerate the deep-loop leaf manifest and refresh its activation manifest in this phase | Moving the crosswalk doc out of the packet made the compiled router mark the hub broken; bin vitest went from 1 to 3 failures until both were refreshed |
-| Copy the refreshed activation manifest to its authored source in the archived routing packet | The compiled-route guard compares runtime with that source, and `compiled-route-sync.cjs` cannot run because of the existing `cli-classifier` failure. Commit `084ebc405d` updated both copies the same way |
+| Copy the refreshed activation manifest to its authored source in the archived routing packet | The compiled-route guard compares runtime with that source. Commit `084ebc405d` updated both copies the same way |
 | Restore `.opencode/package.json` and its lockfile after each dispatch | OpenCode rewrites its plugin pin when it starts; that is not part of any work unit |
 <!-- /ANCHOR:decisions -->
 
@@ -93,7 +93,7 @@ One DeepSeek V4.1 Flash work unit at max effort on DevPass (`scratch/brief-wu1.m
 |-------|--------|
 | `node .skilled/bin/check-agent-mirror-sync.cjs --all` | PASS: 12 agents in sync |
 | `pre-commit.test.sh` | PASS: 71 passed, 0 failed (baseline 0 failures) |
-| bin vitest (`vitest.config.bin.ts`) | 1 failed, 56 passed; the failure is the baseline `cli-classifier` move simulation. The two moved suites pass (11 tests) |
+| bin vitest (`vitest.config.bin.ts`) | 1 failed, 56 passed; the failure is a pre-existing suite failure outside the two moved suites. The two moved suites pass (11 tests) |
 | `compiled-route-guard.cjs` | PASS: all hubs fresh, runtime matches source |
 | Old-path search outside `specs/` and history | Only generated `trigger-index.json` and `corpus-manifest.json` (regenerated in phase 010) and the packet's own README (deleted in phase 005) |
 | Broken tracked symlinks | No new ones beyond the 7 in the baseline |

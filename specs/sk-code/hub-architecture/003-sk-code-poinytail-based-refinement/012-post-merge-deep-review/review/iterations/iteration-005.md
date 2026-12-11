@@ -17,7 +17,6 @@ security — path containment and untrusted input across the epic: generate-leaf
 |------|------------------|--------|
 | .skilled/hooks/shared/hook-adapter-shared.cjs | readStdin accumulation, deadline settle, parseJsonFailOpen | No byte cap; finding R5-SEC-001 |
 | .skilled/hooks/shared/hook-flags.sh | kill-switch resolver, eval-guard on switch names | Quoted expansions, name charset guard; no defect found |
-| .skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs | untrusted fetched text path, fail-open contract | Advisory-only by contract; fail-open deliberate |
 | .skilled/hooks/ call sites (rg readStdin) | every adapter that consumes the shared reader | 20+ sites; all share the same uncapped reader |
 | .skilled/skills/sk-doc/sk-create-skill/scripts/generate-leaf-manifest.cjs | symlink containment (:141-:148, :179-:194), git-ignore drop (:112-:134), atomic write (:478-:503), symlink refusal (:518), alias diskPath validation (:76-:79), scope validation (:306-:323) | Alias diskPath check misses Windows forms; finding R5-SEC-002; writer and walker containment confirmed clean |
 | .skilled/skills/sk-doc/sk-create-skill/scripts/lib/leaf-resource-contract.cjs | toPosix, assertContainment, resolveSharedAlias | assertContainment validates leafResourceId separately (:104, :135) |

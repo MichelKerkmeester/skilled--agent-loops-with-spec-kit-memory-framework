@@ -40,7 +40,7 @@ Hubs maintain overlapping keyword/domain vocab across three files. Advisor scori
 
 | Root | Drift example |
 |------|----------------|
-| `cli-external-orchestration` | `manual.depends_on=['system-spec-kit']` but `edges.depends_on=[]` |
+| `system-cli-orchestration` | `manual.depends_on=['system-spec-kit']` but `edges.depends_on=[]` |
 | `mcp-tooling` | `edges.depends_on` includes `sk-design`; `manual.depends_on` only `mcp-code-mode` |
 | Nearly all | `manual.related_to` populated while `edges.related_to=[]` (related_to not even a live EDGE_TYPE in several schemas — edges use siblings/enhances/etc.) |
 

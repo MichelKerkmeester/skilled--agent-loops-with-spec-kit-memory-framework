@@ -30,7 +30,6 @@ $ python3 .skilled/skills/sk-doc/shared/scripts/validate_document.py .skilled/sk
 Document type: feature_catalog
 Total issues: 0
 
-cite-drift advisory: checked=5 flagged=0 unchecked=0 not_in_range=0 (never blocks; JEV_FEATURE_CITE_DRIFT=0 skips it)
 exit 0
 
 $ python3 .skilled/skills/sk-doc/shared/scripts/validate_document.py .skilled/skills/system-skill-advisor/feature-catalog/scorer-fusion/command-meaning-matching.md

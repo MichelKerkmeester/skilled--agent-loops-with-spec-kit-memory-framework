@@ -33,7 +33,7 @@ _memory:
 <!-- ANCHOR:summary -->
 ## 1. SUMMARY
 
-Rewrite `.opencode/skills/cli-external-orchestration/cli-codex/README.md` from the older tabular reference-card style to a narrative, purpose-first document on the refined template from phase 001, using the mcp-obsidian README as the exemplar. The rewrite keeps every fact the current README carries, bumps the version field, adds a changelog entry under `changelog/` and validates the result with zero issues. No SKILL.md content, template, other skill README or vault file is touched. Rollback is a git revert of the rewrite commit.
+Rewrite `.opencode/skills/system-cli-orchestration/cli-codex/README.md` from the older tabular reference-card style to a narrative, purpose-first document on the refined template from phase 001, using the mcp-obsidian README as the exemplar. The rewrite keeps every fact the current README carries, bumps the version field, adds a changelog entry under `changelog/` and validates the result with zero issues. No SKILL.md content, template, other skill README or vault file is touched. Rollback is a git revert of the rewrite commit.
 <!-- /ANCHOR:summary -->
 
 ---
@@ -59,8 +59,8 @@ Rewrite `.opencode/skills/cli-external-orchestration/cli-codex/README.md` from t
 
 | Artifact | Change |
 |----------|--------|
-| `.opencode/skills/cli-external-orchestration/cli-codex/README.md` | Modify: purpose-first rewrite, one-line pitch, problem-first OVERVIEW, capability sections per the refined template, version bump in frontmatter |
-| `.opencode/skills/cli-external-orchestration/cli-codex/changelog/v<version>.md` | Add: changelog entry for the bumped version per the `vX.Y.Z.W.md` convention |
+| `.opencode/skills/system-cli-orchestration/cli-codex/README.md` | Modify: purpose-first rewrite, one-line pitch, problem-first OVERVIEW, capability sections per the refined template, version bump in frontmatter |
+| `.opencode/skills/system-cli-orchestration/cli-codex/changelog/v<version>.md` | Add: changelog entry for the bumped version per the `vX.Y.Z.W.md` convention |
 | Phase docs | spec.md, plan.md, tasks.md, checklist.md in this phase folder |
 
 Section map for the rewrite: frontmatter with a bumped version field, one-line pitch blockquote, OVERVIEW with the reader's problem first, capability sections that keep the dispatch lifecycle, the two silent traps, the self-invocation guard, agent routing and reasoning effort, auth pre-flight and memory handback, integration and navigation, troubleshooting, verification and related documents. Facts migrate from the current document unchanged.

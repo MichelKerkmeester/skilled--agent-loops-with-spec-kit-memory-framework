@@ -26,7 +26,6 @@
 - Answered: 5/5 (Q1-E1, Q2-E2, Q3-E3, Q4-E4, Q5-E5)
 
 ## LIVE DEFECTS AT CLOSE (untouched; research-only phase)
-- Router intent signals FAILED: cli-classifier missing 23 declared phrases (node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-router-intent-signals.cjs --check)
 - Compiled skill graph STALE: generated 2026-10-02 vs newest source stamp 2026-10-04 (node .skilled/commands/doctor/scripts/skill-graph-freshness.cjs)
 - Trigger index stale: 5 documents, all from this packet (node .skilled/skills/system-spec-kit/runtime/cli/retrieval/generate-trigger-index.mjs --check; CI heals post-merge)
 

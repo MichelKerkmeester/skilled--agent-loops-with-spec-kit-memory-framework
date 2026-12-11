@@ -14,7 +14,7 @@ Inventory the shipped system-skill-advisor: MCP server identity and tool ids, CL
 | Route exclusions | config/route-exclusions.json + route-exclusions.local.json.example (denylist) | mcp-server/config/ ls |
 | Hook brief | hooks/skill-advisor-hook.md + hooks/{claude,lib,pi} (claude + pi hook files) | hooks/ ls |
 | Daemon | feature-catalog/daemon-and-freshness/: cache-invalidation, generation, lease, lifecycle, rebuild-from-source, trust-state, watcher | feature-catalog/daemon-and-freshness/ ls |
-| Graph metadata | schema_version 2, skill_id system-skill-advisor, family system, edges to cli-external-orchestration (0.7), mcp-tooling (0.7), mcp-code-mode ... | graph-metadata.json:1-27 |
+| Graph metadata | schema_version 2, skill_id system-skill-advisor, family system, edges to system-cli-orchestration (0.7), mcp-tooling (0.7), mcp-code-mode ... | graph-metadata.json:1-27 |
 | State containment | .advisor-state references in mcp-server/lib (freshness/generation.ts, skill-graph/skill-graph-db.ts) and hooks/lib (directive-lifecycle-file-store.ts, directive-lifecycle-store.py) | rg .advisor-state |
 | Scoring subprocess | lib/scorer/fusion.ts (DEFAULT_CONFIDENCE_THRESHOLD / DEFAULT_UNCERTAINTY_THRESHOLD from contract); lib/subprocess.ts bridges CLI+server | scorer/fusion.ts:32,48-49 |
 

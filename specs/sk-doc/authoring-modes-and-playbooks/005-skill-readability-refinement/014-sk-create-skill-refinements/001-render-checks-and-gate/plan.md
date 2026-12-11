@@ -250,7 +250,7 @@ Setup ──► Implementation ──► Verification
 
 - [ ] Read the task's row in `tasks.md`, the requirement it serves in `spec.md` and the review item it cites in `../scratch/review-report.md`
 - [ ] Re-locate each cited line with `rg -n` before editing, since line numbers may have drifted
-- [ ] Before a worker dispatch, read `.skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md`, `cli-pi/SKILL.md` or `cli-codex/SKILL.md`
+- [ ] Before a worker dispatch, read `.skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md`, `cli-pi/SKILL.md` or `cli-codex/SKILL.md`
 
 ### Execution Rules
 

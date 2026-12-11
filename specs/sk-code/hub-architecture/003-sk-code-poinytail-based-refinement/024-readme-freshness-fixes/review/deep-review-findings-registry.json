@@ -565,14 +565,14 @@
       "id": "SL-006",
       "dimension": "correctness",
       "targetRefs": [
-        ".skilled/skills/cli-external-orchestration/README.md",
-        ".skilled/skills/cli-external-orchestration/cli-hermes"
+        ".skilled/skills/system-cli-orchestration/README.md",
+        ".skilled/skills/system-cli-orchestration/cli-hermes"
       ],
       "bugClass": "stale_claim",
       "disposition": "ruled_out",
       "rationale": "the changed line matches the mode's own probe documentation",
       "evidenceRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-hermes/references/integration-patterns.md:30"
+        ".skilled/skills/system-cli-orchestration/cli-hermes/references/integration-patterns.md:30"
       ],
       "reason": "exact command corroborated by the mode's integration-patterns probe step"
     },
@@ -770,7 +770,7 @@
       "disposition": "ruled_out",
       "rationale": "No absolute user or machine path appears in any changed line",
       "evidenceRefs": [
-        ".skilled/skills/cli-external-orchestration/README.md:94"
+        ".skilled/skills/system-cli-orchestration/README.md:94"
       ],
       "reason": "every changed path mention is repo-relative"
     },
@@ -1032,14 +1032,14 @@
       "id": "SL-006",
       "dimension": "correctness",
       "targetRefs": [
-        ".skilled/skills/cli-external-orchestration/README.md",
-        ".skilled/skills/cli-external-orchestration/cli-hermes"
+        ".skilled/skills/system-cli-orchestration/README.md",
+        ".skilled/skills/system-cli-orchestration/cli-hermes"
       ],
       "bugClass": "stale_claim",
       "disposition": "ruled_out",
       "rationale": "the changed line matches the mode's own probe documentation",
       "evidenceRefs": [
-        ".skilled/skills/cli-external-orchestration/cli-hermes/references/integration-patterns.md:30"
+        ".skilled/skills/system-cli-orchestration/cli-hermes/references/integration-patterns.md:30"
       ],
       "proof": "exact command corroborated by the mode's integration-patterns probe step"
     },
@@ -1237,7 +1237,7 @@
       "disposition": "ruled_out",
       "rationale": "No absolute user or machine path appears in any changed line",
       "evidenceRefs": [
-        ".skilled/skills/cli-external-orchestration/README.md:94"
+        ".skilled/skills/system-cli-orchestration/README.md:94"
       ],
       "proof": "every changed path mention is repo-relative"
     },

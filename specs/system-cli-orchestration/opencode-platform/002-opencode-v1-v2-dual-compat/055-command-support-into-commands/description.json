@@ -1,0 +1,30 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/055-command-support-into-commands",
+  "description": "Phase 004 solved a real problem: both OpenCode versions scan `{command,commands}//.md` and registered all 12 non-command markdown files as commands",
+  "keywords": [
+    "phase",
+    "solved",
+    "real",
+    "problem",
+    "opencode",
+    "versions",
+    "scan",
+    "command",
+    "commands",
+    "registered",
+    "non-command",
+    "markdown",
+    "files"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.669Z",
+  "specId": "055",
+  "folderSlug": "command-support-into-commands",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

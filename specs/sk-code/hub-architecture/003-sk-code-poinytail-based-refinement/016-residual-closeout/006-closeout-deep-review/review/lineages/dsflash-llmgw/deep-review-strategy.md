@@ -308,7 +308,6 @@ Independent five-iteration review of the 015 closeout product change: hooks stdi
 | `.skilled/hooks/dispatch/lib/dispatch-audit.test.mjs` | - | - | - | pending |
 | `.skilled/hooks/dispatch/pi/dispatch-preflight-lint.test.ts` | - | - | - | pending |
 | `.skilled/hooks/vitest.config.ts` | D1 | 1 | 0 P0, 0 P1, 1 P2 | partial |
-| `.skilled/skills/cli-classifier/changelog/v0.8.1.0.md` | - | - | - | pending |
 | `.skilled/skills/mcp-tooling/changelog/v1.8.1.0.md` | - | - | - | pending |
 | `.skilled/skills/sk-code/README.md` | - | - | - | pending |
 | `.skilled/skills/sk-code/ROUTER.md` | - | - | - | pending |

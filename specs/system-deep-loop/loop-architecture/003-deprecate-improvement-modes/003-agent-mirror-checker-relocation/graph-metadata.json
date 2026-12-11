@@ -200,7 +200,7 @@
     ],
     "causal_summary": "`check-agent-mirror-sync.cjs` sits in `deep-improvement/scripts/`, yet both pre-commit hooks, the `agent-mirror-sync.yml` workflow, the broken-move CI drill and three docs call it by that path",
     "created_at": "2026-10-10T19:17:41Z",
-    "last_save_at": "2026-11-10T05:41:02.343Z",
+    "last_save_at": "2026-12-11T10:20:30.771Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,13 +210,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e1db9fef3d57159fb1c7157613b48efc7700ebe9e256d55b1374f64b70e5f94a",
+    "source_fingerprint": "sha256:b2c7d47b9d2861835baed7b563bcda2f2b37fb7772304bc01b6672e14ab7dd04",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "38baf7abe7d6095ea183045ded80c2979ea367c13aafeaa8ade040783007bfa0",
       "plan.md": "a320a020d4a9cce412846e61ba2ca5a89e16eef5156eba933fc13ffb192c86ad",
       "tasks.md": "049a07e4d404e8472e1e6f49b751c6c26b0295309ba6928634f42aa820a4cc84",
-      "implementation-summary.md": "5857ea828d3ccc7995a85b645c0fe74170ea98fa437a51bd1c14b7e510e10cb3"
+      "implementation-summary.md": "861afe2f08fbd7cbe17e5711ac1770dce616c082dde80752f7930f4223ce4189"
     },
     "last_active_at": null
   }

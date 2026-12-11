@@ -20,7 +20,7 @@ Every generator ran in write mode on the tree that main held after the sweep. Ea
 | `codex/sync-prompts.cjs` | `Wrote 0 of 38 generated prompts.` |
 | `hermes/sync-prompts-hermes.cjs` | `Wrote 0 of 38 generated prompts.` |
 | `generate-leaf-manifest.cjs --write`, 13 skills | exit 0 on each, no file changed |
-| `compiled-route-manifest.cjs refresh`, 7 hubs, and the archived twins | exit 0 on each. The only manifest that changed was cli-external-orchestration's, because the restored bullet in section 3 changed a file its route hashes |
+| `compiled-route-manifest.cjs refresh`, 7 hubs, and the archived twins | exit 0 on each. The only manifest that changed was system-cli-orchestration's, because the restored bullet in section 3 changed a file its route hashes |
 | `sync-runtime-mirrors.cjs` | `Linked 0, removed 0, of 202 expected mirrors.` |
 | `codex/sync-agents.cjs` and `pi/sync-agents-pi.cjs` | `Wrote 0 of 11 generated agents.` each |
 
@@ -71,5 +71,5 @@ Phase 002 counted two kinds of vocabulary drift by script. The same method, reru
 | Measure | Phase 002 | Now | Delta |
 |---------|-----------|-----|-------|
 | mcp-tooling, stage-one terms missing from stage two | 64 | 0 | -64 |
-| cli-external-orchestration, stage-one terms missing from stage two | 36 | 0 | -36 |
+| system-cli-orchestration, stage-one terms missing from stage two | 36 | 0 | -36 |
 | sk-doc, `Keyword triggers:` terms missing from `hub-router.json` | 17 | 0 | -17 |

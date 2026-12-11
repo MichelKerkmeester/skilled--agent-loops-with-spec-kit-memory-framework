@@ -116,7 +116,7 @@ that returns empty, so that phase 003 deletes something nothing calls.
 
 - `AGENTS.md` Gate 1: replace the `memory_match_triggers` gate action with the index lookup.
 - The ~167 external consumer files, by area: `system-deep-loop` (25), `commands/deep` (21),
-  `commands/create` (19), `cli-external-orchestration` (14), `system-skill-advisor` (13),
+  `commands/create` (19), `system-cli-orchestration` (14), `system-skill-advisor` (13),
   `commands/speckit` (13), `sk-code` (12), `sk-doc` (10), `commands/memory` (6), `commands/doctor` (6),
   and the remaining single-file consumers.
 - The `_memory.continuity` writer: name and wire whatever replaces the `memory_save` metadata refresh.
@@ -186,7 +186,7 @@ one of them gets a source-level edit that splits the memory branch out, never a 
 | `AGENTS.md` | Modify | Gate 1 mechanism; §5 tool table; §10 quick-reference rows |
 | `.opencode/commands/{deep,speckit,create,memory,doctor}/**` | Modify | Command frontmatter `allowed-tools` and workflow steps |
 | `.opencode/agents/*.md`, `.claude/agents/*.md`, `.codex/agents/*.md`, `.pi/agents/*.md` | Modify | Tool grants and retrieval instructions across all four runtime agent roots |
-| `.opencode/skills/{system-deep-loop,sk-code,sk-doc,cli-external-orchestration}/**` | Modify | Retrieval references |
+| `.opencode/skills/{system-deep-loop,sk-code,sk-doc,system-cli-orchestration}/**` | Modify | Retrieval references |
 | `.opencode/skills/system-spec-kit/references/memory/save-workflow.md` | Modify | Continuity writer contract |
 | `.opencode/skills/system-spec-kit/scripts/core/workflow.ts` | Modify | W2: drop the indexing API import and the launcher-json daemon detection |
 | `.opencode/skills/system-spec-kit/shared/embeddings/**`, `.opencode/skills/system-spec-kit/shared/ipc/socket-server.ts` | Modify | W3: split the memory-only DB branches from the shared model-server and IPC paths |

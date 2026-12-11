@@ -192,7 +192,7 @@
     ],
     "causal_summary": "A three-word follow-up such as \"fix that too\" fires the work-intent policy rule (`runtime/lib/prompt-policy.ts:182-185`), and three skills pass at exactly the 0.82 confidence floor",
     "created_at": "2026-11-18T11:32:35Z",
-    "last_save_at": "2026-11-29T20:03:18.137Z",
+    "last_save_at": "2026-12-11T15:09:18.202Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -202,13 +202,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:dbf823686d36df9f7d976dd8ddc2084f4d1b37ea2ed1b1a5a7e6ae3cf780a028",
+    "source_fingerprint": "sha256:a5b30f2953f5f8788d0e6c8aeff7bb21b8aee4059725053dc2639c43b72d5bbf",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "5452167c26ca483408c4fb5a96c2381c2f5ec4e3ec08b06b3c27cda80ece962f",
       "plan.md": "be992d4357404a097a0f7e5503523fbca38149e85aeaa4838c96982ee1d30e0e",
       "tasks.md": "866e8e70f5885749ac02c6d727769eebb1b9f588ab3151b87a990810793cae94",
-      "implementation-summary.md": "ba4c122a00f019f6e290bdda12de10dce18a1b3e3f571b9f6e32fe93569237f9"
+      "implementation-summary.md": "8c1144c58ec34a61f3dcfbc682ad4a0cb334858056512be0ef86deb3b40e97e7"
     },
     "last_active_at": null
   }

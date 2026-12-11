@@ -42,7 +42,6 @@
       "decision-record.md",
       "implementation-summary.md",
       "research/research.md",
-      ".skilled/commands/deep/assets/deep-research-auto.yaml",
       "research/deep-research-strategy.md",
       ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
       "research/iterations/iteration-001.md",
@@ -83,12 +82,6 @@
         "name": "research.md",
         "kind": "doc",
         "path": "research/research.md",
-        "source": "derived"
-      },
-      {
-        "name": "deep-research-auto.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/deep/assets/deep-research-auto.yaml",
         "source": "derived"
       },
       {
@@ -192,11 +185,17 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The CLI executors and the deep-loop runtime changed in almost every v4 release, from the seven-bridge hub in v4.0.0.0 to the DeepSeek Harness addition and the Hermes removal in v4.0.2.0",
     "created_at": "2026-11-08T19:49:06Z",
-    "last_save_at": "2026-11-10T05:48:31.564Z",
+    "last_save_at": "2026-12-11T15:09:25.001Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,15 +206,15 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:dc17487a11c7760cb6c37a6b7da141a5708ac0881c3a9846643fa84ba999d097",
+    "source_fingerprint": "sha256:ad3fad74dcf4f3389673a9bac81502d3177b4415946103c6ee93b3b50e9059ec",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "a47f88e56684f7f3db8f4a5ed4226e464888b957ec908ad6883db28be85b70f9",
+      "spec.md": "dba5f7c62ead2f6346be96e9798556bd098bf8bca94bad8f026d4b6131f79f2b",
       "plan.md": "65163c8553ba391ddb07801fc72d73518222ce1914a182d8ff2bf5570faeb367",
       "tasks.md": "224dd41c6a9b74b1abf456d3ca368efbefd2e774b76ab91bdf4b1354750ba56e",
-      "decision-record.md": "7c6635f005267422c02847173af8c215f21cae6624ae46e7a25cc4441d263bea",
-      "implementation-summary.md": "ae07c4b095336c19eebec33b9e2fc0943f39f6d33fbc24dd23913981202fee0a",
-      "research/research.md": "951f432ef70c1615c464f8d00835c5d81ba0815e6bd983d3e8d0767805505eaa"
+      "decision-record.md": "076694129f717eab5b3a6087c60540bbd9c620608d1926219627abc0b2a07b1a",
+      "implementation-summary.md": "9a0a7ef9642dd6cef73f5f4a02b8f3998347fc106be45ba98a1719b9ff34e24e",
+      "research/research.md": "0216b44a710664f0aff51753039f582bbc75e0e107037f92a21fe9939243ffb7"
     },
     "last_active_at": null
   }

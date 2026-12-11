@@ -59,7 +59,7 @@
       "templates/changelog/root.md",
       "templates/changelog/phase.md",
       "runtime/cli/retrieval/generate-trigger-index.mjs",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
       "specs/system-speckit/054-weak-model-spec-authoring/009-authoring-benchmark-and-closeout/tasks.md"
     ],
     "entities": [

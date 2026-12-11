@@ -39,7 +39,7 @@ One row for each surface in this folder. A link holds no content of its own, so 
 | `hooks/README.md` | authored | none | No. It is the link index, and nothing generates it |
 | `hooks.json` | generated | `.skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/hook-registry.json` | Yes. `sync-hook-registrations.cjs --check` reports a file that differs from the registry |
 | `config.toml` | authored | none | No. No generator writes it |
-| `manual-testing-playbook` | whole-folder relative link | `.skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook` | No. Nothing to keep in step |
+| `manual-testing-playbook` | whole-folder relative link | `.skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook` | No. Nothing to keep in step |
 | `repo-rules` | whole-folder relative link | `../.skilled/repo-rules` | No. Nothing to keep in step |
 | `README.md` | authored | none | No. It describes the folder for a user |
 | `SYNC.md` | authored | none | No. Nothing generates it |

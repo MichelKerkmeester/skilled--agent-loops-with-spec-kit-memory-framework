@@ -125,13 +125,13 @@ This lineage is explicitly **NOT** trying to:
 
 ### Run 1 verdict (baseline to diverge FROM, not re-confirm)
 - **Keep** sk-prompt (catch-all scoring anchor, fresh route-gold receipts).
-- **Flip → null** for cli-external-orchestration (runtime-dependent), system-deep-loop (vestigial), mcp-tooling (defer-with-suggestion already), sk-design (over-emission bug).
+- **Flip → null** for system-cli-orchestration (runtime-dependent), system-deep-loop (vestigial), mcp-tooling (defer-with-suggestion already), sk-design (over-emission bug).
 - **Reframe:** `defaultMode` is a defer-time suggestion + catch-all scoring anchor, NOT an auto-route (no hub auto-executes a child on zero-signal).
 - **Fallback rule:** null hub fallback should load the routing helper (`shared/references/smart_routing.md` + `mode-registry.json`), not a child or filler.
 - **Encoding:** add a third archetype "defer-routed keyword hub"; rename `defaultApplied`→`defaultConfigured`; one zero-signal route-gold fixture per hub.
 
 ### Source pointers (evidence anchors)
-- 7 parent hubs: `.opencode/skills/{sk-prompt,sk-code,sk-design,sk-doc,mcp-tooling,cli-external-orchestration,system-deep-loop}/SKILL.md`
+- 7 parent hubs: `.opencode/skills/{sk-prompt,sk-code,sk-design,sk-doc,mcp-tooling,system-cli-orchestration,system-deep-loop}/SKILL.md`
 - Benchmark replay: `router-replay.cjs` (exact-set gold; `defaultApplied` is a telemetry flag, not a selection).
 - Create-skill canon: `.opencode/skills/sk-doc/create-skill/assets/skill/parent_skill_hub_router_template.json` + schema.
 - Layer-0 advisor: `.opencode/skills/system-skill-advisor/` (MCP + `skill_advisor.py`).

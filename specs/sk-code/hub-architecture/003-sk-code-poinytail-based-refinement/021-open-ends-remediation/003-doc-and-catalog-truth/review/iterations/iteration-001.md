@@ -12,7 +12,7 @@ Correctness - logic errors, wrong return values, broken invariants, and whether 
 - Engine and gate: .skilled/skills/sk-doc/shared/scripts/frontmatter-version.mjs; .skilled/skills/sk-doc/shared/scripts/check-frontmatter-versions.sh
 - Consumers: .skilled/hooks/post-edit-quality/lib/post-edit-router.cjs; .skilled/hooks/post-edit-quality/README.md; .skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py
 - Validators: .skilled/skills/sk-doc/sk-create-feature-catalog/scripts/validate_catalog_package.py; .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs
-- Scanner: .skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs; .skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs
+- Scanner: .skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs
 - Standard and templates: .skilled/skills/sk-doc/sk-create-frontmatter/references/frontmatter-versioning.md; .skilled/skills/sk-doc/sk-create-frontmatter/assets/frontmatter-templates.md; .skilled/skills/sk-doc/changelog/v2.3.5.0.md
 - Tests: test-frontmatter-version.mjs; test_package_skill_regressions.py; sk-code-post-edit-quality.test.cjs; test-root-name-consumer-matrix.cjs (diff); validate-playbook-package.test.cjs; test_validate_catalog_package.py; test-cite-drift-scan.mjs
 - Corrected docs and strip sample: the four playbook/catalog files named in the review scope, plus sampled stripped child docs.
@@ -92,6 +92,6 @@ Four P2 findings, no P0 or P1. Per the iteration contract this is PASS with hasA
 
 ## Next Dimension
 
-security - focus candidates: the playbook backtick scanner's filesystem probing with path.resolve over untrusted tokens; the catalog validator's gitignore-driven path checks; the engine's --from-manifest JSON read path; and the citation scanner's subprocess and environment handling (jev stub, credential gating).
+security - focus candidates: the playbook backtick scanner's filesystem probing with path.resolve over untrusted tokens; the catalog validator's gitignore-driven path checks; the engine's --from-manifest JSON read path; and the citation scanner's subprocess and environment handling.
 
 Review verdict: PASS

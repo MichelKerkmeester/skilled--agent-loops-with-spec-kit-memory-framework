@@ -1,0 +1,45 @@
+All 20 files are scrubbed and verified. `LEFT: none`.
+
+What changed, per file:
+
+1. `005-changelog-version-keys/implementation-summary.md` — dropped the retired hub from the "hubs whose changelogs changed" list (four to three) and from the pending-bump handoff line.
+2. `deep-review-dashboard.md` — removed the two cli-classifier evidence paths from the iteration 4 ruled-out bullets.
+3. `iteration-003.md` — removed the cli-classifier version range from the hub bump enumeration (six hubs to five).
+4. `iteration-004.md` — removed two SOURCE list lines and scrubbed the mention from the R4-P2-001 Case and Evidence lines with their counts corrected.
+5. `review-report.md` — scrubbed the cli-classifier target from F-004 (six hubs to five, targets for four of them).
+6. `devin/deep-research-dashboard.md` — package list, progress row 1 (four packages to two), one dead-end bullet deleted whole, cli-jev dropped from the keyword bullet.
+7. `devin/deep-research-strategy.md` — the cli-classifier BLOCKED section deleted whole, the keyword-scan section and its ruled-out bullet rewritten, one ruled-out bullet deleted.
+8. `devin/iterations/iteration-001.md` — focus line, two action bullets, findings 1 and 2 deleted and the rest renumbered, one ruled-out bullet, dead-end line, two source lines and two "all four" phrases.
+9. `devin/research.md` — two per-package rows and one eliminated-alternative row deleted whole.
+10. `research/research.md` — two per-package coverage rows deleted whole.
+11. `research/resource-map.md` — two cited-path rows deleted whole.
+12. Eight `scratch/review-*.md` and `scratch/findings*.md` files — dropped the `JEV_FEATURES=0` prefix from the `validate_document.py` invocations, keeping every result claim.
+13. `002-cli-external-orchestration/spec.md` — the Predecessor row deleted, table otherwise unchanged.
+
+Two things I left alone and you should know about. First, numeric audit-scope counts that do not name the retired item stay as historical records, such as "the 28 packages" and "28 by luna, 28 by devin", because changing them cascades into cross-file totals and into out-of-scope JSON state files carrying the same finding titles. I adjusted a count only where the removed name and its enumeration sat in the same sentence. Second, 126 files elsewhere under `specs/sk-doc` still name the retired classifier and none are on my list.
+
+FILES: 
+specs/sk-doc/authoring-modes-and-playbooks/003-feature-catalog-template-anchor-deprecation/005-changelog-version-keys/implementation-summary.md
+specs/sk-doc/authoring-modes-and-playbooks/003-feature-catalog-template-anchor-deprecation/008-remediation-deep-review/review/deep-review-dashboard.md
+specs/sk-doc/authoring-modes-and-playbooks/003-feature-catalog-template-anchor-deprecation/008-remediation-deep-review/review/iterations/iteration-003.md
+specs/sk-doc/authoring-modes-and-playbooks/003-feature-catalog-template-anchor-deprecation/008-remediation-deep-review/review/iterations/iteration-004.md
+specs/sk-doc/authoring-modes-and-playbooks/003-feature-catalog-template-anchor-deprecation/008-remediation-deep-review/review/review-report.md
+specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/003-conversation-adoption-research/research/lineages/devin/deep-research-dashboard.md
+specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/003-conversation-adoption-research/research/lineages/devin/deep-research-strategy.md
+specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/003-conversation-adoption-research/research/lineages/devin/iterations/iteration-001.md
+specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/003-conversation-adoption-research/research/lineages/devin/research.md
+specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/003-conversation-adoption-research/research/research.md
+specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/003-conversation-adoption-research/research/resource-map.md
+specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-cli-external-orchestration/002-cli-claude-code/scratch/review-2.md
+specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-cli-external-orchestration/003-cli-codex/scratch/review-1.md
+specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-cli-external-orchestration/spec.md
+specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/005-mcp-tooling/003-mcp-chrome-devtools/scratch/review-2.md
+specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/005-mcp-tooling/007-mcp-notion/scratch/findings-2.md
+specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/005-mcp-tooling/007-mcp-notion/scratch/findings.md
+specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/006-sk-code/005-sk-code-review/scratch/review-1.md
+specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/006-sk-code/006-sk-code-skilled/scratch/review-1.md
+specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/006-sk-code/006-sk-code-skilled/scratch/review-4.md
+
+LEFT: none
+
+Your call now: decide whether the remaining 126 `specs/sk-doc` files that still name the retired classifier get their own dispatch, since none of them were in my scope.

@@ -116,16 +116,16 @@
     ],
     "causal_summary": "A captured external-AI conversation (`lumo.md`) claims that Reasonix — a DeepSeek-native CLI agent — is engineered around prefix caching (asserting a ~99.8% cache-hit rate and a single-day cost drop from ~$61 to ~$12), while Pi offers provider-agnostic caching plus a `pi-cache-optimizer` extension",
     "created_at": "2026-08-06T09:15:11.929Z",
-    "last_save_at": "2026-11-15T07:08:32.849Z",
+    "last_save_at": "2026-12-11T15:08:50.457Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md"
     ],
-    "source_fingerprint": "sha256:1bac891730310871c43d7738eaab1150e5455c557cc5b4fbb0bceabb40cf0eab",
+    "source_fingerprint": "sha256:ad82c2cd110ed219dde44e510faebfa17ce53a5e6f7199a271241ac962c410de",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b5d943f45e95f99bb2669f88b76b3294266b11071b7d9b14f7c7561973f4232b"
+      "spec.md": "fdde32a1e5db529931af56d82d84f2b266ec63348e4c33ff5fd9cb908e79affe"
     },
     "last_active_child_id": "hooks/008-pi-caching-like-reasonix/005-verification-and-decision-reconciliation",
     "last_active_at": null

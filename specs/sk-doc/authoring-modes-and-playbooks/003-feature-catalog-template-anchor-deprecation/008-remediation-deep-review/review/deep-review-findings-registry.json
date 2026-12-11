@@ -738,22 +738,6 @@
     },
     {
       "iteration": 4,
-      "id": "SL-001",
-      "dimension": "maintainability",
-      "targetRefs": [
-        ".skilled/skills/**/changelog/v*.md"
-      ],
-      "bugClass": "changelog_version_hygiene",
-      "disposition": "ruled_out",
-      "rationale": "UNKNOWN",
-      "evidenceRefs": [
-        "specs/sk-doc/066-feature-catalog-template-anchor-deprecation/003-feature-catalog-findings/implementation-summary.md:105",
-        ".skilled/skills/cli-classifier/changelog/v0.8.1.0.md:1"
-      ],
-      "reason": "Every sampled entry is one patch above the previous latest with a matching key and no duplicates."
-    },
-    {
-      "iteration": 4,
       "id": "SL-002",
       "dimension": "maintainability",
       "targetRefs": [
@@ -766,24 +750,6 @@
         "specs/sk-doc/066-feature-catalog-template-anchor-deprecation/008-remediation-deep-review/review/iterations/iteration-001.md:1"
       ],
       "reason": "No in-scope residual beyond R1-P2-001; the 3 head -c 600 suspects were false positives (keys present)."
-    },
-    {
-      "iteration": 4,
-      "id": "SL-004",
-      "dimension": "maintainability",
-      "targetRefs": [
-        ".skilled/bin/lib/compiled-routing/013-live-activation/activation/*/manifest.json",
-        ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
-        ".hermes/skills/**"
-      ],
-      "bugClass": "derived_artifact_drift",
-      "disposition": "ruled_out",
-      "rationale": "UNKNOWN",
-      "evidenceRefs": [
-        ".skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-classifier/manifest.json:1",
-        ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json:1"
-      ],
-      "reason": "No drift found; receipts record trigger index --check and compiled-route-guard PASS."
     },
     {
       "iteration": 4,
@@ -1159,22 +1125,6 @@
     },
     {
       "iteration": 4,
-      "id": "SL-001",
-      "dimension": "maintainability",
-      "targetRefs": [
-        ".skilled/skills/**/changelog/v*.md"
-      ],
-      "bugClass": "changelog_version_hygiene",
-      "disposition": "ruled_out",
-      "rationale": "UNKNOWN",
-      "evidenceRefs": [
-        "specs/sk-doc/066-feature-catalog-template-anchor-deprecation/003-feature-catalog-findings/implementation-summary.md:105",
-        ".skilled/skills/cli-classifier/changelog/v0.8.1.0.md:1"
-      ],
-      "proof": "Every sampled entry is one patch above the previous latest with a matching key and no duplicates."
-    },
-    {
-      "iteration": 4,
       "id": "SL-002",
       "dimension": "maintainability",
       "targetRefs": [
@@ -1187,24 +1137,6 @@
         "specs/sk-doc/066-feature-catalog-template-anchor-deprecation/008-remediation-deep-review/review/iterations/iteration-001.md:1"
       ],
       "proof": "No in-scope residual beyond R1-P2-001; the 3 head -c 600 suspects were false positives (keys present)."
-    },
-    {
-      "iteration": 4,
-      "id": "SL-004",
-      "dimension": "maintainability",
-      "targetRefs": [
-        ".skilled/bin/lib/compiled-routing/013-live-activation/activation/*/manifest.json",
-        ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
-        ".hermes/skills/**"
-      ],
-      "bugClass": "derived_artifact_drift",
-      "disposition": "ruled_out",
-      "rationale": "UNKNOWN",
-      "evidenceRefs": [
-        ".skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-classifier/manifest.json:1",
-        ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json:1"
-      ],
-      "proof": "No drift found; receipts record trigger index --check and compiled-route-guard PASS."
     },
     {
       "iteration": 4,

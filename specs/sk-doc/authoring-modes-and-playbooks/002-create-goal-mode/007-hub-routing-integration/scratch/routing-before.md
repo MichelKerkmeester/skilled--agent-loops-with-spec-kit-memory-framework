@@ -434,7 +434,7 @@ JSON, plus each exit code) follows.
     "compiledRoute": null
   },
   {
-    "skillId": "cli-external-orchestration",
+    "skillId": "system-cli-orchestration",
     "score": 0.104206,
     "confidence": 0.82,
     "compiledRoute": {
@@ -476,7 +476,7 @@ JSON, plus each exit code) follows.
 ```json
 [
   {
-    "skillId": "cli-external-orchestration",
+    "skillId": "system-cli-orchestration",
     "score": 0.171599,
     "confidence": 0.95,
     "compiledRoute": {
@@ -485,7 +485,7 @@ JSON, plus each exit code) follows.
           "backendKind": "cli-dispatch",
           "packetId": "cli-opencode",
           "packetKind": "workflow",
-          "skillId": "cli-external-orchestration",
+          "skillId": "system-cli-orchestration",
           "workflowMode": "cli-opencode"
         }
       ],
@@ -530,7 +530,7 @@ JSON, plus each exit code) follows.
 ```json
 [
   {
-    "skillId": "cli-external-orchestration",
+    "skillId": "system-cli-orchestration",
     "score": 0.152444,
     "confidence": 0.95,
     "compiledRoute": {
@@ -539,7 +539,7 @@ JSON, plus each exit code) follows.
           "backendKind": "cli-dispatch",
           "packetId": "cli-cursor",
           "packetKind": "workflow",
-          "skillId": "cli-external-orchestration",
+          "skillId": "system-cli-orchestration",
           "workflowMode": "cli-cursor"
         }
       ],

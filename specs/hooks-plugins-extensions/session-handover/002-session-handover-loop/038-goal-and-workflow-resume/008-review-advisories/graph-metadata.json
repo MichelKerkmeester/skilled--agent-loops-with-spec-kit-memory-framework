@@ -46,7 +46,7 @@
       "implementation-summary.md",
       ".opencode/plugins/opencode-goal.js",
       ".opencode/plugins/tests/opencode-goal-lifecycle.test.cjs",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
       "scratch/red-a.txt",
       "scratch/green-a.txt",
       "scratch/red-b.txt",
@@ -115,7 +115,7 @@
       {
         "name": "goal-hook.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
         "source": "derived"
       },
       {
@@ -205,7 +205,7 @@
     ],
     "causal_summary": "The Claude start claim can report `PostToolUse` when a startup payload carries no `hookeventname`",
     "created_at": "2026-11-13T05:02:29Z",
-    "last_save_at": "2026-11-15T14:28:42.552Z",
+    "last_save_at": "2026-12-11T15:08:50.705Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,14 +217,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:0a17b168892fa0ef0219cc799a86f6de85b55cce25c79f83c31e6880f362a373",
+    "source_fingerprint": "sha256:b2a857e21500cf118cfb530b43b875ffa49f0941c95da0cb89fc0886d940617d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "a17d5e86ff582c730a1269d0d23803670f380c57473ad69c7d257f0711757ede",
       "plan.md": "98827557888739aa1974456bb1e4bede4d977ef785a85a0a5a92c06cb5db2bd7",
       "tasks.md": "6495ba6fcf3c1b51aad3a461421f9534bafdcdd72fed69e5b1d7f15bbec01d0b",
       "decision-record.md": "59283fe79e738e54b5ecf12483bec346e7d1017acbd30727cfa48c59ef901622",
-      "implementation-summary.md": "55e658fecce4e0b38d8b366ee3fa0773203f497af22907a544cff725ada6dfe2"
+      "implementation-summary.md": "1072b385240814a76a597283711f8288a542300b71a18c3968256858854d5ba2"
     },
     "last_active_at": null
   }

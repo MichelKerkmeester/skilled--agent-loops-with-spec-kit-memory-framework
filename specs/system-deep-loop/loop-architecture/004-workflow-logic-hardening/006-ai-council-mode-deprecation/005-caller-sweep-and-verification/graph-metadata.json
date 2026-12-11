@@ -46,7 +46,6 @@
       ".opencode/plugins/tests/system-deep-loop-guard.test.cjs",
       ".skilled/commands/doctor/scripts/parent-skill-check.cjs",
       ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
-      ".skilled/hooks/task-dispatch/lib/dispatch-guard.cjs",
       ".skilled/skills/README.txt",
       ".skilled/skills/.state/loop-guard/README.md",
       ".skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md",
@@ -112,12 +111,6 @@
         "name": "trigger-index.json",
         "kind": "config",
         "path": ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
-        "source": "derived"
-      },
-      {
-        "name": "dispatch-guard.cjs",
-        "kind": "file",
-        "path": ".skilled/hooks/task-dispatch/lib/dispatch-guard.cjs",
         "source": "derived"
       },
       {
@@ -197,11 +190,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Pattern Sweep",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Files outside the three owning skills still name `/deep:ai-council` and the `deep-ai-council` packet: the Gate 3 classifier resume phrase, a dispatch guard comment, plugin guard fixtures, spec-kit tests of deleted packet scripts, CLI skill docs, `sk-doc` templates, CI path filters, two environment variables and the root README",
     "created_at": "2026-11-14T20:19:52Z",
-    "last_save_at": "2026-11-15T00:22:49.912Z",
+    "last_save_at": "2026-12-11T15:09:17.373Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,13 +211,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3ec088dffd5c85cc2ad7ff84749e81ff4c725f767d67f5b5df30aacda0c087b6",
+    "source_fingerprint": "sha256:798db289be0cc3180d882d31439bf0f38d264edee7d28f1dac70680f2db45416",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "1f7e2ebc3feb07ba13cd2fdfc712de0b201836846369062931f6bcf6fd9fcc58",
-      "plan.md": "36cc0e769ddde260c0e5e19f1ceb59301d45bebbb606ddedbb72bed563479245",
-      "tasks.md": "2a914047aac77ec8f609913ff07041f44c1ef06d64c2168fa8232f2c67ac2594",
-      "implementation-summary.md": "92f45c66d7d49fd0c002e2872e8793119f8b6d542a8acd070a3d0eec82a73f77"
+      "spec.md": "2250c9ae5f7fa74bb383f9e68a271200f906eb551ea9665c4af29af272b57fbb",
+      "plan.md": "c4b121362a5c3a2ad3914f1b22ccdf87f8b700139060daa16a31cd3f36ab7aba",
+      "tasks.md": "95f50d93a213162ad7675d87ff7d5b270675de756244e45e18e2031f49bfc5b3",
+      "implementation-summary.md": "7a738f97ee0e5c2325e3472b07697c11c49a3572ef21e876835ec3acf1358155"
     },
     "last_active_at": null
   }

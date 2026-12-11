@@ -152,7 +152,7 @@ Design points the table does not show:
 
 Both patterns over tracked files with `specs/` excluded, at commit `44251c5befd`: the identifier pattern matches 279 files, the prose pattern 163, and their union is 332. Of those, 23 sit in changelog folders. By area: advisor 175, spec-kit 82, `.skilled/commands` 24, sk-doc 9, sk-design 9, `.skilled/changelog` 9, `.skilled/bin` 6, sk-code 4, deep-loop 3, and nine areas with one or two each. Under `specs/`, 7,541 tracked files match. [INFERENCE: `git grep -l -i -E` counts this run, exit 0]
 
-Two cautions on these numbers. The identifier pattern here uses `vec_cmd_` where iteration 4 used `vec_cmd_768`, and it includes the doctor folder, so 279 does not equal iteration 4's 262. And one file under `.skilled/skills/cli-classifier` matches; it is in no earlier inventory and was not opened.
+One caution on these numbers. The identifier pattern here uses `vec_cmd_` where iteration 4 used `vec_cmd_768`, and it includes the doctor folder, so 279 does not equal iteration 4's 262.
 
 ### F11. The residue check design
 
@@ -227,7 +227,7 @@ All five key questions are answered. These checks are for the implementer:
 - Does any routing corpus row expect the embedder command (F3)?
 - Does `/doctor:env` have a remove mode (F7)?
 - Does `generate-leaf-manifest.cjs` also write `leaf-aliases.json` (F2)?
-- Unread: `watcher.md` 22, the one `cli-classifier` match, `content-normalizer.ts` and `trigger-extractor.vitest.ts` (F10, F12).
+- Unread: `watcher.md` 22, `content-normalizer.ts` and `trigger-extractor.vitest.ts` (F10, F12).
 - The seven operator decisions in F14.
 
 ## Ruled Out

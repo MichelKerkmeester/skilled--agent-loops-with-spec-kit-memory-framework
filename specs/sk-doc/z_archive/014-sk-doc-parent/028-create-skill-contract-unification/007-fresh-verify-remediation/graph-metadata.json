@@ -44,8 +44,7 @@
       "spec.md",
       "plan.md",
       "tasks.md",
-      "implementation-summary.md",
-      ".opencode/skills/system-skill-advisor/SKILL.md"
+      "implementation-summary.md"
     ],
     "entities": [
       {
@@ -70,12 +69,6 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "SKILL.md",
-        "kind": "doc",
-        "path": ".opencode/skills/system-skill-advisor/SKILL.md",
         "source": "derived"
       },
       {
@@ -191,11 +184,17 @@
         "kind": "proper_noun",
         "path": "implementation-summary.md",
         "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "A fresh Sonnet-5 xhigh review of all 46 SKILL.md surfaced 11 pre-existing content defects (none from the prior conformance sweep); this phase remediates them and closes the packetKind:surface validator gap, each fix re-verified by a fresh Sonnet-5 xhigh agent.",
     "created_at": "2026-07-14T07:00:03.277Z",
-    "last_save_at": "2026-11-10T05:26:45.437Z",
+    "last_save_at": "2026-12-11T15:08:58.999Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -204,13 +203,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:875ac6c7f865b898630987b13dbf199d5f4a2d075bea0ddc55edffaa8208b6fc",
+    "source_fingerprint": "sha256:fb6b2fd152cf817c2105599ecf636fe988142f17e770da2761d35e9de7e49624",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "a7dc16a83e4c18cf42251e5ba971fe0da19b9faebf1f29b98d547da7ba0b8ad6",
+      "spec.md": "9b34abd646da5c9f9ab37fcdc64e5e2de983c0256015cda43dc5269bb5883bb4",
       "plan.md": "fd722344b32523dec07f785ec78547febc9c83bc7c16a9a5c4fb402cdbc47ad8",
-      "tasks.md": "61758aa504839f04cc6d95dbcb01425c95cf0e8be3466972bf1adb27abae6e6b",
-      "implementation-summary.md": "5db6c2640e0971297e45d276a7285fa79f4bb94bbbcc86924ad99c672cb7e920"
+      "tasks.md": "f6e659fbaa5e40c691cede481159ed7d284f313cd30700187ed82cfe17b14e22",
+      "implementation-summary.md": "4c989af8d2add6a9cf969511452d685bb825abef3c37a3b46f44e81abc0625ec"
     },
     "last_active_child_id": null,
     "last_active_at": null

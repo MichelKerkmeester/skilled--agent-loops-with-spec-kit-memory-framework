@@ -23,10 +23,10 @@ Complete Map A: 208 internal `.opencode` links and 29 `specs/` links — the sec
 
 | link | raw target | resolves into `.opencode` | post-move target | origin | class |
 |---|---|---|---|---|---|
-| `.opencode/changelog/cli-external-orchestration/cli-claude-code` | `../../skills/cli-external-orchestration/cli-claude-code/changelog` | yes | travels intact — relative target inside the moved tree | hand-made | none |
-| `.opencode/changelog/cli-external-orchestration/cli-codex` | `../../skills/cli-external-orchestration/cli-codex/changelog` | yes | travels intact — relative target inside the moved tree | hand-made | none |
-| `.opencode/changelog/cli-external-orchestration/cli-opencode` | `../../skills/cli-external-orchestration/cli-opencode/changelog` | yes | travels intact — relative target inside the moved tree | hand-made | none |
-| `.opencode/changelog/cli-external-orchestration/parent` | `../../skills/cli-external-orchestration/changelog` | yes | travels intact — relative target inside the moved tree | hand-made | none |
+| `.opencode/changelog/system-cli-orchestration/cli-claude-code` | `../../skills/system-cli-orchestration/cli-claude-code/changelog` | yes | travels intact — relative target inside the moved tree | hand-made | none |
+| `.opencode/changelog/system-cli-orchestration/cli-codex` | `../../skills/system-cli-orchestration/cli-codex/changelog` | yes | travels intact — relative target inside the moved tree | hand-made | none |
+| `.opencode/changelog/system-cli-orchestration/cli-opencode` | `../../skills/system-cli-orchestration/cli-opencode/changelog` | yes | travels intact — relative target inside the moved tree | hand-made | none |
+| `.opencode/changelog/system-cli-orchestration/parent` | `../../skills/system-cli-orchestration/changelog` | yes | travels intact — relative target inside the moved tree | hand-made | none |
 | `.opencode/changelog/mcp-code-mode` | `../skills/mcp-code-mode/changelog` | yes | travels intact — relative target inside the moved tree | hand-made | none |
 | `.opencode/changelog/mcp-tooling/mcp-aside-devtools` | `../../skills/mcp-tooling/mcp-aside-devtools/changelog` | yes | travels intact — relative target inside the moved tree | hand-made | none |
 | `.opencode/changelog/mcp-tooling/mcp-chrome-devtools` | `../../skills/mcp-tooling/mcp-chrome-devtools/changelog` | yes | travels intact — relative target inside the moved tree | hand-made | none |
@@ -178,7 +178,7 @@ Complete Map A: 208 internal `.opencode` links and 29 `specs/` links — the sec
 | `.opencode/install-guides/MCP - Skill Advisor.md` | `../skills/system-skill-advisor/INSTALL-GUIDE.md` | yes | travels intact — relative target inside the moved tree | hand-made | none |
 | `.opencode/install-guides/install-scripts/install-chrome-devtools.sh` | `../../skills/mcp-tooling/mcp-chrome-devtools/scripts/install.sh` | yes | travels intact — relative target inside the moved tree | hand-made | none |
 | `.opencode/install-guides/install-scripts/install-code-mode.sh` | `../../skills/mcp-code-mode/scripts/install.sh` | yes | travels intact — relative target inside the moved tree | hand-made | none |
-| `.opencode/manual-testing-playbook` | `skills/cli-external-orchestration/cli-opencode/manual-testing-playbook` | yes | travels intact — relative target inside the moved tree | hand-made | none |
+| `.opencode/manual-testing-playbook` | `skills/system-cli-orchestration/cli-opencode/manual-testing-playbook` | yes | travels intact — relative target inside the moved tree | hand-made | none |
 | `.opencode/plugins/sk-vision.js` | `../skills/sk-vision/vision-runtime/dist/plugin.js` | yes | dangling today — moves with tree, still dangling | hand-made | regenerate |
 | `.opencode/skills/mcp-code-mode/mcp-server/README.md` | `../README.md` | yes | travels intact — relative target inside the moved tree | hand-made | none |
 | `.opencode/skills/sk-code/sk-code-mobile-cli/references/workflow-debug.md` | `../../shared/references/workflow-debug.md` | yes | travels intact — relative target inside the moved tree | hand-made | none |

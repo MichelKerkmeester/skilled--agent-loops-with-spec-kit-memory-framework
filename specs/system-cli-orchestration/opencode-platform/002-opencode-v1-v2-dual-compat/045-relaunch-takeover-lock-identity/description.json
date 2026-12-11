@@ -1,0 +1,32 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/045-relaunch-takeover-lock-identity",
+  "description": "`.github/workflows/hooks-node-tests.yml` failed `killer leaves a takeover directory a contender replaced while it was held` in `killer.test.cjs` on",
+  "keywords": [
+    "github",
+    "workflows",
+    "hooks-node-tests",
+    "yml",
+    "failed",
+    "killer",
+    "leaves",
+    "takeover",
+    "directory",
+    "contender",
+    "replaced",
+    "while",
+    "held",
+    "test",
+    "cjs"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.596Z",
+  "specId": "045",
+  "folderSlug": "relaunch-takeover-lock-identity",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

@@ -761,7 +761,6 @@ stdout | ../system-deep-loop/runtime/tests/integration/deep-research-postflip-fa
  ✓ runtime/tests/validation-optional-anchors.vitest.ts (1 test) 1300ms
      ✓ does not require optional L2 spec and plan anchors for ANCHORS_VALID  1300ms
  ✓ ../system-deep-loop/runtime/tests/unit/score-fanout-pairs.vitest.ts (42 tests) 1403ms
-     ✓ writes one Jev report and one call record per arm request  530ms
  ✓ ../system-deep-loop/runtime/tests/integration/divergent-pivot.vitest.ts (14 tests) 1282ms
  ✓ ../system-deep-loop/runtime/tests/integration/council-graph-value-scenarios.vitest.ts (6 tests) 1221ms
  ✓ ../system-deep-loop/runtime/tests/unit/deep-review-recovery-baseline-drain.vitest.ts (2 tests) 1108ms

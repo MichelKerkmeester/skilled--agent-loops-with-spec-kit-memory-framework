@@ -3,7 +3,7 @@ title: "Feature Specification: cli hub doc version reconciliation"
 description: "[What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]"
 trigger_phrases:
   - "cli hub doc version reconciliation"
-  - "the cli external orchestration hub carries 363 versioned"
+  - "the system cli orchestration hub carries 363 versioned"
 importance_tier: "normal"
 contextType: "general"
 ---
@@ -32,7 +32,7 @@ contextType: "general"
 
 ### Problem Statement
 
-The `cli-external-orchestration` hub carries 363 versioned docs. 350 of them declared an `X.Y`
+The `system-cli-orchestration` hub carries 363 versioned docs. 350 of them declared an `X.Y`
 version era that did not match their own skill: playbook rows and references sat at `1.0.0.0` or
 `1.1.0.x` while their owning `SKILL.md` had moved to `1.4.5.0`, `1.5.0.0` or `1.9.0.0`. A reader
 checking which era a doc belonged to was told the wrong answer.
@@ -54,7 +54,7 @@ Every doc in the hub declares the era of the skill it belongs to.
 
 ### In Scope
 
-- The 363 versioned docs under `.opencode/skills/cli-external-orchestration/`, reconciled by
+- The 363 versioned docs under `.opencode/skills/system-cli-orchestration/`, reconciled by
   `frontmatter-version.mjs apply`.
 
 ### Out of Scope
@@ -69,7 +69,7 @@ Every doc in the hub declares the era of the skill it belongs to.
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.opencode/skills/cli-external-orchestration/**` | Modify | 355 `version:` fields, by generator |
+| `.opencode/skills/system-cli-orchestration/**` | Modify | 355 `version:` fields, by generator |
 <!-- /ANCHOR:scope -->
 
 ---

@@ -67,7 +67,7 @@ Scripts need deterministic syntax: assignment names, fenced-block boundaries, va
 
 ## 8. RQ-4: Hub Router Integration Without Replay Projection Drift
 
-Seven hubs already have root ROUTER.md files: cli-classifier, cli-external-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, and system-deep-loop. The measured MACHINE ROUTER sections in those hubs contain no INTENT_SIGNALS, INTENT_MODEL, RESOURCE_MAP, or DEFAULT_RESOURCE assignment rows. The design hub illustrates the split between SKILL.md and existing root router (.skilled/skills/sk-design/SKILL.md:154-173; .skilled/skills/sk-design/ROUTER.md:17-60).
+Six hubs already have root ROUTER.md files: system-cli-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, and system-deep-loop. The measured MACHINE ROUTER sections in those hubs contain no INTENT_SIGNALS, INTENT_MODEL, RESOURCE_MAP, or DEFAULT_RESOURCE assignment rows. The design hub illustrates the split between SKILL.md and existing root router (.skilled/skills/sk-design/SKILL.md:154-173; .skilled/skills/sk-design/ROUTER.md:17-60).
 
 Merge the moved hub instructions into a separate named prose section of each existing root ROUTER.md. Keep the existing stage-two assignment block and its values as the only replay projection source. Do not append a second map or duplicate assignment block. router-replay-lib.cjs:652-676, leaf-route-replay.cjs:117-128,323-345, root-router-contract.cjs:578-613, and registry-compiler.cjs:327-348 read or validate the hub root router. Regression tests should compare the projected route result before and after while allowing source provenance hashes to refresh.
 

@@ -1,5 +1,4 @@
-OK   cli-classifier               declared= 40 wrong-hub=  0 outranked=  0 no-reach=  0 allowed=  0 probe-error=  0 stale=  0 operator-local=  0
-OK   cli-external-orchestration   declared=107 wrong-hub=  0 outranked=  0 no-reach=  0 allowed=  0 probe-error=  0 stale=  0 operator-local=  0
+OK   system-cli-orchestration   declared=107 wrong-hub=  0 outranked=  0 no-reach=  0 allowed=  0 probe-error=  0 stale=  0 operator-local=  0
 FAIL mcp-browser-use              declared= 71 wrong-hub=  0 outranked=  1 no-reach=  0 allowed=  0 probe-error=  0 stale=  0 operator-local=  0
        outranked  core web vitals                            sk-code=0.9500, mcp-browser-use=0.9161
 OK   mcp-tooling                  declared=100 wrong-hub=  0 outranked=  0 no-reach=  0 allowed=  0 probe-error=  0 stale=  0 operator-local=  0

@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration/007-cli-opencode",
+  "spec_folder": "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration/007-cli-opencode",
+  "parent_id": "sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/002-system-cli-orchestration",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli opencode",
+      "phase 7 cli opencode",
+      "cli opencode plan",
+      "cli opencode tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "cli opencode implementation summary"
+    ],
+    "key_topics": [
+      "cli",
+      "opencode",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "scratch/findings.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/README.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/ROUTER.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/assets/prompt-quality-card.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/assets/prompt-templates.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/context-budget.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/install-and-versions.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/integration-patterns.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/opencode-tools.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/permissions-matrix.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "findings.md",
+        "kind": "doc",
+        "path": "scratch/findings.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "ROUTER.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/ROUTER.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "prompt-quality-card.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/assets/prompt-quality-card.md",
+        "source": "derived"
+      },
+      {
+        "name": "prompt-templates.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/assets/prompt-templates.md",
+        "source": "derived"
+      },
+      {
+        "name": "agent-delegation.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-reference.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md",
+        "source": "derived"
+      },
+      {
+        "name": "context-budget.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/context-budget.md",
+        "source": "derived"
+      },
+      {
+        "name": "destructive-scope-violations.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md",
+        "source": "derived"
+      },
+      {
+        "name": "install-and-versions.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/install-and-versions.md",
+        "source": "derived"
+      },
+      {
+        "name": "integration-patterns.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/integration-patterns.md",
+        "source": "derived"
+      },
+      {
+        "name": "opencode-tools.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/opencode-tools.md",
+        "source": "derived"
+      },
+      {
+        "name": "permissions-matrix.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/permissions-matrix.md",
+        "source": "derived"
+      },
+      {
+        "name": "providers-and-models.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The docs of the `.skilled/skills/system-cli-orchestration/cli-opencode` mode were never read as a whole for readability, layout and structure",
+    "created_at": "2026-11-04T07:16:24Z",
+    "last_save_at": "2026-12-11T15:08:55.110Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:ea8fbbedfd79024b7a9c21b811ef48a7d4fafbd28259177ab060c5fa9358b776",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "f169de359db629d83317a1055ce2e0245d43d4ff53caceae874201ff15bb0eaf",
+      "plan.md": "47d2062844e382dc7dc0f0b195c98b80cdd72e792e3f7bb3e686a48a0f3aa09d",
+      "tasks.md": "ffdbc06f07444765b14f98d068bcffbee66e0ee6688c55d6b02619979419e74a",
+      "implementation-summary.md": "ffe739aa7e0fb81334e77a95ae3d36091abad0c941d8a9857e9472105364a9a3"
+    },
+    "last_active_at": null
+  }
+}

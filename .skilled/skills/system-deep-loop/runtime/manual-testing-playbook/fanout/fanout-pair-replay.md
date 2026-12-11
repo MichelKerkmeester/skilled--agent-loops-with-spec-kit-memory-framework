@@ -1,7 +1,7 @@
 ---
 title: "DLR-059 -- Fan-out pair replay: census and label gate"
 description: "Validate the fan-out pair replay in score-fanout-pairs.cjs: the zero-call default census and the label-gate stop under 40 labeled pairs."
-version: 1.9.0.0
+version: 1.9.1.0
 ---
 
 # DLR-059 -- Fan-out pair replay: census and label gate
@@ -16,10 +16,10 @@ Validates the zero-call census and the gate lines in `score-fanout-pairs.cjs`.
 
 ### Why This Matters
 
-The census shows the merge's own decision on every candidate duplicate pair before any
-backend is scored. It must do that with zero model calls and zero files written. The
-label gate then keeps a run below 40 labeled pairs from spending any call. No run has
-printed a `verdict` line, so this scenario claims none.
+The census shows the merge's own decision on every candidate duplicate pair with zero
+model calls and zero files written. The label gate then reports whether the labeled
+sample is large enough to open a comparison, and a run below 40 labeled pairs or 10
+labeled cross-body pairs stops there.
 
 ---
 
@@ -29,7 +29,7 @@ printed a `verdict` line, so this scenario claims none.
 - Layer partition: offline fan-out pair replay.
 - Real user request: `Run the fan-out pair replay census and confirm it stops at the label gate without calling a backend.`
 - Expected signals: The census prefixes `runs:`, `pairs:`, `class near-line:`, `class cross-body:` and `merge decisions:` on stdout. The final line `stop: fewer than 40 labeled pairs`. Exit 0 from both commands and no file written by the census run.
-- Pass/fail: PASS only if the census run exits 0 with its census prefixes and ends `stop: fewer than 40 labeled pairs` and the test run exits 0 with 37 tests passing. FAIL otherwise.
+- Pass/fail: PASS only if the census run exits 0 with its census prefixes and ends `stop: fewer than 40 labeled pairs` and the test run exits 0 with 27 tests passing. FAIL otherwise.
 
 ---
 
@@ -60,7 +60,7 @@ for each loop, then `merge undecidable: <n>`. The run ends on `stop: fewer than 
 pairs` because no labels are filled in. The counts read the live tree so a later run may
 differ.
 
-Command 2 reports 37 tests passing with exit 0. `label reader stops under 40 pairs` asserts
+Command 2 reports 27 tests passing with exit 0. `label reader stops under 40 pairs` asserts
 `stop: fewer than 40 labeled pairs`, `label reader stops under 10 cross-body` asserts
 `stop: fewer than 10 labeled cross-body pairs`, and `no headroom above 90 percent` asserts
 `no headroom`.
@@ -75,7 +75,8 @@ Command 2 reports 37 tests passing with exit 0. `label reader stops under 40 pai
 
 ### Failure Triage
 
-- Exit 2 before any census line: a switch was missing its value or `--jev` ran without `--out <dir>`, which prints `--jev needs --out <dir> so every call is recorded` and refuses before the census.
+- Exit 2 from a switch: an option the script does not know, or one missing its value, prints that parse error and the usage line before any census line.
+- Exit 2 after the census lines: `--write-pair-sheet <path>` named a path inside the repository and printed `refusing to write the pair sheet inside the repository`, `--labels` named a file it could not read and printed `cannot read labels: <reason>`, or a labels row was malformed and printed `labels row <n>: ...`.
 
 ---
 
@@ -91,7 +92,7 @@ Command 2 reports 37 tests passing with exit 0. `label reader stops under 40 pai
 
 | File | Role |
 |---|---|
-| `tests/unit/score-fanout-pairs.vitest.ts` | 37 tests, including the label gate cases |
+| `tests/unit/score-fanout-pairs.vitest.ts` | 27 tests, including the label gate cases |
 
 ---
 

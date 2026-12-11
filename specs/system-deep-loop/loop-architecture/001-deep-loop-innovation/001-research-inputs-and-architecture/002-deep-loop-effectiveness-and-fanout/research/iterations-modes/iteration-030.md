@@ -287,7 +287,7 @@ exec
 .opencode/commands/deep/assets/compiled/deep_research.contract.md
 .opencode/commands/deep/assets/legacy/deep_research.body.md
 .opencode/commands/deep/research.md
-.opencode/skills/cli-external-orchestration/cli-opencode/manual_testing_playbook/agent_routing/deep_research_agent_iterations.md
+.opencode/skills/system-cli-orchestration/cli-opencode/manual_testing_playbook/agent_routing/deep_research_agent_iterations.md
 .opencode/skills/system-deep-loop/SKILL.md
 .opencode/skills/system-deep-loop/deep-ai-council/behavior_benchmark/baselines/claude-baseline.md
 .opencode/skills/system-deep-loop/deep-ai-council/behavior_benchmark/scenarios/ACB-005-orchestrate-handoff.md

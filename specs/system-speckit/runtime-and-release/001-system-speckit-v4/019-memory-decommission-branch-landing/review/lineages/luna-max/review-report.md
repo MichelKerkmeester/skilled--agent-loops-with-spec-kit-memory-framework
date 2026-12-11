@@ -57,7 +57,7 @@ an evidence hash, scope proof and affected-surface hints in that registry.
 | F002 | P2 | correctness | `lookup --limit` accepts malformed values despite its non-negative integer contract | `.opencode/skills/system-spec-kit/scripts/retrieval/lookup-trigger-index.mjs:254-261` |
 | F003 | P1 | security | Remote HF model-server auth token gates binding but is not enforced at the HTTP request boundary | `.opencode/bin/hf-model-server.cjs:166-193,827-909,942-955` |
 | F004 | P1 | traceability | `doctor-memory` names an absent `checklist.md#doctor-memory` evidence artifact | `.opencode/commands/doctor/assets/doctor-memory.yaml:34-40` |
-| F005 | P2 | maintainability | cli-codex stdin hard rule and default non-interactive example disagree | `.opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:7-10,207-218` |
+| F005 | P2 | maintainability | cli-codex stdin hard rule and default non-interactive example disagree | `.opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:7-10,207-218` |
 | F006 | P1 | correctness | Forced-depth completion accepts a gapped iteration filename set because it checks only count | `.opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:675-683,779-789,827-834` |
 | F007 | P1 | security | Post-dispatch write containment can be bypassed through a symlink beneath the artifact directory | `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/write-containment.ts:282-287,307-323,423-450` |
 | F008 | P2 | correctness | Doc-frontmatter harvest accepts a non-fence line as the closing delimiter | `.opencode/skills/system-skill-advisor/mcp-server/lib/skill-graph/doc-frontmatter.ts:93-98` |

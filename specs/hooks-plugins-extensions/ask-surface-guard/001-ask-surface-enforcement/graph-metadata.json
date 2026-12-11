@@ -205,7 +205,7 @@
     ],
     "causal_summary": "Agents end turns with a prose menu of lettered options and a closing question instead of calling the runtime's ask-question tool, so the operator has to type an answer to a question the runtime could have asked as a structured choice",
     "created_at": "2026-11-08T10:05:12Z",
-    "last_save_at": "2026-11-15T07:08:42.450Z",
+    "last_save_at": "2026-12-11T15:08:49.771Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,14 +216,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8d95d2deb8a9293755109542ebd331cb3a28258271ee7f88cd8baa8c0b9d1c48",
+    "source_fingerprint": "sha256:5027fd32e09d8159e4f6217a4f80488c2e7fa0de9ebe1db13f1dc7c007e32f63",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "1e660abcd145b3d5e1151a8018b95cccecc1971878637bc959c3fef724d3aec5",
-      "plan.md": "2a3bb9069e7187abc040232c8a38d4c5c5f2b152d389ab8598f8af6a818751eb",
+      "plan.md": "d5171e926e30ddc3e9e6f0e78f88fdfbbf0897501a1f834891d5160f823ca274",
       "tasks.md": "d961c536545db69cac21880dee966fe6fdcc041ed65034b1138021a783340815",
       "decision-record.md": "c97dabda684eda4e6037777ba5c72a72cddffd079cddd0d19a579902a25b8b8f",
-      "implementation-summary.md": "f47b2342a550c18422e4d53006091e08c585550b06eaef2a9c1f1ef0dfcce738"
+      "implementation-summary.md": "4efe60911c653fde467c296ecaa88fcab232521e625ce6b1e8571a190a4b918e"
     },
     "last_active_at": null
   }

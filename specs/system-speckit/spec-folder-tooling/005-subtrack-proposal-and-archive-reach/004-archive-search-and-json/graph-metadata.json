@@ -206,7 +206,7 @@
     ],
     "causal_summary": "An archived packet cannot be found or checked with the standard tools",
     "created_at": "2026-11-13T10:07:35Z",
-    "last_save_at": "2026-11-13T16:03:52.913Z",
+    "last_save_at": "2026-12-11T10:22:16.175Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:77aa2e8f77a8a7b0fe918caa6068c48b047520f2450637d7e6b8ddd069b81f9f",
+    "source_fingerprint": "sha256:e1bffd51a338adda2bb682347ba2eac06262b6a679d91e96826048e9a7e577a5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "b59d12b69548682ae3e048412a2a20aca7aeceb5f167c8c05942a3276228434e",
       "plan.md": "eb47343fedadb17921ac0cda35bf0c9a30079efa231ff7f353da64b2d2a9e772",
-      "tasks.md": "34ab26c2ce0bc46008c724ec72eac94a2ecce707c3cb470e7336284fe8733704",
-      "implementation-summary.md": "e3651e6a02e7da4f8c07e34773d28981764c72eb9d8d63ce376ac4d8cfda897b"
+      "tasks.md": "9cb6631e50a9cdb4b60dd280f41b55da1cca6a8c9642965ea454e28ef61cb550",
+      "implementation-summary.md": "9d00ec8064c837b7b9ad98224cd50a76cca9673e597bc2844f3254557aa02991"
     },
     "last_active_at": null
   }

@@ -208,7 +208,7 @@
     ],
     "causal_summary": "A model that reads the hook brief sees `use command-speckit-save` or `use command-spec-kit-plan`, a raw scorer id that names no slash command and no policy",
     "created_at": "2026-11-12T12:27:36Z",
-    "last_save_at": "2026-11-29T20:03:26.939Z",
+    "last_save_at": "2026-12-11T15:09:18.662Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,10 +219,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:7ecd2d02451de2b35d0e09739f6b83a326a35549da01bf5f2dcd4ca843bd1579",
+    "source_fingerprint": "sha256:36441c3dfb19e8fc66741b55f3f942edb72d7071ab0fc94fdfab865c8ea5b09b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "7e76c1637a970415c9d7389c2cd84bf529776b630557c8bb3577ea5fbc622817",
+      "spec.md": "3df0c876545a213dc71bad7fc79fc35cece48c7445a20fea39fd95e72a79023f",
       "plan.md": "ff6f6fbe9098c100a7754015acd5a61ee17528240b13bcc57b448fc64c356719",
       "tasks.md": "022a12743a32ef34518aa0b9753bd3c6853d659ab5e1b0198c335e8361d82802",
       "implementation-summary.md": "d24988b11e862a482c0271a28ecdb78c194c4e29117c2113d65ad4b3624b7ee5"

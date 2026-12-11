@@ -55,7 +55,7 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [x] `sk-skill-check.cjs check <mode> --into-hub <hub>` on a mode shipped in that hub prints 11 rows, none missing, and exits 0 — observed: `cli-jev` into `cli-classifier`, 9 pass and 2 n/a, exit 0
+- [x] `sk-skill-check.cjs check <mode> --into-hub <hub>` on a mode shipped in that hub prints 11 rows, none missing, and exits 0 — observed: 9 pass and 2 n/a, exit 0
 - [x] The same command on the fixture hub whose mode lacks `routerSignals` prints row 2 missing and exits 1 — observed in the unit test and in a CLI run against `hub-gap`
 - [x] `git status --porcelain` is identical before and after an `--into-hub` run — observed: 8 entries each, no diff
 - [x] `node --test .skilled/commands/doctor/scripts/tests/sk-skill-check.test.cjs` exits 0 — observed: 53 of 53

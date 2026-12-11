@@ -36,7 +36,7 @@ Callers that need the flag:
 - `runtime/tests/stress/cli-adapter/fixtures/adapter-fixture.ts:179`: `executors: [executor]`, shared by the whole adapter stress suite.
 - `runtime/tests/stress/cli-adapter/fanout.vitest.ts`: one-executor cases near lines 165, 756 and 794.
 - `runtime/tests/unit/lineage-timestamp-window.vitest.ts:109`.
-- `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/repin-runbook.md:148-152`: an operator procedure that calls the runner directly. Line 160 requires "one lineage".
+- `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/repin-runbook.md:148-152`: an operator procedure that calls the runner directly. Line 160 requires "one lineage".
 
 Add one negative and one positive test from the existing stop-policy test template.
 

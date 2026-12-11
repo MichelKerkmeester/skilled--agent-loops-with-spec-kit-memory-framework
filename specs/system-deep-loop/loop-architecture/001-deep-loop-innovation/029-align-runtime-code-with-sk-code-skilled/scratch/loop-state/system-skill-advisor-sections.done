@@ -40,4 +40,3 @@
 .skilled/skills/system-skill-advisor/runtime/skill-advisor-cli.ts
 .skilled/skills/system-skill-advisor/runtime/lib/scorer/beta-reliability.ts
 .skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/score-suggested-order.mjs
-.skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/score-jev-tiebreak.mjs

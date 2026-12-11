@@ -77,7 +77,7 @@ Every surface of the deep-loop system says the same thing as every other and as 
 ### In Scope
 - Phase 001: twenty review iterations in two angle-driven waves, half on DeepSeek V4.1 Flash max and half on GLM 5.3 Flash max via the gateway on cli-pi, with wave-two angles rewritten from wave-one findings
 - Phases 002 onward: one phase per confirmed finding class at any severity, P0 to P3, each fixed by DeepSeek V4.1 Flash max on cli-pi and suite-verified before the next
-- The hubs system-deep-loop, sk-code and cli-external-orchestration, their modes, routing artifacts, references, assets, catalogs, playbooks, READMEs, commands, agents and mirrors, the runtime as one architecture, and the repo rules as the standard the fixes are held to
+- The hubs system-deep-loop, sk-code and system-cli-orchestration, their modes, routing artifacts, references, assets, catalogs, playbooks, READMEs, commands, agents and mirrors, the runtime as one architecture, and the repo rules as the standard the fixes are held to
 
 ### Out of Scope
 - Fixing inside the review phase - findings become phases, nothing else

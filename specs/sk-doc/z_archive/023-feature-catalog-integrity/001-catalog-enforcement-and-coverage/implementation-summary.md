@@ -88,7 +88,7 @@ shared count helper and CI/`/doctor` caller wiring.
 |-------|--------|
 | Fixture harness | PASS, 22 assertions; digest `9521c58d07ae6f31f61cce9a16ddcb8ba57a08352c326ba6782693f8eb55c05f`; rc 0 |
 | Existing validator regression test | PASS, 12 assertions; digest `633400553f6193bb06254372641db35e4e8fd3b71d799c7b9476a30a2da3bd5e`; rc 0 |
-| Promoted package | FAIL tier; `cli-external-orchestration`; rc 1 |
+| Promoted package | FAIL tier; `system-cli-orchestration`; rc 1 |
 | Backlog package | WARN tier; `system-deep-loop/deep-research`; rc 0 |
 | Whole fleet | FAIL, 26 package verdicts, 1163 violations (`565` fail / `598` warn); rc 1; runtime `real 1.66` |
 | Child packet strict validation | PASS, zero errors and zero warnings; digest `f1853890f5b9bec83f93b0fb47f60fd818e4c4bd6950a1616082f59286b9d035`; rc 0 |

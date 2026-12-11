@@ -103,7 +103,7 @@ spec.md
 tasks.md
 [0m
 [0m$ [0mls .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/
-cli-external-orchestration
+system-cli-orchestration
 mcp-tooling
 sk-code
 sk-design
@@ -339,12 +339,12 @@ resolve.cjs
 [0m→ [0mRead .opencode/skills/system-skill-advisor/mcp-server/plugin-bridges/mk-skill-advisor-bridge.mjs[90m [offset=488, limit=40][0m
 [0m→ [0mRead .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/011-runtime-engine/lib/flip-serving.cjs
 [0m
-[0m$ [0mfor hub in cli-external-orchestration mcp-tooling sk-code sk-design sk-doc sk-prompt system-deep-loop; do
+[0m$ [0mfor hub in system-cli-orchestration mcp-tooling sk-code sk-design sk-doc sk-prompt system-deep-loop; do
   echo "--- $hub ---"
   cat ".opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/003-unified-refactor-implementation/010-live-activation/activation/$hub/manifest.json"
   echo ""
 done
---- cli-external-orchestration ---
+--- system-cli-orchestration ---
 {"schemaVersion":"V1","selectedPolicy":{"effectivePolicyHash":"8421624a5e7550ff0471728ea9ec6c116c083a21a3880169e5a1b57fa1b5cd7f","generation":5},"servingAuthority":"compiled","shadowOnly":false}
 
 --- mcp-tooling ---

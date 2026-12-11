@@ -3,7 +3,7 @@
 I'll start by reading the scenario file and confirming the environment setup.Scenario NC-004. Running step 1: the vitest ambiguity test.Step 1 passed. Now step 2: the advisor_recommend call.All steps ran cleanly. Verifying the ambiguity logic: confidence gap between top two is 0.95 − 0.9498 = 0.0002 (≤ 0.05), so `ambiguous: true` is the correct flag even though the score gap (~0.072) exceeds 0.05 — the scenario requires either axis within 0.05. Lane fields contain only generic feature names (token_match, scorer_signal, etc.) — no prompt literal leakage. The session's rendered brief also displayed "ambiguous:" with both candidates, not a single-skill certainty.
 
 RESULT: PASS | scenario=NC-004 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

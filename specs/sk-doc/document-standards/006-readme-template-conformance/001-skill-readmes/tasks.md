@@ -37,7 +37,7 @@ contextType: "general"
 - [x] T002 Record the link baseline (`$S/links-001-before.txt`). Verify: `python3 $S/readme_links.py . $R` prints `0 problems`.
 - [x] T003 Confirm the content tests pass before any edit (`test_readme_verdict_parity.py`). Verify: it prints `PARITY PASS`, the registry count vitest prints `1 passed` and `check-documentation-drift.cjs` exits 0.
   - Before numbers for the wider gates, taken on `831a368561a` before any edit. `run-script-tests.sh` exits 1 with 55 files passing and 2 failing, and both failures were on main before this phase. `test_readme_manifest.py` fails because `.pi/types` gained a README without a manifest refresh. `install-guide-contract.test.cjs` fails because `sk-doc/hub-router.json:252` carries "install guide" again.
-  - `parent-skill-check.cjs .skilled/skills/<hub>` exits 0 with 0 FAIL and 0 WARN for all seven hubs: cli-classifier 50 PASS, cli-external-orchestration 55, mcp-tooling 57, sk-code 55, sk-doc 62, system-deep-loop 53 and sk-design 51.
+  - `parent-skill-check.cjs .skilled/skills/<hub>` exits 0 with 0 FAIL and 0 WARN for all seven hubs: system-cli-orchestration 55 PASS, mcp-tooling 57, sk-code 55, sk-doc 62, system-deep-loop 53 and sk-design 51.
   - `check-markdown-links.cjs` exits 0 with `7802 files, 14949 links checked, 0 broken`.
   - `check_readme_references.py` exits 0 on the sk-git README (`references=75 unresolved=0`) and the spec-kit README (`references=327 unresolved=0`).
 <!-- /ANCHOR:phase-1 -->

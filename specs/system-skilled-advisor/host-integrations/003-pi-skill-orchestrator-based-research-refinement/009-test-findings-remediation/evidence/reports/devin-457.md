@@ -1,7 +1,7 @@
 <!-- dispatch: devin 457; ledger: 2026-09-26T22:49:00Z 2026-09-26T22:50:07Z 0 67 -->
 
 STEP 0: Advisor line is visible in my prompt context. Now reading the scenario file.The scenario is clear. Per the dispatch instructions, step 1 (builds) and step 6 (hand-recorded report) are skipped. Let me verify the repo layout first, then run the three vitest groups and the cadence harness.All paths present. Running step 2 — the advisor-runtime vitest group.Step 2 passed: 4 files, 128 tests, exit 0. Running step 3 — the spec-kit runtime vitest group.The spec-kit suite is still running. Waiting for it to finish.Step 3 passed: 3 files, 29 tests, exit 0. Running step 4 — the Pi suite from `.skilled`.Step 4 passed: 2 files, 50 tests, exit 0. Checking the evidence target doesn't already exist, then running step 5 — the registered-adapter cadence harness.Harness reports `passed: true` overall. Reading summary.json for the per-runtime passed values.RESULT: PASS | scenario=457 (ux-hooks-directive-lifecycle-dedup) | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---------------------|------|------------------------|------------------------------------|-------|

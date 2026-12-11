@@ -108,7 +108,7 @@ def test_real_style_reference_is_validated_and_reported_as_exempt():
 
 
 def test_human_report_names_the_reader_before_the_findings():
-    env = dict(os.environ, JEV_FEATURES="0")
+    env = dict(os.environ)
     env.pop("RENDER_DEBT_FILE", None)
     env.pop("RENDER_SKILLS_ROOT", None)
     proc = subprocess.run(

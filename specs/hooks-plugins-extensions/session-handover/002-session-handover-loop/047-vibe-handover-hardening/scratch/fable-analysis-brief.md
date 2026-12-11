@@ -22,7 +22,7 @@ How does session handover work for Mistral Vibe today, where does it fail or ris
 - `.vibe/hooks.toml`, `.vibe/config.toml` and the Vibe hook registration they point at
 - `.skilled/hooks/session-handover/history/lib/cli.ts` (Vibe store root)
 - Tests: `tests/vibe-adapters.test.cjs`, `tests/session-handover-cli.test.cjs`, `tests/relaunch-core.test.cjs`, `tests/context-usage.test.cjs`
-- `.skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md`
+- `.skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md`
 - The installed Vibe CLI source: which session data, environment and hook payload fields it gives hooks and tools
 - Recorded limits: the `implementation-summary.md` Known Limitations of phases `043-vibe-handover-flag-and-live-hop`, `045-vibe-automatic-handover`, `046-vibe-history-locator` (siblings of 047)
 

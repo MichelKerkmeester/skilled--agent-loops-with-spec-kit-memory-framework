@@ -33,7 +33,7 @@ So `.opencode/bin/check-agent-mirror-sync.cjs` and `.skilled/bin/check-agent-mir
 | --- | --- | --- |
 | `repo-rules` | `../.skilled/repo-rules` | claude, opencode, codex, cursor, pi, devin (6 of 7 — not dsh) |
 | `skills` | `../.skilled/skills` | claude, opencode, pi, devin (4 of 7) |
-| `manual-testing-playbook` | `../.skilled/skills/cli-external-orchestration/cli-*/…` | all 7 |
+| `manual-testing-playbook` | `../.skilled/skills/system-cli-orchestration/cli-*/…` | all 7 |
 | `agents` | `../.skilled/agents` | **opencode only** |
 | `bin` | `../.skilled/bin` | **opencode only** |
 | `hooks` | `../.skilled/hooks` | **opencode only** |

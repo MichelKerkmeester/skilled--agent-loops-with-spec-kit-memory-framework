@@ -1,9 +1,9 @@
 OK	N1	sk-code 0.934	sk-code 0.934
 OK	N2	null null	null null
 OK	N3	system-deep-loop 0.95	system-deep-loop 0.95
-OK	N4	cli-external-orchestration 0.95	cli-external-orchestration 0.95
+OK	N4	system-cli-orchestration 0.95	system-cli-orchestration 0.95
 OK	N5	sk-code 0.861	sk-code 0.861
-OK	P1	cli-external-orchestration 0.95	cli-external-orchestration 0.95
+OK	P1	system-cli-orchestration 0.95	system-cli-orchestration 0.95
 OK	P10	sk-code 0.8938	sk-code 0.8938
 OK	P11	system-spec-kit 0.864	system-spec-kit 0.864
 OK	P12	sk-code 0.8454	sk-code 0.8454

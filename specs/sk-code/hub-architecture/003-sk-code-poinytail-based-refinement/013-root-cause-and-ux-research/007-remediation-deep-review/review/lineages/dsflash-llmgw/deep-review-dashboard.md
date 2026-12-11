@@ -46,7 +46,7 @@ Reducer-generated observability surface for the active review packet.
 | Severity | Count |
 |----------|------:|
 | P0 (Blockers) | 0 |
-| P1 (Required) | 3 |
+| P1 (Required) | 2 |
 | P2 (Suggestions) | 1 |
 | Resolved | 0 |
 
@@ -56,7 +56,7 @@ Reducer-generated observability surface for the active review packet.
 
 | # | Focus | Dimensions | Ratio | P0/P1/P2 | Status |
 |---|-------|------------|-------|----------|--------|
-| 1 | correctness + regression inventory | correctness | 1.00 | 0/2/0 | complete |
+| 1 | correctness + regression inventory | correctness | 1.00 | 0/1/0 | complete |
 | 2 | security: Pi dispatch authorization trust boundary and wrapper bypass | security | 1.00 | 0/1/0 | complete |
 | 3 | traceability: phase-doc claim fidelity, parent close-out, mirrors, derived-artifact checks, overlay surfaces | traceability | 0.20 | 0/0/1 | complete |
 | 4 | maintainability: test quality, comment hygiene, prevent-overengineering, unverified surfaces | maintainability | 0.00 | 0/0/0 | complete |
@@ -68,7 +68,7 @@ Reducer-generated observability surface for the active review packet.
 
 | Dimension | Status | Open findings |
 |-----------|--------|--------------:|
-| correctness | covered | 4 |
+| correctness | covered | 3 |
 | security | covered | 0 |
 | traceability | covered | 0 |
 | maintainability | covered | 0 |
@@ -90,7 +90,7 @@ No blocked-stop events recorded.
 ## 8. TREND
 - Last 3 ratios: 0.20 -> 0.00 -> 0.00
 - convergenceScore: 1.00
-- openFindings: 4
+- openFindings: 3
 - persistentSameSeverity: 0
 - severityChanged: 0
 - repeatedFindings (deprecated combined bucket): 0
@@ -122,7 +122,6 @@ No corrupt JSONL lines detected.
 - iteration 4 comment_hygiene (ruled_out): verified by diff scan; evidence=specs/sk-code/011-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/007-remediation-deep-review/goal-file-manifest.txt:1-32
 - iteration 4 overengineering (ruled_out): assessed against the declared rule; evidence=.skilled/repo-rules/prevent-overengineering.md:53-66, README.md:160
 - iteration 4 timing_flake (ruled_out): assessed as pre-existing shared assumption; evidence=.skilled/skills/system-spec-kit/runtime/hooks/lib/hook-stdin-deadline.test.mjs:39
-- iteration 5 active_finding_replay (ruled_out): authored fixture probe still throws GOLD_MISMATCH; evidence=specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json:70
 - iteration 5 active_finding_replay (ruled_out): guard and wrapper probes behave exactly as recorded; evidence=.skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts:185
 - iteration 5 unrun_named_check (ruled_out): command exit 0; evidence=.skilled/bin/compiled-route-guard.cjs
 
@@ -137,7 +136,6 @@ No corrupt JSONL lines detected.
 - iteration 4 comment_hygiene (ruled_out): verified by diff scan; evidence=specs/sk-code/011-sk-code-poinytail-based-refinement/013-root-cause-and-ux-research/007-remediation-deep-review/goal-file-manifest.txt:1-32
 - iteration 4 overengineering (ruled_out): assessed against the declared rule; evidence=.skilled/repo-rules/prevent-overengineering.md:53-66, README.md:160
 - iteration 4 timing_flake (ruled_out): assessed as pre-existing shared assumption; evidence=.skilled/skills/system-spec-kit/runtime/hooks/lib/hook-stdin-deadline.test.mjs:39
-- iteration 5 active_finding_replay (ruled_out): authored fixture probe still throws GOLD_MISMATCH; evidence=specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json:70
 - iteration 5 active_finding_replay (ruled_out): guard and wrapper probes behave exactly as recorded; evidence=.skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts:185
 - iteration 5 unrun_named_check (ruled_out): command exit 0; evidence=.skilled/bin/compiled-route-guard.cjs
 
@@ -149,7 +147,7 @@ No corrupt JSONL lines detected.
 <!-- /ANCHOR:next-focus -->
 <!-- ANCHOR:active-risks -->
 ## 12. ACTIVE RISKS
-- 3 active P1 finding(s) — required before release; not a P0 but still blocks PASS.
+- 2 active P1 finding(s) — required before release; not a P0 but still blocks PASS.
 - 3 search-debt obligation(s) remain deferred or blocked. Verdict is CONDITIONAL until they are covered or ruled out.
 
 <!-- /ANCHOR:active-risks -->

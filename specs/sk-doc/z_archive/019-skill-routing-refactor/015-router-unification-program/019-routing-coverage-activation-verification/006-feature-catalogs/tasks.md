@@ -50,7 +50,7 @@ contextType: "implementation"
 - [x] T007 [P] Author `sk-code/feature-catalog/feature-catalog.md` (Option A only). (REQ-002, REQ-008) {deps: T001, T003}
 - [x] T008 [P] Author `mcp-tooling/feature-catalog/feature-catalog.md` (Option A only). (REQ-002, REQ-008) {deps: T001, T003}
 - [x] T009 [P] Author `system-deep-loop/feature-catalog/feature-catalog.md` (Option A only). (REQ-002, REQ-008) {deps: T001, T003}
-- [x] T010 [P] Author `cli-external-orchestration/feature-catalog/feature-catalog.md` (Option A only). (REQ-002, REQ-008) {deps: T001, T003}
+- [x] T010 [P] Author `system-cli-orchestration/feature-catalog/feature-catalog.md` (Option A only). (REQ-002, REQ-008) {deps: T001, T003}
 - [x] T011 [P] Author `sk-prompt/feature-catalog/feature-catalog.md` (Option A only). (REQ-002, REQ-008) {deps: T001, T003}
 - [x] T012 [P] Author `sk-doc/feature-catalog/feature-catalog.md` (Option A only). (REQ-002, REQ-008) {deps: T001, T003}
 - [x] T013 Author the 7 per-hub `compiled-routing-and-legacy-fallback.md` leaves (Option A) or fold their content into the Option B centralized entry. (REQ-002, REQ-003, REQ-008) {deps: T003, T004, T007, T008, T009, T010, T011, T012}

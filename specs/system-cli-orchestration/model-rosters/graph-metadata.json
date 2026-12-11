@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/model-rosters",
+  "spec_folder": "system-cli-orchestration/model-rosters",
+  "parent_id": "system-cli-orchestration",
+  "children_ids": [
+    "system-cli-orchestration/model-rosters/001-union-alpha-dual-provider-roster",
+    "system-cli-orchestration/model-rosters/002-mimo-v2-6-cutover",
+    "system-cli-orchestration/model-rosters/003-gpt-6-luna-sol-cutover",
+    "system-cli-orchestration/model-rosters/004-claude-5-5-roster-and-effort-levels",
+    "system-cli-orchestration/model-rosters/005-gpt-6-1-terra-roster",
+    "system-cli-orchestration/model-rosters/006-remove-llmgateway-luna-route",
+    "system-cli-orchestration/model-rosters/007-hy4-flash-free-opencode-roster",
+    "system-cli-orchestration/model-rosters/008-glm-5-3-opencode-go-roster",
+    "system-cli-orchestration/model-rosters/009-openscale-deepseek-provider"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [],
+    "key_topics": [
+      "system-cli-orchestration/model-rosters"
+    ],
+    "causal_summary": "Container folder for system-cli-orchestration/model-rosters."
+  }
+}

@@ -5,7 +5,7 @@ Step 1 matches (JSON array, exit 0). Now running steps 2–5 in one shell as req
 All steps ran. Recording post-teardown checksums and confirming no `/tmp/cp004.*` remains.
 The generation-file sha256 pair differs — investigating attribution before the report.
 RESULT: PASS | scenario=CP-004 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

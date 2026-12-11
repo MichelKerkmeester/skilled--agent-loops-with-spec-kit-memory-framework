@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 6 [sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/006-cli-pi/spec]"
-description: "Rewrite the cli-pi skill README at cli-external-orchestration/cli-pi/ against the refined README template from phase 001 with the mcp-obsidian exemplar: purpose-first identity, one-line pitch, problem-first overview, version bump and changelog entry."
+description: "Rewrite the cli-pi skill README at system-cli-orchestration/cli-pi/ against the refined README template from phase 001 with the mcp-obsidian exemplar: purpose-first identity, one-line pitch, problem-first overview, version bump and changelog entry."
 trigger_phrases:
   - "cli pi readme"
   - "pi skill readme revisit"
@@ -16,7 +16,7 @@ _memory:
     next_safe_action: "Execute README rewrite per tasks.md"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration/cli-pi/README.md"
+      - ".opencode/skills/system-cli-orchestration/cli-pi/README.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-scaffold/006-cli-pi"
@@ -54,10 +54,10 @@ _memory:
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-The cli-pi README at `.opencode/skills/cli-external-orchestration/cli-pi/README.md` still carries the older tabular reference-card style and predates the pilot standard set by the mcp-obsidian README. It opens with an AT A GLANCE table before any narrative, so a reader meets the feature list before the reason the skill exists. Its frontmatter version field reads 1.2.0.0 while the skill changelog folder already carries v1.3.0.0, so the version record has drifted and the README is not aligned with the release log.
+The cli-pi README at `.opencode/skills/system-cli-orchestration/cli-pi/README.md` still carries the older tabular reference-card style and predates the pilot standard set by the mcp-obsidian README. It opens with an AT A GLANCE table before any narrative, so a reader meets the feature list before the reason the skill exists. Its frontmatter version field reads 1.2.0.0 while the skill changelog folder already carries v1.3.0.0, so the version record has drifted and the README is not aligned with the release log.
 
 ### Purpose
-Rewrite `.opencode/skills/cli-external-orchestration/cli-pi/README.md` against the refined README template from phase 001, using the mcp-obsidian README as the exemplar shape. The rewrite opens with a one-line pitch and a problem-first OVERVIEW, keeps every verifiable fact from the current README, obeys the Human Voice Rules, bumps the version field and adds a changelog entry.
+Rewrite `.opencode/skills/system-cli-orchestration/cli-pi/README.md` against the refined README template from phase 001, using the mcp-obsidian README as the exemplar shape. The rewrite opens with a one-line pitch and a problem-first OVERVIEW, keeps every verifiable fact from the current README, obeys the Human Voice Rules, bumps the version field and adds a changelog entry.
 
 **End goal:** a cli-pi README that matches the pilot standard, validates with zero issues and closes the version gap with the skill changelog.
 <!-- /ANCHOR:problem -->
@@ -85,8 +85,8 @@ Rewrite `.opencode/skills/cli-external-orchestration/cli-pi/README.md` against t
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.opencode/skills/cli-external-orchestration/cli-pi/README.md` | Rewrite | Purpose-first README per the refined template: one-line pitch, problem-first OVERVIEW, retained fact set, bumped version field |
-| `.opencode/skills/cli-external-orchestration/cli-pi/changelog/<version>.md` | Add | Changelog entry for the bumped README version |
+| `.opencode/skills/system-cli-orchestration/cli-pi/README.md` | Rewrite | Purpose-first README per the refined template: one-line pitch, problem-first OVERVIEW, retained fact set, bumped version field |
+| `.opencode/skills/system-cli-orchestration/cli-pi/changelog/<version>.md` | Add | Changelog entry for the bumped README version |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/006-cli-pi/spec.md` | Create | Phase specification (this file) |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/006-cli-pi/plan.md` | Create | Phase implementation plan |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/006-cli-pi/tasks.md` | Create | Phase task list |

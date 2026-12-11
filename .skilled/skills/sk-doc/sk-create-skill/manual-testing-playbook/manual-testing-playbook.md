@@ -1,7 +1,7 @@
 ---
 title: "sk-create-skill: Manual Testing Playbook"
 description: "Operator-facing scenarios for scaffolding standalone skills, building parent hubs, validating root metadata and preserving routing boundaries."
-version: 1.2.2.0
+version: 1.2.3.0
 ---
 
 # sk-create-skill: Manual Testing Playbook
@@ -360,7 +360,7 @@ Verify that the Stage-Two leaf-route replay calls no model and that its verdict 
 
 Prompt: `Replay the Stage-Two leaf routes and tell me whether the keyword arm is worth keeping.`
 
-The operator runs `leaf-route-replay.cjs` with `--report` set and reads the per-hub replay lines and the report. The replay prints `hub=sk-code gold=1 unscored=1 surface slice not replayed`, `hub=cli-classifier stage1-only`, `router reads: not measured` and `replay verdict: stop (prose arm covers 0 of 58 rows) N=58 P=0 keyword_f1=n/a prose_f1=n/a`.
+The operator runs `leaf-route-replay.cjs` with `--report` set and reads the per-hub replay lines and the report. The replay prints `hub=sk-code gold=9 unscored=9 surface slice not replayed`, `hub=sk-doc gold=25 unscored=4 unknown=3 unresolvable=0 tied=2 precision=0.8125 recall=0.8743 f1=0.8254 exact=19`, `router reads: not measured` and `replay verdict: stop (prose arm covers 0 of 55 rows) N=55 P=0 keyword_f1=n/a prose_f1=n/a`.
 
 Desired user-visible outcome: the per-hub replay counts and a plain statement that the keyword arm is not kept or dropped until the prose arm covers enough rows.
 

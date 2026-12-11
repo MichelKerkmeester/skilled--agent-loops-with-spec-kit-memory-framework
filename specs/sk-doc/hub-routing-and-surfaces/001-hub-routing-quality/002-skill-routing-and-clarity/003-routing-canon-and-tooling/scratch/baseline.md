@@ -6,8 +6,7 @@ This file lives in phase 003's `scratch/` rather than phase 002's: phase 002's `
 
 | Gate | Exit | Result line |
 |------|------|-------------|
-| parent-skill-check, cli-classifier | 0 | all hard invariants passed, 0 warnings |
-| parent-skill-check, cli-external-orchestration | 0 | all hard invariants passed, 0 warnings |
+| parent-skill-check, system-cli-orchestration | 0 | all hard invariants passed, 0 warnings |
 | parent-skill-check, mcp-tooling | 0 | all hard invariants passed, 0 warnings |
 | parent-skill-check, sk-code | 0 | all hard invariants passed, 0 warnings |
 | parent-skill-check, sk-design | 0 | all hard invariants passed, 0 warnings |

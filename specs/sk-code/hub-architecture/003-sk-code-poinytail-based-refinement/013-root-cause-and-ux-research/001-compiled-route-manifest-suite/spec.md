@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 1: compiled-route-manifest-suite"
-description: "The compiled-route rebuild failed on main because the authored cli-classifier harness named a removed mode, and the manifest test pinned the hub count at 6 while 7 hubs are served."
+description: "The compiled-route rebuild failed on main because an authored harness named a removed mode, and the manifest test pinned the hub count at 6 while 7 hubs are served."
 trigger_phrases:
   - "compiled route manifest suite"
   - "phase 1 compiled route manifest suite"
@@ -37,7 +37,7 @@ contextType: "general"
 
 This is **Phase 1** of the root cause and UX research packet, which builds the ranked fixes from `../research/research.md`.
 
-**Scope Boundary**: Two files: the authored cli-classifier harness under specs/sk-doc/z_archive and the compiled-route manifest test. The served runtime copy is not touched.
+**Scope Boundary**: Two files: the authored harness under specs/sk-doc/z_archive and the compiled-route manifest test. The served runtime copy is not touched.
 
 **Dependencies**:
 - `../research/research.md` sections 5 and 9, which name both causes
@@ -56,7 +56,7 @@ This is **Phase 1** of the root cause and UX research packet, which builds the r
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-`compiled-route-sync.cjs --check` exited 1 with `authored closure failed to resolve hubs: cli-classifier`. The authored copy of the cli-classifier harness still mapped `cli-classifier/cli-deem/SKILL.md`, a file removed when the cli-deem mode left the hub; the served copy had been updated and the authored copy had not. That error masked a second cause: the manifest test pinned `all 6 hubs resolve` and `DEFAULT_ON_HUBS.size` at 6, while the sync script serves 7 hubs. The suite read 42 tests, 26 pass, 16 fail.
+`compiled-route-sync.cjs --check` exited 1 with `authored closure failed to resolve hubs`. The authored harness still mapped `cli-deem/SKILL.md`, a file removed when the cli-deem mode left the hub; the served copy had been updated and the authored copy had not. That error masked a second cause: the manifest test pinned `all 6 hubs resolve` and `DEFAULT_ON_HUBS.size` at 6, while the sync script serves 7 hubs. The suite read 42 tests, 26 pass, 16 fail.
 
 ### Purpose
 Make the documented rebuild and the manifest suite pass on a clean checkout.
@@ -79,7 +79,6 @@ Make the documented rebuild and the manifest suite pass on a clean checkout.
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/harness/build-artifacts.cjs` | Modify | Delete the stale cli-deem entry |
 | `.skilled/bin/tests/compiled-route-manifest.test.cjs` | Modify | Read the hub count from `sync.HUBS` |
 <!-- /ANCHOR:scope -->
 

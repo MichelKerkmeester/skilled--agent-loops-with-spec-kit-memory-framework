@@ -50,7 +50,6 @@
     "key_files": [
       "spec.md",
       "001-deep-research/research/research.md",
-      ".skilled/skills/system-skill-advisor/SKILL.md",
       ".skilled/skills/sk-code/ROUTER.md",
       ".skilled/skills/mcp-tooling/ROUTER.md"
     ],
@@ -59,12 +58,6 @@
         "name": "spec.md",
         "kind": "doc",
         "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "SKILL.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skill-advisor/SKILL.md",
         "source": "derived"
       },
       {
@@ -112,16 +105,16 @@
     ],
     "causal_summary": "Skill docs under `.skilled/skills/` are hard to read",
     "created_at": "2026-10-28T06:21:53Z",
-    "last_save_at": "2026-11-10T05:26:28.714Z",
+    "last_save_at": "2026-12-11T15:08:58.259Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md"
     ],
-    "source_fingerprint": "sha256:952b1f2fd50f5f0e290829397320ab74558f101436f5645879638a103c492432",
+    "source_fingerprint": "sha256:8445b596797fe675343f951e4737a1b36f6af6d79dbeb49d6e25699c991a1dbc",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "53ee2d02cfdae1f1772bbe06ddb83f0fdd6dd8a373f8dda44939feca9f346173"
+      "spec.md": "5838c2d6597531904ff41082a5ca06023c31f76e4054217206fdb67b17c4bd6b"
     },
     "last_active_child_id": "sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/014-skill-router-files",
     "last_active_at": "2026-10-30T04:49:52.232Z"

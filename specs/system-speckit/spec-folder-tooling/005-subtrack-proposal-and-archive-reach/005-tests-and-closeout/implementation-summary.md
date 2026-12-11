@@ -108,7 +108,7 @@ Three operator decisions of this session are recorded in `decision-record.md`, e
 | One file per dispatch | Each worker owned one suite, so a failing case pointed at one file and one report |
 | Stub the follow-up tools in `relocate.vitest.ts` | As built: the temp repository runs the real `relocate.mjs`, `refresh-track-roots.mjs` and `lib/track-roots.mjs`. The six other tools the engine calls afterwards are stubs there. Why the worker chose stubs was not recorded. The clone run covers the full chain |
 | Leave `subtrack-tree.mjs` unchanged | No suite needed an archived packet option in the shared builder. Four suites build their trees with their own helpers |
-| Run the proposal check on a fixture track | No real flat track holds more than eight live packets. The largest, `cli-classifier`, holds 6. Phase 002 used the same 10-packet fixture |
+| Run the proposal check on a fixture track | No real flat track holds more than eight live packets. Phase 002 used the same 10-packet fixture |
 | Mark AC-008 `Superseded` and not `Met`. Operator decision | The row says a real flat track and was not observed on one. The operator accepted the fixture, recorded as Q003 and ADR-001 in `decision-record.md`. `Superseded` keeps the criterion as written and names the decision that replaces it |
 | Leave the "deeper than one sub-track" message alone | The worker noted that this message in `checkDestinationShape` looks unreachable because an earlier check refuses first. It is an observation and no case fails on it. This phase changes no production code |
 | Check the search through the wrapper | `rg-wrapper.mjs` is the wrapper `/speckit:search` documents, so it was run directly. The slash command itself was not run |

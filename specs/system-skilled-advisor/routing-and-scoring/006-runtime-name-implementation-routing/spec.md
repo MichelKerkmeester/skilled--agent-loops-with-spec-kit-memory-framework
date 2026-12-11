@@ -43,14 +43,14 @@ A prompt that names a runtime as the owner of a hook, plugin, extension, adapter
 ```text
 $ node .skilled/commands/assets/local-skilled-alignment/run-probes.cjs --probes <alignment run>/probes-input.json
 fail       P01    want=sk-code                                  got=sk-doc
-fail       P02    want=sk-code                                  got=cli-external-orchestration/cli-claude-code
+fail       P02    want=sk-code                                  got=system-cli-orchestration/cli-claude-code
 pass       P03    want=sk-code                                  got=sk-code/sk-code-skilled
-fail       P04    want=sk-code                                  got=cli-external-orchestration/cli-deepseek-harness
-fail       P05    want=sk-code                                  got=cli-external-orchestration/cli-pi
+fail       P04    want=sk-code                                  got=system-cli-orchestration/cli-deepseek-harness
+fail       P05    want=sk-code                                  got=system-cli-orchestration/cli-pi
 fail       P06    want=sk-code                                  got=sk-doc
 fail       P07    want=sk-doc                                   got=-
 pass       P08    want=sk-doc                                   got=sk-doc
-fail       P09    want=system-spec-kit                          got=cli-external-orchestration/cli-devin
+fail       P09    want=system-spec-kit                          got=system-cli-orchestration/cli-devin
 pass       P10    want=sk-doc                                   got=sk-doc/sk-create-manual-testing-playbook
 fail       P11    want=sk-code                                  got=sk-doc
 STATUS=FINDINGS run-probes: pass=3 fail=8 cannot_run=0

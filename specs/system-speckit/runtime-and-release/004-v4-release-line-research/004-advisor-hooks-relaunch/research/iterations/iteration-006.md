@@ -78,7 +78,7 @@ f-iter006-001 is the direct cost of this shape: three implementations, and one c
 
 ### f-iter006-005 — P2 — The Gate-1 trigger index still returns paths into the removed `cli-hermes` packet
 
-`skilled/skills/system-spec-kit/runtime/data/trigger-index.json` still carries `specs/cli-external-orchestration/071-cli-hermes-creation/...` entries (acceptance-criteria.md, goal.md, implementation-summary.md, plan.md).
+`skilled/skills/system-spec-kit/runtime/data/trigger-index.json` still carries `specs/system-cli-orchestration/071-cli-hermes-creation/...` entries (acceptance-criteria.md, goal.md, implementation-summary.md, plan.md).
 
 The changelog claim is "A request that names Hermes now routes nowhere" [SOURCE: .skilled/changelog/skilled/v4.0.2.0.md:162]. Retrieval, which is how a request is routed in practice, still surfaces that packet.
 

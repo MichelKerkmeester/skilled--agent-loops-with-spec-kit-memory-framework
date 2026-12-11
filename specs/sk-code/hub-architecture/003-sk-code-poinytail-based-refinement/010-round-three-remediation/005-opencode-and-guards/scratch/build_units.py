@@ -270,7 +270,6 @@ edit("Add the README and packet changelog parity checks before 13a.", DOCTOR,
      """// 13a: SKILL.md is the release authority; every routing artifact that declares""",
      """// These hub front pages already lag their release, so their README drift warns until it is
 // repaired. README drift on any other hub fails.
-const README_VERSION_WARN_ONLY = new Set(['cli-classifier', 'cli-external-orchestration', 'sk-doc', 'system-deep-loop']);
 
 // 13c: a hub README that declares a version is the front page of that release, so it carries
 // the SKILL.md version.

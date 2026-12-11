@@ -1,0 +1,21 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/model-rosters/003-gpt-6-luna-sol-cutover",
+  "description": "OpenAI's GPT-6 Luna and Sol are live",
+  "keywords": [
+    "openai",
+    "gpt-6",
+    "luna",
+    "sol",
+    "live"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.061Z",
+  "specId": "003",
+  "folderSlug": "gpt-6-luna-sol-cutover",
+  "parentChain": [
+    "system-cli-orchestration",
+    "model-rosters"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

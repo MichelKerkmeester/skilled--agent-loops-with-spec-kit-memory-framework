@@ -74,7 +74,7 @@ Expected: 26 lines. Rerun it at implement time, because other sessions keep movi
 Each writer reads its sources and the template, then writes the README. Its reviewer reads the same sources and the new README and returns findings. The main session applies confirmed findings, reruns every check and records the before and after numbers.
 
 ### Waves
-One canary writer runs first on `classifier-injection-screen` (163 lines). The other 24 writer targets run in waves of four sessions. A symlinked README is written at its target path, and the two sk-git hooks share one target, so that file gets one writer and one reviewer. Reviewers start as soon as their file's writer returns.
+One canary writer runs first on the smallest target (163 lines). The other 24 writer targets run in waves of four sessions. A symlinked README is written at its target path, and the two sk-git hooks share one target, so that file gets one writer and one reviewer. Reviewers start as soon as their file's writer returns.
 
 ### Writer Brief Constraints
 - Follow the folder scaffold: an H1 that names the concern and what it does, no tagline, `---` before each numbered ALL-CAPS H2, and only the section names in the template's section model.

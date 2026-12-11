@@ -189,7 +189,7 @@
     ],
     "causal_summary": "The 99 small-skill changelogs were written before the v4.1.0.0 layout",
     "created_at": "2026-11-17T18:13:11Z",
-    "last_save_at": "2026-11-18T07:43:53.476Z",
+    "last_save_at": "2026-12-11T10:19:48.924Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -199,10 +199,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8ab35b479176bb11c56e4905d1fe4aa3d3345914d7dba26cf2563a2f1a00f028",
+    "source_fingerprint": "sha256:fd54614712d4f03b80fdd03faf81cbe1d0bfc7ed27f0d86c550fd31c4e04ce1f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "80e80910e1513f6ef61b9814a364af5aaba19b4677a3e343a88482a489db0e76",
+      "spec.md": "628450a6df36785f2dc0fa87ea6e5b710c18d926e04699a14b3896753e749b6f",
       "plan.md": "89148b87d8a56f12b174f6f71f89baaf65ba92bd63ab57b32783be878543802c",
       "tasks.md": "102df40d76a1b1cc237dfe3d3184d73ab8746fb71b4025a813a48430d22a66b3",
       "implementation-summary.md": "bc9c2b769099a07e51228972b7e4929fd4598e1c79fb35685410d40e996988ec"

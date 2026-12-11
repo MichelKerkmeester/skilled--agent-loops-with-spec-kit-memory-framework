@@ -206,7 +206,7 @@
     ],
     "causal_summary": "A reader who writes `do not run /create:agent or /create:readme` still gets `/create:readme (start)` on the top row, and a reader who asks `Is the /doctor:update command safe?` gets `/doctor:update (ask)`",
     "created_at": "2026-11-14T16:35:21Z",
-    "last_save_at": "2026-11-29T20:03:34.086Z",
+    "last_save_at": "2026-12-11T15:09:18.834Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,10 +217,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:cd138252fe18a8813d3049a1a9f1318ca6021c535844020d7d753a1c0dfdc12f",
+    "source_fingerprint": "sha256:53fffb877de3e5d41495560c66a07beacfce84bb57e07c5578d94693bb1c2945",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4cb745059899514290d1677cd0963b41ec91fc3d63250dabae61e07148c1ee8f",
+      "spec.md": "0e1734b45acd44cb5ee526ed26c413b7595957b8ab9f897b6e3d61ed659a4395",
       "plan.md": "4aafeb45b03aae83c48a99f45a79ed82c44254664a38f3fc144272cbe9f8fd4a",
       "tasks.md": "6d8e83bae60416135973444fe885ac780a82538438191643db213d5eca3759eb",
       "implementation-summary.md": "fbd2f2e84c2ab0159b5aad51cb585969623331963257e40da01e7a705d10e901"

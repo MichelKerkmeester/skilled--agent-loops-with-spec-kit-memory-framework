@@ -31,7 +31,7 @@ Angle-driven alignment review of the deep-loop system, its neighbours and its hu
 
 - Fixing anything inside the review; every confirmed finding becomes a phase of the parent, bound by the orchestrator after the waves merge.
 - Wave-two angles (11 to 20): they are rewritten in the phase spec after wave one lands; this lane never reviews them.
-- Surfaces outside the `system-deep-loop`, `sk-code`, `cli-external-orchestration` and `sk-doc` trees, unless the angle under review crosses into them (the phase spec's Out of Scope clause).
+- Surfaces outside the `system-deep-loop`, `sk-code`, `system-cli-orchestration` and `sk-doc` trees, unless the angle under review crosses into them (the phase spec's Out of Scope clause).
 - Running the merged-registry attribution (SC-001) or the wave-one merge: those belong to the parent's synthesis, not to a lane.
 - Re-deriving angles 1 to 5: the sibling lane owns them. This lane cites their published artifacts (`review/lineages/wave1-deepseek/`) only as control evidence.
 
@@ -160,7 +160,7 @@ None — iteration 5 of 5; the angle program (6-10) is complete and the max-iter
 
 - Angle 6: `.opencode/commands/deep/assets/deep-review-auto.yaml`, `deep-review-confirm.yaml`, the `deep-*-presentation.txt` assets, `deep-review-presentation.txt`; runtime counterparts under `.opencode/skills/system-deep-loop/` (prompt pack, scripts the YAMLs invoke); the prompt pack `.opencode/skills/system-deep-loop/deep-review/assets/prompt-pack-iteration.md.tmpl`.
 - Angle 7: `.opencode/agents/*.md` and their mirrors under `.claude/agents/`, `.codex/agents/`, `.pi/agents/`; delegation and tool vocabulary the mirrors must preserve.
-- Angle 8: `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts`, the runner's command builders (`runtime/scripts/fanout-run.cjs`), the adapter stress matrix, each `cli-*/SKILL.md` executor roster under `.opencode/skills/cli-external-orchestration/`, and the deep-loop protocols' adapter lists.
+- Angle 8: `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts`, the runner's command builders (`runtime/scripts/fanout-run.cjs`), the adapter stress matrix, each `cli-*/SKILL.md` executor roster under `.opencode/skills/system-cli-orchestration/`, and the deep-loop protocols' adapter lists.
 - Angle 9: the containment chain — write-containment, executor audit, post-dispatch validation, loop lock, direct-append check, fanout runner — read as one system for contradictions, dead paths, duplicated rules and multi-call-site validators.
 - Angle 10: the state/ledger write path — `mode-append-gateway`, `authorized-ledger`, `event-envelope`, `legacy-projections`, the ledger schemas, `append-mode-event.cjs`, `reduce-state.cjs`, `convergence.cjs` — exemptions, stems without producers, producers without stems, projection replace semantics.
 
@@ -218,7 +218,7 @@ None — iteration 5 of 5; the angle program (6-10) is complete and the max-iter
 | `.claude/agents/`, `.codex/agents/`, `.pi/agents/` mirrors | — | — | — | pending (angle 7) |
 | `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts` | — | — | — | pending (angle 8) |
 | `.opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` (command builders) | — | — | — | pending (angle 8) |
-| `.opencode/skills/cli-external-orchestration/cli-*/SKILL.md` rosters | — | — | — | pending (angle 8) |
+| `.opencode/skills/system-cli-orchestration/cli-*/SKILL.md` rosters | — | — | — | pending (angle 8) |
 | `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/write-containment.ts`, `executor-audit.ts` | — | — | — | pending (angle 9) |
 | `.opencode/skills/system-deep-loop/runtime/scripts/verify-iteration.cjs`, `loop-lock.cjs`, `check-direct-append.cjs` | — | — | — | pending (angle 9) |
 | `.opencode/skills/system-deep-loop/runtime/lib/mode-append-gateway/` and the ledger, envelope, projection, schema libs | — | — | — | pending (angle 10) |

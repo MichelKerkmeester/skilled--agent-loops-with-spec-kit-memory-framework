@@ -189,6 +189,6 @@ Most execution work is delegated to **`cli-devin` running `gemini-3-7-flash-high
 - **Phase children:** `00[1-6]-*/`; see each child's own `spec.md`/`plan.md`/`tasks.md`/`checklist.md`/`implementation-summary.md`.
 - **Predecessor:** `.opencode/specs/sk-design/015-deprecate-open-design/` — the prior mode-retirement packet in this arc (a strong precedent for structure and closeout).
 - **Program history:** `.opencode/specs/sk-design/014-template-conformance/` — the mode-reduction program that preceded this.
-- **cli-devin contract:** `.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md` — MUST be honored for every dispatch.
+- **cli-devin contract:** `.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md` — MUST be honored for every dispatch.
 - **skill-root-metadata contract:** `.opencode/skills/sk-doc/sk-create-skill/references/shared/skill-root-metadata-contract.md` — the standalone-root metadata requirements.
 - **Graph Metadata:** `graph-metadata.json` (`derived.last_active_child_id` resume pointer).

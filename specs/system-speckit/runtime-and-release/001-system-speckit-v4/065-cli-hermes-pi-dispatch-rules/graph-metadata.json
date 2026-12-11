@@ -42,9 +42,9 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".skilled/skills/cli-external-orchestration/cli-pi/SKILL.md",
-      ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.11.0.md",
-      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json",
+      ".skilled/skills/system-cli-orchestration/cli-pi/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.11.0.md",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json",
       "specs/system-speckit/runtime-and-release/001-system-speckit-v4/spec.md",
       "specs/system-speckit/runtime-and-release/001-system-speckit-v4/064-cli-devin-cursor-dispatch-rules/spec.md"
     ],
@@ -76,19 +76,19 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-pi/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-pi/SKILL.md",
         "source": "derived"
       },
       {
         "name": "v1.5.11.0.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.11.0.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.11.0.md",
         "source": "derived"
       },
       {
         "name": "manifest.json",
         "kind": "config",
-        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json",
         "source": "derived"
       },
       {
@@ -196,7 +196,7 @@
     ],
     "causal_summary": "cli-hermes and cli-pi told an orchestrator, in five places each, to send every dispatch to the shared deep-loop runtime: the core principle, Execution Ownership, Dispatch Lifecycle step 4, ALWAYS rule 2 and a success criterion",
     "created_at": "2026-09-24T09:15:36Z",
-    "last_save_at": "2026-11-10T05:48:26.426Z",
+    "last_save_at": "2026-12-11T15:09:24.713Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,13 +205,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:a059dc43930e7ec582a0e3f3e3459bd2c872fef222c1efe0520d6bfe8f51891c",
+    "source_fingerprint": "sha256:d123d389922168f5ca6ece0c2daaa9b6a4590d7df6151d202df6c8ae7ad1cc39",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2c5ff770d006e7c6f46871f5e80640139e764344e9cd90f3b8b31b0a39fdd605",
-      "plan.md": "3e0b31dbcc26affedbabeaeed954df9a253b6143e593ede8b03ede97cc0b63e2",
+      "spec.md": "bb14ba3b836ada4525b86ff7ec41ebde2806543307faf4386231f147b61c3ecd",
+      "plan.md": "5340933cf6a1a1b472a92c15d90e4378c34d8031399d70050fb6dbfde38aa36a",
       "tasks.md": "3f82335e9c2dffb0fc431e9440718015a19698d615101dc7e02959d74a6c62c2",
-      "implementation-summary.md": "0c220a0b069d36aa124c41571c39a0d450e883b84a19c66b89a85cb49f263efb"
+      "implementation-summary.md": "141d9d80df585e93fa468c04ba6fa374cc7a4386444ae9fb8573a548efdb0744"
     },
     "last_active_at": null
   }

@@ -5,13 +5,9 @@
       "B": 1.257,
       "N": 1.23
     },
-    "specs/cli-external-orchestration/071-cli-hermes-creation/011-dispatch-preflight-parity-research": {
+    "specs/system-cli-orchestration/071-cli-hermes-creation/011-dispatch-preflight-parity-research": {
       "B": 1.173,
       "N": 1.254
-    },
-    "specs/cli-jev/003-cli-jev-workflow-integration/048-jev-feature-improvement-research/002-track-narrowing-research": {
-      "B": 1.173,
-      "N": 1.125
     },
     "specs/cli-orca/002-consolidate-official-orca-skills": {
       "B": 1.128,
@@ -61,13 +57,9 @@
       "B": 1.206,
       "N": 1.237
     },
-    "specs/cli-external-orchestration/071-cli-hermes-creation/001-deep-research": {
+    "specs/system-cli-orchestration/071-cli-hermes-creation/001-deep-research": {
       "B": 1.175,
       "N": 1.382
-    },
-    "specs/cli-jev/003-cli-jev-workflow-integration/048-jev-feature-improvement-research/009-pi-transport-research": {
-      "B": 1.222,
-      "N": 1.295
     },
     "specs/hooks/008-pi-caching-like-reasonix/007-research-fork-improvements": {
       "B": 1.281,

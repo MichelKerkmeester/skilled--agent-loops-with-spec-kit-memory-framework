@@ -58,7 +58,7 @@
       ".skilled/skills/sk-doc/sk-create-skill/references/skill/examples-and-maintenance.md",
       ".skilled/skills/sk-doc/sk-create-skill/references/skill/creation-workflow.md",
       "specs/sk-doc/authoring-modes-and-playbooks/005-skill-readability-refinement/013-system-spec-kit/scratch/diff-1.patch",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
       ".skilled/skills/system-deep-loop/deep-research/assets/deep-research-dashboard.md"
     ],
     "entities": [
@@ -167,7 +167,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
         "source": "derived"
       },
       {
@@ -209,7 +209,7 @@
     ],
     "causal_summary": "The exempt rule has three copies: `validatedocument.py:186-195` and `:253-258` skip all validation with no consumer, `packageskill.py:886-921` skips render only, and the 066 `scope-gate.py` re-implements it",
     "created_at": "2026-11-05T06:39:43Z",
-    "last_save_at": "2026-11-10T05:26:18.326Z",
+    "last_save_at": "2026-12-11T15:08:55.558Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,11 +221,11 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:d90372eebf87ccd56f31a9e777b18e412e69e78e821d2126a818ae83a4fe3100",
+    "source_fingerprint": "sha256:69629b38f7f758f15b92c45cc7e21add458f9a115c5d782dd48449fb5f951c9b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "90c8324523d7c6799f433b8ed942ced49dd5cca915c59961df5c645151b5bdf7",
-      "plan.md": "b4dd421e0b003db8de717e029e393e45d7578030a31f0889c1b08e4744c564dc",
+      "plan.md": "bd8be18275a74e9d306babba59ff7945a8875dec438ed65f5354dbf929aa24ed",
       "tasks.md": "13ac989926d18d34830e53e1fa85f0484511847e2746d07a9b5eedf3ab982bbd",
       "decision-record.md": "2abe54bf8b23392378c35773552d3c679298b75fcc2e5a40407b1d7e936ff48f",
       "implementation-summary.md": "fa4cb7e6145ae933f6b750a9d8def393bc09b00160c95c2da72e17540a2f4cbf"

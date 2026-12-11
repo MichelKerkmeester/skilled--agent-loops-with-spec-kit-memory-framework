@@ -139,8 +139,8 @@ Summary for audit trail only; per-phase detail lives in each child's `plan.md`.
 | `.opencode/skills/system-spec-kit/manual-testing-playbook/**/[0-9]*-*.md` (10 files) | Rename | 001 | Numeric-prefix removal, link-safe, IDs unchanged |
 | `.opencode/skills/sk-git/manual-testing-playbook/**` | Modify | 002 | Tier 1/2 remote-push and worktree-allocator repairs |
 | `.opencode/skills/system-spec-kit/manual-testing-playbook/**` | Modify | 002 | Gate-3, context-save, resume, review-handoff repairs |
-| `.opencode/skills/{cli-external-orchestration,sk-doc,sk-code,sk-design,mcp-tooling,mcp-code-mode,sk-prompt,system-skill-advisor}/manual-testing-playbook/**` | Modify | 002 | Tier 3/4 dispatch, route-shape, and dead-path repairs |
-| `.opencode/skills/{cli-external-orchestration,system-deep-loop,system-spec-kit,sk-code,sk-design,sk-doc,sk-git,system-skill-advisor}/manual-testing-playbook/**` | Create | 003 | ~25-35 new operator scenarios |
+| `.opencode/skills/{system-cli-orchestration,sk-doc,sk-code,sk-design,mcp-tooling,mcp-code-mode,sk-prompt,system-skill-advisor}/manual-testing-playbook/**` | Modify | 002 | Tier 3/4 dispatch, route-shape, and dead-path repairs |
+| `.opencode/skills/{system-cli-orchestration,system-deep-loop,system-spec-kit,sk-code,sk-design,sk-doc,sk-git,system-skill-advisor}/manual-testing-playbook/**` | Create | 003 | ~25-35 new operator scenarios |
 | CI / pre-push wiring | Modify | 001 | Run the new validator fail-closed |
 <!-- /ANCHOR:scope -->
 

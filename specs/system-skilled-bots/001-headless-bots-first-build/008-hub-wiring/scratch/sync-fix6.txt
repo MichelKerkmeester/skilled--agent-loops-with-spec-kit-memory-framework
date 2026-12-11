@@ -25,21 +25,16 @@
   009-parent-hub-rollout/003-mcp-tooling/lib/policy-card.cjs
   009-parent-hub-rollout/003-mcp-tooling/lib/registry-compiler.cjs
   009-parent-hub-rollout/003-mcp-tooling/lib/router.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/fixtures/canary-cases.v1.json
-  009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/policy-card.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/registry-compiler.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/router.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/fixtures/canary-cases.v1.json
+  009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/policy-card.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/registry-compiler.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/router.cjs
   009-parent-hub-rollout/007-sk-doc/fixtures/canary-cases.v1.json
   009-parent-hub-rollout/007-sk-doc/harness/build-artifacts.cjs
   009-parent-hub-rollout/007-sk-doc/lib/policy-card.cjs
   009-parent-hub-rollout/007-sk-doc/lib/registry-compiler.cjs
   009-parent-hub-rollout/007-sk-doc/lib/router.cjs
-  009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json
-  009-parent-hub-rollout/008-cli-classifier/harness/build-artifacts.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/policy-card.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/registry-compiler.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/router.cjs
   009-parent-hub-rollout/009-sk-design/fixtures/canary-cases.v1.json
   009-parent-hub-rollout/009-sk-design/harness/build-artifacts.cjs
   009-parent-hub-rollout/009-sk-design/lib/canary-router.cjs
@@ -55,8 +50,7 @@
   009-parent-hub-rollout/011-system-skilled-bots/lib/policy-card.cjs
   009-parent-hub-rollout/011-system-skilled-bots/lib/registry-compiler.cjs
   009-parent-hub-rollout/011-system-skilled-bots/lib/router.cjs
-  013-live-activation/activation/cli-classifier/manifest.json
-  013-live-activation/activation/cli-external-orchestration/manifest.json
+  013-live-activation/activation/system-cli-orchestration/manifest.json
   013-live-activation/activation/mcp-browser-use/manifest.json
   013-live-activation/activation/mcp-tooling/manifest.json
   013-live-activation/activation/sk-code/manifest.json

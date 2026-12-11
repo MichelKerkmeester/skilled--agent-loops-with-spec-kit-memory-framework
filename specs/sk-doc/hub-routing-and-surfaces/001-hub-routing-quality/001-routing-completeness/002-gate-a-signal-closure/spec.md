@@ -151,9 +151,9 @@ recorded.
 | `research/gate-a-rerun-2026-09-03.tsv` | Create | The closure sweep, with an engine-direct column beside each bucket |
 | `research/declared-signals-2026-09-03.tsv` | Create | The denominator behind that sweep |
 | `research/unresolved-signal-decisions.md` | Create | A decision per unresolved signal, grouped by mechanism |
-| `.opencode/skills/cli-external-orchestration/hub-router.json` | Modify | Stage-two classes for signals that reached the hub and dropped |
-| `.opencode/skills/cli-external-orchestration/mode-registry.json` | Modify | Mode declarations aligned with the router |
-| `.opencode/skills/cli-external-orchestration/graph-metadata.json` | Modify | Retired vocabulary removed from the advisor projection |
+| `.opencode/skills/system-cli-orchestration/hub-router.json` | Modify | Stage-two classes for signals that reached the hub and dropped |
+| `.opencode/skills/system-cli-orchestration/mode-registry.json` | Modify | Mode declarations aligned with the router |
+| `.opencode/skills/system-cli-orchestration/graph-metadata.json` | Modify | Retired vocabulary removed from the advisor projection |
 | `.opencode/skills/system-skill-advisor/mcp-server/lib/scorer/executor-delegation.ts` | Modify | The run-time override lifts the hub instead of inserting a routeless entry |
 | `.opencode/skills/system-skill-advisor/mcp-server/scripts/routing-accuracy/scorer-eval-baseline.json` | Modify | Gold labels re-captured after the override change |
 <!-- /ANCHOR:scope -->

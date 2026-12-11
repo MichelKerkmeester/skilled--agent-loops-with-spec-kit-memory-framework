@@ -43,7 +43,7 @@ _memory:
 ## Phase 1: Setup
 
 - [x] T001 [P0] Read the refined README template (`.opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md`) and the mcp-obsidian exemplar README (`.opencode/skills/mcp-tooling/mcp-obsidian/README.md`) and record their section models [evidence: read `skill-readme-template.md` `9`-section model + capability pattern; read `mcp-obsidian/README.md` narrative order] [evidence: template `SECTION MODEL` + `capability-section-pattern` + exemplar `pitch-first` order recorded] [evidence: `9`/`9` sections mirrored]
-- [x] T002 [P0] Read the current cli-codex README (`.opencode/skills/cli-external-orchestration/cli-codex/README.md`) and record the baseline: version field value, `validate_document.py --type readme` output and link state [evidence: baseline `version: 1.5.0.0`, validator `0` issues exit `0`, links `8/8`] [evidence: HVR baseline `0` em dashes, `7` semicolons, `0` Oxford commas]
+- [x] T002 [P0] Read the current cli-codex README (`.opencode/skills/system-cli-orchestration/cli-codex/README.md`) and record the baseline: version field value, `validate_document.py --type readme` output and link state [evidence: baseline `version: 1.5.0.0`, validator `0` issues exit `0`, links `8/8`] [evidence: HVR baseline `0` em dashes, `7` semicolons, `0` Oxford commas]
 <!-- /ANCHOR:phase-1 -->
 
 ---

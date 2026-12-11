@@ -16,7 +16,7 @@ The real gap sits upstream. The sk-create-skill templates still carry the P0 cla
 
 - **Read at HEAD.** Every `file:line` below was opened at `393e1ec2a9`. The two lineages were merged by file and line, and a disagreement was settled by the file, not by count.
 - **Independent scan.** A fence-aware scanner written for this synthesis (not either lineage's `scan.cjs`) ran over the 112 sk-code files, the nine pre-fix frontend references at `cd00629166`, and 712 reference, asset, `SKILL.md` and `ROUTER.md` files across every skill. Its same-class sweeps found five instances neither lineage reported. Each is marked "synthesis" below.
-- **Validator rerun.** `JEV_FEATURES=0 python3 -B .skilled/skills/sk-doc/scripts/validate_document.py <control> --type reference --json` printed `"valid": true`, `"total_issues": 0`, exit 0. The pre-fix `web-markup-and-css.md` (setext control) also printed `"valid": true`.
+- **Validator rerun.** `python3 -B .skilled/skills/sk-doc/scripts/validate_document.py <control> --type reference --json` printed `"valid": true`, `"total_issues": 0`, exit 0. The pre-fix `web-markup-and-css.md` (setext control) also printed `"valid": true`.
 - **Limit.** No CommonMark renderer is installed here. The "renders wrong" claims follow the CommonMark rules: consecutive non-blank lines form one paragraph, and a `---` line directly under a paragraph line turns it into a level-2 setext heading. A render in any CommonMark viewer would confirm them.
 
 ---

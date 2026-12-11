@@ -128,7 +128,7 @@ The inventory comes from a planning walk of `.skilled/hooks/` and four read-only
 | Surface | Current Role | Action | Verification |
 |---------|--------------|--------|--------------|
 | 81 `README.md` files in link-only folders | Each describes one to six links. | Fold, then `git rm`. | REQ-001 and REQ-004. |
-| 17 feature READMEs and the three skill-owned files with a "PER-RUNTIME DELIVERY" section. `classifier-injection-screen/`, `env-secret-guard/` and `session-handover/` have no runtime section | Hold a runtime table without the entry and real-file columns, or none. | Rewrite with the RUNTIME COVERAGE table. | `readme-gates.py fold`. |
+| 17 feature READMEs and the three skill-owned files with a "PER-RUNTIME DELIVERY" section. `env-secret-guard/` and `session-handover/` have no runtime section | Hold a runtime table without the entry and real-file columns, or none. | Rewrite with the RUNTIME COVERAGE table. | `readme-gates.py fold`. |
 | `codex-global-hooks-check/README.md:98` | Says each runtime folder holds a README. | Remove the sentence by hand. | The sentence search in T023 prints nothing. |
 | 34 links between sibling READMEs of one feature, such as `../claude/README.md` in `dist-freshness/opencode/README.md:35` and `cli-dispatch/codex/README.md:38` | Link a README that is deleted, or sit in one. | Removed with the leaf, or pointed at the feature README. | G4 on every README that stays. |
 | `.skilled/hooks/README.md` coverage matrix | `decision-capture/bin/runtime-refusal.test.mjs` reads the header row `Concern, Claude, Codex, Cursor, Devin, OpenCode, Pi, DSH, Vibe` and the `decision-capture` row. | Keep both byte-exact. The brief quotes them. | The hook `node --test` suites. |
@@ -157,7 +157,7 @@ Known wrong facts this phase corrects:
 | `.skilled/hooks/README.md:9` | The trigger phrase "git hooks", for a `git/` folder phase 1 removed. | Remove the phrase. |
 | `.skilled/hooks/README.md` | COVERAGE MATRIX follows RELATED, which the validator warns about. | RELATED becomes the last H2. |
 | `.skilled/hooks/README.md:215` | Says every listed folder links into a skill. | State which folders link into a skill, into `.skilled/bin/` or into `.opencode/plugins/`. |
-| `.skilled/hooks/README.md` | No table for the concern keys that differ from their folder. | Add one table: `dispatch` and `dispatch-guard` for `cli-dispatch/`, `task-dispatch` for `subagent-dispatch-guard/`, `completion` for `completion-evidence/`, `codex-watchdog` and `hook-install` for `codex-global-hooks-check/`, `ask-surface` for `ask-surface-guard/`, `injection-screen` for `classifier-injection-screen/`. |
+| `.skilled/hooks/README.md` | No table for the concern keys that differ from their folder. | Add one table: `dispatch` and `dispatch-guard` for `cli-dispatch/`, `task-dispatch` for `subagent-dispatch-guard/`, `completion` for `completion-evidence/`, `codex-watchdog` and `hook-install` for `codex-global-hooks-check/`, `ask-surface` for `ask-surface-guard/`. |
 | `.skilled/hooks/session-handover/README.md:25-31` | Six links into `specs/` scratch folders, five of them dead, and a packet id at line 29. | Remove the links and the id. |
 | `.skilled/skills/sk-git/scripts/hooks/README.md` | The title names only the preflight advisory. | The title names the message gate and the preflight advisory. |
 | `.skilled/hooks/subagent-dispatch-guard/README.md` section 4 | The tree comment column lost its alignment. | Rewrite the tree. |

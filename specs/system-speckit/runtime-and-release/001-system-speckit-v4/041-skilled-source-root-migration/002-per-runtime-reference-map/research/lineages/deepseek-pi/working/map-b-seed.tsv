@@ -128,7 +128,7 @@ path	hit_lines	area	subarea	ext	md_fenced_lines	md_inline_lines
 .hermes/skills/cli-codex/SKILL.md	4	runtime:hermes	skills	md	1	3
 .hermes/skills/cli-cursor/SKILL.md	6	runtime:hermes	skills	md	1	5
 .hermes/skills/cli-devin/SKILL.md	16	runtime:hermes	skills	md	12	4
-.hermes/skills/cli-external-orchestration/SKILL.md	2	runtime:hermes	skills	md	0	2
+.hermes/skills/system-cli-orchestration/SKILL.md	2	runtime:hermes	skills	md	0	2
 .hermes/skills/cli-hermes/SKILL.md	1	runtime:hermes	skills	md	0	1
 .hermes/skills/cli-opencode/SKILL.md	11	runtime:hermes	skills	md	1	10
 .hermes/skills/cli-pi/SKILL.md	1	runtime:hermes	skills	md	0	1

@@ -1,0 +1,31 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/042-hooks-and-plugins-held-fixes",
+  "description": "Phase 039 confirmed seven P1 and nine P2 findings in the hook tree and the OpenCode plugins whose fixes change behaviour, so it held them",
+  "keywords": [
+    "phase",
+    "confirmed",
+    "seven",
+    "nine",
+    "findings",
+    "hook",
+    "tree",
+    "opencode",
+    "plugins",
+    "whose",
+    "change",
+    "behaviour",
+    "held",
+    "them"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.578Z",
+  "specId": "042",
+  "folderSlug": "hooks-and-plugins-held-fixes",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

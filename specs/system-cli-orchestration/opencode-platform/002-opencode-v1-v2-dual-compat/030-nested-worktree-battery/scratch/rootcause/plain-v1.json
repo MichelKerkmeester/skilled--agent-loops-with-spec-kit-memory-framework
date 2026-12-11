@@ -1,0 +1,26 @@
+{
+  "root": "<scratch>/plain",
+  "family": "v1",
+  "results": [
+    {
+      "leg": "family-present",
+      "family": "v1",
+      "status": "PASS",
+      "reason": "a v1 binary is installed",
+      "details": [
+        "/Users/michelkerkmeester/.local/bin/opencode"
+      ]
+    },
+    {
+      "leg": "command-listed",
+      "family": "v1",
+      "status": "PASS",
+      "reason": "all 40 command files listed",
+      "details": [
+        "listed: 40",
+        "required: 40"
+      ]
+    }
+  ],
+  "exit": 0
+}

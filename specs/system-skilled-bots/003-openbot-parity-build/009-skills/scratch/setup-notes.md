@@ -52,12 +52,11 @@ The four places the change touches: `buildBotPrompt` in dispatch.ts (the prompt 
    28798 .skilled/skills/system-spec-kit/SKILL.md
    17093 .skilled/skills/sk-prompt/SKILL.md
    14605 .skilled/skills/sk-code/SKILL.md
-   14519 .skilled/skills/cli-external-orchestration/SKILL.md
+   14519 .skilled/skills/system-cli-orchestration/SKILL.md
    14403 .skilled/skills/mcp-code-mode/SKILL.md
    13009 .skilled/skills/system-skill-advisor/SKILL.md
    12469 .skilled/skills/sk-doc/SKILL.md
    11233 .skilled/skills/system-deep-loop/SKILL.md
-    8924 .skilled/skills/cli-classifier/SKILL.md
     8187 .skilled/skills/mcp-tooling/SKILL.md
     8163 .skilled/skills/mcp-browser-use/SKILL.md
     7472 .skilled/skills/sk-design/SKILL.md

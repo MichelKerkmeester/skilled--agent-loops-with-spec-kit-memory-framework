@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "packet_id": "sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration",
+  "spec_folder": "sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration",
+  "parent_id": "sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "system cli orchestration router activation",
+      "external executor ordered bundle",
+      "cli executor canary",
+      "system cli orchestration rollout plan",
+      "external executor compiled policy",
+      "cli canary implementation",
+      "system cli orchestration rollout tasks",
+      "external executor canary tasks",
+      "cli router implementation tasks",
+      "system cli orchestration rollout result",
+      "external executor canary green",
+      "cli router implementation summary"
+    ],
+    "key_topics": [
+      "system",
+      "cli",
+      "orchestration",
+      "router",
+      "activation",
+      "external",
+      "executor",
+      "ordered",
+      "bundle",
+      "canary",
+      "rollout",
+      "plan"
+    ],
+    "importance_tier": "critical",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "harness/validate-canary.cjs",
+      "compiled/policy.json",
+      "activation/acceptance.json",
+      "lib/registry-compiler.cjs",
+      "lib/router.cjs",
+      "fixtures/canary-cases.v1.json",
+      "compiled/PolicyCardV1.md",
+      "lib/execution-fence.cjs",
+      "lib/activation-gate.cjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "validate-canary.cjs",
+        "kind": "file",
+        "path": "harness/validate-canary.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "policy.json",
+        "kind": "config",
+        "path": "compiled/policy.json",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance.json",
+        "kind": "config",
+        "path": "activation/acceptance.json",
+        "source": "derived"
+      },
+      {
+        "name": "registry-compiler.cjs",
+        "kind": "file",
+        "path": "lib/registry-compiler.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "router.cjs",
+        "kind": "file",
+        "path": "lib/router.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "canary-cases.v1.json",
+        "kind": "config",
+        "path": "fixtures/canary-cases.v1.json",
+        "source": "derived"
+      },
+      {
+        "name": "PolicyCardV1.md",
+        "kind": "doc",
+        "path": "compiled/PolicyCardV1.md",
+        "source": "derived"
+      },
+      {
+        "name": "execution-fence.cjs",
+        "kind": "file",
+        "path": "lib/execution-fence.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "activation-gate.cjs",
+        "kind": "file",
+        "path": "lib/activation-gate.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Hub Rollout",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Hub Rollout This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Compile",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Read",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Use",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Reconciliation Run",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The authored hub declares three equally weighted external CLI executors and supports explicit multi-executor dispatch, but its compiled contract needs a deterministic representation that the shared decision parser, projector, scorer, and execution plane can all consume",
+    "created_at": "2026-07-19T00:00:00.000Z",
+    "last_save_at": "2026-12-11T15:08:59.422Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:91efaaa20e228f4792eae7cd449c44b2836ea5697c539854d3cac3ca12a92476",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "9a327ba1a3a6c89a182e0645bc6163e676ac15fb425478aa75751b2bd306a3b1",
+      "plan.md": "2c697a9fa3f1cf765e3748b4523f1499c7209ac4206d4ef465de26791954f0df",
+      "tasks.md": "da0a0454b1aeb9ac659e4ba66f01eaae8e846e71a78546d8b5c6dd6790356d68",
+      "implementation-summary.md": "0461f99ebc0269d28ef2f9dc693475628b445eb23d9f7c0855d525b4d42e7f9a"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

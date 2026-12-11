@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/001-deep-research",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/001-deep-research",
+  "parent_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "mistral vibe deep research",
+      "phase 1 deep research",
+      "vibe opencode feature parity research",
+      "mistral vibe deep research plan",
+      "mistral vibe deep research tasks",
+      "mistral vibe deep research goal",
+      "001-deep-research operator decisions",
+      "deep research implementation summary"
+    ],
+    "key_topics": [
+      "mistral",
+      "vibe",
+      "deep",
+      "research",
+      "phase",
+      "opencode",
+      "feature",
+      "parity",
+      "plan",
+      "tasks",
+      "goal",
+      "001-deep-research"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "research/phase-plan.md",
+      "research/evidence/vibe-help.txt",
+      ".vibe/config.toml",
+      ".vibe/hooks.toml",
+      ".dsh/SYNC.md",
+      ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "phase-plan.md",
+        "kind": "doc",
+        "path": "research/phase-plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "vibe-help.txt",
+        "kind": "file",
+        "path": "research/evidence/vibe-help.txt",
+        "source": "derived"
+      },
+      {
+        "name": "config.toml",
+        "kind": "file",
+        "path": ".vibe/config.toml",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.toml",
+        "kind": "file",
+        "path": ".vibe/hooks.toml",
+        "source": "derived"
+      },
+      {
+        "name": "SYNC.md",
+        "kind": "doc",
+        "path": ".dsh/SYNC.md",
+        "source": "derived"
+      },
+      {
+        "name": "executor-config.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Mistral Vibe",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Iterative",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Mistral Vibe is Mistral's own coding agent and the client its subscription is built around, but this repository has no mode for it",
+    "created_at": "2026-11-14T12:01:21Z",
+    "last_save_at": "2026-12-11T15:09:08.828Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:d26539380e1cc17fe1520f488cde6699d2daf99bb43b5b4046e1a7ee80ee6ebf",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "3517f8544c144473d2b77e3aca1041f845f1d1c3c0f79dc3947d951c2b54665b",
+      "plan.md": "58be528c02943087c8aadbcca56820d33d880fcbc6d2a89ce211e85fedb0aa67",
+      "tasks.md": "9e851d4847ce17e4a9c52b170389c4231293e74ba12a978fbbbeadb99fa3abed",
+      "decision-record.md": "11c059197bc35cde553bb94ef433e0fa564d9cadd5b84861c1d77e340bccf2af",
+      "implementation-summary.md": "fdb24b7537c0f05c5ad48f19e6cac39d2e700232a1004e9d53ea712dc0da8ec3",
+      "research/research.md": "40e3705ef648da1e7481d1f22db2a5d95a1999d3537f8c23d8281df764d9a252"
+    },
+    "last_active_at": null
+  }
+}

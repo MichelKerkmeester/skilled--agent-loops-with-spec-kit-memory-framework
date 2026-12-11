@@ -1,6 +1,6 @@
 Read-only repository audit. Spec folder: .opencode/specs/system-speckit/memory-search-and-knowledge/003-memory-search-intelligence/001-release-cleanup/016-dead-code-and-architecture-audit (pre-approved, skip Gate 3).
 
-FOCUS FOR THIS PASS ONLY: The external-CLI and MCP orchestration hubs: .opencode/skills/cli-external-orchestration/ (all five cli-* nested packets) and .opencode/skills/mcp-tooling/ (all nested transport packets), including their SKILL.md, mode-registry.json, hub-router.json, leaf-manifest.json, shared/, references/ and assets/.
+FOCUS FOR THIS PASS ONLY: The external-CLI and MCP orchestration hubs: .opencode/skills/system-cli-orchestration/ (all five cli-* nested packets) and .opencode/skills/mcp-tooling/ (all nested transport packets), including their SKILL.md, mode-registry.json, hub-router.json, leaf-manifest.json, shared/, references/ and assets/.
 Do not audit anything outside that focus. Other passes cover the rest.
 
 Find and report, by category:

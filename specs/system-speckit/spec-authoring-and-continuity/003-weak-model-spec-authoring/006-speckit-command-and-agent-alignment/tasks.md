@@ -345,7 +345,7 @@ rm -rf "$T"
   diff <(grep -E '^ *(Test Files|Tests) ' "$P1/scratch/baseline/suite-start.txt" | sed -E 's/^ +//; s/ +$//') <(grep -E '^ *(Test Files|Tests) ' "$PHASE/scratch/suite-end.txt" | sed -E 's/^ +//; s/ +$//') || true
   ```
 
-- [x] T013 Frontier review of the diff (`scratch/review/T013.txt`). Read `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` first. Use its read-only invocation with the `gpt-6-luna` model, as phase 1 did. Write the brief with the first block and send it with the second block. The reply lands in `scratch/review/T013.txt`. Verify: `grep -cvE '^(P0|P1|P2) |^NO FINDINGS$' "$PHASE/scratch/review/T013.txt"` prints `0`.
+- [x] T013 Frontier review of the diff (`scratch/review/T013.txt`). Read `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` first. Use its read-only invocation with the `gpt-6-luna` model, as phase 1 did. Write the brief with the first block and send it with the second block. The reply lands in `scratch/review/T013.txt`. Verify: `grep -cvE '^(P0|P1|P2) |^NO FINDINGS$' "$PHASE/scratch/review/T013.txt"` prints `0`.
 
 ```bash
 cd "$WORKTREE"

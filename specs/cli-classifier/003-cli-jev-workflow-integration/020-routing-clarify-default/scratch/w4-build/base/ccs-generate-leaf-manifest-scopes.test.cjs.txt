@@ -1,1 +1,0 @@
-[sk-doc] leaf-manifest scope contract coverage passed

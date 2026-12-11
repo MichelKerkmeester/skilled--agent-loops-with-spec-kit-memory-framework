@@ -59,9 +59,7 @@ Scenario counts come from `validate-playbook-package.cjs --no-strict`. The Statu
 | Package | Scenarios | Status | Verdict |
 |---------|-----------|--------|---------|
 | `.skilled/manual-testing-playbook` (root `/doctor`) | 62 | Audited (luna) | Convert DOC-367. Add conversations to DOC-370, DOC-372, DOC-359 and the DOC-394 declined branch. Keep DOC-403 and DOC-390 single prompt (Q4) |
-| cli-classifier | 7 | Audited (devin) | No candidate. One routing decision or scorer run each (Q4) |
-| cli-classifier/cli-jev | 22 | Audited (devin) | No candidate. Each drives the `jev` binary from one command, not a runtime session (Q4) |
-| cli-external-orchestration (hub) | 24 | Audited (luna) | Add a Pi clarification turn to dispatch-preflight authorization. Keep the Codex hook parity matrix command-driven |
+| system-cli-orchestration (hub) | 24 | Audited (luna) | Add a Pi clarification turn to dispatch-preflight authorization. Keep the Codex hook parity matrix command-driven |
 | cli-claude-code | 52 | Audited (luna) | Companions for CC-016 and CC-015. Keep CC-021 and the goal scenario single prompt (Q4) |
 | cli-codex | 42 | Audited (luna) | Companion for CX-017 |
 | cli-cursor | 40 | Audited (luna) | CU-015, CU-016 and goal hook are Q2 but stay manual: Cursor is not a runner runtime |
@@ -127,8 +125,8 @@ Ranked by the behavior a conversation would newly cover, then by authoring and r
 
 ### Tier 1: convert or update, behavior uncovered today
 
-1. **Pi PI-020, add a `/compact` companion (Q2).** The scenario skips `session_compact` because it only fires in an interactive session, and leaves `/compact` as an optional manual check. A conversation that sends a turn, compacts, then sends a follow-up closes that skip. Runtime: pi. [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/session-lifecycle-bridges.md:31]
-2. **OpenCode CO-046, update to two sends (Q2).** The asserted `[session-relaunch]` nudge appears on a later request, which one prompt cannot show. Keep the request-capture and event-file checks. Runtime: opencode. [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-relaunch.md:27]
+1. **Pi PI-020, add a `/compact` companion (Q2).** The scenario skips `session_compact` because it only fires in an interactive session, and leaves `/compact` as an optional manual check. A conversation that sends a turn, compacts, then sends a follow-up closes that skip. Runtime: pi. [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/session-lifecycle-bridges.md:31]
+2. **OpenCode CO-046, update to two sends (Q2).** The asserted `[session-relaunch]` nudge appears on a later request, which one prompt cannot show. Keep the request-capture and event-file checks. Runtime: opencode. [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/session-relaunch.md:27]
 3. **system-spec-kit directive-lifecycle dedup, update (Q2).** The first request, a same-session repeat and a post-compaction request each expect different delivery. A conversation checks delivery after each turn. [SOURCE: .skilled/skills/system-spec-kit/manual-testing-playbook/ux-hooks/directive-lifecycle-dedup.md:30]
 4. **`/doctor:skill-advisor` DOC-367, convert the safe menu branches (Q2).** Cancel, invalid answer twice, help and a numeric target each change the next screen or status. The cross-target and unknown-target failures stay as plain command checks. [SOURCE: .skilled/manual-testing-playbook/doctor-commands/doctor-skill-advisor-target-menu.md:27]
 
@@ -138,7 +136,7 @@ Ranked by the behavior a conversation would newly cover, then by authoring and r
 6. **DOC-372 standards edit (Q2).** Same no-versus-approve branch over `.sk-git/` prose. [SOURCE: .skilled/manual-testing-playbook/doctor-commands/doctor-git-standards-change-rule.md:22]
 7. **DOC-359 release update (Q2).** The approval decides the writes and the rollback path. Higher setup cost than DOC-370. [SOURCE: .skilled/manual-testing-playbook/doctor-commands/doctor-update-apply.md:22]
 8. **DOC-394 CI toggle, declined branch only (Q2).** The approved branch needs an authenticated `gh` and changes a remote, so it stays manual. [SOURCE: .skilled/manual-testing-playbook/doctor-commands/doctor-ci-toggle.md:27]
-9. **Dispatch-preflight authorization, add a Pi clarification turn (Q2).** Send a dispatch without a named executor, check the denial, then send a follow-up that names it and check the allowed path and audit line. Keep the inspector unit evidence. [SOURCE: .skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md:24]
+9. **Dispatch-preflight authorization, add a Pi clarification turn (Q2).** Send a dispatch without a named executor, check the denial, then send a follow-up that names it and check the allowed path and audit line. Keep the inspector unit evidence. [SOURCE: .skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md:24]
 
 ### Tier 2b: answer turns after a question the skill already asks
 
@@ -159,7 +157,7 @@ A companion adds a conversation proving the model saw the state on a later turn.
 
 18. **Goal injection (Q2).** system-skill-advisor CL-007 and system-spec-kit goal-opencode-plugin: bind a goal, send a later task, check the active-goal prompt arrived. The same shape applies to the Devin, OpenCode and Pi goal-hook scenarios. [SOURCE: .skilled/skills/system-skill-advisor/manual-testing-playbook/cli-hooks-and-plugin/goal-opencode-plugin.md:82] [SOURCE: .skilled/skills/system-spec-kit/manual-testing-playbook/ux-hooks/goal-opencode-plugin.md:24]
 19. **system-spec-kit session-cleanup-plugin (Q2).** The first send shows the startup guard, the second proves it arrives once, and a restart checks cleanup. [SOURCE: .skilled/skills/system-spec-kit/manual-testing-playbook/plugins-and-hooks/session-cleanup-plugin.md:3]
-20. **CLI session continuity (Q2).** CO-019, CC-016 and CX-017 first, because an explicit session id guards against resuming the wrong session. CC-015, CO-018 and Devin resume-continue next. Keep the headless flag checks primary: the runner resumes through its own adapter, not through the `-s` or `--resume` flags these scenarios test. [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id.md:2] [SOURCE: .skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/resume-specific-session-by-id.md:27] [SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork.md:2]
+20. **CLI session continuity (Q2).** CO-019, CC-016 and CX-017 first, because an explicit session id guards against resuming the wrong session. CC-015, CO-018 and Devin resume-continue next. Keep the headless flag checks primary: the runner resumes through its own adapter, not through the `-s` or `--resume` flags these scenarios test. [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/resume-by-session-id.md:2] [SOURCE: .skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/session-continuity/resume-specific-session-by-id.md:27] [SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork.md:2]
 21. **system-spec-kit session-relaunch scenarios, partial companions only (Q2).** Task state crosses a process handoff, but the runner's `restart` does not run `skilled-loop`, so a conversation covers only the in-session half. [SOURCE: specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/003-conversation-adoption-research/research/lineages/luna/iterations/iteration-002.md:11]
 
 ### Tier 4: low value
@@ -168,9 +166,9 @@ A companion adds a conversation proving the model saw the state on a later turn.
 
 ### Blocked by the runner: Q2, but keep manual
 
-- **Cursor CU-015, CU-016 and goal hook; Hermes HERMES-011.** The runtime is not one of the five. [SOURCE: .skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/session-continuity/continue-same-session.md:2] [SOURCE: .skilled/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook/session-continuity/resume-captured-session-id.md:2]
+- **Cursor CU-015, CU-016 and goal hook; Hermes HERMES-011.** The runtime is not one of the five. [SOURCE: .skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/session-continuity/continue-same-session.md:2] [SOURCE: .skilled/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook/session-continuity/resume-captured-session-id.md:2]
 - **MCP Aside ASD-005.** Same reason. [SOURCE: .skilled/skills/mcp-tooling/mcp-aside-devtools/manual-testing-playbook/agent-task/session-continuation.md:2]
-- **OpenCode CO-020 fork.** Fork is not a runner action; the runner offers only `restart` and `compact`. [SOURCE: .skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/fork-and-share.md:2]
+- **OpenCode CO-020 fork.** Fork is not a runner action; the runner offers only `restart` and `compact`. [SOURCE: .skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/fork-and-share.md:2]
 - **Orca runtime-stopped recovery and Chrome DevTools dead-session recovery.** These restart a product process, which the runner's `restart` cannot do. [SOURCE: specs/sk-doc/authoring-modes-and-playbooks/004-conversation-playbook-scenarios/003-conversation-adoption-research/research/lineages/luna/iterations/iteration-008.md:13]
 
 ### Keep as conversations

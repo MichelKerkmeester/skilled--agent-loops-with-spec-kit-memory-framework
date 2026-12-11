@@ -94,7 +94,7 @@ Five DeepSeek V4.1 Flash work units at max effort on DevPass, run in order from 
 | `git ls-files .skilled/skills/system-deep-loop/deep-improvement` | Empty |
 | Leaf-manifest `--check` | PASS |
 | Compiled-route guard | PASS: all hubs fresh, runtime matches source |
-| Bin vitest | Baseline: 1 failure (`cli-classifier` move simulation), 56 passed |
+| Bin vitest | Baseline: 1 failure (move simulation), 56 passed |
 | Router sync | PASS 5/5 |
 | Playbook topology | PASS 21/21 valid |
 | Advisor regression | 92/94, same `P0-CHROME-002` failures as the baseline |

@@ -70,8 +70,8 @@ This phase built no code. It recorded, with independently re-run command evidenc
 | `.opencode/hooks/dispatch/lib/dispatch-audit.test.mjs` | Modified, uncommitted | Contains the 4 new `inspectDispatch` rows + 1 new `matchDispatchShape` test. |
 | `.opencode/hooks/dispatch/pi/dispatch-preflight-lint.ts` | Modified, uncommitted | Contains the `kind === "none"` short-circuit the bypass exploited (line 243). |
 | `.opencode/hooks/dispatch/pi/dispatch-preflight-lint.test.ts` | Untracked, uncommitted | Pi factory/deny-matrix suite; benefits from the fix via `inspectDispatch` without needing a dedicated new test row. |
-| `.opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md` | Present, 11414 bytes | Cross-runtime manual-testing scenario authored separately by the orchestrator. |
-| `.opencode/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md` | Present, 5386 bytes | Cross-runtime feature-catalog entry authored separately by the orchestrator. |
+| `.opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md` | Present, 11414 bytes | Cross-runtime manual-testing scenario authored separately by the orchestrator. |
+| `.opencode/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md` | Present, 5386 bytes | Cross-runtime feature-catalog entry authored separately by the orchestrator. |
 
 ### Files Created By This Phase
 
@@ -123,7 +123,7 @@ The finding text, file, and line for R1-P1-001, R2-P1-002, and R2-P1-003 were re
 | Pi preflight suite | Deny matrix + registered `input`/`tool_call` factory boundary, including quoted self-dispatch and quoted-mention denial cases. | `npx vitest run .opencode/hooks/dispatch/pi/dispatch-preflight-lint.test.ts --reporter=dot` | PASS, 1 test file, 32/32 tests, exit 0. |
 | Node rule suite | Hard-rule parsing, check-id mapping, fail-open behavior. | `node --test .opencode/hooks/dispatch/lib/dispatch-rule-checks.test.mjs` | PASS, 7/7 tests, exit 0. |
 | Whole-`dispatch/`-directory sweep | Every Vitest-collectible file under `.opencode/hooks/dispatch`, worktree mirrors excluded. | `npx vitest run .opencode/hooks/dispatch --reporter=dot --exclude "**/.worktrees/**"` | 1 failed file (expected: `dispatch-rule-checks.test.mjs`, `node:test`-format, not Vitest-collectible) \| 2 passed files; 102/102 tests passed, 0 failed. Combined with the Node rule suite result above, 0 tests fail anywhere under `.opencode/hooks/dispatch`. |
-| Cross-runtime documentation artifacts | Manual-testing-playbook scenario + feature-catalog entry. | `ls -la .opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md .opencode/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md` | Both present: 11414 bytes and 5386 bytes respectively. |
+| Cross-runtime documentation artifacts | Manual-testing-playbook scenario + feature-catalog entry. | `ls -la .opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md .opencode/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md` | Both present: 11414 bytes and 5386 bytes respectively. |
 | Working-tree state of the fix | Uncommitted-state disclosure for the four fix files. | `git status --porcelain -- .opencode/hooks/dispatch` | ` M .opencode/hooks/dispatch/lib/dispatch-audit.mjs`<br>` M .opencode/hooks/dispatch/lib/dispatch-audit.test.mjs`<br>` M .opencode/hooks/dispatch/pi/dispatch-preflight-lint.ts`<br>`?? .opencode/hooks/dispatch/pi/dispatch-preflight-lint.test.ts` |
 <!-- /ANCHOR:verification -->
 

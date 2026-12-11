@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/003-cli-deepseek-harness-skill-packet",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/003-cli-deepseek-harness-skill-packet",
+  "parent_id": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli deepseek harness skill packet",
+      "phase 3 cli deepseek harness skill packet",
+      "cli-deepseek-harness hard rules",
+      "dsh skill packet references",
+      "cli deepseek harness skill packet plan",
+      "cli deepseek harness skill packet tasks",
+      "cli deepseek harness skill packet acceptance criteria",
+      "cli deepseek harness skill packet goal",
+      "cli deepseek harness skill packet implementation summary"
+    ],
+    "key_topics": [
+      "cli",
+      "deepseek",
+      "harness",
+      "skill",
+      "packet",
+      "phase",
+      "cli-deepseek-harness",
+      "hard",
+      "rules",
+      "dsh",
+      "references",
+      "plan"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/ROUTER.md",
+      ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/README.md",
+      ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "ROUTER.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/ROUTER.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "hard-rules.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-cli-orchestration/cli-deepseek-harness/hard-rules.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement No",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Other",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "No skill packet tells a caller how to compose a dsh dispatch or which rules a dispatch must obey",
+    "created_at": "2026-11-05T23:21:52Z",
+    "last_save_at": "2026-12-11T15:09:08.228Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:4c7c56d843c67f615949198d4e5999c5e5762abd6f6f8731cdd60f5652f8cf99",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "330cddee817db0ff4b97bf652a20dc4a1b111126ffa2d88d2d0e9b7f91212c36",
+      "plan.md": "63d0507e8a6caf1921d50c354dafe4093cc10456d6327405c8c3932f6a899a73",
+      "tasks.md": "dca44292b5d41e763bdcdb8ae48289f98edf2dcf4aae9663cb1a9179e2baf0d3",
+      "implementation-summary.md": "afec3cfb1ea9f7c5e04d5d792d5dba28a0357394517336afdba8e3cd7dfe7537"
+    },
+    "last_active_at": null
+  }
+}

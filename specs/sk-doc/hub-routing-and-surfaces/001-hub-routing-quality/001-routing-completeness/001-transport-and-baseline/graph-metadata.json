@@ -198,7 +198,7 @@
     ],
     "causal_summary": "Two scorers answer the same question",
     "created_at": "2026-09-02T16:34:04Z",
-    "last_save_at": "2026-11-10T05:26:27.762Z",
+    "last_save_at": "2026-12-11T15:08:58.006Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -209,13 +209,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:340927bd806d9ba0cc4d48436c71e27499350f0c7156f491773759e08512e796",
+    "source_fingerprint": "sha256:b54ec2f066e7afc3fffaba28082c655dc6f325c4aeb8a8d8671f6936d1c7d118",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "a77bc80c08804c8183d67326b6d884d536481229293c5c82cf85718c7df37cad",
       "plan.md": "2c5dfbd53c0367c1e3418bfa22c522243dd95f9385d857b0304b157631d59557",
       "tasks.md": "b5239e7a1e454106c6c7a50b58f29e1a1620cb4e125e1087b1ae970e3ab01d40",
-      "implementation-summary.md": "996e7350d5a7b265c7fe0aad467b967608018c7ba6f13a5fcaecd1c37f41426f"
+      "implementation-summary.md": "a79af8fc3440aae7f5c4c1e902100c0f2106d1b0704fff647799e1e4b6fc07d9"
     },
     "last_active_child_id": null,
     "last_active_at": null

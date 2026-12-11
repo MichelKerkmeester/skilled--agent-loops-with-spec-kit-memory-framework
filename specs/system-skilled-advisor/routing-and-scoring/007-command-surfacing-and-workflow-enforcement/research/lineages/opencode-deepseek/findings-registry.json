@@ -376,7 +376,7 @@
     },
     {
       "id": "finding-2-2-for-research-how-our-retrieval-scoring-works-in-depth-the-candidates-are-system-",
-      "text": "For \"research how our retrieval scoring works in depth\" the candidates are `system-spec-kit` at 0.5874, `cli-external-orchestration` at 0.5759, and `sk-prompt` at 0.5747; the `/deep:research` bridge never enters the race because `command-deep-research` is projected with `routingEnabled: false`, empty keywords, empty intent signals, and empty domains. [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/projection.ts:1061]",
+      "text": "For \"research how our retrieval scoring works in depth\" the candidates are `system-spec-kit` at 0.5874, `system-cli-orchestration` at 0.5759, and `sk-prompt` at 0.5747; the `/deep:research` bridge never enters the race because `command-deep-research` is projected with `routingEnabled: false`, empty keywords, empty intent signals, and empty domains. [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/projection.ts:1061]",
       "addedAtIteration": 2,
       "sources": [
         "`.skilled/bin/skill-advisor.cjs advisor_recommend` (default and lowered-threshold runs)",
@@ -415,7 +415,7 @@
     },
     {
       "id": "finding-2-6-the-gate-s-recall-cost-is-measurable-show-me-the-plan-for-the-login-page-returns",
-      "text": "The gate's recall cost is measurable: \"show me the plan for the login page\" returns zero recommendations even though the planning command exists. The precision gain is also visible: \"run the planning workflow for a new login feature\" cannot reach `/speckit:plan` without the slash and instead returns `sk-doc`, `cli-external-orchestration`, and `sk-code` at 0.82, which is a plausible but wrong route for a planning request. [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts:673]",
+      "text": "The gate's recall cost is measurable: \"show me the plan for the login page\" returns zero recommendations even though the planning command exists. The precision gain is also visible: \"run the planning workflow for a new login feature\" cannot reach `/speckit:plan` without the slash and instead returns `sk-doc`, `system-cli-orchestration`, and `sk-code` at 0.82, which is a plausible but wrong route for a planning request. [SOURCE: .skilled/skills/system-skill-advisor/runtime/lib/scorer/fusion.ts:673]",
       "addedAtIteration": 2,
       "sources": [
         "`.skilled/bin/skill-advisor.cjs advisor_recommend` (default and lowered-threshold runs)",
@@ -918,25 +918,6 @@
     {
       "id": "finding-7-8-evidence-against-making-the-command-the-primary-route-sk-doc-marks-its-modes-as-",
       "text": "Evidence against making the command the primary route: `sk-doc` marks its modes as `metadata` routed by hub membership and says a `command-bridge` mode is \"reached only via its command, never advisor-scored\", so for those modes the skill hub is the intended front door and the command is an alternative surface. The correct rule is to surface the command beside the skill, not to replace the skill with it. [SOURCE: .skilled/skills/sk-doc/mode-registry.json:13]",
-      "addedAtIteration": 7,
-      "sources": [
-        "`.skilled/skills/system-deep-loop/command-metadata.json:1`",
-        "`.skilled/skills/sk-doc/command-metadata.json:15,40`",
-        "`.skilled/skills/sk-design/command-metadata.json:1`",
-        "`.skilled/commands/create/skill.md:20,28`",
-        "`.skilled/commands/deep/research.md:84`",
-        "`.skilled/commands/doctor/skill-advisor.md:6,12`",
-        "`.skilled/commands/doctor/git.md:6`",
-        "`.skilled/commands/prompt/improve.md:83`",
-        "`.skilled/commands/create/assets/create-skill-auto.yaml:29`",
-        "`.skilled/commands/deep/assets/deep-research-auto.yaml:26`",
-        "`.skilled/skills/sk-doc/mode-registry.json:13`",
-        "`.skilled/skills/system-deep-loop/mode-registry.json:45`"
-      ]
-    },
-    {
-      "id": "finding-7-6-nine-skills-have-no-dedicated-command-front-door-cli-classifier-cli-external-orc",
-      "text": "Nine skills have no dedicated command front door: `cli-classifier`, `cli-external-orchestration`, `cli-orca`, `mcp-code-mode`, `mcp-tooling`, `sk-code`, `sk-git`, `system-skill-advisor` and `system-skilled-doctor`. Four of those appear only as `skill_agent` owners on doctor diagnostic routers, which is not a workflow command for the skill. [SOURCE: .skilled/commands/doctor/git.md:6]",
       "addedAtIteration": 7,
       "sources": [
         "`.skilled/skills/system-deep-loop/command-metadata.json:1`",

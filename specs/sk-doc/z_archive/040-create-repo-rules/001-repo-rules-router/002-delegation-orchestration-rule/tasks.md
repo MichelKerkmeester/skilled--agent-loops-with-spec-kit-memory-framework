@@ -88,7 +88,7 @@ contextType: "implementation"
 - **Closure Gate**: See `acceptance-criteria.md`
 - **Parent packet**: See `../spec.md` Phase Documentation Map
 - **Rule shape reference**: `../../../../repo-rules/evidence-and-proof.md`
-- **Executor mechanics (deliberately not duplicated)**: `.opencode/skills/cli-external-orchestration/`
+- **Executor mechanics (deliberately not duplicated)**: `.opencode/skills/system-cli-orchestration/`
 <!-- /ANCHOR:cross-refs -->
 
 ---

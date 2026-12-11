@@ -43,11 +43,11 @@
       ".skilled/skills/system-spec-kit/runtime/cli/tests/save-continuity-write.vitest.ts",
       ".skilled/skills/system-spec-kit/runtime/cli/continuity/generate-context.ts",
       ".skilled/skills/system-spec-kit/references/memory/save-workflow.md",
-      "specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/014-post-merge-deep-research/spec.md",
-      "specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/015-post-merge-research-sk-vision/spec.md",
-      "specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/016-post-merge-research-cli-opencode-ci/spec.md",
-      "specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/017-post-merge-research-provisioning/spec.md",
-      "specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/018-post-merge-research-conformance/spec.md",
+      "specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/014-post-merge-deep-research/spec.md",
+      "specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/015-post-merge-research-sk-vision/spec.md",
+      "specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/016-post-merge-research-cli-opencode-ci/spec.md",
+      "specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/017-post-merge-research-provisioning/spec.md",
+      "specs/system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/018-post-merge-research-conformance/spec.md",
       "specs/system-speckit/spec-authoring-and-continuity/002-research-folder-continuity/scratch/before/vitest-baseline.txt",
       "specs/system-speckit/spec-authoring-and-continuity/002-research-folder-continuity/scratch/before/vitest-new-test-on-old-code.txt",
       "specs/system-speckit/spec-authoring-and-continuity/002-research-folder-continuity/scratch/after/vitest.txt",
@@ -203,7 +203,7 @@
     ],
     "causal_summary": "A full-auto save with continuity fields refused every research record and left its continuity block scaffolded",
     "created_at": "2026-10-19T21:44:00Z",
-    "last_save_at": "2026-11-10T05:48:30.401Z",
+    "last_save_at": "2026-12-11T15:09:25.854Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,13 +212,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c5d7b6419717eeccad3f2671ecda79267250260642a5e3bd19493fbce62fc702",
+    "source_fingerprint": "sha256:96d9a045d8a34daea474047a502255de6269ce20aad11a28831b8f0a4d4d3a2b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "1940101c80e8d0e9f6f21d22c59add1718f486492519281294d29fc547bcae7e",
+      "spec.md": "464c285b54a6da6a89c58da7a0e8826ca558a70dbc63998122431354460b5cfb",
       "plan.md": "27cd27bed9bedd4ed651b1ddd2c92f1e5ff9c81e7dfa00a395a5965e16560d2c",
-      "tasks.md": "2e3a2ffca20367a838e7da2411675f666e84aa3826ab493b6b2ac9717bcc86aa",
-      "implementation-summary.md": "77ca86410ebc0f3222f2a20a6cbcfb2b982884b528c08536bd8af96c4937689f"
+      "tasks.md": "cafe0da235339666d75b91de94c7b6b68e023e918cdb88f1310de146764c0732",
+      "implementation-summary.md": "27905712b2d847862c420afb918d892a7a10f9be8fc84b49458ef59525d2d056"
     },
     "last_active_at": null
   }

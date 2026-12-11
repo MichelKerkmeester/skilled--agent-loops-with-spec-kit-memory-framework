@@ -59,7 +59,7 @@ about the tree it read, so editing after the sweep would have invalidated it.
 
 ### The Sweep
 
-- Five hubs `compiled-serving`: cli-external-orchestration, mcp-tooling, sk-code, sk-doc, system-deep-loop.
+- Five hubs `compiled-serving`: system-cli-orchestration, mcp-tooling, sk-code, sk-doc, system-deep-loop.
 - `move-simulation OK: all 5 hubs resolve; 0 reads under .opencode/specs`.
 - Five parent-hub canaries exit 0.
 - Five `parent-skill-check` gates: `OK: parent-skill-check — all hard invariants passed, 0 warnings`, exit 0 each.

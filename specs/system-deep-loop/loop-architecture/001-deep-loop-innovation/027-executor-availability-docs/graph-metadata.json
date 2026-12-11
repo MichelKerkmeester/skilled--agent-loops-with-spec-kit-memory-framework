@@ -39,9 +39,6 @@
       "implementation-summary.md",
       ".opencode/commands/deep/assets/deep-research-presentation.txt",
       ".opencode/commands/deep/assets/deep-review-presentation.txt",
-      ".opencode/commands/deep/assets/deep-ai-council-presentation.txt",
-      ".opencode/commands/deep/assets/deep-ai-council-auto.yaml",
-      ".opencode/commands/deep/assets/deep-ai-council-confirm.yaml",
       ".opencode/skills/system-deep-loop/deep-review/SKILL.md"
     ],
     "entities": [
@@ -79,24 +76,6 @@
         "name": "deep-review-presentation.txt",
         "kind": "file",
         "path": ".opencode/commands/deep/assets/deep-review-presentation.txt",
-        "source": "derived"
-      },
-      {
-        "name": "deep-ai-council-presentation.txt",
-        "kind": "file",
-        "path": ".opencode/commands/deep/assets/deep-ai-council-presentation.txt",
-        "source": "derived"
-      },
-      {
-        "name": "deep-ai-council-auto.yaml",
-        "kind": "config",
-        "path": ".opencode/commands/deep/assets/deep-ai-council-auto.yaml",
-        "source": "derived"
-      },
-      {
-        "name": "deep-ai-council-confirm.yaml",
-        "kind": "config",
-        "path": ".opencode/commands/deep/assets/deep-ai-council-confirm.yaml",
         "source": "derived"
       },
       {
@@ -188,11 +167,29 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "recorded",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Every `/deep:` presentation contract documented the executor field as `native | cli-opencode | cli-claude-code`",
     "created_at": "2026-08-31T08:33:25Z",
-    "last_save_at": "2026-11-10T05:41:01.308Z",
+    "last_save_at": "2026-12-11T15:09:16.816Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -201,13 +198,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:21eb4bd8a2cc47da0006df9ee03df32ec866ef7264178e33d0ac92dd45d8f7aa",
+    "source_fingerprint": "sha256:c7542abcf8f7a20dc1ad969ad6af2ba817d522505fec1d57abd3df73797decc2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "8c54268a41d94cfa576e1c50481e81a51b3219a5885495dc17c0c3315090b0e5",
       "plan.md": "dd8e730048465ab5ed9aafe385375ba91557324021e4f661f29ac30c2a253522",
       "tasks.md": "0942240474093e7faf48027942737a4c1ecf1f1f2de228ff3bb3d076790b60ad",
-      "implementation-summary.md": "74b6106e217808bf1e8f2822541407ee9ebaabc4793c5a55fffc66176d3a1ac6"
+      "implementation-summary.md": "e6706f603f04cdc3f9f26234c76dbf02b5fa613430dae760d5da44064dc95430"
     },
     "last_active_child_id": null,
     "last_active_at": null

@@ -26,37 +26,37 @@ Read-only throughout. No file outside the lineage write zone was touched.
 
 - **Type:** drift (note vs code vs docs disagree)
 - **Severity:** P2
-- **Source:** [SOURCE: .skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md:247]
+- **Source:** [SOURCE: .skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md:247]
 - **Release:** v4.0.1.0 (file last touched 2026-11-04, commit `6b61a02c13`; the stale roster predates that edit)
 - **Confidence:** 0.85
 
 The Claude Code column says "11 agents via `.claude/agents/*.md`" and splits them into primary (`general`, `plan`, `orchestrate`), subagent (`context`, `markdown`, `review`, `debug`, `ai-council`) and command-owned (`deep-research`, `deep-review`, `prompt-improver`). The tree has no `general.md` and no `plan.md`; the real files are `ai-council`, `code`, `context`, `debug`, `deep-research`, `deep-review`, `design`, `Explore`, `markdown`, `orchestrate`, `prompt-improver`, `review` (12 files, of which `Explore.md` is the sanctioned Claude-only extra per `agent-roster-mirror-check.cjs`). So the table invents two agents and omits `code` and `design`.
 
-**Verify:** `ls .claude/agents; sed -n '247p' .skilled/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md`
+**Verify:** `ls .claude/agents; sed -n '247p' .skilled/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md`
 
 ### F2 — `agent-delegation.md` says 10 agents while its own skill says 11
 
 - **Type:** drift
 - **Severity:** P2
-- **Source:** [SOURCE: .skilled/skills/cli-external-orchestration/cli-claude-code/references/agent-delegation.md:3]
+- **Source:** [SOURCE: .skilled/skills/system-cli-orchestration/cli-claude-code/references/agent-delegation.md:3]
 - **Release:** v4.0.1.0 (same 2026-11-04 doc pass)
 - **Confidence:** 0.9
 
 The frontmatter description reads "Reference for delegating tasks to 10 specialized Claude Code agents", but `cli-claude-code/SKILL.md:260` calls the same file an "11 agent roster", and `.skilled/agents` holds 11 canonical definitions. `cli-codex/references/agent-delegation.md:3` repeats the same "10 specialized Codex agents" wording while `.codex/agents` holds 11 `.toml` files. The description is the one line a routing index and a skill catalogue read, so the wrong count propagates.
 
-**Verify:** `head -4 .skilled/skills/cli-external-orchestration/cli-claude-code/references/agent-delegation.md; head -4 .skilled/skills/cli-external-orchestration/cli-codex/references/agent-delegation.md; ls .codex/agents | wc -l`
+**Verify:** `head -4 .skilled/skills/system-cli-orchestration/cli-claude-code/references/agent-delegation.md; head -4 .skilled/skills/system-cli-orchestration/cli-codex/references/agent-delegation.md; ls .codex/agents | wc -l`
 
 ### F3 — `cli-devin` and `cli-pi` playbooks still claim 13 agents; the trees hold 11
 
 - **Type:** drift
 - **Severity:** P2
-- **Source:** [SOURCE: .skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md:66]
+- **Source:** [SOURCE: .skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md:66]
 - **Release:** v4.0.1.0 (playbook last changed 2026-11-03, commit `8eb55b7844`)
 - **Confidence:** 0.85
 
 The `cli-devin` playbook says "all 13 roster agents enumerated alongside subagent_explore/subagent_general" (line 66) and "all 13 mirrored agents" (line 87), and the `cli-pi` benchmark report says "13 project agent files present" and "drift on 9/13 agent mirrors". `.devin/agents` and `.pi/agents` each hold exactly 11 entries, matching `cli-devin/SKILL.md:195` ("All 11 repo agents") and the 11-name roster in `.skilled/agents/README.txt:18`. The 13 figure counts Devin's two built-in subagents (`subagent_explore`, `subagent_general`) as if they were mirrored repository agents.
 
-**Verify:** `ls .devin/agents | wc -l; ls .pi/agents | wc -l; grep -n "13" .skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md | head`
+**Verify:** `ls .devin/agents | wc -l; ls .pi/agents | wc -l; grep -n "13" .skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md | head`
 
 ### F4 — `AGENTS.md` section 9 states no roster, so the cli-* counts have no canon to match
 

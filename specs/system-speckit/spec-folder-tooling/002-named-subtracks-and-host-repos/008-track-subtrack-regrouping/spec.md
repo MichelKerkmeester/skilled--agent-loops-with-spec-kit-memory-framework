@@ -68,7 +68,7 @@ Group every eligible active packet under its approved named subtrack so readers 
 ```text
 N/A: No verbatim command transcript was supplied. Operator-provided baseline captured 2026-11-10: every track passed strict validation except hooks-plugins-extensions, which had 2 failed folders from stale metadata paths in 001 and 008. The markdown link check recorded 14509 links and 0 broken.
 
-The ten largest tracks held 29, 21, 19, 19, 19, 18, 17, 16, 9 and 8 active packets. Their approved maps define 39 named subtracks and move 174 active packets. By track, the maps assign agents-md 4 subtracks and 17 packets, cli-external-orchestration 4 and 16, hooks-plugins-extensions 5 and 29, mcp-tooling 3 and 8, sk-code 4 and 18, sk-doc 4 and 19, sk-git 3 and 19, system-deep-loop 3 and 9, system-skill-advisor 4 and 18 and system-speckit 5 and 21. Seven smaller tracks have 2 to 6 active packets and stay flat.
+The ten largest tracks held 29, 21, 19, 19, 19, 18, 17, 16, 9 and 8 active packets. Their approved maps define 39 named subtracks and move 174 active packets. By track, the maps assign agents-md 4 subtracks and 17 packets, system-cli-orchestration 4 and 16, hooks-plugins-extensions 5 and 29, mcp-tooling 3 and 8, sk-code 4 and 18, sk-doc 4 and 19, sk-git 3 and 19, system-deep-loop 3 and 9, system-skill-advisor 4 and 18 and system-speckit 5 and 21. Seven smaller tracks have 2 to 6 active packets and stay flat.
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -79,13 +79,13 @@ The ten largest tracks held 29, 21, 19, 19, 19, 18, 17, 16, 9 and 8 active packe
 <!-- FILL: List three to five things this change does, each starting with a verb. GOOD: Add a `--keep <n>` option that deletes all but the newest n archives in `logs/archive/`. WEAK: Update the script and docs. -->
 
 ### In Scope
-- Regroup the ten approved tracks with 8 or more active packets into their 39 operator-approved named subtracks, moving 174 active packets. The tracks are hooks-plugins-extensions, system-speckit, sk-code, sk-doc, sk-git, system-skill-advisor, agents-md, cli-external-orchestration, system-deep-loop and mcp-tooling.
+- Regroup the ten approved tracks with 8 or more active packets into their 39 operator-approved named subtracks, moving 174 active packets. The tracks are hooks-plugins-extensions, system-speckit, sk-code, sk-doc, sk-git, system-skill-advisor, agents-md, system-cli-orchestration, system-deep-loop and mcp-tooling.
 - Move each assigned packet with `git mv` to `<track>/<sub-track>/<NNN>-<slug>`, numbering from 001 in original order and preserving the slug. Create each subtrack's `description.json` with `level` set to `sub-track`.
 - Update each qualifying track root's `graph-metadata.json` and rewrite every live mention of a moved packet path across tracked files. Rebuild generated indexes rather than editing them.
 - Run `refresh-track-roots.mjs --apply` and `repair-derived.cjs --roots specs/<track> --apply` for each track. Require all three per-track gates before its one commit, then rebuild the trigger index after all tracks.
 
 ### Out of Scope
-- Keep agents, cli-classifier, cli-orca, commands, sk-design, sk-prompt, and system-skilled-doctor flat. Each has 2 to 6 active packets, below the approved threshold of 8.
+- Keep agents, cli-orca, commands, sk-design, sk-prompt, and system-skilled-doctor flat. Each has 2 to 6 active packets, below the approved threshold of 8.
 - Moving `hooks-plugins-extensions/retrieval-integrations/001-sweet-search-integration`, `sk-code/code-surfaces/001-surface-consistency-research`, or any track's `z_archive/`. Another session is editing the pinned packets and archives are not in scope.
 
 ### Files to Change

@@ -27,21 +27,16 @@ $ node .skilled/bin/compiled-route-sync.cjs --check
   009-parent-hub-rollout/003-mcp-tooling/lib/policy-card.cjs
   009-parent-hub-rollout/003-mcp-tooling/lib/registry-compiler.cjs
   009-parent-hub-rollout/003-mcp-tooling/lib/router.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/fixtures/canary-cases.v1.json
-  009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/policy-card.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/registry-compiler.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/router.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/fixtures/canary-cases.v1.json
+  009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/policy-card.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/registry-compiler.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/router.cjs
   009-parent-hub-rollout/007-sk-doc/fixtures/canary-cases.v1.json
   009-parent-hub-rollout/007-sk-doc/harness/build-artifacts.cjs
   009-parent-hub-rollout/007-sk-doc/lib/policy-card.cjs
   009-parent-hub-rollout/007-sk-doc/lib/registry-compiler.cjs
   009-parent-hub-rollout/007-sk-doc/lib/router.cjs
-  009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json
-  009-parent-hub-rollout/008-cli-classifier/harness/build-artifacts.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/policy-card.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/registry-compiler.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/router.cjs
   009-parent-hub-rollout/009-sk-design/fixtures/canary-cases.v1.json
   009-parent-hub-rollout/009-sk-design/harness/build-artifacts.cjs
   009-parent-hub-rollout/009-sk-design/lib/canary-router.cjs
@@ -52,8 +47,7 @@ $ node .skilled/bin/compiled-route-sync.cjs --check
   009-parent-hub-rollout/010-mcp-browser-use/lib/policy-card.cjs
   009-parent-hub-rollout/010-mcp-browser-use/lib/registry-compiler.cjs
   009-parent-hub-rollout/010-mcp-browser-use/lib/router.cjs
-  013-live-activation/activation/cli-classifier/manifest.json
-  013-live-activation/activation/cli-external-orchestration/manifest.json
+  013-live-activation/activation/system-cli-orchestration/manifest.json
   013-live-activation/activation/mcp-browser-use/manifest.json
   013-live-activation/activation/mcp-tooling/manifest.json
   013-live-activation/activation/sk-code/manifest.json
@@ -69,8 +63,7 @@ SYNC FAILED: 1 served file(s) out of sync; rebuild with compiled-route-sync.cjs,
 
 === [baseline guard] 2026-11-23 14:47:20
 $ node .skilled/bin/compiled-route-guard.cjs
-  cli-classifier              fresh
-  cli-external-orchestration  fresh
+  system-cli-orchestration  fresh
   mcp-browser-use             fresh
   mcp-tooling                 fresh
   sk-code                     fresh
@@ -701,21 +694,16 @@ $ node .skilled/bin/compiled-route-sync.cjs --check
   009-parent-hub-rollout/003-mcp-tooling/lib/policy-card.cjs
   009-parent-hub-rollout/003-mcp-tooling/lib/registry-compiler.cjs
   009-parent-hub-rollout/003-mcp-tooling/lib/router.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/fixtures/canary-cases.v1.json
-  009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/policy-card.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/registry-compiler.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/router.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/fixtures/canary-cases.v1.json
+  009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/policy-card.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/registry-compiler.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/router.cjs
   009-parent-hub-rollout/007-sk-doc/fixtures/canary-cases.v1.json
   009-parent-hub-rollout/007-sk-doc/harness/build-artifacts.cjs
   009-parent-hub-rollout/007-sk-doc/lib/policy-card.cjs
   009-parent-hub-rollout/007-sk-doc/lib/registry-compiler.cjs
   009-parent-hub-rollout/007-sk-doc/lib/router.cjs
-  009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json
-  009-parent-hub-rollout/008-cli-classifier/harness/build-artifacts.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/policy-card.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/registry-compiler.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/router.cjs
   009-parent-hub-rollout/009-sk-design/fixtures/canary-cases.v1.json
   009-parent-hub-rollout/009-sk-design/harness/build-artifacts.cjs
   009-parent-hub-rollout/009-sk-design/lib/canary-router.cjs
@@ -726,8 +714,7 @@ $ node .skilled/bin/compiled-route-sync.cjs --check
   009-parent-hub-rollout/010-mcp-browser-use/lib/policy-card.cjs
   009-parent-hub-rollout/010-mcp-browser-use/lib/registry-compiler.cjs
   009-parent-hub-rollout/010-mcp-browser-use/lib/router.cjs
-  013-live-activation/activation/cli-classifier/manifest.json
-  013-live-activation/activation/cli-external-orchestration/manifest.json
+  013-live-activation/activation/system-cli-orchestration/manifest.json
   013-live-activation/activation/mcp-browser-use/manifest.json
   013-live-activation/activation/mcp-tooling/manifest.json
   013-live-activation/activation/sk-code/manifest.json
@@ -986,8 +973,7 @@ $ node .skilled/bin/compiled-route-manifest.cjs refresh --hub system-skilled-bot
 
 === [gate: guard] 2026-11-23 15:09:16
 $ node .skilled/bin/compiled-route-guard.cjs
-  cli-classifier              fresh
-  cli-external-orchestration  fresh
+  system-cli-orchestration  fresh
   mcp-browser-use             fresh
   mcp-tooling                 fresh
   sk-code                     fresh
@@ -1028,21 +1014,16 @@ $ node .skilled/bin/compiled-route-sync.cjs --check
   009-parent-hub-rollout/003-mcp-tooling/lib/policy-card.cjs
   009-parent-hub-rollout/003-mcp-tooling/lib/registry-compiler.cjs
   009-parent-hub-rollout/003-mcp-tooling/lib/router.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/fixtures/canary-cases.v1.json
-  009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/policy-card.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/registry-compiler.cjs
-  009-parent-hub-rollout/004-cli-external-orchestration/lib/router.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/fixtures/canary-cases.v1.json
+  009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/policy-card.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/registry-compiler.cjs
+  009-parent-hub-rollout/004-system-cli-orchestration/lib/router.cjs
   009-parent-hub-rollout/007-sk-doc/fixtures/canary-cases.v1.json
   009-parent-hub-rollout/007-sk-doc/harness/build-artifacts.cjs
   009-parent-hub-rollout/007-sk-doc/lib/policy-card.cjs
   009-parent-hub-rollout/007-sk-doc/lib/registry-compiler.cjs
   009-parent-hub-rollout/007-sk-doc/lib/router.cjs
-  009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json
-  009-parent-hub-rollout/008-cli-classifier/harness/build-artifacts.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/policy-card.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/registry-compiler.cjs
-  009-parent-hub-rollout/008-cli-classifier/lib/router.cjs
   009-parent-hub-rollout/009-sk-design/fixtures/canary-cases.v1.json
   009-parent-hub-rollout/009-sk-design/harness/build-artifacts.cjs
   009-parent-hub-rollout/009-sk-design/lib/canary-router.cjs
@@ -1058,8 +1039,7 @@ $ node .skilled/bin/compiled-route-sync.cjs --check
   009-parent-hub-rollout/011-system-skilled-bots/lib/policy-card.cjs
   009-parent-hub-rollout/011-system-skilled-bots/lib/registry-compiler.cjs
   009-parent-hub-rollout/011-system-skilled-bots/lib/router.cjs
-  013-live-activation/activation/cli-classifier/manifest.json
-  013-live-activation/activation/cli-external-orchestration/manifest.json
+  013-live-activation/activation/system-cli-orchestration/manifest.json
   013-live-activation/activation/mcp-browser-use/manifest.json
   013-live-activation/activation/mcp-tooling/manifest.json
   013-live-activation/activation/sk-code/manifest.json
@@ -1080,7 +1060,6 @@ move-simulation OK: all 9 hubs resolve; 0 reads under .opencode/specs
 
 === [gate: compiled-route-status] 2026-11-23 15:09:16
 $ node .skilled/bin/compiled-route-status.cjs --all
-[{"hubId":"cli-classifier","servingAuthority":"compiled","shadowOnly":false,"selectedPolicy":{"generation":1},"effectivePolicyHash":"391277058271e0dba9e4e6ac15831538c31b1868e69fd7cd0ba2fcd069d220ca","fenceEpoch":1,"manifestFingerprint":"5d7142e58bda2aaa9dfa327fc405987b9475cfec296ccc876a1b3c6fa06b43d6","causeCode":"compiled-serving","manifestFreshness":{"manifestValid":true,"fresh":true,"causeCode":"fresh","currentPolicyHash":"391277058271e0dba9e4e6ac15831538c31b1868e69fd7cd0ba2fcd069d220ca"}},{"hubId":"cli-external-orchestration","servingAuthority":"compiled","shadowOnly":false,"selectedPolicy":{"generation":5},"effectivePolicyHash":"5e909400d6c749dc2c8b89d0724bc271adbbe743ae670e8b047f83d1cd1063b2","fenceEpoch":2,"manifestFingerprint":"b7840fd1a882909f5244b00a61a21873645f4413dc2aa0a1716d8e922baf14b9","causeCode":"compiled-serving","manifestFreshness":{"manifestValid":true,"fresh":true,"causeCode":"fresh","currentPolicyHash":"5e909400d6c749dc2c8b89d0724bc271adbbe743ae670e8b047f83d1cd1063b2"}},{"hubId":"mcp-browser-use","servingAuthority":"compiled","shadowOnly":false,"selectedPolicy":{"generation":1},"effectivePolicyHash":"3c55ad216b21b80cf876048cc2b91252423f0b9ccea43041ee9f370b76f415ca","fenceEpoch":1,"manifestFingerprint":"aba1307cbc61a7bd07a1199eab3944163c4c092b99eebf01d2a30a99f933f504","causeCode":"compiled-serving","manifestFreshness":{"manifestValid":true,"fresh":true,"causeCode":"fresh","currentPolicyHash":"3c55ad216b21b80cf876048cc2b91252423f0b9ccea43041ee9f370b76f415ca"}},{"hubId":"mcp-tooling","servingAuthority":"compiled","shadowOnly":false,"selectedPolicy":{"generation":4},"effectivePolicyHash":"f4b1c42ee7bc64f3da2f5ea79ba59c727ec0cece3b936d4f5dbc53e74c09f66b","fenceEpoch":4,"manifestFingerprint":"ec0c8cd455a95ba0ab1e8daf25350bbd2a0346e0c70e097499d24879abf5c64c","causeCode":"compiled-serving","manifestFreshness":{"manifestValid":true,"fresh":true,"causeCode":"fresh","currentPolicyHash":"f4b1c42ee7bc64f3da2f5ea79ba59c727ec0cece3b936d4f5dbc53e74c09f66b"}},{"hubId":"sk-code","servingAuthority":"compiled","shadowOnly":false,"selectedPolicy":{"generation":2},"effectivePolicyHash":"fa67ec3ab8531b8a01e4f7f8714c7d918f657f3f720706df12ae0e6779335a87","fenceEpoch":4,"manifestFingerprint":"bd6a260d924087e1665c06c8159905343224c00874532078d33ab149a74d856c","causeCode":"compiled-serving","manifestFreshness":{"manifestValid":true,"fresh":true,"causeCode":"fresh","currentPolicyHash":"fa67ec3ab8531b8a01e4f7f8714c7d918f657f3f720706df12ae0e6779335a87"}},{"hubId":"sk-design","servingAuthority":"compiled","shadowOnly":false,"selectedPolicy":{"generation":1},"effectivePolicyHash":"83f7c3811abc234637273f9006790da5d75804efabcf3f72ea47b7783f99520a","fenceEpoch":1,"manifestFingerprint":"33da624629d83a7c14190f2159b46b8d83ad79462d42464df8c3eb32f0de0df3","causeCode":"compiled-serving","manifestFreshness":{"manifestValid":true,"fresh":true,"causeCode":"fresh","currentPolicyHash":"83f7c3811abc234637273f9006790da5d75804efabcf3f72ea47b7783f99520a"}},{"hubId":"sk-doc","servingAuthority":"compiled","shadowOnly":false,"selectedPolicy":{"generation":5},"effectivePolicyHash":"493d3eccc457f7f6fad6c62121efe97324cc68deab8d566265a0a0c44e31a074","fenceEpoch":4,"manifestFingerprint":"76dcca86500071840d6ef171687628342f18e3398d87664334fae5c0492160df","causeCode":"compiled-serving","manifestFreshness":{"manifestValid":true,"fresh":true,"causeCode":"fresh","currentPolicyHash":"493d3eccc457f7f6fad6c62121efe97324cc68deab8d566265a0a0c44e31a074"}},{"hubId":"system-deep-loop","servingAuthority":"compiled","shadowOnly":false,"selectedPolicy":{"generation":4},"effectivePolicyHash":"f5a95ec855512bf1b0b2e85e6616588ddcc910c7e94d68f30401bed742122a96","fenceEpoch":6,"manifestFingerprint":"d8591972c8f6172ee94484f102b2c428b6f88806d53d66d7e7d82c8171b248f6","causeCode":"compiled-serving","manifestFreshness":{"manifestValid":true,"fresh":true,"causeCode":"fresh","currentPolicyHash":"f5a95ec855512bf1b0b2e85e6616588ddcc910c7e94d68f30401bed742122a96"}},{"hubId":"system-skilled-bots","servingAuthority":"compiled","shadowOnly":false,"selectedPolicy":{"generation":1},"effectivePolicyHash":"510775202fa7d0ef5a7d0f0b156d9fa1cfb57ff632f2172f78dffb224ff5d8a3","fenceEpoch":2,"manifestFingerprint":"a595f2b8e7ff024650b45424b9ea0db621a18a00656d3286d454daf149e4d1d6","causeCode":"compiled-serving","manifestFreshness":{"manifestValid":true,"fresh":true,"causeCode":"fresh","currentPolicyHash":"510775202fa7d0ef5a7d0f0b156d9fa1cfb57ff632f2172f78dffb224ff5d8a3"}}]
 (exit 0)
 
 === [gate: foundation vitest] 2026-11-23 15:09:32
@@ -1151,8 +1130,7 @@ $ node --test .skilled/bin/tests/compiled-route-manifest.test.cjs 2>&1 | tail -1
 
 === [gate: admission --all] 2026-11-23 15:10:06
 $ node .skilled/bin/compiled-route-admission.cjs --all
-  cli-classifier              pass                    4 pass, 0 drift, 0 stale, 0 n/a
-  cli-external-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold
+  system-cli-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold
   mcp-browser-use             pass                    7 pass, 0 drift, 0 stale, 0 n/a
   mcp-tooling                 pass                    12 pass, 0 drift, 0 stale, 0 n/a
   sk-code                     pass                    9 pass, 0 drift, 0 stale, 0 n/a
@@ -1218,16 +1196,16 @@ OK: parent-skill-check — all hard invariants passed, 0 warnings
 {"hubId":"system-skilled-bots","action":"defer","selectionKind":null,"targets":[],"effectivePolicyHash":"510775202fa7d0ef5a7d0f0b156d9fa1cfb57ff632f2172f78dffb224ff5d8a3","generation":1}
 {"hubId":"system-skilled-bots","action":"defer","selectionKind":null,"targets":[],"effectivePolicyHash":"510775202fa7d0ef5a7d0f0b156d9fa1cfb57ff632f2172f78dffb224ff5d8a3","generation":1}
 {"prompt": "write a new BOT.md for a nightly dependency check bot", "threshold": 0.5, "bots_rank": 1, "top": [["system-skilled-bots", 0.9097, true], ["sk-doc", 0.82, true], ["system-spec-kit", 0.82, true], ["sk-code", 0.82, true]]}
-{"prompt": "run the nightly-digest bot by hand", "threshold": 0.5, "bots_rank": 1, "top": [["system-skilled-bots", 0.8648, true], ["cli-external-orchestration", 0.82, true], ["system-deep-loop", 0.82, true], ["sk-doc", 0.82, true]]}
+{"prompt": "run the nightly-digest bot by hand", "threshold": 0.5, "bots_rank": 1, "top": [["system-skilled-bots", 0.8648, true], ["system-cli-orchestration", 0.82, true], ["system-deep-loop", 0.82, true], ["sk-doc", 0.82, true]]}
 {"prompt": "install the launchd schedule for my nightly-digest bot", "threshold": 0.5, "bots_rank": 1, "top": [["system-skilled-bots", 0.9056, true]]}
 {"prompt": "show me the status of my bots and their last runs", "threshold": 0.5, "bots_rank": null, "top": []}
 {"prompt": "what is waiting in my bots inbox", "threshold": 0.5, "bots_rank": 1, "top": [["system-skilled-bots", 0.855, true]]}
 {"prompt": "answer the open needs-you question for the release bot", "threshold": 0.5, "bots_rank": 1, "top": [["system-skilled-bots", 0.9049, true], ["system-deep-loop", 0.5908, true], ["system-spec-kit", 0.5605, true]]}
 {"prompt": "update skilled now", "threshold": 0.5, "bots_rank": 1, "top": [["system-skilled-bots", 0.82, true], ["system-skilled-doctor", 0.82, true], ["sk-git", 0.82, true]]}
 {"prompt": "is my skilled install healthy", "threshold": 0.5, "bots_rank": null, "top": [["system-skilled-doctor", 0.6485, true], ["command-doctor-setup", 0.9161, true]]}
-{"prompt": "run the tests", "threshold": 0.5, "bots_rank": 7, "top": [["sk-code", 0.82, true], ["sk-doc", 0.82, true], ["mcp-code-mode", 0.82, true], ["cli-external-orchestration", 0.82, true]]}
+{"prompt": "run the tests", "threshold": 0.5, "bots_rank": 7, "top": [["sk-code", 0.82, true], ["sk-doc", 0.82, true], ["mcp-code-mode", 0.82, true], ["system-cli-orchestration", 0.82, true]]}
 {"prompt": "status of the build", "threshold": 0.5, "bots_rank": 3, "top": [["sk-code", 0.82, true], ["system-skill-advisor", 0.82, true], ["system-skilled-bots", 0.82, true], ["mcp-browser-use", 0.82, true]]}
-{"prompt": "author a skill", "threshold": 0.5, "bots_rank": null, "top": [["sk-doc", 0.8453, true], ["cli-external-orchestration", 0.72, true], ["mcp-code-mode", 0.72, true], ["mcp-tooling", 0.72, true]]}
+{"prompt": "author a skill", "threshold": 0.5, "bots_rank": null, "top": [["sk-doc", 0.8453, true], ["system-cli-orchestration", 0.72, true], ["mcp-code-mode", 0.72, true], ["mcp-tooling", 0.72, true]]}
 {"prompt": "schedule a meeting for tomorrow", "threshold": 0.5, "bots_rank": null, "top": []}
 === STAGE ONE ANALYSIS after activation (advisor_recommend includeAttribution)
 - "show me the status of my bots and their last runs": unchanged at 0.25 for every candidate (read-only explainer floor, see the earlier

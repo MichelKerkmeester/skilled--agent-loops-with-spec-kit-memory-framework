@@ -87,8 +87,6 @@ Each of the fourteen hooks gives up waiting at the shared 3000 ms deadline and t
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.skilled/hooks/classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs` | Modify | Import `readStdin`, delete local reader (lines 35-39) |
-| `.skilled/hooks/classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs` | Modify | Import `readStdin`, delete local reader (lines 36-40) |
 | `.skilled/hooks/dispatch/claude/dispatch-preflight-lint.mjs` | Modify | Import `readStdin`, delete local reader (lines 43-47) |
 | `.skilled/hooks/dispatch/codex/dispatch-preflight-lint.mjs` | Modify | Import `readStdin`, delete local reader (lines 38-42) |
 | `.skilled/hooks/dispatch/cursor/dispatch-preflight-lint.mjs` | Modify | Import `readStdin`, delete local reader (lines 42-46) |

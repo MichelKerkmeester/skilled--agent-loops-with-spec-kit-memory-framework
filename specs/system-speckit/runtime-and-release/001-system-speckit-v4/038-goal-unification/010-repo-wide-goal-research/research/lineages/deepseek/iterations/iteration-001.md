@@ -214,7 +214,7 @@ constrained to lowercase by `RUNTIME_NAMESPACE_PATTERN`
 (`goal-core.cjs:51`, enforced at `:168`) and forms part of the state key, while
 `OPENCODE_GOAL_RUNTIME_LABEL` is a free-form display string — the benchmark reports pass
 `Pi` and `Cursor` through it
-(`.opencode/skills/cli-external-orchestration/cli-cursor/benchmark/README.md:51`).
+(`.opencode/skills/system-cli-orchestration/cli-cursor/benchmark/README.md:51`).
 
 ---
 

@@ -160,7 +160,7 @@ On a keyword tie between surfaces, the surface of the session's current work lea
 | Dependency | Orchestrator re-mint of the compiled sk-code manifest | Until it runs, the guard reads `stale-manifest` and the front door serves the legacy sentinel | Orchestrator tasks T042 and T043, verified by T055. The new tests use a temporary activation root, so they do not wait for it |
 | Dependency | Children 001 to 007 committed first | Counts and the 2.2.6.0 carriers in the OLD texts assume their final state | Phase 1 records the counts, and every unit check runs before the next unit |
 | Risk | A hinted order is not one of the compiled composition rules | High if applied inside the router: the decision contract rejects it with `BUNDLE_NOT_IN_POLICY` | The hint is applied after validation, at serve time and in the canary harness, never inside `evaluateCanary` |
-| Risk | The authored closure does not rebuild cleanly | Med: `compiled-route-sync.cjs --check` already fails on the authored tree for `cli-classifier` | No full sync rebuild. Each edited file is copied byte for byte, as earlier runtime edits were |
+| Risk | The authored closure does not rebuild cleanly | Med: `compiled-route-sync.cjs --check` already fails on the authored tree | No full sync rebuild. Each edited file is copied byte for byte, as earlier runtime edits were |
 <!-- /ANCHOR:risks -->
 
 ---

@@ -1,5 +1,4 @@
-cli-classifier OK: parent-skill-check — all hard invariants passed, 1 warnings
-cli-external-orchestration OK: parent-skill-check — all hard invariants passed, 1 warnings
+system-cli-orchestration OK: parent-skill-check — all hard invariants passed, 1 warnings
 mcp-tooling OK: parent-skill-check — all hard invariants passed, 4 warnings
 sk-design OK: parent-skill-check — all hard invariants passed, 16 warnings
 sk-doc OK: parent-skill-check — all hard invariants passed, 20 warnings

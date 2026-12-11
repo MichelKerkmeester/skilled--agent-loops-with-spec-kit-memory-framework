@@ -1,0 +1,30 @@
+{
+  "level": "2",
+  "specFolder": "sk-doc/z_archive/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration",
+  "description": "Phase parent for the kebab-case migration of the system-cli-orchestration hub, its three CLI workflow components, manual-testing-playbook trees,",
+  "keywords": [
+    "phase",
+    "parent",
+    "kebab-case",
+    "migration",
+    "system-cli-orchestration",
+    "hub",
+    "three",
+    "cli",
+    "workflow",
+    "components",
+    "manual-testing-playbook",
+    "trees"
+  ],
+  "lastUpdated": "2026-11-13T10:04:53.721Z",
+  "specId": "005",
+  "folderSlug": "system-cli-orchestration",
+  "parentChain": [
+    "sk-doc",
+    "z_archive",
+    "020-hyphen-naming-convention",
+    "008-component-migration"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

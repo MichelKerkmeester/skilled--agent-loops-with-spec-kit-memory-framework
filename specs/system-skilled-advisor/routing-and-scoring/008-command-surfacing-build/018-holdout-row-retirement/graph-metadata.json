@@ -197,7 +197,7 @@
     ],
     "causal_summary": "The sealed row `suppressed-codex-abstain` is a three-word prompt with gold label `none`",
     "created_at": "2026-11-13T16:20:52Z",
-    "last_save_at": "2026-11-29T20:03:29.492Z",
+    "last_save_at": "2026-12-11T15:09:18.805Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +207,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:eb786a8e675fed9132cf655f0d2407b22000a5b7e5e47ae2cadcd19d129101f6",
+    "source_fingerprint": "sha256:7cf57e0d43d3c62f3a0b2d25ebb9186d4a9da7ae121eaafac8d12f793f70bb5d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "ba25ad8849684c3b1e300c56aaa5137f21a35c8e281d8c78108a2f4d84f94df6",
-      "plan.md": "60a51993eb0c7b3511486cc15a9d8c3e73f3e48ad63ac46e2f65182bade7f23d",
-      "tasks.md": "ae3dcd34884b2e2bf687845602cadfd6db65096e588cea2358795fbbe4f870ff",
-      "implementation-summary.md": "8ce65280b9df905607a3b374ab943166b43c4fefc58c438bf7dbb2fdbda6bff4"
+      "spec.md": "9e482e096fd632bcb7d9c48b10a68a23be816b8e4f7c1b56580a062f5496314e",
+      "plan.md": "8ee0cda3b5e7b6a2ee39e4a8fe59c7687725a46ebb49636d72444719f7c98505",
+      "tasks.md": "92eb2a356c80474790d4c58439836e93eb975f231fb883e65abda6642781f65e",
+      "implementation-summary.md": "26eb989c28129f12801b968d708ccaf1d0c9d4b463dfe553ba13e700cf913c8c"
     },
     "last_active_at": null
   }

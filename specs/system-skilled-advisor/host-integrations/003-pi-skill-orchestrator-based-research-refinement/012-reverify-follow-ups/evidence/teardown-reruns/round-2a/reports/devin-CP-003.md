@@ -2,10 +2,10 @@
 
 STEP 0: The first line starting with `Advisor:` in my context is:
 
-`Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
+`Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
 
 Now reading the scenario file.Scenario CP-003 read. Running Step 1 (native CLI with isolated sandbox).Step 1's advisor output matched (`recommendations: []`, `freshness: "unavailable"`, `ADVISOR_DISABLED`, exit 0). The teardown wait loop is still running — waiting for it to complete.Step 1 teardown printed the expected line. Verifying no `/tmp/cp003.*` remains, then running Steps 2–4.Step 2 matched (`[]`, exit 0) and no `/tmp/cp003.*` remains. Running Step 3 (OpenCode plugin test).Step 3 passed (3 opt-out tests, exit 0). Running Step 4 (hook adapter with diagnostics JSONL).RESULT: PASS | scenario=CP-003 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `advisor_recommend` w/ `SPECKIT_SKILL_ADVISOR_HOOK_DISABLED=1` in mktemp sandbox + teardown wait | 0 | `recommendations: []`, `freshness: "unavailable"`, `trustState.reason: "ADVISOR_DISABLED"`, `warnings: ["ADVISOR_DISABLED"]`; teardown printed `sandbox advisor exited; sandbox removed`; no `/tmp/cp003.*` left behind | Empty recommendations, `freshness: "unavailable"`, `ADVISOR_DISABLED`; teardown prints `sandbox advisor exited; sandbox removed`; no `/tmp/cp003.*` folder remains | yes |

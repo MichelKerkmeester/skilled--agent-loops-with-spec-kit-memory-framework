@@ -139,18 +139,18 @@
     ],
     "causal_summary": "The repo rules reach a session only when the model chooses to read them",
     "created_at": "2026-12-09T08:18:04Z",
-    "last_save_at": "2026-12-09T17:39:09.236Z",
+    "last_save_at": "2026-12-11T15:08:48.970Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:c617016a9f73ee2454be814cc7e56ec1be09c4bd315b4a5bac521ea5d18fb352",
+    "source_fingerprint": "sha256:1c6411ba6a1590712f9a1b9215a0a728b8a324c1c7211d95fbdc0ed8a23d011a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "a7d5da04963979b0e14cf6003a1d0a2aafd73247ec611edb35d38f51d9c3b4bf",
-      "decision-record.md": "de221210da469123bb147c3e9d7de0a3443e0a6bb507ecdfcc6deb98395f3e38"
+      "decision-record.md": "3538a9d4398e1435618f77dae0b0a9251a475969e179c2deaad2102ceb3dd9e6"
     },
     "last_active_child_id": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment",
     "last_active_at": "2026-12-09T14:59:11.959Z"

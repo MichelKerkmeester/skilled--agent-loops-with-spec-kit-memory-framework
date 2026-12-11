@@ -1,19 +1,11 @@
-cli-classifier: 🔍 Validating skill: cli-classifier
-cli-classifier: (strict mode)
-cli-classifier: ==================================================
-cli-classifier: 
-cli-classifier: ✅ Skill is valid!
-cli-classifier: 
-cli-classifier: ==================================================
-cli-classifier: Result: PASS
-cli-external-orchestration: 🔍 Validating skill: cli-external-orchestration
-cli-external-orchestration: (strict mode)
-cli-external-orchestration: ==================================================
-cli-external-orchestration: 
-cli-external-orchestration: ✅ Skill is valid!
-cli-external-orchestration: 
-cli-external-orchestration: ==================================================
-cli-external-orchestration: Result: PASS
+system-cli-orchestration: 🔍 Validating skill: system-cli-orchestration
+system-cli-orchestration: (strict mode)
+system-cli-orchestration: ==================================================
+system-cli-orchestration: 
+system-cli-orchestration: ✅ Skill is valid!
+system-cli-orchestration: 
+system-cli-orchestration: ==================================================
+system-cli-orchestration: Result: PASS
 cli-orca: 🔍 Validating skill: cli-orca
 cli-orca: (strict mode)
 cli-orca: ==================================================

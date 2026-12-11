@@ -61,7 +61,7 @@ You can now run the rewrite guard on a rewrite that touches a common file name s
 | `.skilled/skills/sk-doc/scripts/tests/test_doc_rewrite_guard.py`, `test_render_checks.py`, `render/reference-section-reference-linked.md` | Modified, Created | Five new tests and one fixture |
 | `.skilled/skills/sk-doc/ROUTER.md`, `hub-router.json`, `graph-metadata.json`, `sk-create-skill/ROUTER.md`, `.skilled/skills/mcp-tooling/ROUTER.md` | Modified | Callout placement and routing vocabulary |
 | `sk-create-skill/references/shared/validation-and-packaging.md`, `render-known-debt.json`, `shared/scripts/README.md` | Modified | Sixteen render checks and the render ledger documented |
-| cli-orca, cli-jev, sk-create-agent, human-voice scripts, style-reference and sk-doc READMEs; eleven sk-code-skilled scenarios; `javascript-checklist.md` | Modified | Stale paths, counts and section numbers |
+| cli-orca, sk-create-agent, human-voice scripts, style-reference and sk-doc READMEs; eleven sk-code-skilled scenarios; `javascript-checklist.md` | Modified | Stale paths, counts and section numbers |
 | `.skilled/changelog/skilled/v4.0.1.0.md`, `README.md` | Modified | Render-check count, exempt wording, skill list |
 | Six `changelog/v*.md` files and hub version fields | Created, Modified | One release per changed skill |
 | `.skilled/skills/sk-doc/shared/assets/template-rules.json`, `feature-catalog/feature-catalog.md`, `document-validation/render-checks.md`, `render-ledger-and-rewrite-guard.md`, `changelog/v2.9.3.0.md` | Modified, Created | Citation check in every type; catalog entries |

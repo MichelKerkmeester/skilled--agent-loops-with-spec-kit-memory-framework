@@ -72,7 +72,7 @@ A generator that derives one artifact from another, plus a check mode that fails
 
 ## FIX ADDENDUM: AFFECTED SURFACES
 
-Six hubs receive vocabulary: `sk-design`, `sk-doc`, `sk-code`, `mcp-tooling`, `system-deep-loop`, `cli-external-orchestration`. The advisor daemon must be rebuilt for any change to take effect, and `--trusted` is a flag rather than a JSON parameter. Nothing outside `.opencode/skills/*/graph-metadata.json` and the two scripts is touched.
+Six hubs receive vocabulary: `sk-design`, `sk-doc`, `sk-code`, `mcp-tooling`, `system-deep-loop`, `system-cli-orchestration`. The advisor daemon must be rebuilt for any change to take effect, and `--trusted` is a flag rather than a JSON parameter. Nothing outside `.opencode/skills/*/graph-metadata.json` and the two scripts is touched.
 
 ---
 

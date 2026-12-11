@@ -1,7 +1,7 @@
 <!-- dispatch: codex CL-006; ledger: 2026-09-27T13:45:22Z 2026-09-27T13:46:12Z 0 50 -->
 
 RESULT: PASS | scenario=CL-006 | runtime=Codex
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---:|---|---|---|

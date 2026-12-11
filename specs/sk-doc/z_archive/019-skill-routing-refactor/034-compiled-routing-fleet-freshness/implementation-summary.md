@@ -57,7 +57,7 @@ All three are one class: authored shadow-child artifacts stale against fleet evo
 
 | Hub | Real error (surfaced beneath the swallowed cause code) | Fix |
 |-----|--------------------------------------------------------|-----|
-| `cli-external-orchestration` | undefined read — `cli-pi/SKILL.md` absent from the harness fixture map (executor added after the harness was written) | one fixture entry added |
+| `system-cli-orchestration` | undefined read — `cli-pi/SKILL.md` absent from the harness fixture map (executor added after the harness was written) | one fixture entry added |
 | `sk-prompt` | ENOENT on `prompt-improve/SKILL.md` — pre-rename packet path | harness paths re-keyed to the `sk-`prefixed packet dirs |
 | `sk-doc` | `bundleRules[1] references missing mode create-quality-control` — supplemental bundle rules hardcode pre-rename mode ids | four rules re-keyed to live `sk-create-*` ids |
 

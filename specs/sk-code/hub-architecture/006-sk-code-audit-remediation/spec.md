@@ -86,7 +86,7 @@ Every audit finding is either fixed with a command that proves it or closed with
 ### Out of Scope
 - `sk-code-ci` content. The audit raised no finding against it. Its vocabulary copies are compared by the phase 004 guard and are not edited.
 - New framework sections, a vocabulary generator and refactors of script sources over 400 lines. No current requirement needs them, and each child spec records the reason.
-- The DeepSeek Harness version pin, which the audit noticed is behind the installed binary. It belongs to `cli-external-orchestration`.
+- The DeepSeek Harness version pin, which the audit noticed is behind the installed binary. It belongs to `system-cli-orchestration`.
 - New findings noticed during the work. They go in the owning child's `goal.md` log for the operator.
 
 ### Files to Change

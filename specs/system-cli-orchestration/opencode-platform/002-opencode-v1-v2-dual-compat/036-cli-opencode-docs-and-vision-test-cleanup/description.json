@@ -1,0 +1,21 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/036-cli-opencode-docs-and-vision-test-cleanup",
+  "description": "Phase 027 left three gaps",
+  "keywords": [
+    "phase",
+    "left",
+    "three",
+    "gaps"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.522Z",
+  "specId": "036",
+  "folderSlug": "cli-opencode-docs-and-vision-test-cleanup",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

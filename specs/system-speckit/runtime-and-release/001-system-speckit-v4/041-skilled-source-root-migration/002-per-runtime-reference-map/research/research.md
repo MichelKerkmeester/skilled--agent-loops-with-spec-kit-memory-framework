@@ -88,7 +88,7 @@ The seven `blocker` rows are the global git hooks under `~/.config/git/hooks/`. 
 | Area | Rows | `mechanical` | `regenerate` | `manual` | `freeze` |
 |---|---:|---:|---:|---:|---:|
 | `skill:system-deep-loop` | 788 | 680 | 2 | 7 | 99 |
-| `skill:cli-external-orchestration` | 756 | 285 | 1 |  | 470 |
+| `skill:system-cli-orchestration` | 756 | 285 | 1 |  | 470 |
 | `skill:system-spec-kit` | 729 | 542 | 3 | 39 | 145 |
 | `skill:system-skill-advisor` | 306 | 293 | 1 | 2 | 10 |
 | `skill:sk-code` | 282 | 215 | 1 |  | 66 |

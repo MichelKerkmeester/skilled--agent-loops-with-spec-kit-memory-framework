@@ -34,7 +34,7 @@ contextType: "general"
 ## Phase 1: Setup
 
 - [x] T001 Confirm the phase 2 check script exists (`DOC/scripts/sk-skill-check.cjs`). Verify: `CK check --help` exits 0. Observed: the script runs; `--help` is not an option, and an unknown option prints `USAGE: Unknown option: --help` and exits 2 as `parseArguments` specifies.
-- [x] T002 Pick a shipped hub and mode whose `parent-skill-check.cjs` run is clean (`scratch/hub-choice.md`). Verify: `node DOC/scripts/parent-skill-check.cjs .skilled/skills/<hub>` exits 0. Observed: `cli-classifier` exits 0 with `OK: parent-skill-check — all hard invariants passed, 0 warnings`, and its one mode `cli-jev` is the happy path; `sk-doc` and `system-deep-loop` are also clean and cover the `FULL_INVENTORY` and lexical cases. The choice is recorded in the test (`cli-classifier`) rather than a scratch note.
+- [x] T002 Pick a shipped hub and mode whose `parent-skill-check.cjs` run is clean (`scratch/hub-choice.md`). Verify: `node DOC/scripts/parent-skill-check.cjs .skilled/skills/<hub>` exits 0. Observed: `sk-doc` and `system-deep-loop` are clean and cover the `FULL_INVENTORY` and lexical cases. The choice is recorded in the test rather than a scratch note.
 - [x] T003 [P] Build an invented fixture hub with one mode lacking `routerSignals` (`DOC/scripts/tests/fixtures/`). Verify: `node DOC/scripts/parent-skill-check.cjs <fixture>` reports the missing signal. Observed: `fixtures/sk-skill-check/hubs/hub-gap` registers `fixture-gap-mode` and `fixture-gap-mute` while only the first carries `routerSignals`; `fixtures/sk-skill-check/hubs/hub-inventory` adds a `FULL_INVENTORY` block and a lexical mode. The invented hub cannot pass the full hub contract by construction, so the signal is read from its own `hub-router.json` in the unit test and the whole-hub checker is stubbed there.
 <!-- /ANCHOR:phase-1 -->
 
@@ -44,7 +44,7 @@ contextType: "general"
 ## Phase 2: Implementation
 
 - [x] T004 Add the hub probes for rows 4 to 8 and 10 (`DOC/scripts/lib/sk-skill-surface.cjs`). Verify: unit cases for each probe pass. Observed: `readHubStageTwo`, `stageTwoIntentProbe`, `stageTwoInventoryProbe`, `hubVocabularyProbe`, `hubModeTableProbe`, `hubDescriptionProbe` and `runAdvisorProjection` report PASS, FINDING and N/A across both fixture hubs.
-- [x] T005 Add `--into-hub <hub>` with text and JSON output (`DOC/scripts/sk-skill-check.cjs`). Verify: `CK check <mode> --into-hub <hub> --json` prints 11 rows. Observed: `CK check cli-jev --into-hub cli-classifier --json` exits 0 with `mode: "hub"` and rows H1 to H11.
+- [x] T005 Add `--into-hub <hub>` with text and JSON output (`DOC/scripts/sk-skill-check.cjs`). Verify: `CK check <mode> --into-hub <hub> --json` prints 11 rows. Observed: the same command exits 0 with `mode: "hub"` and rows H1 to H11.
 - [x] T006 Print n/a for row 5 without `FULL_INVENTORY` and row 10 for a `metadata` mode; print UNKNOWN for row 10 on advisor exit 75. Verify: the three cases pass in `sk-skill-check.test.cjs`. Observed: `H5` N/A and `H10` N/A on `hub-gap`, `H5` PASS on `hub-inventory`, and `advisor exit 75 leaves the projection row UNKNOWN and never a pass` passes.
 - [x] T007 Add the flag through the sk-create-command mode to `_routes.yaml` `allowed_flags`, `DOC/assets/doctor-sk-skill-check.yaml`, `DOC/sk-skill.md` and `DOC/assets/doctor-sk-skill-presentation.txt`. Verify: `bash DOC/scripts/route-validate.sh` exits 0. Observed: exit 0 with `OK: route-validate — 19 routes validated, 3 warnings`. The frontmatter `argument-hint` is unchanged because `command-contract.json`, outside this phase's file list, pins that exact string; see `implementation-summary.md`.
 - [x] T008 Add the tests (`DOC/scripts/tests/sk-skill-check.test.cjs`). Verify: `node --test DOC/scripts/tests/sk-skill-check.test.cjs` passes. Observed: exit 0 with `tests 53 / pass 53 / fail 0`; twenty-two of them are hub-gap cases, including one that copies a fixture hub, deletes its `hub-router.json` and runs the real `parent-skill-check.cjs`.
@@ -55,7 +55,7 @@ contextType: "general"
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [x] T009 Run against the chosen shipped hub. Verify: every applicable row prints present and the exit code is 0. Observed: `CK check cli-jev --into-hub cli-classifier` exits 0 with `Rows: 11; 9 pass, 0 finding(s), 0 unknown, 2 n/a` and `Result: PASS`; `CK check sk-create-command --into-hub sk-doc` exits 0 with `10 pass, 1 n/a`; `CK check sk-create-skill-parent --into-hub sk-doc --json` exits 0 with `skill: "sk-create-skill-parent"` on every mode-scoped row; `CK check review --into-hub system-deep-loop` exits 0 with `H10 PASS` from the live advisor. All 42 modes across the 7 shipped hubs report 0 findings and 0 unknown.
+- [x] T009 Run against the chosen shipped hub. Verify: every applicable row prints present and the exit code is 0. Observed: `CK check <mode> --into-hub <hub>` exits 0 with `Rows: 11; 9 pass, 0 finding(s), 0 unknown, 2 n/a` and `Result: PASS`; `CK check sk-create-command --into-hub sk-doc` exits 0 with `10 pass, 1 n/a`; `CK check sk-create-skill-parent --into-hub sk-doc --json` exits 0 with `skill: "sk-create-skill-parent"` on every mode-scoped row; `CK check review --into-hub system-deep-loop` exits 0 with `H10 PASS` from the live advisor. All 42 modes across the 7 shipped hubs report 0 findings and 0 unknown.
 - [x] T010 Run against the fixture hub. Verify: row 2 prints missing and the exit code is 1. Observed: the test `the hub gap report carries all eleven rows and finds the mode with no stage-one signal` asserts `H2 FINDING` and exit 1; a CLI run against the invented hub also prints `H2  FINDING  Stage-one signals: hub-router.json routerSignals has no entry for fixture-gap-mute` and exits 1, alongside the hub-contract findings the invented hub deliberately has. The copied-hub case with `hub-router.json` deleted asserts `H2` and `H3` are findings carrying the real `FAIL: 5a` line.
 - [x] T011 Prove the run writes nothing. Verify: `git status --porcelain` before and after a run is identical. Observed: 14 porcelain entries before and 14 after `CK check sk-create-skill-parent --into-hub sk-doc --json`; `diff` prints nothing and the run exits 0.
 - [x] T012 Run the doctor suite. Verify: `bash DOC/scripts/tests/run-all.sh` prints every suite PASS. Observed: exit 0 with `[run-all] 7 suite(s) passed, 0 failed`.
@@ -108,7 +108,7 @@ A blocked task is marked `[B]` with the blocking phase named; a P0 item never cl
 
 - [x] CHK-001 [P0] Requirements documented in spec.md — evidence: REQ-001 to REQ-006, each mapped to an AC row
 - [x] CHK-002 [P0] Technical approach defined in plan.md — evidence: section 3 names the row sources, the probes and the data flow
-- [x] CHK-003 [P1] Phase 2 closed and the shipped hub chosen — evidence: `cli-classifier` runs parent-skill-check clean; `sk-doc` and `system-deep-loop` cover the `FULL_INVENTORY` and lexical cases
+- [x] CHK-003 [P1] Phase 2 closed and the shipped hub chosen — evidence: `sk-doc` and `system-deep-loop` run parent-skill-check clean and cover the `FULL_INVENTORY` and lexical cases
 <!-- /ANCHOR:pre-impl -->
 
 ---

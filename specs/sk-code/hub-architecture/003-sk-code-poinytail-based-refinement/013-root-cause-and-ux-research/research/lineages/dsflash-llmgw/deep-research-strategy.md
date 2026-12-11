@@ -21,7 +21,7 @@ Root causes, hardening and external-user experience for the sk-code Ponytail ref
 - [x] Q2: What mechanisms produced process errors (b) to (e): the validator parsing link-shaped task text, the reviewer wildcard rm, the committed regenerated scratch tree and the claims made before verification? (mechanisms answered in iterations 1-2; the (b), (c) and (d) incidents themselves unrecorded)
 - [x] Q3: Why did the generated artifacts — the trigger index, the Hermes agent copies, the compiled-route manifests and the leaf manifests — drift and need orchestrator re-mints? (iteration 2)
 - [x] Q4: Why did a changelog version collision occur at merge when main and the branch both minted system-spec-kit v2.7.1.0? (iteration 2)
-- [x] Q5: What are the root causes of the open test and canary issues: the jev-transport-single canary deferral, the compiled-route-admission LIVE_CORPUS_SIZE 80 pin against 86 scenarios, and the manifest test failures? (iteration 3)
+- [x] Q5: What are the root causes of the open test issues: the compiled-route-admission LIVE_CORPUS_SIZE 80 pin against 86 scenarios, and the manifest test failures? (iteration 3)
 - [x] Q6: Why does the advisor battery score 13 of 17 with false positives where a file path in the prompt pulls routing, and why does the advisor never pass --surface-hint? (iteration 4)
 - [x] Q7: Why does .skilled/skills/sk-code/SKILL.md carry 36 HVR hard blockers, and what does the 500 ms hook stdin deadline against a 3 s hook budget risk? (iteration 5)
 - [x] Q8: What did the reducer change that lowered open findings in 146 review folders, and what is the mechanism? (iteration 6)

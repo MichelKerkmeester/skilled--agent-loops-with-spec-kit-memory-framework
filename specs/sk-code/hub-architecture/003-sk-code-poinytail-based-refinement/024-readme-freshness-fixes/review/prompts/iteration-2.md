@@ -57,7 +57,7 @@ Review Target: The README freshness fix commits 0725425d46..HEAD on branch workt
 Review Scope Files: Focus files this iteration (the full list is reviewScopeFiles in deep-review-config.json):
 - .skilled/skills/system-skill-advisor/README.md (advisor_recommend options, the paragraph near line 113 and the table near line 154)
 - .skilled/scripts/git-hooks/README.md (lines 20, 24, 44, 73, 121)
-- .skilled/skills/cli-external-orchestration/README.md (line 94)
+- .skilled/skills/system-cli-orchestration/README.md (line 94)
 - .skilled/bin/README.md (directory tree) and .skilled/bin/lib/README.md (tree and the Imports row)
 - .skilled/skills/system-spec-kit/README.md (Requirements) and .skilled/skills/system-spec-kit/runtime/README.md (line 26)
 - .skilled/skills/sk-git/README.md (lines 204, 267, 288), .skilled/skills/sk-doc/README.md (line 220)

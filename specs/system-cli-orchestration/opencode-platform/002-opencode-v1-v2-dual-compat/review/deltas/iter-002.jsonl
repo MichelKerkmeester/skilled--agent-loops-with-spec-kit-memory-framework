@@ -1,0 +1,17 @@
+{"type":"finding","id":"R2-P2-001","severity":"P2","cluster":"guard_bypass","file":".skilled/hooks/dispatch/lib/dispatch-rule-checks.mjs:93","title":"A test marker in the evaluated command text disables two Hermes hard rules at enforcement time","iteration":2}
+{"type":"finding","id":"R2-P2-002","severity":"P2","cluster":"guard_bypass","file":".opencode/plugins/cli-dispatch-audit.js:75","title":"CLI_DISPATCH_AUDIT_DISABLED also turns off the pre-execution dispatch refusal","iteration":2}
+{"type":"finding","id":"R2-P2-003","severity":"P2","cluster":"guard_bypass","file":".skilled/hooks/dispatch/lib/dispatch-audit.mjs:391","title":"Unmodeled command-position prefixes and env -S classify as none, skipping both audit and refusal","iteration":2}
+{"type":"ruled_out","direction":"packetPath traverses out of the workspace","reason":"resolvePacketDir real-path containment; bindGoal fails closed","iteration":2}
+{"type":"ruled_out","direction":"session-cleanup subprocess calls can be steered","reason":"fixed script paths, exec-form spawn, bounded, PID env cleared","iteration":2}
+{"type":"ruled_out","direction":"A model-supplied workdir retargets the sk-git gate","reason":"readGit follows -C; fail-open documented with git hooks behind","iteration":2}
+{"type":"ruled_out","direction":"OPENCODE_BIN probes an attacker-chosen binary","reason":"operator env only; path-separated values refused; bounded probe","iteration":2}
+{"type":"ruled_out","direction":"The CI workflow interpolates untrusted inputs","reason":"contents read; SHA pins; matrix constants only","iteration":2}
+{"type":"ruled_out","direction":"The audit line records secrets","reason":"scrub patterns cover flag/assignment/header/token/PEM/JWT; outputText never serialized","iteration":2}
+{"type":"ruled_out","direction":"The setup helper can clobber files","reason":"symlink refusal; byte-compare; mktemp with EXIT trap","iteration":2}
+{"type":"ruled_out","direction":"The unknown-version downgrade is a new finding","reason":"duplicate of active R1-P2-002","iteration":2}
+{"type":"traceability","protocol":"spec_code","level":"core","status":"pass","detail":"spec.md:71 plus the dispatch feature catalog match evaluate, the version resolver and resolveDispatchPacket","iteration":2}
+{"type":"traceability","protocol":"checklist_evidence","level":"core","status":"partial","detail":"no security checklist row read this iteration","iteration":2}
+{"type":"traceability","protocol":"skill_agent","level":"overlay","status":"pass","detail":"hard-rules.json read against the catalog rule-by-rule paragraph","iteration":2}
+{"type":"traceability","protocol":"agent_cross_runtime","level":"overlay","status":"partial","detail":"preflight consumers are outside the manifest","iteration":2}
+{"type":"traceability","protocol":"feature_catalog_code","level":"overlay","status":"pass","detail":"catalog sections 1-2 match the inspector, evaluator and version resolver","iteration":2}
+{"type":"traceability","protocol":"playbook_capability","level":"overlay","status":"partial","detail":"review-agent-security-audit page not opened this iteration","iteration":2}

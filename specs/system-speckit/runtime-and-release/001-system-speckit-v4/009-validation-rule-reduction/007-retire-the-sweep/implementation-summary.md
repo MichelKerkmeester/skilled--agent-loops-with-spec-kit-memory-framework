@@ -82,7 +82,7 @@ changed.
 The gate was then demonstrated in both directions. Over those 15 packets it
 passes 15 of 15, so it would not have blocked the last eight commits of real
 work — which is the property that decides whether a gate survives contact with
-authors. Against `specs/cli-external-orchestration/029-cli-devin-revival`, a
+authors. Against `specs/system-cli-orchestration/029-cli-devin-revival`, a
 packet known to fail from the phase 6 measurement, it blocks.
 
 Two details are deliberate. The verdict is read from an explicit `RESULT:

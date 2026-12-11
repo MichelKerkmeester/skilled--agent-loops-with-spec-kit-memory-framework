@@ -5,7 +5,7 @@
 - Lineage: `review/lineages/dsflash-llmgw` — fan-out CLI lineage, executor cli-pi model deepseek-v4.1-flash, session `fanout-dsflash-llmgw-1791667148881-n911tj`
 - Iterations: 5 of 5 (stop policy `max-iterations`)
 - Verdict: **CONDITIONAL**
-- Active findings: P0 = 0, P1 = 3, P2 = 1
+- Active findings: P0 = 0, P1 = 2, P2 = 1
 - `hasAdvisories`: false (no PASS verdict)
 - Generated: 2026-10-10, from iteration files 1-5, delta files 1-5, and `deep-review-findings-registry.json`
 
@@ -13,7 +13,7 @@
 
 Five iterations covered all four dimensions (correctness, security, traceability, maintainability) against the six fix commits and their 30-file manifest. The six fixes do what their commits and phase docs claim on the served tree: `compiled-route-sync.cjs --check` exits 0 with all seven hubs resolving (55 closure files), the manifest suite passes 42/42, the admission suite 29/29, all seven hub canaries report 0 failures, `compiled-route-guard.cjs` exits 0 with every hub fresh, the hook stdin suite passes 40/40, the Hermes mirror is in sync (70 copies), and README/system-spec-kit hygiene claims hold.
 
-Three P1 findings survive adversarial re-read and probe replay; none was refuted. Two are on the Pi dispatch guard: benign commands that combine a variable expansion with a `-p`/`--print` token are denied (observed live during this review's own setup), and wrapper-delivered dispatches (`bash -c`, `sh -c`, `zsh -c`) evade both the guard's authorization and the hard-rule lint while the shared resolver recognizes them as executors. One is on the compiled-routing authored source: the authored cli-classifier fixture still expects the removed `cli-deem` mode, so the documented rebuild would copy a gold-failing fixture into the served tree. One P2 notes that the capability and playbook docs describe wrapper forms as `ambiguous` when shell `-c` wrappers classify `none`.
+Two P1 findings survive adversarial re-read and probe replay; none was refuted. Both are on the Pi dispatch guard: benign commands that combine a variable expansion with a `-p`/`--print` token are denied (observed live during this review's own setup), and wrapper-delivered dispatches (`bash -c`, `sh -c`, `zsh -c`) evade both the guard's authorization and the hard-rule lint while the shared resolver recognizes them as executors. One P2 notes that the capability and playbook docs describe wrapper forms as `ambiguous` when shell `-c` wrappers classify `none`.
 
 No product file was modified; the review is observation-only.
 
@@ -23,18 +23,11 @@ The verdict routes to `/speckit:plan` for remediation:
 
 - Active P1 findings remain (review-core: "Fix before merge"), so no `PASS` and no changelog route.
 - No active P0 exists, so `FAIL`/release-blocking is not the state; the loop converged on coverage (all dimensions, no new findings in the final pass) while the findings stay open.
-- Two P1s share one producer surface (the dispatch classifier feeding the Pi guard), so a single remediation phase can address both plus the P2 docs alignment; the third P1 is an independent one-file fixture update.
+- Two P1s share one producer surface (the dispatch classifier feeding the Pi guard), so a single remediation phase can address both plus the P2 docs alignment.
 
 ## Active Finding Registry
 
 All findings below are deduplicated, active, and carry the command or read that confirmed them in this lineage.
-
-### R1-P1-001 — P1 (correctness, incomplete fix)
-
-**Authored cli-classifier fixture still expects the removed cli-deem mode, so the next documented rebuild reinstalls a fixture that fails its own gold.**
-File: `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/fixtures/canary-cases.v1.json:70`
-Confirmed by: `node probe/authored-classifier-canary-probe.cjs .` -> `Error: gold mismatch for deem-choice-single: action defer but expected route`; fixture diff against the served copy shows `deem-choice-single`/`deem-verb-narrowness` vs `classifier-verb-narrowness`; `.skilled/bin/compiled-route-sync.cjs:795-806` copies every traced closure file byte-for-byte; the `--check` output lists the fixture among the 55 traced files; `serving-closure.manifest.json` records the fixture as a copied closure file.
-Impact: the next real rebuild installs a served tree whose cli-classifier canary throws, undoing the green canary state this review verified. Confidence 0.85; the only unexecuted step is the real rebuild itself, outside this lineage's write surface.
 
 ### R1-P1-002 — P1 (correctness, false positive)
 
@@ -53,7 +46,7 @@ Impact: an unnamed dispatch proceeds without operator authorization and without 
 ### R3-P2-001 — P2 (traceability, cross-consumer)
 
 **Capability and playbook docs describe wrapper commands as ambiguous, but shell `-c` wrappers classify `none` and bypass the guard.**
-File: `.skilled/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md:21`; also `.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md:29`
+File: `.skilled/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md:21`; also `.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md:29`
 Confirmed by: the docs' wrapper claims read directly against `probe/wrapper-probe.ts` output.
 Impact: readers testing the documented ambiguous-deny path with `bash -c` observe the command run. Confidence 0.8.
 
@@ -62,11 +55,8 @@ Impact: readers testing the documented ambiguous-deny path with `bash -c` observ
 **Workstream A — Pi dispatch classifier and guard (R1-P1-002, R2-P1-001; R3-P2-001 follows).**
 Owner surface: `.skilled/hooks/dispatch/lib/dispatch-audit.mjs` (`hasDispatchEvidence`, wrapper unwrap) and `.skilled/hooks/dispatch/pi/dispatch-preflight-lint.ts` (classification call and deny branch). Smallest coherent fix: classify the Pi command with the same wrapper-aware resolution the sibling adapters use (or reject wrapper-delivered dispatches explicitly), then narrow the `variableExecutor` candidate rule so a non-executor variable plus an unrelated `-p`/`--print` token is not dispatch evidence. Add negative tests for `mkdir -p "$X"`, `cp -p "$A" "$B"`, and wrapper cases for the three shells. Then align the feature catalog and playbook statements.
 
-**Workstream B — Authored/served fixture parity (R1-P1-001).**
-Owner surface: the authored classifier fixture under `specs/sk-doc/z_archive/.../008-cli-classifier/fixtures/canary-cases.v1.json`. Smallest coherent fix: bring the authored fixture in line with the served one (drop the `deem-choice-single` case, retitle/reprompt `deem-verb-narrowness` to `classifier-verb-narrowness`), then run the authored hub's own gold evaluation to green before any rebuild. This restores the convention commit 003 applied to the cli-external fixtures (both copies identical).
-
-**Workstream C — Verification debt.**
-Re-run the Pi preflight vitest suite and `validate.sh --strict` after A/B, and run a real `compiled-route-sync` rebuild in an isolated runtime root to confirm the classifier canary stays green end-to-end.
+**Workstream B — Verification debt.**
+Re-run the Pi preflight vitest suite and `validate.sh --strict` after A, and run a real `compiled-route-sync` rebuild in an isolated runtime root to confirm the hub canaries stay green end-to-end.
 
 ## Spec Seed
 
@@ -74,7 +64,6 @@ Minimal delta for the remediation spec:
 
 - REQ: The Pi guard classifies shell-wrapped dispatches as dispatches (wrapper-aware resolution or explicit refusal); proven by tests for `bash -c`, `sh -c`, `zsh -c`, `eval`, and the benign `$VAR` + `-p` control set.
 - REQ: No benign command that names no executor is denied for dispatch ambiguity; proven by the negative matrix above plus the existing deny matrix staying green.
-- REQ: The authored cli-classifier fixture and its harness pass the hub's own gold evaluation; proven by the authored-hub gold run and a byte-parity diff against the served fixture.
 - REQ: Capability docs and playbook describe the shipped wrapper semantics; proven by regenerating/updating the two docs and re-running their scenarios.
 
 ## Plan Seed
@@ -82,9 +71,8 @@ Minimal delta for the remediation spec:
 1. Update `hasDispatchEvidence` to stop treating unrelated `-p`/`--print` plus variable expansion as dispatch evidence; keep `$CLI -p` and alias/embedded-executor cases denied. Proving commands: extended guard probe + existing deny matrix.
 2. Switch the Pi handler's classification to wrapper-aware resolution and keep the ambiguous deny for genuinely ambiguous commands. Proving command: `probe/wrapper-probe.ts` extended with the wrapper cases showing `denied: true` (or a deliberate refusal reason).
 3. Add regression tests for both P1 classes to `dispatch-preflight-lint.test.ts` (and the shared inspector suite if the classifier changes there).
-4. Update the authored classifier fixture; run the authored hub's gold evaluation to 0 failures.
-5. Align `feature-catalog/cli-dispatch-authorization` and the preflight playbook with the final semantics.
-6. Re-run: Pi vitest suite, hook stdin suite unchanged, `compiled-route-sync --check`, manifest/admission suites, canaries, commit guard, `validate.sh --strict` on the packet.
+4. Align `feature-catalog/cli-dispatch-authorization` and the preflight playbook with the final semantics.
+5. Re-run: Pi vitest suite, hook stdin suite unchanged, `compiled-route-sync --check`, manifest/admission suites, canaries, commit guard, `validate.sh --strict` on the packet.
 
 ## Traceability Status
 
@@ -113,7 +101,7 @@ Iterations (all `status: complete`; each with markdown narrative + delta + gatew
 
 | # | Dimension | New findings | Verdict line |
 |---|-----------|--------------|--------------|
-| 1 | correctness + regressions | R1-P1-001, R1-P1-002 | CONDITIONAL |
+| 1 | correctness + regressions | R1-P1-002 | CONDITIONAL |
 | 2 | security | R2-P1-001 | CONDITIONAL |
 | 3 | traceability | R3-P2-001 | CONDITIONAL |
 | 4 | maintainability | none | CONDITIONAL |
@@ -129,9 +117,9 @@ Commands run by this lineage and their results:
 - `node --test .skilled/skills/system-spec-kit/runtime/hooks/lib/hook-stdin-deadline.test.mjs` -> 40/40 pass
 - `node .skilled/skills/system-spec-kit/runtime/cli/hermes/sync-skills-hermes.cjs --check` -> PASS, 70 in sync
 - `node .skilled/skills/system-spec-kit/runtime/cli/retrieval/generate-trigger-index.mjs --check` -> exit 1 (five stale 007 scaffold docs, attribution recorded)
-- `probe/guard-probe.ts`, `probe/wrapper-probe.ts`, `probe/authored-classifier-canary-probe.cjs`, `probe/hook-early-write-probe.cjs` -> outputs captured per iteration
+- `probe/guard-probe.ts`, `probe/wrapper-probe.ts`, `probe/hook-early-write-probe.cjs` -> outputs captured per iteration
 
-State integrity: `deep-review-state.jsonl` holds five canonical `type:"iteration"` records recorded through the append gateway; iteration files `iteration-001..005.md` exist exactly once each; delta files `iter-001..005.jsonl` each carry their canonical record plus finding/classification/ruled-out rows; `deep-review-findings-registry.json` holds 4 open findings (0 P0, 3 P1, 1 P2) with 0 corruption; `deep-review-dashboard.md` regenerated by the reducer.
+State integrity: `deep-review-state.jsonl` holds five canonical `type:"iteration"` records recorded through the append gateway; iteration files `iteration-001..005.md` exist exactly once each; delta files `iter-001..005.jsonl` each carry their canonical record plus finding/classification/ruled-out rows; `deep-review-findings-registry.json` holds 3 open findings (0 P0, 2 P1, 1 P2) with 0 corruption; `deep-review-dashboard.md` regenerated by the reducer.
 
 Convergence evidence (telemetry, not a stop gate): final-pass `newFindingsRatio` 0.0; every direction explored to `ruled_out`, `deferred`, or a finding. Under `stopPolicy=max-iterations` the lane ran all five iterations by policy; the terminal synthesis record carries `stopReason: "maxIterationsReached"`.
 

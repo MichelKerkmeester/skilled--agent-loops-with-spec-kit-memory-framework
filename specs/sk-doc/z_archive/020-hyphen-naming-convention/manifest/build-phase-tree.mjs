@@ -72,7 +72,7 @@ const sk_doc = parent('003-sk-doc', [
 ]);
 
 const sk_prompt = hubSkill('004-sk-prompt', ['prompt-improve', 'prompt-models'], { hasFeatureCatalog: false });
-const cli_ext = hubSkill('005-cli-external-orchestration', ['cli-opencode', 'cli-claude-code', 'cli-codex'], { hasFeatureCatalog: false });
+const cli_ext = hubSkill('005-system-cli-orchestration', ['cli-opencode', 'cli-claude-code', 'cli-codex'], { hasFeatureCatalog: false });
 const mcp_tooling = hubSkill('006-mcp-tooling', ['mcp-chrome-devtools', 'mcp-click-up', 'mcp-figma'], { hasFeatureCatalog: false });
 
 // system-deep-loop: 5 mode dirs + runtime + shared; agent/model/skill improvements live inside deep-improvement.

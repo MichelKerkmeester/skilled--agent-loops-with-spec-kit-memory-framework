@@ -120,7 +120,7 @@ The `npm test` baseline was saved to `scratch/baseline.txt` before the first edi
 | Clone: sample map `--apply`, then again | First exit 0 ending `RESULT: PASSED`. Second `relocate: nothing to do`, exit 0 |
 | Clone: fixture map (re-parent, tracked, untracked) | Exit 0. Old parent lost the id, new parent gained it, adversarial prefix-id file byte-identical, no old id left under `specs/` |
 | Clone: eight refusal cases | Each exit 2 with a `refused:` line, `git status` unchanged |
-| Clone: sub-track packet into a flat track | Exit 0, `RESULT: PASSED`, `parent_id=null`, second run nothing to do. Before the fix the same move failed with `parent_id="sk-git/live-sync-and-publishing" expected=cli-classifier` |
+| Clone: sub-track packet into a flat track | Exit 0, `RESULT: PASSED`, `parent_id=null`, second run nothing to do |
 | Clone: flat-track packet into another flat track | Exit 0, `RESULT: PASSED`, `parent_id=null`, second run nothing to do |
 | Clone: `archive.sh --restore` of `001-old` beside live `001-holder` | Exit 0, landed on `011-old`, `RESULT: PASSED` |
 | Clone: `--declare-subtrack demo/sub --apply` | Exit 0, description, graph metadata and `z_archive/.gitkeep` written, `create.sh --track demo/sub` exit 0 |

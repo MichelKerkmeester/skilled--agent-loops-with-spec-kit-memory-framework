@@ -49,7 +49,7 @@ The Pi guard now sees a dispatch wrapped in `bash -c`, stops denying `mkdir -p $
 
 ### Phase 9: pi-guard-classification
 
-The shared inspector classified `bash -c 'devin -p task'` as none, so Pi let an unauthorized wrapped dispatch run, and it read any variable beside a `-p` flag as a dispatch. It now unwraps a shell `-c` wrapper and classifies the command inside, and counts a variable as an executor only in command position. The hook resolver unwraps before matching shapes, so the existing jev case still resolves. The deny text and the two docs now say what the code does.
+The shared inspector classified `bash -c 'devin -p task'` as none, so Pi let an unauthorized wrapped dispatch run, and it read any variable beside a `-p` flag as a dispatch. It now unwraps a shell `-c` wrapper and classifies the command inside, and counts a variable as an executor only in command position. The hook resolver unwraps before matching shapes, so a wrapped command resolves there too. The deny text and the two docs now say what the code does.
 
 ### Files Changed
 

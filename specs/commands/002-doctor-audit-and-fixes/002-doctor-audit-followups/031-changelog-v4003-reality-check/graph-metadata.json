@@ -189,7 +189,7 @@
     ],
     "causal_summary": "Several claims no longer matched the code",
     "created_at": "2026-10-05T18:33:48Z",
-    "last_save_at": "2026-10-31T15:21:54.879Z",
+    "last_save_at": "2026-12-11T10:18:02.627Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -198,13 +198,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c7f0b22a8a2182542321b6f0a90ac86c2e54ec849532d6e76e4c5cd501042f64",
+    "source_fingerprint": "sha256:34b8ac770aa742393ea22ff2a5efcff0b6f17a85c72a14c20c7f9c12684eca79",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "0973ff3639d8e25f42dc0c95df4903759ffbfae68b9d170dbe5aae8c1df1c691",
-      "plan.md": "ac2af7bef948399d8afebdf03443f8435b7de24d680f6f7da97573dd8cbd3ebd",
+      "spec.md": "5a99dc43638b829c5454c74f963a0a1a5d65517293c15d880f8bf931f42c2cce",
+      "plan.md": "6dd1c2139962f2a7c7ff7440c68ac008ce1d7f59f289210489980e3211589ad2",
       "tasks.md": "855b5238796885a7ac42248aca6ade23f6c1661502c26a3e01a50a4f326aa0b5",
-      "implementation-summary.md": "dd3b793555a918eb4cd994e4a2a5eeec1b1308d0a2923b42f2433283f31fc913"
+      "implementation-summary.md": "46f2184c44a1ca9b1c5fd6b0c6aeb1e14b7087510f447a16e7837cc54a3b332d"
     },
     "last_active_at": null
   }

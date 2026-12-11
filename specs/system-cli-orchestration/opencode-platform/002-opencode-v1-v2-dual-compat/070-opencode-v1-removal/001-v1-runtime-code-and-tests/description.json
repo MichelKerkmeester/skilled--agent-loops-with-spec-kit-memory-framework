@@ -1,0 +1,22 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/070-opencode-v1-removal/001-v1-runtime-code-and-tests",
+  "description": "Phase 1: v1-runtime-code-and-tests",
+  "keywords": [
+    "phase",
+    "v1-runtime-code-and-tests"
+  ],
+  "lastUpdated": "2026-11-20T11:53:33.584Z",
+  "specId": "001",
+  "folderSlug": "v1-runtime-code-and-tests",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat",
+    "070-opencode-v1-removal"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "20-11-26_12-53__corrected-the-event-capture-header-and-narrowed.md"
+  ]
+}

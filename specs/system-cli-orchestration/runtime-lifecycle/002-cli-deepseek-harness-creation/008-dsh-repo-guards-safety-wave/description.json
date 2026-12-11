@@ -1,0 +1,28 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/008-dsh-repo-guards-safety-wave",
+  "description": "The repo's safety policy (spec gate, dispatch preflight, completion evidence, subagent dispatch checks",
+  "keywords": [
+    "repo",
+    "safety",
+    "policy",
+    "spec",
+    "gate",
+    "dispatch",
+    "preflight",
+    "completion",
+    "evidence",
+    "subagent",
+    "checks"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.172Z",
+  "specId": "008",
+  "folderSlug": "dsh-repo-guards-safety-wave",
+  "parentChain": [
+    "system-cli-orchestration",
+    "runtime-lifecycle",
+    "002-cli-deepseek-harness-creation"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

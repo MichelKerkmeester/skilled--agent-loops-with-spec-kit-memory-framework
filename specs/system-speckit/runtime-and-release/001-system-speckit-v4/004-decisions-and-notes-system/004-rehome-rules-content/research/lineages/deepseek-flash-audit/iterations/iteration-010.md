@@ -31,7 +31,7 @@ Sweep the remaining repo surfaces not covered in Iter 1-9: advisor keyword map, 
 ### F10.7 stress-test
 - `stress-test/memory/gate-d-benchmark-memory-search.vitest.ts:57,72` — `constitutionalInjected` metadata fixtures; `stress-test/durability/embedder-degrade-recall-flood-stress.vitest.ts:31,86` — "constitutional guard lexical fallback" + includeConstitutional:false. Class: TODO (update fixtures/asserts). [SOURCE: file:stress-test/...:57,72,31,86]
 
-### F10.8 Other skills' links (cli-external-orchestration benchmarks)
+### F10.8 Other skills' links (system-cli-orchestration benchmarks)
 - `cli-claude-code/benchmark/*` (README + reports + source) reference `goal-prompting-runtime-specific.md` — benchmark history: KEEP (except `manual-testing-playbook/goal-hook/goal-hook.md` which may need re-verification — goal-prompting system STAYS, so likely KEEP). Class: KEEP (benchmarks) / TODO (goal-hook playbook verify — deferred to implementation). [SOURCE: grep, Iter 10]
 
 ### F10.9 Dot-runtime dirs + plugins
@@ -50,7 +50,7 @@ Sweep the remaining repo surfaces not covered in Iter 1-9: advisor keyword map, 
 10. Dist rebuilt: `grep -rn "includeConstitutional" dist/` → only stale-free; daemon restarted; spec-memory.cjs freshness check passes (no exit 69).
 
 ## Sources Consulted
-- skill_advisor.py, tool-input-schemas.ts, search-weights.json, api/, shared/budget-allocator.d.ts, session-lifecycle/README.md, .spec-gate-state/README.md, stress-test/, cli-external-orchestration benchmarks, .pi/.codex/.cursor
+- skill_advisor.py, tool-input-schemas.ts, search-weights.json, api/, shared/budget-allocator.d.ts, session-lifecycle/README.md, .spec-gate-state/README.md, stress-test/, system-cli-orchestration benchmarks, .pi/.codex/.cursor
 
 ## Assessment
 - newInfoRatio: 0.6 — 6 new surface groups found in the tail; inventory now complete (52 + 9 = 61 rows).

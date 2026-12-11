@@ -38,7 +38,7 @@ One row for each path in this folder, with the mechanism that keeps it in step.
 | `mcp_config.json` | authored here | none | No. Devin owns the file |
 | `skills` | whole-folder relative link | `../.skilled/skills` | No. Nothing to keep in step |
 | `repo-rules` | whole-folder relative link | `../.skilled/repo-rules` | No. Nothing to keep in step |
-| `manual-testing-playbook` | whole-folder relative link | `../.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook` | No. Nothing to keep in step |
+| `manual-testing-playbook` | whole-folder relative link | `../.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook` | No. Nothing to keep in step |
 | `README.md` | authored | none | No. It describes the folder for a user |
 | `SYNC.md` | authored | none | No. Nothing generates it |
 
@@ -174,6 +174,6 @@ A pass prints a verdict line. The registration check prints a `[hook-registratio
 | [`hooks/README.md`](./hooks/README.md) | One row per link, with the real path `hooks.v1.json` runs |
 | [`../.skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/README.md`](../.skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/README.md) | The registry, the renderer and the link generator |
 | [`../.skilled/hooks/README.md`](../.skilled/hooks/README.md) | The hook cores and the switch each concern reads |
-| [`../.skilled/skills/cli-external-orchestration/cli-devin/SKILL.md`](../.skilled/skills/cli-external-orchestration/cli-devin/SKILL.md) | The dispatch contract for another runtime calling Devin |
+| [`../.skilled/skills/system-cli-orchestration/cli-devin/SKILL.md`](../.skilled/skills/system-cli-orchestration/cli-devin/SKILL.md) | The dispatch contract for another runtime calling Devin |
 | [`../AGENTS.md`](../AGENTS.md) | The shared instructions |
 | [`../.claude/SYNC.md`](../.claude/SYNC.md) · [`../.codex/SYNC.md`](../.codex/SYNC.md) · [`../.cursor/SYNC.md`](../.cursor/SYNC.md) · [`../.dsh/SYNC.md`](../.dsh/SYNC.md) · [`../.opencode/SYNC.md`](../.opencode/SYNC.md) · [`../.pi/SYNC.md`](../.pi/SYNC.md) · [`../.vibe/SYNC.md`](../.vibe/SYNC.md) | Sibling runtime manifests |

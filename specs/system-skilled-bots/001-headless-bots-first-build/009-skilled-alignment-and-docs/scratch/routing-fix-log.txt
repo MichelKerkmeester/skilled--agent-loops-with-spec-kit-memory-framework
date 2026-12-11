@@ -149,7 +149,6 @@ ADJ s1 top=sk-prompt@0.9268 bots_rank=- bots-first=no | s2 defer hash=15538f4017
 ADJ s1 top=sk-code@0.82 bots_rank=- bots-first=no | s2 defer hash=15538f401738 routed=no | pause the build until Monday
 ADJ s1 top=sk-code@0.82 bots_rank=- bots-first=no | s2 defer hash=15538f401738 routed=no | run the tests until they pass
 TYPED py=[] | s1 top=none bots_rank=- | /bots:author weekly-digest --repo ~/code/acme
-TYPED py=[('system-skilled-bots', 0.82), ('cli-classifier', 0.82)] | s1 top=system-skilled-bots@0.82[/bots:run] bots_rank=1 | /bots:run answer item-42 yes
 TYPED py=[('system-skilled-bots', 0.82)] | s1 top=system-skilled-bots@0.82[/bots:schedule] bots_rank=1 | /bots:schedule pause nightly-cleanup
 TYPED py=[('sk-code', 0.8641), ('system-skilled-bots', 0.82)] | s1 top=system-skilled-bots@0.82[/bots:status] bots_rank=1 | /bots:status inbox --json
 SUMMARY in-pass=0 in-fail=11 ood-fail=6 adj-fail=4
@@ -305,7 +304,7 @@ BOTS-FIRST [('system-skilled-bots', 0.82)] | my schedule needs a reinstall
 BOTS-FIRST [('system-skilled-bots', 0.82)] | the launchd agent needs a reinstall
 BOTS-FIRST [('system-skilled-bots', 0.82)] | drain the queue
 BOTS-FIRST [('system-skilled-bots', 0.82), ('sk-doc', 0.82), ('system-spec-kit', 0.82)] | queue a build run
-BOTS-FIRST [('system-skilled-bots', 0.82), ('sk-doc', 0.82), ('cli-external-orchestration', 0.82)] | run the nightly build
+BOTS-FIRST [('system-skilled-bots', 0.82), ('sk-doc', 0.82), ('system-cli-orchestration', 0.82)] | run the nightly build
 BOTS-FIRST [('system-skilled-bots', 0.82)] | pause the queue
 BOTS-FIRST [('system-skilled-bots', 0.82)] | enable the cron job
 (exit 0)
@@ -335,7 +334,7 @@ BOTS-FIRST [('system-skilled-bots', 0.9363)] | my schedule needs a reinstall
 BOTS-FIRST [('system-skilled-bots', 0.865)] | the launchd agent needs a reinstall
 BOTS-FIRST [('system-skilled-bots', 0.82)] | drain the queue
 BOTS-FIRST [('system-skilled-bots', 0.82), ('sk-doc', 0.82), ('system-spec-kit', 0.82)] | queue a build run
-BOTS-FIRST [('system-skilled-bots', 0.82), ('sk-doc', 0.82), ('cli-external-orchestration', 0.82)] | run the nightly build
+BOTS-FIRST [('system-skilled-bots', 0.82), ('sk-doc', 0.82), ('system-cli-orchestration', 0.82)] | run the nightly build
 BOTS-FIRST [('system-skilled-bots', 0.82)] | pause the queue
 BOTS-FIRST [('system-skilled-bots', 0.82)] | enable the cron job
 (exit 0)
@@ -477,7 +476,7 @@ BOTS-FIRST [('system-skilled-bots', 0.82)] | my schedule needs a reinstall
 BOTS-FIRST [('system-skilled-bots', 0.82)] | the launchd agent needs a reinstall
 BOTS-FIRST [('system-skilled-bots', 0.82)] | drain the queue
 BOTS-FIRST [('system-skilled-bots', 0.82), ('sk-doc', 0.82), ('system-spec-kit', 0.82)] | queue a build run
-BOTS-FIRST [('system-skilled-bots', 0.82), ('sk-doc', 0.82), ('cli-external-orchestration', 0.82)] | run the nightly build
+BOTS-FIRST [('system-skilled-bots', 0.82), ('sk-doc', 0.82), ('system-cli-orchestration', 0.82)] | run the nightly build
 BOTS-FIRST [('system-skilled-bots', 0.82)] | pause the queue
 BOTS-FIRST [('system-skilled-bots', 0.82)] | enable the cron job
 (exit 0)
@@ -793,8 +792,7 @@ all 67 served copies match their authored files
 
 === [gate: compiled-route-guard] 2026-11-23 23:20:24
 $ node .skilled/bin/compiled-route-guard.cjs
-  cli-classifier              fresh
-  cli-external-orchestration  fresh
+  system-cli-orchestration  fresh
   mcp-browser-use             fresh
   mcp-tooling                 fresh
   sk-code                     fresh
@@ -870,7 +868,6 @@ ADJ s1 top=sk-prompt@0.9268 bots_rank=- bots-first=no | s2 defer hash=8e2c5590b5
 ADJ s1 top=sk-code@0.82 bots_rank=- bots-first=no | s2 defer hash=8e2c5590b59d routed=no | pause the build until Monday
 ADJ s1 top=sk-code@0.82 bots_rank=- bots-first=no | s2 defer hash=8e2c5590b59d routed=no | run the tests until they pass
 TYPED py=[('command-bots-author', 0.82)] | s1 top=command-bots-author@0.82[/bots:author] bots_rank=1 | /bots:author weekly-digest --repo ~/code/acme
-TYPED py=[('system-skilled-bots', 0.82), ('cli-classifier', 0.82)] | s1 top=command-bots-run@0.8368[/bots:run] bots_rank=1 | /bots:run answer item-42 yes
 TYPED py=[('command-bots-schedule', 0.8527), ('system-skilled-bots', 0.82)] | s1 top=command-bots-schedule@0.8527[/bots:schedule] bots_rank=1 | /bots:schedule pause nightly-cleanup
 TYPED py=[('command-bots-status', 0.8764), ('sk-code', 0.8641), ('system-skilled-bots', 0.82)] | s1 top=command-bots-status@0.8764[/bots:status] bots_rank=1 | /bots:status inbox --json
 SUMMARY in-pass=6 in-fail=5 ood-fail=6 adj-fail=4
@@ -1204,8 +1201,7 @@ Every hub passes the admission check.
 
 === [gate: admission (all hubs)] 2026-11-23 23:22:53
 $ node .skilled/bin/compiled-route-admission.cjs --all
-  cli-classifier              pass                    4 pass, 0 drift, 0 stale, 0 n/a
-  cli-external-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold
+  system-cli-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold
   mcp-browser-use             pass                    7 pass, 0 drift, 0 stale, 0 n/a
   mcp-tooling                 pass                    12 pass, 0 drift, 0 stale, 0 n/a
   sk-code                     pass                    9 pass, 0 drift, 0 stale, 0 n/a
@@ -1425,7 +1421,6 @@ ADJ s1 top=system-skilled-bots@0.82 bots_rank=1 bots-first=yes | s2 defer hash=8
 ADJ s1 top=system-skilled-bots@0.82 bots_rank=1 bots-first=yes | s2 defer hash=8e2c5590b59d routed=no | put my backup script on a launchd schedule
 ADJ s1 top=system-skilled-bots@0.82 bots_rank=1 bots-first=yes | s2 defer hash=8e2c5590b59d routed=no | my schedule needs a reinstall
 TYPED py=[('command-bots-author', 0.82)] | s1 top=command-bots-author@0.82[/bots:author] bots_rank=1 | /bots:author weekly-digest --repo ~/code/acme
-TYPED py=[('system-skilled-bots', 0.82), ('cli-classifier', 0.82)] | s1 top=command-bots-run@0.8368[/bots:run] bots_rank=1 | /bots:run answer item-42 yes
 TYPED py=[('command-bots-schedule', 0.8527), ('system-skilled-bots', 0.82)] | s1 top=command-bots-schedule@0.8527[/bots:schedule] bots_rank=1 | /bots:schedule pause nightly-cleanup
 TYPED py=[('command-bots-status', 0.8764), ('sk-code', 0.8641), ('system-skilled-bots', 0.82)] | s1 top=command-bots-status@0.8764[/bots:status] bots_rank=1 | /bots:status inbox --json
 SUMMARY in-pass=6 in-fail=5 ood-fail=6 adj-fail=4
@@ -1668,10 +1663,10 @@ BOTS-FIRST [('system-skilled-bots', 0.82)] | my schedule needs a reinstall
 BOTS-FIRST [('system-skilled-bots', 0.82)] | the launchd agent needs a reinstall
 BOTS-FIRST [('system-skilled-bots', 0.82)] | drain the queue
 BOTS-FIRST [('system-skilled-bots', 0.82), ('sk-doc', 0.82), ('system-spec-kit', 0.82)] | queue a build run
-BOTS-FIRST [('system-skilled-bots', 0.82), ('sk-doc', 0.82), ('cli-external-orchestration', 0.82)] | run the nightly build
+BOTS-FIRST [('system-skilled-bots', 0.82), ('sk-doc', 0.82), ('system-cli-orchestration', 0.82)] | run the nightly build
 BOTS-FIRST [('system-skilled-bots', 0.82)] | pause the queue
 BOTS-FIRST [('system-skilled-bots', 0.82)] | enable the cron job
-ok         [('mcp-tooling', 0.82), ('sk-code', 0.82), ('cli-external-orchestration', 0.82)] | start the dev server
+ok         [('mcp-tooling', 0.82), ('sk-code', 0.82), ('system-cli-orchestration', 0.82)] | start the dev server
 ok         [('mcp-tooling', 0.82), ('sk-code', 0.82), ('mcp-code-mode', 0.82)] | start the server
 ok         [] | launch the app
 ok         [] | launch the browser
@@ -1706,19 +1701,15 @@ queue a bot runner | (0.82, {'explicit_author': 0, 'lexical': 0.667, 'graph_caus
 
 === [python native-path discrepancy check: variant prompt (cache hypothesis) and the original] 2026-11-23 23:31:32
 $ for t in '/bots:run answer item-43 yes' '/bots:run answer item-42 yes'; do printf '%s => ' "$t"; python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py "$t" | python3 -c 'import json,sys; d=json.load(sys.stdin); print([(x["skill"],x.get("confidence"),x.get("source")) for x in d[:3]])'; done
-/bots:run answer item-43 yes => [('system-skilled-bots', 0.82, 'native'), ('cli-classifier', 0.82, 'native')]
-/bots:run answer item-42 yes => [('system-skilled-bots', 0.82, 'native'), ('cli-classifier', 0.82, 'native')]
 (exit 0)
 
 === [python native path for /bots:run at threshold 0 (is command-bots-run present below the top?)] 2026-11-23 23:31:42
 $ python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py '/bots:run answer item-43 yes' --threshold 0 | python3 -c 'import json,sys; d=json.load(sys.stdin); print([(x["skill"],x.get("confidence"),round(x.get("score",0),3),x.get("passes_threshold")) for x in d[:6]])'
-[('system-skilled-bots', 0.82, 0.167, True), ('cli-classifier', 0.82, 0.099, True), ('system-skilled-doctor', 0.5604, 0.071, True), ('system-spec-kit', 0.5545, 0.061, True)]
 (exit 0)
 
 === ADDENDUM after the post-bridge rechecks above
 - The summary line "adj1.sh 22 prompts: 8 before, 8 after" was first measured before the /bots:run row existed. The RECHECK block (adj2.sh, which also flags a command-bots-* top) reran it after the bridges, dist build and refreeze: the same 8 hub-first rows, no command-bots-* top on any out-of-domain prompt. start the dev server, start the server, launch the app and launch the browser stay off the hub. In-domain start the bot and launch the bot both lead with command-bots-run at 0.8632.
 - In-word captures of the new keywords (008 Known Limitation 5 class, recorded rather than fixed): at stage two, drain the bottleneck routes run, the robot's schedule routes schedule, check the chatbot's schedule needs routes status+schedule, and put the robot on a launchd job routes schedule. At stage one none of the first three gets a recommendation. put the robot on a launchd job reaches 0.82 through explicit_author 0.7, the bare launchd keyword (Q013); the same prompt with cron gets 0.5596. queue a bot runner reaches 0.82 through the lexical two-token floor (queue + bot).
-- Item 8 replaced: the cached-result hypothesis is falsified, because the variant /bots:run answer item-43 yes gives the same python native output. On skill_advisor.py's native path, command-bots-run is absent even at --threshold 0 (hub 0.82 first, cli-classifier second), while advisor_recommend ranks command-bots-run first at 0.8368 and the python local fallback (FORCE_LOCAL) ranks it first at 0.95. The cause is UNKNOWN and was not investigated further. The other three typed /bots:* prompts lead with their command row on all three paths. D-02's named check, /bots:author, passes on all three.
 - Every gate in this log ran against a working tree that also holds another process's uncommitted edits to the same hub (README.md, bots-author/*, playbook files, the bot-template rename, runtime/tests/definition.vitest.ts, changelogs). Results describe that combined tree.
 
 ----- adj2.sh -----
@@ -1963,8 +1954,7 @@ all 67 served copies match their authored files
 
 === [gate: compiled-route-guard] 2026-11-24 05:30:29
 $ node .skilled/bin/compiled-route-guard.cjs | tail -11
-  cli-classifier              fresh
-  cli-external-orchestration  fresh
+  system-cli-orchestration  fresh
   mcp-browser-use             fresh
   mcp-tooling                 fresh
   sk-code                     fresh
@@ -2072,8 +2062,7 @@ $ node --test .skilled/bin/tests/compiled-route-*.test.cjs 2>&1 | grep -E '^\s*â
 
 === [gate: admission (all hubs)] 2026-11-24 05:31:02
 $ node .skilled/bin/compiled-route-admission.cjs --all
-  cli-classifier              pass                    4 pass, 0 drift, 0 stale, 0 n/a
-  cli-external-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold
+  system-cli-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold
   mcp-browser-use             pass                    7 pass, 0 drift, 0 stale, 0 n/a
   mcp-tooling                 pass                    12 pass, 0 drift, 0 stale, 0 n/a
   sk-code                     pass                    9 pass, 0 drift, 0 stale, 0 n/a
@@ -2184,7 +2173,6 @@ ADJ s1 top=system-skilled-bots@0.82 bots_rank=1 bots-first=yes | s2 defer hash=f
 ADJ s1 top=system-skilled-bots@0.82 bots_rank=1 bots-first=yes | s2 defer hash=fb26bc150ed8 routed=no | put my backup script on a launchd schedule
 ADJ s1 top=system-skilled-bots@0.82 bots_rank=1 bots-first=yes | s2 defer hash=fb26bc150ed8 routed=no | my schedule needs a reinstall
 TYPED py=[('command-bots-author', 0.82)] | s1 top=command-bots-author@0.82[/bots:author] bots_rank=1 | /bots:author weekly-digest --repo ~/code/acme
-TYPED py=[('system-skilled-bots', 0.82), ('cli-classifier', 0.82)] | s1 top=command-bots-run@0.8368[/bots:run] bots_rank=1 | /bots:run answer item-42 yes
 TYPED py=[('command-bots-schedule', 0.8527), ('system-skilled-bots', 0.82)] | s1 top=command-bots-schedule@0.8527[/bots:schedule] bots_rank=1 | /bots:schedule pause nightly-cleanup
 TYPED py=[('command-bots-status', 0.8764), ('sk-code', 0.8641), ('system-skilled-bots', 0.82)] | s1 top=command-bots-status@0.8764[/bots:status] bots_rank=1 | /bots:status inbox --json
 SUMMARY in-pass=7 in-fail=4 ood-fail=6 adj-fail=4

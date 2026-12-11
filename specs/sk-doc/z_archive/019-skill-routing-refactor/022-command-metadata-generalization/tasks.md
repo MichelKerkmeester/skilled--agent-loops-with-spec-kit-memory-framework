@@ -54,7 +54,7 @@ _memory:
 - [x] T-04 `lib/command-metadata-schema.cjs` — pure core validator with injected existence probes
 - [x] T-05 Contract flip in `skill-root-metadata-contract.cjs` (H-required, S-forbidden, overlay emptied)
 - [x] T-06 `checkCommandMetadata()` in the fleet gate: registry modes, choreography resolution, command-file mapping, `COMMAND_METADATA_*` codes
-- [x] T-07 Empty declarations for cli-external-orchestration, mcp-tooling, sk-code; sk-prompt entry authored
+- [x] T-07 Empty declarations for system-cli-orchestration, mcp-tooling, sk-code; sk-prompt entry authored
 - [x] T-08 LUNA xhigh dispatch: sk-doc (11 entries) + system-deep-loop (8 entries), self-validated against the gate
 - [x] T-09 Scaffolder writes `[]` on the parent path; SKILL.md step 5, canonical doc v1.1.0.0, both READMEs updated
 <!-- /ANCHOR:phase-2 -->

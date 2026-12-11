@@ -147,7 +147,7 @@ recursive strict validation -> generate-context.js -> completed canonical metada
 
 Required inventories:
 
-- Canonical hub-to-entry map: sk-code `001-sk-code`, system-deep-loop `002-system-deep-loop`, mcp-tooling `003-mcp-tooling`, cli-external-orchestration `004-cli-external-orchestration`, sk-prompt `005-sk-prompt`, sk-design `006-sk-design`, sk-doc `007-sk-doc`.
+- Canonical hub-to-entry map: sk-code `001-sk-code`, system-deep-loop `002-system-deep-loop`, mcp-tooling `003-mcp-tooling`, system-cli-orchestration `004-system-cli-orchestration`, sk-prompt `005-sk-prompt`, sk-design `006-sk-design`, sk-doc `007-sk-doc`.
 - Graduated manifest inventory: every existing activation manifest eligible for `refresh`, with its generation, serving authority, shadow-only state, and fencing attributes captured before any refresh.
 - Expectation inventory: every authored hash and route-gold fixture that this migration can legitimately change, each mapped to the Phase 003 delta that causes it.
 - Probe inventory: the representative route, bundle, defer, and rollback probe definitions per canonical hub.
@@ -253,8 +253,8 @@ sha256sum \
 ```bash
 set -euo pipefail
 CHILD='specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/020-root-router-document-standard/004-parity-regression-and-closeout'
-HUB=cli-external-orchestration
-ENTRY=004-cli-external-orchestration
+HUB=system-cli-orchestration
+ENTRY=004-system-cli-orchestration
 node "specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/$ENTRY/harness/build-artifacts.cjs" \
   > "$CHILD/scratch/closeout/rebuild-$HUB.json" 2> "$CHILD/scratch/closeout/rebuild-$HUB.stderr"
 grep -q '"status": "built"' "$CHILD/scratch/closeout/rebuild-$HUB.json"
@@ -266,7 +266,7 @@ grep -q '"status": "built"' "$CHILD/scratch/closeout/rebuild-$HUB.json"
 set -euo pipefail
 CHILD='specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/020-root-router-document-standard/004-parity-regression-and-closeout'
 # Fixed canonical hub-to-entry map from the affected-surfaces inventory:
-#   cli-external-orchestration 004 | sk-design 006 | sk-prompt 005 |
+#   system-cli-orchestration 004 | sk-design 006 | sk-prompt 005 |
 #   sk-doc 007 | system-deep-loop 002 | sk-code 001 | mcp-tooling 003
 # Each canary owner writes $CHILD/scratch/closeout/canary-<hub>.json and must exit 0.
 # Exact runner flags are confirmed against each harness usage contract and recorded in the receipts.
@@ -316,8 +316,8 @@ set -euo pipefail
 CHILD='specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/020-root-router-document-standard/004-parity-regression-and-closeout'
 node .opencode/bin/compiled-route-status.cjs --all \
   | tee "$CHILD/scratch/closeout/status-all.txt"
-node .opencode/bin/compiled-route.cjs --hub cli-external-orchestration --prompt 'how do I call an external cli tool' \
-  | tee "$CHILD/scratch/closeout/probe-cli-external-orchestration.json"
+node .opencode/bin/compiled-route.cjs --hub system-cli-orchestration --prompt 'how do I call an external cli tool' \
+  | tee "$CHILD/scratch/closeout/probe-system-cli-orchestration.json"
 ```
 
 #### 8. Recursive Strict Validation and Final Boundary Gate

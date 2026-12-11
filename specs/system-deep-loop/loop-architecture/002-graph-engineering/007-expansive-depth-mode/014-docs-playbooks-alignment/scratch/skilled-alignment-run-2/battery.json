@@ -856,27 +856,6 @@
     {
       "surface": "S2",
       "standard": "sk-doc/sk-create-skill",
-      "checkId": "S2-skill-root-metadata",
-      "packageGate": false,
-      "cwd": null,
-      "id": "S2-skill-root-metadata",
-      "subject": null,
-      "cmd": "node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs",
-      "status": "pass",
-      "reason": null,
-      "ci_gated": true,
-      "ci_matches": [
-        "routing-registry-drift.yml > routing-drift > Skill-root metadata class contract - every root, hub or standalone"
-      ],
-      "severity": "P0",
-      "exit": 0,
-      "signal": null,
-      "durationMs": 5777,
-      "outTail": "OK   [H] cli-classifier\nOK   [H] cli-external-orchestration\nOK   [S] cli-orca\nOK   [S] mcp-code-mode\nOK   [H] mcp-tooling\nOK   [H] sk-code\nOK   [H] sk-design\nOK   [H] sk-doc\nOK   [S] sk-git\nOK   [S] sk-prompt\nOK   [H] system-deep-loop\nOK   [S] system-skill-advisor\nOK   [S] system-skilled-doctor\nOK   [S] system-spec-kit\n\nchecked=14 passed=14 failed=0 fixed=0"
-    },
-    {
-      "surface": "S2",
-      "standard": "sk-doc/sk-create-skill",
       "checkId": "S2-skill-derived-freshness",
       "packageGate": false,
       "cwd": null,
@@ -894,27 +873,6 @@
       "signal": null,
       "durationMs": 46,
       "outTail": "\nchecked=14 fresh=14 stale=0 errored=0"
-    },
-    {
-      "surface": "S2",
-      "standard": "sk-doc/sk-create-skill",
-      "checkId": "S2-leaf-manifest-freshness",
-      "packageGate": false,
-      "cwd": null,
-      "id": "S2-leaf-manifest-freshness",
-      "subject": null,
-      "cmd": "node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-leaf-manifest-freshness.cjs",
-      "status": "pass",
-      "reason": null,
-      "ci_gated": true,
-      "ci_matches": [
-        "routing-registry-drift.yml > routing-drift > Skill-root metadata class contract - every root, hub or standalone"
-      ],
-      "severity": "P0",
-      "exit": 0,
-      "signal": null,
-      "durationMs": 5736,
-      "outTail": "OK    cli-classifier  a24927396214ab841312a00a75e03ae22c74b0002f3b1edbd2925288a5002197\nOK    cli-external-orchestration  082d761306fc18d83a526fcd5f7a0992f65cad3eb13d1bb6ae7fd7235fd9ac20\nOK    cli-orca  9193b5032798148726de1eaabf59627d5834ecbadb9592eec7f24247818d7600\nOK    mcp-code-mode  cb54d539bb572416bfdce288b0a8214e7cb872f8559458d09985e048b27c28b1\nOK    mcp-tooling  ae46caf44c544357cb42c1db8fe59f16f8c8c36d208762a044641533713d7d6c\nOK    sk-code  feb4cf25ac40dbdc359e908fc3aa85f5ce7deb833ffb1f8d1bba8a00b852f786\nOK    sk-design  fae433bd1cf99963d8608cac13a3d2732f142cac13163bf983e8a39d6b292129\nOK    sk-doc  a92c2bd71a6a1cbd0cfe6f3dbf91458c90c22652064d569b37c38e5e0a643583\nOK    sk-git  91e132631e97035c3634819c646c46e548ba5902a6085f75177775ee1030896f\nOK    sk-prompt  70d1097221f5ff4bf52bbe829aae461a2a4025fd051b9f97d3e95303f15c5dd8\nOK    system-deep-loop  eae1c4aea9fd71652ccb85c163cc5115bbee0acf67e97b4bfdb5e4135245fdc0\nOK    system-skill-advisor  ee1e97f22de419fe7644b5206bbeefaf8f7c0a08aae277b98cc5d9fdc856dce3\nOK    system-skilled-doctor  d44855015589c6f828f8cac99dc141a32105246b0a2423b4fbd3e04976aca8c0\nOK    system-spec-kit  2d6430a997310b6357a46f9a0ce2db64ebfee3fdd210430bf0ca01a279ef179f\n\nchecked=14 fresh=14 failed=0"
     },
     {
       "surface": "S2",
@@ -2195,25 +2153,6 @@
       "checkId": "S2-validate-document",
       "packageGate": false,
       "cwd": null,
-      "id": "S2-validate-document:.skilled/skills/system-deep-loop/runtime/manual-testing-playbook/coverage-graph/source-quality-class-derivation.md",
-      "subject": ".skilled/skills/system-deep-loop/runtime/manual-testing-playbook/coverage-graph/source-quality-class-derivation.md",
-      "cmd": "python3 .skilled/skills/sk-doc/shared/scripts/validate_document.py .skilled/skills/system-deep-loop/runtime/manual-testing-playbook/coverage-graph/source-quality-class-derivation.md",
-      "status": "pass",
-      "reason": null,
-      "ci_gated": false,
-      "ci_matches": [],
-      "severity": "P2",
-      "exit": 0,
-      "signal": null,
-      "durationMs": 471,
-      "outTail": "\n✅ VALID: .skilled/skills/system-deep-loop/runtime/manual-testing-playbook/coverage-graph/source-quality-class-derivation.md\nDocument type: playbook_feature\nTotal issues: 0\n\ncite-drift advisory: checked=0 flagged=0 unchecked=0 not_in_range=1 (never blocks; JEV_FEATURE_CITE_DRIFT=0 skips it)"
-    },
-    {
-      "surface": "S2",
-      "standard": "sk-doc/sk-create-skill",
-      "checkId": "S2-validate-document",
-      "packageGate": false,
-      "cwd": null,
       "id": "S2-validate-document:.skilled/skills/system-deep-loop/runtime/manual-testing-playbook/executor/landed-iteration-skips-redispatch.md",
       "subject": ".skilled/skills/system-deep-loop/runtime/manual-testing-playbook/executor/landed-iteration-skips-redispatch.md",
       "cmd": "python3 .skilled/skills/sk-doc/shared/scripts/validate_document.py .skilled/skills/system-deep-loop/runtime/manual-testing-playbook/executor/landed-iteration-skips-redispatch.md",
@@ -2283,27 +2222,6 @@
       "signal": null,
       "durationMs": 190,
       "outTail": "\n✅ VALID: .skilled/skills/system-deep-loop/runtime/manual-testing-playbook/prompt-rendering/research-prompt-pack-contract.md\nDocument type: playbook_feature\nTotal issues: 0"
-    },
-    {
-      "surface": "S3",
-      "standard": "sk-doc/sk-create-feature-catalog",
-      "checkId": "S3-catalog-package",
-      "packageGate": false,
-      "cwd": null,
-      "id": "S3-catalog-package",
-      "subject": null,
-      "cmd": "python3 .skilled/skills/sk-doc/sk-create-feature-catalog/scripts/validate_catalog_package.py",
-      "status": "pass",
-      "reason": null,
-      "ci_gated": true,
-      "ci_matches": [
-        "sk-doc-script-tests.yml > catalog-packages > Validate every feature catalog package"
-      ],
-      "severity": "P0",
-      "exit": 0,
-      "signal": null,
-      "durationMs": 1210,
-      "outTail": "PACKAGE cli-classifier/cli-jev: PASS tier=fail violations=0\nPACKAGE cli-classifier: PASS tier=fail violations=0\nPACKAGE cli-external-orchestration: PASS tier=fail violations=0\nPACKAGE cli-orca: PASS tier=fail violations=0\nPACKAGE mcp-tooling: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-aside-devtools: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-chrome-devtools: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-click-up: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-figma: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-mobbin: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-notion: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-obsidian: PASS tier=fail violations=0\nPACKAGE mcp-tooling/mcp-refero: PASS tier=fail violations=0\nPACKAGE sk-code: PASS tier=fail violations=0\nPACKAGE sk-design/sk-design-diagram: PASS tier=fail violations=0\nPACKAGE sk-design/sk-design-md-generator: PASS tier=fail violations=0\nPACKAGE sk-doc: PASS tier=fail violations=0\nPACKAGE sk-doc/sk-create-diff: PASS tier=fail violations=0\nPACKAGE sk-git: PASS tier=fail violations=0\nPACKAGE system-deep-loop/deep-research: PASS tier=fail violations=0\nPACKAGE system-deep-loop/deep-review: PASS tier=fail violations=0\nPACKAGE system-deep-loop: PASS tier=fail violations=0\nPACKAGE system-deep-loop/runtime: PASS tier=fail violations=0\nPACKAGE system-skill-advisor: PASS tier=fail violations=0\nPACKAGE system-spec-kit: PASS tier=fail violations=0\nNOTE: 5 violation(s) (0 fail, 0 warn, 5 note):\n  - [note] [ignored_path_absent] system-deep-loop/runtime/mk-deep-loop-guard.md:43: prose path is absent and ignored by a repository .gitignore: .skilled/skills/.state/loop-guard/guard-warnings.log\n  - [note] [ignored_path_absent] system-spec-kit/feature-catalog.md:1164: prose path is absent and ignored by a repository .gitignore: .skilled/skills/.state/ask-surface/fires.jsonl\n  - [note] [ignored_path_absent] system-spec-kit/session-handover-loop.md:102: prose path is absent and ignored by a repository .gitignore: .skilled/skills/.state/session-handover/hop-history.log\n  - [note] [ignored_path_absent] system-spec-kit/spec-validation-rule-engine.md:29: prose path is absent and ignored by a repository .gitignore: .skilled/hooks/hook-flags.env\n  - [note] [ignored_path_absent] system-spec-kit/ask-surface-guard.md:38: prose path is absent and ignored by a repository .gitignore: .skilled/skills/.state/ask-surface/fires.jsonl"
     },
     {
       "surface": "S4",
@@ -2502,48 +2420,6 @@
       "signal": null,
       "durationMs": 3409,
       "outTail": "OK   system-deep-loop             declared= 24 wrong-hub=  0 outranked=  0 no-reach=  0 allowed=  0 probe-error=  0 stale=  0 operator-local=  0\n\nchecked=1 hub(s), wrong-hub=0, outranked=0, no-reach=0, allowed=0, probe-error=0, stale=0, operator-local=0\nadvisor generation: 1\nRESULT: PASSED"
-    },
-    {
-      "surface": "S7",
-      "standard": ".skilled/repo-rules/skill-hub-routing.md",
-      "checkId": "S7-compiled-route-guard",
-      "packageGate": false,
-      "cwd": null,
-      "id": "S7-compiled-route-guard",
-      "subject": null,
-      "cmd": "node .skilled/bin/compiled-route-guard.cjs",
-      "status": "pass",
-      "reason": null,
-      "ci_gated": true,
-      "ci_matches": [
-        "routing-registry-drift.yml > routing-drift > Compiled-routing freshness - serving matches inputs, runtime matches source"
-      ],
-      "severity": "P0",
-      "exit": 0,
-      "signal": null,
-      "durationMs": 102,
-      "outTail": "  cli-classifier              fresh\n  cli-external-orchestration  fresh\n  mcp-tooling                 fresh\n  sk-code                     fresh\n  sk-design                   fresh\n  sk-doc                      fresh\n  system-deep-loop            fresh\n\nAll hubs fresh or excused: serving matches inputs, and the runtime matches its source."
-    },
-    {
-      "surface": "S7",
-      "standard": ".skilled/repo-rules/skill-hub-routing.md",
-      "checkId": "S7-compiled-route-admission",
-      "packageGate": false,
-      "cwd": null,
-      "id": "S7-compiled-route-admission",
-      "subject": null,
-      "cmd": "node .skilled/bin/compiled-route-admission.cjs --all",
-      "status": "pass",
-      "reason": null,
-      "ci_gated": true,
-      "ci_matches": [
-        "routing-registry-drift.yml > routing-drift > Compiled-serving admission - compiled decisions against playbook routing gold"
-      ],
-      "severity": "P0",
-      "exit": 0,
-      "signal": null,
-      "durationMs": 213,
-      "outTail": "  cli-classifier              pass                    4 pass, 0 drift, 0 stale, 0 n/a\n  cli-external-orchestration  pass                    7 pass, 0 drift, 0 stale, 3 n/a; 6 mode(s) without gold\n  mcp-tooling                 pass                    16 pass, 0 drift, 0 stale, 0 n/a\n  sk-code                     pass                    9 pass, 0 drift, 0 stale, 0 n/a\n  sk-design                   pass                    4 pass, 0 drift, 0 stale, 0 n/a; 2 mode(s) without gold\n  sk-doc                      pass                    24 pass, 0 drift, 0 stale, 2 n/a; 6 mode(s) without gold\n  system-deep-loop            pass                    13 pass, 0 drift, 0 stale, 0 n/a\n\nEvery hub passes the admission check."
     },
     {
       "surface": "S8",
@@ -3390,30 +3266,6 @@
     {
       "surface": "S15",
       "standard": ".github/workflows",
-      "checkId": "S15-ci-router-intent-signals",
-      "packageGate": false,
-      "cwd": null,
-      "ciWorkflow": "routing-registry-drift.yml",
-      "ciStep": "routing-registry-drift.yml > routing-drift > Router intent-signal carry - ROUTER.md vocabulary reaches graph-metadata",
-      "ciFires": true,
-      "id": "S15-ci-router-intent-signals",
-      "subject": null,
-      "cmd": "node .skilled/skills/sk-doc/sk-create-skill/scripts/generate-router-intent-signals.cjs --check",
-      "status": "pass",
-      "reason": null,
-      "ci_gated": true,
-      "ci_matches": [
-        "routing-registry-drift.yml > routing-drift > Router intent-signal carry - ROUTER.md vocabulary reaches graph-metadata"
-      ],
-      "severity": "P0",
-      "exit": 0,
-      "signal": null,
-      "durationMs": 33,
-      "outTail": "OK    cli-classifier               declared= 40 signals= 44 missing=  0 orphans=  0\nOK    cli-external-orchestration   declared=107 signals=114 missing=  0 orphans=  0\nOK    cli-orca                     declared=  9 signals= 17 missing=  0 orphans=  0\nOK    mcp-code-mode                declared=  9 signals= 15 missing=  0 orphans=  0\nOK    mcp-tooling                  declared=131 signals=147 missing=  0 orphans=  0\nOK    sk-code                      declared=238 signals=292 missing=  0 orphans=  0\nOK    sk-design                    declared= 99 signals=126 missing=  0 orphans=  0\nOK    sk-doc                       declared=327 signals=344 missing=  0 orphans=  0\nOK    sk-git                       declared=  0 signals= 46 missing=  0 orphans=  0\nOK    sk-prompt                    declared=  5 signals= 17 missing=  0 orphans=  0\nOK    system-deep-loop             declared= 24 signals= 30 missing=  0 orphans=  0\nOK    system-skill-advisor         declared=  5 signals= 31 missing=  0 orphans=  0\nOK    system-skilled-doctor        declared= 24 signals= 52 missing=  0 orphans=  0\nOK    system-spec-kit              declared=  0 signals= 70 missing=  0 orphans=  0\n\nchecked=14 hub(s), missing=0, orphans=0\nRESULT: PASSED"
-    },
-    {
-      "surface": "S15",
-      "standard": ".github/workflows",
       "checkId": "S15-ci-no-spec-imports",
       "packageGate": false,
       "cwd": null,
@@ -3529,7 +3381,7 @@
       "exit": 0,
       "signal": null,
       "durationMs": 212,
-      "outTail": "CHECK 1 - framework / CLEAR table inlining\n  PASS  cli-opencode/assets/prompt-quality-card.md\n  PASS  cli-claude-code/assets/prompt-quality-card.md\n  PASS  cli-cursor/assets/prompt-quality-card.md\n  PASS  cli-pi/assets/prompt-quality-card.md\n  PASS  cli-codex/assets/prompt-quality-card.md\n  PASS  cli-devin/assets/prompt-quality-card.md\n  PASS  cli-deepseek-harness/assets/prompt-quality-card.md\n  PASS  cli-mistral-vibe/assets/prompt-quality-card.md\nCHECK 2 - Deep-path pointer-only (no inlined escalation triggers)\n  PASS  cli-external-orchestration/cli-opencode/SKILL.md\n  PASS  cli-external-orchestration/cli-claude-code/SKILL.md\n  PASS  cli-external-orchestration/cli-cursor/SKILL.md\n  PASS  cli-external-orchestration/cli-pi/SKILL.md\n  PASS  cli-external-orchestration/cli-codex/SKILL.md\n  PASS  cli-external-orchestration/cli-devin/SKILL.md\n  PASS  cli-external-orchestration/cli-deepseek-harness/SKILL.md\n  PASS  cli-external-orchestration/cli-mistral-vibe/SKILL.md\nGUARD PASS - tables not inlined, deep-path pointer-only"
+      "outTail": "CHECK 1 - framework / CLEAR table inlining\n  PASS  cli-opencode/assets/prompt-quality-card.md\n  PASS  cli-claude-code/assets/prompt-quality-card.md\n  PASS  cli-cursor/assets/prompt-quality-card.md\n  PASS  cli-pi/assets/prompt-quality-card.md\n  PASS  cli-codex/assets/prompt-quality-card.md\n  PASS  cli-devin/assets/prompt-quality-card.md\n  PASS  cli-deepseek-harness/assets/prompt-quality-card.md\n  PASS  cli-mistral-vibe/assets/prompt-quality-card.md\nCHECK 2 - Deep-path pointer-only (no inlined escalation triggers)\n  PASS  system-cli-orchestration/cli-opencode/SKILL.md\n  PASS  system-cli-orchestration/cli-claude-code/SKILL.md\n  PASS  system-cli-orchestration/cli-cursor/SKILL.md\n  PASS  system-cli-orchestration/cli-pi/SKILL.md\n  PASS  system-cli-orchestration/cli-codex/SKILL.md\n  PASS  system-cli-orchestration/cli-devin/SKILL.md\n  PASS  system-cli-orchestration/cli-deepseek-harness/SKILL.md\n  PASS  system-cli-orchestration/cli-mistral-vibe/SKILL.md\nGUARD PASS - tables not inlined, deep-path pointer-only"
     },
     {
       "surface": "S15",
@@ -3578,30 +3430,6 @@
       "signal": null,
       "durationMs": 2830,
       "outTail": "check-markdown-links: 7671 files, 15313 links checked, 0 broken\nOK - 0 broken markdown links."
-    },
-    {
-      "surface": "S15",
-      "standard": ".github/workflows",
-      "checkId": "S15-ci-dispatch-rules",
-      "packageGate": false,
-      "cwd": null,
-      "ciWorkflow": "dispatch-enforcement-guard.yml",
-      "ciStep": "dispatch-enforcement-guard.yml > dispatch-enforcement-guard > Run the dispatch rule engine suite",
-      "ciFires": true,
-      "id": "S15-ci-dispatch-rules",
-      "subject": null,
-      "cmd": "node --test .skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.test.mjs",
-      "status": "pass",
-      "reason": null,
-      "ci_gated": true,
-      "ci_matches": [
-        "dispatch-enforcement-guard.yml > dispatch-enforcement-guard > Run the dispatch rule engine suite"
-      ],
-      "severity": "P0",
-      "exit": 0,
-      "signal": null,
-      "durationMs": 3641,
-      "outTail": "✔ dsh hard rules accept a complete isolated, pipe-fed dispatch (0.987833ms)\n✔ each dsh hard rule refuses its own violating command (1.730416ms)\n✔ dsh profile, stdin and home rules reject invalid variants (0.221333ms)\n✔ expanded dsh patch values fail the roster checks through evaluateDispatch (1.1005ms)\n✔ launch wrappers, a variable binary and an invented dump flag still meet the dsh rules (0.224167ms)\n✔ a variable directory with a literal patch file name and a variable DSH_HOME pass every dsh rule (2.841667ms)\n✔ pinned-version-required evaluates npx DSH dispatches and rejects other versions (1.575167ms)\n✔ print-mode-only refuses interactive vibe and vibe-acp dispatches (0.3755ms)\n✔ isolated-vibe-home requires a disposable VIBE_HOME outside the checkout (0.515833ms)\n✔ isolated-vibe-home resolves a relative home from the folder the run starts in (0.139708ms)\n✔ output-dir-required requires a non-empty output folder outside the checkout (0.222834ms)\n✔ no-repo-root-cwd refuses a run started in the checkout root (0.281792ms)\n✔ vibe-closed-roster refuses a model that is not a roster alias (0.28675ms)\n✔ the Vibe roster aliases are the alias rows in the providers reference (0.280666ms)\n✔ fail-open: a check that throws never produces a violation (0.129875ms)\n✔ readHardRules reads the sibling sidecar and fails open on malformed input (5.151417ms)\n✔ severity maps error and block to a blocking violation; anything else advises (0.100333ms)\n✔ every runtime dispatch shape resolves to its skill (mutation-proof) (0.125459ms)\n✔ a dispatch is resolved from the command, not from text that merely contains one (1.144625ms)\n✔ ENFORCEMENT GUARD: every check names a command it accepts and one it refuses (2.517875ms)\n✔ a jev dispatch is governed from the command, and mentions of it are not (0.175541ms)\n✔ ENFORCEMENT GUARD: every cli packet declares at least one rule (1.274708ms)\n✔ ENFORCEMENT GUARD: every appliesTo is a non-empty supported-version list (0.502375ms)\n✔ ENFORCEMENT GUARD: declared checks and implemented checks are a bijection (0.608834ms)\n✔ every vibe hard rule names an implemented check and never borrows the dsh roster check (1.069041ms)\n✔ each vibe hard rule refuses its own violation through evaluateDispatch (2.865791ms)\n✔ the documented vibe dispatch line passes every hard rule (0.238625ms)\n✔ rendered-home-hooks refuses a literal home with no render step (0.037708ms)\n✔ rendered-home-hooks refuses a variable home whose render step was removed (0.032792ms)\n✔ rendered-home-hooks refuses a render that names a different home (0.045708ms)\n✔ rendered-home-hooks accepts the documented dispatch with the render chained first (0.037708ms)\n✔ vibe session-free commands start no run and pass every hard rule (0.044083ms)\nℹ tests 64\nℹ suites 0\nℹ pass 64\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3606.547833"
     },
     {
       "surface": "S15",

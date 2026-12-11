@@ -72,6 +72,6 @@ Dimension: security. Surface: general architecture (packet scope item 6) — sha
 
 ## Recommended Next Focus
 
-Iteration 3: traceability — SKILL.md against references/assets (system-deep-loop, deep-review, cli-external-orchestration, sk-code) with core protocols spec_code and checklist_evidence against packet docs.
+Iteration 3: traceability — SKILL.md against references/assets (system-deep-loop, deep-review, system-cli-orchestration, sk-code) with core protocols spec_code and checklist_evidence against packet docs.
 
 Review verdict: CONDITIONAL

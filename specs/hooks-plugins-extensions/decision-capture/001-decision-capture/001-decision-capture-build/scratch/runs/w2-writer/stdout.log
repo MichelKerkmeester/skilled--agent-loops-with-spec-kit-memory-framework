@@ -141,9 +141,6 @@ timeline.md
 ./specs/sk-prompt/z_archive/004-sk-prompt-small-model-optimization/004-budget-and-output-verification/decision-record.md
 ./specs/cli-orca/001-mcp-orca-cli/decision-record.md
 ./specs/cli-orca/002-consolidate-official-orca-skills/decision-record.md
-./specs/cli-classifier/003-cli-jev-workflow-integration/045-deem-live-runs/decision-record.md
-./specs/cli-classifier/003-cli-jev-workflow-integration/046-deem-deprecation/001-removal-plan/decision-record.md
-./specs/cli-classifier/003-cli-jev-workflow-integration/042-label-drafting-and-confirmation/decision-record.md
 ./specs/mcp-tooling/z_archive/017-mcp-magicpath/006-design-authority/decision-record.md
 ./specs/mcp-tooling/z_archive/007-mcp-tooling-parent/002-architecture-decision/decision-record.md
 ./specs/mcp-tooling/z_archive/002-mcp-testing-playbooks/decision-record.md

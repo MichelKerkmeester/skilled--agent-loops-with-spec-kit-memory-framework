@@ -9,7 +9,7 @@ rg confirms the prompt literal is absent (exit 1). The assertion script hit an i
 All expected signals verified. Final evidence record:
 
 RESULT: PASS | scenario=NC-001 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

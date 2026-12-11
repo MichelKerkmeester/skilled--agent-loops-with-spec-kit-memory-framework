@@ -312,78 +312,78 @@ system-deep-loop	score agent candidate	NO_RECOMMENDATION	NO_RECOMMENDATION
 system-deep-loop	agent-improvement	RESOLVED	RESOLVED	system-deep-loop
 system-deep-loop	model benchmark	WRONG_HUB	WRONG_HUB	deep-model-benchmark
 system-deep-loop	skill benchmark	RESOLVED	RESOLVED	system-deep-loop
-cli-external-orchestration	opencode cli	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	opencode run	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	delegate to opencode	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	parallel detached session	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	spec kit runtime	RESOLVED	WRONG_HUB	system-spec-kit
-cli-external-orchestration	claude code	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	claude cli	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	delegate to claude	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	codex cli	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	codex exec	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	delegate to codex	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	openai cli second opinion	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cli-codex	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cursor cli	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cursor agent	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	delegate to cursor	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	composer	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cli-cursor	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	devin cli	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	delegate to devin	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cognition cli second opinion	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	devin handoff	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cli-devin	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	swe-1.7 dispatch	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	pi cli	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	pi agent	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	delegate to pi	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	pi.dev cli	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	pi coding agent	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cli-pi	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cli-external-orchestration	DEFERRED	DEFERRED	cli-external-orchestration
-cli-external-orchestration	cli dispatch	DEFERRED	DEFERRED	cli-external-orchestration
-cli-external-orchestration	cross-ai delegation	DEFERRED	DEFERRED	cli-external-orchestration
-cli-external-orchestration	executor delegation	DEFERRED	DEFERRED	cli-external-orchestration
-cli-external-orchestration	opencode cli orchestration	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	full plugin runtime dispatch	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	in-opencode parallel session	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cross-ai handback opencode	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	ablation suite opencode	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	worker farm opencode	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cli-opencode	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cli opencode	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	claude code cli orchestration	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	delegate to claude code	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	anthropic cli second opinion	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	structured claude code output	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cli-claude-code	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cli claude code	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	claude-code	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	claude-cli	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cli codex	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	codex cli orchestration	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	openai coding agent	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	codex web search	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	codex diff review	WRONG_HUB	WRONG_HUB	sk-code
-cli-external-orchestration	codex sandbox	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	gpt codex dispatch	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cli cursor	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cursor composer	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cursor plan mode	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cursor ask mode	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cursor worktree	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cursor cloud worker	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cli devin	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	devin-handoff	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cognition-cli	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	delegate-to-devin	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	devin subagent	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	devin cloud handoff	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	pi json event stream	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	pi rpc integration	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	pi community package	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	cli pi	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	parallel opencode session	RESOLVED	RESOLVED	cli-external-orchestration
-cli-external-orchestration	detached opencode session	RESOLVED	RESOLVED	cli-external-orchestration
+system-cli-orchestration	opencode cli	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	opencode run	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	delegate to opencode	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	parallel detached session	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	spec kit runtime	RESOLVED	WRONG_HUB	system-spec-kit
+system-cli-orchestration	claude code	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	claude cli	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	delegate to claude	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	codex cli	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	codex exec	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	delegate to codex	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	openai cli second opinion	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cli-codex	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cursor cli	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cursor agent	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	delegate to cursor	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	composer	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cli-cursor	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	devin cli	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	delegate to devin	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cognition cli second opinion	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	devin handoff	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cli-devin	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	swe-1.7 dispatch	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	pi cli	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	pi agent	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	delegate to pi	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	pi.dev cli	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	pi coding agent	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cli-pi	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	system-cli-orchestration	DEFERRED	DEFERRED	system-cli-orchestration
+system-cli-orchestration	cli dispatch	DEFERRED	DEFERRED	system-cli-orchestration
+system-cli-orchestration	cross-ai delegation	DEFERRED	DEFERRED	system-cli-orchestration
+system-cli-orchestration	executor delegation	DEFERRED	DEFERRED	system-cli-orchestration
+system-cli-orchestration	opencode cli orchestration	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	full plugin runtime dispatch	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	in-opencode parallel session	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cross-ai handback opencode	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	ablation suite opencode	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	worker farm opencode	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cli-opencode	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cli opencode	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	claude code cli orchestration	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	delegate to claude code	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	anthropic cli second opinion	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	structured claude code output	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cli-claude-code	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cli claude code	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	claude-code	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	claude-cli	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cli codex	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	codex cli orchestration	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	openai coding agent	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	codex web search	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	codex diff review	WRONG_HUB	WRONG_HUB	sk-code
+system-cli-orchestration	codex sandbox	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	gpt codex dispatch	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cli cursor	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cursor composer	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cursor plan mode	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cursor ask mode	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cursor worktree	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cursor cloud worker	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cli devin	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	devin-handoff	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cognition-cli	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	delegate-to-devin	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	devin subagent	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	devin cloud handoff	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	pi json event stream	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	pi rpc integration	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	pi community package	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	cli pi	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	parallel opencode session	RESOLVED	RESOLVED	system-cli-orchestration
+system-cli-orchestration	detached opencode session	RESOLVED	RESOLVED	system-cli-orchestration

@@ -1,10 +1,10 @@
 ---
 title: "Feature Specification: Phase 004 [sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/004-cli-devin/spec]"
-description: "Rewrite the cli-devin mode skill README at cli-external-orchestration/cli-devin/README.md against the refined README template from phase 001 and the mcp-obsidian exemplar."
+description: "Rewrite the cli-devin mode skill README at system-cli-orchestration/cli-devin/README.md against the refined README template from phase 001 and the mcp-obsidian exemplar."
 trigger_phrases:
   - "cli devin readme"
   - "devin mode readme rewrite"
-  - "cli-external-orchestration devin"
+  - "system-cli-orchestration devin"
   - "devin readme revisit"
   - "mode readme rewrite cli-devin"
 importance_tier: "normal"
@@ -18,7 +18,7 @@ _memory:
     next_safe_action: "Execute phase 004 work: rewrite the cli-devin README per tasks.md"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration/cli-devin/README.md"
+      - ".opencode/skills/system-cli-orchestration/cli-devin/README.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-scaffold/004-cli-devin"
@@ -56,7 +56,7 @@ _memory:
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-The cli-devin mode README at `.opencode/skills/cli-external-orchestration/cli-devin/README.md` still carries the older tabular reference-card style with an aspect table and feature-list sections. It predates the mcp-obsidian pilot standard. The skill is the mode skill for orchestrating the Devin CLI as an executor: dispatching a task to Cognition's `devin` CLI for multi-model coding, subagent delegation, cloud handoff and cross-model validation. The README does not open with the outcome the skill delivers. Its version field (1.0.0.0) has also drifted from the changelog, which already records v1.1.0.0.
+The cli-devin mode README at `.opencode/skills/system-cli-orchestration/cli-devin/README.md` still carries the older tabular reference-card style with an aspect table and feature-list sections. It predates the mcp-obsidian pilot standard. The skill is the mode skill for orchestrating the Devin CLI as an executor: dispatching a task to Cognition's `devin` CLI for multi-model coding, subagent delegation, cloud handoff and cross-model validation. The README does not open with the outcome the skill delivers. Its version field (1.0.0.0) has also drifted from the changelog, which already records v1.1.0.0.
 
 ### Purpose
 Rewrite the README purpose-first against the refined template from phase 001 (`.opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md`) and the mcp-obsidian exemplar (`.opencode/skills/mcp-tooling/mcp-obsidian/README.md`): one-line pitch, problem-first OVERVIEW, capability sections, HVR-clean prose, version bump and a changelog entry.
@@ -70,7 +70,7 @@ Rewrite the README purpose-first against the refined template from phase 001 (`.
 ## 3. SCOPE
 
 ### In Scope
-- Rewrite `.opencode/skills/cli-external-orchestration/cli-devin/README.md` purpose-first against the refined template and the mcp-obsidian exemplar.
+- Rewrite `.opencode/skills/system-cli-orchestration/cli-devin/README.md` purpose-first against the refined template and the mcp-obsidian exemplar.
 - Bump the README version field and add a changelog entry under the skill changelog folder.
 - Record the baseline (version field, `validate_document.py --type readme` output, link state) before the rewrite.
 - Write this phase's own documentation set (spec, plan, tasks, checklist).
@@ -85,8 +85,8 @@ Rewrite the README purpose-first against the refined template from phase 001 (`.
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.opencode/skills/cli-external-orchestration/cli-devin/README.md` | Rewrite | Purpose-first README on the refined template: one-line pitch, problem-first OVERVIEW, capability sections, HVR-clean prose, version field bumped |
-| `.opencode/skills/cli-external-orchestration/cli-devin/changelog/<version>.md` | Add | Changelog entry for the README rewrite release |
+| `.opencode/skills/system-cli-orchestration/cli-devin/README.md` | Rewrite | Purpose-first README on the refined template: one-line pitch, problem-first OVERVIEW, capability sections, HVR-clean prose, version field bumped |
+| `.opencode/skills/system-cli-orchestration/cli-devin/changelog/<version>.md` | Add | Changelog entry for the README rewrite release |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/004-cli-devin/spec.md` | Create | Phase specification (this file) |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/004-cli-devin/plan.md` | Create | Phase implementation plan |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/004-cli-devin/tasks.md` | Create | Phase task list |

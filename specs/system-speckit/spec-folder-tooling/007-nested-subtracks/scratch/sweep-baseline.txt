@@ -5,12 +5,11 @@ agents-md/agent-behavior: declared=4 actual=4
 agents-md/instruction-file-architecture: declared=4 actual=4
 agents-md/instruction-surface-integrity: declared=5 actual=5
 agents-md/repo-rule-operations: declared=5 actual=5
-cli-classifier: declared=6 actual=6
-cli-external-orchestration: declared=4 actual=4
-cli-external-orchestration/dispatch-surface-maintenance: declared=4 actual=4
-cli-external-orchestration/model-rosters: declared=8 actual=8
-cli-external-orchestration/opencode-platform: declared=4 actual=4
-cli-external-orchestration/runtime-lifecycle: declared=4 actual=4
+system-cli-orchestration: declared=4 actual=4
+system-cli-orchestration/dispatch-surface-maintenance: declared=4 actual=4
+system-cli-orchestration/model-rosters: declared=8 actual=8
+system-cli-orchestration/opencode-platform: declared=4 actual=4
+system-cli-orchestration/runtime-lifecycle: declared=4 actual=4
 cli-orca: declared=2 actual=2
 commands: declared=6 actual=6
 hooks-plugins-extensions: declared=18 actual=18

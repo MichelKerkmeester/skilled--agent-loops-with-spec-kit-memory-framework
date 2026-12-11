@@ -53,7 +53,7 @@ description: "Auto-generated review resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .skilled/skills/cli-external-orchestration/cli-codex/references/codex-tools.md | Analyzed | OK | Findings P0=0 P1=0 P2=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-codex/references/codex-tools.md | Analyzed | OK | Findings P0=0 P1=0 P2=1; Iterations=1 |
 | .skilled/skills/sk-code/sk-code-obsidian/manual-testing-playbook/manual-testing-playbook.md | Analyzed | OK | Findings P0=0 P1=0 P2=1; Iterations=1 |
 | .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/tests/validate-playbook-package.test.cjs | Analyzed | OK | Findings P0=0 P1=0 P2=1; Iterations=1 |
 | .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs | Analyzed | OK | Findings P0=0 P1=0 P2=1; Iterations=1 |

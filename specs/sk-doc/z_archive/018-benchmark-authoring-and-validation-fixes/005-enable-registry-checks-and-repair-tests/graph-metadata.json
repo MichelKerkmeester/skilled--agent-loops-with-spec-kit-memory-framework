@@ -13,7 +13,7 @@
     "trigger_phrases": [
       "d5 registry gate wiring",
       "blocked-by-registry reachable",
-      "cli-external-orchestration test repair",
+      "system-cli-orchestration test repair",
       "d5 registry wiring plan",
       "cli test repair plan",
       "d5 registry wiring tasks",
@@ -26,7 +26,7 @@
       "wiring",
       "blocked-by-registry",
       "reachable",
-      "cli-external-orchestration",
+      "system-cli-orchestration",
       "test",
       "repair",
       "plan",
@@ -190,7 +190,7 @@
     ],
     "causal_summary": "Packet 004 shipped the D5 exit-code hard-fail but recorded two limitations it left untouched as out-of-scope",
     "created_at": "2026-07-14T17:33:04.434Z",
-    "last_save_at": "2026-10-08T19:30:08.185Z",
+    "last_save_at": "2026-12-11T15:08:59.070Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -199,13 +199,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e77cc9d756c6a983128d59c1f9173a160f5ac5540b93e535bc350a12d633d6ab",
+    "source_fingerprint": "sha256:2776001f861e937d90280561ba5969da479ebeda331f01a23baab521df443b37",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "be120667e2298b2ca5e1402bb68d3116216b7edc78bd4eed050dbff937324bc2",
+      "spec.md": "d93d2074c1f353cd515130d5ba285468a5bba235542ebd5a2fd0c48be5004d46",
       "plan.md": "8df3276d415a2d9f4f44911ad2bbdf71a8f4e4b07fd4a2a9db8bc6586785467f",
-      "tasks.md": "7a4c0c70fdf58f5fc45e4cb9b78620403ba279683cbd50ed4b6173228f8ccbbb",
-      "implementation-summary.md": "bf54d5e787a31480b13f5c47ff94bbafbf75a8cbd49be5b2a38a74c1bd0c7cbe"
+      "tasks.md": "b5f2b6d5f342446c74e79cac4e67036e19e252f535a4fe2b4991ffc34c5c691c",
+      "implementation-summary.md": "f7241c18949274c75a2b6b99605e6ce9215f25c108db99a94432b09d981583a8"
     },
     "last_active_child_id": null,
     "last_active_at": null

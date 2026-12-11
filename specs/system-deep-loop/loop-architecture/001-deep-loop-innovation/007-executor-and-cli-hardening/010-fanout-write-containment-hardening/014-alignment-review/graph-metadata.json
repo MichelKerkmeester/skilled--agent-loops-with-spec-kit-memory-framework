@@ -194,7 +194,7 @@
     ],
     "causal_summary": "The fan-out containment packet changed the deep-loop runtime, its command YAMLs, the deep-research references and compiled contract, and the skill documentation around them across thirteen phases and one remediation round",
     "created_at": "2026-09-20T08:33:42.703Z",
-    "last_save_at": "2026-11-10T05:40:52.532Z",
+    "last_save_at": "2026-12-11T15:09:16.796Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,10 +205,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:00e66da1b672ec8168370d4c6a3ad985c6085b3e90490740c01e38a499123db5",
+    "source_fingerprint": "sha256:0e9f1b6ebb099a315d86a76ccf29569793ee412dddb1739bf9f5f86a2fc8fa1d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "cc72f2f2f46c771a407a235c67732e2ac35294d4ffc96e9e91bf7dab1b74d5e4",
+      "spec.md": "064a21de6212becaa0695ba34a2a67b7eaebfa80a5e3b680808fc08110088388",
       "plan.md": "b439a35540702a8dfa446659f9dba40a46fb9f8918f32c2ad9e43a5297886b9b",
       "tasks.md": "5205ad29934bf8b2dc61fe0725a078de5bc6257a6d10d4f8666d0c6246aff467",
       "implementation-summary.md": "03adf7532f354b7098d8a24f09e75543c62d8fe80d6ea433a77e95c631755b34"

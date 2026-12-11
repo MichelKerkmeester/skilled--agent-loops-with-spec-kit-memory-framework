@@ -140,7 +140,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 
 ### Execution Model
 
-DeepSeek V4.1 Flash at `--thinking max`, dispatched through cli-pi, makes the edits one at a time. The orchestrator writes every brief, owns every gate and verifies every return. Dispatches use the child envelope from the cli-pi contract [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md:178-186]:
+DeepSeek V4.1 Flash at `--thinking max`, dispatched through cli-pi, makes the edits one at a time. The orchestrator writes every brief, owns every gate and verifies every return. Dispatches use the child envelope from the cli-pi contract [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md:178-186]:
 
 ```bash
 SYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 PI_BLACKHOLE_PASSIVE=true pi -p "<brief>" \
@@ -151,10 +151,10 @@ SYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 PI_BLACKHOLE_PASSIVE=true pi -p "<
 
 Each brief obeys four rules taken from the contract:
 
-1. **One change per brief.** It names one file, one edit and the check that proves it, because a five-change DeepSeek V4.1 Flash brief once read about 995,000 characters in 25 minutes and wrote nothing [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:218].
-2. **The child-dispatch preamble goes at the top of the brief.** The environment variable alone does not stop the child asking the spec-folder question [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:217].
+1. **One change per brief.** It names one file, one edit and the check that proves it, because a five-change DeepSeek V4.1 Flash brief once read about 995,000 characters in 25 minutes and wrote nothing [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:218].
+2. **The child-dispatch preamble goes at the top of the brief.** The environment variable alone does not stop the child asking the spec-folder question [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:217].
 3. **The brief carries the persona inline** and names the files to read, the frozen write scope and the shape of the answer.
-4. **`</dev/null` on every dispatch.** Without it the child hangs and prints nothing [SOURCE: .skilled/skills/cli-external-orchestration/cli-pi/SKILL.md:188].
+4. **`</dev/null` on every dispatch.** Without it the child hangs and prints nothing [SOURCE: .skilled/skills/system-cli-orchestration/cli-pi/SKILL.md:188].
 
 After every return the orchestrator runs three checks before sending the next brief:
 

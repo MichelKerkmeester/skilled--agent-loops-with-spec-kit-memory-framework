@@ -59,7 +59,7 @@ Seven hubs must reach the same target shape, but they differ in maturity: mcp-to
 <!-- ANCHOR:adr-001-decision -->
 ### Decision
 
-**We chose**: Run exactly seven serial checkpoints in the fixed order: CP1 mcp-tooling golden/idempotent verification, CP2 cli-external-orchestration, CP3 sk-design, CP4 sk-prompt, CP5 sk-doc, CP6 system-deep-loop, CP7 sk-code last.
+**We chose**: Run exactly seven serial checkpoints in the fixed order: CP1 mcp-tooling golden/idempotent verification, CP2 system-cli-orchestration, CP3 sk-design, CP4 sk-prompt, CP5 sk-doc, CP6 system-deep-loop, CP7 sk-code last.
 
 **How it works**: No hub starts before its predecessor's checkpoint receipt set passes. CP1 must be idempotent (zero changed paths). CP2-CP6 prove the byte-equal move mechanics. CP7 applies the single adjudicated delta last so a lone deviation never contaminates a byte-equal hub.
 <!-- /ANCHOR:adr-001-decision -->
@@ -146,7 +146,7 @@ The move relocates the stage-two router, not its policy. Four legacy hubs can pr
 
 ### Decision
 
-**We chose**: Require old/new machine-fence SHA-256 equality for cli-external-orchestration, sk-design, sk-doc, and system-deep-loop. For sk-prompt, replace only the deleted design-pattern leaf with `sk-prompt-improve/references/patterns-evaluation.md` and require route-gold/canary adjudication. For sk-code, require the exact self-reference removal, ten `shared/...` normalizations, eight-entry `SHARED_CONTROL_RESOURCES` declaration, and no `ROUTER.md` or fabricated leaf pair. mcp-tooling bytes stay unchanged.
+**We chose**: Require old/new machine-fence SHA-256 equality for system-cli-orchestration, sk-design, sk-doc, and system-deep-loop. For sk-prompt, replace only the deleted design-pattern leaf with `sk-prompt-improve/references/patterns-evaluation.md` and require route-gold/canary adjudication. For sk-code, require the exact self-reference removal, ten `shared/...` normalizations, eight-entry `SHARED_CONTROL_RESOURCES` declaration, and no `ROUTER.md` or fabricated leaf pair. mcp-tooling bytes stay unchanged.
 
 ### Alternatives Considered
 
@@ -215,7 +215,7 @@ A location migration does not authorize fallback-policy change. The Phase 001 ma
 
 ### Decision
 
-**We chose**: Replace the literal legacy `defaultResource` path with `ROUTER.md` only in cli-external-orchestration, sk-design, and system-deep-loop. Preserve sk-prompt's `sk-prompt-improve/SKILL.md`, sk-doc's `shared/references/quick-reference.md`, and sk-code's `shared/README.md` byte-for-byte. mcp-tooling stays unchanged. Stage-two `DEFAULT_RESOURCE` behavior is recorded independently and never infers stage-one semantics.
+**We chose**: Replace the literal legacy `defaultResource` path with `ROUTER.md` only in system-cli-orchestration, sk-design, and system-deep-loop. Preserve sk-prompt's `sk-prompt-improve/SKILL.md`, sk-doc's `shared/references/quick-reference.md`, and sk-code's `shared/README.md` byte-for-byte. mcp-tooling stays unchanged. Stage-two `DEFAULT_RESOURCE` behavior is recorded independently and never infers stage-one semantics.
 
 ### Alternatives Considered
 

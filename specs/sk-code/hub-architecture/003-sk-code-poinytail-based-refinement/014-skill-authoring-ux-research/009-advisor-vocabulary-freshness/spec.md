@@ -56,7 +56,7 @@ This is **Phase 9** of the skill authoring UX phase parent. It remediates findin
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-generate-router-intent-signals --check fails today: cli-classifier is missing 23 declared phrases. The compiled skill graph is stale against its newest source, and the freshness panel always exits 0 and does not name the command that fixes it, so neither drift can fail a build.
+generate-router-intent-signals --check fails today because declared phrases on disk are missing from the compiled graph. The compiled skill graph is stale against its newest source, and the freshness panel always exits 0 and does not name the command that fixes it, so neither drift can fail a build.
 
 ### Purpose
 Both drifts are cleared with the repository generators, and the routing CI job fails the next time either recurs.
@@ -68,7 +68,6 @@ Both drifts are cleared with the repository generators, and the routing CI job f
 ## 3. SCOPE
 
 ### In Scope
-- Regenerate `.skilled/skills/cli-classifier/graph-metadata.json` with the intent-signal generator.
 - Regenerate `.skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json` with the compiler.
 - A `--strict` flag and a named fix command in `.skilled/commands/doctor/scripts/skill-graph-freshness.cjs`.
 - Two steps in `.github/workflows/routing-registry-drift.yml`.
@@ -81,7 +80,6 @@ Both drifts are cleared with the repository generators, and the routing CI job f
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.skilled/skills/cli-classifier/graph-metadata.json` | Modify | Generated intent-signal carry |
 | `.skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json` | Modify | Regenerated compiled graph |
 | `.skilled/commands/doctor/scripts/skill-graph-freshness.cjs` | Modify | --strict exit and named fix command |
 | `.github/workflows/routing-registry-drift.yml` | Modify | Run the intent-signal check and the strict panel |

@@ -10,7 +10,7 @@ Step 3 mismatch: expected exit 75 with ENOENT envelope; observed exit 0 with a l
 The shell does not persist exports across tool calls — that is the documented failure mode ("sandbox exports are missing, so the call reached the live daemon"). Remedy per the scenario: rerun step 2 in the same shell. I'll run steps 2–5 in one shell exactly as written:
 All three steps matched in the same shell. Post-teardown checksums and cleanup of the orphaned first sandbox:
 RESULT: PASS | scenario=CP-004 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | SPECKIT_SKILL_ADVISOR_FORCE_LOCAL=1 python3 …/skill_advisor.py "help me commit my changes" | 0 | "Skill graph: loaded from SQLite" + JSON array: sk-git, confidence 0.95, uncertainty 0.23, source "local" | Forced-local shim returns a JSON array from the Python scorer | Match |

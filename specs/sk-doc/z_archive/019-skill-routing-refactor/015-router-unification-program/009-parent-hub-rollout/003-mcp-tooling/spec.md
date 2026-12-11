@@ -163,4 +163,4 @@ Per the master plan SHARED MIGRATION-GATE MODEL, this phase (`006/003`) owns two
 
 <!-- Structural phase adjacency: literal sibling folder names -->
 - Predecessor phase(s): `002-system-deep-loop`
-- Successor phase(s): `004-cli-external-orchestration`
+- Successor phase(s): `004-system-cli-orchestration`

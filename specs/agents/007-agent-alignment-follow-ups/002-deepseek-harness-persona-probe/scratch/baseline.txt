@@ -1,9 +1,9 @@
 # Baseline at 63e6261895
 
 ## Measured Behavior, rerun
-$ rg -c -i 'tool mapping' .skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md || echo 0
+$ rg -c -i 'tool mapping' .skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md || echo 0
 0
-$ rg -n -o 'Harness tool names are lowercase \([^)]*\)' .skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/guards-and-hooks.md
+$ rg -n -o 'Harness tool names are lowercase \([^)]*\)' .skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/guards-and-hooks.md
 61:Harness tool names are lowercase (`bash`, `write`, `edit`, `subagent`)
 
 ## T002

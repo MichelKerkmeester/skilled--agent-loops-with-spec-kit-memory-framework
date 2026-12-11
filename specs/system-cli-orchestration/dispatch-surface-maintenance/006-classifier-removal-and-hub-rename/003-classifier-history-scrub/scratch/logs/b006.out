@@ -1,0 +1,14 @@
+All 20 files are edited, and the verify command prints `LEFT: none`.
+
+What changed:
+- Deleted every classifier-only artifact in these docs: the research bullet on the plugin's fail-open catch, the resource-map row, four review-strategy scope rows per strategy file, the two `data_egress` evidence rows in the dashboard, the ruled-out "fetched page text egresses to a classifier" bullet, the failed-approach bullet about judging the screen's data flow, and the subsystem row in the review inventory.
+- Pruned the four removed paths from every review-scope file list (five prompt files plus the archived prompt), and stripped the screen and `classifier-injection` paths from the two security dimension sentences and the iteration-002 files-read and context paragraphs.
+- Rewrote the sentences that named the screen beside live content, so the live content stays: the plugin-list id set in iteration-009, the `binaryOnPathCheck` binary list in iteration-010, the steering-log v2 failure line, the iteration-001 next-dimension paragraph, the phase-brief mechanical plugin list, and the two deepseek research lines about ported hooks.
+
+One residual for you to decide. Inventory counts were left exactly as recorded: 157 scope files in the prompt headers, the 159-row subsystem total in iteration-001, and the 16/11 plugin counts in the phase brief. They describe the original session's inventory rather than naming the removed skill, so I did not recompute them. Renumber them if you want the arithmetic to match the shortened lists.
+
+`iteration-002.md` ends without a trailing newline, and its `HEAD` version already did, so that is pre-existing and unchanged.
+
+FILES: specs/cli-external-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/research/iterations/iteration-009.md, research/iterations/iteration-010.md, research/prompts/iteration-3.md, research/research.md, research/resource-map.md, research/steering-log.md, review-archive/20261019T064206Z/deep-review-strategy.md, review-archive/20261019T064206Z/prompts/iteration-1.md, review/deep-review-dashboard.md, review/deep-review-strategy.md, review/iterations/iteration-001.md, review/iterations/iteration-002.md, review/prompts/iteration-1.md, review/prompts/iteration-2.md, review/prompts/iteration-3.md, review/prompts/iteration-4.md, review/prompts/iteration-5.md, scratch/phase-briefs.md, specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/001-deep-research/research-angles.md, specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/001-deep-research/research/lineages/deepseek/iterations/iteration-006.md
+
+LEFT: none

@@ -197,7 +197,7 @@
     ],
     "causal_summary": "Phase 001 established what kinds of thing the move breaks and which of them cannot be fixed by a rewrite",
     "created_at": "2026-09-16T12:30:38.836Z",
-    "last_save_at": "2026-11-10T05:48:19.299Z",
+    "last_save_at": "2026-12-11T15:11:23.396Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,11 +205,11 @@
       "goal.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:3bad56a0e892276b2f1bba95a60a6de0de0faf19a212301bb566ebdcc70a8606",
+    "source_fingerprint": "sha256:78a3552dcef57cd3fd1835ff2ede83e45f3d519a82119f562bc7b122883b057d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "0ba2b397d665d47201c0962bdff753919f982de27ef6f706f74815c1f24e201a",
-      "research/research.md": "a26a95c7776e48f588b913200d1a04b3c3f42c1fd6ff9ccab1f7c5ae94b8c174"
+      "research/research.md": "60098f04744857eeee682ed5237f14b55a4e2e520dbe8508cb1abf109b518a85"
     },
     "last_active_child_id": null,
     "last_active_at": null

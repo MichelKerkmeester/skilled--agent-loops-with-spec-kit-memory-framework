@@ -83,7 +83,7 @@ The "`ROUTER.md` stays a separate document on purpose" paragraph appeared in fou
 | Hub | Line |
 |-----|------|
 | `sk-doc/SKILL.md` | 142 |
-| `cli-external-orchestration/SKILL.md` | 77 |
+| `system-cli-orchestration/SKILL.md` | 77 |
 | `system-deep-loop/SKILL.md` | 50 |
 | `sk-design/SKILL.md` | 73 |
 
@@ -97,7 +97,7 @@ The four compiled-route manifests (sk-doc and the three linked hubs) were refres
 
 ### Changelogs and versions
 
-sk-doc v2.3.27.0 and one patch step for each of the 14 packets: sk-create-agent 1.0.3.0, sk-create-benchmark 1.6.2.0, sk-create-changelog 1.3.9.0, sk-create-command 1.0.7.0, sk-create-diff 1.1.6.0, sk-create-feature-catalog 1.0.7.0, sk-create-frontmatter 1.0.5.0, sk-create-goal 1.4.4.0, sk-create-manual-testing-playbook 1.0.5.0, sk-create-quality-control 1.0.6.0, sk-create-readme 1.3.8.0, sk-create-repo-rule 1.1.3.0, sk-create-skill 1.7.1.0, sk-create-with-human-voice 1.2.3.0. The three linked hubs stepped too, because their `SKILL.md` changed: cli-external-orchestration 1.7.9.0, sk-design 2.0.7.0, system-deep-loop 1.6.17.0. Their `description.json`, `hub-router.json` and `mode-registry.json` stepped with them, and the parent-skill reference stepped to 1.2.7.0.
+sk-doc v2.3.27.0 and one patch step for each of the 14 packets: sk-create-agent 1.0.3.0, sk-create-benchmark 1.6.2.0, sk-create-changelog 1.3.9.0, sk-create-command 1.0.7.0, sk-create-diff 1.1.6.0, sk-create-feature-catalog 1.0.7.0, sk-create-frontmatter 1.0.5.0, sk-create-goal 1.4.4.0, sk-create-manual-testing-playbook 1.0.5.0, sk-create-quality-control 1.0.6.0, sk-create-readme 1.3.8.0, sk-create-repo-rule 1.1.3.0, sk-create-skill 1.7.1.0, sk-create-with-human-voice 1.2.3.0. The three linked hubs stepped too, because their `SKILL.md` changed: system-cli-orchestration 1.7.9.0, sk-design 2.0.7.0, system-deep-loop 1.6.17.0. Their `description.json`, `hub-router.json` and `mode-registry.json` stepped with them, and the parent-skill reference stepped to 1.2.7.0.
 
 ### Review fixes
 
@@ -105,7 +105,7 @@ A read-only review of the uncommitted diff returned three P0, one P1 and nine P2
 
 | Finding | Fix |
 |---------|-----|
-| P0-1 Three hubs' JSON routing files were not version-bumped | `description.json`, `hub-router.json` and `mode-registry.json` now carry the `SKILL.md` version for cli-external-orchestration (1.7.9.0), sk-design (2.0.7.0) and system-deep-loop (1.6.17.0); `parent-skill-check` 13a passes for all three. |
+| P0-1 Three hubs' JSON routing files were not version-bumped | `description.json`, `hub-router.json` and `mode-registry.json` now carry the `SKILL.md` version for system-cli-orchestration (1.7.9.0), sk-design (2.0.7.0) and system-deep-loop (1.6.17.0); `parent-skill-check` 13a passes for all three. |
 | P0-2 Three hubs' compiled-routing manifests were stale | Refreshed each manifest and copied it over the archived activation copy, which is what `compiled-route-sync` compares; the guard reports 7 of 7 fresh. |
 | P0-3 Three hubs' `.hermes` mirrors were stale | Regenerated with `sync-skills-hermes.cjs`; the check reports 67 in sync. |
 | P1-4 The hub manual-testing-playbook said §2 holds `UNKNOWN_FALLBACK_CHECKLIST` | Line 97 now names both blocks: §2 Smart Routing and §6 MACHINE ROUTER. Line 13 already named §6. |

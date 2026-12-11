@@ -1,0 +1,27 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/model-rosters/004-claude-5-5-roster-and-effort-levels",
+  "description": "The cli-claude-code mode, which agents in other terminals use to shell out to the `claude` CLI, named `claude-sonnet-4-6` as its default and listed",
+  "keywords": [
+    "cli-claude-code",
+    "mode",
+    "agents",
+    "terminals",
+    "shell",
+    "claude",
+    "cli",
+    "named",
+    "claude-sonnet-4-6",
+    "default",
+    "listed"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.076Z",
+  "specId": "004",
+  "folderSlug": "claude-5-5-roster-and-effort-levels",
+  "parentChain": [
+    "system-cli-orchestration",
+    "model-rosters"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

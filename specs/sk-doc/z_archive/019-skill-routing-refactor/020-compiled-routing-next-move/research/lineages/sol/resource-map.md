@@ -50,7 +50,7 @@ trigger_phrases: []
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .opencode/skills/cli-external-orchestration/mode-registry.json | Cited | OK | Citations=2; Iterations=2 |
+| .opencode/skills/system-cli-orchestration/mode-registry.json | Cited | OK | Citations=2; Iterations=2 |
 | .opencode/skills/sk-design/mode-registry.json | Cited | OK | Citations=2; Iterations=2 |
 
 ---
@@ -61,7 +61,7 @@ trigger_phrases: []
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs | Cited | OK | Citations=2; Iterations=2 |
+| .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs | Cited | OK | Citations=2; Iterations=2 |
 | .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/006-sk-design/harness/build-artifacts.cjs | Cited | OK | Citations=1; Iterations=1 |
 | .opencode/specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/006-sk-design/lib/registry-compiler.cjs | Cited | OK | Citations=2; Iterations=2 |
 | .opencode/specs/sk-doc/019-skill-routing-refactor/020-compiled-routing-next-move/research/lineages/sol/iterations/iteration-003.md | Cited | OK | Citations=1; Iterations=1 |
@@ -78,7 +78,7 @@ trigger_phrases: []
 | .opencode/bin/compiled-route-guard.cjs | Cited | OK | Citations=3; Iterations=3 |
 | .opencode/bin/compiled-route-sync.cjs | Cited | OK | Citations=3; Iterations=3 |
 | .opencode/bin/lib/compiled-route-manifest.cjs | Cited | OK | Citations=2; Iterations=2 |
-| .opencode/bin/lib/compiled-routing/009-parent-hub-rollout/004-cli-external-orchestration/harness/build-artifacts.cjs | Cited | OK | Citations=1; Iterations=1 |
+| .opencode/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/harness/build-artifacts.cjs | Cited | OK | Citations=1; Iterations=1 |
 | .opencode/bin/lib/compiled-routing/014-runtime-engine/lib/compiled-route.cjs | Cited | OK | Citations=1; Iterations=1 |
 | .opencode/bin/lib/compiled-routing/014-runtime-engine/lib/resolve.cjs | Cited | OK | Citations=1; Iterations=1 |
 

@@ -34,7 +34,7 @@ _memory:
 <!-- ANCHOR:summary -->
 ## 1. SUMMARY
 
-Rewrite `.opencode/skills/cli-external-orchestration/cli-opencode/README.md` as a purpose-first document on the refined template from phase 001 with the mcp-obsidian README as the shape reference. The skill is the mode skill for orchestrating the OpenCode CLI as an executor. The rewrite lands a one-line pitch and a problem-first OVERVIEW, preserves every still-applicable fact, bumps the README version field, adds a changelog entry and passes the validator and HVR grep. No SKILL.md content, no template and no other skill README is touched. Rollback is a git revert of the rewrite commit.
+Rewrite `.opencode/skills/system-cli-orchestration/cli-opencode/README.md` as a purpose-first document on the refined template from phase 001 with the mcp-obsidian README as the shape reference. The skill is the mode skill for orchestrating the OpenCode CLI as an executor. The rewrite lands a one-line pitch and a problem-first OVERVIEW, preserves every still-applicable fact, bumps the README version field, adds a changelog entry and passes the validator and HVR grep. No SKILL.md content, no template and no other skill README is touched. Rollback is a git revert of the rewrite commit.
 <!-- /ANCHOR:summary -->
 
 ---

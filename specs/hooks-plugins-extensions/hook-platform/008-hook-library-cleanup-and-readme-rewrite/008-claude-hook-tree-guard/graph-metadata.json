@@ -197,7 +197,7 @@
     ],
     "causal_summary": "Every rendered Claude hook starts with `{ [ -e .skilled ] || exit 0; }`, and the user-level copy of the hooks runs in every folder a Claude session starts in",
     "created_at": "2026-11-16T11:36:44Z",
-    "last_save_at": "2026-11-16T13:04:15.210Z",
+    "last_save_at": "2026-12-11T10:18:16.192Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,14 +207,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f26ef59cc5e12a4a78a8765ad0c279804d545ba5421fade6347920784a18fb0c",
+    "source_fingerprint": "sha256:3c0c563c6b91108b6449a0e36609f8eeb74158c0459920927a95f5726e418d58",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "1a0e1578150b790d228cd3d8ddb90d4c5c50ae908ef09948104986b79448273f",
+      "spec.md": "6db034932c86e480a2c43c61db28315df465a3fa8b9eb3081807e6b1c5041987",
       "plan.md": "60dac422857d187848e1658c1c62656cb663edffba1f0dc16ddc9d7db140a14e",
       "tasks.md": "e3f4204b24495415574c906e9f24e47dc616967babd81478ef815374bd1bc666",
       "decision-record.md": "8345012544c583f5d51cd27593dfd02e1b1070cdaca3a1018e8892fd6006b19f",
-      "implementation-summary.md": "274f6ac4b017fc4f27b5a8e8a56c9e3aca16ad205edf59662912904d7f602195"
+      "implementation-summary.md": "0d05c663c7d81f3fd905c473ed23313702e5717d5a9174463a8102c558aea66d"
     },
     "last_active_at": null
   }

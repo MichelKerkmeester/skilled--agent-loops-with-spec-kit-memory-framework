@@ -50,7 +50,7 @@ _memory:
 
 ### The first attempt halted correctly
 
-The initial dispatch's own preflight caught that `fanout-run.cjs` carries a second, explicitly-documented mirror of the cli-cursor model allowlist that hadn't been updated for Grok 4.6 tiers — it refused to proceed rather than silently degrading to a different model or dropping the grok lineage. Fixed in `cli-external-orchestration/043`'s second pass, then the review was relaunched clean.
+The initial dispatch's own preflight caught that `fanout-run.cjs` carries a second, explicitly-documented mirror of the cli-cursor model allowlist that hadn't been updated for Grok 4.6 tiers — it refused to proceed rather than silently degrading to a different model or dropping the grok lineage. Fixed in `system-cli-orchestration/043`'s second pass, then the review was relaunched clean.
 
 ### Headline finding, independently confirmed
 

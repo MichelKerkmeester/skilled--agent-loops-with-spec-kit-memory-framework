@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 3: cli-and-deep-loop"
-description: "Forced-depth deep research of the CLI executors, cli-classifier and the deep-loop runtime across the v4.0.0.0 to v4.0.2.0 releases, recording drift, bugs, misalignment, over-engineering and extension findings with file:line evidence."
+description: "Forced-depth deep research of the CLI executors and the deep-loop runtime across the v4.0.0.0 to v4.0.2.0 releases, recording drift, bugs, misalignment, over-engineering and extension findings with file:line evidence."
 trigger_phrases:
   - "cli and deep loop"
   - "phase 3 cli and deep loop"
@@ -37,7 +37,7 @@ contextType: "general"
 
 This is **Phase 3** of the Deep research of the Skilled v4 release line v4.0.0.0 to v4.0.2.0: drift, bugs, alignment, over-engineering and extension opportunities specification.
 
-**Scope Boundary**: Read-only research over `.skilled/skills/cli-external-orchestration/**`, `.skilled/skills/cli-classifier/**`, `.skilled/skills/system-deep-loop/**` and `.skilled/commands/deep/**`. Writes stay inside this folder.
+**Scope Boundary**: Read-only research over `.skilled/skills/system-cli-orchestration/**`, `.skilled/skills/system-deep-loop/**` and `.skilled/commands/deep/**`. Writes stay inside this folder.
 
 **Dependencies**:
 - The `/deep:research:auto` workflow at `.skilled/commands/deep/assets/deep-research-auto.yaml`
@@ -68,7 +68,7 @@ Produce a ranked, evidence-backed list of drift, bug, misalignment, improvement,
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 ```text
-$ git diff --shortstat 6a93a2cfeb..51f70a0317 -- .skilled/skills/cli-external-orchestration .skilled/skills/cli-classifier .skilled/skills/system-deep-loop .skilled/commands/deep
+$ git diff --shortstat 6a93a2cfeb..51f70a0317 -- .skilled/skills/system-cli-orchestration .skilled/skills/system-deep-loop .skilled/commands/deep
  258 files changed, 7103 insertions(+), 11673 deletions(-)
 $ git diff --shortstat f459b06479..6a93a2cfeb -- (same paths)
  761 files changed, 10703 insertions(+), 5142 deletions(-)
@@ -143,7 +143,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:questions -->
 ## 7. OPEN QUESTIONS
 
-- Research topic: Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-loop cluster: .skilled/skills/cli-external-orchestration/**, .skilled/skills/cli-classifier/**, .skilled/skills/system-deep-loop/** and .skilled/commands/deep/**. Find seven types: drift (release note vs code vs docs), misalignment with sk-code, sk-doc or Skilled canon, bugs (each with a repro command or failing check), improvement, operator and AI-user UX, over-engineering (name what breaks if removed), extension. Each finding states type, severity P0/P1/P2, a [SOURCE: path:line] you opened this iteration, the release that introduced it, confidence and a verify command. Release notes: .skilled/changelog/skilled/v4.0.*.md. Tags: v4.0.0.0 3fed08373e, .1 bcb775402e, .2 7980001709, .3 c9bd4b156c, .4-.10 4d8f403355, .11 e2b2e393fa, .12 7fecd5f219, .13 42b41dd286, .14 bb9b9d1c09, .15 22c3a9b2c7, .16 f459b06479, v4.0.1.0 6a93a2cfeb, v4.0.2.0 51f70a0317; always path-limit git diff. Read-only outside your research folder.
+- Research topic: Audit the Skilled v4 release line (v4.0.0.0 to v4.0.2.0) for the CLI and deep-loop cluster: .skilled/skills/system-cli-orchestration/**, .skilled/skills/system-deep-loop/** and .skilled/commands/deep/**. Find seven types: drift (release note vs code vs docs), misalignment with sk-code, sk-doc or Skilled canon, bugs (each with a repro command or failing check), improvement, operator and AI-user UX, over-engineering (name what breaks if removed), extension. Each finding states type, severity P0/P1/P2, a [SOURCE: path:line] you opened this iteration, the release that introduced it, confidence and a verify command. Release notes: .skilled/changelog/skilled/v4.0.*.md. Tags: v4.0.0.0 3fed08373e, .1 bcb775402e, .2 7980001709, .3 c9bd4b156c, .4-.10 4d8f403355, .11 e2b2e393fa, .12 7fecd5f219, .13 42b41dd286, .14 bb9b9d1c09, .15 22c3a9b2c7, .16 f459b06479, v4.0.1.0 6a93a2cfeb, v4.0.2.0 51f70a0317; always path-limit git diff. Read-only outside your research folder.
 - The full key-question list lives in `research/deep-research-strategy.md`.
 <!-- BEGIN GENERATED: deep-research/spec-findings -->
 Abridged from `research/research.md` (26 generation-2 iterations, stop: depth rule cleared, 3 of 3):
@@ -153,7 +153,7 @@ Abridged from `research/research.md` (26 generation-2 iterations, stop: depth ru
 - P1 bug: write containment snapshots the whole repository, so sibling runs quarantine each other's files (`write-containment.ts:1133-1143`).
 - P1 bug: in confirm mode the lock is refreshed only before the operator gates, so a wait past 60 minutes lets another run reclaim the packet (`deep-research-confirm.yaml:633`, `loop-lock.ts:640`).
 - P1 drift: v4.0.0.8 says every script refuses unknown options; 7 of 27 deep-loop scripts do (`append-mode-event.cjs:58-72`).
-- P1 bug: the reducer counts state rows, not iterations, so a redispatch inflates the count (`reduce-state.cjs:2610`); a review never reports release readiness (`deep-review-auto.yaml:2490`); the Pi classifier route pins Pi 0.99.2 while 1.5.0 is installed (`jev-transport.mjs:36`).
+- P1 bug: the reducer counts state rows, not iterations, so a redispatch inflates the count (`reduce-state.cjs:2610`); a review never reports release readiness (`deep-review-auto.yaml:2490`).
 <!-- END GENERATED: deep-research/spec-findings -->
 <!-- /ANCHOR:questions -->
 

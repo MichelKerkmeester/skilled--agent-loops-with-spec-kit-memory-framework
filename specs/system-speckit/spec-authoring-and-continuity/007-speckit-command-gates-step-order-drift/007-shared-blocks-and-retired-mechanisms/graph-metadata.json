@@ -50,7 +50,7 @@
       ".skilled/skills/system-spec-kit/command-metadata.json",
       ".opencode/plugins/tests/speckit-goal-offer-contract.test.cjs",
       ".skilled/skills/system-spec-kit/runtime/cli/tests/test-phase-command-workflows.js",
-      ".skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md",
+      ".skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md",
       ".skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/spec-folder-literal-naming-ai-derived-slugs.md",
       ".skilled/skills/system-spec-kit/runtime/cli/setup/check-prerequisites.sh",
       ".skilled/commands/speckit/assets/speckit-implement.yaml",
@@ -129,7 +129,7 @@
       {
         "name": "goal-hook.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md",
         "source": "derived"
       },
       {
@@ -207,7 +207,7 @@
     ],
     "causal_summary": "An agent that runs `/speckit:plan`, `/speckit:implement` or `/speckit:complete` reads the same goal block, checkpoint options and documentation levels three times, and the copies already disagree",
     "created_at": "2026-11-14T11:33:24Z",
-    "last_save_at": "2026-11-19T17:37:58.130Z",
+    "last_save_at": "2026-12-11T15:09:26.697Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,14 +218,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:cdfd6d12ff4270990c90c643132f6d9e80225497ca89f2cf863de901bf1c3d9f",
+    "source_fingerprint": "sha256:843d46d6616a184fe5d11b153bee6d1be0c335e34fdfe42fae534a492bf4fcc3",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "fc6b530259d75bbeab07530dfaae85b66ffc63774d9f9759db303ee0692a3549",
-      "plan.md": "a7868923a779a90fba536f985dc09f67b4050a29d6fe02d5fac54fce74c2b139",
-      "tasks.md": "475229fb573ffe46305229feeccc1ea314898cb3d29c8e677ed264deba53f66f",
+      "spec.md": "73d4da3f85402a9cb91093cad113430c04d994d3522d90da01d406bad6aaecbc",
+      "plan.md": "69e895566b920e1591e483f5bcdd4c709310c8178037366095ebb5f07b7b0e97",
+      "tasks.md": "4a83ff90f374e70171932550bf5415067adee7ff89dfa17a315551b778164fe0",
       "decision-record.md": "28b18aa5851e5eb67507a4ed1a8644bcc658e1a05a9e8a1570f9d7451cc4aadb",
-      "implementation-summary.md": "cddcdbfb81073839de335aad965a759af184bf89f7aa0138f1fe988304f157d4"
+      "implementation-summary.md": "2fd3dae5ace1cf3804cef008bfadca717c6d617c3bf257fc1240a8669ff5d946"
     },
     "last_active_at": null
   }

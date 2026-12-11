@@ -33,7 +33,7 @@ _memory:
 <!-- ANCHOR:summary -->
 ## 1. SUMMARY
 
-Rewrite `.opencode/skills/cli-external-orchestration/cli-claude-code/README.md` as a purpose-first narrative document against the refined README template from phase 001, with the mcp-obsidian README as the pilot exemplar. The rewrite opens with a one-line pitch and a problem-first OVERVIEW, keeps every factual surface of the current document, bumps the version field, adds a matching `changelog/v<version>.md` entry and validates the result. No SKILL.md content and no other skill file is touched. Rollback is a git revert of the rewrite commit.
+Rewrite `.opencode/skills/system-cli-orchestration/cli-claude-code/README.md` as a purpose-first narrative document against the refined README template from phase 001, with the mcp-obsidian README as the pilot exemplar. The rewrite opens with a one-line pitch and a problem-first OVERVIEW, keeps every factual surface of the current document, bumps the version field, adds a matching `changelog/v<version>.md` entry and validates the result. No SKILL.md content and no other skill file is touched. Rollback is a git revert of the rewrite commit.
 <!-- /ANCHOR:summary -->
 
 ---

@@ -283,81 +283,81 @@ mcp-tooling	magicpath
 mcp-tooling	magicpath ai
 mcp-tooling	magicpath component
 mcp-tooling	magicpath canvas
-cli-external-orchestration	opencode cli
-cli-external-orchestration	opencode run
-cli-external-orchestration	delegate to opencode
-cli-external-orchestration	parallel detached session
-cli-external-orchestration	spec kit runtime
-cli-external-orchestration	claude code
-cli-external-orchestration	claude cli
-cli-external-orchestration	delegate to claude
-cli-external-orchestration	codex cli
-cli-external-orchestration	codex exec
-cli-external-orchestration	delegate to codex
-cli-external-orchestration	openai cli second opinion
-cli-external-orchestration	cli-codex
-cli-external-orchestration	cursor cli
-cli-external-orchestration	cursor agent
-cli-external-orchestration	delegate to cursor
-cli-external-orchestration	composer
-cli-external-orchestration	cli-cursor
-cli-external-orchestration	devin cli
-cli-external-orchestration	delegate to devin
-cli-external-orchestration	cognition cli second opinion
-cli-external-orchestration	devin handoff
-cli-external-orchestration	cli-devin
-cli-external-orchestration	pi cli
-cli-external-orchestration	pi agent
-cli-external-orchestration	delegate to pi
-cli-external-orchestration	pi.dev cli
-cli-external-orchestration	pi coding agent
-cli-external-orchestration	cli-pi
-cli-external-orchestration	cli-external-orchestration
-cli-external-orchestration	cli dispatch
-cli-external-orchestration	cross-ai delegation
-cli-external-orchestration	executor delegation
-cli-external-orchestration	opencode cli orchestration
-cli-external-orchestration	full plugin runtime dispatch
-cli-external-orchestration	in-opencode parallel session
-cli-external-orchestration	cross-ai handback opencode
-cli-external-orchestration	ablation suite opencode
-cli-external-orchestration	worker farm opencode
-cli-external-orchestration	cli-opencode
-cli-external-orchestration	cli opencode
-cli-external-orchestration	claude code cli orchestration
-cli-external-orchestration	delegate to claude code
-cli-external-orchestration	anthropic cli second opinion
-cli-external-orchestration	structured claude code output
-cli-external-orchestration	cli-claude-code
-cli-external-orchestration	cli claude code
-cli-external-orchestration	claude-code
-cli-external-orchestration	claude-cli
-cli-external-orchestration	cli codex
-cli-external-orchestration	codex cli orchestration
-cli-external-orchestration	openai coding agent
-cli-external-orchestration	codex web search
-cli-external-orchestration	codex diff review
-cli-external-orchestration	codex sandbox
-cli-external-orchestration	gpt codex dispatch
-cli-external-orchestration	cli cursor
-cli-external-orchestration	cursor composer
-cli-external-orchestration	cursor plan mode
-cli-external-orchestration	cursor ask mode
-cli-external-orchestration	cursor worktree
-cli-external-orchestration	cursor cloud worker
-cli-external-orchestration	cli devin
-cli-external-orchestration	devin-handoff
-cli-external-orchestration	cognition-cli
-cli-external-orchestration	delegate-to-devin
-cli-external-orchestration	devin subagent
-cli-external-orchestration	devin cloud handoff
-cli-external-orchestration	swe-1.7 dispatch
-cli-external-orchestration	pi json event stream
-cli-external-orchestration	pi rpc integration
-cli-external-orchestration	pi community package
-cli-external-orchestration	cli pi
-cli-external-orchestration	parallel opencode session
-cli-external-orchestration	detached opencode session
+system-cli-orchestration	opencode cli
+system-cli-orchestration	opencode run
+system-cli-orchestration	delegate to opencode
+system-cli-orchestration	parallel detached session
+system-cli-orchestration	spec kit runtime
+system-cli-orchestration	claude code
+system-cli-orchestration	claude cli
+system-cli-orchestration	delegate to claude
+system-cli-orchestration	codex cli
+system-cli-orchestration	codex exec
+system-cli-orchestration	delegate to codex
+system-cli-orchestration	openai cli second opinion
+system-cli-orchestration	cli-codex
+system-cli-orchestration	cursor cli
+system-cli-orchestration	cursor agent
+system-cli-orchestration	delegate to cursor
+system-cli-orchestration	composer
+system-cli-orchestration	cli-cursor
+system-cli-orchestration	devin cli
+system-cli-orchestration	delegate to devin
+system-cli-orchestration	cognition cli second opinion
+system-cli-orchestration	devin handoff
+system-cli-orchestration	cli-devin
+system-cli-orchestration	pi cli
+system-cli-orchestration	pi agent
+system-cli-orchestration	delegate to pi
+system-cli-orchestration	pi.dev cli
+system-cli-orchestration	pi coding agent
+system-cli-orchestration	cli-pi
+system-cli-orchestration	system-cli-orchestration
+system-cli-orchestration	cli dispatch
+system-cli-orchestration	cross-ai delegation
+system-cli-orchestration	executor delegation
+system-cli-orchestration	opencode cli orchestration
+system-cli-orchestration	full plugin runtime dispatch
+system-cli-orchestration	in-opencode parallel session
+system-cli-orchestration	cross-ai handback opencode
+system-cli-orchestration	ablation suite opencode
+system-cli-orchestration	worker farm opencode
+system-cli-orchestration	cli-opencode
+system-cli-orchestration	cli opencode
+system-cli-orchestration	claude code cli orchestration
+system-cli-orchestration	delegate to claude code
+system-cli-orchestration	anthropic cli second opinion
+system-cli-orchestration	structured claude code output
+system-cli-orchestration	cli-claude-code
+system-cli-orchestration	cli claude code
+system-cli-orchestration	claude-code
+system-cli-orchestration	claude-cli
+system-cli-orchestration	cli codex
+system-cli-orchestration	codex cli orchestration
+system-cli-orchestration	openai coding agent
+system-cli-orchestration	codex web search
+system-cli-orchestration	codex diff review
+system-cli-orchestration	codex sandbox
+system-cli-orchestration	gpt codex dispatch
+system-cli-orchestration	cli cursor
+system-cli-orchestration	cursor composer
+system-cli-orchestration	cursor plan mode
+system-cli-orchestration	cursor ask mode
+system-cli-orchestration	cursor worktree
+system-cli-orchestration	cursor cloud worker
+system-cli-orchestration	cli devin
+system-cli-orchestration	devin-handoff
+system-cli-orchestration	cognition-cli
+system-cli-orchestration	delegate-to-devin
+system-cli-orchestration	devin subagent
+system-cli-orchestration	devin cloud handoff
+system-cli-orchestration	swe-1.7 dispatch
+system-cli-orchestration	pi json event stream
+system-cli-orchestration	pi rpc integration
+system-cli-orchestration	pi community package
+system-cli-orchestration	cli pi
+system-cli-orchestration	parallel opencode session
+system-cli-orchestration	detached opencode session
 system-deep-loop	deep loop workflow
 system-deep-loop	deep-research
 system-deep-loop	deep-review

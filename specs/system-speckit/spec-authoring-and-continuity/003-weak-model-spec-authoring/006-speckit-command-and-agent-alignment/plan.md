@@ -566,7 +566,7 @@ Written for the executing swarm. Follow each rule as written. Where a rule and y
 ### Pre-Task Checklist
 - [ ] Read this phase's `spec.md`, this plan and `tasks.md` before the first command
 - [x] Confirm the working directory is the build worktree recorded in `../goal.md` section 4, never the main checkout
-- [ ] Read `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` before the review command
+- [ ] Read `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` before the review command
 - [x] Save the review brief to `scratch/briefs/T013.txt` before dispatching it
 
 ### Execution Rules

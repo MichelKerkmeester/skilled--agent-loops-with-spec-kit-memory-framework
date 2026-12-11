@@ -70,10 +70,10 @@ An orchestrator reading cli-devin or cli-cursor knows which dispatches go throug
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.skilled/skills/cli-external-orchestration/cli-devin/SKILL.md` | Modify | Rule 2, Execution Ownership, version 1.4.3.0 |
-| `.skilled/skills/cli-external-orchestration/cli-devin/changelog/v1.4.3.0.md` | Create | Changelog entry |
-| `.skilled/skills/cli-external-orchestration/cli-cursor/SKILL.md` | Modify | Rule 2, Execution Ownership, version 1.4.2.0 |
-| `.skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.4.2.0.md` | Create | Changelog entry |
+| `.skilled/skills/system-cli-orchestration/cli-devin/SKILL.md` | Modify | Rule 2, Execution Ownership, version 1.4.3.0 |
+| `.skilled/skills/system-cli-orchestration/cli-devin/changelog/v1.4.3.0.md` | Create | Changelog entry |
+| `.skilled/skills/system-cli-orchestration/cli-cursor/SKILL.md` | Modify | Rule 2, Execution Ownership, version 1.4.2.0 |
+| `.skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.4.2.0.md` | Create | Changelog entry |
 <!-- /ANCHOR:scope -->
 
 ---

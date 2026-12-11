@@ -56,8 +56,8 @@ The old README buried the delivered outcome behind an aspect table and carried m
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.opencode/skills/cli-external-orchestration/cli-devin/README.md` | Modified | Purpose-first rewrite on the refined README template, version `1.2.0.0` |
-| `.opencode/skills/cli-external-orchestration/cli-devin/changelog/v1.2.0.0.md` | Created | Changelog entry covering the README rewrite |
+| `.opencode/skills/system-cli-orchestration/cli-devin/README.md` | Modified | Purpose-first rewrite on the refined README template, version `1.2.0.0` |
+| `.opencode/skills/system-cli-orchestration/cli-devin/changelog/v1.2.0.0.md` | Created | Changelog entry covering the README rewrite |
 <!-- /ANCHOR:what-built -->
 
 ---

@@ -1,6 +1,6 @@
 # cli-devin changelog digest
 
-Skill path: `.opencode/skills/cli-external-orchestration/cli-devin/`
+Skill path: `.opencode/skills/system-cli-orchestration/cli-devin/`
 Versions covered: v1.0.0.0 to v1.4.1.0 (6 entries, the full changelog, fewer than the requested 10)
 Date range: only the last three entries carry dates, 2026-08-12 (v1.3.0.0) through 2026-08-15 (v1.4.1.0). v1.0.0.0, v1.1.0.0 and v1.2.0.0 carry no dates.
 
@@ -50,4 +50,4 @@ First release of the skill, packaging safe execution rules, delegation patterns 
 ## Current version and identity
 
 - Version in `SKILL.md` frontmatter: `1.4.1.0`, matching the newest changelog entry `v1.4.1.0.md`.
-- Identity: a MODE, not a hub and not standalone. There is no `mode-registry.json`, `hub-router.json` or `description.json` at the `cli-devin/` root. The parent `.opencode/skills/cli-external-orchestration/` holds `mode-registry.json`, `hub-router.json`, `description.json` and `graph-metadata.json`, and its registry lists `"workflowMode": "cli-devin"` with `"packet": "cli-devin"` and `"packetSkillName": "cli-devin"`. The parent registry classes cli-devin as a `workflow` packet, one of the six executor modes alongside cli-opencode, cli-claude-code, cli-codex, cli-cursor and cli-pi.
+- Identity: a MODE, not a hub and not standalone. There is no `mode-registry.json`, `hub-router.json` or `description.json` at the `cli-devin/` root. The parent `.opencode/skills/system-cli-orchestration/` holds `mode-registry.json`, `hub-router.json`, `description.json` and `graph-metadata.json`, and its registry lists `"workflowMode": "cli-devin"` with `"packet": "cli-devin"` and `"packetSkillName": "cli-devin"`. The parent registry classes cli-devin as a `workflow` packet, one of the six executor modes alongside cli-opencode, cli-claude-code, cli-codex, cli-cursor and cli-pi.

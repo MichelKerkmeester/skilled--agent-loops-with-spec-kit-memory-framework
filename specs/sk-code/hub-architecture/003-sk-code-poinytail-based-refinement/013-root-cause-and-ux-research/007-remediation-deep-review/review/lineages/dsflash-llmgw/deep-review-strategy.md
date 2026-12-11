@@ -47,7 +47,7 @@ Review: `specs/sk-code/011-sk-code-poinytail-based-refinement/013-root-cause-and
 <!-- ANCHOR:running-findings -->
 ## 5. RUNNING FINDINGS
 - P0 (Blockers): 0
-- P1 (Required): 3
+- P1 (Required): 2
 - P2 (Suggestions): 1
 - Resolved: 0
 
@@ -84,10 +84,10 @@ Review: `specs/sk-code/011-sk-code-poinytail-based-refinement/013-root-cause-and
 - Why blocked: Repeated iteration evidence ruled this direction out.
 - Do NOT retry: **004's test pins only a phrase, not the whole guidance.** Ruled out: the phrase asserted is the actionable core; pinning the full sentence would make wording edits fail for no behavioral reason, and the commit's own before/after run covers the clause it added.
 
-### **A hidden P0 appeared during closure.** Ruled out: all four dimensions and both core protocols completed with the three P1s unchanged; no P0 candidate survived adversarial re-read. -- BLOCKED (iteration 5, 1 attempts)
-- What was tried: **A hidden P0 appeared during closure.** Ruled out: all four dimensions and both core protocols completed with the three P1s unchanged; no P0 candidate survived adversarial re-read.
+### **A hidden P0 appeared during closure.** Ruled out: all four dimensions and both core protocols completed with the two P1s unchanged; no P0 candidate survived adversarial re-read. -- BLOCKED (iteration 5, 1 attempts)
+- What was tried: **A hidden P0 appeared during closure.** Ruled out: all four dimensions and both core protocols completed with the two P1s unchanged; no P0 candidate survived adversarial re-read.
 - Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: **A hidden P0 appeared during closure.** Ruled out: all four dimensions and both core protocols completed with the three P1s unchanged; no P0 candidate survived adversarial re-read.
+- Do NOT retry: **A hidden P0 appeared during closure.** Ruled out: all four dimensions and both core protocols completed with the two P1s unchanged; no P0 candidate survived adversarial re-read.
 
 ### **Admission pin at 86 is wrong.** Ruled out: suite 29/29 passes with the pin; the corpus count is asserted by the suite itself. -- BLOCKED (iteration 1, 1 attempts)
 - What was tried: **Admission pin at 86 is wrong.** Ruled out: suite 29/29 passes with the pin; the corpus count is asserted by the suite itself.
@@ -278,9 +278,8 @@ Review: `specs/sk-code/011-sk-code-poinytail-based-refinement/013-root-cause-and
 | `.skilled/hooks/dispatch/pi/dispatch-preflight-lint.test.ts` | D1, D2 | 2 |  | partial (suite not rerun) |
 | `.skilled/bin/tests/compiled-route-manifest.test.cjs` | D1 | 1 | 0 | reviewed |
 | `.skilled/bin/tests/compiled-route-admission.test.cjs` | D1 | 1 | 0 | reviewed |
-| `.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-cli-external-orchestration/fixtures/canary-cases.v1.json` | D1 | 1 | 0 | reviewed |
-| `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-cli-external-orchestration/fixtures/canary-cases.v1.json` | D1 | 1 | 0 | reviewed |
-| `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/harness/build-artifacts.cjs` | D1 | 1 | 1 P1 | reviewed (stale sibling fixture) |
+| `.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/004-system-cli-orchestration/fixtures/canary-cases.v1.json` | D1 | 1 | 0 | reviewed |
+| `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/004-system-cli-orchestration/fixtures/canary-cases.v1.json` | D1 | 1 | 0 | reviewed |
 | `README.md` | D1 | 1 | 0 | reviewed |
 | `.skilled/skills/system-spec-kit/SKILL.md` |  |  |  | pending |
 | `.hermes/skills/system-spec-kit/SKILL.md` |  |  |  | pending |
@@ -288,7 +287,6 @@ Review: `specs/sk-code/011-sk-code-poinytail-based-refinement/013-root-cause-and
 | `.skilled/skills/system-spec-kit/runtime/hooks/lib/hook-stdin-deadline.test.mjs` | D1 | 1 | 0 | reviewed |
 | `001-compiled-route-manifest-suite/{spec,goal,implementation-summary}.md` |  |  |  | pending |
 | `002-admission-corpus-pin/{spec,goal,implementation-summary}.md` |  |  |  | pending |
-| `003-stale-jev-canary/{spec,goal,implementation-summary}.md` |  |  |  | pending |
 | `004-pi-ambiguous-denial/{spec,goal,implementation-summary}.md` |  |  |  | pending |
 | `005-readme-node-floor/{spec,goal,implementation-summary}.md` |  |  |  | pending |
 | `006-hook-late-write-test/{spec,goal,implementation-summary}.md` |  |  |  | pending |

@@ -26,7 +26,7 @@ Section 11 ranks 28 fixes, F1 to F28, grouped per README. Each one is a word, nu
 ## 2. Scope and Method
 
 - Under test: the root `README.md` (1,600 lines) against every section of `.skilled/changelog/skilled/v4.0.0.4.md` (452 lines), then the related READMEs.
-- Related set, built by iteration 1 from links and grep, not from the topic's examples: the READMEs the root README links (`.skilled/scripts/git-hooks/README.md`, `.skilled/skills/system-spec-kit/README.md`, `.skilled/skills/system-deep-loop/README.md` and its `runtime/README.md`, `.skilled/skills/system-skill-advisor/README.md`, `.skilled/hooks/README.md`, `.skilled/skills/system-spec-kit/runtime/README.md`, `.skilled/scripts/README.md`), the hub READMEs (`sk-doc`, `sk-code`, `sk-git`, `cli-external-orchestration` and its `cli-pi` mode), the install guides (`mcp-code-mode/INSTALL-GUIDE.md`, `system-skill-advisor/INSTALL-GUIDE.md`) and `.skilled/bin/README.md` with `.skilled/bin/lib/README.md`.
+- Related set, built by iteration 1 from links and grep, not from the topic's examples: the READMEs the root README links (`.skilled/scripts/git-hooks/README.md`, `.skilled/skills/system-spec-kit/README.md`, `.skilled/skills/system-deep-loop/README.md` and its `runtime/README.md`, `.skilled/skills/system-skill-advisor/README.md`, `.skilled/hooks/README.md`, `.skilled/skills/system-spec-kit/runtime/README.md`, `.skilled/scripts/README.md`), the hub READMEs (`sk-doc`, `sk-code`, `sk-git`, `system-cli-orchestration` and its `cli-pi` mode), the install guides (`mcp-code-mode/INSTALL-GUIDE.md`, `system-skill-advisor/INSTALL-GUIDE.md`) and `.skilled/bin/README.md` with `.skilled/bin/lib/README.md`.
 - `.skilled/README.md`, named in the topic as an example, does not exist (`test -e .skilled/README.md` exits 1). It was dropped from the set.
 - Each iteration recorded rows as README path:line, claim, evidence, class and severity. Iteration 10 re-opened every flagged row. The orchestrator then re-ran the decisive probes itself (Section 3) before any row reached Section 11.
 
@@ -90,7 +90,7 @@ The three rows tied to v4.0.0.4 changes are F12 (`surfaceHint`, `v4.0.0.4.md:357
 
 | Executor claim | What the orchestrator found |
 |----------------|-----------------------------|
-| `cli-external-orchestration/README.md:94` duplicates `:93` (iteration 10) | False: line 93 is blank and the Guard Rails list has four bullets, matching "Four behaviors". Only the `hermes status` probe is wrong (F14) |
+| `system-cli-orchestration/README.md:94` duplicates `:93` (iteration 10) | False: line 93 is blank and the Guard Rails list has four bullets, matching "Four behaviors". Only the `hermes status` probe is wrong (F14) |
 | ClickUp playbook has 42 scenarios (iteration 5) or 61 sections (iteration 10) | 35 scenarios, from the playbook's own total at `manual-testing-playbook.md:45` |
 | sk-git playbook: change 38 to 39 (iteration 7) | The playbook has 9 categories, 46 scenario files, and its own category lines sum to 50. The number is not settled, so F18 fixes the category count and drops the scenario number |
 | `.skilled/bin/README.md:172-178` should state unknown-option refusal (iteration 6) | Not confirmed. The exit taxonomy already names exit 64 for usage errors. Dropped |
@@ -106,7 +106,7 @@ Checked and found accurate. The orchestrator re-read the lines marked (o). The r
 
 - `README.md:160` Node 24 and per-part floors (o); `:172`, `:175`, `:181` install steps 3 to 5 (o); `:199` pre-commit phrase lint (o); `:218` seven runtimes (o); `:562` three loop families (o); `:776` 14 skills (o, `ls -d .skilled/skills/*/` prints 14); `:878` mcp-tooling nine modes (o); `:893` 29 chart forms (o); `:902` sk-doc fifteen modes across fourteen packets (o); `:1264` unknown-flag refusal on doctor sub-actions (o); `:1269` `compat` moves a v3 checkout (o); `:1336` `clickup_official` OAuth line (o); `:1596-1597` catalog and playbook links (iteration 1).
 - `README.md:161-162`, `:166`, `:188-192`, `:205`, `:210`, `:241`, `:325`, `:414`, `:425`, `:445`, `:630`, `:639`, `:648`, `:669`, `:1025`, `:1598` (iterations 1 to 5, re-listed by iteration 10).
-- `.skilled/scripts/git-hooks/README.md:110` ten sub-gates (o); `.skilled/hooks/README.md:177` stdin reader and deadline (o); `.skilled/skills/system-spec-kit/README.md:63` 41-rule registry (iteration 10); `.skilled/skills/sk-git/README.md:60` 17 state-gated rules (iteration 7); `.skilled/skills/sk-code/README.md:23`, `:38`, `:51`, `:106` three surfaces (iteration 8); `.skilled/skills/cli-external-orchestration/README.md:88` seven-mode tieBreak (o); `.skilled/skills/cli-external-orchestration/cli-pi/README.md:10`, `:34` (iteration 8); `.skilled/skills/sk-doc/README.md:134`, `:191`, `:193` (iteration 8); `.skilled/skills/system-deep-loop/runtime/README.md:15` three modes (iteration 9); `.skilled/skills/mcp-code-mode/INSTALL-GUIDE.md:12` Node 24 (o); `.skilled/skills/system-skill-advisor/INSTALL-GUIDE.md:9` nine commands (iteration 6).
+- `.skilled/scripts/git-hooks/README.md:110` ten sub-gates (o); `.skilled/hooks/README.md:177` stdin reader and deadline (o); `.skilled/skills/system-spec-kit/README.md:63` 41-rule registry (iteration 10); `.skilled/skills/sk-git/README.md:60` 17 state-gated rules (iteration 7); `.skilled/skills/sk-code/README.md:23`, `:38`, `:51`, `:106` three surfaces (iteration 8); `.skilled/skills/system-cli-orchestration/README.md:88` seven-mode tieBreak (o); `.skilled/skills/system-cli-orchestration/cli-pi/README.md:10`, `:34` (iteration 8); `.skilled/skills/sk-doc/README.md:134`, `:191`, `:193` (iteration 8); `.skilled/skills/system-deep-loop/runtime/README.md:15` three modes (iteration 9); `.skilled/skills/mcp-code-mode/INSTALL-GUIDE.md:12` Node 24 (o); `.skilled/skills/system-skill-advisor/INSTALL-GUIDE.md:9` nine commands (iteration 6).
 
 ---
 
@@ -142,11 +142,11 @@ Ranked fix list, grouped per README, F1 matters most. Columns: fix, README path:
 |---|------------------|-------|----------|-------|----------|-----|
 | F13 | .skilled/scripts/git-hooks/README.md:24 | `pre-commit` runs nine blocking sub-gates ... Eight carry their own bypass flag (diagram :44 and tree :73 say 8 blocking) | Its own table at .skilled/scripts/git-hooks/README.md:110 says ten, with skill authoring; `pre-commit` carries nine `SPECKIT_SKIP_*` flags; .skilled/changelog/skilled/v4.0.0.4.md:121 | STALE | P1 | :24 "nine blocking sub-gates: comment hygiene, agent-mirror sync, mirror parity," to "ten blocking sub-gates: comment hygiene, agent-mirror sync, mirror parity, skill authoring,", and "Eight carry" to "Nine carry"; :44 and :73 "8 blocking" to "10 blocking" |
 
-### `.skilled/skills/cli-external-orchestration/README.md`
+### `.skilled/skills/system-cli-orchestration/README.md`
 
 | F | README path:line | Claim | Evidence | Class | Severity | Fix |
 |---|------------------|-------|----------|-------|----------|-----|
-| F14 | .skilled/skills/cli-external-orchestration/README.md:94 | `cli-hermes` also reads `hermes status` for a configured provider | .skilled/skills/cli-external-orchestration/cli-hermes/SKILL.md:47 (`hermes status` is not the probe) and :63 | WRONG | P2 | "reads `hermes status`" to "reads `hermes config get providers.llmgateway.base_url`" |
+| F14 | .skilled/skills/system-cli-orchestration/README.md:94 | `cli-hermes` also reads `hermes status` for a configured provider | .skilled/skills/system-cli-orchestration/cli-hermes/SKILL.md:47 (`hermes status` is not the probe) and :63 | WRONG | P2 | "reads `hermes status`" to "reads `hermes config get providers.llmgateway.base_url`" |
 
 ### `.skilled/bin/README.md` and `.skilled/bin/lib/README.md`
 

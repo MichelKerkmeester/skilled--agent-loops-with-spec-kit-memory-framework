@@ -17,7 +17,7 @@ shared references, deep-review playbook anchors, benchmark replay tools); (d) wh
 1. **All seven hubs carry a conformant root ROUTER.md (ground-truth conformance).**
    Sweep of `.opencode/skills/*/ROUTER.md` shows every hub declares `router_state: active`,
    `skill_pointer: SKILL.md`, and a four-part `version`:
-   cli-external-orchestration (1.1.0.0), mcp-tooling (1.1.1.0), sk-code (3.5.0.9),
+   system-cli-orchestration (1.1.0.0), mcp-tooling (1.1.1.0), sk-code (3.5.0.9),
    sk-design (1.1.1.0), sk-doc (1.0.1.0), sk-prompt (1.0.1.0), system-deep-loop (1.0.1.0).
    No hub is stage1-only and no hub is missing the file. The fleet is migrated.
    [SOURCE: command:grep router_state/skill_pointer/version over .opencode/skills/*/ROUTER.md]

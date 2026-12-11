@@ -4,7 +4,10 @@
   "spec_folder": "system-skilled-bots/004-continuous-improvement",
   "parent_id": null,
   "children_ids": [
-    "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign"
+    "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign",
+    "system-skilled-bots/004-continuous-improvement/001-terminal-uiux-scenarios",
+    "system-skilled-bots/004-continuous-improvement/002-reference-repo-review",
+    "system-skilled-bots/004-continuous-improvement/003-open-items-closeout"
   ],
   "manual": {
     "depends_on": [],
@@ -200,7 +203,7 @@
     ],
     "causal_summary": "The `system-skilled-bots` skill grew fast through the OpenBot parity build, and each unit was reviewed against its own plan rather than against the skill as a whole",
     "created_at": "2026-12-03T23:09:33Z",
-    "last_save_at": "2026-12-09T21:26:30.126Z",
+    "last_save_at": "2026-12-11T15:11:22.665Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

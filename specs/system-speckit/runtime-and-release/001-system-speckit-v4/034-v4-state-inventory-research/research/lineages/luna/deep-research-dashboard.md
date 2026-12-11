@@ -17,7 +17,7 @@
 | 3 | SYSTEM-DEEP-LOOP | complete | 0.90 |
 | 4 | SYSTEM-SKILL-ADVISOR | complete | 0.88 |
 | 5 | SK-DOC | complete | 0.86 |
-| 6 | CLI-EXTERNAL-ORCHESTRATION | complete | 0.84 |
+| 6 | SYSTEM-CLI-ORCHESTRATION | complete | 0.84 |
 | 7 | THE OTHER HUBS | complete | 0.86 |
 | 8 | RUNTIME MIRRORS, HOOKS, CI AND GOALS | complete | 0.82 |
 | 9 | BREAKING CHANGES AND UPGRADE NOTES | complete | 0.78 |

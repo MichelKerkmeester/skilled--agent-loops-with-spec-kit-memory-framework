@@ -78,7 +78,7 @@ You can now find `SKILLED_LOOP_TRUSTED_CHECKOUTS` in `.env.example` and `ENV-REF
 | ``.skilled/skills/system-spec-kit/graph-metadata.json`, `.skilled/skills/system-skilled-doctor/graph-metadata.json`, `.skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json`` | Modified | Add seven and six routing signals and `setup.md` as a key file, then recompile the graph |
 | `.skilled/skills/system-skilled-doctor/README.md` | Modified | The `/doctor:setup` row names the Claude context window line |
 | ``check_changelog_shape.py`, `scripts/README.md`, `SKILL.md`, `README.md` and `assets/changelog-template.md` of sk-create-changelog` | Modified | Raise the three ceilings to 280, 32 and 14 |
-| `Four compiled-routing manifests for the `cli-external-orchestration` and `sk-doc` hubs` | Modified | Re-minted after the two hubs' skill files changed |
+| `Four compiled-routing manifests for the `system-cli-orchestration` and `sk-doc` hubs` | Modified | Re-minted after the two hubs' skill files changed |
 | ``specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/goal.md`` | Modified | The first completion criterion says 36 phase folders |
 <!-- /ANCHOR:what-built -->
 

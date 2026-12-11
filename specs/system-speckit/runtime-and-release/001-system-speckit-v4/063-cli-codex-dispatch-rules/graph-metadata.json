@@ -42,9 +42,9 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
-      ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.4.0.md",
-      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json",
+      ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.4.0.md",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json",
       "specs/system-speckit/runtime-and-release/001-system-speckit-v4/spec.md",
       "specs/system-speckit/runtime-and-release/001-system-speckit-v4/062-v4-parent-data-repairs/spec.md"
     ],
@@ -76,19 +76,19 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
         "source": "derived"
       },
       {
         "name": "v1.9.4.0.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.4.0.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.4.0.md",
         "source": "derived"
       },
       {
         "name": "manifest.json",
         "kind": "config",
-        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/cli-external-orchestration/manifest.json",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json",
         "source": "derived"
       },
       {
@@ -196,7 +196,7 @@
     ],
     "causal_summary": "ALWAYS rule 2 and the Execution Ownership section told an orchestrator to delegate every orchestrated Codex dispatch to `fanout-run.cjs`",
     "created_at": "2026-09-24T06:59:47Z",
-    "last_save_at": "2026-11-10T05:48:25.653Z",
+    "last_save_at": "2026-12-11T15:09:24.392Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,13 +205,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:309ee204a437dd6605bb026b6e9658893dcd674673da2f75bda79d64b35adbde",
+    "source_fingerprint": "sha256:aa949c5aac969310fcd5f1aec9afb75968297510efa0e7678aef9f335ceaf35f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "c93ecf9afae11e3c5d7a27e9eaec7af163da372358f9a20b3ca39bfb5ab81271",
-      "plan.md": "5b1b33721e6cb252bc6b870a0c6a1d81a1d6d51540da51912ad4d2edf67a1c97",
+      "spec.md": "96901a43b18e9a56566640d4bc99a2b80c508b2c1802ab80bbb67ccf03d17459",
+      "plan.md": "1b3b9f973363774fdc057fe941ac67f6df5342fabcd20c462c87ba4cc2f729cf",
       "tasks.md": "05a9d38540d73908189994e564c41c3a2b32dc758c9c37f2200e42034a4b9161",
-      "implementation-summary.md": "0f6fd2aadc0a0a3f47f77ecfd75b97c4d0f289de1dd6699309fa682baba15c93"
+      "implementation-summary.md": "f4c1a9a820afd9b51519e6f538b0efe03a0ce9aca99c2eebdf785ef23c6e8943"
     },
     "last_active_at": null
   }

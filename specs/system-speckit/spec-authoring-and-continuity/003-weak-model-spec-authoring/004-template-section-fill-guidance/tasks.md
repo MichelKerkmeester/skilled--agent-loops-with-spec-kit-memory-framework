@@ -475,7 +475,7 @@ Shell variables used below, set once by the conductor:
 
 - [x] T014 Run the full gate (no file). Run `npm --prefix "$WORKTREE/$S" test > "$PHASE/scratch/baseline/suite-after.txt" 2>&1; echo "exit=$?" >> "$PHASE/scratch/baseline/suite-after.txt"`, then `bash "$S/runtime/cli/spec/validate.sh" "$PHASE" --strict`, then `git -C "$WORKTREE" status --porcelain`. Verify: `tail -1 suite-after.txt` prints `exit=0`, the suite adds exactly 17 tests over `suite-start.txt` (16 fill tests and 1 drift test) and changes no existing test result, validate prints `RESULT: PASSED` with `Errors: 0`, and the status list holds only the paths named in `spec.md` section 3 plus this phase folder.
 
-- [x] T015 Frontier review of the fill text (`scratch/review/T015.txt`). Read `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` first. Write this brief to `scratch/briefs/T015.txt`, then run the literal command below from `$WORKTREE`. Verify: the file exists and every line matches `^(P0|P1|P2) ` or the single line `NO FINDINGS`.
+- [x] T015 Frontier review of the fill text (`scratch/review/T015.txt`). Read `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` first. Write this brief to `scratch/briefs/T015.txt`, then run the literal command below from `$WORKTREE`. Verify: the file exists and every line matches `^(P0|P1|P2) ` or the single line `NO FINDINGS`.
 
   ```text
   You are a read-only reviewer. Do not edit, create or delete any file.

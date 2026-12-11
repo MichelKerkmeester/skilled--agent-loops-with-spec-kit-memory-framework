@@ -4,10 +4,10 @@ folders with spec.md: 4719
 folders whose description or causal_summary derive differs under the clause cut: 1734
   of those, without matching stored source_doc_hashes (the drift check re-derives): 39
   of those, whose GENERATED_METADATA_DRIFT finding/no-finding verdict would move: 39
-  moves: specs/cli-external-orchestration/z_archive/008-cli-opencode-creation
-  moves: specs/cli-external-orchestration/z_archive/030-cli-cursor-creation
-  moves: specs/cli-external-orchestration/z_archive/030-cli-cursor-creation/010-hook-code-style-cross-runtime
-  moves: specs/cli-external-orchestration/z_archive/031-cli-pi-creation/012-pi-runtime-compatibility
+  moves: specs/system-cli-orchestration/z_archive/008-cli-opencode-creation
+  moves: specs/system-cli-orchestration/z_archive/030-cli-cursor-creation
+  moves: specs/system-cli-orchestration/z_archive/030-cli-cursor-creation/010-hook-code-style-cross-runtime
+  moves: specs/system-cli-orchestration/z_archive/031-cli-pi-creation/012-pi-runtime-compatibility
   moves: specs/sk-code/z_archive/001-sk-code-review-creation
   moves: specs/sk-code/z_archive/003-cli-skill-removal-sk-code-merger-deprecated
   moves: specs/sk-code/z_archive/004-sk-code-merger

@@ -13,7 +13,6 @@
     "trigger_phrases": [
       "ci cleanup follow-ups",
       "spec gate tmp exemption",
-      "cli-jev pipefail",
       "tmpdir ci workaround",
       "drift guard errors",
       "spec gate under tmp",
@@ -28,12 +27,12 @@
       "gate",
       "tmp",
       "exemption",
-      "cli-jev",
-      "pipefail",
       "tmpdir",
       "workaround",
       "drift",
-      "guard"
+      "guard",
+      "errors",
+      "removal"
     ],
     "importance_tier": "normal",
     "status": "complete",
@@ -46,7 +45,7 @@
       ".skilled/skills/system-spec-kit/runtime/hooks/lib/spec-gate/spec-gate-core.mjs",
       ".github/workflows/spec-kit-check.yml",
       ".skilled/skills/system-spec-kit/manual-testing-playbook/plugins-and-hooks/spec-mutation-gate-enforce.md",
-      ".skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md",
+      ".skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md",
       "evidence/dispatch/evidence.md"
     ],
     "entities": [
@@ -101,7 +100,7 @@
       {
         "name": "codex-hook-parity.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md",
+        "path": ".skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md",
         "source": "derived"
       },
       {
@@ -197,7 +196,7 @@
     ],
     "causal_summary": "The spec gate exempted every write under /tmp and /private/tmp by location, and any path outside the repository is already exempt, so the extra rule only switched the gate off for a repository that itself lives under /tmp",
     "created_at": "2026-09-23T18:35:11Z",
-    "last_save_at": "2026-11-10T05:48:24.147Z",
+    "last_save_at": "2026-12-11T15:09:24.323Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +206,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f477ff36a835406f900cdcad62248a86a49af8d9d84940a7fcd2b3c3b28c3838",
+    "source_fingerprint": "sha256:e1d5260cfb8f1f0f31eb5f848843879f8342d70fe5370c14cf6f762295c989cb",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e523c71893fe07300c4d7b251dde473d83af593b1aaffc461ce0917237b5594d",
-      "plan.md": "d5a6729ef04f88798715b9aad6831997846532cd73e2cecf771f13ef682f302a",
-      "tasks.md": "896dd5596781daa3f6e543847ba7c6b396176ab87cce670592e6c19cf009c8e0",
-      "implementation-summary.md": "7fe9399bd4845cb43589283de7ffe17715486b27016513f4c45d5a8e4f3af3ad"
+      "spec.md": "fe404a503e5a1f193d6e9aa1f2e0b974254d0bb9eaf7737ad39f9f3470f4b169",
+      "plan.md": "438b8bbd0ce4aed3d152d65e3d0993f8db7b720bcc8e960775dd731e53259570",
+      "tasks.md": "bca8c3699ac9298841d98c8b5c8edcc8cd2dc444aea65043b761ce5addd14331",
+      "implementation-summary.md": "08e57347ec9345bd9de4ec50e56d08664c10ca80805755f7eeef9f345e656b1a"
     },
     "last_active_at": null
   }

@@ -13,19 +13,18 @@ Source: `.skilled/skills/sk-doc/sk-create-frontmatter/assets/frontmatter-templat
 
 The build orchestrator's brief narrowed this build to the OVER-SOFT items: trim each to its per-item target, do not change the ceiling, the per-item targets or any rule constant, and hand the ceiling decision to the operator. The stage-2 fleet pass (cutting items already at or under target toward the 5,600 aggregate) is therefore not run; it waits on the operator's ceiling decision.
 
-## Stage 1 dispositions (the seven OVER-SOFT items)
+## Stage 1 dispositions (the OVER-SOFT items)
 
 | Item | Before | After | Dropped | Kept | Routing |
 |------|-------:|------:|---------|------|---------|
 | `sk-code` | 405 | 127 | four packet-name enumerations, the em-dash clause, `over shared surface-detection`, `holds no per-mode logic`, the dispatch tail | `sk-code` name token, quality/review workflow modes, read-only surface packets, implement/debug/verify doctrine, stack knowledge | unchanged (sk-code top on both prompts) |
 | `design` agent | 267 | 127 | the three child skill names and the `decides ... via` mechanics | `four` (numeric), `sk-design` modes, values and behavior, Style Reference, charts and diagrams, `LEAF` | unchanged (sk-design top) |
-| `cli-classifier` | 155 | 126 | `Holds no packet-local logic.` | classifier judgment, cli-jev, hosted Jev, cli-deem, local Deem, transport, mode-registry.json | unchanged (cli-classifier top) |
-| `cli-external-orchestration` | 149 | 124 | `Holds no per-mode logic` | external CLI dispatch, seven workflow modes, mode-registry.json, workflowMode | unchanged |
+| `system-cli-orchestration` | 149 | 124 | `Holds no per-mode logic` | external CLI dispatch, seven workflow modes, mode-registry.json, workflowMode | unchanged |
 | `system-spec-kit` | 147 | 130 | `Unified`, `and`; `modifications` shortened to `changes` | spec-folder workflow, context preservation, Levels 1-3+, validation, trigger-index, ripgrep retrieval, required-for-file-changes | unchanged (score 0.868 to 0.860) |
 | `sk-doc` | 144 | 128 | `OpenCode-`, `packet` | documentation and component authoring hub, skills, agents, commands, READMEs, catalogs, playbooks, changelogs, goals, frontmatter | unchanged |
 | `sk-design` | 135 | 119 | `being asked for` padding | design parent hub, one design identity, owning mode, sk-design-fundamentals | unchanged |
 
-Stage 1 total: 1,402 to 881 characters, 521 recovered. Project total 6,851 to 6,330.
+Stage 1 total: 1,247 to 755 characters, 492 recovered. Project total 6,851 to 6,330.
 
 ## Stage 2
 

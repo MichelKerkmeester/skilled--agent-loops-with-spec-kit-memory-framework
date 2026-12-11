@@ -53,7 +53,7 @@ Maintainability review of the advisor document harvester, the canonical and advi
 
 ## Search and ruled-out checks
 
-- The cli-codex hard rule and its default non-interactive example now both show the stdin redirect at `[SOURCE: .opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:7-10,212-221]`; no new executor-example finding was opened.
+- The cli-codex hard rule and its default non-interactive example now both show the stdin redirect at `[SOURCE: .opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:7-10,212-221]`; no new executor-example finding was opened.
 - Current plugin and hook documentation search did not find `SYSTEM_SPEC_MEMORY_DISABLED`, `SPECKIT_SPEC_MEMORY_PLUGIN_DISABLED`, `memory-plugin` or `spec-memory` in the current plugin README/test guidance and hook README. Historical removal explanations remain in the ENV reference and are clearly framed as removed behavior at `[SOURCE: .opencode/skills/system-spec-kit/mcp-server/ENV-REFERENCE.md:16,250,362]`; no new residue finding was opened.
 - The focused harvest tests cover valid parser shapes, flag-off invariance, reindex/delete behavior, scoring caps and path sanitization at `[SOURCE: .opencode/skills/system-skill-advisor/mcp-server/tests/skill-doc-harvest.vitest.ts:75-265]`, but do not cover F008's malformed delimiter or F009's duplicate-vocabulary parity.
 - No functional change was made to any preserved implementation; the review records the contract seams for their owning package.

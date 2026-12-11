@@ -77,7 +77,7 @@ The registry step that phase 4 shipped now holds on every surface that touches i
 | `.skilled/agents/markdown.md`, `.claude/agents/markdown.md`, `.codex/agents/markdown.toml`, `.pi/agents/markdown.md`, `.dsh/agents/markdown.patch.yml` | Modified, Regenerated | D-1: the write boundary and the `/create:agent` row |
 | `.skilled/skills/sk-doc/hub-router.json`, `ROUTER.md`, `sk-create-agent/ROUTER.md`, `graph-metadata.json` | Modified, Regenerated | CR-2: `agent registry` on each surface that carries the agent mode's vocabulary |
 | `.skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json`, the two `sk-doc` compiled-routing manifests | Regenerated | CR-2: the compiled copies of the hub vocabulary |
-| `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/references/guards-and-hooks.md` | Modified | CR-1: `read` in the tool list |
+| `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/references/guards-and-hooks.md` | Modified | CR-1: `read` in the tool list |
 | `README.md` | Modified | C-4: the `/create:agent` entry names the registry record |
 | `.skilled/changelog/skilled/v4.0.2.1.md` | Modified | C-3 and BAT-01: the component paragraph names `sk-create-agent` |
 | The four trigger-index outputs under `.skilled/skills/system-spec-kit/runtime/` | Regenerated | A-1: the manifest hash matches the tree |

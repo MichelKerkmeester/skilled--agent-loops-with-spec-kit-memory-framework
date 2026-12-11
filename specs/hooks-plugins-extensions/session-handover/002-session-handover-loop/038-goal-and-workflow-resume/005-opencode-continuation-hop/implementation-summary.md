@@ -59,7 +59,7 @@ On idle the relaunch plugin arms the hop and the goal plugin may send a continua
 |------|--------|---------|
 | `.opencode/plugins/opencode-goal.js` | Modified | No continuation during a prepared hop, and the packet variable is dropped after the bind attempt. `.skilled/hooks/goal/opencode/opencode-goal.js` is a link to this file |
 | `.opencode/plugins/tests/opencode-goal-lifecycle.test.cjs` | Modified | Suppressed for a pending and an armed record, and the variable is gone after the attempt |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md` | Modified | The stated suite count follows the two new tests, 166 to 168 |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md` | Modified | The stated suite count follows the two new tests, 166 to 168 |
 <!-- /ANCHOR:what-built -->
 
 ---

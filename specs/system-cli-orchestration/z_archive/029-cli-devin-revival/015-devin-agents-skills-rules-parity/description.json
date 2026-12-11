@@ -1,0 +1,30 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/029-cli-devin-revival/015-devin-agents-skills-rules-parity",
+  "description": "The user asked to \"scaffold a phase that makes sure cli-cursor and cli-devin have all the agents, commands and skills properly working and supported,",
+  "keywords": [
+    "user",
+    "asked",
+    "scaffold",
+    "phase",
+    "sure",
+    "cli-cursor",
+    "cli-devin",
+    "agents",
+    "commands",
+    "skills",
+    "properly",
+    "working",
+    "supported"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.591Z",
+  "specId": "015",
+  "folderSlug": "devin-agents-skills-rules-parity",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "029-cli-devin-revival"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

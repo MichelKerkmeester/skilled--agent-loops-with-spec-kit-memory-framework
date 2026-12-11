@@ -1,19 +1,4 @@
 PASS .skilled/hooks/README.md: references=298 unresolved=0 examples=0 allowed=2
-PASS .skilled/hooks/classifier-injection-screen/README.md: references=31 unresolved=0 examples=0 allowed=0
-  line 17: inline 'hooks/classifier-injection-screen/claude/': path does not exist
-FAIL .skilled/hooks/classifier-injection-screen/claude/README.md: references=11 unresolved=1 examples=0 allowed=0
-  line 17: inline 'hooks/classifier-injection-screen/devin/': path does not exist
-FAIL .skilled/hooks/classifier-injection-screen/devin/README.md: references=11 unresolved=1 examples=0 allowed=0
-  line 17: inline 'hooks/classifier-injection-screen/dsh/': path does not exist
-FAIL .skilled/hooks/classifier-injection-screen/dsh/README.md: references=9 unresolved=1 examples=0 allowed=0
-  line 17: inline 'hooks/classifier-injection-screen/lib/': path does not exist
-FAIL .skilled/hooks/classifier-injection-screen/lib/README.md: references=12 unresolved=1 examples=0 allowed=0
-  line 17: inline 'hooks/classifier-injection-screen/opencode/': path does not exist
-FAIL .skilled/hooks/classifier-injection-screen/opencode/README.md: references=11 unresolved=1 examples=0 allowed=0
-  line 17: inline 'hooks/classifier-injection-screen/pi/': path does not exist
-FAIL .skilled/hooks/classifier-injection-screen/pi/README.md: references=10 unresolved=1 examples=0 allowed=0
-  line 17: inline 'hooks/classifier-injection-screen/tests/': path does not exist
-FAIL .skilled/hooks/classifier-injection-screen/tests/README.md: references=10 unresolved=1 examples=0 allowed=0
 PASS .skilled/hooks/cli-dispatch/README.md: references=99 unresolved=0 examples=0 allowed=0
   line 17: inline 'hooks/cli-dispatch/claude/': path does not exist
 FAIL .skilled/hooks/cli-dispatch/claude/README.md: references=14 unresolved=1 examples=0 allowed=0

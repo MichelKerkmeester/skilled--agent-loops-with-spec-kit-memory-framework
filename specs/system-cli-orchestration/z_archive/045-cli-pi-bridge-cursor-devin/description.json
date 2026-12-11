@@ -1,0 +1,25 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/045-cli-pi-bridge-cursor-devin",
+  "description": "`cli pi` ships its own model picker (`/models`) backed by pi's own provider roster",
+  "keywords": [
+    "cli",
+    "ships",
+    "own",
+    "model",
+    "picker",
+    "models",
+    "backed",
+    "provider",
+    "roster"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.886Z",
+  "specId": "045",
+  "folderSlug": "cli-pi-bridge-cursor-devin",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/030-cli-cursor-creation",
+  "spec_folder": "system-cli-orchestration/z_archive/030-cli-cursor-creation",
+  "parent_id": null,
+  "children_ids": [
+    "system-cli-orchestration/z_archive/030-cli-cursor-creation/001-cursor-contract-pin",
+    "system-cli-orchestration/z_archive/030-cli-cursor-creation/002-deep-loop-executor-support",
+    "system-cli-orchestration/z_archive/030-cli-cursor-creation/003-cli-cursor-skill-packet",
+    "system-cli-orchestration/z_archive/030-cli-cursor-creation/004-cursor-hook-adapter-layer",
+    "system-cli-orchestration/z_archive/030-cli-cursor-creation/005-cursor-model-registry-and-routing",
+    "system-cli-orchestration/z_archive/030-cli-cursor-creation/006-cursor-manual-testing-playbook",
+    "system-cli-orchestration/z_archive/030-cli-cursor-creation/007-docs-agents-governance-and-closeout",
+    "system-cli-orchestration/z_archive/030-cli-cursor-creation/008-cursor-model-allowlist",
+    "system-cli-orchestration/z_archive/030-cli-cursor-creation/009-cursor-hooks-lifecycle",
+    "system-cli-orchestration/z_archive/030-cli-cursor-creation/010-hook-code-style-cross-runtime",
+    "system-cli-orchestration/z_archive/030-cli-cursor-creation/011-cursor-mcp-wiring-and-route-guard-fix",
+    "system-cli-orchestration/z_archive/030-cli-cursor-creation/012-codex-claude-hooks-discovery-mirrors",
+    "system-cli-orchestration/z_archive/030-cli-cursor-creation/013-cursor-spec-gate-prebind",
+    "system-cli-orchestration/z_archive/030-cli-cursor-creation/014-cursor-agents-skills-rules-parity"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli-cursor creation",
+      "Cursor CLI executor",
+      "cursor-agent mode",
+      "delegate to cursor",
+      "cursor cli hub mode",
+      "cli-cursor handover",
+      "030 handover",
+      "cursor cli continuation",
+      "cursor hooks handover"
+    ],
+    "key_topics": [
+      "cli-cursor",
+      "creation",
+      "cursor",
+      "cli",
+      "executor",
+      "cursor-agent",
+      "mode",
+      "delegate",
+      "hub",
+      "handover",
+      "continuation",
+      "hooks"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "handover.md",
+      "013-cursor-spec-gate-prebind/spec.md",
+      "014-cursor-agents-skills-rules-parity/spec.md",
+      ".cursor/hooks.json",
+      ".opencode/agents/context.md",
+      ".cursor/mcp.json",
+      "009-cursor-hooks-lifecycle/spec.md",
+      "001-cursor-contract-pin/spec.md",
+      "002-deep-loop-executor-support/spec.md",
+      ".codex/hooks.json",
+      ".claude/settings.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "handover.md",
+        "kind": "doc",
+        "path": "handover.md",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.json",
+        "kind": "config",
+        "path": ".cursor/hooks.json",
+        "source": "derived"
+      },
+      {
+        "name": "context.md",
+        "kind": "doc",
+        "path": ".opencode/agents/context.md",
+        "source": "derived"
+      },
+      {
+        "name": "mcp.json",
+        "kind": "config",
+        "path": ".cursor/mcp.json",
+        "source": "derived"
+      },
+      {
+        "name": "settings.json",
+        "kind": "config",
+        "path": ".claude/settings.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Cursor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Create",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Session Handover Document",
+        "kind": "proper_noun",
+        "path": "handover.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handover Summary",
+        "kind": "proper_noun",
+        "path": "handover.md",
+        "source": "derived"
+      },
+      {
+        "name": "From Session",
+        "kind": "proper_noun",
+        "path": "handover.md",
+        "source": "derived"
+      },
+      {
+        "name": "To Session",
+        "kind": "proper_noun",
+        "path": "handover.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Completed",
+        "kind": "proper_noun",
+        "path": "handover.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handover Time",
+        "kind": "proper_noun",
+        "path": "handover.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Cursor CLI (`cursor-agent`) is a real, actively-developed terminal coding agent (build `2026.07.23-e383d2b`, installed and live-verified on this machine in phase 001) that has never existed in this repo — no standalone skill, no hub mode, no archived packet (a `zarchive` grep for \"cursor\" returns nothing)",
+    "created_at": "2026-07-24T05:00:33.109Z",
+    "last_save_at": "2026-12-11T15:09:12.597Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "handover.md"
+    ],
+    "source_fingerprint": "sha256:719fd9b06ff4948d9d74d1fea70a32cf2b6eeee17092298ac73e792b9d2f4826",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "daa0d8fcc57f2125d22a7a005b01ad96cc97a5262df587d31b1744a697a2a6cb",
+      "handover.md": "819db5395c650a68c01ee20a6d8f55d7ad948185dbe9f8a95c534788ac3b1814"
+    },
+    "last_active_child_id": "system-cli-orchestration/030-cli-cursor-creation/013-cursor-spec-gate-prebind",
+    "last_active_at": "2026-07-26T08:17:57.744Z"
+  }
+}

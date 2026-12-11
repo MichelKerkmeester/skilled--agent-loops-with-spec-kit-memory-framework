@@ -26,7 +26,7 @@ contextType: "general"
 | **Parent Spec** | ../spec.md |
 | **Phase** | 3 of 13 |
 | **Predecessor** | 002-skilled-release-line |
-| **Successor** | 004-cli-external-orchestration-changelogs |
+| **Successor** | 004-system-cli-orchestration-changelogs |
 | **Handoff Criteria** | Every file in `../scratch/lists/003.txt` passes the driver's gates and the driver state shows no failed file |
 <!-- /ANCHOR:metadata -->
 

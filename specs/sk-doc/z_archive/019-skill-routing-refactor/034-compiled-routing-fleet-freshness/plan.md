@@ -49,7 +49,7 @@ The guard exits 0 locally; the CI step passes on a live run; every compile failu
 <!-- ANCHOR:architecture -->
 ## 3. ARCHITECTURE
 
-Two independent failure classes behind one red step. Stale-manifest hubs (`mcp-tooling`, `sk-code`, `sk-design`, `system-deep-loop`) have valid, compilable inputs whose serving manifest merely lags — the shipped `compiled-route-manifest.cjs refresh` verb regenerates them. Non-compiling hubs (`cli-external-orchestration`, `sk-doc`, `sk-prompt`) fail inside the policy compiler, and the tool boundary swallows the exception into a `compile-error` cause code — so diagnosis reaches under the tool to the compiler invocation itself, captures the real error per hub, and the fix lands in the authored routing inputs, never in the engine. Graduated hubs carry bespoke shadow-child compilers with their own packet-kind vocabularies, which is the likeliest seam for a shared root cause.
+Two independent failure classes behind one red step. Stale-manifest hubs (`mcp-tooling`, `sk-code`, `sk-design`, `system-deep-loop`) have valid, compilable inputs whose serving manifest merely lags — the shipped `compiled-route-manifest.cjs refresh` verb regenerates them. Non-compiling hubs (`system-cli-orchestration`, `sk-doc`, `sk-prompt`) fail inside the policy compiler, and the tool boundary swallows the exception into a `compile-error` cause code — so diagnosis reaches under the tool to the compiler invocation itself, captures the real error per hub, and the fix lands in the authored routing inputs, never in the engine. Graduated hubs carry bespoke shadow-child compilers with their own packet-kind vocabularies, which is the likeliest seam for a shared root cause.
 <!-- /ANCHOR:architecture -->
 
 ---

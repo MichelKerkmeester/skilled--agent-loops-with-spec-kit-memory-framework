@@ -62,11 +62,11 @@ Give the operator a costed build-or-skip choice per gap, so these scenarios eith
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 ```text
-$ grep -c '```json conversation' .skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/session-continuity/continue-same-session.md .skilled/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook/session-continuity/resume-captured-session-id.md .skilled/skills/mcp-tooling/mcp-aside-devtools/manual-testing-playbook/agent-task/session-continuation.md .skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/fork-and-share.md .skilled/skills/cli-orca/manual-testing-playbook/runtime/runtime-stopped-recovery.md .skilled/skills/mcp-tooling/mcp-chrome-devtools/manual-testing-playbook/recovery-and-failure/dead-session.md
-.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/session-continuity/continue-same-session.md:0
-.skilled/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook/session-continuity/resume-captured-session-id.md:0
+$ grep -c '```json conversation' .skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/session-continuity/continue-same-session.md .skilled/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook/session-continuity/resume-captured-session-id.md .skilled/skills/mcp-tooling/mcp-aside-devtools/manual-testing-playbook/agent-task/session-continuation.md .skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/fork-and-share.md .skilled/skills/cli-orca/manual-testing-playbook/runtime/runtime-stopped-recovery.md .skilled/skills/mcp-tooling/mcp-chrome-devtools/manual-testing-playbook/recovery-and-failure/dead-session.md
+.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/session-continuity/continue-same-session.md:0
+.skilled/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook/session-continuity/resume-captured-session-id.md:0
 .skilled/skills/mcp-tooling/mcp-aside-devtools/manual-testing-playbook/agent-task/session-continuation.md:0
-.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/fork-and-share.md:0
+.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/fork-and-share.md:0
 .skilled/skills/cli-orca/manual-testing-playbook/runtime/runtime-stopped-recovery.md:0
 .skilled/skills/mcp-tooling/mcp-chrome-devtools/manual-testing-playbook/recovery-and-failure/dead-session.md:0
 ```
@@ -89,10 +89,10 @@ $ grep -c '```json conversation' .skilled/skills/cli-external-orchestration/cli-
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/session-continuity/continue-same-session.md` | Read | CU-015, CU-016 and the Cursor goal hook: needs a cursor adapter |
-| `.skilled/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook/session-continuity/resume-captured-session-id.md` | Read | HERMES-011: needs a hermes adapter |
+| `.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/session-continuity/continue-same-session.md` | Read | CU-015, CU-016 and the Cursor goal hook: needs a cursor adapter |
+| `.skilled/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook/session-continuity/resume-captured-session-id.md` | Read | HERMES-011: needs a hermes adapter |
 | `.skilled/skills/mcp-tooling/mcp-aside-devtools/manual-testing-playbook/agent-task/session-continuation.md` | Read | ASD-005: needs an Aside adapter |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/session-continuity/fork-and-share.md` | Read | CO-020: needs a `fork` session action |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/session-continuity/fork-and-share.md` | Read | CO-020: needs a `fork` session action |
 | `.skilled/skills/cli-orca/manual-testing-playbook/runtime/runtime-stopped-recovery.md` | Read | Orca runtime-stopped recovery: needs a product-process restart action |
 | `.skilled/skills/mcp-tooling/mcp-chrome-devtools/manual-testing-playbook/recovery-and-failure/dead-session.md` | Read | Chrome DevTools dead-session recovery: needs a product-process restart action |
 <!-- /ANCHOR:scope -->

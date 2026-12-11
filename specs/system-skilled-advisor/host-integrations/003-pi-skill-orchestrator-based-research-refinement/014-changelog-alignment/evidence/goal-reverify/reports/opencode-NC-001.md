@@ -1,7 +1,7 @@
 <!-- dispatch: opencode NC-001; ledger: 2026-09-28T13:36:12Z 2026-09-28T13:44:05Z 0 473 -->
 
 RESULT: PASS | scenario=NC-001 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt "save this conversation context to memory" --options '{"topK":1,"includeAttribution":true,"includeAbstainReasons":true}' --format json | 0 | `status:"ok"`; `workspaceRoot:"~/MEGA/Development/Code_Environment/Public"`; `effectiveThresholds:{confidenceThreshold:0.8,uncertaintyThreshold:0.35,confidenceOnly:false}`; `freshness:"live"`; `recommendations[0].skillId:"system-spec-kit"` | Envelope `status:"ok"`; `data.workspaceRoot` = absolute repo root; `data.effectiveThresholds` exactly `{0.8,0.35,false}`; `freshness` `live`/`stale`; first rec `skillId:"system-spec-kit"` | yes |

@@ -49,8 +49,8 @@
       ".opencode/hooks/goal/bin/goal.test.cjs",
       ".cursor/hooks.json",
       ".opencode/hooks/goal/README.md",
-      ".opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md",
-      ".opencode/skills/cli-external-orchestration/feature-catalog/feature-catalog.md"
+      ".opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md",
+      ".opencode/skills/system-cli-orchestration/feature-catalog/feature-catalog.md"
     ],
     "entities": [
       {
@@ -128,13 +128,13 @@
       {
         "name": "goal-manage-cli.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md",
+        "path": ".opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md",
         "source": "derived"
       },
       {
         "name": "feature-catalog.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/feature-catalog/feature-catalog.md",
+        "path": ".opencode/skills/system-cli-orchestration/feature-catalog/feature-catalog.md",
         "source": "derived"
       },
       {
@@ -200,7 +200,7 @@
     ],
     "causal_summary": "The legacy singleton may contain a real objective but has no trustworthy owner",
     "created_at": "2026-08-10T11:33:31Z",
-    "last_save_at": "2026-11-15T07:08:31.924Z",
+    "last_save_at": "2026-12-11T15:08:50.193Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -209,12 +209,12 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b07d2c061a8e1199c17079f86763e858a45d3789a552c63f4825eb582ad92a05",
+    "source_fingerprint": "sha256:b5ec6072b694641e3079be335ae5755fe2b91d67f7cda0c350ab35a7a3100c2d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "17efa50ec33eec52341bece9aabd0cf8f8978767a6b3e8b7007b5c4095aeae6b",
       "plan.md": "ffa4d99a77f851551dea5b161e7a0cf1722a724f8290c3a289a7e352105668ff",
-      "tasks.md": "e50f98c1cbaea256486cacedc912ff2f67f158b983b6d84f402927e9aa7e6226",
+      "tasks.md": "d6e52fa3ad67c44fb484e0875c3fe9208ed0d3c740fba80a928a1985943dcf81",
       "implementation-summary.md": "7cd7c16641773ff5e6d1e9df1e06d1cf8e2ef74ed101989ccbde378782e03cda"
     },
     "last_active_child_id": null,

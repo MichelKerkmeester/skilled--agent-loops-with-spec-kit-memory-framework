@@ -79,7 +79,7 @@ The deep review of phases 016 to 019 returned CONDITIONAL with 0 P0, 9 P1 and 2 
 | `.github/workflows/changed-packet-validation.yml` | Modified | Route 3 annotation escaping, stop-commands replay of validator output, `git diff -z` packet listing |
 | `.skilled/skills/system-spec-kit/SKILL.md` and `.hermes/skills/system-spec-kit/SKILL.md` | Modified | Gate 3 child-dispatch branch |
 | `AGENTS.md` | Modified, Deviation | Line 86, the autonomous child-dispatch exemption, names `AI_SESSION_CHILD=1` alone, matching the gate core (Deviation 11) |
-| `.skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md` | Modified, Deviation | Line 26 names `AI_SESSION_CHILD=1` alone as the exemption, matching the gate core. Lines 52 and 53 are unchanged (Deviation 13) |
+| `.skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md` | Modified, Deviation | Line 26 names `AI_SESSION_CHILD=1` alone as the exemption, matching the gate core. Lines 52 and 53 are unchanged (Deviation 13) |
 | `.skilled/skills/system-spec-kit/runtime/cli/lib/frontmatter-migration.ts` | Modified, Deviation | Seven unused symbols removed across this file and `orchestrator.ts` (CHK-010, Deviation 12) |
 | `.skilled/commands/speckit/assets/speckit-plan.yaml`, `speckit-implement.yaml`, `speckit-complete.yaml` | Modified | Child-dispatch branch, `checkpoint_options`, `child_dispatch_checkpoints` |
 | `.skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/repo-era-report.md` | Modified | No-roots sentence |

@@ -41,7 +41,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Two repo-wide passes over ~190 live files: path-shaped references and typed workflowMode fields across .pi/.claude/.codex/.cursor/.devin mirrors, agent definitions in four runtimes, command assets, GitHub workflows, cli-external-orchestration docs, spec-kit playbook docs, CLAUDE.md and AGENTS.md. Synthetic qualified-id test fixtures made fully sk-prefixed. sk-prompt derived entity names updated; domain vocabulary keywords deliberately kept for advisor recall. Hook mirror copies refreshed via sync-runtime-mirrors. History surfaces (benchmark report archives, changelogs, spec research logs, scorer cache) intentionally untouched. .devin/skills/create-* mirror /create:* commands and correctly keep their names.
+Two repo-wide passes over ~190 live files: path-shaped references and typed workflowMode fields across .pi/.claude/.codex/.cursor/.devin mirrors, agent definitions in four runtimes, command assets, GitHub workflows, system-cli-orchestration docs, spec-kit playbook docs, CLAUDE.md and AGENTS.md. Synthetic qualified-id test fixtures made fully sk-prefixed. sk-prompt derived entity names updated; domain vocabulary keywords deliberately kept for advisor recall. Hook mirror copies refreshed via sync-runtime-mirrors. History surfaces (benchmark report archives, changelogs, spec research logs, scorer cache) intentionally untouched. .devin/skills/create-* mirror /create:* commands and correctly keep their names.
 <!-- /ANCHOR:what-built -->
 
 

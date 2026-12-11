@@ -15,7 +15,7 @@ contextType: "implementation"
 
 <!-- ANCHOR:notation -->
 ## Task Notation
-<!-- FILL: Keep the prefix table and add the two shell variables this task list uses. GOOD: `R` is `scripts/rotate-logs.sh`. `C` is `.skilled/skills/cli-classifier`. `A` is `.skilled/skills/system-skill-advisor/runtime`.
+<!-- FILL: Keep the prefix table and add the two shell variables this task list uses. GOOD: `R` is `scripts/rotate-logs.sh`. `A` is `.skilled/skills/system-skill-advisor/runtime`.
 <!-- /ANCHOR:notation -->
 
 ---
@@ -24,7 +24,7 @@ contextType: "implementation"
 ## Phase 1: Setup
 <!-- FILL: Replace the sample tasks with the real setup steps. Each task names a file and a verify command. GOOD: T001 Confirm `logs/archive/` holds 10 archives. Verify: `ls logs/archive | wc -l` prints 10. WEAK: T001 Set up the project. -->
 
-- [x] T001 Baseline the advisor, classifier and compiled-routing suites (`A`, `C`, `.skilled/bin/tests`). Verify: advisor 1379 passed, typecheck exit 0, classifier 172 of 172, bin tests 156 pass and 16 fail, route sync and status exit 0.
+- [x] T001 Baseline the advisor and compiled-routing suites (`A`, `.skilled/bin/tests`). Verify: advisor 1379 passed, typecheck exit 0, bin tests 156 pass and 16 fail, route sync and status exit 0.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -33,11 +33,9 @@ contextType: "implementation"
 ## Phase 2: Implementation
 <!-- FILL: Write one implementation task per file change. Add a `Verify:` line with the command and its expected output. GOOD: T002 Add the `--keep <n>` branch. Verify: `--keep 3` leaves 3 archives. WEAK: T002 Implement the feature. -->
 
-- [x] T002 Resolve the managed Pi install and gate on capability (`C/shared/scripts/jev-transport.mjs`). Verify: transport tests pass; real preflight resolves the 1.5.0 release package.
-- [x] T003 Add the advertised Jev phrases to the hub vocabulary (`C/hub-router.json`). Verify: `hub-router-phrases.test.mjs` routes every advertised phrase.
 - [x] T004 Route OpenCode Go prompts to the CLI hub in the advisor (`A/lib/scorer/lanes/explicit.ts`). Verify: `opencode-provider-route.vitest.ts`; live CLI ranks the hub first.
 - [x] T005 Add the firing cue and doctor trigger phrases (`A/lib/scorer/doctor-helper-handoff.ts`, `.skilled/commands/doctor/_routes.yaml`). Verify: cue test; live CLI lists `command-doctor-git-setup`.
-- [x] T006 Regenerate bridges, rebuild the advisor dist and re-mint the classifier manifest. Verify: bridge `--check` fresh, guard all fresh.
+- [x] T006 Regenerate bridges and rebuild the advisor dist. Verify: bridge `--check` fresh, guard all fresh.
 <!-- /ANCHOR:phase-2 -->
 
 ---

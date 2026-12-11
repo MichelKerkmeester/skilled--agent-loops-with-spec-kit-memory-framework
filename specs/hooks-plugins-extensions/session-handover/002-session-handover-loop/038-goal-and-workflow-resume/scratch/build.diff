@@ -1110,10 +1110,10 @@ index 5fafa85b0a..457e35b538 100644
    test(`${shell.name}: without a terminal the runtime function runs the binary directly`, (t) => {
      const box = sandbox(t);
      const bin = stubBin(box.root);
-diff --git a/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md b/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md
+diff --git a/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md b/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md
 index b02f94782f..abfa86ebe1 100644
---- a/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md
-+++ b/.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md
+--- a/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md
++++ b/.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md
 @@ -30,7 +30,7 @@ Operators run the exact prompt and command sequence for `CO-039` and confirm the
  - Real user request: `Does /goal-opencode actually work end to end -- can I set a goal, see it reflected correctly, and does it stay scoped to my session without leaking into someone else's chat?`
  - Prompt: `As an OpenCode plugin validator, exercise the shipped opencode-goal hooks against scratch state. Verify the full /goal-opencode action set, two-session isolation, fixed 64-character SHA-256 state keys, long-session persistence, validated lazy migration of a legacy hex-keyed file, native message.updated token accounting, one [active_goal] injection, and fail-closed disable behavior. Return the exact envelope lines, state filenames, and a PASS/FAIL verdict.`

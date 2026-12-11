@@ -15,5 +15,5 @@
   "signal": null,
   "replyTail": "PI-OK",
   "hasPiOk": true,
-  "stderrHead": "{\"timestamp\":\"2026-10-19T12:04:16.942Z\",\"runtime\":\"pi\",\"status\":\"ok\",\"freshness\":\"live\",\"durationMs\":190,\"cacheHit\":false,\"skillLabel\":\"cli-external-orchestration\",\"emittedBytes\":279,\"directivesSuppressed\":false}\n"
+  "stderrHead": "{\"timestamp\":\"2026-10-19T12:04:16.942Z\",\"runtime\":\"pi\",\"status\":\"ok\",\"freshness\":\"live\",\"durationMs\":190,\"cacheHit\":false,\"skillLabel\":\"system-cli-orchestration\",\"emittedBytes\":279,\"directivesSuppressed\":false}\n"
 }

@@ -73,7 +73,7 @@ A Claude start claim is emitted as `SessionStart` whatever else the payload hold
 | `.skilled/hooks/session-relaunch/tests/relaunch-core.test.cjs` | Modified | Two new tests: a claimed note, a goal with no text |
 | `.skilled/hooks/session-relaunch/tests/nudge.test.cjs` | Modified | Three new tests and one guard for `commandPrefix` |
 | `.opencode/plugins/tests/opencode-goal-lifecycle.test.cjs` | Modified | A throwing bind test and the record path contract test |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md` | Modified | Suite count 168 to 170, which a doc contract test checks |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md` | Modified | Suite count 168 to 170, which a doc contract test checks |
 <!-- /ANCHOR:what-built -->
 
 ---

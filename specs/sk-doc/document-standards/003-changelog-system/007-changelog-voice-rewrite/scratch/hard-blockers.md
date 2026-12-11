@@ -5,19 +5,19 @@ The voice scan found a hard blocker in 55 of the 1,571 files. Each row says whet
 | File | Term | Lines | Class | Action |
 | --- | --- | --- | --- | --- |
 | `.skilled/changelog/skilled/v4.0.0.13.md` | `;` | 177 | fix | Semicolon. Split into two sentences. |
-| `.skilled/skills/cli-external-orchestration/changelog/v1.7.13.0.md` | `;` | 15 | fix | Semicolon. Split into two sentences. |
-| `.skilled/skills/cli-external-orchestration/changelog/v1.8.0.0.md` | `harness` | 14,23 | fix | Short form of the product. Write the exact exempt name DeepSeek Harness. |
-| `.skilled/skills/cli-external-orchestration/changelog/v2.0.0.0.md` | `harness` | 23,27 | fix | Short form of the product. Write the exact exempt name DeepSeek Harness. |
-| `.skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.5.1.0.md` | `;` | 21 | fix | Semicolon. Split into two sentences. |
-| `.skilled/skills/cli-external-orchestration/cli-claude-code/changelog/v1.5.9.0.md` | `;` | 23 | fix | Semicolon. Split into two sentences. |
-| `.skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.14.0.md` | `;` | 23 | fix | Semicolon. Split into two sentences. |
-| `.skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.15.0.md` | `;` | 23,32 | fix | Semicolon. Split into two sentences. |
-| `.skilled/skills/cli-external-orchestration/cli-codex/changelog/v1.9.2.0.md` | `;` | 21 | fix | Semicolon. Split into two sentences. |
-| `.skilled/skills/cli-external-orchestration/cli-cursor/changelog/v1.5.10.0.md` | `;` | 25 | fix | Semicolon. Split into two sentences. |
-| `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/changelog/v1.0.0.0.md` | `harness` | 13,23 | fix | Short form of the product. Write the exact exempt name DeepSeek Harness. |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/changelog/v1.5.8.0.md` | `;` | 23 | fix | Semicolon. Split into two sentences. |
-| `.skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.21.0.md` | `;` | 23 | fix | Semicolon. Split into two sentences. |
-| `.skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.9.0.md` | `;` | 21 | fix | Semicolon. Split into two sentences. |
+| `.skilled/skills/system-cli-orchestration/changelog/v1.7.13.0.md` | `;` | 15 | fix | Semicolon. Split into two sentences. |
+| `.skilled/skills/system-cli-orchestration/changelog/v1.8.0.0.md` | `harness` | 14,23 | fix | Short form of the product. Write the exact exempt name DeepSeek Harness. |
+| `.skilled/skills/system-cli-orchestration/changelog/v2.0.0.0.md` | `harness` | 23,27 | fix | Short form of the product. Write the exact exempt name DeepSeek Harness. |
+| `.skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.5.1.0.md` | `;` | 21 | fix | Semicolon. Split into two sentences. |
+| `.skilled/skills/system-cli-orchestration/cli-claude-code/changelog/v1.5.9.0.md` | `;` | 23 | fix | Semicolon. Split into two sentences. |
+| `.skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.14.0.md` | `;` | 23 | fix | Semicolon. Split into two sentences. |
+| `.skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.15.0.md` | `;` | 23,32 | fix | Semicolon. Split into two sentences. |
+| `.skilled/skills/system-cli-orchestration/cli-codex/changelog/v1.9.2.0.md` | `;` | 21 | fix | Semicolon. Split into two sentences. |
+| `.skilled/skills/system-cli-orchestration/cli-cursor/changelog/v1.5.10.0.md` | `;` | 25 | fix | Semicolon. Split into two sentences. |
+| `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/changelog/v1.0.0.0.md` | `harness` | 13,23 | fix | Short form of the product. Write the exact exempt name DeepSeek Harness. |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/changelog/v1.5.8.0.md` | `;` | 23 | fix | Semicolon. Split into two sentences. |
+| `.skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.21.0.md` | `;` | 23 | fix | Semicolon. Split into two sentences. |
+| `.skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.9.0.md` | `;` | 21 | fix | Semicolon. Split into two sentences. |
 | `.skilled/skills/mcp-tooling/mcp-chrome-devtools/changelog/v1.0.19.0.md` | `;` | 22 | fix | Semicolon. Split into two sentences. |
 | `.skilled/skills/mcp-tooling/mcp-figma/changelog/v1.1.10.0.md` | `;` | 23 | fix | Semicolon. Split into two sentences. |
 | `.skilled/skills/mcp-tooling/mcp-figma/changelog/v1.1.6.0.md` | `harness` | 24 | fix | Generic word for a caller. Write a plain noun such as caller. |

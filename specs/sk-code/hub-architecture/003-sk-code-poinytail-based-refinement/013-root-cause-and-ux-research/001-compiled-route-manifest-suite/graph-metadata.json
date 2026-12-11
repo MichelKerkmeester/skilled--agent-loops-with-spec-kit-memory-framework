@@ -43,8 +43,7 @@
       "tasks.md",
       "goal.md",
       "implementation-summary.md",
-      ".skilled/bin/tests/compiled-route-manifest.test.cjs",
-      "specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/harness/build-artifacts.cjs"
+      ".skilled/bin/tests/compiled-route-manifest.test.cjs"
     ],
     "entities": [
       {
@@ -81,12 +80,6 @@
         "name": "compiled-route-manifest.test.cjs",
         "kind": "file",
         "path": ".skilled/bin/tests/compiled-route-manifest.test.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "build-artifacts.cjs",
-        "kind": "file",
-        "path": "specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/009-parent-hub-rollout/008-cli-classifier/harness/build-artifacts.cjs",
         "source": "derived"
       },
       {
@@ -190,11 +183,17 @@
         "kind": "heading",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Phase 3: Verification",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
-    "causal_summary": "`compiled-route-sync.cjs --check` exited 1 with `authored closure failed to resolve hubs: cli-classifier`",
+    "causal_summary": "`compiled-route-sync.cjs --check` exited 1 with `authored closure failed to resolve hubs`",
     "created_at": "2026-10-10T19:27:01Z",
-    "last_save_at": "2026-11-10T05:20:20.349Z",
+    "last_save_at": "2026-12-11T10:18:44.893Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -204,13 +203,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:609047c55fb9874c93b0f43b82e8602ec082e9deb1434d89368f919348a35d62",
+    "source_fingerprint": "sha256:c1a3afbe872dec5800c0ce01687305765a0a3560016f117d566f02f7af361056",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "6332c82474d2b04dbe34f4e48c059898d2a9108899e725e6214a2c1ca4cdd3f9",
+      "spec.md": "8ceeec1bb7c2f5bddc8b50c1b88cc4251d249fc3358d4aac85325301eabc2251",
       "plan.md": "61a842aee9fc8da2976943f40c581ce515d4232ceba4263ffdafcf57ec409b98",
       "tasks.md": "7b21480f255855d703714df7d67f19d2ba2e1d4b008f9a65e5c3d3ece6104779",
-      "implementation-summary.md": "2a0e2189613d1292e2680e3a57acc5d7b5b5997b97f6e98980f0a3c328ce58d2"
+      "implementation-summary.md": "98f35c7d07fd356eb7964acd92386046fe5f4b218c9d9570489e8b67cf93f06e"
     },
     "last_active_at": null
   }

@@ -192,7 +192,7 @@ The broad accidental command `node --test .opencode/plugins/tests/*.test.cjs` su
 | --- | --- | --- |
 | Goal architecture | `.opencode/hooks/goal/README.md`, `.opencode/hooks/goal/goal-plugin.md`, `.opencode/hooks/injection-contract.md`, `.opencode/hooks/README.md` | Complete |
 | Cross-runtime constitutional contract | `.opencode/skills/system-spec-kit/constitutional/goal-prompting-runtime-specific.md` | Complete |
-| CLI runtime playbooks | Claude Code, Cursor, and Pi goal-hook and root playbooks under `.opencode/skills/cli-external-orchestration/` | Complete |
+| CLI runtime playbooks | Claude Code, Cursor, and Pi goal-hook and root playbooks under `.opencode/skills/system-cli-orchestration/` | Complete |
 | Shared operator inventory | Feature catalog, root manual-testing playbook, and `goal-manage-cli.md` | Complete |
 | Packet documentation | Parent packet plus five phase children under `specs/hooks/009-goal-isolation/` | Complete |
 

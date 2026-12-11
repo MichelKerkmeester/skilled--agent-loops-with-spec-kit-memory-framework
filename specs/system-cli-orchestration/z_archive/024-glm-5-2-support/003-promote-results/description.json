@@ -1,0 +1,28 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/z_archive/024-glm-5-2-support/003-promote-results",
+  "description": "After Phase 002 runs the bakeoff, the empirical winner exists only in the run output under `benchmarks/<run-label>/`",
+  "keywords": [
+    "phase",
+    "runs",
+    "bakeoff",
+    "empirical",
+    "winner",
+    "exists",
+    "only",
+    "run",
+    "output",
+    "benchmarks",
+    "run-label"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.405Z",
+  "specId": "003",
+  "folderSlug": "promote-results",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "024-glm-5-2-support"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

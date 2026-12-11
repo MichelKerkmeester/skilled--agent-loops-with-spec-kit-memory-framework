@@ -47,7 +47,7 @@ _memory:
 <!-- ANCHOR:adr-001-context -->
 ### Context
 
-The spec defined an orphan as any `intent_signals` entry that no router declares. Measured on the live tree with the generator's own phrase extraction, that definition flags 184 signals across seven hubs, 144 of them multi-word: sk-design 99, sk-code 38, sk-doc 16, mcp-tooling 15, cli-external-orchestration 7, system-deep-loop 5, cli-classifier 4. The question put to the operator said 151, from a looser extraction that read every quoted string in the router block; the corrected count and its method are in `scratch/orphans.txt`. Nearly all are hand-curated, which the generator's own header allows: "the authored list is curated and this only ever adds to it". `routing-registry-drift.yml` and the pre-commit skill-authoring gate both run `--check`, so that definition turns both red at once, and D2 forbids the prune that would clear them.
+The spec defined an orphan as any `intent_signals` entry that no router declares. Measured on the live tree with the generator's own phrase extraction, that definition flags 180 signals across six hubs, 141 of them multi-word: sk-design 99, sk-code 38, sk-doc 16, mcp-tooling 15, system-cli-orchestration 7, system-deep-loop 5. The question put to the operator said 151, from a looser extraction that read every quoted string in the router block; the corrected count and its method are in `scratch/orphans.txt`. Nearly all are hand-curated, which the generator's own header allows: "the authored list is curated and this only ever adds to it". `routing-registry-drift.yml` and the pre-commit skill-authoring gate both run `--check`, so that definition turns both red at once, and D2 forbids the prune that would clear them.
 
 ### Constraints
 
@@ -227,7 +227,7 @@ Barter recorded 11 to 13 `probe-error` rows at concurrency 8 from a busy advisor
 
 | ID | Decided | Why | Supersedes | Carried by |
 |----|---------|-----|------------|------------|
-| Q001 | Track generated signals | The specced definition flags 184 mostly curated signals (151 as first counted) and turns CI red under D2 | The orphan definition in `spec.md` scope | ADR-001, REQ-001 to REQ-003 |
+| Q001 | Track generated signals | The specced definition flags 180 mostly curated signals (151 as first counted) and turns CI red under D2 | The orphan definition in `spec.md` scope | ADR-001, REQ-001 to REQ-003 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---

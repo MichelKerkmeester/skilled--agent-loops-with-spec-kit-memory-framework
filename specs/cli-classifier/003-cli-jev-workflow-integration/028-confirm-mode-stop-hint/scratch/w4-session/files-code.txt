@@ -1,2 +1,0 @@
-.skilled/skills/system-deep-loop/runtime/scripts/score-stop-hint.cjs
-.skilled/skills/system-deep-loop/runtime/tests/unit/score-stop-hint.vitest.ts

@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The trigger lookup reports only a `truncated` boolean when it cuts results to `--limit`, so a caller cannot tell 21 candidates from 20,000 or judge whether raising the limit is worth it",
     "created_at": "2026-11-09T16:18:06Z",
-    "last_save_at": "2026-11-10T08:30:17.998Z",
+    "last_save_at": "2026-12-11T15:08:50.530Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:428e2ad28be75fe6a6db9bc9e120d4da00108c028f56d066e7a85758a1125653",
+    "source_fingerprint": "sha256:1440ce305f39d8df0c6f34f4978d5c54079bf8130fdf2c5565fe07b28360701a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "e79a48015d0cd4838befd9d7386dd308be2e7a7265b2f08d1c833da1c148c19c",
       "plan.md": "1ca243e01aa338c5bd4b2e81658d4b6c939ac506c516e8c798149926c53897d2",
       "tasks.md": "88536be1d1866823b606529e9a7b13ac7ef90126dd7ff434bfa1ea74f235d8eb",
-      "implementation-summary.md": "9096791e1c6bcef9047f83cb13a713eff6d5f3c6b80cb066afc054c34c95111d"
+      "implementation-summary.md": "d4f1f46091cf9c99dc807e43e4c39e97f84aeef76ce88cd4451e7b52e61074a6"
     },
     "last_active_at": null
   }

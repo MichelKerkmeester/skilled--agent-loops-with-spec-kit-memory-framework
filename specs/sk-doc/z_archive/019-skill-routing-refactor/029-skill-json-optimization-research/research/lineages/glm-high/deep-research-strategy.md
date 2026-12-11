@@ -52,7 +52,7 @@ Skill & advisor JSON optimization across `.opencode/skills/`: are the per-skill 
 SYNTHESIS — rank all findings into a single opportunity map by leverage across five dimensions; mark cross-dimension clusters (derived-regenerator gap = optimization+automation+testing; command-metadata-not-ingested = effectiveness+integration).
 
 ## 12. KNOWN CONTEXT
-- 11 skill roots under `.opencode/skills/`: 7 H-class hubs (cli-external-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, sk-prompt, system-deep-loop) and 4 S-class standalones (mcp-code-mode, sk-git, system-skill-advisor, system-spec-kit).
+- 11 skill roots under `.opencode/skills/`: 7 H-class hubs (system-cli-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, sk-prompt, system-deep-loop) and 4 S-class standalones (mcp-code-mode, sk-git, system-skill-advisor, system-spec-kit).
 - Contract: `.opencode/skills/sk-doc/create-skill/references/shared/skill-root-metadata-contract.md` (8 metadata files; H/S class via mode-registry.json+hub-router.json declaration).
 - Pipeline scripts: `sk-doc/create-skill/scripts/{init_skill.py,generate-leaf-manifest.cjs,ci-skill-root-metadata.cjs,ci-leaf-manifest-freshness.cjs}`; `system-spec-kit/scripts/dist/{spec-folder/generate-description.js,graph/backfill-graph-metadata.js}`; `.opencode/bin/{compiled-route-manifest.cjs,lib/compiled-route-manifest.cjs}`.
 - `description.json` is H-only and "no production consumer reads a skill-root description.json" (contract §3) — advisor ingests graph-metadata.json.

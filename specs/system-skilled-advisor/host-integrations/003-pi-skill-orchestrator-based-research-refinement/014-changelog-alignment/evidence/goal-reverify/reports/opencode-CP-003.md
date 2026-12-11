@@ -6,7 +6,7 @@ Step 2 matched. Running step 3 (OpenCode plugin test):
 Step 3 matched (3 opt-out tests passed). Running step 4 (hook adapter):
 All four steps ran. Verifying no `/tmp/cp003.*` leftovers (step 1 expected signal):
 RESULT: PASS | scenario=CP-003 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | advisor_recommend --disable + sandbox block | 0 | recommendations: [], freshness "unavailable", trustState.reason ADVISOR_DISABLED, warnings ["ADVISOR_DISABLED"]; "sandbox advisor exited; sandbox removed"; no /tmp/cp003.* remains | recommendations [], freshness "unavailable", ADVISOR_DISABLED; "sandbox advisor exited; sandbox removed"; no /tmp/cp003.* left | Yes |

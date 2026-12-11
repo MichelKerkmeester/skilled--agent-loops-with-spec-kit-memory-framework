@@ -25,7 +25,7 @@ $ EVALM
 $ VERDICT
 scoring date 2026-10-11
 holdout total 66, correct 50
-row {"id":"suppressed-codex-abstain","gold":"none","got":"cli-external-orchestration","correct":false}
+row {"id":"suppressed-codex-abstain","gold":"none","got":"system-cli-orchestration","correct":false}
 $ OVERLAP
 suppressed-codex-abstain shares its prompt with: ["delegation"]
 holdout-delegation|delegation: all 6, without 5

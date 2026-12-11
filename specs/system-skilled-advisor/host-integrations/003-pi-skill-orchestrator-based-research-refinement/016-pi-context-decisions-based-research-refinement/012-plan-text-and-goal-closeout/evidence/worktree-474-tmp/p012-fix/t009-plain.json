@@ -37,14 +37,14 @@
         "confidenceFloored": true
       },
       {
-        "skillId": "cli-external-orchestration",
+        "skillId": "system-cli-orchestration",
         "score": 0.096676,
         "confidence": 0.82,
         "uncertainty": 0.3,
         "dominantLane": "lexical",
         "status": "active",
         "compiledRoute": {
-          "hubId": "cli-external-orchestration",
+          "hubId": "system-cli-orchestration",
           "action": "defer",
           "selectionKind": null,
           "targets": [],
@@ -91,7 +91,7 @@
           "dominantShadowLane": "lexical"
         },
         {
-          "skillId": "cli-external-orchestration",
+          "skillId": "system-cli-orchestration",
           "liveScore": 0.096676,
           "shadowScore": 0.094375,
           "delta": -0.002301,

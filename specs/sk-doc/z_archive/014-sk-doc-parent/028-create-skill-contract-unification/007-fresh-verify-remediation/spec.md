@@ -81,7 +81,7 @@ defect) and the surface-aware branch in `package_skill.py`.
 | `.opencode/skills/mcp-tooling/mcp-click-up/**` | Modify | Correct config/auth/namespace to ground truth |
 | `.opencode/skills/system-deep-loop/**` | Modify | Add the 8th alignment mode to the hub |
 | `.opencode/skills/sk-doc/{SKILL.md,description.json,graph-metadata.json}` | Modify | Add create-diff + create-changelog |
-| `.opencode/skills/cli-external-orchestration/**` | Modify | Sync metadata with cli-codex |
+| `.opencode/skills/system-cli-orchestration/**` | Modify | Sync metadata with cli-codex |
 | `.opencode/skills/sk-doc/create-skill/scripts/package_skill.py` | Modify | Branch on packetKind: surface |
 
 **Out of scope (deliberate):**
@@ -109,7 +109,7 @@ defect) and the surface-aware branch in `package_skill.py`.
 | REQ-008 | mcp-click-up config/auth/namespace matches `.utcp_config.json` across SKILL.md + README + references | P0 |
 | REQ-009 | system-deep-loop hub documents all 8 registered modes (alignment included) | P0 |
 | REQ-010 | sk-doc hub lists create-diff and create-changelog in layout, references, descriptor | P1 |
-| REQ-011 | cli-external-orchestration descriptor/graph/README include the cli-codex mode | P1 |
+| REQ-011 | system-cli-orchestration descriptor/graph/README include the cli-codex mode | P1 |
 | REQ-012 | `package_skill.py --check --strict` passes surface packets natively (packetKind: surface branch) | P1 |
 <!-- /ANCHOR:requirements -->
 

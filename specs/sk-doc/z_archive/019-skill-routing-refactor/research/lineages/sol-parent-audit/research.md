@@ -55,7 +55,7 @@ The diagram, LIVE notes, and coverage table say surface routers/manifests exist 
 
 ### P1.5 — Default-mode inventory is stale for four hubs
 
-The reference names defaults for five non-sk-code/sk-doc hubs; only `sk-prompt` retains its named default. `sk-design`, `mcp-tooling`, `system-deep-loop`, and `cli-external-orchestration` are now null/defer. [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/routing-config-and-advisor-reference.md:79] [SOURCE: .opencode/skills/sk-design/hub-router.json:5] [SOURCE: .opencode/skills/mcp-tooling/hub-router.json:5] [SOURCE: .opencode/skills/system-deep-loop/hub-router.json:5] [SOURCE: .opencode/skills/cli-external-orchestration/hub-router.json:5]
+The reference names defaults for five non-sk-code/sk-doc hubs; only `sk-prompt` retains its named default. `sk-design`, `mcp-tooling`, `system-deep-loop`, and `system-cli-orchestration` are now null/defer. [SOURCE: .opencode/specs/sk-doc/019-skill-routing-refactor/routing-config-and-advisor-reference.md:79] [SOURCE: .opencode/skills/sk-design/hub-router.json:5] [SOURCE: .opencode/skills/mcp-tooling/hub-router.json:5] [SOURCE: .opencode/skills/system-deep-loop/hub-router.json:5] [SOURCE: .opencode/skills/system-cli-orchestration/hub-router.json:5]
 
 ### P1.6 — `resourceContractVersion` is falsely described as sk-doc-only
 

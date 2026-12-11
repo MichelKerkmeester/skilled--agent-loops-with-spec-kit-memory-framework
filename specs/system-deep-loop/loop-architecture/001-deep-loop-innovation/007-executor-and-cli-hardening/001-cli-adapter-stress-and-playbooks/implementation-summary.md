@@ -18,8 +18,8 @@ _memory:
     blockers: []
     key_files:
       - ".opencode/skills/system-deep-loop/runtime/tests/stress/cli-adapter/"
-      - ".opencode/skills/cli-external-orchestration/cli-*/manual-testing-playbook/stress/"
-      - ".opencode/skills/cli-external-orchestration/manual-testing-playbook/fanout-stress/"
+      - ".opencode/skills/system-cli-orchestration/cli-*/manual-testing-playbook/stress/"
+      - ".opencode/skills/system-cli-orchestration/manual-testing-playbook/fanout-stress/"
       - "checklist.md"
     completion_pct: 100
     open_questions: []
@@ -74,8 +74,8 @@ Delivered artifacts include:
 | `runtime/tests/stress/cli-adapter/{fixtures,shims}/` | Created | Hermetic fault injection, process bounds, worktree isolation, and preflight |
 | `runtime/tests/stress/cli-adapter/matrix-manifest.ts` | Created | 98 named test/playbook cells |
 | `runtime/tests/stress/cli-adapter/validate-playbook-package.cjs` | Created | Matrix/test/playbook bijection and content validation |
-| `cli-external-orchestration/cli-*/manual-testing-playbook/stress/` | Created | 84 adapter operator snippets |
-| `cli-external-orchestration/manual-testing-playbook/fanout-stress/` | Created | 14 fan-out operator snippets |
+| `system-cli-orchestration/cli-*/manual-testing-playbook/stress/` | Created | 84 adapter operator snippets |
+| `system-cli-orchestration/manual-testing-playbook/fanout-stress/` | Created | 14 fan-out operator snippets |
 
 <!-- /ANCHOR:what-built -->
 ---

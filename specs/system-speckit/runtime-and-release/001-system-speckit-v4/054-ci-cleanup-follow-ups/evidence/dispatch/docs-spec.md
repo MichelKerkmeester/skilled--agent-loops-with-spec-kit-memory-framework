@@ -31,7 +31,7 @@ DOC RULES (all must hold in the target file)
   <!-- ANCHOR:x --> / <!-- /ANCHOR:x --> line exactly, in the same order. Fill the content between them.
 - Replace every bracketed template placeholder. No Table of Contents.
 - Frontmatter: title and description specific to this packet; 3 to 6 lower-case trigger_phrases that name this
-  work (for example "spec gate tmp exemption", "ci cleanup follow-ups", "cli-jev pipefail").
+  work (for example "spec gate tmp exemption", "ci cleanup follow-ups").
 - Prose: plain words, one idea per sentence, no em dash, no semicolon, no marketing words.
 - Use the REQ, AC and T ids exactly as listed in evidence.md.
 
@@ -44,7 +44,7 @@ Shape model (read-only): specs/system-speckit/031-system-speckit-v4/050-ci-clean
   limitations). Files to Change: one row per file or file group in "What changed", plus the packet docs.
 - Requirements: REQ-001 and REQ-002 under P0. REQ-003 to REQ-005 under P1. One row each, with its acceptance criterion in words.
 - Success criteria: SC-001 every spec-gate suite and the runtime root project pass with the temp dir at /tmp. SC-002 the drift guards report 0 errors.
-- Risks: a repository under /tmp now needs the Gate-3 answer before a write (the intended change), CI now runs the runtime suites with the temp dir at /tmp, and the recorded cli-jev exit codes, which change only if printf fails.
+- Risks: a repository under /tmp now needs the Gate-3 answer before a write (the intended change), and CI now runs the runtime suites with the temp dir at /tmp.
 - NFR, edge cases, complexity: fill only from evidence, otherwise "N/A - insufficient source context".
 - Open questions: "None open."
 Accept when: only specs/system-speckit/031-system-speckit-v4/054-ci-cleanup-follow-ups/spec.md changed and every rule above holds.

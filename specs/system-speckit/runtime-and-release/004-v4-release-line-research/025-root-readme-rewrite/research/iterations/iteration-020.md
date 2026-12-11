@@ -15,7 +15,7 @@ Deferred alternatives: a broad Q4 re-audit (blocked in strategy §9 since iterat
 3. Searched `.skilled/changelog/skilled/v4.0.2.1.md` for the runtime roster, the roster-check sentence and the eight-runtime naming.
 4. Searched `INSTALL-SKILLED.md`, the doctor references and the changelog set for DSH, Mistral Vibe and Hermes.
 5. Read the doctor's `runtimeFolders` manifest and the six-name summary line in `README.md`.
-6. Confirmed `.hermes` is absent from disk and that `cli-external-orchestration` v2.0.0.0 records the removal of the `cli-hermes` mode.
+6. Confirmed `.hermes` is absent from disk and that `system-cli-orchestration` v2.0.0.0 records the removal of the `cli-hermes` mode.
 
 ## Findings
 
@@ -34,7 +34,7 @@ Four independent oracles agree on the same eight runtimes: Claude Code, Codex, C
 
 `v4.0.0.0` shipped Hermes as "the seventh runtime, as `cli-hermes`" with a repo-root `.hermes/` folder carrying generated skill copies, an agent link and a `repo-guards` plugin. [SOURCE: .skilled/changelog/skilled/v4.0.0.0.md:189] [SOURCE: .skilled/changelog/skilled/v4.0.0.0.md:191]
 
-Neither survives. `.hermes` is absent from the repository root, and `cli-external-orchestration` v2.0.0.0 records "the removal of the cli-hermes mode, which leaves seven CLI modes". A search for "hermes" outside `specs/` returns only changelog history — no current skill, command, hook or runtime folder. [SOURCE: .skilled/skills/cli-external-orchestration/changelog/v2.0.0.0.md:3] [INFERENCE: based on the absent `.hermes` directory and a repo-wide search whose only hits are historical changelog entries]
+Neither survives. `.hermes` is absent from the repository root, and `system-cli-orchestration` v2.0.0.0 records "the removal of the cli-hermes mode, which leaves seven CLI modes". A search for "hermes" outside `specs/` returns only changelog history — no current skill, command, hook or runtime folder. [SOURCE: .skilled/skills/system-cli-orchestration/changelog/v2.0.0.0.md:3] [INFERENCE: based on the absent `.hermes` directory and a repo-wide search whose only hits are historical changelog entries]
 
 The hazard is in the packet, not the README: strategy Q2's question text lists "Hermes" among the runtimes to inventory. A rewrite brief assembled from that question text would resurrect a runtime that was removed, and the README currently carries no Hermes claim to correct. [SOURCE: specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/deep-research-strategy.md:35]
 
@@ -63,7 +63,7 @@ None tracked. One hand-off for the rewrite owner:
 ## Ruled Out
 
 - **Treating `README.md:16`'s six-name list as the current roster.** It omits DSH and Mistral Vibe, both shipped and tracked (148 and 203 files).
-- **Listing Hermes as a supported runtime.** `.hermes` is absent and the CLI mode was removed in `cli-external-orchestration` v2.0.0.0.
+- **Listing Hermes as a supported runtime.** `.hermes` is absent and the CLI mode was removed in `system-cli-orchestration` v2.0.0.0.
 - **Using top-level directory entry counts as a support measure.** `.dsh` has 8 entries and 148 tracked files, `.vibe` 8 entries and 203 tracked files; entry count measures layout, not support.
 - **A broad Q4 re-audit.** Blocked in strategy §9 since iteration 10; this iteration read only the runtime claim set.
 - **Editing `research.md` to fold the roster correction.** Outside this dispatch's allowed write paths; recorded under SCOPE VIOLATIONS.
@@ -76,7 +76,7 @@ None tracked. One hand-off for the rewrite owner:
 ## Edge Cases
 
 - Ambiguous input: no dispatch focus was supplied. The selected interpretation — settle the runtime roster rather than re-open a README claim — is recorded in Focus, with blocked alternatives under Ruled Out.
-- Contradictory evidence: three roster statements disagree — six names at `README.md:16`, eight at `README.md:184` / `INSTALL-SKILLED.md:57`, and Hermes as a seventh runtime in the `v4.0.0.0` changelog. Resolved in favour of the current tree plus the `v4.0.2.1` changelog and the doctor manifest; the Hermes removal is documented in `cli-external-orchestration` v2.0.0.0. All three sides are cited above rather than collapsed.
+- Contradictory evidence: three roster statements disagree — six names at `README.md:16`, eight at `README.md:184` / `INSTALL-SKILLED.md:57`, and Hermes as a seventh runtime in the `v4.0.0.0` changelog. Resolved in favour of the current tree plus the `v4.0.2.1` changelog and the doctor manifest; the Hermes removal is documented in `system-cli-orchestration` v2.0.0.0. All three sides are cited above rather than collapsed.
 - Missing dependencies: none. Every path measured exists; the registry carries zero open questions.
 - Partial success: the read-only roster measurement is complete. The synthesis fold is workflow-owned and outside this dispatch's write scope.
 
@@ -86,7 +86,7 @@ None tracked. One hand-off for the rewrite owner:
 - `INSTALL-SKILLED.md:57`
 - `.skilled/changelog/skilled/v4.0.2.1.md:80`, `:355`
 - `.skilled/changelog/skilled/v4.0.0.0.md:189`, `:191`
-- `.skilled/skills/cli-external-orchestration/changelog/v2.0.0.0.md:3`
+- `.skilled/skills/system-cli-orchestration/changelog/v2.0.0.0.md:3`
 - `.skilled/skills/system-skilled-doctor/references/overlays.md:182`, `:193`
 - `.claude`, `.codex`, `.cursor`, `.devin`, `.dsh`, `.opencode`, `.pi`, `.vibe` (git-index tracked-file counts)
 - `specs/system-speckit/runtime-and-release/004-v4-release-line-research/025-root-readme-rewrite/research/deep-research-strategy.md:35`

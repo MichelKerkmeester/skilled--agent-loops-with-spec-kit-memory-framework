@@ -193,7 +193,7 @@
     ],
     "causal_summary": "Add relative, browsability-only symlinks inside .opencode/hooks/ concern folders pointing at the real OpenCode plugin files in .opencode/plugins/, so every AI runtime's adapters are visible from one unified tree without relocating OpenCode's plugin-discovery files.",
     "created_at": "2026-07-28T17:25:55.157Z",
-    "last_save_at": "2026-11-15T07:08:31.802Z",
+    "last_save_at": "2026-12-11T15:08:50.147Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -202,11 +202,11 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e9399ebe19a15d821cda65fcd992d3cb0a92bb9814fe764abc004a9d937157dd",
+    "source_fingerprint": "sha256:665643fd2a774517faa6a391aace91ca7edcdfe802c320d8403f8cb577aae55c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e267cc59b4daa3603837a5dd963b417ee015d6397892489ea553e1d5f5a04870",
-      "plan.md": "461675e0cdb6638bfe95ed20e15b42d5f257b1ab22d27c46d93a497bb50f71e8",
+      "spec.md": "e0553d0a67a072ab6df829127b8d19f3dc55963b6982d8eb55ec5adb7e8a59f0",
+      "plan.md": "3482a10af71a2a08ecfcb5b473f630abdae7d90f980bd71e193c0f0466e491d3",
       "tasks.md": "99e0397980b9a60e13f4bf1c476c04040ddf4c7bdc6f77d5c8a1c817c5135435",
       "implementation-summary.md": "1a4c0cc14ff7b7cd3ba94a15183af951de58934f50757558f4c91ad282deb175"
     },

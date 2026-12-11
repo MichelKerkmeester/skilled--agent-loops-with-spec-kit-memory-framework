@@ -41,7 +41,7 @@ The compiled-routing *mechanism* works and is byte-identical, but **coverage was
 |---|---|---|---|---|---|
 | sk-design | 36 | 0 | 1 (TV-003) | – | reference impl; fix 1 over-detect only |
 | sk-code | 3 | 19 | 0 | – | **build coverage** (largest gap) |
-| cli-external-orchestration | 3 | 0 | 0 | – | build coverage |
+| system-cli-orchestration | 3 | 0 | 0 | – | build coverage |
 | mcp-tooling | 1 | 8 | 1 (MT-008) | – | build coverage + fix over-detect |
 | sk-prompt | 0 | 0 | 0 | – | build coverage |
 | sk-doc | — | — | — | stale | re-mint → assess → build |

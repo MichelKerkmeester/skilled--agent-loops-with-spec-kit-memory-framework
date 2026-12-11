@@ -140,7 +140,7 @@ Rerun of `advisor_recommend --json '{"prompt":"opencode go route this task"}' --
 | # | skillId | score | confidence | uncertainty | dominantLane | resolved packet |
 |---|---|---|---|---|---|---|
 | 1 | `sk-code` | 0.783309 | 0.941 | 0.12 | explicit_author | `sk-code-skilled` |
-| 2 | `cli-external-orchestration` | 0.316101 | 0.820 | 0.12 | lexical | `cli-deepseek-harness` |
+| 2 | `system-cli-orchestration` | 0.316101 | 0.820 | 0.12 | lexical | `cli-deepseek-harness` |
 
 `ambiguous: false`. Two observations, one of them a defect:
 

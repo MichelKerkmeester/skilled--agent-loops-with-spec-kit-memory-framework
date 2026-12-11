@@ -27,8 +27,6 @@ I'll start by reading the required context files.
 .skilled/skills/sk-design/sk-design-md-generator/styles/lib/database/operator.mjs
 .skilled/skills/system-spec-kit/runtime/cli/lib/esm-entry.mjs
 .skilled/skills/system-spec-kit/runtime/cli/rules/check-source-tags-helper.mjs
-.skilled/skills/cli-classifier/benchmark/injection-screen/score-injection-screen.mjs
-.skilled/skills/cli-classifier/benchmark/pi-transport/score-pi-transport.mjs
 .skilled/skills/system-spec-kit/runtime/cli/spec/repo-era.mjs
 .skilled/skills/system-spec-kit/runtime/cli/spec/upgrade-legacy.mjs
 .skilled/skills/system-spec-kit/runtime/cli/spec/template-phrase-census.mjs

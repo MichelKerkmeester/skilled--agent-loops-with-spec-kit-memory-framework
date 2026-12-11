@@ -97,7 +97,7 @@ The recognized legacy-alias case is tested separately: when a row is intentional
 | `system-deep-loop` and nested deep/runtime packets | Lane C loader/generator, deep-loop dispatch, and benchmark consumers | An unsupported name errors before scenario discovery; no zero-scenario success or silent benchmark downgrade. |
 | `system-skill-advisor` | Advisor inventory, playbook tests, and graph projection consumers | An un-migrated root/index refuses inventory or projection; no empty or misrouted skill result. |
 | `system-spec-kit` | Manual-playbook runners, workflow invariance checks, and spec-facing consumers | An unsupported name errors before execution or fixture enumeration; no skipped or misclassified workflow. |
-| `cli-external-orchestration` and nested CLI packets | CLI playbook discovery and command-facing path consumers | An un-migrated name fails before dispatch; no fallback to a different CLI packet. |
+| `system-cli-orchestration` and nested CLI packets | CLI playbook discovery and command-facing path consumers | An un-migrated name fails before dispatch; no fallback to a different CLI packet. |
 
 The verifier derives the final row set from the reviewed phase 002 consumer manifest. Any active family discovered by that manifest that is not listed above must be added to the matrix before the phase can pass; archived `z_archive` content remains governed by the frozen-surface exemption.
 

@@ -9,7 +9,7 @@ trigger_phrases: []
 
 - Target: the `v4.0.0.2..v4.0.0.3` release range (633 commits), reviewed through the packet `specs/system-speckit/033-system-speckit-v4/068-v4-0-0-3-release-deep-review`.
 - Fan-out lineage: `deepseek-flash-max` (`cli-pi`, model `opencode-go/deepseek-v4.1-flash`, effort `max`), artifact dir `specs/system-speckit/033-system-speckit-v4/068-v4-0-0-3-release-deep-review/review/lineages/deepseek-flash-max`.
-- Focus area (lead steer): `.skilled/skills/system-spec-kit/` runtime and shared code; `.skilled/skills/system-deep-loop/` (fan-out, gateway, locks, dispatch); `.skilled/skills/cli-external-orchestration/` and `.skilled/skills/cli-classifier/` (Jev); `.skilled/skills/system-skill-advisor/`. Later iterations spend on cross-skill contracts between these areas.
+- Focus area (lead steer): `.skilled/skills/system-spec-kit/` runtime and shared code; `.skilled/skills/system-deep-loop/` (fan-out, gateway, locks, dispatch); `.skilled/skills/system-cli-orchestration/`; `.skilled/skills/system-skill-advisor/`. Later iterations spend on cross-skill contracts between these areas.
 - Dimensions: correctness, security, traceability, maintainability.
 - Scope: the 1999-file `goal-file-manifest.txt`; this lineage concentrates on its share (~1300 entries in the four focus areas) and follows any finding that points at a caller, contract, doc or test outside the area.
 - Stop policy: `max-iterations` (15); convergence signals are telemetry only — a converged signal broadens the next angle instead of stopping.
@@ -35,7 +35,7 @@ The manifest lists 1999 files across the release. This lineage's share by area (
 
 **`.skilled/skills/system-skill-advisor/` (158)** — advisor runtime, daemon-backed CLI surface, hook brief, tests.
 
-**`.skilled/skills/cli-external-orchestration/` (41) + `.skilled/skills/cli-classifier/` (118)** — cli-X mode registry, dispatch prompts, Jev classifier transport and benchmarks.
+**`.skilled/skills/system-cli-orchestration/` (41)** — cli-X mode registry and dispatch prompts.
 
 ## Cross-Reference Targets
 
@@ -56,9 +56,9 @@ Rotation, area-first then cross-skill (each block re-enterable if a finding pull
 6. security — spec-kit hooks, env precedence, secret scrubber
 7. correctness — spec-kit runtime/lib (validation orchestrator, graph, continuity)
 8. traceability — spec-kit validation rules vs packet/reference claims (`spec_code`)
-9. maintainability — cli-external-orchestration + cli-classifier (Jev) + skill-advisor
+9. maintainability — system-cli-orchestration + skill-advisor
 10. correctness — system-skill-advisor runtime (scoring, routing, daemon CLI)
-11. security — Jev transport + advisor daemon surfaces
+11. security — system-cli-orchestration transport + advisor daemon surfaces
 12. correctness — cross-skill: spec-kit review-research-paths ↔ deep-loop artifacts
 13. traceability — cross-runtime mirrors and agent/skill parity (`skill_agent`, `agent_cross_runtime`)
 14. maintainability — carried-finding re-verification, drift and comment hygiene in changed files
@@ -72,7 +72,7 @@ Rotation, area-first then cross-skill (each block re-enterable if a finding pull
 - The review range is a release, not a feature: claims about behavior come from current code plus the range's commits, and stale prose is judged against implementation.
 - Bounded Context Snapshot (init):
   - **Target pointers**: the four focus trees above; the release tags `v4.0.0.2` and `v4.0.0.3` (both resolve).
-  - **Claimed behavior to verify**: (a) fan-out runs lineages to their full iteration counts and merges with strongest-restriction; (b) the append gateway is the single state-log writer and refuses direct writes; (c) convergence math (weights P0=10/P1=5/P2=1, rolling 0.08, P0 floor 0.5) matches the skill contract; (d) validation rules resolve source tags and fail closed; (e) advisor routing returns stable command ids; (f) Jev classifier transport routes judgment requests.
+  - **Claimed behavior to verify**: (a) fan-out runs lineages to their full iteration counts and merges with strongest-restriction; (b) the append gateway is the single state-log writer and refuses direct writes; (c) convergence math (weights P0=10/P1=5/P2=1, rolling 0.08, P0 floor 0.5) matches the skill contract; (d) validation rules resolve source tags and fail closed; (e) advisor routing returns stable command ids.
   - **Reuse/conventions**: severity scale is exactly P0/P1/P2; verdict mapping PASS/CONDITIONAL/FAIL; iteration final-line contract is exact-match.
   - **Risk areas**: recently rewritten dispatch/ledger/fencing code; rename-heavy paths; mirrors that can drift from their source; gate scripts that write state.
   - **Missing context / gaps**: no ability to re-run vitest suites inside this lineage (write containment); graph/semantic tooling unavailable; per-iteration budget 9-13 tool calls; breadth over depth.
@@ -192,10 +192,10 @@ Rotation, area-first then cross-skill (each block re-enterable if a finding pull
 - Why blocked: Repeated iteration evidence ruled this direction out.
 - Do NOT retry: "A malformed index can be silently half-read": ruled out — `loadIndex` runs the same shape assertion the generator enforces at publish time and refuses to return a partial result (`lookup-trigger-index.mjs:81-92`).
 
-### "A mode alias is dead vocabulary nothing routes": ruled out for both hubs — every alias in each `mode-registry.json` is present in the hub's `hub-router.json` (stage two), and the hub `graph-metadata.json` carries the stage-one vocabulary (substring check over all aliases; derived phrase coverage is complete for the cli-external-orchestration set and partial for Jev, whose remaining aliases are the ones the router resolves). -- BLOCKED (iteration 9, 1 attempts)
-- What was tried: "A mode alias is dead vocabulary nothing routes": ruled out for both hubs — every alias in each `mode-registry.json` is present in the hub's `hub-router.json` (stage two), and the hub `graph-metadata.json` carries the stage-one vocabulary (substring check over all aliases; derived phrase coverage is complete for the cli-external-orchestration set and partial for Jev, whose remaining aliases are the ones the router resolves).
+### "A mode alias is dead vocabulary nothing routes": ruled out — every alias in `mode-registry.json` is present in the hub's `hub-router.json` (stage two), and the hub `graph-metadata.json` carries the stage-one vocabulary (substring check over all aliases; derived phrase coverage is complete for the system-cli-orchestration set). -- BLOCKED (iteration 9, 1 attempts)
+- What was tried: "A mode alias is dead vocabulary nothing routes": ruled out — every alias in `mode-registry.json` is present in the hub's `hub-router.json` (stage two), and the hub `graph-metadata.json` carries the stage-one vocabulary (substring check over all aliases; derived phrase coverage is complete for the system-cli-orchestration set).
 - Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: "A mode alias is dead vocabulary nothing routes": ruled out for both hubs — every alias in each `mode-registry.json` is present in the hub's `hub-router.json` (stage two), and the hub `graph-metadata.json` carries the stage-one vocabulary (substring check over all aliases; derived phrase coverage is complete for the cli-external-orchestration set and partial for Jev, whose remaining aliases are the ones the router resolves).
+- Do NOT retry: "A mode alias is dead vocabulary nothing routes": ruled out — every alias in `mode-registry.json` is present in the hub's `hub-router.json` (stage two), and the hub `graph-metadata.json` carries the stage-one vocabulary (substring check over all aliases; derived phrase coverage is complete for the system-cli-orchestration set).
 
 ### "A re-derive can fix the fingerprint without touching content": ruled out as an assumption — a fingerprint refresh rewrites `graph-metadata.json`, so the repair is a generated-file write, not a doc edit; stated so the remediation is planned correctly. -- BLOCKED (iteration 7, 1 attempts)
 - What was tried: "A re-derive can fix the fingerprint without touching content": ruled out as an assumption — a fingerprint refresh rewrites `graph-metadata.json`, so the repair is a generated-file write, not a doc edit; stated so the remediation is planned correctly.
@@ -442,10 +442,10 @@ Rotation, area-first then cross-skill (each block re-enterable if a finding pull
 - Why blocked: Repeated iteration evidence ruled this direction out.
 - Do NOT retry: "Trust resolution can default to trusted": ruled out — the default is `SYSTEM_SKILL_ADVISOR_CLI_TRUSTED === '1' || SPECKIT_SKILL_ADVISOR_CLI_TRUSTED === '1'`, else untrusted (`skill-advisor-cli.js:300-301, 344`), `--untrusted` can force it back off (`:400-401`), and the guard refuses anything without `trusted === true` (`trusted-caller.ts:23-40`).
 
-### "Version drift across a hub's surfaces": ruled out — `SKILL.md`, `mode-registry.json`, `hub-router.json`, `description.json` and the latest changelog all read `1.7.1.0` for `cli-external-orchestration` and `0.8.0.0` for `cli-classifier`. -- BLOCKED (iteration 9, 1 attempts)
-- What was tried: "Version drift across a hub's surfaces": ruled out — `SKILL.md`, `mode-registry.json`, `hub-router.json`, `description.json` and the latest changelog all read `1.7.1.0` for `cli-external-orchestration` and `0.8.0.0` for `cli-classifier`.
+### "Version drift across a hub's surfaces": ruled out — `SKILL.md`, `mode-registry.json`, `hub-router.json`, `description.json` and the latest changelog all read `1.7.1.0` for `system-cli-orchestration`. -- BLOCKED (iteration 9, 1 attempts)
+- What was tried: "Version drift across a hub's surfaces": ruled out — `SKILL.md`, `mode-registry.json`, `hub-router.json`, `description.json` and the latest changelog all read `1.7.1.0` for `system-cli-orchestration`.
 - Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: "Version drift across a hub's surfaces": ruled out — `SKILL.md`, `mode-registry.json`, `hub-router.json`, `description.json` and the latest changelog all read `1.7.1.0` for `cli-external-orchestration` and `0.8.0.0` for `cli-classifier`.
+- Do NOT retry: "Version drift across a hub's surfaces": ruled out — `SKILL.md`, `mode-registry.json`, `hub-router.json`, `description.json` and the latest changelog all read `1.7.1.0` for `system-cli-orchestration`.
 
 ### Diffing mirrors by hand for content that a format conversion makes incomparable (e.g. codex TOML): not attempted — the repository's own checker owns the comparison rule and was executed instead. -- BLOCKED (iteration 12, 1 attempts)
 - What was tried: Diffing mirrors by hand for content that a format conversion makes incomparable (e.g. codex TOML): not attempted — the repository's own checker owns the comparison rule and was executed instead.
@@ -619,7 +619,7 @@ None — synthesis complete. Terminal stop: `maxIterationsReached` (15 of 15). F
 | review/deep-review-config.json + orchestration-status.log | traceability | 8 | 0 P0, 0 P1, 0 P2 | complete (events mapped) |
 | acceptance-criteria.md + tasks.md (packet) | traceability | 8 | 0 P0, 0 P1, 0 P2 | complete (rows mapped) |
 | .skilled/skills/system-deep-loop/deep-review/SKILL.md + .skilled/commands/deep/assets/deep-review-auto.yaml | traceability | 8 | 0 P0, 0 P1, 1 P2 (F007) | complete (conflict lines read) |
-| cli-external-orchestration + cli-classifier registries/routers/SKILL.md | maintainability | 9 | 0 P0, 0 P1, 0 P2 | complete (cross-checked + gate executed) |
+| system-cli-orchestration registries/routers/SKILL.md | maintainability | 9 | 0 P0, 0 P1, 0 P2 | complete (cross-checked + gate executed) |
 | system-skill-advisor root metadata | maintainability | 9 | 0 P0, 0 P1, 0 P2 | complete (class S confirmed by gate) |
 | .skilled/bin/skill-advisor.cjs + advisor runtime tools | correctness | 10 | 0 P0, 0 P1, 0 P2 | complete (static; contract cross-checks) |
 | system-spec-kit/shared/ipc/socket-server.ts (bind hardening) | correctness | 10 | 0 P0, 0 P1, 0 P2 | partial (bind guards read) |

@@ -47,7 +47,7 @@ _memory:
 | **Status** | Complete |
 | **Created** | 2026-07-28 |
 | **Branch** | `skilled/v4.0.0.0` (direct, per operator choice) |
-| **Authority** | `cli-external-orchestration` (Devin adapter surface); depends on `.opencode/hooks/goal/lib/goal-core.cjs` from phase 001 |
+| **Authority** | `system-cli-orchestration` (Devin adapter surface); depends on `.opencode/hooks/goal/lib/goal-core.cjs` from phase 001 |
 | **Depends On** | Phase 001 (`001-goal-core-and-state/`) for the shared goal core; Phase 002 (`002-capability-probes/`) for the Devin Stop-hook capability tier |
 | **Parent Spec** | ../spec.md |
 | **Predecessor** | `002-capability-probes` |

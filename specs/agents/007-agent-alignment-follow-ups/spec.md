@@ -99,7 +99,7 @@ Each of the predecessor's four findings and each of the 62 review findings ends 
 |-----------|-------------|-------|-------------|
 | `.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` | Modify, only on a failed probe | 1 | Tool-mapping line above the persona for a `cli-codex` lineage |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts` | Modify, only on a failed probe | 1 | One test for the line and its absence on other kinds |
-| `.skilled/skills/cli-external-orchestration/cli-deepseek-harness/SKILL.md` | Modify, only on a failed control | 2 | Tool-mapping requirement in rule 7 |
+| `.skilled/skills/system-cli-orchestration/cli-deepseek-harness/SKILL.md` | Modify, only on a failed control | 2 | Tool-mapping requirement in rule 7 |
 | `.skilled/agents/orchestrate.md` | Modify | 3 | The `Agent:` line of the task template |
 | `.claude/agents/`, `.codex/agents/`, `.pi/agents/`, `.cursor/agents/`, `.devin/agents/`, `.dsh/agents/` | Regenerate | 3 | Runtime copies of `orchestrate.md` |
 | `.skilled/skills/sk-doc/sk-create-agent/SKILL.md` | Modify | 4 | Registry step in the ordered creation workflow |

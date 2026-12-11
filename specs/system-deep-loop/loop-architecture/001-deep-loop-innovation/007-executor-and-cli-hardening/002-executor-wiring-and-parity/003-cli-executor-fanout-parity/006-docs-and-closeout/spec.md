@@ -111,5 +111,5 @@ Close the packet: reconcile the parent to Complete with each phase's delivered o
 <!-- ANCHOR:questions -->
 ## 7. OPEN QUESTIONS
 
-- None. Optional future work: add a one-line "reachable via the deep-loop fan-out" cross-reference to each `cli-external-orchestration/cli-X` SKILL.md, pointing at the frozen 001 matrix.
+- None. Optional future work: add a one-line "reachable via the deep-loop fan-out" cross-reference to each `system-cli-orchestration/cli-X` SKILL.md, pointing at the frozen 001 matrix.
 <!-- /ANCHOR:questions -->

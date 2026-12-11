@@ -102,11 +102,6 @@ Inventory every reference to the model-benchmark deep-loop mode (workflowMode mo
 - Why blocked: Repeated iteration evidence ruled this direction out.
 - Do NOT retry: `benchmark/reports/compiled-routing/**` under sk-doc: historical benchmark reports, KEEP-AS-HISTORY, no edit needed.
 
-### `cli-classifier/README.md` beyond the JEV table has no other mode references. -- BLOCKED (iteration 6, 1 attempts)
-- What was tried: `cli-classifier/README.md` beyond the JEV table has no other mode references.
-- Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: `cli-classifier/README.md` beyond the JEV table has no other mode references.
-
 ### `mode-contracts` under runtime/lib: no mode string present (per master sweep absence). -- BLOCKED (iteration 9, 1 attempts)
 - What was tried: `mode-contracts` under runtime/lib: no mode string present (per master sweep absence).
 - Why blocked: Repeated iteration evidence ruled this direction out.
@@ -171,11 +166,6 @@ Inventory every reference to the model-benchmark deep-loop mode (workflowMode mo
 - What was tried: Editing the guard plugin source: it resolves modes from `mode-registry.json` at runtime.
 - Why blocked: Repeated iteration evidence ruled this direction out.
 - Do NOT retry: Editing the guard plugin source: it resolves modes from `mode-registry.json` at runtime.
-
-### Editing the JEV feature implementations for this deletion: only documentation caller references change. -- BLOCKED (iteration 6, 1 attempts)
-- What was tried: Editing the JEV feature implementations for this deletion: only documentation caller references change.
-- Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: Editing the JEV feature implementations for this deletion: only documentation caller references change.
 
 ### Escalating `cite-drift-redirects.json`: resolved as spec-tree history. -- BLOCKED (iteration 10, 1 attempts)
 - What was tried: Escalating `cite-drift-redirects.json`: resolved as spec-tree history.
@@ -285,8 +275,6 @@ Inventory every reference to the model-benchmark deep-loop mode (workflowMode mo
 - `benchmark/reports/compiled-routing/**` under sk-doc: historical benchmark reports, KEEP-AS-HISTORY, no edit needed. (iteration 5)
 - Treating `cite-drift-redirects.json` as an in-scope reference: verified false positive from the dot wildcard. (iteration 5)
 - Treating the whole `sk-create-benchmark` skill as DELETE: it is a four-family skill; only the model-benchmark family is removed and the shared/other families stay. (iteration 5)
-- `cli-classifier/README.md` beyond the JEV table has no other mode references. (iteration 6)
-- Editing the JEV feature implementations for this deletion: only documentation caller references change. (iteration 6)
 - Treating the sk-prompt/system-deep-loop benchmark reports as editable: they are historical measurements; no edit, KEEP-AS-HISTORY. (iteration 6)
 - Covering `.worktrees/**`/`barter/**` in this inventory: duplicate checkouts; recorded as an explicit scope assumption. (iteration 7)
 - Editing `.cursor`, `.devin`, `.opencode` file copies directly: they are symlinks or generated mirrors. (iteration 7)
@@ -341,7 +329,7 @@ Inventory every reference to the model-benchmark deep-loop mode (workflowMode mo
 <!-- MACHINE-OWNED: END -->
 ## 12. KNOWN CONTEXT
 
-Deep-research fan-out lineage `deepseek` for packet `001-model-benchmark-inventory`. Run is read-only outside its lineage directory. Starting points named by the dispatch: `.skilled/skills/system-deep-loop/` hub surfaces, `.skilled/commands/deep/`, `deep-improvement/` packet, `system-skill-advisor/`, `sk-doc/` (incl. sk-create-benchmark), `cli-external-orchestration/`, runtime mirrors, hooks, bin/, scripts/git-hooks, env examples, READMEs, changelogs, root README.md.
+Deep-research fan-out lineage `deepseek` for packet `001-model-benchmark-inventory`. Run is read-only outside its lineage directory. Starting points named by the dispatch: `.skilled/skills/system-deep-loop/` hub surfaces, `.skilled/commands/deep/`, `deep-improvement/` packet, `system-skill-advisor/`, `sk-doc/` (incl. sk-create-benchmark), `system-cli-orchestration/`, runtime mirrors, hooks, bin/, scripts/git-hooks, env examples, READMEs, changelogs, root README.md.
 
 ### Bounded Context Snapshot
 

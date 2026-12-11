@@ -60,7 +60,7 @@ This is **Phase 11** of the agent-improvement and model-benchmark removal packet
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-The compiled-route sync builds its runtime closure from the authored program under `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/`. Five runtime files were edited without their authored sources: two by the cli-deem removal before this branch, and three by phase 005. So the move simulation fails to resolve `cli-classifier`. Since phase 005 it also fails on `system-deep-loop`, a regression phase 010 recorded as unchanged. The local Python advisor returns nothing for "inspect network waterfall in browser" and sends a deep-research prompt that mentions prompt routing to `sk-prompt`. The broken-move drill still performs the source-tree move, which has already landed, so its setup builds symlink loops and exits 2. Two more defects surfaced while fixing these: the pre-commit phrase gate blocks every commit in a clone without `node_modules`, because the linter loads `js-yaml` before its fail-open guard. And the hook-installer harness still rewrites an installer line that no longer exists.
+The compiled-route sync builds its runtime closure from the authored program under `specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/`. Five runtime files were edited without their authored sources: two by the cli-deem removal before this branch, and three by phase 005. So the move simulation fails to resolve a hub. Since phase 005 it also fails on `system-deep-loop`, a regression phase 010 recorded as unchanged. The local Python advisor returns nothing for "inspect network waterfall in browser" and sends a deep-research prompt that mentions prompt routing to `sk-prompt`. The broken-move drill still performs the source-tree move, which has already landed, so its setup builds symlink loops and exits 2. Two more defects surfaced while fixing these: the pre-commit phrase gate blocks every commit in a clone without `node_modules`, because the linter loads `js-yaml` before its fail-open guard. And the hook-installer harness still rewrites an installer line that no longer exists.
 
 ### Purpose
 Every gate that failed at baseline either passes or is recorded, with its reason, as a status rather than a defect.
@@ -72,7 +72,7 @@ Every gate that failed at baseline either passes or is recorded, with its reason
 ## 3. SCOPE
 
 ### In Scope
-- Authored compiled-routing sources for `system-deep-loop` and `cli-classifier`
+- Authored compiled-routing sources for `system-deep-loop`
 - The local Python scorer and the skill vocabulary it reads
 - `.github/scripts/tests/broken-move-drill.sh`
 - `template-phrase-lint.mjs` and a new fail-open test

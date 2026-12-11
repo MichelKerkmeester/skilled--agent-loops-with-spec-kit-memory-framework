@@ -15,7 +15,7 @@ The hard blockers are:
 - `.opencode` is an active OpenCode namespace and repository-root identity, not only the old source location. [SOURCE: `opencode.json:10-19`; `.opencode/bin/mcp-code-mode-launcher.cjs:19-28`; `.opencode/skills/system-spec-kit/shared/workspace/repo-root.mjs:26-69`]
 - The seven runtimes do not share one consumer shape: Claude/Cursor/Devin have native discovery layouts, Codex/Pi generate dialects, Hermes copies markdown to satisfy its scanner, and OpenCode requires its own project namespace. [SOURCE: `.claude/SYNC.md:24-41`; `.codex/SYNC.md:26-36`; `.hermes/SYNC.md:12-31`; `.opencode/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-runtime-mirrors.cjs:36-47`]
 - Existing hooks and CI scope changes by literal `.opencode` path; a `.skilled`-only change can be rejected, missed, or cause a gate to write the wrong derived output. [SOURCE: `.opencode/scripts/git-hooks/pre-commit:194-250`; `.opencode/scripts/git-hooks/pre-push:121-123`; `.github/workflows/spec-kit-check.yml:5-20`]
-- Global hooks/configuration and user-level runtime state do not move with Git. [SOURCE: `.codex/SYNC.md:16-18`; `.hermes/SYNC.md:8-16`; `.opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:35-36`]
+- Global hooks/configuration and user-level runtime state do not move with Git. [SOURCE: `.codex/SYNC.md:16-18`; `.hermes/SYNC.md:8-16`; `.opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:35-36`]
 
 ## 3. Symlink topology
 
@@ -43,7 +43,7 @@ The runtime-mirror generator computes relative targets from the mirror location 
 | Devin | Nested agents link to `.claude/agents`; skills are discovered from `.opencode/skills`; no mirrored command surface is present. [SOURCE: `.devin/SYNC.md:12-21`; `.devin/SYNC.md:27-39]` | Runtime upstream configurability UNKNOWN. | Keep nested agent layout and a discoverable skill path. |
 | Pi | Generated agents/prompts derive from `.opencode`; `.pi/skills` is a whole-tree link and Pi has native extensions. [SOURCE: `.pi/SYNC.md:12-35`; `.pi/SYNC.md:80-87]` | The checked-in generators are path-specific; global Pi state is external. | Change generators and project/global skill relationship. |
 | Hermes | Skills are generated markdown-only copies; agents link to `.opencode/agents`; project trust/plugins/MCP remain user-level. [SOURCE: `.hermes/SYNC.md:8-16`; `.hermes/SYNC.md:22-44]` | Skill generator has source/output environment overrides, but rendered canonical text retains `.opencode`; Hermes direct-root support is UNKNOWN. | Keep real copies for skills and maintain user-level registrations. |
-| OpenCode | Project agents, skills, plugins and MCP are resolved through `.opencode`; user agents fall back to `~/.opencode/agents`. [SOURCE: `.opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:21-36]` | Upstream alternate project-root configurability is UNKNOWN. | `.opencode` must remain a working compatibility namespace unless the upstream contract proves otherwise. |
+| OpenCode | Project agents, skills, plugins and MCP are resolved through `.opencode`; user agents fall back to `~/.opencode/agents`. [SOURCE: `.opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:21-36]` | Upstream alternate project-root configurability is UNKNOWN. | `.opencode` must remain a working compatibility namespace unless the upstream contract proves otherwise. |
 
 The repository does not contain the upstream discovery implementations for all seven runtimes. Therefore “all seven can be configured to consume `.skilled` directly” is UNKNOWN. The missing evidence is version-specific loader documentation or source for each installed CLI, not another repository grep. [SOURCE: `.codex/SYNC.md:16-18`; `.cursor/SYNC.md:12-39`; `.hermes/SYNC.md:8-16`]
 
@@ -55,7 +55,7 @@ The minimum compatibility surface is therefore:
 
 - `.opencode/bin/mcp-code-mode-launcher.cjs` and its adjacent resolver library. [SOURCE: `.opencode/bin/mcp-code-mode-launcher.cjs:11-28`]
 - `.opencode/skills/mcp-code-mode/mcp-server/package.json` and the built `dist/index.js`, with the install/build contract producing `node_modules` and `dist`. [SOURCE: `.opencode/commands/doctor/assets/doctor-mcp-install.yaml:97-113`; `.gitignore:49-53`]
-- `.opencode/agents`, `.opencode/skills`, `.opencode/plugins` and hook/configuration paths that OpenCode resolves as project surfaces. [SOURCE: `.opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:21-36`; `.opencode/plugins/README.md:14-20`]
+- `.opencode/agents`, `.opencode/skills`, `.opencode/plugins` and hook/configuration paths that OpenCode resolves as project surfaces. [SOURCE: `.opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:21-36`; `.opencode/plugins/README.md:14-20`]
 - The `.opencode/skills/system-spec-kit/SKILL.md` root sentinel used by repository-root discovery. [SOURCE: `.opencode/skills/system-spec-kit/shared/workspace/repo-root.mjs:26-69`]
 
 A symlink can satisfy a path lookup only where the consumer follows links. The repository does not prove that every OpenCode plugin/scanner path treats a whole-directory link identically; the plugin loader uses a flat glob over `.opencode/plugins/`, so the directory and its direct module entries must remain visible. [SOURCE: `.opencode/plugins/README.md:14-20`]
@@ -94,7 +94,7 @@ Hermes keeps provider, trust, plugins, MCP and shell-hook configuration under `~
 
 Pi’s project manifest says global `~/.pi/agent` configuration is symlinked and that project `.pi/` overrides it, while its project skills derive from `.opencode/skills`. [SOURCE: `.pi/SYNC.md:30-35`]
 
-OpenCode falls back to user agents under `~/.opencode/agents` and stores user-level session state under `~/.opencode/state`. [SOURCE: `.opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:35-36`; `.opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:383-385`]
+OpenCode falls back to user agents under `~/.opencode/agents` and stores user-level session state under `~/.opencode/state`. [SOURCE: `.opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:35-36`; `.opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:383-385`]
 
 The repository’s hook installer computes paths under `.opencode/hooks/git`, and prepare-commit-msg computes the allocator under `$REPO_ROOT/.opencode/skills/sk-git`. [SOURCE: `.opencode/hooks/git/install-hooks.sh:5-18`; `.opencode/scripts/git-hooks/prepare-commit-msg:39-49`]
 
@@ -130,7 +130,7 @@ These are design constraints, not a cutover sequence:
 2. Model the topology by consumer shape: symlink, generated copy, generated dialect, real fork, or fixed runtime namespace. [SOURCE: `.claude/SYNC.md:24-41`; `.codex/SYNC.md:26-36`; `.hermes/SYNC.md:12-31`]
 3. Change generator owners before trusting their outputs, and regenerate each artifact family through its named command. [SOURCE: `.opencode/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-runtime-mirrors.cjs:145-160`; `.opencode/skills/system-spec-kit/runtime/cli/retrieval/generate-trigger-index.mjs:26-31`; `.opencode/skills/system-deep-loop/runtime/scripts/compile-command-contracts.cjs:691-706`]
 4. Treat `.skilled` as a new gate/CI input while retaining `.opencode` path filters for compatibility consumers. [SOURCE: `.opencode/scripts/git-hooks/pre-commit:14-27`; `.github/workflows/spec-kit-check.yml:5-20`]
-5. Keep an explicit external-state checklist and an UNKNOWN register; repository-local edits cannot update user-global hooks, trust/config files or runtime state. [SOURCE: `.codex/SYNC.md:16-18`; `.hermes/SYNC.md:8-16`; `.opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:35-36`]
+5. Keep an explicit external-state checklist and an UNKNOWN register; repository-local edits cannot update user-global hooks, trust/config files or runtime state. [SOURCE: `.codex/SYNC.md:16-18`; `.hermes/SYNC.md:8-16`; `.opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:35-36`]
 
 ## Eliminated Alternatives
 

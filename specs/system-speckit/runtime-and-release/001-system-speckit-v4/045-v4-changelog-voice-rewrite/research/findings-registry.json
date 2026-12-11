@@ -426,12 +426,6 @@
       "sources": []
     },
     {
-      "id": "finding-1-15-the-framing-is-already-false-the-same-section-s-later-bullets-and-the-glance-lis",
-      "text": "The framing is already false: the same section's later bullets and the glance list (lines 45–46) do record jev and orca, and the rewrite commit `7076dba64b` is itself inside the counted range but is recorded in the document.",
-      "addedAtIteration": 1,
-      "sources": []
-    },
-    {
       "id": "finding-1-16-this-is-a-draft-workflow-residue-raw-commit-hash-narration-60f0e91764-8b2b831184",
       "text": "This is a draft-workflow residue: raw commit-hash narration (`60f0e91764`, `8b2b831184`, `c34e1bd73b`, `3182db…`-style ids) that belongs in the 033 packets, not in reader-facing release notes.",
       "addedAtIteration": 1,
@@ -457,7 +451,7 @@
     },
     {
       "id": "finding-2-3-orchestrating-other-ais-line-310-seven-separate-cli-orchestrator-skills-became-o",
-      "text": "`Orchestrating Other AIs` line 310: \"Seven separate CLI-orchestrator skills became one hub\", line 313: \"The seven CLI-orchestrator skills live under one `cli-external-orchestration` hub\", line 274: \"any of the seven external CLIs\" with a seven-name list, and line 45: the hub keeps \"seven workflow modes\".",
+      "text": "`Orchestrating Other AIs` line 310: \"Seven separate CLI-orchestrator skills became one hub\", line 313: \"The seven CLI-orchestrator skills live under one `system-cli-orchestration` hub\", line 274: \"any of the seven external CLIs\" with a seven-name list, and line 45: the hub keeps \"seven workflow modes\".",
       "addedAtIteration": 2,
       "sources": []
     },

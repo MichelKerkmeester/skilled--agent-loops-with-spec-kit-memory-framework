@@ -200,7 +200,7 @@
     ],
     "causal_summary": "The Open Design transport (`sk-design-mcp-open-design` skill + `opendesign` MCP server registration in `.utcpconfig.json` + `od` CLI wiring) is being retired by operator decision",
     "created_at": "2026-08-10T08:15:00Z",
-    "last_save_at": "2026-11-13T13:14:43.138Z",
+    "last_save_at": "2026-12-11T15:08:53.012Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,14 +210,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:7a6fa0dc99e6b2c92a52fa65b4ca943308392a616a14ac920e4d7eb9a3ec4f0c",
+    "source_fingerprint": "sha256:3092af56f6d71bfdaa43052d0d5dcb7bbec91c9409d29d6eb3f07f1df0f06136",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "711b15872a88c81abc6d329997cb415e805c36545f78f7d3ba2e51c689688f92",
-      "plan.md": "f4163ed079c196ba0c9c8c57eb8ce21614498887dd3facb8979c136a8936ecb5",
-      "tasks.md": "5a840362fd82a54a5b6b35cefb7b58a79fc7306f2a9fa396218dfc641b3496fa",
+      "spec.md": "3000102302c1b92c32001c2633ccd1c3695a0bb6f7d4a5d61a897d9d2e33dee7",
+      "plan.md": "2c67d484adbbec2acde3b8155be2aa7d0d516a276f1e01906c3358a318a3ba47",
+      "tasks.md": "88d4c920be40b08eb1b37a7321aad2751d6a7f7aa29a57741e5a4d98cde9e682",
       "decision-record.md": "b8ecfcb12416fac54b63d7a0e8a31e09e2da57e7c9972ed2bfc5cfd2632976e3",
-      "implementation-summary.md": "66760eb7ada4b832c0f9a0ae7883e4de5aac17aafe0eaa3d20ff1a68407dbfd6"
+      "implementation-summary.md": "3a1bd8232e96917984236a90030ef190df566a755c53d2ba98f61a27efb6446a"
     },
     "last_active_child_id": null,
     "last_active_at": null

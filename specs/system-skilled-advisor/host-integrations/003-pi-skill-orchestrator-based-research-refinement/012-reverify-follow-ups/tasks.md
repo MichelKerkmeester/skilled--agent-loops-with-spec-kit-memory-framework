@@ -45,7 +45,7 @@ contextType: "implementation"
 - [x] T004 Reword cli-devin NEVER rule 1 and ESCALATE IF rule 4 so one approval covers a task, and set the version to 1.4.5.0 (FU1)
 - [x] T005 Write the cli-devin 1.4.5.0 release entry (FU1)
 - [x] T006 Rebuild the cli-devin Hermes copy in a scratch folder and copy back only that file (FU1)
-- [x] T007 Re-mint the `cli-external-orchestration` runtime manifest and resync its authored copy (FU1)
+- [x] T007 Re-mint the `system-cli-orchestration` runtime manifest and resync its authored copy (FU1)
 - [x] T008 Add a teardown to CP-003 step 1, with its expected signal and failure row (FU2)
 - [x] T009 Remove CP-004 sections 6 and 7 (FU3)
 - [x] T010 Write the 2026-09-27 scenario 457 record and its index row (FU4)

@@ -25,7 +25,7 @@
 - .opencode/plugins/ARCHITECTURE.md
 - .pi/extensions/README.md
 - .dsh/SYNC.md
-- .skilled/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md
+- .skilled/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md
 - .skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md
 - .skilled/changelog/skilled/v4.0.2.1.md
 - .claude/settings.json

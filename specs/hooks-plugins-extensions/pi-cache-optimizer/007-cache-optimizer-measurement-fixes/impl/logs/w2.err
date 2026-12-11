@@ -134,7 +134,7 @@ exec
   "results": [
     {
       "matchClass": "query-containment",
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/references/native-skills-and-extensions.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/references/native-skills-and-extensions.md",
       "phrases": [
         "pi extensions"
       ],
@@ -161,7 +161,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md",
       "phrases": [
         "claude code plan mode read only"
       ],

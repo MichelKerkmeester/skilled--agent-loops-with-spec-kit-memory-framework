@@ -46,7 +46,7 @@
       "tasks.md",
       "implementation-summary.md",
       "research/research.md",
-      ".opencode/skills/cli-external-orchestration/cli-codex/SKILL.md"
+      ".opencode/skills/system-cli-orchestration/cli-codex/SKILL.md"
     ],
     "entities": [
       {
@@ -82,7 +82,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-codex/SKILL.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-codex/SKILL.md",
         "source": "derived"
       },
       {
@@ -196,7 +196,7 @@
     ],
     "causal_summary": "Before building an Obsidian mode we do not know Obsidian's real automation surface: whether there is a first-party CLI, which community CLIs exist and are maintained, which MCP servers exist and how they authenticate (Local REST API token vs direct vault filesystem), and whether any of it works headlessly without the desktop app running",
     "created_at": "2026-08-02T05:50:26Z",
-    "last_save_at": "2026-11-21T07:55:09.906Z",
+    "last_save_at": "2026-12-11T15:08:51.018Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,12 +206,12 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:eaefd9cb6a7b2a075359d5accf029eab3c478fb2def6b996a565cc8738da92d1",
+    "source_fingerprint": "sha256:f70be0b72cb4c135fcf048b7dd8969d5623329734b9ec9c56b5803a7c07c7aad",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "36f485787b832a26a983fcd163cc2a27fc9eabf9ee09ab8b84527af3a54922e2",
+      "spec.md": "48192fc04a0e135075e6531f0452352c3ea2f04527392bf3c94f1becc98b3052",
       "plan.md": "920814bef1060a98f050d692d0f2233d6a3e8c6b22a033e90a2a6c912b8324b0",
-      "tasks.md": "22b304ffe41adcd9c7e6728775a01694872e8f22fbfe42403fbda325ecf7e413",
+      "tasks.md": "b8bf2e69d2dfe790ea06b041265b7828c9f7f99ef588ee1711f44bbb84a331cb",
       "implementation-summary.md": "82dd2c0da671aab07994eb1585b1dea814cf427aebb1de2a6e632014f73eac06",
       "research/research.md": "97e3a6488cafa7ef795c4a91feba8001d1c3e2734cc15b76302b5d9c84fe8c41"
     },

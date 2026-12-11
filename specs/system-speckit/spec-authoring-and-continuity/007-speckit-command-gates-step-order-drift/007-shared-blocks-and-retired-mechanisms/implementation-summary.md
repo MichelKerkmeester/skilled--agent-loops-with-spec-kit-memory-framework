@@ -79,7 +79,7 @@ What no step used is gone: the four preflight and postflight scoring steps with 
 | `.skilled/skills/system-spec-kit/command-metadata.json` | Modified | The include is a load resource for plan, implement and complete, beside the save tail |
 | `.opencode/plugins/tests/speckit-goal-offer-contract.test.cjs` | Modified | Pins `packet_goal` once in the include and the pointer in each workflow |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/test-phase-command-workflows.js` | Modified | The `create.sh --phase` assertion reads the include and requires the pointer in plan and complete |
-| `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md`, `manual-testing-playbook.md` | Modified | The scenario commands and source rows name the include |
+| `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md`, `manual-testing-playbook.md` | Modified | The scenario commands and source rows name the include |
 | `.skilled/skills/system-spec-kit/feature-catalog/tooling-and-scripts/spec-folder-literal-naming-ai-derived-slugs.md` | Modified | One source row names the include as the home of the literal phase names activity |
 <!-- /ANCHOR:what-built -->
 

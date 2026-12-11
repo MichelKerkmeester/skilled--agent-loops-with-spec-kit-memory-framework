@@ -88,7 +88,7 @@ The Devin entry is a symlink to the implementation linked above. Devin's registr
 | [Stdin helper](../../skills/system-spec-kit/runtime/hooks/lib/hook-adapter-shared.mjs) | Provides `readStdin` for the adapter. |
 | [Write-target core](../../skills/system-spec-kit/runtime/hooks/lib/spec-gate/spec-gate-core.mjs) | Exposes `isExemptTargetPath` for write requests. |
 | [Dispatch rules core](../cli-dispatch/lib/dispatch-rule-checks.mjs) | Exposes `readHardRules` and `evaluate` for command requests. |
-| [CLI hard-rules file](../../skills/cli-external-orchestration/cli-opencode/hard-rules.json) | Holds the rules the adapter checks for exec requests. |
+| [CLI hard-rules file](../../skills/system-cli-orchestration/cli-opencode/hard-rules.json) | Holds the rules the adapter checks for exec requests. |
 | [Hook switch resolver](../shared/hook-flags.cjs) | Resolves the concern switch and master switch. |
 | [Devin hook settings](../../../.devin/hooks.v1.json) | Registers the `PermissionRequest` adapter. |
 | [Policy tests](../../skills/system-spec-kit/runtime/tests/hooks/permission-request-policy.test.mjs) | Checks the allow and deny cases for the adapter. |

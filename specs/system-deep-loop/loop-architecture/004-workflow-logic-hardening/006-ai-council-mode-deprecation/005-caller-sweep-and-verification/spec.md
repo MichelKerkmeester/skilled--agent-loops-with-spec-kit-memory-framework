@@ -37,7 +37,7 @@ contextType: "general"
 
 This is **Phase 5** of the ai-council mode deprecation, which retires `ai-council` as a `system-deep-loop` mode and keeps the council as a standalone agent.
 
-**Scope Boundary**: Callers outside the hub, the runtime and the advisor: `system-spec-kit`, `cli-external-orchestration`, `sk-doc`, `sk-prompt`, `.skilled/hooks/`, `.skilled/bin/`, `.opencode/plugins/`, `.github/`, `.env.example`, root `README.md` and the index and playbook files, plus the final verification of the whole phase.
+**Scope Boundary**: Callers outside the hub, the runtime and the advisor: `system-spec-kit`, `system-cli-orchestration`, `sk-doc`, `sk-prompt`, `.skilled/hooks/`, `.skilled/bin/`, `.opencode/plugins/`, `.github/`, `.env.example`, root `README.md` and the index and playbook files, plus the final verification of the whole phase.
 
 **Dependencies**:
 - Child 004 is Complete, so the hub, the runtime and the advisor are at two modes.
@@ -99,7 +99,7 @@ Run from the repository root at `81faa4614c` on 2026-11-14. 276 files outside `s
 | `.skilled/skills/system-spec-kit/shared/gate-3-classifier.ts` | Modify | Resume phrase names `/speckit:ai-council` |
 | `.skilled/hooks/task-dispatch/lib/dispatch-guard.cjs`, `.opencode/plugins/tests/system-deep-loop-guard.test.cjs` | Modify | No deep council command or mode |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/` council tests of packet scripts, `test-council-matrix.sh` | Delete | They test deleted scripts |
-| Live docs in `cli-external-orchestration/`, `sk-doc/`, `sk-prompt/`, `.skilled/bin/`, `.skilled/skills/README.txt`, command readmes and doctor scenarios | Modify | No deep council command or mode |
+| Live docs in `system-cli-orchestration/`, `sk-doc/`, `sk-prompt/`, `.skilled/bin/`, `.skilled/skills/README.txt`, command readmes and doctor scenarios | Modify | No deep council command or mode |
 | `.github/workflows/`, `.env.example`, `README.md` | Modify | Live path filters, two variables removed, council described as an agent |
 | `.skilled/skills/system-spec-kit/runtime/data/trigger-index.json` and its sidecar fixtures | Regenerate | No packet path |
 | `../scratch/gate-baseline.md` | Modify | Final column for every gate |

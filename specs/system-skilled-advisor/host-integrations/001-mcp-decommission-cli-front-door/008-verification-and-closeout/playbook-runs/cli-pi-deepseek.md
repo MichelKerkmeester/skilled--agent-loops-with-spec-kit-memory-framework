@@ -360,7 +360,7 @@ Reran with a schema-valid payload (the historical MCP tool call is now the CLI c
 
 ```text
 queryType: hub_skills   minInbound: 1   row_count: 10
-ids: ['sk-code', 'cli-external-orchestration', 'system-spec-kit', 'sk-doc', 'sk-git',
+ids: ['sk-code', 'system-cli-orchestration', 'system-spec-kit', 'sk-doc', 'sk-git',
       'sk-prompt', 'system-deep-loop', 'mcp-code-mode', 'mcp-tooling', 'sk-design']
 BYTES=89028
 ```
@@ -375,7 +375,7 @@ Query-type metadata is present and the row count respects `limit: 10`. Observati
 "warnings": [
   "WEIGHT-BAND: sk-communication siblings sk-doc weight 0.3 outside recommended band [0.4, 0.6]",
   "SYMMETRY: sk-communication has sibling sk-code, but sk-code missing sibling sk-communication",
-  "DERIVED-FRESHNESS: cli-external-orchestration derived block has no sanitizer_version (schema v2 requires sanitizeSkillLabel:v1); re-run derived sync",
+  "DERIVED-FRESHNESS: system-cli-orchestration derived block has no sanitizer_version (schema v2 requires sanitizeSkillLabel:v1); re-run derived sync",
   ... 16 more DERIVED-FRESHNESS / WEIGHT-BAND / SYMMETRY entries
 ]
 ```

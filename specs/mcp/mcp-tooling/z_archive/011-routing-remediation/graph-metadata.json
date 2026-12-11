@@ -205,7 +205,7 @@
     ],
     "causal_summary": "The phase-007 deep review (`.opencode/specs/mcp-tooling/007-mcp-tooling-parent/007-routing-benchmark-and-review/review-report.md`) issued a FAIL, release-blocking verdict on the mcp-tooling hub routing surface",
     "created_at": "2026-07-16T16:50:35Z",
-    "last_save_at": "2026-11-21T07:55:09.866Z",
+    "last_save_at": "2026-12-11T15:08:51.012Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +216,13 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:7691c60d7b90435d0bdf085ddd099f51355c1f68afd50a090cbb26112b7f726b",
+    "source_fingerprint": "sha256:c8d423e9f32a477fc80fb64e6dc37a7a2847d91df9954659d9071c49461d4db0",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "45d0f94277d66e3328c51549cf8636f70832b27f2e51ebde39ba451c1232c314",
-      "plan.md": "167ad3c188cb7028e01aa717022ff70a381f3cd304ed518cfbc7e2a4194424d3",
+      "spec.md": "d292b292b1b28cf84fc5955686e309afc02e1cb9561e141c57127d2a069f7401",
+      "plan.md": "2afda626257101e5815c2b462177d8cdb97f386a41659a807e38e4fc3a030095",
       "tasks.md": "6e375dff8a58a3e5884fad66a6072bb9355e6d3a6fdbaa86bcf6395bab997a80",
-      "decision-record.md": "78a5b8aa91d57a004d6f160aa0c1f954290654639b00110e66dd10da7353b5c2",
+      "decision-record.md": "373380badfc79360c4b38b9a252d8e1be94bd80a997973f1b489b32f588ad42e",
       "implementation-summary.md": "fabe6384af09a3672552857c41665990a10b4942460e9c426a10ab039bd24b38",
       "research/research.md": "37553967cbf2d1055e925cbdaab944a29d0af99021e68ae04d2ed87c575be9a0"
     },

@@ -26,8 +26,6 @@ driver exit=0
 012-retry2 {'attempt': 3, 'problem': 'fact check', 'items': ['changed (correct it): The condition “as each unit needed” originally qualifies the listed edits. In the rewrite, “Adds the frontmatter version key to older changelog entries” is unconditional, and “It does so as each unit needed” has an unclear antecedent.']}
 ## wave-verify
 {"listed":98,"keep":69,"restored":26,"missing":0,"problems":3}
-PROBLEM .skilled/skills/cli-classifier/cli-jev/changelog/v0.1.1.0.md: the saved original is not the file at HEAD
-PROBLEM .skilled/skills/cli-classifier/cli-jev/changelog/v0.1.4.0.md: the saved original is not the file at HEAD
 PROBLEM .skilled/skills/sk-prompt/changelog/v1.4.0.0.md: the saved original is not the file at HEAD
 ## pilot files against HEAD
 git diff --quiet exit=0

@@ -55,7 +55,7 @@ This is **Phase 8** of the hook library cleanup. The operator reported a session
 <!-- FILL: State the problem in two sentences: what breaks, and for whom. GOOD: The rotate-logs script never deletes old archives, so a host that copies `logs/archive` fills its disk. WEAK: The script has issues with output. -->
 
 ### Problem Statement
-Every rendered Claude hook starts with `{ [ -e .skilled ] || exit 0; }`, and the user-level copy of the hooks runs in every folder a Claude session starts in. The home folder keeps `~/.skilled/.labels`, the Jev label store, so the guard passes there, the adapter path does not exist and each hook prints the drift notice.
+Every rendered Claude hook starts with `{ [ -e .skilled ] || exit 0; }`, and the user-level copy of the hooks runs in every folder a Claude session starts in. The home folder keeps `~/.skilled/.labels`, the operator's label store, so the guard passes there, the adapter path does not exist and each hook prints the drift notice.
 
 ### Purpose
 A Skilled hook copied into the user settings stays silent in any folder that is not a Skilled checkout, and still reports drift inside one.
@@ -98,7 +98,7 @@ Error: Cannot find module '/private/var/folders/.../.skilled/skills/system-spec-
 ### Out of Scope
 - Rewriting `~/.claude/settings.json` - it lives outside the repository. The session-start sync refreshes it when `SYSTEM_CLAUDE_USER_HOOK_SYNC_ENABLED` is set, or the operator runs the sync by hand.
 - Sessions started before phase 3 that still run renamed adapter names - a restart fixes them, and no file change can.
-- Moving `~/.skilled/.labels` - it is the operator's Jev data.
+- Moving `~/.skilled/.labels` - it is the operator's label data.
 
 ### Files to Change
 

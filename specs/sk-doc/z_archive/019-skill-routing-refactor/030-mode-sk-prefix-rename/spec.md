@@ -56,7 +56,7 @@ single exception is a mode that deliberately shares a packet with another.
 
 ### Out of Scope
 
-- `cli-external-orchestration`, `mcp-tooling` and `system-deep-loop`. Their packets already carry
+- `system-cli-orchestration`, `mcp-tooling` and `system-deep-loop`. Their packets already carry
   meaningful prefixes, and doubling them would read worse than what they have.
 - Any change to what a mode does, which resources it loads, or how it is scored.
 

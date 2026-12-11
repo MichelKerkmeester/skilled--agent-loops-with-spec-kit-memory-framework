@@ -157,7 +157,7 @@ Summary of aggregate file scope. Per-phase detail lives in child plans.
 - **Ordering is load-bearing.** Nothing is deleted in phase 005 until phase 003 has a proven replacement and phase 004 has repointed every caller at it. Deleting earlier would leave Gate 2 routing without a mechanism, which is the one outcome this packet exists to prevent.
 - **The rename waits for the removal.** Phase 006 runs after 005 so the move carries a tree that no longer contains a transport, and the rename diff stays mechanical instead of hiding deletions.
 
-- **Implementation runs on DeepSeek V4.1 Flash at max thinking, through the LLM Gateway provider, dispatched by cli-pi.** The dispatch form is `pi --provider llmgateway --model llmgateway/deepseek-v4.1-flash --thinking max`; the gateway takes the bare model id and rejects a provider-prefixed one. Read `.opencode/skills/cli-external-orchestration/cli-pi/SKILL.md` before composing any brief for it. Briefs stay short, name one change, and carry literal text rather than description.
+- **Implementation runs on DeepSeek V4.1 Flash at max thinking, through the LLM Gateway provider, dispatched by cli-pi.** The dispatch form is `pi --provider llmgateway --model llmgateway/deepseek-v4.1-flash --thinking max`; the gateway takes the bare model id and rejects a provider-prefixed one. Read `.opencode/skills/system-cli-orchestration/cli-pi/SKILL.md` before composing any brief for it. Briefs stay short, name one change, and carry literal text rather than description.
 ### Phase Handoff Criteria
 
 | From | To | Criteria | Verification |

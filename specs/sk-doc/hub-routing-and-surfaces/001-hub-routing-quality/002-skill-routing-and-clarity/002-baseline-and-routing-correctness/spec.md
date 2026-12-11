@@ -75,7 +75,7 @@ Before any edit every gate passed (scratch/baseline.md). Measured defects: sk-co
 - Recount the unconfirmed drift numbers in the research (per-executor vocabulary, sk-doc trigger terms) and record them as fixtures.
 - Fix system-skill-advisor's discovery roots, its `hooks/` coverage and its `HOOK` leaf membership.
 - Make sk-code `ROUTER.md` §2 and §9 list the same intents.
-- Close the mcp-obsidian stage-one and stage-two gap, align cli-jev's default resource with its hub, update `shared-smart-router.md` from six to seven providers, and remove the retired benchmark claim in cli-external-orchestration.
+- Close the mcp-obsidian stage-one and stage-two gap, update `shared-smart-router.md` from six to seven providers, and remove the retired benchmark claim in system-cli-orchestration.
 
 ### Out of Scope
 - Any change to where routing lives - phase 003 owns the canon

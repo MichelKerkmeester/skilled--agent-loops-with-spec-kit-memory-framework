@@ -44,9 +44,9 @@
       ".skilled/skills/system-deep-loop/runtime/scripts/lib/cli-guards.cjs",
       ".skilled/skills/system-deep-loop/runtime/tests/unit/executor-audit.vitest.ts",
       ".skilled/skills/system-deep-loop/runtime/tests/unit/cli-guards-needs-input.vitest.ts",
-      ".skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md",
-      ".skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md",
+      ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
       ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md",
       ".vibe/agents/orchestrate.toml"
     ],
@@ -108,13 +108,13 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md",
         "source": "derived"
       },
       {
         "name": "providers-and-models.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
         "source": "derived"
       },
       {
@@ -198,7 +198,7 @@
     ],
     "causal_summary": "Mistral bills a Vibe budget and an API budget separately",
     "created_at": "2026-11-15T16:05:23Z",
-    "last_save_at": "2026-11-15T17:44:58.697Z",
+    "last_save_at": "2026-12-11T15:08:49.311Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -208,14 +208,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:bdb59579168e95e39e133046b50366bba35dffdd47fdb0bf074ade6110bfeb11",
+    "source_fingerprint": "sha256:925bd8922fb81013ff446587eace70e7bbf7f145317e221f6e368c32dabe389b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "1d2667c47e737b74baa362fc9605853e09dff30a10723a59a712506c1cd72d6a",
+      "spec.md": "47bedfbc88aab92800b9942270dff362904ab6bb5bf44af41f3bdee8a23e2c74",
       "plan.md": "aa4a3022570423f3fd7dcce98b33dfaa87320de12643d7183b6f8499ab5d4f23",
       "tasks.md": "47127d0d8105ca1f9731a77302803c6dbf197c1631f69cd870a169c1454b4f80",
       "decision-record.md": "4cecb46d6635e9a66e7a535d9ade0dfc1de5000040ae0a7e8366b64531732fe2",
-      "implementation-summary.md": "b96fc617251bf56e5defa47aea5689bc5a653291c8881bce9d9dffa83978baa8"
+      "implementation-summary.md": "568978a5614237f7ad08a371a7803982f0855bdfdb8e71cad258e7bdc79040b2"
     },
     "last_active_at": null
   }

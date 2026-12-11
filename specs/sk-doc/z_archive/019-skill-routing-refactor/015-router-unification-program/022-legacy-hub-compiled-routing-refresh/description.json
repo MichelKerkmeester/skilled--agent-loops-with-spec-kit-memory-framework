@@ -1,12 +1,12 @@
 {
   "level": 2,
   "specFolder": "sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/022-legacy-hub-compiled-routing-refresh",
-  "description": "The class-H hubs `system-deep-loop` and `cli-external-orchestration` are serving routing through the legacy path with stale compiled manifests;",
+  "description": "The class-H hubs `system-deep-loop` and `system-cli-orchestration` are serving routing through the legacy path with stale compiled manifests;",
   "keywords": [
     "class-h",
     "hubs",
     "system-deep-loop",
-    "cli-external-orchestration",
+    "system-cli-orchestration",
     "serving",
     "routing",
     "legacy",

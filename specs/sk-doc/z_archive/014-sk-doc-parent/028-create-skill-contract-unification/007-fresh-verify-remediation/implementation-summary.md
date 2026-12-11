@@ -46,7 +46,7 @@ All 11 were remediated and re-verified.
 
 Fixed:
 - **5 surgical** (exact edits): create-flowchart + create-manual-testing-playbook broken asset paths; code-webflow RESOURCE_MAP missing commas; system-skill-advisor dup keyword / missing codex; deep-alignment json-in-markdown-guard.
-- **6 via fresh GPT-5.6 LUNA MAX** (investigation-heavy): code-quality checklist paths; code-review pseudocode placeholder; mcp-click-up config/auth/namespace drift; system-deep-loop hub missing the 8th alignment mode; sk-doc hub missing create-diff/create-changelog; cli-external-orchestration stale cli-codex metadata.
+- **6 via fresh GPT-5.6 LUNA MAX** (investigation-heavy): code-quality checklist paths; code-review pseudocode placeholder; mcp-click-up config/auth/namespace drift; system-deep-loop hub missing the 8th alignment mode; sk-doc hub missing create-diff/create-changelog; system-cli-orchestration stale cli-codex metadata.
 - **Followup — surface validator**: `package_skill.py` now branches on `packetKind: surface`, so the two surface packets pass `--check --strict` natively instead of needing a manual exemption.
 
 Shipped commits: `c3352a176a` (surface validator), `6ff2546493` (fleet remediation).

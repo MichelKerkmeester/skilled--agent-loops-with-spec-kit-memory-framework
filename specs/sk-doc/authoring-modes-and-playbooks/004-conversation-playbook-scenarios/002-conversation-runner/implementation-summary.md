@@ -114,7 +114,7 @@ Implementation workers wrote the code: DeepSeek through cli-pi while Luna's quot
    - Other fixes: stale leaf aliases, four missing section separators, one stale intent list, one unsynced root prompt, one wrong runner path, and one changelog line.
    
    Findings left open:
-   - A request to play a conversation scenario that names a runtime routes to `cli-external-orchestration`.
+   - A request to play a conversation scenario that names a runtime routes to `system-cli-orchestration`.
    - Two compiled-vocabulary gaps for the conversation phrases.
    - No suite case for a declared question that never appears.
    - A tmux-less suite still prints PASS.

@@ -52,7 +52,7 @@
       "scratch/plugin-harness-output.txt",
       "scratch/gate-summary.txt",
       ".opencode/plugins/tests/goal-doc-contract.test.cjs",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md"
+      ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md"
     ],
     "entities": [
       {
@@ -142,7 +142,7 @@
       {
         "name": "goal-hook.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md",
         "source": "derived"
       },
       {
@@ -202,7 +202,7 @@
     ],
     "causal_summary": "Phase 14 left three loose ends",
     "created_at": "2026-10-24T19:03:21Z",
-    "last_save_at": "2026-11-10T05:26:00.575Z",
+    "last_save_at": "2026-12-11T15:08:53.574Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,13 +212,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2f879e094997fb517eb0b18f7818dc9099f3e7c80d4de2305bf59a58ad9306e5",
+    "source_fingerprint": "sha256:6f90f2a02b3a122d98f814ebb42f652a06b4db806b3fdb8608a5d81f45e8e051",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "7c692ae183f754b6b254aaad3e9c440ab6438513412488f5165cc5774b654a5c",
       "plan.md": "dcb100f1ae9438e78a8387204d8739cf8cdf5723245a884e07aa1f2b7998cdaa",
       "tasks.md": "0f74d7fb173c3978aec39a57e22a3e9dd2becdfb20f4304957b93a918abe83ee",
-      "implementation-summary.md": "6c61d3d61d513056d1515747a6fb430152caf055f98bf2b8a3c926056478e9ea"
+      "implementation-summary.md": "8ede44fae3a14605a9693cdf4ba5ba2df79dd10be052ccd024c36f8fe4e40bad"
     },
     "last_active_at": null
   }

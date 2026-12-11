@@ -80,7 +80,7 @@ Overlay (advisory):
 | `system-deep-loop/SKILL.md`, `mode-registry.json`, `ROUTER.md`, `hub-router.json`, `leaf-manifest.json` | reviewed (it3) | F005 |
 | `deep-review/SKILL.md` + `references/**` | reviewed (it1, it3) | F003 |
 | `deep-research/references/protocol/loop-protocol.md` | reviewed (it2) | F004 |
-| `cli-external-orchestration/SKILL.md` + `mode-registry.json` | reviewed (it3) | 7/7 modes resolve |
+| `system-cli-orchestration/SKILL.md` + `mode-registry.json` | reviewed (it3) | 7/7 modes resolve |
 | `sk-code/SKILL.md` + `mode-registry.json` | reviewed (it3) | 6/6 modes resolve |
 | `.opencode/.claude/.pi/.codex` agent mirrors (4 agents) | reviewed (it4) | parity pass |
 | `feature-catalog/fanout-write-containment/*` | reviewed (it4) | pass |
@@ -92,5 +92,5 @@ Overlay (advisory):
 - maxIterations: 5 (lane cap; stopPolicy max-iterations, convergence off) — reached; stopReason `maxIterationsReached`.
 - convergenceThreshold: 0.10 (telemetry only)
 - severityThreshold: P2
-- Non-Goals: no line-by-line re-review of the seven original fixes and six remediations; no surfaces outside deep-loop, cli-external-orchestration, sk-code, and the repo rules; no implementation or fixes — findings only.
+- Non-Goals: no line-by-line re-review of the seven original fixes and six remediations; no surfaces outside deep-loop, system-cli-orchestration, sk-code, and the repo rules; no implementation or fixes — findings only.
 - Stop Conditions: 5 iterations completed → synthesis; P0 findings do not halt the loop (max-iterations policy); 3 consecutive failures or state corruption → halt and report. None triggered.

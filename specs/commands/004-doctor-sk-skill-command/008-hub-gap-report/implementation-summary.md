@@ -96,7 +96,7 @@ The report reuses the doctor family's existing checkers instead of adding new on
 
 The command surfaces changed through sk-doc's router/presentation split: the router routes and names the flag, the presentation owns the table and the footer wording, and the workflow YAML owns the behavior. `route-validate.sh` confirms the flag is declared, the workflow runs the engine, and the route stays read-only.
 
-The proof is deliberately two-sided. The fixture hubs answer the mode-membership rows from their own JSON, with `parent-skill-check` stubbed, so a missing `routerSignals` is a real read of the fixture rather than a canned line. One case goes further: it copies a fixture hub, deletes its `hub-router.json`, runs the real `parent-skill-check.cjs` and asserts the rows that fold in its verdict. The shipped-hub case runs every real child process against `cli-classifier`, so a row can only pass if its probe actually answered.
+The proof is deliberately two-sided. The fixture hubs answer the mode-membership rows from their own JSON, with `parent-skill-check` stubbed, so a missing `routerSignals` is a real read of the fixture rather than a canned line. One case goes further: it copies a fixture hub, deletes its `hub-router.json`, runs the real `parent-skill-check.cjs` and asserts the rows that fold in its verdict. The shipped-hub case runs every real child process against a shipped hub, so a row can only pass if its probe actually answered.
 
 ### Review Fix Round
 
@@ -131,7 +131,7 @@ A review of the report found one P0, two P1 and seven P2 defects. The P0 was the
 | `bash .skilled/commands/doctor/scripts/tests/run-all.sh` | Exit 0, `[run-all] 7 suite(s) passed, 0 failed` |
 | `node .skilled/skills/system-spec-kit/runtime/cli/hermes/sync-prompts-hermes.cjs --check` | Exit 0, `PASS: 39 prompts are in sync` |
 | `node --check` on both changed scripts | Both exit 0 |
-| `node .skilled/commands/doctor/scripts/sk-skill-check.cjs check cli-jev --into-hub cli-classifier` | Exit 0, 11 rows, `9 pass, 0 finding(s), 0 unknown, 2 n/a`, `Result: PASS` |
+| `node .skilled/commands/doctor/scripts/sk-skill-check.cjs check <mode> --into-hub <hub>` | Exit 0, 11 rows, `9 pass, 0 finding(s), 0 unknown, 2 n/a`, `Result: PASS` |
 | The same run with `--json` | Exit 0, `mode: "hub"`, rows H1 to H11, `exitCode: 0` |
 | `… check sk-create-command --into-hub sk-doc` | Exit 0, H5 `PASS` from `FULL_INVENTORY`, `10 pass, 1 n/a` |
 | `… check sk-create-skill-parent --into-hub sk-doc --json` | Exit 0, `skill: "sk-create-skill-parent"`, H1 `Registered as sk-create-skill-parent`, H2 `routerSignals covers sk-create-skill-parent`, H4 intents `SKILL_CREATION, PARENT_HUB`, `10 pass, 1 n/a` |

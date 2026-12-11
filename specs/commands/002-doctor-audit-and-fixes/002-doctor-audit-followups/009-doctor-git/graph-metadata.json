@@ -197,7 +197,7 @@
     ],
     "causal_summary": "Every optional gate in the shipped hooks had a `SPECKITSKIP` variable, and a variable lasts one command",
     "created_at": "2026-10-04T07:07:48Z",
-    "last_save_at": "2026-10-31T15:23:43.859Z",
+    "last_save_at": "2026-12-11T10:17:59.810Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +207,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4ea0fb1b953bac1f062e2a0dc21f892a68ecf3f45bef6750a75d1ea8fd03dae2",
+    "source_fingerprint": "sha256:0ed0abc646b9d540cdd99db81e5cca9dcc07293325b5f1e358b76bf4ee62c348",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "8b2d7c3431209facb8d02e0576e60cad21f1fcd194561ccbd32ef3abe4920f88",
       "plan.md": "c3a3c7f46e758d9bcc4184917cda846da638bf2409c7dc375054ce24f94571e4",
       "tasks.md": "a5b710b264751297440062938dd8f183219bd5997c835c8bdb7d3154afeb29a8",
-      "implementation-summary.md": "05b4fd430d62d329a8c37829e92c54bc48e574d1477aeac5629cc33c33ea1fda"
+      "implementation-summary.md": "096c28b1b310fff5ae45a680fdae26961bd4036833366a15081c4df6b9cde978"
     },
     "last_active_at": null
   }

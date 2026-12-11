@@ -99,7 +99,7 @@ Reducer-generated observability surface for the active research packet.
 - Deleting the 292 MB orca context tree as a test-bloat cut: it is untracked working material belonging to another packet, and deleting it is outside this research scope. (iteration 5)
 - Pricing a `specs/` test deletion as a run-time saving: there is no execution path, so the saving is 0 minutes and claiming otherwise would inflate the ranking. (iteration 5)
 - Recommending that these files be wired into CI so they "earn their keep": that would add run time to a packet whose purpose is to remove it. (iteration 5)
-- Searching for a hidden runner by packet name (`cli-jev-workflow-integration`) found only benchmark scripts and fixture indices that reference packet paths as data, never a test command. (iteration 5)
+- Searching for a hidden runner by packet name found only benchmark scripts and fixture indices that reference packet paths as data, never a test command. (iteration 5)
 - Calling the doctor folder "three parallel test frameworks": 54 of its 59 files are one framework, so the framing would overstate the maintenance cost. (iteration 6)
 - Deleting or merging the shared Vitest setup: it prevents tests from writing the checked-in database and fails closed when the environment points there, so removing it trades a 71-line file for production-state corruption. (iteration 6)
 - No shared-fixture duplication exists to cut. Both candidate helpers are single copies with distinct jobs, so the "helper layer" branch of key question 5 closes with a negative result. (iteration 6)

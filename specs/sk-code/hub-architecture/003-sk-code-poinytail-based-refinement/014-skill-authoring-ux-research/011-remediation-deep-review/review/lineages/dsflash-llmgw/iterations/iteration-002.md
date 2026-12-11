@@ -58,7 +58,6 @@ Case: interactive `/create:changelog --confirm` run where the upstream listing c
 ## Edge Cases
 
 - Component directory missing at version time cannot reach the upstream block: step 2 stops with "Changelog folder not found" when `ls .skilled/changelog/{resolved_folder}/` fails (auto:472-477), so the empty-`CHANGELOG_DIR` failure mode observed in the probe (`git ls-tree ... -- "/"` exits 128) is unreachable through the documented flow.
-- `.skilled/changelog/cli-jev/parent` and `cli-jev/cli-usage` are dangling symlinks; step 2 would stop for that component. Pre-existing layout state, not touched by this range; recorded, not raised.
 - README versions lag on several hubs (e.g. sk-doc README 2.2.0.77 vs SKILL.md 2.3.0.0); the doctor reports WARN and exits 0, so the workflow's doctor step does not stop on it.
 - `regenerate-skill-derived.cjs` lost its executable bit in dffd7f98e2 but keeps its shebang; every caller invokes it through `node` (require or `node <path>`), and sibling scripts ship both modes, so no execution path breaks.
 - The drift list labels entries `workflowMode:leaf`; a manifest without `workflowMode` still diffs correctly because both sides parse identically, only the label degrades.
@@ -75,7 +74,7 @@ Case: interactive `/create:changelog --confirm` run where the upstream listing c
 - Upstream regex depth asymmetry (regex matches `v*.md` at any depth while the local `find` caps at generation depth): scanned every real changelog target; maxima identical, so no reachable divergence in this tree.
 - `description.json` still being scored somewhere: zero non-test references in the advisor runtime.
 - Missing-directory failure of the upstream block: guarded by step 2's stop.
-- cli-jev dangling links and the exec-bit change: outside this range's changes / no functional effect.
+- The exec-bit change: outside this range's changes / no functional effect.
 
 ## Next Focus
 

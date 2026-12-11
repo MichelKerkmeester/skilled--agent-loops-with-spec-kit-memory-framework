@@ -1,0 +1,20 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/z_archive/070-swe-2-model-cutover",
+  "description": "The operator asked for a version bump",
+  "keywords": [
+    "operator",
+    "asked",
+    "version",
+    "bump"
+  ],
+  "lastUpdated": "2026-11-13T10:04:39.061Z",
+  "specId": "070",
+  "folderSlug": "swe-2-model-cutover",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

@@ -7,7 +7,7 @@
     "depends_on": [],
     "enhances": [
       {
-        "target": "cli-external-orchestration",
+        "target": "system-cli-orchestration",
         "weight": 0.6,
         "context": "canonical CLI prompt-quality card: every cli-* executor's local prompt-quality card delegates the 7-framework selection table and the CLEAR pre-dispatch check to this skill, and escalates to @prompt-improver on a deep-path trigger."
       }

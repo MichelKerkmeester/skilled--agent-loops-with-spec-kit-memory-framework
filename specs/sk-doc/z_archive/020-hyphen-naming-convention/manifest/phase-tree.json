@@ -638,8 +638,8 @@
       "note": "rollup gate: subtree zero-snake, links, build/test/benchmark parity vs 000 baseline"
     },
     {
-      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration",
-      "slug": "005-cli-external-orchestration",
+      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration",
+      "slug": "005-system-cli-orchestration",
       "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration",
       "kind": "parent",
       "level": "phase",
@@ -647,59 +647,59 @@
       "childrenCount": 8
     },
     {
-      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration/001-hub-root-and-shared",
+      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/001-hub-root-and-shared",
       "slug": "001-hub-root-and-shared",
-      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration",
+      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration",
       "kind": "leaf",
       "level": 2,
       "depth": 3,
       "note": "SKILL.md, mode-registry.json path VALUES, shared/"
     },
     {
-      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration/002-cli-opencode",
+      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/002-cli-opencode",
       "slug": "002-cli-opencode",
-      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration",
+      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration",
       "kind": "leaf",
       "level": 2,
       "depth": 3
     },
     {
-      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration/003-cli-claude-code",
+      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/003-cli-claude-code",
       "slug": "003-cli-claude-code",
-      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration",
+      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration",
       "kind": "leaf",
       "level": 2,
       "depth": 3
     },
     {
-      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration/004-cli-codex",
+      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/004-cli-codex",
       "slug": "004-cli-codex",
-      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration",
+      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration",
       "kind": "leaf",
       "level": 2,
       "depth": 3
     },
     {
-      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration/005-manual-testing-playbook",
+      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/005-manual-testing-playbook",
       "slug": "005-manual-testing-playbook",
-      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration",
+      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration",
       "kind": "leaf",
       "level": 2,
       "depth": 3,
       "note": "reverse manual_testing_playbook underscore content"
     },
     {
-      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration/006-benchmark",
+      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/006-benchmark",
       "slug": "006-benchmark",
-      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration",
+      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration",
       "kind": "leaf",
       "level": 2,
       "depth": 3
     },
     {
-      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration/007-changelog-verify",
+      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/007-changelog-verify",
       "slug": "007-changelog-verify",
-      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration",
+      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration",
       "kind": "leaf",
       "level": 1,
       "depth": 3,
@@ -707,9 +707,9 @@
       "note": "verify-only: prove zero in-scope candidates + scan references"
     },
     {
-      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration/008-skill-gate",
+      "id": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration/008-skill-gate",
       "slug": "008-skill-gate",
-      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-cli-external-orchestration",
+      "parent": "sk-doc/020-hyphen-naming-convention/008-component-migration/005-system-cli-orchestration",
       "kind": "leaf",
       "level": 3,
       "depth": 3,

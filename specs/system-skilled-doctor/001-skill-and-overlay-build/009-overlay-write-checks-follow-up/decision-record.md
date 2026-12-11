@@ -260,7 +260,7 @@ Only what the range changed (Recommended)
 
 Question:
 ```text
-Round eleven's critic upheld two routing probes as P1: 'List each Pi extension entry and the adapter it re-exports...' and 'Run the Pi extension auto-discovery scenario...' were expected at the Pi CLI skill (cli-external-orchestration, cli-pi mode). A DeepSeek agent added vocabulary, but both still miss, because the advisor's scorer deliberately demotes a CLI hub when the runtime is named as the owner of a surface ('Pi extension', executor-delegation.ts:422) and caps read-only 'List ...' prompts at 0.25. No keyword can change that. How should these two findings be closed?
+Round eleven's critic upheld two routing probes as P1: 'List each Pi extension entry and the adapter it re-exports...' and 'Run the Pi extension auto-discovery scenario...' were expected at the Pi CLI skill (system-cli-orchestration, cli-pi mode). A DeepSeek agent added vocabulary, but both still miss, because the advisor's scorer deliberately demotes a CLI hub when the runtime is named as the owner of a surface ('Pi extension', executor-delegation.ts:422) and caps read-only 'List ...' prompts at 0.25. No keyword can change that. How should these two findings be closed?
 ```
 
 Options:

@@ -44,7 +44,7 @@ contextType: "planning"
 - [x] T004 List the 14 packets with machine blocks (`.skilled/skills/sk-doc/sk-create-*/SKILL.md`). Evidence: the ledger at `00018303dc` lists 15 sk-doc entries, the hub and all 14 packets, each with `machineBlocks: 1` (`scratch/before.md` §3). The spec counted five; the ledger counted 14, because nine packets carry call-sequence blocks (`def discover_markdown_resources`, `def _guard_in_skill`) that are machine lines under the canon. All 14 are in scope.
 - [x] T005 Restructure each and run the gates. Evidence: every SMART ROUTING section is now 4 to 12 lines and 90 to 176 words, and `MACHINE ROUTER` is the last H2 in all 15 files (`scratch/after.md` §5). The moved blocks are byte-identical: `verify_move.py`, `verify_verbatim.py` and `rrv-verify.py` compared them against the saved originals. `parent-skill-check` 12b prints `hub and 14 packet(s) follow the routing canon (0 known debt)`, `package_skill.py --check --strict` passes on all 15, and `verify-router-sync` 5/5 (`scratch/after.md` §1, §4).
 - [x] T006 Rewrite the hub routing paragraph and re-mint (`.skilled/skills/sk-doc/SKILL.md`). Evidence: §2 is 12 lines / 176 words, down from 58 / 816, and `## 3. HOW IT WORKS` now starts at line 67. The compiled-routing directive, the surface-router pointer, the discriminator and the routing rule sit in `## 6. MACHINE ROUTER`, last. `compiled-route-guard.cjs --json` reports 7 of 7 fresh and `compiled-route-sync.cjs --check` 55 of 55 after the re-mint (`scratch/after.md` §1, §5, §7).
-- [x] T007 Consolidate the separation rationale (`sk-create-skill/references/parent-skill/parent-skills-nested-packets.md`). Evidence: the full statement lives once at line 136 under `### Why the leaf router stays in ROUTER.md`; `sk-doc`, `cli-external-orchestration`, `system-deep-loop` and `sk-design` `SKILL.md` link to its anchor at lines 142, 77, 50 and 73. `rg -n "must not move into" .skilled/skills --glob 'SKILL.md'` finds nothing (`scratch/after.md` §6).
+- [x] T007 Consolidate the separation rationale (`sk-create-skill/references/parent-skill/parent-skills-nested-packets.md`). Evidence: the full statement lives once at line 136 under `### Why the leaf router stays in ROUTER.md`; `sk-doc`, `system-cli-orchestration`, `system-deep-loop` and `sk-design` `SKILL.md` link to its anchor at lines 142, 77, 50 and 73. `rg -n "must not move into" .skilled/skills --glob 'SKILL.md'` finds nothing (`scratch/after.md` §6).
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -137,7 +137,7 @@ contextType: "planning"
 ## Documentation
 
 - [x] CHK-040 [P1] Spec, plan and tasks agree Evidence: spec.md, plan.md and tasks.md agree on the four steps and the gate set; T004 records the 14 packets the phase moved, the count `scratch/before.md` §3 measured.
-- [x] CHK-041 [P2] Changelog and version bumped for each changed skill Evidence: sk-doc 2.3.27.0, one patch step for each of the 14 packets, and the three linked hubs (cli-external-orchestration 1.7.9.0, sk-design 2.0.7.0, system-deep-loop 1.6.17.0); 18 new changelog files.
+- [x] CHK-041 [P2] Changelog and version bumped for each changed skill Evidence: sk-doc 2.3.27.0, one patch step for each of the 14 packets, and the three linked hubs (system-cli-orchestration 1.7.9.0, sk-design 2.0.7.0, system-deep-loop 1.6.17.0); 18 new changelog files.
 <!-- /ANCHOR:docs -->
 
 ---

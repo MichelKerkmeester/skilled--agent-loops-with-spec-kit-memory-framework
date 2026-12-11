@@ -27,7 +27,7 @@
       "sk-code",
       "system-deep-loop",
       "mcp-tooling",
-      "cli-external-orchestration",
+      "system-cli-orchestration",
       "sk-prompt",
       "sk-design",
       "sk-doc"
@@ -185,7 +185,7 @@
     "lane_c_corpus_size_reference": 5,
     "lane_c_reference_source": "015-routing-coverage-activation-verification/013-compiled-coverage-buildout/implementation-summary.md lines 71 and 164: 'sk-prompt 5/0' (5 scenarios, 0 drift), independently re-run live during that packet's own 2026-07-21 reconciliation pass and matched exactly.",
     "lane_c_corroboration": "5/5 scenarios PASS, 0/5 compiled-vs-legacy drift in this independent sweep -- directly corroborates the archived Lane C parity result of sk-prompt 5/0 (compiled-serving, 0 drift). Both this sweep's scenario count (5) and drift count (0) match the cited figure exactly.",
-    "default_on_hubs_check": "DEFAULT_ON_HUBS in .opencode/bin/lib/compiled-routing/011-runtime-engine/lib/resolve.cjs still lists exactly 7 hubs (sk-code, system-deep-loop, mcp-tooling, cli-external-orchestration, sk-prompt, sk-design, sk-doc), unchanged by this read-only sweep.",
+    "default_on_hubs_check": "DEFAULT_ON_HUBS in .opencode/bin/lib/compiled-routing/011-runtime-engine/lib/resolve.cjs still lists exactly 7 hubs (sk-code, system-deep-loop, mcp-tooling, system-cli-orchestration, sk-prompt, sk-design, sk-doc), unchanged by this read-only sweep.",
     "frozen_scorer_sha256_check": "All 3 frozen scorer files (load-playbook-scenarios.cjs, router-replay.cjs, score-skill-benchmark.cjs) byte-identical start vs end of this sweep."
   }
 }

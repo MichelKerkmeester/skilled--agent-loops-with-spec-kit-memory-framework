@@ -9,7 +9,7 @@ generation 679.
 | `sk-design` | 77 | 1 | 10 |
 | `system-deep-loop` | 25 | 3 | 8 |
 | `mcp-tooling` | 76 | 2 | 11 |
-| `cli-external-orchestration` | 51 | 4 | 10 |
+| `system-cli-orchestration` | 51 | 4 | 10 |
 | `sk-code` | 41 | 2 | 25 |
 | `sk-doc` | 169 | 7 | 72 |
 | **total** | **439** | **19** | **136** |
@@ -23,7 +23,7 @@ advertises.
   `audit the diff` reaches `sk-code`.
 - `mcp-tooling`: `create note` reaches `system-spec-kit`; `browser agent` reaches
   `sk-code` at 0.8639.
-- `cli-external-orchestration`: `full plugin and memory stack` reaches
+- `system-cli-orchestration`: `full plugin and memory stack` reaches
   `system-spec-kit`; `codex diff review` reaches `sk-code` at 0.9461; `pi print mode`
   and `pi multi-provider` reach `sk-design` and `sk-git`.
 - `sk-code`: `motion principles` reaches `sk-design`; `plugin data layer` reaches
@@ -48,7 +48,7 @@ Removing the shortest of those signals, `print layout`, was tried and changed
 nothing: the match survives on the remaining print signals through stemming. Gutting
 the rest would undo work that was asked for and that three target phrases depend on.
 
-The more useful reading is the other side. `cli-external-orchestration` declares 51
+The more useful reading is the other side. `system-cli-orchestration` declares 51
 multi-word phrases and carries 29 `intent_signals`, and none of `pi print mode`,
 `print mode`, `pi headless`, `extended thinking` or `anthropic cli` is among them.
 A weak 0.8200 match wins only because the hub that should own the phrase has nothing
@@ -66,7 +66,7 @@ sixty-four unfixable rows across five hubs stops being run.
 
 ## A defect in the checker itself, found by running it
 
-The first run against `cli-external-orchestration` reported `:          {`, `: 4, `
+The first run against `system-cli-orchestration` reported `:          {`, `: 4, `
 and `: [` as unreachable phrases. The extractor matched quote-delimited text inside
 the router block, and where a router formats that block across lines, the text
 between two quoted keywords is punctuation rather than a phrase. Filtered to

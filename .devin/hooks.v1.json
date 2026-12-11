@@ -162,16 +162,6 @@
       ]
     },
     {
-      "matcher": "^webfetch$",
-      "hooks": [
-        {
-          "type": "command",
-          "command": "bash -c 'cd \"${DEVIN_PROJECT_DIR:-$PWD}\" && node .skilled/hooks/classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs'",
-          "timeout": 30
-        }
-      ]
-    },
-    {
       "matcher": "^ask_user_question$",
       "hooks": [
         {

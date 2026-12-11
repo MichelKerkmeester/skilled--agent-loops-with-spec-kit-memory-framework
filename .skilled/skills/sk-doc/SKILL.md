@@ -111,11 +111,8 @@ Each packet is self-contained (its own `SKILL.md`, `README.md`, `changelog/`, an
 - Cross-cutting standards and vocabulary in `shared/references/`.
 - Shared templates in `shared/assets/`.
 
-The generic validator `shared/scripts/cite-drift-scan.mjs` counts and resolves the `<path>.<ext>:<line>` citations in every tracked skill doc.
-It makes zero model calls by default.
-`--jev` runs the backend and needs `--out <dir>`, so every call is recorded, and the Jev arm and the advisory live in the sibling `shared/scripts/classifier-cite-drift-scan.mjs`.
-`validate_document.py` runs the same check as a non-blocking advisory on the document it validates.
-It prints `cite-drift advisory:` lines only when a Jev credential is stored, never changes the exit code, and `JEV_FEATURE_CITE_DRIFT=0` (older name: `SKDOC_CITE_DRIFT_CHECK=0`) skips it.
+The generic validator `shared/scripts/cite-drift-scan.mjs` counts and resolves the `<path>.<ext>:<line>` citations in every tracked skill doc, and prints a `cite dead:` line for each citation whose target is missing on disk or cited past its last line.
+It makes zero model calls and writes no file.
 The `sk-doc/scripts/` root directory keeps facade symlinks pointing inward to `shared/` and the owning packets so tool paths resolve.
 There are no hub-root `assets/` or `references/` aggregation directories: consumers reference each packet's own `assets/`/`references/` or the `shared/` backbone directly.
 

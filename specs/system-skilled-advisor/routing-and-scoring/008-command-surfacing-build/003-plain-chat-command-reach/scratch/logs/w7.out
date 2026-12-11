@@ -16,7 +16,6 @@
 - Throw paths proven against scratch roots in `/tmp` (deleted): `Duplicate workflow mode m-a in …/mode-registry.json`, and `… modes[0] names /create:no-such-command, which has no command file`
 - `node --check` on the deriver: ok
 
-**Generated block content:** hubs `sk-design` (3), `sk-doc` (13), `system-deep-loop` (3) = 19 rows; the all-`null` hubs (`cli-classifier`, `cli-external-orchestration`, `mcp-tooling`) and `sk-code` (no `command` key) contribute none.
 
 **Git status — two entries are not mine.** Baseline before I started was: `sk-prompt/command-metadata.json`, `hooks/lib/skill-advisor-cli-fallback.ts`, `runtime/schemas/advisor-tool-schemas.ts`, `system-spec-kit/command-metadata.json`, plus untracked `command-attach.ts`. My run adds only `derive-command-bridges.cjs`. Two further modified files appeared that I never wrote and have left untouched:
 

@@ -20,7 +20,7 @@ check still works: it was observed firing on real three-way disagreement, not on
 | 2 | The route entry, the router table and every presentation display agree about this target | `route-validate.sh` → exit 0, `B1: .routes has 10 entries`, `D1: all route YAML assets exist`, `I1: all route script_invocations resolve to existing local scripts`, `J1: _routes.yaml routes, speckit.md table, and all 3 presentation displays are in parity`, `K1/K2: no read-only route declares a write or grants a mutating advisor command` — log §5 |
 | 3 | The routed command runs as written and exits 0 | `node .skilled/commands/doctor/scripts/skill-graph-freshness.cjs` → the panel, `exit=0`, twice, identical output — log §2c, §2d |
 | 4 | The panel's verdict is not an artifact of its own implementation | An independently written 3-way comparison over the same three sources produced the same result: `ZOMBIE none`, `MISSING none`, `GHOST none`, both family comparisons `none`, both key sets identical, `compiled=sqlite=disk=14` — log §7 |
-| 5 | Detection still fires | With the database source pointed at another checkout's 15-node database, the panel reported `ZOMBIE: cli-jev, sk-communication` and `MISSING: cli-classifier`; against a 17-node database, four zombies — log §3b, §3c. `SYSTEM_SKILL_ADVISOR_DB_DIR` (`skill-graph-freshness.cjs:47`) is the script's own single source override, and it stayed read-only on those foreign databases (`{ readOnly: true }` at `:52`) |
+| 5 | Detection still fires | With the database source pointed at another checkout's 15-node database, the panel reported a zombie set and a missing set; against a 17-node database, four zombies — log §3b, §3c. `SYSTEM_SKILL_ADVISOR_DB_DIR` (`skill-graph-freshness.cjs:47`) is the script's own single source override, and it stayed read-only on those foreign databases (`{ readOnly: true }` at `:52`) |
 | 6 | Degradation is graceful rather than a crash | With an absent database directory the panel printed `SQLite skill-graph.sqlite : absent`, dropped the three SQLite-derived sets, kept the compiled-vs-disk sets, and exited 0 — log §3d, `skill-graph-freshness.cjs:98-110` |
 | 7 | The read-only claim is true in fact, not only in prose | Compiled json shasum (`68a974e7…`), sqlite shasum (`ca53cd29…`, mtime `1790964469`, size `286720`) and all 14 disk mtimes/sizes identical at baseline (§2a) and after the last run (§11); no tracked file modified — §2f covering the first three runs, §2g and §11 the rest. The workflow's own boundary declares `read_only: true`, `allowed_targets: []`, `forbidden_targets: ["**/*"]` (`doctor-skill-graph-freshness.yaml:64-69`) |
 | 8 | `allowed_flags: []` is honest | `grep -c process.argv skill-graph-freshness.cjs` → `0`; passing `--json` produced byte-identical output — log §2e, §6a |
@@ -81,11 +81,11 @@ Defects in the subsystem the doctor inspects — recorded here, deliberately not
 
 The compiled artifact carries `generated_at: 2026-09-29T07:49:34.068437+00:00`
 (`.skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json`, value read in log §8).
-`.skilled/skills/cli-classifier/graph-metadata.json` carries `derived.last_updated_at: 2026-09-29T09:00:00Z` —
+A source `graph-metadata.json` at the audit commit carries `derived.last_updated_at: 2026-09-29T09:00:00Z` —
 1 h 10 min later, and that file's last commit `2026-09-30T19:50:05+02:00` is a day after the compiled json's
 last commit `2026-09-29T11:53:36+02:00` (log §8). So the newest source stamp postdates the last compile.
 
-The panel reports nothing, and not by mistake: `cli-classifier` is present in all three sources with family
+The panel reports nothing, and not by mistake: the skill that carries that stamp is present in all three sources with family
 `cli`, so every set at `skill-graph-freshness.cjs:99-111` is legitimately `none` (log §2c). The subsystem's own
 freshness model does name stale-artifact states — `SOURCE_NEWER_THAN_SKILL_GRAPH` at
 `runtime/lib/freshness.ts:281,291`, `JSON_FALLBACK_ONLY` at `:261`, `SKILL_GRAPH_SQLITE_MISSING` at `:269` —

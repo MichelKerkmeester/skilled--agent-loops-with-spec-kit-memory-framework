@@ -41,7 +41,7 @@ _memory:
 | Aspect | Value |
 |--------|-------|
 | **Workflow** | spec-kit standard implementation (spec -> plan -> tasks -> checklist -> implementation-summary) |
-| **Authority** | `cli-external-orchestration` |
+| **Authority** | `system-cli-orchestration` |
 | **Depends On** | Phase 001 goal core (`goal-core.cjs`); Phase 002 capability-probe matrix (Stop-hook parity tier) |
 | **Verification** | Co-located `node --test` adapter suite; live `devin -p` smoke proof |
 

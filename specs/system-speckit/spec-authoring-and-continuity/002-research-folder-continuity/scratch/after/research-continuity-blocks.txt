@@ -1,6 +1,6 @@
 _memory:
   continuity:
-    packet_pointer: "cli-external-orchestration/082-opencode-v1-v2-dual-compat/014-post-merge-deep-research"
+    packet_pointer: "system-cli-orchestration/082-opencode-v1-v2-dual-compat/014-post-merge-deep-research"
     last_updated_at: "2026-10-19T21:50:59Z"
     last_updated_by: "generate-context"
     recent_action: "Synthesized four iterations into research.md, ending on a manual stop"
@@ -20,7 +20,7 @@ _memory:
 ---
 _memory:
   continuity:
-    packet_pointer: "cli-external-orchestration/082-opencode-v1-v2-dual-compat/015-post-merge-research-sk-vision"
+    packet_pointer: "system-cli-orchestration/082-opencode-v1-v2-dual-compat/015-post-merge-research-sk-vision"
     last_updated_at: "2026-10-19T21:51:02Z"
     last_updated_by: "generate-context"
     recent_action: "Synthesized the sk-vision iteration: two P1 and five P2/P3 findings"
@@ -39,7 +39,7 @@ _memory:
 ---
 _memory:
   continuity:
-    packet_pointer: "cli-external-orchestration/082-opencode-v1-v2-dual-compat/016-post-merge-research-cli-opencode-ci"
+    packet_pointer: "system-cli-orchestration/082-opencode-v1-v2-dual-compat/016-post-merge-research-cli-opencode-ci"
     last_updated_at: "2026-10-19T21:51:04Z"
     last_updated_by: "generate-context"
     recent_action: "Synthesized two iterations on the cli-opencode docs, doctor battery and CI"
@@ -58,7 +58,7 @@ _memory:
 ---
 _memory:
   continuity:
-    packet_pointer: "cli-external-orchestration/082-opencode-v1-v2-dual-compat/017-post-merge-research-provisioning"
+    packet_pointer: "system-cli-orchestration/082-opencode-v1-v2-dual-compat/017-post-merge-research-provisioning"
     last_updated_at: "2026-10-19T21:51:07Z"
     last_updated_by: "generate-context"
     recent_action: "Synthesized the provisioning iteration: five package trees missing"
@@ -77,7 +77,7 @@ _memory:
 ---
 _memory:
   continuity:
-    packet_pointer: "cli-external-orchestration/082-opencode-v1-v2-dual-compat/018-post-merge-research-conformance"
+    packet_pointer: "system-cli-orchestration/082-opencode-v1-v2-dual-compat/018-post-merge-research-conformance"
     last_updated_at: "2026-10-19T21:51:10Z"
     last_updated_by: "generate-context"
     recent_action: "Synthesized two conformance iterations: misses in test placement and reach"

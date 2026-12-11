@@ -1,10 +1,10 @@
-cli-external-orchestration/cli-claude-code 3
-cli-external-orchestration/cli-codex 1
-cli-external-orchestration/cli-cursor 3
-cli-external-orchestration/cli-devin 1
-cli-external-orchestration/cli-hermes 1
-cli-external-orchestration/cli-opencode 1
-cli-external-orchestration/cli-pi 2
+system-cli-orchestration/cli-claude-code 3
+system-cli-orchestration/cli-codex 1
+system-cli-orchestration/cli-cursor 3
+system-cli-orchestration/cli-devin 1
+system-cli-orchestration/cli-hermes 1
+system-cli-orchestration/cli-opencode 1
+system-cli-orchestration/cli-pi 2
 cli-orca 15
 mcp-code-mode 3
 mcp-tooling/mcp-aside-devtools 6

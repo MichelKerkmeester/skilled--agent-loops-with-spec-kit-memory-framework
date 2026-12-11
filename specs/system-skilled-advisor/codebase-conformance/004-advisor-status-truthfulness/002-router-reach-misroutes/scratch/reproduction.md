@@ -6,7 +6,7 @@
 
 ## Hub inventory
 
-Directories under `.skilled/skills/` carrying both `ROUTER.md` and `mode-registry.json`: cli-classifier, cli-external-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, system-deep-loop (7 hubs, the same 7 the probe checked).
+Directories under `.skilled/skills/` carrying both `ROUTER.md` and `mode-registry.json`: system-cli-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, system-deep-loop (6 hubs, the same 6 the probe checked).
 
 Probe command, unchanged: `node .skilled/skills/sk-doc/sk-create-skill/scripts/ci-router-vocabulary-reach.cjs` (no `--hub`, no `--limit`). The probe fails closed: any answer that is degraded, not live, or lacks a generation becomes a probe-error (script lines 148-150).
 
@@ -18,16 +18,15 @@ Probe command, unchanged: `node .skilled/skills/sk-doc/sk-create-skill/scripts/c
 | Live run before any fix (`live-fleet.log`) | 19 | 0 | 0 | 0 | 10 | 0 | PASSED, exit 0 |
 | Post-change rerun (`verification.log`) | 29 | 0 | 0 | 0 | 10 | 0 | PASSED, exit 0 |
 
-## Classification of the 32 recorded rows
+## Classification of the 31 recorded rows
 
 Each recorded phrase was sent alone to `advisor_recommend` against the live daemon. Columns: declaring hub, audit kind, phrase, live top three, trust state/generation, verdict.
 
 | Hub | Audit kind | Phrase | Live top three | Trust | Verdict |
 |-----|-----------|--------|----------------|-------|---------|
-| cli-classifier | wrong-hub | `jev mcp server` | cli-classifier=0.9457, mcp-code-mode=0.8766, sk-code=0.8249 | live/20 | no-longer-reproduced |
-| cli-external-orchestration | wrong-hub | `full plugin and memory stack` | cli-external-orchestration=0.9338, system-spec-kit=0.82 | live/20 | no-longer-reproduced |
-| cli-external-orchestration | wrong-hub | `codex diff review` | cli-external-orchestration=0.95, sk-code=0.9366, system-deep-loop=0.82 | live/20 | no-longer-reproduced |
-| cli-external-orchestration | wrong-hub | `devin cloud session` | cli-external-orchestration=0.9288 | live/20 | no-longer-reproduced |
+| system-cli-orchestration | wrong-hub | `full plugin and memory stack` | system-cli-orchestration=0.9338, system-spec-kit=0.82 | live/20 | no-longer-reproduced |
+| system-cli-orchestration | wrong-hub | `codex diff review` | system-cli-orchestration=0.95, sk-code=0.9366, system-deep-loop=0.82 | live/20 | no-longer-reproduced |
+| system-cli-orchestration | wrong-hub | `devin cloud session` | system-cli-orchestration=0.9288 | live/20 | no-longer-reproduced |
 | mcp-tooling | wrong-hub | `extract design.md` | mcp-tooling=0.95, sk-design=0.8552 | live/20 | no-longer-reproduced |
 | mcp-tooling | outranked | `notion mcp` | mcp-tooling=0.9109, sk-code=0.82 | live/20 | no-longer-reproduced |
 | mcp-tooling | outranked | `notion api` | mcp-tooling=0.9092 | live/20 | no-longer-reproduced |
@@ -57,7 +56,7 @@ Each recorded phrase was sent alone to `advisor_recommend` against the live daem
 | system-deep-loop | outranked | `review convergence` | system-deep-loop=0.9234, sk-code=0.9214, sk-design=0.82 | live/20 | no-longer-reproduced |
 | system-deep-loop | outranked | `audit the diff` | system-deep-loop=0.8629, sk-code=0.82, sk-doc=0.82 | live/20 | no-longer-reproduced |
 
-Reproduced: 0. No longer reproduced: 32. Probe-error: 0.
+Reproduced: 0. No longer reproduced: 31. Probe-error: 0.
 
 ## Margins worth watching
 

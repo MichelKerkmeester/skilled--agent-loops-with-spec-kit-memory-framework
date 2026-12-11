@@ -2823,7 +2823,7 @@ describe('Lane C — malformed-fixture degradation', () => {
     const fixDir = mkdtempSync(join(tmpdir(), 'lc-badfix-'));
     writeFileSync(join(fixDir, 'broken.public.json'), '{ not valid json');
     const out = mkdtempSync(join(tmpdir(), 'lc-badout-'));
-    const code = run({ skill: join(REPO_SKILLS, 'cli-external-orchestration', 'cli-opencode'), 'outputs-dir': out, 'fixtures-dir': fixDir });
+    const code = run({ skill: join(REPO_SKILLS, 'system-cli-orchestration', 'cli-opencode'), 'outputs-dir': out, 'fixtures-dir': fixDir });
     expect(code).toBe(0); // did not crash
     const report = JSON.parse(readFileSync(join(out, 'skill-benchmark-report.json'), 'utf8'));
     const row = (report.scenarioRows || []).find((r: any) => r.firstFailingStage === 'unparseable-fixture');

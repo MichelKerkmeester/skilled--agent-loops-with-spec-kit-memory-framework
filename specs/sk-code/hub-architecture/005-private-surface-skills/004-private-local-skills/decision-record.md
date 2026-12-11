@@ -674,8 +674,8 @@ working tree holds.
 ### Context
 
 The advisor's disk scan reads each skill root's `graph-metadata.json` for identity, family, edges and
-derived routing fields. `description.json` is a hub-and-parent artifact: the seven files that carry one
-are `cli-classifier`, `cli-external-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc` and
+derived routing fields. `description.json` is a hub-and-parent artifact: the six files that carry one
+are `system-cli-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc` and
 `system-deep-loop`, and no leaf skill carries one. No consumer reads a leaf `description.json`.
 
 ### Constraints

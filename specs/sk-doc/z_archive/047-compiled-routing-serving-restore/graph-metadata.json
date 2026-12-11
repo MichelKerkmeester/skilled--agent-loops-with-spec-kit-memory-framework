@@ -198,7 +198,7 @@
     ],
     "causal_summary": "Three of the five parent hubs reported `servingAuthority: legacy` with cause",
     "created_at": "2026-09-01T05:38:12Z",
-    "last_save_at": "2026-10-08T19:30:16.841Z",
+    "last_save_at": "2026-12-11T15:09:02.995Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -208,7 +208,7 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e10a5112eb0847bc79cdf557a54034a8fcfb2b713ede72df430559eeba13c895",
+    "source_fingerprint": "sha256:7823789b00ef1dd56ff1cff522c7ad5d1c38a555bfa5c30bc7fa5fe1bd2e7f09",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "14f73a5ae09a40fe29cb093c4390302fb60f8f44e53cdc130247ee3aeaa6d9f6",

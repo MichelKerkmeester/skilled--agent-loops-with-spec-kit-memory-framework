@@ -207,7 +207,7 @@
     ],
     "causal_summary": "A Vibe user already gets the advisor brief, but the measures and checks this packet built read Vibe as if it were not there",
     "created_at": "2026-11-15T10:20:11Z",
-    "last_save_at": "2026-11-29T20:03:34.347Z",
+    "last_save_at": "2026-12-11T15:09:18.881Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,12 +217,12 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:d366621bbc8d2971a5f9bc7c05cb2b329cbedc296d6767be5121f92ae1810fb9",
+    "source_fingerprint": "sha256:cec321b80db6218a9b1aa07a1c94c657237dc437d93479fa4dcd73aefb0f0a28",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "460404aa8a2f729a029cacc86f20be8bf695f2fb2d708229e8adf21ae21cafb0",
+      "spec.md": "d91fc57e29d88557f33aca8618dc5f833ea700da75804c68fcbda60df106f13a",
       "plan.md": "d8b666f0c8b3b4625929a4bc4002b4233a8f5f09a827afc2e5e4a1cf242a9d4a",
-      "tasks.md": "2a9a0444d77a16ec71846e8c2a99094d37d12863307b8a2fd3730d30c74876d2",
+      "tasks.md": "a78d5e077bc1d014593bcd784ca14792ab4d0a2aa04385c09710d169cd777faa",
       "implementation-summary.md": "59597e837bd460410d4c7562de3bc72daac086e226db7a6a868fae372b05d6c3"
     },
     "last_active_at": null

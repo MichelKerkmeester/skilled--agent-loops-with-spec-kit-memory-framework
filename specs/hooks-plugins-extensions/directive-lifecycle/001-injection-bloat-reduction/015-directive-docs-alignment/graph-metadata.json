@@ -51,9 +51,8 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".opencode/skills/system-skill-advisor/README.md",
       ".pi/extensions/README.md",
-      ".opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md"
+      ".opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md"
     ],
     "entities": [
       {
@@ -83,13 +82,13 @@
       {
         "name": "README.md",
         "kind": "doc",
-        "path": ".opencode/skills/system-skill-advisor/README.md",
+        "path": ".pi/extensions/README.md",
         "source": "derived"
       },
       {
         "name": "cursor-hooks-and-spec-gate.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md",
+        "path": ".opencode/skills/system-cli-orchestration/feature-catalog/cursor-hooks-and-spec-gate/cursor-hooks-and-spec-gate.md",
         "source": "derived"
       },
       {
@@ -185,7 +184,7 @@
     ],
     "causal_summary": "Audit-driven documentation alignment for the live directive-lifecycle feature (013/014): register the three directive lifecycle envs in the canonical ENV-REFERENCE.md hook-level block, state the lifecycle rule in every runtime-facing document (skill-advisor README, .pi extensions README, cursor hooks/spec-gate catalog), and verify-and-note SAD-003 as session-less fail-open compatible — docs only, zero behavior change.",
     "created_at": "2026-08-11T10:10:08.000Z",
-    "last_save_at": "2026-11-15T07:08:32.414Z",
+    "last_save_at": "2026-12-11T15:08:49.898Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -194,13 +193,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:1fcc2a0edb2f33e930df0705633d965ce0d731a8e4cc3734ed14f7185db8e679",
+    "source_fingerprint": "sha256:d256627e640c841c7790c74b91ed8eb64c4f3d6f012fa96b6fdb2bf91d2ad1de",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e1ae77ed303a5bc2659e5c75232a6a6013cab6bc6ead3ce0c9a4c784ba6aaa84",
-      "plan.md": "bca5627e62431b1a3f24d2881f750d7595590b4f0376f5180a95edeff70b6ef5",
-      "tasks.md": "29c06b858d0b7f450337b445f1a02dea7f896b855b54ccc89daa89bf500da5f6",
-      "implementation-summary.md": "ca94268c3231fd651432dc7da6b2290fd44c06246727f542c7c804eb6746b0a9"
+      "spec.md": "15d12e020a84e779d6423b16ffcf10769cdecb9ac7a084c8c712879e7d1d3d5a",
+      "plan.md": "d8bc25c419fc45933729c08c6f1e5a05b3f1556d3865f90f542235302ff5ca4c",
+      "tasks.md": "be45086ce03d720c3191c052cfe6a371ef4f66a4ce0295649d0fdfb96317eb69",
+      "implementation-summary.md": "0484b18e773b83108fb4e33b7f9ea5b6b02e9f02172a5e87914407cd35faef43"
     },
     "last_active_child_id": null,
     "last_active_at": null

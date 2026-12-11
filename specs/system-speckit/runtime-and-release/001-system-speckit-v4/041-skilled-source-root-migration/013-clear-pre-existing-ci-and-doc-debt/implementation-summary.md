@@ -82,7 +82,7 @@ The root README slipped through that rewrite. The search looked for `skill-bench
 |------|--------|---------|
 | `.skilled/skills/system-deep-loop/SKILL.md` | Modified | Vocabulary for what a deep-review wave produces |
 | `.skilled/skills/sk-design/ROUTER.md` | Modified | Version matches the release authority |
-| `.skilled/skills/cli-external-orchestration/graph-metadata.json` | Modified | Seven-model Hermes roster |
+| `.skilled/skills/system-cli-orchestration/graph-metadata.json` | Modified | Seven-model Hermes roster |
 | Five playbook scenarios | Modified | Back inside the operator contract |
 | `.github/workflows/command-tree-parity.yml`, `.github/workflows/README.md` | Modified | `hermes-mirror` job |
 | `.skilled/skills/sk-doc/sk-create-benchmark/**` | Deleted/Modified | Family, assets, references, scripts and scenarios removed |

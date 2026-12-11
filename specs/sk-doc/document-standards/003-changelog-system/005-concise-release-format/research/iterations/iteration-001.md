@@ -65,7 +65,7 @@ No file outside the research packet was modified. The two banned path families (
 
     The lead-ins are not the Adopt/Repoint/Drop triad: each bullet leads with the reader's situation instead. [SOURCE: .skilled/skills/sk-doc/sk-create-changelog/assets/changelog-template.md:123]
 
-12. **The component cross-reference is one sentence, placed in the last body section, naming every component and mode that has its own entry.** It sits at the end of "Every Skill Doc, Read by Hand", before the last two H4 items of that section, and names cli-classifier (cli-jev), cli-external-orchestration (seven CLI modes), cli-orca, mcp-code-mode, mcp-tooling (eight modes), sk-code (four modes), sk-design (three modes), sk-doc (thirteen modes), sk-git, sk-prompt, system-deep-loop (three modes) and system-spec-kit. [SOURCE: .skilled/changelog/skilled/v4.0.1.0.md:167]
+12. **The component cross-reference is one sentence, placed in the last body section, naming every component and mode that has its own entry.** It sits at the end of "Every Skill Doc, Read by Hand", before the last two H4 items of that section, and names system-cli-orchestration (seven CLI modes), cli-orca, mcp-code-mode, mcp-tooling (eight modes), sk-code (four modes), sk-design (three modes), sk-doc (thirteen modes), sk-git, sk-prompt, system-deep-loop (three modes) and system-spec-kit. [SOURCE: .skilled/changelog/skilled/v4.0.1.0.md:167]
 
 ### D. Where the current template forces the long format
 

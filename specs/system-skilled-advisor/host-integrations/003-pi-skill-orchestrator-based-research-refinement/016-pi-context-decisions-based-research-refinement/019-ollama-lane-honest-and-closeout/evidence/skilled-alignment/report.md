@@ -109,10 +109,10 @@ Failures are not compared against the scope's start point in this version, so a 
 | pass | P0 | yes | `S14-packet-validate:specs/agents/007-agent-alignment-follow-ups/008-orchestrate-routing-and-retry` | 0 | 1742 |
 | pass | P0 | yes | `S14-packet-validate:specs/agents/007-agent-alignment-follow-ups/009-ai-council-writer-and-round-model` | 0 | 1652 |
 | pass | P0 | yes | `S14-packet-validate:specs/agents/007-agent-alignment-follow-ups/014-prompt-improver-model-eligibility` | 0 | 1555 |
-| pass | P0 | yes | `S14-packet-validate:specs/cli-external-orchestration/model-rosters/007-hy4-flash-free-opencode-roster` | 0 | 1442 |
-| pass | P0 | yes | `S14-packet-validate:specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation` | 0 | 1219 |
-| pass | P0 | yes | `S14-packet-validate:specs/cli-external-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/017-dsh-rc3-repin` | 0 | 2740 |
-| pass | P0 | yes | `S14-packet-validate:specs/cli-external-orchestration/runtime-lifecycle/003-cli-hermes-deprecation` | 0 | 1185 |
+| pass | P0 | yes | `S14-packet-validate:specs/system-cli-orchestration/model-rosters/007-hy4-flash-free-opencode-roster` | 0 | 1442 |
+| pass | P0 | yes | `S14-packet-validate:specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation` | 0 | 1219 |
+| pass | P0 | yes | `S14-packet-validate:specs/system-cli-orchestration/runtime-lifecycle/002-cli-deepseek-harness-creation/017-dsh-rc3-repin` | 0 | 2740 |
+| pass | P0 | yes | `S14-packet-validate:specs/system-cli-orchestration/runtime-lifecycle/003-cli-hermes-deprecation` | 0 | 1185 |
 | pass | P0 | yes | `S14-packet-validate:specs/hooks-plugins-extensions/decision-capture/001-decision-capture` | 0 | 2405 |
 | pass | P0 | yes | `S14-packet-validate:specs/hooks-plugins-extensions/decision-capture/001-decision-capture/011-level-match-operator-record` | 0 | 1368 |
 | pass | P0 | yes | `S14-packet-validate:specs/hooks-plugins-extensions/env-secret-guard/001-env-secret-guard` | 0 | 1563 |

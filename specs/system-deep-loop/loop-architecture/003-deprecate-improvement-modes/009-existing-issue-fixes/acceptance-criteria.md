@@ -51,8 +51,8 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given a research doc citing `src/a+b/real.ts:3`, When SOURCE_TAGS runs, Then it reports no warning | 19/19 pass; fails against the old pattern. `.skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs:23` | Met | - |
-| AC-002 | REQ-002 | Given `providers-and-models.md`, When read against `executor-config.ts:321`, Then the Cline note names the `xhigh` pin and fan-out support | `.skilled/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md:77` matches `executor-config.ts:321` | Met | - |
+| AC-001 | REQ-001 | Given a research doc citing `src/a+b/real.ts:3`, When SOURCE_TAGS runs, Then it reports no warning | 19/19 pass; fails against the old pattern. `.skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs:23` | Met | - |
+| AC-002 | REQ-002 | Given `providers-and-models.md`, When read against `executor-config.ts:321`, Then the Cline note names the `xhigh` pin and fan-out support | `.skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md:77` matches `executor-config.ts:321` | Met | - |
 | AC-003 | REQ-003 | Given `agent-mirror-sync.yml`, When parsed, Then it sets up Node and builds `system-spec-kit/shared` before the checker step | Step order confirmed by YAML parse in `.github/workflows/agent-mirror-sync.yml:14`; a live run waits on the next agent pull request | Met | - |
 
 ### Status values

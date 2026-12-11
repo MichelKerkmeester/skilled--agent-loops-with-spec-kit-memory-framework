@@ -47,12 +47,8 @@
       "goal.md",
       "implementation-summary.md",
       ".skilled/commands/doctor/scripts/skill-graph-freshness.cjs",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json",
-      ".skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite",
       "scratch/reality-check.md",
       "scratch/proposal.md",
-      ".skilled/skills/cli-classifier/graph-metadata.json",
-      ".skilled/skills/system-skill-advisor/runtime/database/.gitignore",
       ".skilled/skills/sk-code/graph-metadata.json",
       ".skilled/commands/doctor/assets/doctor-skill-graph-freshness.yaml",
       ".skilled/commands/doctor/_routes.yaml",
@@ -102,18 +98,6 @@
         "source": "derived"
       },
       {
-        "name": "skill-graph.json",
-        "kind": "config",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json",
-        "source": "derived"
-      },
-      {
-        "name": "skill-graph.sqlite",
-        "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite",
-        "source": "derived"
-      },
-      {
         "name": "reality-check.md",
         "kind": "doc",
         "path": "scratch/reality-check.md",
@@ -128,13 +112,7 @@
       {
         "name": "graph-metadata.json",
         "kind": "config",
-        "path": ".skilled/skills/cli-classifier/graph-metadata.json",
-        "source": "derived"
-      },
-      {
-        "name": ".gitignore",
-        "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/database/.gitignore",
+        "path": ".skilled/skills/sk-code/graph-metadata.json",
         "source": "derived"
       },
       {
@@ -202,11 +180,29 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Overview Audit",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Other",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "`/doctor:speckit skill-graph-freshness` checks whether the skill graph is current",
     "created_at": "2026-10-02T16:10:25Z",
-    "last_save_at": "2026-11-10T05:36:49.850Z",
+    "last_save_at": "2026-12-11T10:17:56.889Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +213,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:681f9d739c3933eb5f054a75b122829fd90c1d4b2485481d720135c89f45e0a1",
+    "source_fingerprint": "sha256:7ca24c37d5e9027203e5358ff7f2b73bb54a490101feec72cb28ef1365efd581",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "f4bb01f6d62387278c90cd027fd14d6f7f2e17ef5642fa48c6b031152275b5b3",
       "plan.md": "139f85e4b3d66736972e525773453934dd555501b33da20fcdb63c15d7ecbc69",
       "tasks.md": "c258111fdfb6fe853bc6fe1366ee1da0658df457487412e4cbf63127ad9bb682",
-      "implementation-summary.md": "2586a0709e62c9770e77304c74ee507deab07ba63fb79eb992331c15931f7129"
+      "implementation-summary.md": "83452a744f33f6bb2a2693fddec62e3d6514a5688123951d521682de52e9f53d"
     },
     "last_active_at": null
   }

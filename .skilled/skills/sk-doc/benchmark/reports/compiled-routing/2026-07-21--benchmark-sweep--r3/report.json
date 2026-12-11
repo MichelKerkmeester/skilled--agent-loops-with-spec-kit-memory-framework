@@ -8,7 +8,7 @@
   "headAtEnd": "2eaac22e95",
   "hubs": [
     "sk-code", "sk-design", "sk-doc", "sk-prompt",
-    "mcp-tooling", "system-deep-loop", "cli-external-orchestration"
+    "mcp-tooling", "system-deep-loop", "system-cli-orchestration"
   ],
   "topLineVerdict": {
     "compiledServingAllSevenHubs": true,
@@ -34,7 +34,7 @@
         { "hub": "sk-prompt", "overallVerdict": "PASS", "aggregateScore": 100, "scenarios": 5, "compiledSubVerdict": "compiled-serving", "compiledMatch": 5, "compiledDrift": 0, "breakages": 0, "routeGold": { "rows": 5, "matches": 5, "violations": 0, "parseFailures": 0 } },
         { "hub": "mcp-tooling", "overallVerdict": "PASS", "aggregateScore": 98, "scenarios": 14, "compiledSubVerdict": "compiled-serving", "compiledMatch": 14, "compiledDrift": 0, "breakages": 0, "routeGold": { "rows": 14, "matches": 14, "violations": 0, "parseFailures": 0 } },
         { "hub": "system-deep-loop", "overallVerdict": "PASS", "aggregateScore": 99, "scenarios": 21, "compiledSubVerdict": "compiled-serving", "compiledMatch": 21, "compiledDrift": 0, "breakages": 0, "routeGold": { "rows": 21, "matches": 21, "violations": 0, "parseFailures": 0 } },
-        { "hub": "cli-external-orchestration", "overallVerdict": "PASS", "aggregateScore": 92, "scenarios": 8, "compiledSubVerdict": "compiled-serving", "compiledMatch": 8, "compiledDrift": 0, "breakages": 0, "routeGold": { "rows": 8, "matches": 8, "violations": 0, "parseFailures": 0 } }
+        { "hub": "system-cli-orchestration", "overallVerdict": "PASS", "aggregateScore": 92, "scenarios": 8, "compiledSubVerdict": "compiled-serving", "compiledMatch": 8, "compiledDrift": 0, "breakages": 0, "routeGold": { "rows": 8, "matches": 8, "violations": 0, "parseFailures": 0 } }
       ],
       "totals": { "compiledEligibleRows": 141, "compiledMatch": 141, "compiledDrift": 0, "hubsCompiledServing": "7/7", "hubsOverallPass": "6/7 (sk-code BLOCKED-BY-ROUTE-GOLD, pre-existing/orthogonal)" },
       "frozenScorerHashesBeforeAfterEachRun": "unchanged=true for all 7 (verified inside each report.json's compiledRouting.frozenHashes)",
@@ -87,7 +87,7 @@
       "executedThisSession": true,
       "readOnly": true,
       "readOnlyConfirmedBy": "source read: writeSnapshot() only called when --out is supplied; omitted here, so main() only prints VALID/INVALID",
-      "result": "VALID for all 7 hubs (cli-external-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, sk-prompt, system-deep-loop)"
+      "result": "VALID for all 7 hubs (system-cli-orchestration, mcp-tooling, sk-code, sk-design, sk-doc, sk-prompt, system-deep-loop)"
     },
     {
       "id": "luna-high-verify-archive-validation",

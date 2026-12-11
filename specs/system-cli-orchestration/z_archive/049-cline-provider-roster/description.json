@@ -1,0 +1,25 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/049-cline-provider-roster",
+  "description": "The operator authenticated the Cline provider inside opencode (it registers as `cline-pass`, not `cline`), which exposes",
+  "keywords": [
+    "operator",
+    "authenticated",
+    "cline",
+    "provider",
+    "inside",
+    "opencode",
+    "registers",
+    "cline-pass",
+    "exposes"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.917Z",
+  "specId": "049",
+  "folderSlug": "cline-provider-roster",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

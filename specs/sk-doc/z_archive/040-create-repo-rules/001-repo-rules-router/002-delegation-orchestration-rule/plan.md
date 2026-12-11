@@ -80,7 +80,7 @@ The rule touches doctrine that other documents already carry pieces of, so the i
 | `repo-rules/evidence-and-proof.md` section 7 | "A finding is a hypothesis" | unchanged - the rule points at it for verifying returns | Link present in the new file; no duplicated wording |
 | `repo-rules/scope-discipline.md` | Frozen scope, amendment over absorption | unchanged - the rule points at it for scope travelling with delegated work | Link present; no duplicated wording |
 | `REPO RULES.md` trigger and index tables | Route action to rule | update - two rows added | Row counts go 6 to 7 in both tables; both new links resolve |
-| `cli-external-orchestration/cli-*/SKILL.md` | Own executor mechanics | not a consumer - the rule defers to them | Forbidden-token scan proves no mechanics leaked into the rule |
+| `system-cli-orchestration/cli-*/SKILL.md` | Own executor mechanics | not a consumer - the rule defers to them | Forbidden-token scan proves no mechanics leaked into the rule |
 
 Required inventories:
 - Same-class producers: `rg -n 'delegat|dispatch|orchestrat' 'REPO RULES.md' repo-rules/ AGENTS.md` before writing, so the rule expands rather than duplicates.

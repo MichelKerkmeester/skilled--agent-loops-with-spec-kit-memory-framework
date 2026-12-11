@@ -13,7 +13,7 @@ $ awk -F'|' '$2 != 0' .scratch-dc90/072-010/baseline.txt | wc -l
 0
 ```
 
-The runner's order: seven `parent-skill-check` runs (`cli-classifier`, `cli-external-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`, `system-deep-loop`), `compiled-route-guard`, `compiled-route-sync`, `verify-router-sync`, fourteen `package_skill.py --check --strict` runs (one per skill folder), the rule-copies canary, router vocabulary reach, the Hermes mirror check, the sk-code setup battery, root metadata, leaf-manifest freshness, the router test files, routing accuracy, recursive strict validation of the parent packet, contract drift, the advisor routing suites, the feature-catalog package validator, the sk-doc script tests, the cite-drift gate and the skill-graph freshness report.
+The runner's order: six `parent-skill-check` runs (`system-cli-orchestration`, `mcp-tooling`, `sk-code`, `sk-design`, `sk-doc`, `system-deep-loop`), `compiled-route-guard`, `compiled-route-sync`, `verify-router-sync`, fourteen `package_skill.py --check --strict` runs (one per skill folder), the rule-copies canary, router vocabulary reach, the Hermes mirror check, the sk-code setup battery, root metadata, leaf-manifest freshness, the router test files, routing accuracy, recursive strict validation of the parent packet, contract drift, the advisor routing suites, the feature-catalog package validator, the sk-doc script tests, the cite-drift gate and the skill-graph freshness report.
 
 Two lines carry a failure mode rather than a pass word, and both are the gate's own summary: `route-guard` prints the tail of its JSON, `accuracy` prints the tail of its JSON.
 

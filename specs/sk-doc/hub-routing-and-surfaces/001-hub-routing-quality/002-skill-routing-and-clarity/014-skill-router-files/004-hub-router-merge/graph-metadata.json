@@ -47,8 +47,6 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
-      ".skilled/skills/cli-classifier/SKILL.md",
-      ".skilled/skills/cli-classifier/ROUTER.md",
       ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/001-sk-code/harness/build-artifacts.cjs",
       ".skilled/bin/tests/compiled-route-manifest.test.cjs",
       ".skilled/bin/tests/compiled-route-surface-hint.test.cjs",
@@ -57,10 +55,12 @@
       "manual-testing-playbook/manual-testing-playbook.md",
       ".skilled/skills/sk-doc/sk-create-skill/scripts/routing-shape-known-debt.json",
       "scratch/replay-before.txt",
-      ".skilled/skills/cli-external-orchestration/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/SKILL.md",
       ".skilled/skills/mcp-tooling/SKILL.md",
       ".skilled/skills/sk-code/SKILL.md",
-      ".skilled/skills/sk-design/SKILL.md"
+      ".skilled/skills/sk-design/SKILL.md",
+      ".skilled/skills/sk-doc/SKILL.md",
+      ".skilled/skills/system-deep-loop/SKILL.md"
     ],
     "entities": [
       {
@@ -97,18 +97,6 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "SKILL.md",
-        "kind": "doc",
-        "path": ".skilled/skills/cli-classifier/SKILL.md",
-        "source": "derived"
-      },
-      {
-        "name": "ROUTER.md",
-        "kind": "doc",
-        "path": ".skilled/skills/cli-classifier/ROUTER.md",
         "source": "derived"
       },
       {
@@ -160,6 +148,12 @@
         "source": "derived"
       },
       {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/SKILL.md",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "All seven parent hubs keep their stage-two routing in the root `ROUTER.md`, yet each SKILL.md still ends with a MACHINE ROUTER section that repeats the compiled-routing directive, the discriminator and the routing rule",
     "created_at": "2026-10-29T07:52:43Z",
-    "last_save_at": "2026-11-10T05:26:32.223Z",
+    "last_save_at": "2026-12-11T15:08:58.621Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:26dcbf458ed0d9452a81733baf5dab98a248ac8d37c5435bba79f9992b9a4320",
+    "source_fingerprint": "sha256:75d6a3b38d60087da70a5220fa416708b9b9ee4c957e40f741aba1cd796d81e4",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2cdca58484502a19a9e48c485ae5a7b36d5c4dbbe2bbbf5b940d1be354b349ef",
+      "spec.md": "cf456ac4811d8a770c3cf8292f9fc5e64f2b617b4d16ca066050f3d2f966ef16",
       "plan.md": "bc37eb8e686d87ccf67c471a7cdda358141f65d9192c54aa13cfa2b38e4af11a",
-      "tasks.md": "bde79a27240c26718b2f0cd9d9f54489bc7e42f689b862cda6e4b45bfeae727c",
-      "implementation-summary.md": "3834a470919dbe2a97cae02d5540d140fbe79fb35a6495910360a508beccca4c"
+      "tasks.md": "1036fe04fe26985f7a89f9fed3b7425732f28c5d5613fc7d17ec6decd3465c40",
+      "implementation-summary.md": "3f29afbdd41b087246e80faec3434cf3722dcfe78acfb2ac7b5f7d86734c0dea"
     },
     "last_active_at": null
   }

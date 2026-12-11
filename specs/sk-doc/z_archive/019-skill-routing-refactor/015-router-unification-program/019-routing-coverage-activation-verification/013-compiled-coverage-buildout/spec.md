@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Compiled-Routing Coverage Build-Out & Genuine Default-On"
-description: "Build full compiled-router coverage for the thin/stale hubs (sk-code, cli-external-orchestration, mcp-tooling, sk-prompt, then sk-doc/system-deep-loop post-remint) so compiled routing matches legacy on every scenario, fix two over-detection bugs, re-mint two stale manifests, then stage the per-hub default-on flip."
+description: "Build full compiled-router coverage for the thin/stale hubs (sk-code, system-cli-orchestration, mcp-tooling, sk-prompt, then sk-doc/system-deep-loop post-remint) so compiled routing matches legacy on every scenario, fix two over-detection bugs, re-mint two stale manifests, then stage the per-hub default-on flip."
 trigger_phrases:
   - "compiled routing coverage buildout"
   - "compiled router default-on flip"
@@ -47,7 +47,7 @@ FAILURE MODES:
 
 ## EXECUTIVE SUMMARY
 
-The compiled skill-router mechanism is byte-identical to legacy where it has coverage, but coverage was only built out for sk-design (36 matches, 0 defers, verified real parity run). The other six hubs are thin or stale, so none meets the program's own flip gate: `compiled-serving`, meaning compiled routes match legacy on every scenario in the hub's route-gold set. This packet builds full compiled-routing coverage for the thin hubs (sk-code, cli-external-orchestration, mcp-tooling, sk-prompt), fixes two over-detection bugs (sk-design TV-003, mcp-tooling MT-008), re-mints two stale manifests (sk-doc, system-deep-loop) and builds their coverage, then stages the per-hub default-on flip.
+The compiled skill-router mechanism is byte-identical to legacy where it has coverage, but coverage was only built out for sk-design (36 matches, 0 defers, verified real parity run). The other six hubs are thin or stale, so none meets the program's own flip gate: `compiled-serving`, meaning compiled routes match legacy on every scenario in the hub's route-gold set. This packet builds full compiled-routing coverage for the thin hubs (sk-code, system-cli-orchestration, mcp-tooling, sk-prompt), fixes two over-detection bugs (sk-design TV-003, mcp-tooling MT-008), re-mints two stale manifests (sk-doc, system-deep-loop) and builds their coverage, then stages the per-hub default-on flip.
 
 **Key Decisions**: Path 1 (build full coverage, no concessions) chosen over Path 2 (byte-identical via legacy fallback) and Path 3 (hold, rejected by operator). See `decision-record.md` ADR-001.
 
@@ -61,7 +61,7 @@ The compiled skill-router mechanism is byte-identical to legacy where it has cov
 |-------|-------|
 | **Level** | 3 |
 | **Priority** | P0 |
-| **Status** | Complete. All 7 hubs (sk-code, sk-design, sk-doc, sk-prompt, mcp-tooling, system-deep-loop, cli-external-orchestration) reached `compiled-serving` parity (0 drift each) and the staged default-on flip landed — `DEFAULT_ON_HUBS` populated in both resolver copies, commit `4cd19370da`. See `implementation-summary.md` for the full 6-commit delivery record. |
+| **Status** | Complete. All 7 hubs (sk-code, sk-design, sk-doc, sk-prompt, mcp-tooling, system-deep-loop, system-cli-orchestration) reached `compiled-serving` parity (0 drift each) and the staged default-on flip landed — `DEFAULT_ON_HUBS` populated in both resolver copies, commit `4cd19370da`. See `implementation-summary.md` for the full 6-commit delivery record. |
 | **Created** | 2026-07-21 |
 | **Branch** | `sk-doc/0089-default-routing-cutover` |
 <!-- /ANCHOR:metadata -->
@@ -73,7 +73,7 @@ The compiled skill-router mechanism is byte-identical to legacy where it has cov
 
 ### Problem Statement
 
-A real parity run (`SPECKIT_COMPILED_ROUTING=1`, route-gold on) shows the compiled router mechanism works and is byte-identical to legacy on covered prompts, but compiled routing **coverage** was only built out for sk-design. sk-code matches 3 scenarios and safe-defers 19; cli-external-orchestration matches 3 and defers the rest; mcp-tooling matches 1, safe-defers 8, and has one unsafe over-detection (MT-008); sk-prompt matches 0; sk-doc and system-deep-loop have stale manifests and cannot even be evaluated. None of the seven hubs meets the flip gate (`compiled-serving`) today, not because the router is broken, but because the thin hubs defer most real prompts back to legacy.
+A real parity run (`SPECKIT_COMPILED_ROUTING=1`, route-gold on) shows the compiled router mechanism works and is byte-identical to legacy on covered prompts, but compiled routing **coverage** was only built out for sk-design. sk-code matches 3 scenarios and safe-defers 19; system-cli-orchestration matches 3 and defers the rest; mcp-tooling matches 1, safe-defers 8, and has one unsafe over-detection (MT-008); sk-prompt matches 0; sk-doc and system-deep-loop have stale manifests and cannot even be evaluated. None of the seven hubs meets the flip gate (`compiled-serving`) today, not because the router is broken, but because the thin hubs defer most real prompts back to legacy.
 
 ### Purpose
 
@@ -87,7 +87,7 @@ Grow every thin or stale hub's compiled policy to the same production-grade cove
 
 ### In Scope
 
-- Build compiled routing coverage for sk-code, cli-external-orchestration, mcp-tooling, and sk-prompt (thin today: 3, 3, 1, and 0 matches respectively) so each reaches `compiled-serving`.
+- Build compiled routing coverage for sk-code, system-cli-orchestration, mcp-tooling, and sk-prompt (thin today: 3, 3, 1, and 0 matches respectively) so each reaches `compiled-serving`.
 - Fix the sk-design TV-003 over-detection bug (compiled adds `foundations` when legacy routes only `[interface]`).
 - Fix the mcp-tooling MT-008 over-detection bug (compiled adds `md-generator` when legacy routes only `[mcp-refero]`; compiled currently fails gold).
 - Re-mint the sk-doc (generation 5) and system-deep-loop (generation 3) stale manifests, then build their compiled coverage once fresh.
@@ -126,7 +126,7 @@ Grow every thin or stale hub's compiled policy to the same production-grade cove
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-001 | Build compiled coverage for sk-code, cli-external-orchestration, mcp-tooling, and sk-prompt so each reaches `compiled-serving`. | Route-gold parity run shows compiled == legacy on every scenario for the hub; 0 unsafe-misroute; 0 defer-on-covered. |
+| REQ-001 | Build compiled coverage for sk-code, system-cli-orchestration, mcp-tooling, and sk-prompt so each reaches `compiled-serving`. | Route-gold parity run shows compiled == legacy on every scenario for the hub; 0 unsafe-misroute; 0 defer-on-covered. |
 | REQ-002 | Fix the sk-design TV-003 over-detection bug. | Compiled routes `[interface]` (not `[interface, foundations]`) on the TV-003 scenario; both gold-pass. |
 | REQ-003 | Fix the mcp-tooling MT-008 over-detection bug. | Compiled routes `[mcp-refero]` (not `[md-generator, mcp-refero]`) on the MT-008 scenario; compiled passes gold. |
 | REQ-004 | Re-mint the sk-doc and system-deep-loop manifests. | Manifest `{generation, effectivePolicyHash}` equals `compileCanonicalParent(current authored inputs)` for both hubs. |

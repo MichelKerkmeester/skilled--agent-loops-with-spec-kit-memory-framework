@@ -2,7 +2,7 @@
 # Read-only counts of the Codex and Pi question-tool surfaces. Prints counts only, never session content.
 P=.skilled/skills/.state/decision-capture/probe
 echo "probe status: codex=$(jq -r '.status+"/"+.adapter' $P/codex.json) pi=$(jq -r '.status+"/"+.adapter' $P/pi.json)"
-echo "cli-codex files naming request_user_input: $(rg -l request_user_input .skilled/skills/cli-external-orchestration/cli-codex/ | wc -l | tr -d ' ')"
+echo "cli-codex files naming request_user_input: $(rg -l request_user_input .skilled/skills/system-cli-orchestration/cli-codex/ | wc -l | tr -d ' ')"
 echo "codex rollouts: $(find ~/.codex/sessions -name '*.jsonl' | wc -l | tr -d ' ')"
 echo "codex-tui rollouts: $(for f in $(find ~/.codex/sessions -name '*.jsonl'); do head -1 "$f" | jq -r '.payload.originator // "-"'; done | grep -c '^codex-tui$')"
 ids=$(rg --no-filename '"name":"request_user_input_async"' ~/.codex/sessions | jq -r 'select(.payload.type=="function_call") | .payload.call_id' | sort -u)

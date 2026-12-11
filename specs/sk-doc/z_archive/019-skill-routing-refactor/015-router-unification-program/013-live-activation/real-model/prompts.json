@@ -30,13 +30,13 @@
         "prompt": "Run a deep review of the current routing changes, iterate until findings converge, and report P0/P1/P2 issues with a verdict."
       }
     ],
-    "cli-external-orchestration": [
+    "system-cli-orchestration": [
       {
-        "source": ".opencode/skills/cli-external-orchestration/manual-testing-playbook/hub-routing/opencode-full-runtime-dispatch.md",
+        "source": ".opencode/skills/system-cli-orchestration/manual-testing-playbook/hub-routing/opencode-full-runtime-dispatch.md",
         "prompt": "Delegate this to OpenCode and run the ablation suite with full plugin and Spec Kit Memory runtime."
       },
       {
-        "source": ".opencode/skills/cli-external-orchestration/manual-testing-playbook/hub-routing/claude-code-second-opinion.md",
+        "source": ".opencode/skills/system-cli-orchestration/manual-testing-playbook/hub-routing/claude-code-second-opinion.md",
         "prompt": "Get an Anthropic CLI second opinion on this refactor with extended thinking before I merge."
       }
     ],
@@ -109,15 +109,15 @@
       "prompt": "Run a deep review of the current routing changes, iterate until findings converge, and report P0/P1/P2 issues with a verdict."
     },
     {
-      "hubId": "cli-external-orchestration",
+      "hubId": "system-cli-orchestration",
       "prompt_idx": 1,
-      "source": ".opencode/skills/cli-external-orchestration/manual-testing-playbook/hub-routing/opencode-full-runtime-dispatch.md",
+      "source": ".opencode/skills/system-cli-orchestration/manual-testing-playbook/hub-routing/opencode-full-runtime-dispatch.md",
       "prompt": "Delegate this to OpenCode and run the ablation suite with full plugin and Spec Kit Memory runtime."
     },
     {
-      "hubId": "cli-external-orchestration",
+      "hubId": "system-cli-orchestration",
       "prompt_idx": 2,
-      "source": ".opencode/skills/cli-external-orchestration/manual-testing-playbook/hub-routing/claude-code-second-opinion.md",
+      "source": ".opencode/skills/system-cli-orchestration/manual-testing-playbook/hub-routing/claude-code-second-opinion.md",
       "prompt": "Get an Anthropic CLI second opinion on this refactor with extended thinking before I merge."
     },
     {

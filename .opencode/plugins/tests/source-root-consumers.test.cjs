@@ -67,8 +67,8 @@ async function load(pluginFile, directory) {
 for (const sourceName of SOURCE_NAMES) {
   test(`dispatch guard blocks by the packet's rules when the project carries only ${sourceName}`, async () => {
     const root = consumer(sourceName, {
-      'skills/cli-external-orchestration/cli-opencode/SKILL.md': BLOCKING_PACKET,
-      'skills/cli-external-orchestration/cli-opencode/hard-rules.json': BLOCKING_RULES,
+      'skills/system-cli-orchestration/cli-opencode/SKILL.md': BLOCKING_PACKET,
+      'skills/system-cli-orchestration/cli-opencode/hard-rules.json': BLOCKING_RULES,
     });
     try {
       const hooks = await load('cli-dispatch-audit.js', root);
@@ -117,8 +117,8 @@ for (const sourceName of SOURCE_NAMES) {
 
 test('dispatch guard reads the command from the hook output args', async () => {
   const root = consumer('.skilled', {
-    'skills/cli-external-orchestration/cli-opencode/SKILL.md': BLOCKING_PACKET,
-    'skills/cli-external-orchestration/cli-opencode/hard-rules.json': BLOCKING_RULES,
+    'skills/system-cli-orchestration/cli-opencode/SKILL.md': BLOCKING_PACKET,
+    'skills/system-cli-orchestration/cli-opencode/hard-rules.json': BLOCKING_RULES,
   });
   const cases = [
     {
@@ -169,8 +169,8 @@ test('the audit-log switch leaves the preflight guard blocking', async () => {
   // The two halves therefore carry separate kill switches; only the whole-surface
   // SYSTEM_DISPATCH_DISABLED may silence both at once.
   const root = consumer('.skilled', {
-    'skills/cli-external-orchestration/cli-opencode/SKILL.md': BLOCKING_PACKET,
-    'skills/cli-external-orchestration/cli-opencode/hard-rules.json': BLOCKING_RULES,
+    'skills/system-cli-orchestration/cli-opencode/SKILL.md': BLOCKING_PACKET,
+    'skills/system-cli-orchestration/cli-opencode/hard-rules.json': BLOCKING_RULES,
   });
   const switches = [
     'CLI_DISPATCH_AUDIT_DISABLED',

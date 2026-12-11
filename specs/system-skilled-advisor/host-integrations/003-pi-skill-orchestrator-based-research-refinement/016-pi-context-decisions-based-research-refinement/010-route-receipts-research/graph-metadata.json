@@ -206,7 +206,7 @@
     ],
     "causal_summary": "Five of nine weak follow-ups route away from their session task, and the simple guard that would stop them also hides 19 correct corpus routes",
     "created_at": "2026-11-18T15:49:32Z",
-    "last_save_at": "2026-11-29T20:03:25.866Z",
+    "last_save_at": "2026-12-11T15:09:18.391Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,10 +218,10 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:de5d1b5d27d98cf05b448a4853b6797d27c6f352c14ef339e489d27aecabdce8",
+    "source_fingerprint": "sha256:cc11efd9d4c1019d94f4ef13eeef4bbd8635236132501248ee64702309683690",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9146936d8b9b092af6eeba2c2fc5ab5d2055bbf375be659756730b7f1eb5929e",
+      "spec.md": "d0767c377940ed727df8f31927c9f980196ebb56796e7102b214b3820345b1b6",
       "plan.md": "e8fc187f93e9bf38055ac7d3d71bb3f3ebd723ee2213c94abb86085daa3a55bd",
       "tasks.md": "e853a11f5dd8ed9be3212908eb0642fb00a48d24e97bd054ada4e6e3ebc6ad9c",
       "decision-record.md": "e0113b1326eedf38babcd07e558406a29d3261cd1f36c7a4e472eec156fd03af",

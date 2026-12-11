@@ -72,7 +72,7 @@ Steps, in order:
 2. Recount the drift numbers and record them in `scratch/baseline.md`.
 3. Fix the system-skill-advisor router and regenerate its leaf manifest and aliases.
 4. Fix sk-code `ROUTER.md` §2 and §9.
-5. Fix the mcp-obsidian, cli-jev, shared-smart-router and benchmark-claim findings, one file per change.
+5. Fix the mcp-obsidian, shared-smart-router and benchmark-claim findings, one file per change.
 6. Rerun the baseline and record the delta.
 
 `tasks.md` holds the checkboxes for these steps.

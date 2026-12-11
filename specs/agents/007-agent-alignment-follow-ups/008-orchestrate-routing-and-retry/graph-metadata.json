@@ -205,7 +205,7 @@
     ],
     "causal_summary": "The orchestrator routes an \"Evidence / iterative investigation\" request to `@deep-research` and tells itself to dispatch that leaf at depth 1",
     "created_at": "2026-11-14T20:19:19Z",
-    "last_save_at": "2026-11-19T17:35:13.881Z",
+    "last_save_at": "2026-12-11T15:08:49.324Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,11 +216,11 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:338a58dd687bd00e40ca6ae7cc7f6c5640ba723833b4bf83ff9bc64cc4229360",
+    "source_fingerprint": "sha256:3734bef723ac0a2e95a488829c6d77d6c049cd345705d0130a51c0c2cc0ccbf2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "37f7b36b7508f1c6fa63f115186f6c6d4ec6e04aa5c0ae366fdbbf39afc4d49f",
-      "plan.md": "4297e565ef39abd616da16aa2f06c07c2734709dc302c13e220946bbe94d2153",
+      "plan.md": "38870456490f1b58a8927413d63a1c2287cf420ad61c3de125f4b4932e15d2a8",
       "tasks.md": "608b33c4382efa9d3a450f6c4b93b39de9e2ae4497888d6d46fa257491597413",
       "decision-record.md": "f4f2c501656f94c8e17425237a9185913060b697ddaedce7dbca9f1d2cbc2718",
       "implementation-summary.md": "1cacda4b27de64cbf4df1bc07877a1794d4371745dc1e8503fffc9f829fcba42"

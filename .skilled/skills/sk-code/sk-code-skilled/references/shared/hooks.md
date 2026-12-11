@@ -8,7 +8,7 @@ trigger_phrases:
   - "claude cursor opencode copilot hooks"
 importance_tier: normal
 contextType: implementation
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # Runtime Hooks - Entrypoint Authoring, Wiring, and Maintenance
@@ -43,7 +43,7 @@ This reference documents the runtime-hook entrypoint pattern for OpenCode-family
 | Hook helper inventory | `.skilled/skills/system-spec-kit/runtime/hooks/README.md` | Current hook helper tree; states OpenCode advice is delivered by the plugin |
 | Claude settings | `.claude/settings.json` | Live checked-in Claude hook wiring |
 | Cursor hooks | `.cursor/hooks.json` | Live checked-in Cursor CLI/editor hook wiring |
-| Cursor hook contract | `.skilled/skills/cli-external-orchestration/cli-cursor/references/hook-contract.md` | Cursor-specific hook schema, discovery order, and event-delivery caveats |
+| Cursor hook contract | `.skilled/skills/system-cli-orchestration/cli-cursor/references/hook-contract.md` | Cursor-specific hook schema, discovery order, and event-delivery caveats |
 | OpenCode skill-advisor plugin | `.opencode/plugins/system-skilled-advisor.js` | OpenCode prompt-time advisor plugin using `experimental.chat.system.transform` |
 | Advisor CLI front door | `.skilled/bin/skill-advisor.cjs` | The nine-command CLI the plugin spawns for every advisor call |
 

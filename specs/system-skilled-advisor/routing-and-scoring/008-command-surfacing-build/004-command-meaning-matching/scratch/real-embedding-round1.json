@@ -1167,7 +1167,7 @@
     },
     "cmd-create-skill-plain-holdout-01": {
       "expected_command": "/create:skill",
-      "top": "cli-external-orchestration",
+      "top": "system-cli-orchestration",
       "top1": false,
       "top3": false,
       "offered": false

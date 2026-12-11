@@ -43,15 +43,14 @@ The doctor audit of that budget, rerun read-only on this checkout at HEAD `e1b14
 |---------|------|------:|------------:|-------:|
 | skill | `sk-code` | 405 | 130 | 275 |
 | agent | `design` | 267 | 130 | 137 |
-| skill | `cli-classifier` | 155 | 130 | 25 |
-| skill | `cli-external-orchestration` | 149 | 130 | 19 |
+| skill | `system-cli-orchestration` | 149 | 130 | 19 |
 | skill | `system-spec-kit` | 147 | 130 | 17 |
 | skill | `sk-doc` | 144 | 130 | 14 |
 | skill | `sk-design` | 135 | 130 | 5 |
 
 The source audit recorded 6,774 characters and 35 commands; the finding holds and the fleet has since grown by one command and 77 characters, so the overage it named is still open.
 
-Trimming only those seven recovers 492 characters at most and leaves the total at 6,359, still 759 over the ceiling. The per-item targets and the ceiling cannot both hold for this fleet: 14 skills and 12 agents at 130 plus 36 commands at 110 total 7,340 characters, and holding 62 items under 5,600 asks them to average about 90 characters each. Closing the aggregate therefore means trimming well under the per-item targets across most of the fleet, which is why every trim in this packet is bound to a routing check.
+Trimming only those six recovers 467 characters at most and leaves the total at 6,384, still 784 over the ceiling. The per-item targets and the ceiling cannot both hold for this fleet: 14 skills and 12 agents at 130 plus 36 commands at 110 total 7,340 characters, and holding 62 items under 5,600 asks them to average about 90 characters each. Closing the aggregate therefore means trimming well under the per-item targets across most of the fleet, which is why every trim in this packet is bound to a routing check.
 
 Two smaller defects sit beside the number:
 
@@ -94,8 +93,7 @@ Every authored description is at or under its 5,600-character project budget wit
 | `.skilled/skills/sk-code/SKILL.md` | Modify | Trim the 405-character description to at or under 130 |
 | `.skilled/agents/design.md` | Modify | Trim the 267-character description to at or under 130 |
 | `.claude/agents/design.md` | Modify | Same description text as the canonical agent file, kept byte-equal |
-| `.skilled/skills/cli-classifier/SKILL.md` | Modify | Trim 155 characters to at or under 130 |
-| `.skilled/skills/cli-external-orchestration/SKILL.md` | Modify | Trim 149 characters to at or under 130 |
+| `.skilled/skills/system-cli-orchestration/SKILL.md` | Modify | Trim 149 characters to at or under 130 |
 | `.skilled/skills/system-spec-kit/SKILL.md` | Modify | Trim 147 characters to at or under 130 |
 | `.skilled/skills/sk-doc/SKILL.md` | Modify | Trim 144 characters to at or under 130 |
 | `.skilled/skills/sk-design/SKILL.md` | Modify | Trim 135 characters to at or under 130 |
@@ -117,7 +115,7 @@ Every authored description is at or under its 5,600-character project budget wit
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-001 | Every item the audit reports OVER-SOFT is trimmed to at or under its soft target: `sk-code` 405, the `design` agent 267, `cli-classifier` 155, `cli-external-orchestration` 149, `system-spec-kit` 147, `sk-doc` 144 and `sk-design` 135, each keeping its name token, primary verb, primary domain noun, mode suffixes and numeric specifics | `python3 .skilled/commands/doctor/scripts/audit_descriptions.py --repo-root "$PWD"` reports no OVER-SOFT item, and `python3 .skilled/skills/sk-doc/scripts/quick_validate.py .skilled/skills/<name>` prints no description-length warning |
+| REQ-001 | Every item the audit reports OVER-SOFT is trimmed to at or under its soft target: `sk-code` 405, the `design` agent 267, `system-cli-orchestration` 149, `system-spec-kit` 147, `sk-doc` 144 and `sk-design` 135, each keeping its name token, primary verb, primary domain noun, mode suffixes and numeric specifics | `python3 .skilled/commands/doctor/scripts/audit_descriptions.py --repo-root "$PWD"` reports no OVER-SOFT item, and `python3 .skilled/skills/sk-doc/scripts/quick_validate.py .skilled/skills/<name>` prints no description-length warning |
 | REQ-002 | A trim pass runs over every remaining description, cuts only DROP-class content, stops per item at its KEEP floor, and continues until the project total is at or under 5,600 or every item sits at its floor | The audit's project total is at or under 5,600, or `implementation-summary.md` names the items at their floor and the measured total; `scratch/trim-plan.md` records each item examined and why it was cut or left |
 | REQ-003 | The result is re-measured and recorded with the counts, the files changed, the headroom, and, when the ceiling is not reached, the arithmetic that the fleet at its per-item targets totals 7,340 against the 5,600 ceiling | `scratch/audit-after.txt` holds the run; `implementation-summary.md` carries the numbers and the residual in its Verification and Known Limitations sections |
 | REQ-004 | Advisor routing is checked before and after every trim, with one representative prompt per trimmed skill and agent, and any top recommendation the trim moved is either explained or reverted | `scratch/advisor-before.json` and `scratch/advisor-after.json` hold the runs; the before-and-after table in `implementation-summary.md` shows each prompt and its top skill |

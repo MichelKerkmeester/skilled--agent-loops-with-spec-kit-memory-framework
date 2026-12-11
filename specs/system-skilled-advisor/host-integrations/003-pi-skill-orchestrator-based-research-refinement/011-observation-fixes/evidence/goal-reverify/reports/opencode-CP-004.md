@@ -5,7 +5,7 @@ Shell is **not** persistent across calls (`NOT_PERSISTED`) — so steps 2–5 (w
 `read < <(...)` works; step 1 passed (JSON array from Python scorer, exit 0). Now running steps 2–5 as **one** shell invocation so the sandbox exports are in force (fresh shell per call otherwise would leak to the live daemon).
 All five steps ran. Final-state verification before the verdict: sandbox removed, sandbox pids dead.
 RESULT: PASS | scenario=CP-004 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | --- | --- | --- | --- | --- | --- |

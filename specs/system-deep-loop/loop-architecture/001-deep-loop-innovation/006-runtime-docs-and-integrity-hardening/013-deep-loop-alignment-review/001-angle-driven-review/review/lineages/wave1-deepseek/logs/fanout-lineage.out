@@ -7,7 +7,7 @@ Five iterations, one wave-one angle each, every one landed confirmed defects (ne
 | # | Angle | Verdict | P0/P1/P2 |
 |---|-------|---------|----------|
 | 1 | Routing artifact parity, `system-deep-loop` | CONDITIONAL | 0/4/2 |
-| 2 | Parity, `sk-code` + `cli-external-orchestration` | FAIL | 1/2/1 |
+| 2 | Parity, `sk-code` + `system-cli-orchestration` | FAIL | 1/2/1 |
 | 3 | SKILL.md against references and assets | CONDITIONAL | 0/2/1 |
 | 4 | Feature catalogs against the runtime | CONDITIONAL | 0/2/2 |
 | 5 | Playbooks and READMEs against the runtime | FAIL | 0/2/1 |
@@ -16,7 +16,7 @@ Five iterations, one wave-one angle each, every one landed confirmed defects (ne
 
 ## Three findings that carry the most weight
 
-- **F007 (P0)** — `cli-external-orchestration/ROUTER.md` omits its own seventh registered mode `cli-hermes` from all three roster statements, while the same file's machine block registers it. The phase spec predicted this.
+- **F007 (P0)** — `system-cli-orchestration/ROUTER.md` omits its own seventh registered mode `cli-hermes` from all three roster statements, while the same file's machine block registers it. The phase spec predicted this.
 - **F011 (P1, highest leverage)** — `generate-leaf-manifest.cjs`'s `walkLeafFiles` does `if (!entry.isFile()) continue;`, and Node reports a symlink as a non-file. Twelve `sk-code` workflow-doctrine files the hub and packet SKILL.md files declare loadable never become typed leaves. The CI drift gate can't catch it because it regenerates with the same walker and byte-compares.
 - **F019 (P1)** — the deep-review playbook asserts no test suite exists while 18 deep-review test files do; the packet's own test runs and passes.
 

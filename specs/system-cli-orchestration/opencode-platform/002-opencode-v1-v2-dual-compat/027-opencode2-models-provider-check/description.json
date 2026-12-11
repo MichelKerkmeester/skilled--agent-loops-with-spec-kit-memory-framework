@@ -1,0 +1,34 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/027-opencode2-models-provider-check",
+  "description": "On OpenCode 2.0.32, `models` takes no positional argument: `opencode2 models opencode-go` exits 1 with `Unexpected positional argument: \"opencode-go\"`",
+  "keywords": [
+    "opencode",
+    "models",
+    "takes",
+    "positional",
+    "argument",
+    "opencode2",
+    "opencode-go",
+    "exits",
+    "unexpected"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.475Z",
+  "specId": "027",
+  "folderSlug": "opencode2-models-provider-check",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 7,
+  "memoryNameHistory": [
+    "20-10-26_13-00__every-documented-opencode-2-provider-check-now.md",
+    "20-10-26_13-24__round-2-fixes-every-opencode-models-form-opencode.md",
+    "20-10-26_13-40__round-3-fixes-the-pre-flight-is-split-into-an.md",
+    "20-10-26_13-54__round-4-fixes-every-opencode-models-command-names.md",
+    "20-10-26_14-05__round-5-fixes-the-version-label-is-scoped-to-the.md",
+    "20-10-26_14-13__six-luna-rounds-done-round-6-findings-recorded-as.md",
+    "20-10-26_14-26__phase-complete-on-main-at-734a2b780f-all-16-ci.md"
+  ]
+}

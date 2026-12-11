@@ -14,7 +14,7 @@ trigger_phrases: []
 - `.opencode/skills/sk-git/references/remote-branch-policy.md` - Push permission enforcement.
 
 ## Scripts
-- `.opencode/skills/cli-external-orchestration/cli-opencode/scripts/lib/dispatch-rule-checks.mjs` - Existing command-only evaluator.
+- `.opencode/skills/system-cli-orchestration/cli-opencode/scripts/lib/dispatch-rule-checks.mjs` - Existing command-only evaluator.
 - `.opencode/scripts/git-hooks/pre-commit` - Pre-commit enforcement boundary.
 - `.opencode/scripts/git-hooks/commit-msg` - Commit-message and staged-path enforcement.
 - `.opencode/scripts/git-hooks/pre-push` - Branch naming and permission enforcement.
@@ -23,7 +23,7 @@ trigger_phrases: []
 - `.opencode/bin/worktree-reaper.sh` - Conservative worktree cleanup.
 
 ## Schema Example
-- `.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md` - `hard_rules` frontmatter shape.
+- `.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md` - `hard_rules` frontmatter shape.
 
 ## Iteration Evidence
 - `iterations/iteration-001.md` - Operation inventory and broad prevalence proxies.

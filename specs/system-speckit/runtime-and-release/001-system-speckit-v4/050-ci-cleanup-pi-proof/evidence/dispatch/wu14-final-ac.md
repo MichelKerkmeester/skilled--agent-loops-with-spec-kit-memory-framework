@@ -33,7 +33,7 @@ OLD:     last_updated_at: "2026-09-23T06:00:00Z"
 NEW:     last_updated_at: "2026-09-23T12:30:00Z"
 
 EDIT 2
-OLD:     recent_action: "Merged main, cli-jev re-minted, merged tree verified"
+OLD:     recent_action: "Merged main, merged tree verified"
 NEW:     recent_action: "Pushed 5b522489a2, all 21 CI runs passed on both branches"
 
 EDIT 3

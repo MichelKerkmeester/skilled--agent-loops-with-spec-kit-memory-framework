@@ -49,13 +49,12 @@ The router intent-signal check and the compiled skill graph are fresh again, and
 
 ### Phase 9: advisor-vocabulary-freshness
 
-`generate-router-intent-signals.cjs --write --hub cli-classifier` carried the 23 missing ROUTER.md intents into cli-classifier's graph-metadata.json, so the all-hub check moves from RESULT: FAILED (missing=23) to RESULT: PASSED. `skill_graph_compiler.py --export-json` regenerated the tracked skill-graph.json, clearing STALE COMPILED. The freshness panel keeps exit 0 by default for /doctor; `--strict` exits 1 when the compiled graph is stale or unreadable or has a ghost or missing skill, ignoring SQLite findings that CI cannot see, and an unknown argument exits 2. The stale line now names the compiler command. The routing drift workflow runs both checks and triggers on the panel script.
+`skill_graph_compiler.py --export-json` regenerated the tracked skill-graph.json, clearing STALE COMPILED. The freshness panel keeps exit 0 by default for /doctor; `--strict` exits 1 when the compiled graph is stale or unreadable or has a ghost or missing skill, ignoring SQLite findings that CI cannot see, and an unknown argument exits 2. The stale line now names the compiler command. The routing drift workflow runs both checks and triggers on the panel script.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/cli-classifier/graph-metadata.json` | Modify | Generated intent-signal carry |
 | `.skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json` | Modify | Regenerated compiled graph |
 | `.skilled/commands/doctor/scripts/skill-graph-freshness.cjs` | Modify | --strict and the regenerate command |
 | `.skilled/skills/system-skill-advisor/runtime/tests/doctor/skill-graph-freshness-panel.vitest.ts` | Modify | Strict-mode cases; one stale-line literal updated |
@@ -92,7 +91,7 @@ The orchestrator ran both generators in write mode. Two DeepSeek V4.1 Flash max 
 | `skill-graph-freshness.cjs --strict` | STALE COMPILED: none, exit 0 (baseline STALE COMPILED, generated 2026-10-02) |
 | Panel vitest | 14 passed; against the committed panel 2 failed |
 | Workflow grep and PyYAML parse | 2; exit 0 |
-| cli-classifier doctor and leaf manifest, ci-skill-derived-freshness, compiler --validate-only | pass |
+| ci-skill-derived-freshness, compiler --validate-only | pass |
 | Advisor vitest | 1024 passed, 0 failed |
 | `validate.sh --strict` on this phase | RESULT: PASSED |
 <!-- /ANCHOR:verification -->

@@ -56,8 +56,8 @@ The old README buried the delivered outcome behind an aspect table and a feature
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.opencode/skills/cli-external-orchestration/cli-opencode/README.md` | Modified | Purpose-first rewrite on the refined README template, version `1.4.1.0` |
-| `.opencode/skills/cli-external-orchestration/cli-opencode/changelog/v1.4.1.0.md` | Created | Changelog entry covering the README rewrite |
+| `.opencode/skills/system-cli-orchestration/cli-opencode/README.md` | Modified | Purpose-first rewrite on the refined README template, version `1.4.1.0` |
+| `.opencode/skills/system-cli-orchestration/cli-opencode/changelog/v1.4.1.0.md` | Created | Changelog entry covering the README rewrite |
 <!-- /ANCHOR:what-built -->
 
 ---

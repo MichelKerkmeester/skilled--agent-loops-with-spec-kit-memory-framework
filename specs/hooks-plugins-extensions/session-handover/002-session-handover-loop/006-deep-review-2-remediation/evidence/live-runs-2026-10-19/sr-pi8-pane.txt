@@ -22,7 +22,6 @@
    (https://github.com/earendil-works/pi/blob/v1.1.0/packages/coding-agent/docs/cli.md#tools).
  - GPT-6 Luna and image classification: OpenAI's GPT-6 Luna is available as a classifier model through the Decisions API, and codemode's models.classify() accepts images for classifiers that support
    them. See Use classifier models (https://github.com/earendil-works/pi/blob/v1.1.0/packages/coding-agent/docs/models.md#use-classifier-models).
- - Native llama.cpp decision models: Julia-1, Laya, Kev, lev, and OpenJev served by llama.cpp 0.6.0 or later run natively as classifiers through /v1/systemone. See Classification
    (https://github.com/earendil-works/pi/blob/v1.1.0/packages/coding-agent/docs/llama-cpp.md#classification).
 
  ### Added
@@ -39,7 +38,6 @@
    (https://github.com/earendil-works/pi/issues/10607))
  - Added aborted to agent_settled session, extension, and JSON events, so integrations can tell a cancelled run from a finished one (#10607 (https://github.com/earendil-works/pi/issues/10607))
  - Added Claude Haiku 5.5 (anthropic/claude-haiku-5-5), with adaptive thinking up to xhigh/max effort and prompt caching on Bedrock
- - Added native llama.cpp decision models: Julia-1, Laya, Kev, lev, and OpenJev served by llama.cpp 0.6.0 or later are listed only as classifiers through /v1/systemone instead of as chat models (see
    Classification (https://github.com/earendil-works/pi/blob/v1.1.0/packages/coding-agent/docs/llama-cpp.md#classification)) (#10382 (https://github.com/earendil-works/pi/pull/10382))
 
  ### Changed

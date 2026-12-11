@@ -66,8 +66,8 @@ Probed at advisor generation 714-716. `Winner` is the hub the advisor actually r
 | 11 | `browser debug` | mcp-tooling | sk-code 0.913 | **Operator call.** Chrome DevTools MCP versus debugging code in a browser. Both defensible. |
 | 12 | `browser agent` | mcp-tooling | sk-code 0.870 | **Escalate to scorer.** Intended as "sk-code yields", but sk-code declares nothing matching, in ROUTER.md or `intent_signals`. Same shape as rows 1-7: there is nothing to yield. |
 | 13 | `design tokens` | mcp-tooling **and** sk-design | sk-design 0.920 | **mcp-tooling yields.** The only phrase in the fleet declared twice. sk-design owns tokens; mcp-tooling's claim is incidental. |
-| 14 | `spec kit runtime` | cli-external-orchestration | system-spec-kit 0.95 (exact tie) | **cli-external yields.** The runtime is system-spec-kit's by name. |
-| 15 | `spec kit memory` | cli-external-orchestration | system-spec-kit 0.95 | **cli-external yields.** Same. |
+| 14 | `spec kit runtime` | system-cli-orchestration | system-spec-kit 0.95 (exact tie) | **cli-external yields.** The runtime is system-spec-kit's by name. |
+| 15 | `spec kit memory` | system-cli-orchestration | system-spec-kit 0.95 | **cli-external yields.** Same. |
 | 16 | `skill benchmark` | sk-doc | system-deep-loop 0.830 | **sk-doc yields.** The benchmark harness is deep-loop's. |
 | 17 | `create agent` | sk-doc | `create:agent` 0.82 | **No defect. Close.** A command surface winning a phrase that names that command is correct. Note the ranking is neither by score nor confidence: `create:agent` ranks first at score 0.513 while sk-doc sits second at 0.571. |
 | 18 | `decision branch` | sk-design | sk-git 0.945 | **sk-design yields.** "Branch" reads as version control first. Rephrase sk-design's intent if it needs one. |

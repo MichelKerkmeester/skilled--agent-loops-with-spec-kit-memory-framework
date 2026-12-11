@@ -1,0 +1,24 @@
+TASK C: remove Jev recognition from the CLI dispatch guards.
+
+FILES (only these):
+1. .skilled/hooks/cli-dispatch/lib/dispatch-audit.mjs
+   Remove the `jev` / `jev-mcp` DISPATCH_SHAPES entry (skill 'cli-classifier', packetPath
+   'cli-classifier/cli-jev'), the 'jev' and 'jev-mcp' entries in the executor binary list and in the
+   EXECUTOR_SKILLS map, the `if (binary === 'jev' || binary === 'jev-mcp')` branch, and every comment
+   that names Jev or cli-jev (line ~145 example: drop the `cli-jev` example, keep `cli-cursor`).
+2. .skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs
+   Remove the JEV_* regex constants (JEV_JUDGMENT, JEV_CHOICE, JEV_SCORE, JEV_RUN, JEV_MCP,
+   JEV_CREDENTIAL_VARS, JEV_INLINE_STATE), every rule that uses them (e.g. 'jev-stdin-bounded' and any
+   other jev-* rule id) and every reference to the cli-classifier skill tree.
+3. .skilled/hooks/cli-dispatch/lib/dispatch-audit.test.mjs and
+   .skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.test.mjs
+   -> delete the Jev / cli-classifier test cases and the CLI_CLASSIFIER path constant; where a list
+   asserts the full set of governed skills, remove 'cli-classifier' from the expected list.
+4. .skilled/hooks/cli-dispatch/pi/dispatch-preflight-lint.ts
+   -> drop `|jev` from EXECUTOR_NAME_SOURCE and the `cli-jev` example from the nearby comment.
+5. .skilled/hooks/shared/hook-stdin-deadline.test.mjs
+   -> remove the two 'classifier-injection-screen/claude' and '/devin' rows and the file name in the
+   line-10 comment (those hooks were deleted).
+
+VERIFY (from the repository root):
+  node --test .skilled/hooks/cli-dispatch/lib/dispatch-audit.test.mjs .skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.test.mjs .skilled/hooks/shared/hook-stdin-deadline.test.mjs

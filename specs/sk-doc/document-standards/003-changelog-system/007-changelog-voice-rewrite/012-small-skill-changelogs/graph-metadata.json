@@ -29,7 +29,7 @@
       "criteria",
       "implementation",
       "summary",
-      "five",
+      "four",
       "skills"
     ],
     "importance_tier": "normal",
@@ -189,9 +189,9 @@
         "source": "derived"
       }
     ],
-    "causal_summary": "The changelogs of the five small skills hold long sentences",
+    "causal_summary": "The changelogs of the four small skills hold long sentences",
     "created_at": "2026-11-15T06:37:56Z",
-    "last_save_at": "2026-11-15T19:24:52.095Z",
+    "last_save_at": "2026-12-11T10:19:46.211Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -201,13 +201,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:158eeb9c9e10e6cf8354cc0068010baf5003ebf8c8a22bb07cc9237232022d02",
+    "source_fingerprint": "sha256:e150f9578dadd22241653b1ff61c1a5b6c1316a4e79bc8a50191c4b61c5a0ddf",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "19bdc1811703ec0d2d462145462d7530f1184ed6012f0e37e400197ae4d3c669",
+      "spec.md": "f47474508c0d6ab34dccc0c701b2dcdf994cf14dae8b28a31fbc1ae1cac3c1be",
       "plan.md": "590f07834d8d33f88cbeffa082777c24bed024f1fecb1b4f1bf2650f52ee0799",
       "tasks.md": "62de742749919f0a0db9975ab5fa0f89f3dca400916b0f84860165dd1e1230b9",
-      "implementation-summary.md": "b86a7efbc6f7c201feca616fec0cbaef43bba9064179abe3a9061832c7a08eea"
+      "implementation-summary.md": "cff989cf291fc45510e6bbd6349ab2f02f5fb0e5cdbcbb402d4ec82610d7108b"
     },
     "last_active_at": null
   }

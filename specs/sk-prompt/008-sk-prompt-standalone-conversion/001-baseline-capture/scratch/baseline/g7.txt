@@ -1,4 +1,4 @@
-cli-external-orchestration                    PASS
+system-cli-orchestration                    PASS
 mcp-tooling                                   PASS
 sk-code                                       PASS
 sk-doc                                        PASS

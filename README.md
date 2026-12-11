@@ -30,8 +30,8 @@ Built for Claude Code, Codex, OpenCode, Pi Agent, Devin, Cursor CLI, DeepSeek Ha
 - **Session Handover** - endless sessions: near the context limit, the work moves to a fresh session in the same terminal, which keeps the goal, the session name, the running command, the launch flags and, except on Vibe, the model
 - **Autonomous Deep Loops** - research and review loops that run unattended and stop only when their own evidence says done
 - **CLI Orchestration** - hand work to another AI CLI on its own subscription, with any provider and model you have set up
-- **15 On-Demand Skills** - nine parent hubs with 47 modes, plus standalone skills for specs, git and prompts
-- **26 Shared Hooks** - session handover, goals, routing, quality checks, git and secret guards, running in all eight runtimes through one thin adapter each
+- **14 On-Demand Skills** - eight parent hubs with 46 modes, plus standalone skills for specs, git and prompts
+- **25 Shared Hooks** - session handover, goals, routing, quality checks, git and secret guards, running in all eight runtimes through one thin adapter each
 - **11 Specialized Agents** - focused roles for implementation, review, research, docs, design and orchestration
 - **17 Doctor Commands** - install Skilled in your own project, check the setup and keep it current
 - **Code Mode MCP** - external MCP tools called through one TypeScript interface
@@ -147,7 +147,7 @@ From request to documented result:
                                 ▼
          ┌──────────────────────────────────────────┐
          │    HOOKS, PLUGINS + EXTENSIONS           │
-         │  26 shared hooks, one thin adapter in    │
+         │  25 shared hooks, one thin adapter in    │
          │  each of the 8 runtimes                  │
          │                                          │
          │  Enforce the gates, guard secrets and    │
@@ -158,7 +158,7 @@ From request to documented result:
                  ▼                             ▼
          ┌───────────────┐          ┌──────────────────┐
          │ AGENT NETWORK │          │  SKILLS LIBRARY  │
-         │ 11 specialized│          │ 15 domain skills │
+         │ 11 specialized│          │ 14 domain skills │
          │ agents with   │◄────────►│ auto-loaded by   │
          │ routing logic │          │ task keywords    │
          └───────┬───────┘          └────────┬─────────┘
@@ -277,7 +277,7 @@ Updating works the same way as creating. Name the component and the change, and 
 
 ## 6. 🧰 SKILLS
 
-Fifteen skills ship with Skilled. Gate 2 loads one when the advisor matches it to a task. Nine of them are parent hubs. A hub holds several modes and routes each request to the mode that fits, 47 modes in all. The other six skills work on their own.
+Fourteen skills ship with Skilled. Gate 2 loads one when the advisor matches it to a task. Eight of them are parent hubs. A hub holds several modes and routes each request to the mode that fits, 46 modes in all. The other six skills work on their own.
 
 ### Parent Hubs
 
@@ -289,9 +289,7 @@ Fifteen skills ship with Skilled. Gate 2 loads one when the advisor matches it t
 
 **[system-deep-loop](.skilled/skills/system-deep-loop/README.md)** runs the autonomous loops over one shared runtime. Its two modes are deep research and deep review.
 
-**[cli-external-orchestration](.skilled/skills/cli-external-orchestration/README.md)** hands work to another AI CLI. Its eight modes are bridges to OpenCode, Claude Code, Codex, Cursor, Devin, Pi, DeepSeek Harness and Mistral Vibe.
-
-**[cli-classifier](.skilled/skills/cli-classifier/README.md)** asks a hosted classifier for typed judgments. It has one mode today, the Jev transport, and future classifiers join as new modes.
+**[system-cli-orchestration](.skilled/skills/system-cli-orchestration/README.md)** hands work to another AI CLI. Its eight modes are bridges to OpenCode, Claude Code, Codex, Cursor, Devin, Pi, DeepSeek Harness and Mistral Vibe.
 
 **[mcp-tooling](.skilled/skills/mcp-tooling/README.md)** bridges outside tools through Code Mode. Three of its six modes cover ClickUp, Notion and Obsidian. The other three are read-only design sources: Figma, Refero and Mobbin.
 
@@ -504,12 +502,6 @@ Read more in the [env secret guard README](.skilled/hooks/env-secret-guard/READM
 A project that commits a copy of Skilled keeps its own changes in overlay files. This guard refuses an edit to a file an overlay owns and names the overlay file to edit instead, so the next update does not wipe the change.
 
 Read more in the [overlay guard README](.skilled/hooks/overlay-guard/README.md).
-
-#### Classifier Injection Screen
-
-After the agent fetches a web page, this hook asks the Jev classifier whether the text holds instructions aimed at an AI agent. When a section does, it adds one advisory line. It runs only once a Jev key is stored, and it never blocks.
-
-Read more in the [classifier injection screen README](.skilled/hooks/classifier-injection-screen/README.md).
 
 #### Permission Policy
 
@@ -724,13 +716,13 @@ For the git hooks, each blocking gate names its one-time bypass in its message. 
 
 Continuity stays local. Spec folders, the trigger index and the ripgrep search are files in your own repository, and no service reads them.
 
-That guarantee covers continuity, not every feature. Your AI runtime sends your prompts and the files it reads to its model provider. A CLI bridge sends the task to the CLI it calls. A Code Mode tool talks to its external service, and the Jev screen sends fetched text to the hosted classifier once a key is stored. Check each provider's terms before you use it on private code.
+That guarantee covers continuity, not every feature. Your AI runtime sends your prompts and the files it reads to its model provider. A CLI bridge sends the task to the CLI it calls. A Code Mode tool talks to its external service. Check each provider's terms before you use it on private code.
 
 &nbsp;
 
 ## 15. ❓ FAQ
 
-### Must all 15 skills be installed?
+### Must all 14 skills be installed?
 
 No. Gate 2 loads a skill only when a task needs it. The MCP and CLI skills need their own tools or keys before they can run.
 

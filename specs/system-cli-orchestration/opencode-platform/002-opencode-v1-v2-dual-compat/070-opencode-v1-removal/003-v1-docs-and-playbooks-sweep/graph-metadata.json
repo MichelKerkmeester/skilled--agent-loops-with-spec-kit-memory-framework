@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/070-opencode-v1-removal/003-v1-docs-and-playbooks-sweep",
+  "spec_folder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/070-opencode-v1-removal/003-v1-docs-and-playbooks-sweep",
+  "parent_id": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/070-opencode-v1-removal",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "v1 docs and playbooks sweep",
+      "phase 3 v1 docs and playbooks sweep",
+      "v1 docs and playbooks sweep plan",
+      "v1 docs and playbooks sweep tasks",
+      "v1 docs and playbooks sweep acceptance criteria",
+      "v1 docs and playbooks sweep decision record",
+      "dated opencode 1 survivors",
+      "v1 docs and playbooks sweep implementation summary"
+    ],
+    "key_topics": [
+      "docs",
+      "playbooks",
+      "sweep",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "decision",
+      "record",
+      "dated",
+      "opencode"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md",
+      ".skilled/changelog/system-cli-orchestration/cli-opencode/v2.0.0.0.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v2.0.0.0.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/install-and-versions.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/README.md",
+      ".opencode/plugins/ARCHITECTURE.md",
+      ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md",
+      ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+      "scratch/mac-cleanup.txt",
+      "scratch/live-version.txt",
+      "scratch/justified.txt",
+      "scratch/live.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "v2.0.0.0.md",
+        "kind": "doc",
+        "path": ".skilled/changelog/system-cli-orchestration/cli-opencode/v2.0.0.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "install-and-versions.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/install-and-versions.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-reference.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".opencode/plugins/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "loop-protocol.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md",
+        "source": "derived"
+      },
+      {
+        "name": "trigger-index.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+        "source": "derived"
+      },
+      {
+        "name": "mac-cleanup.txt",
+        "kind": "file",
+        "path": "scratch/mac-cleanup.txt",
+        "source": "derived"
+      },
+      {
+        "name": "live-version.txt",
+        "kind": "file",
+        "path": "scratch/live-version.txt",
+        "source": "derived"
+      },
+      {
+        "name": "justified.txt",
+        "kind": "file",
+        "path": "scratch/justified.txt",
+        "source": "derived"
+      },
+      {
+        "name": "live.txt",
+        "kind": "file",
+        "path": "scratch/live.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The cli-opencode skill, its references and playbooks, the plugin docs and several cross-skill docs still describe the v1 install, the v1 launcher and the v1 dispatch",
+    "created_at": "2026-11-19T09:04:23Z",
+    "last_save_at": "2026-12-11T15:09:07.335Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:aafec496e18a12e2c6d7acd44c63a3c0d900552c0df141f44960be077e0a45a3",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "014eed40e0ae3f61b2b59a6ca937a18e8b0ec368d44a8e00644f233934eb0bad",
+      "plan.md": "f635da6ce4a7435a9d3cb661907207633e55bb105465b631adb4dacd7ccb7947",
+      "tasks.md": "bb11f59bb918e4affe5c43e7c453e9a39002c51389640c41ed422d5eb7e81f8e",
+      "decision-record.md": "4b3c598cc938566c0bc25310d901c85e4a2809d37e65f25522b30cccd674695a",
+      "implementation-summary.md": "338208dcbef63e1367a2b9b63c5051f42cbcfedea48ed45e9dc93ca94aee5f85",
+      "research/research.md": "4070ee49056f166e13104109f7c1d30a31ad5ed4c37519fbba1041cd45b96d75"
+    },
+    "last_active_at": null
+  }
+}

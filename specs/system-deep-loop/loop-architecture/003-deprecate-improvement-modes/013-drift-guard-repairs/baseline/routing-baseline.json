@@ -36,8 +36,7 @@
     "result": "VALIDATION PASSED: all metadata files are valid",
     "discoveredRoots": 14,
     "roster": [
-      "cli-classifier",
-      "cli-external-orchestration",
+      "system-cli-orchestration",
       "cli-orca",
       "mcp-code-mode",
       "mcp-tooling",
@@ -146,12 +145,6 @@
         "metric": "corpus.holdout-prompts.jsonl.sha256",
         "previousCapture": "b56a730b1ee3edb8216e16e0dbd6fe403a358e34296ef69730a184fc903d4944",
         "currentCapture": "f9868059ea0b1ba7af76198a2b30e21e75d5be2a82ddf8f2920cc7e541c5cb1f"
-      },
-      {
-        "metric": "compilerValidateOnly.discoveredRoots",
-        "previousCapture": 11,
-        "currentCapture": 14,
-        "note": "adds cli-classifier, cli-orca, sk-vision"
       },
       {
         "metric": "metrics.top1_capture_scorer_eval_baseline.full_corpus_top1",

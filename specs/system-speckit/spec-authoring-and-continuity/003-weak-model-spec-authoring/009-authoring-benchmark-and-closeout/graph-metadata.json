@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Phases 1 to 8 change the templates, the validator, the examples, the authoring card, the commands and the playbooks",
     "created_at": "2026-10-23T11:27:27Z",
-    "last_save_at": "2026-11-10T05:48:33.168Z",
+    "last_save_at": "2026-12-11T15:09:26.445Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +221,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:69caeeccbc5305439648cd15f1b7b365512749c4a6b7ce6fe51bd063ce0c38ce",
+    "source_fingerprint": "sha256:dbedb2289247efc043c1f71266c874bf3cdd7985e556052cba533186c2f6df67",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "16b98f4a184904b52c3e1b405d02b5bb01f28d4a607e422ad794507538a65c75",
-      "plan.md": "f7c58652a05072b2686bf359dde0e119e4e254bc27be4b93b46d60b7cb8fa362",
-      "tasks.md": "ee80b5e7a0bed3807709a942051d722bb7a5e3fbf3ae1548d3c7443e965a087e",
+      "plan.md": "9d2079305e9816bcfb72674800215f9eadd5b6dea96bf20c62e558fcc2296f7d",
+      "tasks.md": "eadf14706548d9f44290fecc75d516a60f315a14108ec1deacd4bb905febb146",
       "implementation-summary.md": "89f15035db21e8cfed6be9be0b9f71ea1837297b1ea05d0691b19023dab9e4b9"
     },
     "last_active_at": null

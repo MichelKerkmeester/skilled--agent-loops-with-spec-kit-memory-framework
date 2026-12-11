@@ -12,8 +12,7 @@ Read the two files the phase 1 packet recorded, `001-check-engine/scratch/baseli
 
 | Root | `package_skill.py --check --strict --json` | `ci-skill-root-metadata.cjs --format json` |
 |---|---|---|
-| cli-classifier | `valid: true`, exit 0 | `status: pass`, exit 0 |
-| cli-external-orchestration | `valid: true`, exit 0 | `status: pass`, exit 0 |
+| system-cli-orchestration | `valid: true`, exit 0 | `status: pass`, exit 0 |
 | cli-orca | `valid: true`, exit 0 | `status: pass`, exit 0 |
 | mcp-code-mode | `valid: true`, exit 0 | `status: pass`, exit 0 |
 | mcp-tooling | `valid: true`, exit 0 | `status: pass`, exit 0 |
@@ -26,7 +25,7 @@ Read the two files the phase 1 packet recorded, `001-check-engine/scratch/baseli
 | system-skill-advisor | `valid: true`, exit 0 | `status: pass`, exit 0 |
 | system-spec-kit | `valid: true`, exit 0 | `status: pass`, exit 0 |
 
-**Result**: 13 roots, one verdict per shipped root, all pass. This is the comparison point for T004.
+**Result**: 12 roots, one verdict per shipped root, all pass. This is the comparison point for T004.
 
 ---
 
@@ -74,8 +73,7 @@ exit=0
 $ for d in $(ls -1 .skilled/skills | grep -v '^README.txt$' | grep -v '^local-'); do
     python3 .skilled/skills/sk-doc/scripts/package_skill.py ".skilled/skills/$d" --check --strict
   done
-=== cli-classifier ===                    Result: PASS   exit=0
-=== cli-external-orchestration ===        Result: PASS   exit=0
+=== system-cli-orchestration ===        Result: PASS   exit=0
 === cli-orca ===                          Result: PASS   exit=0
 === mcp-code-mode ===                     Result: PASS   exit=0
 === mcp-tooling ===                       Result: PASS   exit=0
@@ -89,7 +87,7 @@ $ for d in $(ls -1 .skilled/skills | grep -v '^README.txt$' | grep -v '^local-')
 === system-spec-kit ===                   Result: PASS   exit=0
 ```
 
-**Result**: 13 of 13 keep the phase 1 baseline verdict. No `local-` root was in the run and the target list is unchanged from the baseline.
+**Result**: 12 of 12 keep the phase 1 baseline verdict. No `local-` root was in the run and the target list is unchanged from the baseline.
 
 ---
 

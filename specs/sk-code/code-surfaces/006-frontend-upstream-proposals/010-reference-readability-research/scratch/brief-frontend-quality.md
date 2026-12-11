@@ -38,7 +38,7 @@ ALLOWED WRITE PATHS:
 VERIFY (run from the repo root, paste output):
   python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/render-gate.py | grep -E 'figma-to-code|runner-contract|quality-config' ; python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/render-gate.py | tail -1
   python3 specs/sk-code/018-frontend-upstream-proposals/010-reference-readability-research/scratch/check-anchors.py . | tail -1   (baseline broken=21, all deliberate example links in sk-create-skill templates; it must not rise)
-  for f in <each file you edited>; do JEV_FEATURES=0 python3 -B .skilled/skills/sk-doc/scripts/validate_document.py $f --json | head -3; done
+  for f in <each file you edited>; do python3 -B .skilled/skills/sk-doc/scripts/validate_document.py $f --json | head -3; done
   rg -n '^## [0-9]+\.' .skilled/skills/sk-code/sk-code-quality/references/runner-contract.md   (1 to 8, section 1 reads OVERVIEW)
   rg -o --no-filename '^### [A-Z]{1,4}[0-9]+\.' .skilled/skills/sk-code/sk-code-frontend/references | wc -l   (must stay 65)
 NOTE: sections 2 to 8 of runner-contract.md are cited from about ten other files; keep their numbers and titles exactly.

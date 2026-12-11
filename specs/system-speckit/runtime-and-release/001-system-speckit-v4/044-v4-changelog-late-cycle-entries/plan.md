@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: v4 changelog late-cycle entries"
-description: "Extend the After This Draft section with the jev and orca late-cycle moves using anchor-asserting edits, verifying every cited fact against its live source before the edit lands."
+description: "Extend the After This Draft section with the orca late-cycle move using anchor-asserting edits, verifying every cited fact against its live source before the edit lands."
 trigger_phrases:
   - "v4 changelog late cycle plan"
 importance_tier: "normal"
@@ -18,7 +18,7 @@ contextType: "implementation"
 
 | Aspect | Value |
 |--------|-------|
-| **Input** | The two skills' own changelogs (`cli-jev` v0.1.0.0 and v0.2.0.0, `cli-orca` v0.1.0.0), the recorded benchmark reports, and `git log` |
+| **Input** | The skill's own changelog (`cli-orca` v0.1.0.0), the recorded benchmark report, and `git log` |
 | **Method** | Two anchored line replacements in the After This Draft list, plus the count correction in its intro |
 | **Verification** | `git log` per cited hash, `rg` on the benchmark reports, a `python3` mode-count read, an HVR sweep of the changed lines, parent `validate.sh --strict` |
 

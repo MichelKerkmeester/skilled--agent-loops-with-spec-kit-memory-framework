@@ -51,7 +51,7 @@ You can now browse any concern folder in `.skilled/hooks` and find every runtime
 
 ### Hook hub index gap links and conversation scenario renames
 
-Each Vibe guard script in `.vibe/plugins/repo-guards/` now has a relative symlink under its concern's `vibe/` folder, the same mirror direction OpenCode uses, because Vibe runs the scripts from its own folder. `ask-surface-guard.js` and `decision-capture.js` got the `opencode/` mirror the other OpenCode plugins already had. The 29 conversation scenarios in the cli-external-orchestration playbooks that have no single-prompt twin dropped the `-conversation` suffix, and every live link moved with them.
+Each Vibe guard script in `.vibe/plugins/repo-guards/` now has a relative symlink under its concern's `vibe/` folder, the same mirror direction OpenCode uses, because Vibe runs the scripts from its own folder. `ask-surface-guard.js` and `decision-capture.js` got the `opencode/` mirror the other OpenCode plugins already had. The 29 conversation scenarios in the system-cli-orchestration playbooks that have no single-prompt twin dropped the `-conversation` suffix, and every live link moved with them.
 
 ### Files Changed
 
@@ -103,7 +103,7 @@ Four DeepSeek V4.1 Flash workers sorted each unlinked file into imports a core, 
 | Hook vitest suites | PASS: 501/501 |
 | OpenCode plugin tests | PASS: 591/591 |
 | node:test hook collection | 1836/1837 before the rebase. The failure at `hook-stdin-deadline.test.mjs:172` also failed with this change stashed and on main. After rebasing onto `acfa9f0ffa1` that file passes 22/22 |
-| `package_skill.py --check --strict` | PASS for cli-external-orchestration, cli-mistral-vibe and system-spec-kit |
+| `package_skill.py --check --strict` | PASS for system-cli-orchestration, cli-mistral-vibe and system-spec-kit |
 <!-- /ANCHOR:verification -->
 
 ---

@@ -177,7 +177,7 @@
     ],
     "causal_summary": "Restore every activated hub's compiled-routing manifest to fresh: re-mint the four hubs whose manifests went stale, diagnose and fix the three hubs whose routing inputs no longer compile, and turn the one remaining red step in the routing CI workflow green.",
     "created_at": "2026-07-30T15:12:53.950Z",
-    "last_save_at": "2026-10-07T18:13:25.750Z",
+    "last_save_at": "2026-12-11T15:09:00.861Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -186,13 +186,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:61a3e1c2766d64906bb6be3046f5d68484c0f64435abff5212d4a4e659ce883e",
+    "source_fingerprint": "sha256:27e76c0caa278cf19a64b059a70d02931ba9373d9b99e3fe9d9ce18a2c1e5942",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "10653ae7c0b1e9c6a41c9802910c1a2fd4d497962cbc69a06ecc868b0748b32e",
-      "plan.md": "61ff447bce070386475b9be5744dd206d533ac3bd06b77b0f11505676ad87d79",
-      "tasks.md": "852f7b4a500a72c80540057c98b5fa0802d1ef2ff92abfa531d337341ec1cb5e",
-      "implementation-summary.md": "4b82714be1a83833b64c96926d842387479de525942b852ef63319e46a66e944"
+      "spec.md": "09ed3e5d847956dd61ceeb2980e319d7587426bcec1fd7dba1830ef721d3677c",
+      "plan.md": "78e2aa0f79d547bde2a3f8348c28f289f172015af290cfba7f00a3e1b481a75b",
+      "tasks.md": "b2a49e7dacc8fbf26fd3b5cb85c5a14e9f82f81339ab686727beaf7ddbc37400",
+      "implementation-summary.md": "431336cc492add071b31f19ccb7d985d8d43711ed7111ef4b6c96884d5dd1d7b"
     },
     "last_active_child_id": null,
     "last_active_at": null

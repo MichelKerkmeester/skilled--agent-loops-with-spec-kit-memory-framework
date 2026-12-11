@@ -2,15 +2,15 @@
 
 ## Focus
 
-Draft the exact entry edit plan with line anchors, resolve the two carried-forward wording questions (section placement and the `cli-jev/003/010` attribution of the existing trigger-lookup paragraph), settle the hook-count wording, and test the last "stated wrongly" candidate in the entry.
+Draft the exact entry edit plan with line anchors, resolve the two carried-forward wording questions (section placement and the attribution of the existing trigger-lookup paragraph), settle the hook-count wording, and test the last "stated wrongly" candidate in the entry.
 
 ## Actions Taken
 
 1. Re-read all 188 numbered lines of `.skilled/changelog/skilled/v4.0.0.3.md`. Confirmed the "Trigger Lookups Handle No Hits" paragraph (lines 134-136) was present in the entry's first commit `10dd46c97a` (2026-10-02), and that the entry has only three commits: `10dd46c97a`, `7877260e26`, `8718f06f89`.
 2. Read the house style that governs placement: `.skilled/skills/sk-doc/sk-create-changelog/SKILL.md` (step 9 ceilings at line 304, structure at line 275, section jobs upstream) and `.skilled/skills/sk-doc/sk-create-changelog/assets/changelog-template.md` (section 2 shapes, section 3 drop-by-default, section 4 length ceilings, section 5 format selection).
 3. Counted the entry's glance bullets: 16 bullets on lines 32-47 against the checklist's "at most 12 glance bullets" (`.skilled/skills/sk-doc/sk-create-changelog/SKILL.md:304`).
-4. Read `.skilled/changelog/skilled/README.md` section 2 (entry workflow and the exemplar pointer) and grepped prior entries for `cli-jev` references to check whether the trigger-lookup paragraph's originating packet is listed anywhere.
-5. Verified the trust mechanism behind the entry's worktree sentence in `.skilled/scripts/git-hooks/README.md` line 32 and `.skilled/scripts/git-hooks/pre-commit` lines 33-44, and checked the levels of the packets to add to the spec-folder line (`049` parent Level 2 at `spec.md:49`, `cli-jev/003/010` Level 2 at `spec.md:25`).
+4. Read `.skilled/changelog/skilled/README.md` section 2 (entry workflow and the exemplar pointer) and grepped prior entries for the trigger-lookup paragraph's originating packet to check whether it is cited anywhere.
+5. Verified the trust mechanism behind the entry's worktree sentence in `.skilled/scripts/git-hooks/README.md` line 32 and `.skilled/scripts/git-hooks/pre-commit` lines 33-44, and checked the level of the packet to add to the spec-folder line (`049` parent Level 2 at `spec.md:49`).
 
 All work was read-only against the research surface; no scope violations occurred. No sub-agents were dispatched.
 
@@ -20,7 +20,7 @@ All work was read-only against the research surface; no scope violations occurre
 
 Lines 32-47 carry 16 glance bullets. The house checklist caps the glance list at 12 (`.skilled/skills/sk-doc/sk-create-changelog/SKILL.md:304`, mirrored in the template's length table). The four doctor/git-hook bullets this research recommends (doctor ownership split, saved hook gates plus `/doctor:git`, updater safety, retrieval doctor) would take the list to 20. To hold the ceiling the entry must merge at least 8 of the existing 16 bullets away before or while the doctor bullets go in. Concrete merge candidates, none of which lose a reader-visible fact:
 
-- Lines 36-37 (Jev hub and Pi transport) describe one routing improvement and merge cleanly into one bullet.
+- Lines 36-37 (two routing bullets) describe one routing improvement and merge cleanly into one bullet.
 - Lines 43-44 (machine-like prose and plain-language fidelity) describe one communication change and merge cleanly.
 - Lines 45 and 47 (workflow security housekeeping and deep-review state) could stay, but lines 32-35 (repository checks) describe one contract family and can carry two or three items in fewer bullets.
 - The three route bullets (lines 36-38) can also become two by folding MiMo into the classifier bullet.
@@ -37,7 +37,7 @@ Sources: `.skilled/changelog/skilled/v4.0.0.3.md` (lines 32-47), `.skilled/skill
 - Line 3, description: the frontmatter description has a 250-character guard (template section 2). The current text is about 205 characters, so the doctor theme must be folded in by rewriting, not appended. Draft: `v4.0.0.3 aligns repository message checks, improves classifier routing and gives the doctor one-job commands, saved git-hook gates and a safer updater. It adds an offline reader check and removes the standalone communication skill.` (about 237 characters).
 - Lines 4-8, trigger phrases: add one or two 2-6-word phrases for the doctor surface, for example `doctor command split` and `saved git hook gates`.
 - Lines 14-16, opening narrative: add one sentence naming the doctor and git-hook theme so the release story matches the glance list and the sections.
-- Line 20, `> Also:` list: add `specs/system-speckit/049-doctor-audit-followups` (Level 2). Optionally also add `specs/cli-jev/003-cli-jev-workflow-integration/010-trigger-index-search-fixes` (Level 2), which is the origin of the existing trigger-lookup paragraph and is not listed in any changelog today.
+- Line 20, `> Also:` list: add `specs/system-speckit/049-doctor-audit-followups` (Level 2), the origin of the doctor-side coverage.
 
 **New topical H2 section.** Insert `## Doctor Commands` between line 90 (`---`) and line 92 (`## Classifier and Model Routing`), so it follows `## Repository Checks` and leads into the routing sections. Six benefit-led H4 items, each 1-2 paragraphs, each carrying only the reader-facing mechanism:
 
@@ -68,9 +68,9 @@ Sources: `.skilled/changelog/skilled/v4.0.0.3.md` (line 88), `.skilled/scripts/g
 
 ### H4 (P2) - The trigger-lookup paragraph stays byte-identical; attribution belongs on the spec-folder line
 
-Both carried-forward wording questions resolve the same way. Lines 134-136 are accurate for `--scoring-only` and the generator `--check`, and the paragraph entered the entry in its first commit (`10dd46c97a`). The work came from `specs/cli-jev/003-cli-jev-workflow-integration/010-trigger-index-search-fixes` (REQ-006), not from the 048 audit and not from 049; 049/001 only adds the doctor-side verdict and content-staleness signal, which go in the new doctor section (H2, item 4). Changelog house style keeps one spec pointer per entry in the header, so no per-sentence origin note belongs inside the paragraph. The attribution fix is to add 049 to the `> Also:` list (required) and optionally the `cli-jev/003/010` packet (accurate but outside the doctor/git scope). Nothing in the paragraph needs editing.
+Both carried-forward wording questions resolve the same way. Lines 134-136 are accurate for `--scoring-only` and the generator `--check`, and the paragraph entered the entry in its first commit (`10dd46c97a`). The work predates this entry (REQ-006), so it came from neither the 048 audit nor 049; 049/001 only adds the doctor-side verdict and content-staleness signal, which go in the new doctor section (H2, item 4). Changelog house style keeps one spec pointer per entry in the header, so no per-sentence origin note belongs inside the paragraph. The attribution fix is to add 049 to the `> Also:` list. Nothing in the paragraph needs editing.
 
-Sources: `.skilled/changelog/skilled/v4.0.0.3.md` (lines 134-136), `specs/cli-jev/003-cli-jev-workflow-integration/010-trigger-index-search-fixes/spec.md` (line 86, REQ-006), `specs/system-speckit/049-doctor-audit-followups/001-trigger-index-freshness/implementation-summary.md` (lines 59, 67-68).
+Sources: `.skilled/changelog/skilled/v4.0.0.3.md` (lines 134-136), `specs/system-speckit/049-doctor-audit-followups/001-trigger-index-freshness/implementation-summary.md` (lines 59, 67-68).
 
 ### H5 (P2) - Count wording is settled: quote the actionable set, never a bare total
 
@@ -97,7 +97,7 @@ Sources: `.skilled/skills/sk-doc/sk-create-changelog/assets/changelog-template.m
 - Q1-Q4 remain answered from iterations 1 and 2; no key question was newly answered here. This iteration closed the carried-forward wording items:
   - Section placement and wording are now fixed with line anchors (H2, H6).
   - The 14-versus-12 count question is settled and given safe wording (H5).
-  - The `cli-jev/003/010` versus 048 versus 049 attribution of the trigger-lookup paragraph is settled: the paragraph is untouched and attribution moves to the header spec line (H4).
+  - The 048 versus 049 attribution of the trigger-lookup paragraph is settled: the paragraph is untouched and attribution moves to the header spec line (H4).
   - The last open "stated wrongly" candidate is confirmed and given a correction (H3).
 
 ## Questions Remaining

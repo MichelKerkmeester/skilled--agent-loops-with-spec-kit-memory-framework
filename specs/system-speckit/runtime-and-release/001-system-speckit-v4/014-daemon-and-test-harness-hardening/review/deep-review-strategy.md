@@ -1,6 +1,6 @@
 ---
 title: Deep Review Strategy - 045 Daemon-and-Test-Harness-Hardening
-description: Strategy and runtime tracking for deep review of packet 045 (four phases) plus cli-external-orchestration 058 flag-enum-authority.
+description: Strategy and runtime tracking for deep review of packet 045 (four phases) plus system-cli-orchestration 058 flag-enum-authority.
 trigger_phrases:
   - "deep review strategy 045"
   - "045 hardening review"
@@ -16,7 +16,7 @@ contextType: planning
 
 ### Purpose
 
-Reviews packet 045 (phase parent: Daemon Lifecycle and Test-Harness Hardening, four sub-phases, all marked Complete) plus the adjacent cli-external-orchestration packet 058 (Flag Enumeration Authority). The packet's stated acceptance criterion (goal.md D1) is that **presence in source is not acceptance**: each phase must first reproduce its failure and then prove the guard fires on that same reproduction. This review takes that posture literally and treats every guard in the listed implementation files as load-bearing until proven reachable.
+Reviews packet 045 (phase parent: Daemon Lifecycle and Test-Harness Hardening, four sub-phases, all marked Complete) plus the adjacent system-cli-orchestration packet 058 (Flag Enumeration Authority). The packet's stated acceptance criterion (goal.md D1) is that **presence in source is not acceptance**: each phase must first reproduce its failure and then prove the guard fires on that same reproduction. This review takes that posture literally and treats every guard in the listed implementation files as load-bearing until proven reachable.
 
 ### Usage
 
@@ -30,7 +30,7 @@ Reviews packet 045 (phase parent: Daemon Lifecycle and Test-Harness Hardening, f
 
 **Review target:** `specs/system-speckit/033-system-speckit-v4/014-daemon-and-test-harness-hardening` (spec-folder)
 **Branch:** `skilled/v4.0.0.0`
-**Adjacent in scope:** `specs/cli-external-orchestration/058-flag-enum-authority`
+**Adjacent in scope:** `specs/system-cli-orchestration/058-flag-enum-authority`
 
 The packet hardens four production-observed failure classes:
 1. **Production-database isolation** — `paths.ts` must fail closed when reached from a vitest process.
@@ -38,7 +38,7 @@ The packet hardens four production-observed failure classes:
 3. **Test-hang containment** — `run-tests.mjs` must bound vitest execution and name the retaining handle on kill.
 4. **Live-follow log hygiene** — `git-live-follow.sh` must log state transitions exactly once and cap the follower log.
 
-Adjacent packet 058 collapses parallel flag-enumeration arrays across the six CLI dispatchers; this reviewer must catch any drift introduced into the cli-external-orchestration SKILL.md / cli-devin (SKILL.md, cli-reference.md, manual-testing-playbook) from the consolidation.
+Adjacent packet 058 collapses parallel flag-enumeration arrays across the six CLI dispatchers; this reviewer must catch any drift introduced into the system-cli-orchestration SKILL.md / cli-devin (SKILL.md, cli-reference.md, manual-testing-playbook) from the consolidation.
 
 ---
 
@@ -179,10 +179,10 @@ Final verdict: CONDITIONAL (three active P1 findings, no P0 findings).
 - Why blocked: Repeated iteration evidence ruled this direction out.
 - Do NOT retry: **Adjacent packet 058 (Flag Enumeration Authority)**: deferred this iteration per operator brief — predicate-bearing files have priority. Surface evidence will be sampled in iter 2.
 
-### **cli-devin surface re-declares flag enums locally**: ruled out — `grep` across `cli-external-orchestration/**` shows the cross-CLI rule is hoisted to the parent hub SKILL.md:169; each child CLI's `prompt-quality-card.md` references flags contextually but does not re-declare enums. -- BLOCKED (iteration 2, 1 attempts)
-- What was tried: **cli-devin surface re-declares flag enums locally**: ruled out — `grep` across `cli-external-orchestration/**` shows the cross-CLI rule is hoisted to the parent hub SKILL.md:169; each child CLI's `prompt-quality-card.md` references flags contextually but does not re-declare enums.
+### **cli-devin surface re-declares flag enums locally**: ruled out — `grep` across `system-cli-orchestration/**` shows the cross-CLI rule is hoisted to the parent hub SKILL.md:169; each child CLI's `prompt-quality-card.md` references flags contextually but does not re-declare enums. -- BLOCKED (iteration 2, 1 attempts)
+- What was tried: **cli-devin surface re-declares flag enums locally**: ruled out — `grep` across `system-cli-orchestration/**` shows the cross-CLI rule is hoisted to the parent hub SKILL.md:169; each child CLI's `prompt-quality-card.md` references flags contextually but does not re-declare enums.
 - Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: **cli-devin surface re-declares flag enums locally**: ruled out — `grep` across `cli-external-orchestration/**` shows the cross-CLI rule is hoisted to the parent hub SKILL.md:169; each child CLI's `prompt-quality-card.md` references flags contextually but does not re-declare enums.
+- Do NOT retry: **cli-devin surface re-declares flag enums locally**: ruled out — `grep` across `system-cli-orchestration/**` shows the cross-CLI rule is hoisted to the parent hub SKILL.md:169; each child CLI's `prompt-quality-card.md` references flags contextually but does not re-declare enums.
 
 ### **model-server-supervision.cjs lock acquisition has TOCTOU race**: ruled out — `acquireRespawnLockFileAt` (lines 739-809) uses atomic rename-before-open (lines 787-798) for stale-lock reclaim. The pattern is the reference implementation that git-live-follow.sh's P2-006 should adopt. -- BLOCKED (iteration 2, 1 attempts)
 - What was tried: **model-server-supervision.cjs lock acquisition has TOCTOU race**: ruled out — `acquireRespawnLockFileAt` (lines 739-809) uses atomic rename-before-open (lines 787-798) for stale-lock reclaim. The pattern is the reference implementation that git-live-follow.sh's P2-006 should adopt.
@@ -405,11 +405,11 @@ Final verdict: CONDITIONAL (three active P1 findings, no P0 findings).
   - `.opencode/skills/system-spec-kit/mcp-server/scripts/run-tests.mjs`
   - `.opencode/skills/system-spec-kit/mcp-server/vitest.config.ts`
   - `.opencode/bin/git-live-follow.sh`
-  - `specs/cli-external-orchestration/058-flag-enum-authority`
-  - `.opencode/skills/cli-external-orchestration/SKILL.md`
-  - `.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md`
-  - `.opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md`
-  - `.opencode/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/`
+  - `specs/system-cli-orchestration/058-flag-enum-authority`
+  - `.opencode/skills/system-cli-orchestration/SKILL.md`
+  - `.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md`
+  - `.opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md`
+  - `.opencode/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/`
 
 - **Behavior claims to verify (per packet 045 goal.md D1):**
   - D1: Each phase must reproduce its failure BEFORE the guard, then prove the guard fires on that reproduction.
@@ -453,7 +453,7 @@ Final verdict: CONDITIONAL (three active P1 findings, no P0 findings).
 | `.opencode/plugins/session-cleanup.js` | — | — | — | queued iter 2 |
 | `.opencode/skills/system-spec-kit/vitest.config.ts` | — | — | — | queued iter 2 |
 | `.opencode/skills/system-spec-kit/mcp-server/vitest.config.ts` | — | — | — | queued iter 2 |
-| `specs/cli-external-orchestration/058-flag-enum-authority` + cli-devin surface | — | — | — | queued iter 2 |
+| `specs/system-cli-orchestration/058-flag-enum-authority` + cli-devin surface | — | — | — | queued iter 2 |
 <!-- MACHINE-OWNED: END -->
 
 ---

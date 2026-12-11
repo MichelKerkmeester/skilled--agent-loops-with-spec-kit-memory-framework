@@ -97,7 +97,7 @@ The real benchmark command ran once per hub with `--route-gold on --compiled-rou
 | Hub | Compiled sub-verdict (at the time) | Matches / drifts (at the time) | Cutover action (at the time) |
 |-----|----------------------|------------------|----------------|
 | `sk-prompt` | `legacy-fallback-drifted` | 0 / 5 | BLOCKED — first ordered hub; stop |
-| `cli-external-orchestration` | `legacy-fallback-drifted` | 3 / 5 | Not attempted after stop |
+| `system-cli-orchestration` | `legacy-fallback-drifted` | 3 / 5 | Not attempted after stop |
 | `mcp-tooling` | `legacy-fallback-drifted` | 1 / 13 | Not attempted after stop |
 | `system-deep-loop` | `legacy-fallback-drifted` | 0 / 21 | Not attempted after stop |
 | `sk-design` | `legacy-fallback-drifted` | 36 / 2 | Not attempted after stop |
@@ -111,7 +111,7 @@ The real benchmark command ran once per hub with `--route-gold on --compiled-rou
 | Hub | Compiled sub-verdict (now) | Matches / drifts (now) | `DEFAULT_ON_HUBS` |
 |-----|-----------------------------|--------------------------|--------------------|
 | `sk-prompt` | `compiled-serving` | 5 / 0 | yes |
-| `cli-external-orchestration` | `compiled-serving` | 8 / 0 | yes |
+| `system-cli-orchestration` | `compiled-serving` | 8 / 0 | yes |
 | `mcp-tooling` | `compiled-serving` | 14 / 0 | yes |
 | `system-deep-loop` | `compiled-serving` | 21 / 0 | yes |
 | `sk-design` | `compiled-serving` | 38 / 0 | yes |

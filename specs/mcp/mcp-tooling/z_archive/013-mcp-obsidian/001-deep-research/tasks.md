@@ -49,7 +49,7 @@ _memory:
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T001 Read `.opencode/skills/cli-external-orchestration/cli-codex/SKILL.md`; record the SOL/TERRA/LUNA + effort + speed flag syntax and the fan-out env
+- [ ] T001 Read `.opencode/skills/system-cli-orchestration/cli-codex/SKILL.md`; record the SOL/TERRA/LUNA + effort + speed flag syntax and the fan-out env
 - [ ] T002 Initialize `/deep:research` state (no-early-convergence) under `001-deep-research/`
 - [ ] T003 [P] Load seed sources (dsebastien CLI guide, help/docs.obsidian.md, Local REST API, obsidian:// URI, community CLI + MCP repos) and enumerate research questions
 <!-- /ANCHOR:phase-1 -->

@@ -33,7 +33,7 @@ On this host `opencode` is OpenCode 2 (`opencode --version` prints `opencode v2.
 
 - The `GIT_CONFIG_*` variables turn fsmonitor off for every git call the builder makes, so a wedged daemon cannot hang a dispatch.
 - One dispatch at a time. The next unit starts only after the previous diff is reviewed.
-- The brief is short and literal: the child preamble from `cli-external-orchestration/shared/references/child-dispatch-preamble.md`, the inlined `code` agent persona, then one unit. The unit names the task IDs, the exact file and line, the change, the test to write, and the command that must pass.
+- The brief is short and literal: the child preamble from `system-cli-orchestration/shared/references/child-dispatch-preamble.md`, the inlined `code` agent persona, then one unit. The unit names the task IDs, the exact file and line, the change, the test to write, and the command that must pass.
 - Every brief carries `ALLOWED WRITE PATHS` (the unit's files only) and `BANNED OPERATIONS`: `git commit`, `git push`, `git stash`, `git reset`, `git checkout`, `git worktree`, `kill`, `pkill`, any process signal, and writes outside the allowed paths.
 
 **Deviation from rule 15 (L4).** That rule prefers `cli-copilot` with `gpt-6-sol` for multi-phase targets. The operator chose DeepSeek V4.1 Flash 1017 for this build. The other three layers still apply, and every diff is reviewed before the next unit.

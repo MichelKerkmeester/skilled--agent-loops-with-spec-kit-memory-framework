@@ -75,7 +75,7 @@ This packet fixes reported findings, so every surface each finding reaches is na
 | `sync-runtime-mirrors.cjs` | Derives the expected OpenCode command mirror from the top-level entries of `.skilled/commands` | Update: skip every path the tree ignores | `node .skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-runtime-mirrors.cjs --check` exits 0 |
 | `validate-command-tree-parity.sh` | Shells out to the same check, so it reports the same drift | Not a producer, a consumer | `bash .skilled/skills/system-spec-kit/runtime/cli/validate-command-tree-parity.sh` exits 0 |
 | `spec-kit-check.yml`, `command-tree-parity.yml` | Run those two commands in CI | Unchanged | Both jobs run the fixed command |
-| `check_readme_references.py` | Resolves every backticked path a README mentions | Update: a bracketed filename template is a template, not a path | Both rows pass on `cli-classifier` and `sk-design-chart` |
+| `check_readme_references.py` | Resolves every backticked path a README mentions | Update: a bracketed filename template is a template, not a path | Both rows pass on `sk-design-chart` |
 | `check_derived_readme_counts.py` | Reads a number plus a plural noun as a count claim | Update: an adjective or a compound noun is not a count noun | Both rows pass on the six READMEs the row names |
 | `generate-leaf-manifest.cjs` | Reads the authored `leaf-scopes.json` for a standalone root | Not a producer here, unchanged | `validate_skill_package.py` exits 0 on `.skilled/skills/system-skill-advisor` |
 | `system-skill-advisor/SKILL.md` | States the leaf inventory that file describes | Update: five roots | The sentence names all five, checked against `leaf-manifest.config.json` |
@@ -84,7 +84,7 @@ This packet fixes reported findings, so every surface each finding reaches is na
 | `.skilled/agents/prompt-improver.md` | Cites the command path an agent acts on | Update: the path that exists | `ls .skilled/commands/prompt/improve.md` lists it, and `rg -c 'prompt-improve\.md' .skilled/agents/prompt-improver.md` reads 0 |
 
 Required inventories:
-- Same-class producers: `rg -n "per-session worktree wrapper" .skilled/skills/cli-external-orchestration` lists every cli skill that carries the gated preamble sentence, and each one takes the edit.
+- Same-class producers: `rg -n "per-session worktree wrapper" .skilled/skills/system-cli-orchestration` lists every cli skill that carries the gated preamble sentence, and each one takes the edit.
 - Consumers of the changed symbols: `rg -n "listCommandRootEntries|OPENCODE_COMMANDS|EXCLUDED_COMMAND_DIRS" .skilled/skills/system-spec-kit/runtime` lists the mirror derivation and its tests.
 - Matrix axes: for the mirror, the axes are entry kind (command file, shared folder, dot-prefixed name, `local-*` name) by ignore state (tracked, gitignored). For the README checkers, the axes are token kind (link, filename template, external output path, runtime-generated path) by resolution (exists, absent, allowlisted).
 - Algorithm invariant: the expected mirror set equals the top-level entries of `.skilled/commands` that the tree tracks, minus dot-prefixed names, minus `local-*` names, minus every path the ignore rules cover. Adversarial cases to hold: a gitignored shared folder, a tracked command file, a `local-*` name, and a dot-prefixed folder. The check stays red for the tracked file and green for the other three.
@@ -115,8 +115,7 @@ The two README rows walk a fixed 55-file list. The table below records what each
 
 | README | Row | What the row reports | Disposition |
 |--------|-----|----------------------|-------------|
-| `.skilled/skills/cli-classifier/README.md` | references | `v[version].md`, a filename template | rule: a template is not a path |
-| `.skilled/skills/sk-design/sk-design-chart/README.md` | references | `v[version].md`, the same template | rule: the same case |
+| `.skilled/skills/sk-design/sk-design-chart/README.md` | references | `v[version].md`, a filename template | rule: a template is not a path |
 | `.skilled/skills/sk-doc/sk-create-benchmark/README.md` | references | `benchmark-report.md`, `benchmark-YYYY-MM-DD/`, `benchmark/README.md` and `mcp-server/benchmarks/`, all output a run writes | rule: an output path is not a shipped path |
 | `.skilled/skills/sk-doc/sk-create-feature-catalog/README.md` | references | `feature-catalog/feature-catalog.md`, the package the mode generates | rule: a generated package path |
 | `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/README.md` | references, counts | `checklist.md` three times, and "two different tests" | rule: a generated package path and a prose count |
@@ -129,7 +128,7 @@ The two README rows walk a fixed 55-file list. The table below records what each
 | `.opencode/plugins/README.md` | counts | "Two plugins reject by default" and "Several plugins are mirrored there" | rule: a count of behaviours, and one with no number |
 | `.opencode/plugins/tests/helpers/README.md` | counts | "all four suites" | rule: a count of suites |
 | `.opencode/plugins/tests/README.md` | references, counts | `.test.cjs` twice as a pattern, `hooks/goal/lib/goal-core.cjs` and `plugins/README.md` as paths that do not resolve from this folder, and "9 files" which is true today | fix the two paths, rule the two patterns and the count |
-| `.skilled/skills/cli-external-orchestration/cli-hermes/README.md` | references | two unresolved paths | fix |
+| `.skilled/skills/system-cli-orchestration/cli-hermes/README.md` | references | two unresolved paths | fix |
 | `.skilled/skills/mcp-tooling/mcp-figma/README.md` | references | two unresolved paths | fix |
 | `.skilled/skills/mcp-tooling/mcp-obsidian/README.md` | references | two unresolved paths | fix |
 <!-- /ANCHOR:testing -->

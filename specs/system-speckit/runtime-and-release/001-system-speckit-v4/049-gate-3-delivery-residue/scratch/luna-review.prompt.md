@@ -46,7 +46,7 @@ report beats a long one that never lands.
    corrected to say exactly that.
 2. **The Hermes suite is green**: `python3 -m unittest discover -s .hermes/plugins/repo-guards/tests -p 'test_*.py'` → 43 tests OK.
 3. **The Pi type gate is green and not vacuous**: `.skilled/skills/system-spec-kit/node_modules/.bin/tsc --noEmit -p tsconfig.pi.json` → exit 0, and a deliberate `ctx.ui.selct(...)` typo in a throwaway file was caught with exit 2 (probe deleted).
-4. **The repo-wide drift guards are unchanged**: 9 ERROR rows, all pre-existing (6 cli-jev benchmark raw scripts missing `set -uo pipefail`, 3 quarantine-copy `ROUTER-DEAD-PATH`), and no finding names a file this phase touched.
+4. **The repo-wide drift guards are unchanged**: 9 ERROR rows, all pre-existing, including the 3 quarantine-copy `ROUTER-DEAD-PATH` rows, and no finding names a file this phase touched.
 
 ## What changed
 

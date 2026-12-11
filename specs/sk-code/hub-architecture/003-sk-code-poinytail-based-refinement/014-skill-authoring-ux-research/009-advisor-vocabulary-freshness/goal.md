@@ -36,7 +36,7 @@ _memory:
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
 
-**Objective:** Clear the cli-classifier intent-signal gap and the stale compiled skill graph with the repository generators, and make the freshness panel able to fail in the routing CI job with a message naming its fix command.
+**Objective:** Clear the stale compiled skill graph with the repository generators, and make the freshness panel able to fail in the routing CI job with a message naming its fix command.
 
 ### Decisions
 

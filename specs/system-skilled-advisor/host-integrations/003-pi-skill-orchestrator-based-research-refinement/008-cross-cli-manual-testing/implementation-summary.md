@@ -92,7 +92,7 @@ Before the runs, Grok 4.7 joined the cli-cursor allowlist. Each of its eight ids
 | `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts` | Modified | Eight Grok 4.7 ids in `CURSOR_SUPPORTED_MODELS` |
 | `.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` | Modified | The same ids in its mirror list |
 | `.skilled/skills/system-deep-loop/runtime/tests/unit/executor-config.vitest.ts`, `fanout-run.vitest.ts` | Modified | The 29-id allowlist assertions |
-| `.skilled/skills/cli-external-orchestration/cli-cursor/` | Modified | Grok 4.7 in the roster, counts and references, and changelog `v1.5.0.0.md` |
+| `.skilled/skills/system-cli-orchestration/cli-cursor/` | Modified | Grok 4.7 in the roster, counts and references, and changelog `v1.5.0.0.md` |
 | `evidence/` | Created | 49 reports, the ledger, the briefs, native hook records and the partial 457 harness output |
 <!-- /ANCHOR:what-built -->
 

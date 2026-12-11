@@ -31,8 +31,8 @@ test | .skilled/hooks/shared/hook-flags.test.cjs | 7
 prose | .skilled/skills/.state/advisor/README.md | 3
 prose | .skilled/skills/.state/smart-router-telemetry/README.md | 1
 prose | .skilled/skills/README.txt | 1
-prose | .skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/external-dispatch/from-claude-code.md | 1
-prose | .skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-skill-advisor.md | 5
+prose | .skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/external-dispatch/from-claude-code.md | 1
+prose | .skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/system-skill-advisor.md | 5
 reader/writer-or-list | .skilled/skills/sk-doc/shared/scripts/quick_validate.py | 1
 prose | .skilled/skills/sk-doc/sk-create-agent/assets/agent-template.md | 2
 prose | .skilled/skills/sk-doc/sk-create-frontmatter/assets/frontmatter-templates.md | 1

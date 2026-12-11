@@ -74,7 +74,7 @@ The product changes are correct. No bulk edit lost content, no reference to a re
 
 - **Dimension:** maintainability
 - **File:line:** `specs/sk-doc/066-feature-catalog-template-anchor-deprecation/003-feature-catalog-findings/implementation-summary.md:105`
-- **Evidence:** phase 003 lists six hubs as handed off with no versions. Phases 004, 005 and 007 name targets for five of them (cli-classifier 0.8.2.0, cli-external-orchestration 1.7.3.0, mcp-tooling 1.8.2.0, sk-code 2.2.9.0, system-deep-loop 1.5.5.0). A grep for `2.3.2.0` or `sk-doc 2.3` across phases 001 to 007 returns nothing, while `ccf25fdd56` changed sk-doc hub catalog files and sk-doc stays at 2.3.1.0.
+- **Evidence:** phase 003 lists five hubs as handed off with no versions. Phases 004, 005 and 007 name targets for four of them (system-cli-orchestration 1.7.3.0, mcp-tooling 1.8.2.0, sk-code 2.2.9.0, system-deep-loop 1.5.5.0). A grep for `2.3.2.0` or `sk-doc 2.3` across phases 001 to 007 returns nothing, while `ccf25fdd56` changed sk-doc hub catalog files and sk-doc stays at 2.3.1.0.
 - **Impact:** the owner of the hub version fields cannot action the sk-doc bump from the records.
 - **Smallest fix:** add "sk-doc 2.3.1.0 to 2.3.2.0" to the phase 003 handoff line, or keep one consolidated hub-handoff table in the parent.
 - **findingClass:** cross-consumer.

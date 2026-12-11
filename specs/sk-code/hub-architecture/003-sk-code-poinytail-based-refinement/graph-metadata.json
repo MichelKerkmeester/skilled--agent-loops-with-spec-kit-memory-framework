@@ -72,7 +72,7 @@
     "key_files": [
       "spec.md",
       "goal.md",
-      ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
       "002-surface-contract-alignment/spec.md",
       "003-doctrine-pass/spec.md",
       "004-webflow-checker-fix/spec.md",
@@ -107,7 +107,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
         "source": "derived"
       },
       {
@@ -185,17 +185,17 @@
     ],
     "causal_summary": "Ponytail is an external coding-agent plugin that teaches restraint: write the least code that meets the requirement, and still ship tests for risky logic",
     "created_at": "2026-10-09T13:20:16Z",
-    "last_save_at": "2026-11-10T05:20:13.512Z",
+    "last_save_at": "2026-12-11T15:08:51.262Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:1612d5015a2e49197187972cbe3d46ce4c9f0833a07a7852e845842338b0dcc8",
+    "source_fingerprint": "sha256:e1aec37a4bdd8138239e33d1f60a78c3d026e1c471d8b8b7891866d05fec27c4",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "adfeb07f18960632c5724352864b4fd449cd72ef2671bc3e5eb23e578ffbed8b"
+      "spec.md": "00ff1d5fc239e97877985a6478817484a3ac1dba8f87280dd4fd3d002f4032fa"
     },
     "last_active_child_id": "sk-code/hub-architecture/003-sk-code-poinytail-based-refinement/030-epic-deep-review",
     "last_active_at": "2026-10-14T17:46:29.643Z"

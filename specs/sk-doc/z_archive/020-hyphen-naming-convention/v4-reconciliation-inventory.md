@@ -49,7 +49,7 @@ applies to the 020 plan's assumptions, not to the merge.
 | **sk-git** | 🔴 SUPERSEDED | v4 already ran the 66 renames. Convert `012-sk-git/{001-references,002-assets,003-manual-testing-playbook}` to **verify-only**; adopt v4's kebab tree as baseline. Parent NOT done — see nuances. |
 | **.codex/prompts (37)** | 🟡 NEW-UNCOVERED | Whole generated surface absent from 020. Add to `006-inventory-and-frozen-map`; extend guard + `013-commands`. |
 | **.opencode/bin (6)** | 🟡 NEW-UNCOVERED | New wrapper/test family → add to `007/001-root-and-opencode-infra-strays`. |
-| **cli-external-orchestration** | 🟡 NEW-UNCOVERED | New changelog baselines (Claude Code `1.3.0.0`, Codex `1.7.1.0`) → fix `008/005/007-changelog-verify`. |
+| **system-cli-orchestration** | 🟡 NEW-UNCOVERED | New changelog baselines (Claude Code `1.3.0.0`, Codex `1.7.1.0`) → fix `008/005/007-changelog-verify`. |
 | **system-spec-kit** | 🟡 NEW-UNCOVERED | New `scripts/codex/sync-prompts.cjs` producer → add to `008/008/004-scripts-tree`; re-read `.codex/hooks.json` in `…/003-mcp-server-consumer-rewrites`. |
 | **sk-doc/create-benchmark (conformance)** | 🟡 NEW-UNCOVERED *(refresh)* | `b7876714d7` added `conformance_benchmark/` (5 snake files) after the census → extend `008/003/003/007-create-benchmark` rename map. |
 | **sk-doc (22 M), commands (26 M), system-deep-loop (17 M), sk-design (8 M), mcp-tooling (4 M), sk-code (3 M), sk-prompt (3 M), system-code-graph (1 M), mcp-code-mode (1 M)** | 🟠 STALE-GROUNDING | Content mods only — **no renames**. Re-ground each phase's path-consumer/file lists against v4's current content; do **not** rewrite the rename targets. |
@@ -84,7 +84,7 @@ Absent from 020's exact-path inventory. **35 are already kebab; 2 are new snake_
 ### .opencode/bin — new wrapper/test family
 Modified `README.md`, `install-codex-hooks.mjs`, `worktree-reaper.sh`, `worktree-session.sh`, `tests/worktree-reaper.test.sh`; **added** `tests/worktree-session.test.sh` (already kebab). Add the six-path family to `007-shared-and-cross-cutting-closures/001-root-and-opencode-infra-strays` (the new test path appears nowhere in 020).
 
-### cli-external-orchestration — new changelog baselines
+### system-cli-orchestration — new changelog baselines
 Added `cli-claude-code/changelog/v1.3.0.0.md` and `cli-codex/changelog/v1.7.1.0.md` (both compliant). `008/005/007-changelog-verify` must use the **actual** baselines (Claude Code `1.3.0.0`, Codex `1.7.1.0`), not an unspecified future entry.
 
 ### system-spec-kit — new producer + live consumer

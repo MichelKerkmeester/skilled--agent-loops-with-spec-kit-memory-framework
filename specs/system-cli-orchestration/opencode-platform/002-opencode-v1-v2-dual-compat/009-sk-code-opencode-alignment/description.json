@@ -1,0 +1,27 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/009-sk-code-opencode-alignment",
+  "description": "Phases 002 to 008 add and change plugin, guard, runtime and install code for two OpenCode versions",
+  "keywords": [
+    "phases",
+    "change",
+    "plugin",
+    "guard",
+    "runtime",
+    "install",
+    "code",
+    "two",
+    "opencode",
+    "versions"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.264Z",
+  "specId": "009",
+  "folderSlug": "sk-code-opencode-alignment",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

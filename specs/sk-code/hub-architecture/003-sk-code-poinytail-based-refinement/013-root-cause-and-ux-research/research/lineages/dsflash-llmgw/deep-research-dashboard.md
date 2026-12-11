@@ -20,7 +20,7 @@ trigger_phrases: []
 |---:|---|---|---:|---:|
 | 1 | Packet map, process error (a) `$'` replacement pattern, link-scan class (b) | complete | 0.90 | 6 |
 | 2 | Process errors (c)-(e), generated-artifact drift (f), version collision (g) | complete | 0.85 | 6 |
-| 3 | Test and canary cluster: jev deferral, LIVE_CORPUS_SIZE, manifest failures | complete | 0.90 | 5 |
+| 3 | Test and canary cluster: LIVE_CORPUS_SIZE, manifest failures | complete | 0.90 | 5 |
 | 4 | Advisor battery, path-owner pull, unpassed `--surface-hint` | complete | 0.85 | 5 |
 | 5 | 36 HVR hard blockers; 500 ms hook deadline without a late-write test | complete | 0.88 | 4 |
 | 6 | Reducer dedup: 146 of 499 review folders, none raised | complete | 0.90 | 4 |
@@ -48,8 +48,7 @@ trigger_phrases: []
 1. Pass `--surface-hint` at the advisor call site
 2. De-pin the hub count in the compiled-route manifest test
 3. Re-pin `LIVE_CORPUS_SIZE` to 86 and rerun the baseline report
-4. Remove the stale `jev-transport-single` case
-5. Give the pi ambiguous-branch denial a next step
-6. Surface the git-hooks trust state
-7. Pin the late-write loss with one test
-8. Align the Node floor
+4. Give the pi ambiguous-branch denial a next step
+5. Surface the git-hooks trust state
+6. Pin the late-write loss with one test
+7. Align the Node floor

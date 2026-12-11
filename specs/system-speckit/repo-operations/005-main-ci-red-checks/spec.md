@@ -57,7 +57,7 @@ sk-doc Script Tests:
   PARITY baseline_files=1143 post_files=1143 diff_entries=48
 
 Routing Registry Drift Guard:
-  DRIFT cli-external-orchestration alias=0 stage-two=1 triggers=0 packets=0
+  DRIFT system-cli-orchestration alias=0 stage-two=1 triggers=0 packets=0
   stage-two cli-deepseek-harness: "opencode go route" routes here in hub-router.json
   but no ROUTER.md intent for this mode carries it
   checked=7 hub(s), drift=1
@@ -99,8 +99,8 @@ Spec-Kit Check, CLI project:
 | Three READMEs under `.skilled/skills/sk-doc/sk-create-goal/scripts/` | Modify | Show the glob command |
 | `.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json` | Modify | Add the new hook folder |
 | `.skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json` | Modify | Drop 48 removed READMEs and add 49 new ones |
-| `.skilled/skills/cli-external-orchestration/ROUTER.md` | Modify | Add the phrase to the harness intent |
-| `.skilled/skills/cli-external-orchestration/graph-metadata.json` | Modify | Regenerated intent signals |
+| `.skilled/skills/system-cli-orchestration/ROUTER.md` | Modify | Add the phrase to the harness intent |
+| `.skilled/skills/system-cli-orchestration/graph-metadata.json` | Modify | Regenerated intent signals |
 | `.skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json` | Modify | Regenerated compiled graph |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/hook-registration-sync.vitest.ts` | Modify | Expect 116 bindings |
 | `.skilled/skills/system-spec-kit/runtime/cli/tests/upgrade-legacy-host-root.vitest.ts` | Modify | Leave `.workflow-lock` out of the copy |

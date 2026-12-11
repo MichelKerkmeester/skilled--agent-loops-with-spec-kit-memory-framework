@@ -26,7 +26,7 @@ contextType: "general"
 | **Parent Spec** | ../spec.md |
 | **Phase** | 12 of 18 |
 | **Predecessor** | 011-sk-create-repo-rule |
-| **Successor** | 013-cli-external-orchestration |
+| **Successor** | 013-system-cli-orchestration |
 | **Handoff Criteria** | Every scenario below passes the package validator and one live runner pass on claude-code, opencode |
 <!-- /ANCHOR:metadata -->
 

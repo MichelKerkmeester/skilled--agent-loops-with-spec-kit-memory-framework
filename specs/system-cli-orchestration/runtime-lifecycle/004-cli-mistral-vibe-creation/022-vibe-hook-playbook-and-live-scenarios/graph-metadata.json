@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/022-vibe-hook-playbook-and-live-scenarios",
+  "spec_folder": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/022-vibe-hook-playbook-and-live-scenarios",
+  "parent_id": "system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "vibe hook playbook and live scenarios",
+      "phase 22 vibe hook playbook and live scenarios",
+      "vibe conversation scenarios",
+      "vibe hook playbook coverage",
+      "vibe hook playbook and live scenarios plan",
+      "vibe hook playbook and live scenarios tasks",
+      "vibe hook playbook and live scenarios goal",
+      "022-vibe-hook-playbook-and-live-scenarios operator decisions",
+      "vibe hook playbook and live scenarios implementation summary"
+    ],
+    "key_topics": [
+      "vibe",
+      "hook",
+      "playbook",
+      "live",
+      "scenarios",
+      "phase",
+      "conversation",
+      "coverage",
+      "plan",
+      "tasks",
+      "goal",
+      "022-vibe-hook-playbook-and-live-scenarios"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs",
+      ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs",
+      ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/references/conversation-scenarios.md",
+      ".vibe/plugins/repo-guards/fixtures/journal-check.cjs",
+      ".vibe/plugins/repo-guards/fixtures/mcp-route-guard/stdio-server.cjs",
+      ".skilled/skills/sk-code/sk-code-quality/scripts/check-dist-staleness.sh",
+      "scratch/verdicts.md",
+      ".vibe/hooks.toml",
+      ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/tests/run-conversation-scenario.test.cjs",
+      ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md",
+      "scratch/inventory.md",
+      "scratch/alignment-triage.md",
+      "scratch/predecessors.md",
+      "scratch/baseline-validator.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "run-conversation-scenario.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "validate-playbook-package.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "conversation-scenarios.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/references/conversation-scenarios.md",
+        "source": "derived"
+      },
+      {
+        "name": "journal-check.cjs",
+        "kind": "file",
+        "path": ".vibe/plugins/repo-guards/fixtures/journal-check.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "stdio-server.cjs",
+        "kind": "file",
+        "path": ".vibe/plugins/repo-guards/fixtures/mcp-route-guard/stdio-server.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "check-dist-staleness.sh",
+        "kind": "script",
+        "path": ".skilled/skills/sk-code/sk-code-quality/scripts/check-dist-staleness.sh",
+        "source": "derived"
+      },
+      {
+        "name": "verdicts.md",
+        "kind": "doc",
+        "path": "scratch/verdicts.md",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.toml",
+        "kind": "file",
+        "path": ".vibe/hooks.toml",
+        "source": "derived"
+      },
+      {
+        "name": "run-conversation-scenario.test.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/tests/run-conversation-scenario.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "inventory.md",
+        "kind": "doc",
+        "path": "scratch/inventory.md",
+        "source": "derived"
+      },
+      {
+        "name": "alignment-triage.md",
+        "kind": "doc",
+        "path": "scratch/alignment-triage.md",
+        "source": "derived"
+      },
+      {
+        "name": "predecessors.md",
+        "kind": "doc",
+        "path": "scratch/predecessors.md",
+        "source": "derived"
+      },
+      {
+        "name": "baseline-validator.txt",
+        "kind": "file",
+        "path": "scratch/baseline-validator.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`.vibe/hooks.toml` registers 18 hook entries, and the Vibe playbook's 25 scenarios cover only the goal slice as a live conversation; the spec-gate and hard-rule rows are test-suite runs, and 14 entries are named in no scenario at all (Measured Behavior)",
+    "created_at": "2026-11-14T22:25:49Z",
+    "last_save_at": "2026-12-11T15:09:09.309Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:7174bf3814d12944f3a187e9404ca763d06b1ddc5314a0471ee782207d17699a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "6a44b31c8be404b9e2f27bceb3bd6398ee7ddc178425ca5b8680364a4d8ed402",
+      "plan.md": "a3bf0bbb0ec4a9cba5ff2da6e23a89c49bb592d1159b14bbf0a255e1c21f13ef",
+      "tasks.md": "35dd0492d737fa7a4473ad4fb11b36907073c8b78091697620a1576c3aad1a2d",
+      "decision-record.md": "a9bba4d6299be501c0136038499ba2403b8437dbe9c5f4cd33fd4a533ccd6cd3",
+      "implementation-summary.md": "e0700135daa96837130e03b07001ace2ef02c1165853c1e439c6fa6ff4ee8c93"
+    },
+    "last_active_at": null
+  }
+}

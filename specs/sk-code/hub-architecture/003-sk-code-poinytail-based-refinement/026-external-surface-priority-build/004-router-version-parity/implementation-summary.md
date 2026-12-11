@@ -59,7 +59,7 @@ The review found six more docs that still called `ROUTER.md` a release copy, one
 | `.skilled/commands/doctor/scripts/tests/parent-skill-check-invariants.test.cjs` | Modified | T1 |
 | `.skilled/commands/create/assets/create-changelog-confirm.yaml`, `create-changelog-auto.yaml` | Modified | Version-copy list |
 | `.skilled/skills/sk-doc/sk-create-frontmatter/references/frontmatter-versioning.md` | Modified | Enforcement paragraph, version 1.0.3.0 to 1.0.4.0 by the gate |
-| `.skilled/skills/{sk-doc,system-deep-loop,cli-external-orchestration,sk-code}/SKILL.md` | Modified | Version-authority note (review finding RV-1, RV-2) |
+| `.skilled/skills/{sk-doc,system-deep-loop,system-cli-orchestration,sk-code}/SKILL.md` | Modified | Version-authority note (review finding RV-1, RV-2) |
 | `.skilled/skills/sk-doc/sk-create-changelog/SKILL.md` | Modified | Step 6 version carriers (RV-1) |
 | `.skilled/skills/sk-doc/sk-create-skill/references/skill/examples-and-maintenance.md` | Modified | Release-bump guidance, version 1.2.0.11 to 1.2.1.0 by the gate (RV-1) |
 | `.hermes/skills/*/SKILL.md` (five copies) | Regenerated | `sync-skills-hermes.cjs` |
@@ -96,7 +96,7 @@ A five-iteration `/deep:review :auto` ran over `455f2a2d8c..95698b591b` on the s
 | ID | Sev | Disposition | Proof or reason |
 |----|-----|-------------|-----------------|
 | RV-1 | P1 | Fixed | R1-P1-001, three sk-doc docs still called ROUTER.md a release copy (`sk-create-changelog/SKILL.md:261`, `sk-doc/SKILL.md:17`, `examples-and-maintenance.md:181`): all three corrected; the sweep below finds none left |
-| RV-2 | P1 | Fixed | R3-P1-001, the version-authority notes of sk-code, system-deep-loop and cli-external-orchestration made the same claim: corrected, Hermes regenerated, `sync-skills-hermes.cjs --check` reports 68 in sync |
+| RV-2 | P1 | Fixed | R3-P1-001, the version-authority notes of sk-code, system-deep-loop and system-cli-orchestration made the same claim: corrected, Hermes regenerated, `sync-skills-hermes.cjs --check` reports 68 in sync |
 
 ### Same-class inventory
 

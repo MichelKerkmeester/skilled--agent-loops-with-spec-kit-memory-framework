@@ -60,7 +60,7 @@ The skill advisor's changelog now follows the sk-create-changelog contract, and 
 
 **Two new advisor entries.** v0.11.2.0 records what shipped between v0.11.1.0 and packet 030, across Skilled v4.0.0.0 and v4.0.0.1. That covers the move to `.skilled`, the skill brief every hook runtime lost in v4.0.0.0 and got back in v4.0.0.1, the OpenCode status tool, the plugin cache below the checkout root, two-character executor names and compiled routes for two more hubs. v0.12.0.0 records the packet 030 hook work in the expanded format.
 
-**Seven component entries.** system-spec-kit v4.1.4.0, deep-loop runtime v1.5.1.0, deep-review v1.11.1.0, deep-research v1.15.1.0, cli-codex v1.9.5.0, cli-external-orchestration v1.7.1.0 and sk-code-skilled v1.0.1.0 each record packet 030's change to that component. Each `SKILL.md` took its new version, the cli-external-orchestration hub restated it in its four root artifacts, its route manifest was re-minted and the seven Hermes copies were rebuilt.
+**Seven component entries.** system-spec-kit v4.1.4.0, deep-loop runtime v1.5.1.0, deep-review v1.11.1.0, deep-research v1.15.1.0, cli-codex v1.9.5.0, system-cli-orchestration v1.7.1.0 and sk-code-skilled v1.0.1.0 each record packet 030's change to that component. Each `SKILL.md` took its new version, the system-cli-orchestration hub restated it in its four root artifacts, its route manifest was re-minted and the seven Hermes copies were rebuilt.
 
 **The release notes.** v4.0.0.2 gains a skill advisor sentence in its opening, a Why paragraph, a glance bullet, sections for the skill advisor, the deep loops and editing in Pi, and four upgrade notes.
 
@@ -77,8 +77,8 @@ The skill advisor's changelog now follows the sk-create-changelog contract, and 
 | `.skilled/skills/system-skill-advisor/changelog/v0.11.2.0.md`, `v0.12.0.0.md` | Created | The two missing advisor entries |
 | Seven component `changelog/` folders | Created | v4.1.4.0, v1.5.1.0, v1.11.1.0, v1.15.1.0, v1.9.5.0, v1.7.1.0 and v1.0.1.0 |
 | Seven `SKILL.md` files and their `.hermes/skills/*/SKILL.md` copies | Modified | The version of each newest entry |
-| `cli-external-orchestration/{ROUTER.md,description.json,hub-router.json,mode-registry.json}` | Modified | The hub version |
-| The cli-external-orchestration route manifest and its authored copy under `specs/sk-doc/019-skill-routing-refactor/` | Modified | Re-minted for the new hub version |
+| `system-cli-orchestration/{ROUTER.md,description.json,hub-router.json,mode-registry.json}` | Modified | The hub version |
+| The system-cli-orchestration route manifest and its authored copy under `specs/sk-doc/019-skill-routing-refactor/` | Modified | Re-minted for the new hub version |
 | `.skilled/changelog/skilled/v4.0.0.2.md` | Modified | The skill advisor work |
 | `../goal.md`, `../spec.md`, `../graph-metadata.json` | Modified | The phase 14 binding, the shortened decisions, the phase map row and the refreshed metadata |
 | `evidence/` | Created | Baselines, entry checks, the commit trace, the two reviews with the verification record, the final gates, strict validation and the parent goal's proof under `goal-reverify/` |
@@ -121,7 +121,7 @@ The goal proof ran the four suites, the OpenCode plugin load, CP-004's sandbox s
 | Frontmatter version gate | 2,960 files checked, exit 0 |
 | Route guard | `All hubs fresh or excused` (`evidence/final-gates.txt`) |
 | Hermes check | `PASS: 71 Hermes skill copies in sync` |
-| Parent-skill check | OK for cli-external-orchestration, system-deep-loop and sk-code |
+| Parent-skill check | OK for system-cli-orchestration, system-deep-loop and sk-code |
 | Routing replays | Three route as before, and the one that defers predates this work, since the hub inputs changed only their version |
 | Strict validation | `RESULT: PASSED` on packet 030 with `--strict --recursive` (`evidence/strict-validate.txt`) |
 | Parent goal: OpenCode plugin live load | PASS at `0dc044de8c` before and after the matrix. `opencode run --print-logs` exits 0 with no `failed to load plugin` line, and the session lists `spec_kit_skill_advisor_status` (`evidence/goal-reverify/pre-matrix/`, `final-state/`) |

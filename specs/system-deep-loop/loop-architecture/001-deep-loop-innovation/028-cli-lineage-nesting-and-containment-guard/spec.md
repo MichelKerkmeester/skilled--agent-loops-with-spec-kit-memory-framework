@@ -76,7 +76,7 @@ A CLI fan-out lineage runs its iterations in the process it was given, and any f
 | `.opencode/skills/system-deep-loop/runtime/tests/unit/executor-audit.vitest.ts` | Modify | Adds refusal, top-level allow and stale-session rows to the existing guard suite |
 | `.opencode/skills/system-deep-loop/runtime/lib/deep-loop/write-containment.ts` | Modify | Writes the reverted diff, adds `revertedPatchPath` to the event and `recoveryHint` to the result |
 | `.opencode/skills/system-deep-loop/runtime/tests/unit/write-containment.vitest.ts` | Modify | Adds a `git apply` round trip that restores the reverted content |
-| `.opencode/skills/cli-external-orchestration/cli-codex/SKILL.md` | Modify | New rule: a codex lineage never dispatches codex |
+| `.opencode/skills/system-cli-orchestration/cli-codex/SKILL.md` | Modify | New rule: a codex lineage never dispatches codex |
 | `.opencode/skills/system-deep-loop/deep-research/references/protocol/loop-protocol.md` | Modify | Executor and containment rules |
 | `.opencode/skills/system-deep-loop/SKILL.md` | Modify | Pointer to both rules |
 <!-- /ANCHOR:scope -->

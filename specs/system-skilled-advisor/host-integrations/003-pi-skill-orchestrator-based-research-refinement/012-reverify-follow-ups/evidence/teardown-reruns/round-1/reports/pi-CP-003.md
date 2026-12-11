@@ -1,7 +1,7 @@
 <!-- dispatch: pi CP-003; ledger: 2026-09-27T15:43:17Z 2026-09-27T15:44:32Z 0 75 -->
 
 RESULT: PASS | scenario=CP-003 | runtime=pi
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

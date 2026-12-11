@@ -243,7 +243,7 @@ Come back tomorrow and `/speckit:resume` reads it back.
 This repo ships as a public template.
 
 - Only `sk-code` carries stack-specific patterns (frontend framework, animation library, CMS, backend language). Start there when forking
-- The other shipped skills (`system-spec-kit`, `sk-doc`, `sk-git`, `system-deep-loop`, `cli-external-orchestration`, `mcp-tooling`) are codebase-agnostic out of the box
+- The other shipped skills (`system-spec-kit`, `sk-doc`, `sk-git`, `system-deep-loop`, `system-cli-orchestration`, `mcp-tooling`) are codebase-agnostic out of the box
 - Most teams add their own skills on top. Drop them into `.skilled/skills/<your-skill>/` and the advisor picks them up automatically
 
 See the [customization guide](#customizing-for-your-stack) for the full map and step-by-step adaptation guide.
@@ -864,7 +864,7 @@ Claude Code, OpenCode or a raw shell can dispatch supported AI CLIs as specialis
 
 > **Self-invocation guard:** every skill refuses to call itself. A Claude Code session never dispatches `cli-claude-code`, an OpenCode session never dispatches `cli-opencode`, etc. Cross-AI delegation only, no cycles.
 
-**`cli-external-orchestration`** - parent hub for external CLI dispatch
+**`system-cli-orchestration`** - parent hub for external CLI dispatch
 
 One advisor identity routing through `mode-registry.json` to seven modes.
 
@@ -1528,7 +1528,7 @@ This repo ships as a **public template**. Of the skills it ships with, only one 
 
 &nbsp;
 
-**`cli-external-orchestration`** - ✅ codebase-agnostic
+**`system-cli-orchestration`** - ✅ codebase-agnostic
 
 - Parent hub for external CLI dispatch: routes to `cli-opencode`, `cli-claude-code`, `cli-codex`, `cli-cursor`, `cli-devin`, `cli-pi`, and `cli-hermes`. Stack-independent
 

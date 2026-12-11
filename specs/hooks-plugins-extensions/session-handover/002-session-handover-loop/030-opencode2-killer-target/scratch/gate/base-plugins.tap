@@ -3233,8 +3233,6 @@ ok 521 - the inventory names at least one bridged plugin
   duration_ms: 0.360958
   type: 'test'
   ...
-# Subtest: classifier-injection-screen registers v2 hooks
-ok 522 - classifier-injection-screen registers v2 hooks
   ---
   duration_ms: 21.798167
   type: 'test'

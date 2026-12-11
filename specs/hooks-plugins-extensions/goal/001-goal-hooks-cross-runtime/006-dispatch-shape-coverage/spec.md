@@ -51,7 +51,7 @@ _memory:
 | **Status** | Complete |
 | **Created** | 2026-07-28 |
 | **Branch** | `skilled/v4.0.0.0` (direct, per parent packet's operator choice) |
-| **Authority** | `cli-external-orchestration` (dispatch hook concern lives at `.opencode/hooks/dispatch/`, shared across all `cli-*` skills) |
+| **Authority** | `system-cli-orchestration` (dispatch hook concern lives at `.opencode/hooks/dispatch/`, shared across all `cli-*` skills) |
 | **Parent Spec** | ../spec.md |
 | **Predecessor** | `005-pi-goal-hooks` |
 | **Successor** | `007-opencode-plugin-symlinks` |
@@ -99,7 +99,7 @@ Make `DISPATCH_SHAPES` the single, complete source of truth for every `cli-*` di
 
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
-| REQ-001 | Add real dispatch-shape regexes for devin, cursor, and pi to the shared `DISPATCH_SHAPES` registry. | `DISPATCH_SHAPES` gains three entries whose `test` regexes match real command strings for `devin -p "..."` / `devin --print "..."`, `cursor-agent ... -p "..."` / `cursor-agent ... --print "..."`, and `pi -p "..."` / `pi --print "..."`, each with `skill` and `packetPath` matching the existing entry shape (e.g. `cli-devin`, `cli-external-orchestration/cli-devin`). |
+| REQ-001 | Add real dispatch-shape regexes for devin, cursor, and pi to the shared `DISPATCH_SHAPES` registry. | `DISPATCH_SHAPES` gains three entries whose `test` regexes match real command strings for `devin -p "..."` / `devin --print "..."`, `cursor-agent ... -p "..."` / `cursor-agent ... --print "..."`, and `pi -p "..."` / `pi --print "..."`, each with `skill` and `packetPath` matching the existing entry shape (e.g. `cli-devin`, `system-cli-orchestration/cli-devin`). |
 | REQ-002 | Fold Codex's shape into the shared registry with zero remaining local duplicate. | **MET.** `CODEX_EXEC_SHAPE` and the `DISPATCH_SKILLS`/`SHAPES` compositions are removed from both `.opencode/hooks/dispatch/codex/dispatch-preflight-lint.mjs` (PreToolUse) and `.opencode/hooks/dispatch/codex/dispatch-audit-posttooluse.mjs` (PostToolUse); both adapters read `DISPATCH_SHAPES` directly. `rg -n "CODEX_EXEC_SHAPE"` returns 0 hits repo-wide, confirmed this pass. |
 | REQ-003 | Resolve the `severity: error` mapping in `evaluate()`, verified against its real source. | `evaluate()`'s severity-mapping logic is read and quoted verbatim in `plan.md`/`implementation-summary.md` before any code change; the chosen mapping (`error` → `block`, or `error` → `warn`, or a third explicit branch) is implemented as a deliberate branch, not an implicit `=== 'block' ? 'block' : 'warn'` fallthrough for an unlisted value; a new test asserts the exact resulting `severity` field for a rule declaring `severity: error`. |
 
@@ -211,5 +211,5 @@ Make `DISPATCH_SHAPES` the single, complete source of truth for every `cli-*` di
 - `.opencode/hooks/dispatch/lib/dispatch-audit.mjs` — shared `DISPATCH_SHAPES` registry, current real path.
 - `.opencode/hooks/dispatch/lib/dispatch-rule-checks.mjs` — `evaluate()` and `CHECKS` registry.
 - `.opencode/hooks/dispatch/codex/dispatch-preflight-lint.mjs` — the locally-bolted-on Codex shape being folded in.
-- `.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md`, `cli-cursor/SKILL.md`, `cli-pi/SKILL.md`, `cli-codex/SKILL.md` — the four skills declaring the `hard_rules:` this phase makes reachable.
+- `.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md`, `cli-cursor/SKILL.md`, `cli-pi/SKILL.md`, `cli-codex/SKILL.md` — the four skills declaring the `hard_rules:` this phase makes reachable.
 <!-- /ANCHOR:related -->

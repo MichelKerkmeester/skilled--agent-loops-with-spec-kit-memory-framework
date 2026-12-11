@@ -61,5 +61,5 @@
 .cursor/hooks/task-dispatch-guard.mjs	../../.opencode/hooks/task-dispatch/cursor/task-dispatch-guard.mjs	yes	no	.opencode/hooks/task-dispatch/cursor/task-dispatch-guard.mjs
 .cursor/hooks/user-prompt-submit.js	../../.opencode/skills/system-spec-kit/runtime/dist/hooks/cursor/user-prompt-submit.js	yes	no	.opencode/skills/system-spec-kit/runtime/dist/hooks/cursor/user-prompt-submit.js
 .cursor/hooks/worktree-guard.sh	../../.opencode/bin/worktree-guard.sh	yes	no	.opencode/bin/worktree-guard.sh
-.cursor/manual-testing-playbook	../.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook	yes	no	.opencode/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook
+.cursor/manual-testing-playbook	../.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook	yes	no	.opencode/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook
 .cursor/rules/sk-vision.md	../../.opencode/skills/sk-vision/hooks/cursor/vision-rule.md	yes	no	.opencode/skills/sk-vision/hooks/cursor/vision-rule.md

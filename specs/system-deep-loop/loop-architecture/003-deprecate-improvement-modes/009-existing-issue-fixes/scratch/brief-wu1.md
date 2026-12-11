@@ -14,13 +14,13 @@ Proceed directly to the work. Do not print A/B/C/D options. Do not stop to confi
 ROLE: You fix three small existing defects. Nothing else.
 
 FIX 1. Citation paths that contain a plus sign.
-  File: .skilled/skills/sk-doc/shared/scripts/classifier-cite-drift-scan.mjs, the `CITATION_RE` constant near line 23.
+  File: .skilled/skills/sk-doc/shared/scripts/cite-drift-scan.mjs, the `CITATION_RE` constant near line 23.
   Old: /(?<![\w./-])([A-Za-z0-9_./-]+\.(?:ts|cjs|mjs|js|py|md|json|sh)):(\d+)(?:-(\d+))?/g
   New: /(?<![\w./+-])([A-Za-z0-9_./+-]+\.(?:ts|cjs|mjs|js|py|md|json|sh)):(\d+)(?:-(\d+))?/g
   Both character classes gain `+`: the capture so a path like `a+b/x.ts:3` is taken whole, the lookbehind so the match cannot start after the `+`.
   Test: in .skilled/skills/system-spec-kit/runtime/cli/tests/check-source-tags.vitest.ts, inside `describe('SOURCE_TAGS helper'`, add one `it` modelled on the first test in that block: write a real file at `src/a+b/real.ts` with at least 3 lines, a research.md containing `Claim [SOURCE: src/a+b/real.ts:3].`, and expect no warnings and `CHECKED\t1`. Read the file's `makeRepo` and `write` helpers first and use them as the other tests do.
 
-FIX 2. Stale note in .skilled/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md, line 77.
+FIX 2. Stale note in .skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md, line 77.
   Old sentence: The cline-pass DeepSeek entry is a direct-dispatch roster entry only; it is not wired into the fan-out executor registry (which would force the unsupported `--variant max`).
   New sentence: The fan-out runner accepts this route too: `pinReasoningEffortForModel` in the deep-loop runtime's `executor-config.ts` pins any `cline-pass/` DeepSeek V4.1 Flash id to `xhigh`, so a fan-out lineage here never sends the unsupported `max`.
   Change nothing else in the file.

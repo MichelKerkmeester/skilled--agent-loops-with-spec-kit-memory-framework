@@ -20,7 +20,7 @@ function readWorkspaceFile(relativePath: string): string {
 // matching definition, no such effort", and a session acts on that misreading.
 describe('claude code native dispatch docs', () => {
   const skillDocs = [
-    '.skilled/skills/cli-external-orchestration/cli-claude-code/SKILL.md',
+    '.skilled/skills/system-cli-orchestration/cli-claude-code/SKILL.md',
   ];
 
   it('says a subagent inherits the session effort and cites the official page', () => {

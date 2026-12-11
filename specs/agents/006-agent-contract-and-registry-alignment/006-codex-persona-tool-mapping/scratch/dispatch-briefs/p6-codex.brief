@@ -7,13 +7,13 @@ This file has no twin; ignore the twin instructions in RUN CONTEXT. In this file
 frontmatter `version` line IS one of the changes below, so apply it.
 
 Files:
-1. .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md
+1. .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md
 
 Each change below gives the exact text to find (OLD) and the exact text that replaces it (NEW).
 The first and last lines of OLD and NEW are unchanged context lines, shown so the place is unambiguous.
 Blank lines inside OLD and NEW are part of the text. Apply every change, top to bottom.
 
-######## FILE: .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md ########
+######## FILE: .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md ########
 
 Change 1, at about line 5. Removes 1 line(s), adds 1.
 <<<<<<< OLD
@@ -82,6 +82,6 @@ Change 4, at about line 229. Removes 0 line(s), adds 5.
 The markers `<<<<<<< OLD`, `======= NEW` and `>>>>>>> END` are not part of any file. Never write them.
 
 Verification (run all, paste the output in the handback):
-  wc -l < .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md      # expect: 342
-  wc -w < .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md      # expect: 4035
-  rg -c -i 'tool mapping' .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md      # expect: 1
+  wc -l < .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md      # expect: 342
+  wc -w < .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md      # expect: 4035
+  rg -c -i 'tool mapping' .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md      # expect: 1

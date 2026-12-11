@@ -15,7 +15,7 @@ contextType: "general"
 
 # Handover — cli dispatch skills: stale self-dispatch rule and an unrunnable preflight suite
 
-> **Scope note.** This file sits inside packet `hooks/021-compat-opt-in-and-image-declaration` only because that folder was chosen as the drop point — **it is not part of 021.** 021 is `Complete` with a frozen `spec.md` (pi-cache-optimizer DeepSeek compat), and nothing here should be folded into its scope. This is a continuation note for a *different* workstream discovered while using the cli skills. When you turn it into real work, open its own packet (suggested: `specs/cli-external-orchestration/070-cli-dispatch-doc-drift/`) and leave this file where it is.
+> **Scope note.** This file sits inside packet `hooks/021-compat-opt-in-and-image-declaration` only because that folder was chosen as the drop point — **it is not part of 021.** 021 is `Complete` with a frozen `spec.md` (pi-cache-optimizer DeepSeek compat), and nothing here should be folded into its scope. This is a continuation note for a *different* workstream discovered while using the cli skills. When you turn it into real work, open its own packet (suggested: `specs/system-cli-orchestration/070-cli-dispatch-doc-drift/`) and leave this file where it is.
 >
 > Written 2026-09-11 from the Pi session that closed 021. Repository: `Development/Code_Environment/Public`, branch `skilled/v4.0.0.0`.
 
@@ -24,7 +24,7 @@ contextType: "general"
 ## 1. Handover Summary
 
 - **From Session:** 2026-09-11 Pi session (compacted mid-run) — produced packet 021, then audited the cli dispatch skills.
-- **To Session:** next agent working `.opencode/hooks/dispatch/**` or `.opencode/skills/cli-external-orchestration/**`.
+- **To Session:** next agent working `.opencode/hooks/dispatch/**` or `.opencode/skills/system-cli-orchestration/**`.
 - **Phase Completed:** INVESTIGATION only. **No fix has been applied.** Everything below is verified findings plus one verified repair recipe, deliberately left unexecuted because the fixes belong to a different packet and the user asked for a handover rather than the fix.
 - **Handover Time:** 2026-09-11 ~13:15 local.
 - **Recent action:** proved the Pi preflight suite passes **34/34** under an alias-based runner, and traced the stale claim to commit `627d247d1e` (2026-08-05) surviving the removal commit that it should have been swept by.
@@ -83,8 +83,8 @@ Corroborating surfaces (all agree with the code):
 |---|---|
 | The module's own tests | `dispatch-preflight-lint.test.ts:120-121` — `["cli-pi named by the user", 'pi -p "task"', "use cli-pi", **false**]`, unnamed → `true`; `:179-182` *"allows a named cli-pi dispatch and still denies an unnamed one"* |
 | cli-pi packet | `cli-pi/SKILL.md:21` *"**A Pi session MAY dispatch this skill.** Pi has no in-process delegation of its own…"*; `:26` *"this carve-out is Pi's alone"* |
-| Hub packet | `cli-external-orchestration/SKILL.md:34` — *"most modes refuse self-dispatch through their own guard… `cli-pi` is the exception and may be dispatched from inside Pi."* |
-| The decision that changed it | spec `specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/`; removed in commit `5c49586351` (2026-09-08, *"fix(cli): let a pi session dispatch cli-pi and make dead dispatch guards fire"*), an **ancestor of HEAD** |
+| Hub packet | `system-cli-orchestration/SKILL.md:34` — *"most modes refuse self-dispatch through their own guard… `cli-pi` is the exception and may be dispatched from inside Pi."* |
+| The decision that changed it | spec `specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/`; removed in commit `5c49586351` (2026-09-08, *"fix(cli): let a pi session dispatch cli-pi and make dead dispatch guards fire"*), an **ancestor of HEAD** |
 | My live probe | `shouldDenyPiDispatch` returned ALLOW for `cli-pi` when the request text contained `cli-pi` |
 
 **Do not re-add a denial branch.** That would revert spec 066 and the v1.5.0.0 change.
@@ -226,10 +226,10 @@ This file is **untracked, dated 2026-09-11 (three days after the removal)** — 
 
 1. `.opencode/hooks/dispatch/pi/dispatch-preflight-lint.ts` — `shouldDenyPiDispatch` at `:182-195` (the whole rule is 14 lines).
 2. `.opencode/hooks/dispatch/pi/dispatch-preflight-lint.test.ts:110-190` — the rule's executable contract.
-3. `.opencode/skills/cli-external-orchestration/cli-pi/SKILL.md:19-30` and `cli-external-orchestration/SKILL.md:34` — the carve-out that the docs contradict.
+3. `.opencode/skills/system-cli-orchestration/cli-pi/SKILL.md:19-30` and `system-cli-orchestration/SKILL.md:34` — the carve-out that the docs contradict.
 4. `.opencode/hooks/dispatch/README.md:72,75` — first stale surface.
-5. `.opencode/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md:25-45` — the published contract.
-6. `specs/cli-external-orchestration/066-pi-self-dispatch-and-subagents-retirement/` (spec + implementation-summary) — why the rule was removed.
+5. `.opencode/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md:25-45` — the published contract.
+6. `specs/system-cli-orchestration/066-pi-self-dispatch-and-subagents-retirement/` (spec + implementation-summary) — why the rule was removed.
 7. `git show 5c49586351` — the commit that swept `SKILL.md`/`ROUTER.md`/hub `README.md`/hook/tests and **missed** D1–D5.
 
 ---
@@ -246,7 +246,7 @@ This file is **untracked, dated 2026-09-11 (three days after the removal)** — 
 ## 9. Session Notes / State At Handover
 
 - **Nothing in this workstream was fixed, and no file outside this packet was touched.** The only writes this session made are: packet 021's docs and evidence (committed by another session as `80576ef8aa`), the two review artifacts in `review/`, and this handover.
-- **Pre-existing working-tree state I did not cause and did not touch:** ` M .opencode/skills/cli-external-orchestration/feature-catalog/feature-catalog.md` (an unrelated goal-feature edit at `:103+`, not the stale line at `:92`), and `?? .opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.5.3.0.md` (the D7 file). The wider tree also carries many more uncommitted edits from other sessions (goal surfaces, speckit command assets, and ` M .opencode/hooks/README.md` — the file D6 asks you to extend).
+- **Pre-existing working-tree state I did not cause and did not touch:** ` M .opencode/skills/system-cli-orchestration/feature-catalog/feature-catalog.md` (an unrelated goal-feature edit at `:103+`, not the stale line at `:92`), and `?? .opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.5.3.0.md` (the D7 file). The wider tree also carries many more uncommitted edits from other sessions (goal surfaces, speckit command assets, and ` M .opencode/hooks/README.md` — the file D6 asks you to extend).
 - **Packet 021 validation:** `validate.sh --strict` on this folder was `Errors: 0  Warnings: 0  RESULT: PASSED` before this file was added; re-run it after, since this handover now lives in that folder.
 - **Reviews of 021 were never dispatched.** Both reviewer packets are composed and ready (`review/brief.md`, `review/change-under-review.diff`, `review/authorizer-probe.mjs`, `review/README.md`). Re-issuing them needs an operator turn containing the literal token from section 3.1 (e.g. *"use cli-pi and cli-codex to review"*). The dispatch gate is *supposed* to work this way — the cli skills' documentation of that gate is the thing D1–D5 got wrong.
 

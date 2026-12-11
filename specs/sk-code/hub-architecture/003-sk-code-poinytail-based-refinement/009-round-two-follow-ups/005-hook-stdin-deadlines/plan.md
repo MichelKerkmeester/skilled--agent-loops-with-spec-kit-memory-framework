@@ -94,20 +94,18 @@ Line numbers are before any edit of that file. After an import is added, the rea
 
 | # | File under `.skilled/hooks/` | Add the import after this line (pre-edit line) | Reader block (pre-edit lines) | Output when stdin is empty | Wired host timeout |
 |---|------------------------------|------------------------------------------------|-------------------------------|----------------------------|--------------------|
-| 1 | `classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs` | `import { isHookEnabled } from '../../shared/hook-flags.mjs';` (23) | 35-39 | nothing, exit 0 | 30 |
-| 2 | `classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs` | same `isHookEnabled` import (24) | 36-40 | nothing, exit 0 | 30 |
-| 3 | `dispatch/claude/dispatch-preflight-lint.mjs` | same (23) | 43-47 | nothing, exit 0 | 5 |
-| 4 | `dispatch/codex/dispatch-preflight-lint.mjs` | same (24) | 38-42 | nothing, exit 0 | 5 |
-| 5 | `dispatch/cursor/dispatch-preflight-lint.mjs` | same (20) | 42-46 | `{"permission":"allow"}` | 10 |
-| 6 | `dispatch/devin/dispatch-preflight-lint.mjs` | same (23) | 34-38 | nothing, exit 0 | 5 |
-| 7 | `dispatch/claude/dispatch-audit-posttooluse.mjs` | same (23) | 34-38 | nothing, exit 0 | 5 |
-| 8 | `dispatch/codex/dispatch-audit-posttooluse.mjs` | same (22) | 44-48 | nothing, exit 0 | 5 |
-| 9 | `dispatch/devin/dispatch-audit-posttooluse.mjs` | same (21) | 40-44 | nothing, exit 0 | 5 |
-| 10 | `goal/cursor/goal-inject.mjs` | `import { createRequire } from 'node:module';` (33) | 47-51 | `{"permission":"allow"}` | 10 |
-| 11 | `goal/devin/goal-inject.mjs` | same `createRequire` import (22) | 36-40 | `{}` | 10 |
-| 12 | `mcp-route-guard/cursor/mcp-route-guard.mjs` | `isHookEnabled` import (31) | 57-61 | `{"permission":"allow"}` | 10 |
-| 13 | `task-dispatch/cursor/task-dispatch-guard.mjs` | `isHookEnabled` import (36) | 58-62 | `{"permission":"allow"}` | 10 |
-| 14 | `task-dispatch/claude/fable-subagent-guard.mjs` | `isHookEnabled` import (17) | 22-28 (different, see below) | nothing, exit 0 | 5 |
+| 1 | `dispatch/claude/dispatch-preflight-lint.mjs` | same (23) | 43-47 | nothing, exit 0 | 5 |
+| 2 | `dispatch/codex/dispatch-preflight-lint.mjs` | same (24) | 38-42 | nothing, exit 0 | 5 |
+| 3 | `dispatch/cursor/dispatch-preflight-lint.mjs` | same (20) | 42-46 | `{"permission":"allow"}` | 10 |
+| 4 | `dispatch/devin/dispatch-preflight-lint.mjs` | same (23) | 34-38 | nothing, exit 0 | 5 |
+| 5 | `dispatch/claude/dispatch-audit-posttooluse.mjs` | same (23) | 34-38 | nothing, exit 0 | 5 |
+| 6 | `dispatch/codex/dispatch-audit-posttooluse.mjs` | same (22) | 44-48 | nothing, exit 0 | 5 |
+| 7 | `dispatch/devin/dispatch-audit-posttooluse.mjs` | same (21) | 40-44 | nothing, exit 0 | 5 |
+| 8 | `goal/cursor/goal-inject.mjs` | `import { createRequire } from 'node:module';` (33) | 47-51 | `{"permission":"allow"}` | 10 |
+| 9 | `goal/devin/goal-inject.mjs` | same `createRequire` import (22) | 36-40 | `{}` | 10 |
+| 10 | `mcp-route-guard/cursor/mcp-route-guard.mjs` | `isHookEnabled` import (31) | 57-61 | `{"permission":"allow"}` | 10 |
+| 11 | `task-dispatch/cursor/task-dispatch-guard.mjs` | `isHookEnabled` import (36) | 58-62 | `{"permission":"allow"}` | 10 |
+| 12 | `task-dispatch/claude/fable-subagent-guard.mjs` | `isHookEnabled` import (17) | 22-28 (different, see below) | nothing, exit 0 | 5 |
 
 The host timeouts come from `.claude/settings.json`, `.cursor/hooks.json`, `.codex/hooks.json` and `.devin/hooks.v1.json`. The planner's walk found 15 wired entries and a shortest timeout of 5. The unit is inferred to be seconds, as in Claude Code's hook settings, since 5, 10 and 30 would be meaningless as milliseconds. Every timeout is longer than the 3000 ms deadline, so no hook takes a shorter deadline and there is no exception. The Cursor shims add child time after the read (a 5 s child limit for the preflight and task guards, 3 s for the MCP guard), so the worst case is about 8 s and 6 s against Cursor's 10 s.
 
@@ -173,11 +171,10 @@ Create `.skilled/hooks/shared/hook-stdin-deadline.test.mjs` with this content. T
 // host's own timeout kills it. Every ESM adapter below reads stdin through the
 // shared reader, so with stdin left open and never written it gives up at the
 // deadline, exits 0 and prints its fail-open output. A second group of tests
-// pins the payload path of the adapters that no other suite spawns; the classifier,
-// goal, Codex dispatch and Fable adapters already have payload suites of their
-// own (classifier-injection-screen-posttooluse.test.mjs, goal-cursor.test.mjs,
-// goal-devin.test.mjs, codex-shell-tool.test.mjs and the Fable subagent guard
-// test under .opencode/plugins/tests).
+// pins the payload path of the adapters that no other suite spawns; the goal,
+// Codex dispatch and Fable adapters already have payload suites of their own
+// (goal-cursor.test.mjs, goal-devin.test.mjs, codex-shell-tool.test.mjs and the
+// Fable subagent guard test under .opencode/plugins/tests).
 // ───────────────────────────────────────────────────────────────────
 
 import assert from 'node:assert/strict';
@@ -202,8 +199,6 @@ const KILL_AFTER_MS = 12000;
 const ALLOW = '{"permission":"allow"}';
 
 const HOOKS = [
-  { id: 'classifier-injection-screen/claude', file: 'classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs', failOpen: '' },
-  { id: 'classifier-injection-screen/devin', file: 'classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs', failOpen: '' },
   { id: 'dispatch/claude preflight', file: 'dispatch/claude/dispatch-preflight-lint.mjs', failOpen: '' },
   { id: 'dispatch/codex preflight', file: 'dispatch/codex/dispatch-preflight-lint.mjs', failOpen: '' },
   { id: 'dispatch/cursor preflight', file: 'dispatch/cursor/dispatch-preflight-lint.mjs', failOpen: ALLOW },
@@ -386,7 +381,6 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 ### Existing suites that already cover the payload path of the other seven hooks
 | Hook | Suite | Runner | Tests |
 |------|-------|--------|-------|
-| classifier-injection-screen claude and devin | `classifier-injection-screen/{claude,devin}/classifier-injection-screen-posttooluse.test.mjs` | node:test | 6 + 6 |
 | goal cursor | `goal/cursor/goal-cursor.test.mjs` | node:test | 15 |
 | goal devin | `goal/devin/goal-devin.test.mjs` | node:test | 3 |
 | dispatch codex preflight and audit | `dispatch/codex/codex-shell-tool.test.mjs` | vitest | 5 |

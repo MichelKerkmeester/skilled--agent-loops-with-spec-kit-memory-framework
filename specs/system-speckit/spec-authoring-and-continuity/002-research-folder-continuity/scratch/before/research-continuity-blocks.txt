@@ -1,6 +1,6 @@
 _memory:
   continuity:
-    packet_pointer: "cli-external-orchestration/082-opencode-v1-v2-dual-compat/014-post-merge-deep-research"
+    packet_pointer: "system-cli-orchestration/082-opencode-v1-v2-dual-compat/014-post-merge-deep-research"
     last_updated_at: "2026-10-19T18:30:00Z"
     last_updated_by: "claude-opus"
     recent_action: "Scaffolded the research record before the first iteration"
@@ -19,7 +19,7 @@ _memory:
 ---
 _memory:
   continuity:
-    packet_pointer: "cli-external-orchestration/082-opencode-v1-v2-dual-compat/015-post-merge-research-sk-vision"
+    packet_pointer: "system-cli-orchestration/082-opencode-v1-v2-dual-compat/015-post-merge-research-sk-vision"
     last_updated_at: "2026-10-19T18:30:00Z"
     last_updated_by: "claude-opus"
     recent_action: "Scaffolded the research record before the first iteration"
@@ -38,7 +38,7 @@ _memory:
 ---
 _memory:
   continuity:
-    packet_pointer: "cli-external-orchestration/082-opencode-v1-v2-dual-compat/016-post-merge-research-cli-opencode-ci"
+    packet_pointer: "system-cli-orchestration/082-opencode-v1-v2-dual-compat/016-post-merge-research-cli-opencode-ci"
     last_updated_at: "2026-10-19T18:30:00Z"
     last_updated_by: "claude-opus"
     recent_action: "Scaffolded the research record before the first iteration"
@@ -57,7 +57,7 @@ _memory:
 ---
 _memory:
   continuity:
-    packet_pointer: "cli-external-orchestration/082-opencode-v1-v2-dual-compat/017-post-merge-research-provisioning"
+    packet_pointer: "system-cli-orchestration/082-opencode-v1-v2-dual-compat/017-post-merge-research-provisioning"
     last_updated_at: "2026-10-19T18:30:00Z"
     last_updated_by: "claude-opus"
     recent_action: "Scaffolded the research record before the first iteration"
@@ -76,7 +76,7 @@ _memory:
 ---
 _memory:
   continuity:
-    packet_pointer: "cli-external-orchestration/082-opencode-v1-v2-dual-compat/018-post-merge-research-conformance"
+    packet_pointer: "system-cli-orchestration/082-opencode-v1-v2-dual-compat/018-post-merge-research-conformance"
     last_updated_at: "2026-10-19T18:30:00Z"
     last_updated_by: "claude-opus"
     recent_action: "Scaffolded the research record before the first iteration"

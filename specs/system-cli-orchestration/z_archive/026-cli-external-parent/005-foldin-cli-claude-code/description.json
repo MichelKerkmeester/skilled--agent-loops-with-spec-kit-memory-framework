@@ -1,0 +1,30 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/026-cli-external-parent/005-foldin-cli-claude-code",
+  "description": "`cli-claude-code` is still a second independent advisor identity, and the two children still carry separate `graph-metadata.json` files",
+  "keywords": [
+    "cli-claude-code",
+    "still",
+    "second",
+    "independent",
+    "advisor",
+    "identity",
+    "two",
+    "children",
+    "carry",
+    "separate",
+    "graph-metadata",
+    "json",
+    "files"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.417Z",
+  "specId": "005",
+  "folderSlug": "foldin-cli-claude-code",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "026-cli-external-parent"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

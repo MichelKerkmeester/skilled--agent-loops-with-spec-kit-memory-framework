@@ -24,7 +24,7 @@ $ sed -n '86p' AGENTS.md
 1 0 .skilled/skills/system-spec-kit/changelog/v2.7.1.0.md
 
 ## 4. OR-form sentences left in tracked files (outside scratch and benchmark)
-.skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md:26:`AI_SESSION_CHILD=1` or `SYSTEM_SPEC_GATE_ENFORCE=0` being set in the environment.
+.skilled/skills/system-cli-orchestration/shared/references/child-dispatch-preamble.md:26:`AI_SESSION_CHILD=1` or `SYSTEM_SPEC_GATE_ENFORCE=0` being set in the environment.
 specs/system-speckit/033-system-speckit-v4/034-v4-state-inventory-research/research/lineages/luna/iterations/iteration-006.md:28:| Child-dispatch preamble | Non-interactive children need both environm
 specs/system-speckit/033-system-speckit-v4/068-v4-0-0-3-release-deep-review/review/luna-halt-analysis.md:126:- **Autonomous child-dispatch exemption.** `SYSTEM_SPEC_GATE_ENFORCE=0` or `AI_SESSION_CHIL
 EXIT=0

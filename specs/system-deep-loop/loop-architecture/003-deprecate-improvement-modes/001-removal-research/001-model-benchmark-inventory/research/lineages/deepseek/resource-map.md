@@ -83,12 +83,10 @@ description: "Auto-generated research resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .skilled/skills/cli-classifier/feature-catalog/measurements/pi-transport-integration.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-classifier/README.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/benchmark/README.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/changelog/v1.5.0.0.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-claude-code/benchmark/README.md | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/cli-hermes/changelog/v1.0.0.0.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/benchmark/README.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/changelog/v1.5.0.0.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-claude-code/benchmark/README.md | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/cli-hermes/changelog/v1.0.0.0.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-code/benchmark/README.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-doc/manual-testing-playbook/token-cost-baseline/max-load.md | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-doc/ROUTER.md | Cited | OK | Citations=1; Iterations=1 |

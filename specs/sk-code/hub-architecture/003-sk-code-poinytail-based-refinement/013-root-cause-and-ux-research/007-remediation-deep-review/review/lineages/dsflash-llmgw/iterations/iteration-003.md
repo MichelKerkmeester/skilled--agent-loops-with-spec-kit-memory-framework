@@ -16,8 +16,8 @@ Traceability (D3). Focus: phase-doc claim fidelity against the commits, parent p
 - `005-readme-node-floor/goal.md` completion criteria (READ)
 - `research/research.md` open-question settlement (READ)
 - `git show 8e1be919a4` diffs for parent docs (READ)
-- `.skilled/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md:21,37` (READ)
-- `.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md:28-32` (READ)
+- `.skilled/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md:21,37` (READ)
+- `.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md:28-32` (READ)
 
 ## Findings by Severity
 
@@ -31,7 +31,7 @@ None new. Three P1 findings remain active from iterations 1 and 2 (`R1-P1-001`, 
 
 ### P2 Findings
 
-1. **Capability and playbook docs describe wrapper commands as `ambiguous`, but shell `-c` wrappers classify `none` and bypass the guard** -- `.skilled/skills/cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md:21` -- The feature catalog defines `ambiguous` as covering an "unknown wrapper", and the manual playbook repeats that "variable/alias/substitution/wrapper/multi-segment forms" are ambiguous [SOURCE: `.skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md:29`]. The classifier instead returns `none` for `bash -c 'devin -p task'`, `sh -c 'opencode run task'` and `zsh -c 'codex exec task'` while `resolveDispatchPacket` resolves them to executors [SOURCE: `probe/wrapper-probe.ts` output; `.skilled/hooks/dispatch/lib/dispatch-audit.mjs:310`], so the documented classification contract is contradicted by the shipped behavior. The `perl`/`timeout` wrappers do land `ambiguous`, which is why the doc's generalization survives casual testing.
+1. **Capability and playbook docs describe wrapper commands as `ambiguous`, but shell `-c` wrappers classify `none` and bypass the guard** -- `.skilled/skills/system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md:21` -- The feature catalog defines `ambiguous` as covering an "unknown wrapper", and the manual playbook repeats that "variable/alias/substitution/wrapper/multi-segment forms" are ambiguous [SOURCE: `.skilled/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/cli-dispatch-preflight-authorization.md:29`]. The classifier instead returns `none` for `bash -c 'devin -p task'`, `sh -c 'opencode run task'` and `zsh -c 'codex exec task'` while `resolveDispatchPacket` resolves them to executors [SOURCE: `probe/wrapper-probe.ts` output; `.skilled/hooks/dispatch/lib/dispatch-audit.mjs:310`], so the documented classification contract is contradicted by the shipped behavior. The `perl`/`timeout` wrappers do land `ambiguous`, which is why the doc's generalization survives casual testing.
 
    Finding class: cross-consumer (documentation contract vs classifier behavior).
    Scope proof: the overlays configured for this review include `feature_catalog_code` and `playbook_capability`; the docs describe exactly the reviewed guard's classification and authorization mapping, and the classifier evidence comes from the same module the guard consumes.

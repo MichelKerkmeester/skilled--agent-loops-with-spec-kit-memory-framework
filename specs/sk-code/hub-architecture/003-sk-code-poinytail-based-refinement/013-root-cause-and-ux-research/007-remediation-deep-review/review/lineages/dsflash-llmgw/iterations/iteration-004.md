@@ -25,7 +25,7 @@ None.
 
 ### P1 Findings
 
-None new. Three P1 findings remain active (`R1-P1-001`, `R1-P1-002`, `R2-P1-001`).
+None new. Two P1 findings remain active (`R1-P1-002`, `R2-P1-001`).
 
 ### P2 Findings
 
@@ -37,7 +37,6 @@ None new. One P2 (`R3-P2-001`) remains active.
 - **004 deny-guidance test** — drives the registered `tool_call` handler through `invokeFactory` with `$CLI -p task` and asserts the guidance phrase; it fails without the text change because the old message lacks the phrase. Pass.
 - **001 manifest test change** — the derived `HUB_COUNT` keeps both prior failure detections: a dropped/added hub still trips `DEFAULT_ON_HUBS.size === HUB_COUNT` (independent resolver set) and the suite still fails when `--check` cannot resolve the closure. Pass.
 - **002 pin change** — one-constant change detector; the 29/29 rerun confirms the pin matches the live corpus. Pass.
-- **003 fixture removal** — both copies byte-identical and zero stale references remain; the surviving `jev-alias-narrowness` case still pins the defer behavior. Pass.
 
 ## Comment Hygiene (spec lens 5)
 
@@ -62,7 +61,6 @@ None new. One P2 (`R3-P2-001`) remains active.
 ## Integration Evidence
 
 - `probe/hook-early-write-probe.cjs`: `{"code":0,"signal":null,"elapsedMs":592,"stdout":"{\"received\":{\"prompt\":\"early prompt\"}}","sawPayload":true}`.
-- `diff` of the two `004-cli-external-orchestration` fixture copies: identical; `jev-transport-single` count 0 in both.
 
 ## Edge Cases
 
@@ -84,7 +82,7 @@ None new. One P2 (`R3-P2-001`) remains active.
 ## Next Focus
 
 - Dimension: cross-cutting closure (D1-D4 recheck)
-- Focus area: adversarial re-read of the three active P1 findings (P0 replay discipline), coverage completeness against the four dimensions and the six commits, and preparation of the synthesis inputs
+- Focus area: adversarial re-read of the two active P1 findings (P0 replay discipline), coverage completeness against the four dimensions and the six commits, and preparation of the synthesis inputs
 - Reason: iteration 5 is the final forced iteration; per the stop policy the lane must run all five, and the closure pass must re-verify active findings rather than raise new angles
 - Rotation status: all four dimensions reviewed; closure next
 - Blocked/productive carry-forward: unverified 004 suite and strict validation stay caveated

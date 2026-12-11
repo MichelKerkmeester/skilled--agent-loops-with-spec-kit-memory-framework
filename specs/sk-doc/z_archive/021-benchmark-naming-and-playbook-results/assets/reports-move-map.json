@@ -253,7 +253,7 @@
    "cls": "compiled-routing"
   },
   {
-   "root": ".opencode/skills/cli-external-orchestration/benchmark",
+   "root": ".opencode/skills/system-cli-orchestration/benchmark",
    "from": "compiled-routing",
    "to": "reports/compiled-routing",
    "cls": "compiled-routing"

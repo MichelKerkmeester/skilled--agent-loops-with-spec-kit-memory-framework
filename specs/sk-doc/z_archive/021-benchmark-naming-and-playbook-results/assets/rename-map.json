@@ -1,7 +1,7 @@
 {
  "rows": [
   {
-   "root": ".opencode/skills/cli-external-orchestration/benchmark",
+   "root": ".opencode/skills/system-cli-orchestration/benchmark",
    "oldRel": "compiled-routing/luna-high-real-20260721-073315",
    "newRel": "compiled-routing/2026-07-21--real--luna-high",
    "carveOut": null,
@@ -9,7 +9,7 @@
    "dateSource": "name"
   },
   {
-   "root": ".opencode/skills/cli-external-orchestration/benchmark",
+   "root": ".opencode/skills/system-cli-orchestration/benchmark",
    "oldRel": "compiled-routing/luna-high-verify-20260721-120348",
    "newRel": "compiled-routing/2026-07-21--verify--luna-high",
    "carveOut": null,
@@ -17,7 +17,7 @@
    "dateSource": "name"
   },
   {
-   "root": ".opencode/skills/cli-external-orchestration/benchmark",
+   "root": ".opencode/skills/system-cli-orchestration/benchmark",
    "oldRel": "compiled-routing/playbook-verify-sonnet-20260721-152551",
    "newRel": "compiled-routing/2026-07-21--playbook-verify--sonnet",
    "carveOut": null,

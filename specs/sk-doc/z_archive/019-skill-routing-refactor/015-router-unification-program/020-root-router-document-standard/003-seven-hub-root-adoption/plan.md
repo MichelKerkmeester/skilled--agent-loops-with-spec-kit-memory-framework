@@ -93,7 +93,7 @@ Serial checkpoint pipeline: one hub at a time, pre-state capture, byte-preservin
 
 ### Key Components
 
-- **Checkpoint Enumerator**: one fixed seven-entry array `[mcp-tooling, cli-external-orchestration, sk-design, sk-prompt, sk-doc, system-deep-loop, sk-code]` prevents reordering and accidental hub inclusion.
+- **Checkpoint Enumerator**: one fixed seven-entry array `[mcp-tooling, system-cli-orchestration, sk-design, sk-prompt, sk-doc, system-deep-loop, sk-code]` prevents reordering and accidental hub inclusion.
 - **Pre-State Capturer**: reads old map hash, route receipts, `defaultResource`, manifest freshness, and live references into `scratch/checkpoints/<hub>/before/`.
 - **Router Mover**: creates root `ROUTER.md` with `router_state: active`, moves four machine blocks verbatim, and applies only the adjudicated sk-prompt/sk-code repairs.
 - **Link Rebaser**: rewrites document-relative targets for the root location and asserts every target resolves on disk.
@@ -110,7 +110,7 @@ Serial checkpoint pipeline: one hub at a time, pre-state capture, byte-preservin
 CP1 mcp-tooling golden (idempotent, no changes)
         |
         v
-CP2 cli-external-orchestration -> CP3 sk-design -> CP4 sk-prompt
+CP2 system-cli-orchestration -> CP3 sk-design -> CP4 sk-prompt
         |
         v
 CP5 sk-doc -> CP6 system-deep-loop -> CP7 sk-code (delta, last)
@@ -164,7 +164,7 @@ Required inventories:
 - [x] Prove CP1 is idempotent: `git status` shows zero changed paths after verification.
 - [x] Close CP1 with a golden receipt set.
 
-### Phase 2: CP2 cli-external-orchestration
+### Phase 2: CP2 system-cli-orchestration
 
 - [x] Capture old map hash, route receipts, default, manifest state, live references.
 - [x] Move to root `ROUTER.md`; preserve machine block byte-for-byte.
@@ -244,7 +244,7 @@ sha256sum \
 
 ```bash
 set -euo pipefail
-HUB=cli-external-orchestration
+HUB=system-cli-orchestration
 CP="specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/020-root-router-document-standard/003-seven-hub-root-adoption/scratch/checkpoints/$HUB"
 mkdir -p "$CP/before"
 # old machine hash via the frozen loadSurfaceRouter() plus the Phase 001 byte boundary
@@ -259,7 +259,7 @@ rg -n 'shared/references/smart-routing\.md|references/smart-routing\.md' ".openc
 
 ```bash
 set -euo pipefail
-HUB=cli-external-orchestration
+HUB=system-cli-orchestration
 CP="specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/020-root-router-document-standard/003-seven-hub-root-adoption/scratch/checkpoints/$HUB"
 # root router contract validator (Phase 002 library)
 node .opencode/skills/sk-doc/sk-create-skill/scripts/lib/root-router-contract.cjs ".opencode/skills/$HUB" \
@@ -279,7 +279,7 @@ node "specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/009
 
 ```bash
 set -euo pipefail
-HUB=cli-external-orchestration
+HUB=system-cli-orchestration
 CP="specs/sk-doc/019-skill-routing-refactor/015-router-unification-program/020-root-router-document-standard/003-seven-hub-root-adoption/scratch/checkpoints/$HUB"
 # delete the legacy file only after every gate exit is 0
 # then rescan the hub root and resolve or classify every remaining match
@@ -343,7 +343,7 @@ Checkpoint closing rule: a checkpoint closes only after pre-state capture, migra
 CP1 mcp-tooling golden
         |
         v
-CP2 cli-external-orchestration
+CP2 system-cli-orchestration
         |
         v
 CP3 sk-design -> CP4 sk-prompt

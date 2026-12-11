@@ -5,7 +5,7 @@
   "diffPath": "/Users/michelkerkmeester/worktrees/public/017-memory-decommission/specs/system-speckit/049-memory-decommission/004-grep-convention-doc-retrofit/scratch/plan.diff",
   "plannedByTrack": {
     "specs/agents": 16,
-    "specs/cli-external-orchestration": 226,
+    "specs/system-cli-orchestration": 226,
     "specs/hooks": 347,
     "specs/mcp-tooling": 435,
     "specs/sk-code": 94,

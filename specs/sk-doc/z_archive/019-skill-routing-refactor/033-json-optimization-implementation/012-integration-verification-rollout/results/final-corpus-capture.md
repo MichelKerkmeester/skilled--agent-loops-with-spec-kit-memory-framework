@@ -20,7 +20,7 @@ Top-3 (REQ-002) is reported by the TS-source rows above and by the CI `golden-pr
 ## Daemon reindex proof (REQ-003)
 
 - `node .opencode/bin/skill-advisor.cjs advisor_rebuild --trusted` → `rebuilt: true, reason: "stale", freshnessBefore: "stale", freshnessAfter: "live", generationBefore: 12558, generationAfter: 12559, indexedEdges: 49`.
-- Post-rebuild `skill_edges` contains the drift-closure row the edge migration shipped: `cli-external-orchestration → system-spec-kit (depends_on, 0.7)`.
+- Post-rebuild `skill_edges` contains the drift-closure row the edge migration shipped: `system-cli-orchestration → system-spec-kit (depends_on, 0.7)`.
 - Post-rebuild warm-regime corpus identical to the pin — the daemon serves the migrated data with zero routing delta.
 - Reload step: `advisor_rebuild --trusted` via the daemon CLI is the documented reload; no additional mechanism needed.
 

@@ -1,0 +1,30 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/028-plugin-kill-switch-coverage",
+  "description": "The repo's master switch `SYSTEMHOOKSDISABLED` silences every hook and plugin except three",
+  "keywords": [
+    "repo",
+    "master",
+    "switch",
+    "systemhooksdisabled",
+    "silences",
+    "every",
+    "hook",
+    "plugin",
+    "except",
+    "three"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.478Z",
+  "specId": "028",
+  "folderSlug": "plugin-kill-switch-coverage",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 2,
+  "memoryNameHistory": [
+    "20-10-26_14-11__routed-system-speckit-completion-and-the-sk.md",
+    "20-10-26_14-37__phase-complete-both-plugins-honor-the-shared-kill.md"
+  ]
+}

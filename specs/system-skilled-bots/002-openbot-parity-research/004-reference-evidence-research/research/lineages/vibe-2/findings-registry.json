@@ -895,37 +895,6 @@
       ]
     },
     {
-      "id": "finding-2-12-net-new-six-crates-are-out-of-scope-by-the-skip-list-or-by-the-plan-s-own-deferr",
-      "text": "**Net-new — six crates are out of scope by the skip list or by the plan's own deferral, and should be recorded as such rather than re-examined.** `tinyconnectors` is \"OAuth connector integrations\" [SOURCE: specs/system-skilled-bots/context/openhuman-full/vendor/tinyconnectors/README.md:1], which the skip list already rules out; `tinybox` is \"a workspace containerization runtime\" [SOURCE: specs/system-skilled-bots/context/openhuman-full/vendor/tinybox/README.md:1], also skipped; `tinycomputer` is \"a decision model (Jev) based harness for desktop and browser automation\" [SOURCE: specs/system-skilled-bots/context/openhuman-full/vendor/tinycomputer/README.md:1], which 004 does not do; `tinyhosts` puts \"a Next.js application ... on a real hosting provider\" [SOURCE: specs/system-skilled-bots/context/openhuman-full/vendor/tinyhosts/README.md:1]; `tinyhumans-sdk` is \"a Rust client for the public TinyHumans backend API\" [SOURCE: specs/system-skilled-bots/context/openhuman-full/vendor/tinyhumans-sdk/README.md:1]; and `tinymcp` is \"a production-ready Rust 2024 TinyBus module template\" [SOURCE: specs/system-skilled-bots/context/openhuman-full/vendor/tinymcp/README.md:1] *(all observed)*. Value: **none** for each, size **S** to record and **XL** to build.",
-      "addedAtIteration": 2,
-      "sources": [
-        "specs/system-skilled-bots/context/openhuman-full/Cargo.toml:1-40",
-        "specs/system-skilled-bots/context/openhuman-full.build.log:1",
-        "specs/system-skilled-bots/context/openhuman-full/vendor/tinybus/README.md:1",
-        "specs/system-skilled-bots/context/openhuman-full/vendor/tinysecurity/Cargo.toml:1",
-        "specs/system-skilled-bots/context/openhuman-full/vendor/tiny-artifacts/LICENSE:1",
-        "specs/system-skilled-bots/context/openhuman-full/vendor/tinyskills/README.md:1",
-        "specs/system-skilled-bots/context/openhuman-full/vendor/tinychannels/README.md:1",
-        "specs/system-skilled-bots/context/openhuman-full/vendor/tinyeventqueues/README.md:1",
-        "specs/system-skilled-bots/context/openhuman-full/vendor/tinydocs/README.md:1",
-        "specs/system-skilled-bots/context/openhuman-full/vendor/tinyconnectors/README.md:1",
-        "specs/system-skilled-bots/context/openhuman-full/vendor/tinybox/README.md:1",
-        "specs/system-skilled-bots/context/openhuman-full/vendor/tinycomputer/README.md:1",
-        "specs/system-skilled-bots/context/openhuman-full/vendor/tinyhosts/README.md:1",
-        "specs/system-skilled-bots/context/openhuman-full/vendor/tinyhumans-sdk/README.md:1",
-        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymcp/README.md:1",
-        "specs/system-skilled-bots/context/openhuman-full/vendor/tinywallet/README.md:1",
-        "specs/system-skilled-bots/context/openhuman-full/crates/openhuman-tui/Cargo.toml:1-25",
-        "specs/system-skilled-bots/context/openhuman-full/crates/openhuman-tui/src/activity.rs:1-45",
-        "specs/system-skilled-bots/context/openhuman-full/crates/openhuman-tui/src/theme.rs:88-93",
-        "specs/system-skilled-bots/context/openhuman-full/crates/openhuman-tui/src/activity_tests.rs:1",
-        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:88",
-        "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:101-135,237-247",
-        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/spec.md:134-180",
-        "specs/system-skilled-bots/002-openbot-parity-research/001-openbot-parity-research/research/research.md:163-170"
-      ]
-    },
-    {
       "id": "finding-2-1-net-new-the-premise-is-wrong-on-the-count-openhuman-full-vendors-twenty-one-crat",
       "text": "**Net-new — the premise is wrong on the count: `openhuman-full` vendors twenty-one crates, not five.** The vendor tree holds `tiny-artifacts`, `tinyagents`, `tinybox`, `tinybus`, `tinychannels`, `tinycomputer`, `tinyconnectors`, `tinydocs`, `tinyeventqueues`, `tinyflows`, `tinyhosts`, `tinyhumans-sdk`, `tinyjuice`, `tinymcp`, `tinymemory`, `tinysearch`, `tinysecurity`, `tinyskills`, `tinystoragedrivers`, `tinyvoice` and `tinywallet`. [SOURCE: specs/system-skilled-bots/context/openhuman-full/vendor/tinybus/README.md:1] *(observed, by directory listing)* The five the topic names are a subset. This matters because the net-new answer is not five crates to weigh but twenty-one, and the ranking below is what makes that tractable.",
       "addedAtIteration": 2,

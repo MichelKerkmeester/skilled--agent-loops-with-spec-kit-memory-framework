@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/z_archive/019-cli-opencode-minimax-optimization/002-minimax-efficiency-deep-research",
+  "spec_folder": "system-cli-orchestration/z_archive/019-cli-opencode-minimax-optimization/002-minimax-efficiency-deep-research",
+  "parent_id": "system-cli-orchestration/z_archive/019-cli-opencode-minimax-optimization",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "minimax efficiency deep research",
+      "minimax-2.7 best use research",
+      "cli-opencode minimax optimization research",
+      "minimax efficiency research plan",
+      "deep-research loop minimax",
+      "cli-codex research executor minimax",
+      "minimax research tasks",
+      "deep-research loop tasks",
+      "minimax-2.7 task list",
+      "minimax deep-research summary",
+      "minimax efficiency research outcome",
+      "minimax delta list"
+    ],
+    "key_topics": [
+      "minimax",
+      "efficiency",
+      "deep",
+      "research",
+      "minimax-2",
+      "best",
+      "cli-opencode",
+      "optimization",
+      "plan",
+      "deep-research",
+      "loop",
+      "cli-codex"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "research/resource-map.md",
+      "research/iterations/iteration-001.md",
+      "research/deltas/iter-001.jsonl"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "iteration-001.md",
+        "kind": "doc",
+        "path": "research/iterations/iteration-001.md",
+        "source": "derived"
+      },
+      {
+        "name": "iter-001.jsonl",
+        "kind": "file",
+        "path": "research/deltas/iter-001.jsonl",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement After",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Drive",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Externalized",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow Config",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 2: Implementation",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "After phase 001 wires the `minimax` provider, we still have no guidance for using MiniMax 2.7 efficiently through cli-opencode: no context-budget tuple, no output-verification recipe, no prompt-quality / `--variant` mapping, no routing heuristics vs the other small models",
+    "created_at": "2026-05-28T08:38:27Z",
+    "last_save_at": "2026-12-11T15:09:10.134Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:216429a85444098b9e22fb1f147cad1a91e42ad6c85225e323a8604efad9eee3",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a433b4cea5760f5f93e011dfd709dc6202f3b8fa17ccf34edb770d7f472a4016",
+      "plan.md": "5a4b8a662937d98fa1513abb172ad6038cf0abee978df7f049e6f936a37b5e42",
+      "tasks.md": "2ddeb683145427d8cb2c9a783c88d078fe2299c615950bfd99acbbef585eeed6",
+      "implementation-summary.md": "428cdc4842b7a70eaa0eed1c69e1d74c465923810806130af4bd37f3099b9552",
+      "research/research.md": "d93a4fbe0bf9107aa07f575e6fff7557c84167f43155304b04ff8767c009cc31"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

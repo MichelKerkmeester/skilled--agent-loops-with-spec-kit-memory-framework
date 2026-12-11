@@ -35,7 +35,7 @@ so a compiled route can never carry one. The field is an authored policy express
 running router does not read. What the field *describes*, though, is a real and distinct concept, and
 the repository's own authoring contract names it: `parent-hub-router-schema.md` §4 defines
 `defaultResource` as the paths loaded when no more specific resource wins, describes the defer-routed
-hub pattern by name, and names `system-deep-loop`, `mcp-tooling` and `cli-external-orchestration` as
+hub pattern by name, and names `system-deep-loop`, `mcp-tooling` and `system-cli-orchestration` as
 that shape.
 
 Consumer support was measured per hub rather than assumed, and it is uneven. `sk-code`'s `SKILL.md`
@@ -43,7 +43,7 @@ route loop calls `load_if_available("shared/README.md")` on its zero-signal bran
 same path its JSON carries. `sk-doc`'s loop reads
 `hub_router.routerPolicy.defaultResource` by name. `mcp-tooling` states the fallback-only contract in
 both its `SKILL.md` and a playbook scenario that asserts it. `system-deep-loop` and
-`cli-external-orchestration` have no pseudo-code site referencing the field at all; their JSON values
+`system-cli-orchestration` have no pseudo-code site referencing the field at all; their JSON values
 are sanctioned by the schema's defer-routed pattern rather than by a measured consumer.
 
 That makes `hub-router.json` the authoritative artifact for the fallback concept and `ROUTER.md`'s
@@ -116,7 +116,7 @@ are confirmed rather than contradicted.
 |---------|--------------|--------|--------------|
 | `hub-router.json` `routerPolicy` | Authored zero-signal fallback | update — add the two keys | `compiled-route-guard.cjs` recompiles all five hubs |
 | `ROUTER.md` `DEFAULT_RESOURCE` | Authored stage-two preamble | unchanged, and named as the other concept in the contract key | `root-router-contract.cjs` via `ci-skill-root-metadata.cjs` |
-| Hub `SKILL.md` route loop | Fallback consumer where present | unchanged | `sk-code` calls `load_if_available("shared/README.md")` on its zero-signal branch, matching its JSON; `sk-doc` reads the field by name; `mcp-tooling` asserts the contract in prose. `system-deep-loop` and `cli-external-orchestration` have no such site. |
+| Hub `SKILL.md` route loop | Fallback consumer where present | unchanged | `sk-code` calls `load_if_available("shared/README.md")` on its zero-signal branch, matching its JSON; `sk-doc` reads the field by name; `mcp-tooling` asserts the contract in prose. `system-deep-loop` and `system-cli-orchestration` have no such site. |
 | Activation manifests | Bind `effectivePolicyHash` | update — re-mint four hubs, both copies | `compiled-route-guard.cjs` exit 0, five fresh |
 | `graph-metadata.json` discovery terms | Advisory discovery input | update — prune two retired terms | Key contract via `ci-skill-root-metadata.cjs` |
 | `parent-skill-check.cjs` 5d | Resolves `defaultResource` paths on disk | unchanged, still passes | Full gate run |

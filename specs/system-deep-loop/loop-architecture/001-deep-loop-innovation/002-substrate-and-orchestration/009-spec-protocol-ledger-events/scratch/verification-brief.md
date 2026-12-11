@@ -49,7 +49,7 @@ that still pins the old 12.
 
 ## 4. Two documentation defects
 
-- `.skilled/skills/cli-external-orchestration/cli-devin/SKILL.md`: its curated model-family list
+- `.skilled/skills/system-cli-orchestration/cli-devin/SKILL.md`: its curated model-family list
   should now cover every id in the enforced allowlist. The allowlist exists twice and both copies
   must agree: `DEVIN_SUPPORTED_MODELS` in
   `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts` and

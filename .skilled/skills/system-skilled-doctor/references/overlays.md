@@ -12,7 +12,7 @@ trigger_phrases:
   - "roll back a re-pin"
 importance_tier: normal
 contextType: general
-version: 1.0.65.0
+version: 1.0.66.0
 ---
 
 # Vendored Skilled Overlays
@@ -390,7 +390,7 @@ A generated path, a path an overlay owns, a path under a `repin.exclude` folder 
 - A folder named `__pycache__`, the bytecode cache Python writes beside a script it runs.
 - A folder reached through a symbolic link. The walk never follows a link.
 
-Every walked folder needs a `README.md` or a `README.markdown`, and only a regular file counts, so a README that is a link counts as missing. A folder the walk cannot read is skipped and not counted. Every README there, under either name and shipping or documentation only, goes through sk-doc's own validator, and a folder with both names has both checked. The engine runs `python3 <tree>/.skilled/skills/sk-doc/scripts/validate_document.py <README> --json` once per README, with `JEV_FEATURE_CITE_DRIFT=0` and `PYTHONDONTWRITEBYTECODE=1` set, and lets the validator detect the document type. A README with any `blocking_errors` is invalid, and so is one the validator answers without a `blocking_errors` list, for example with an `error` key or output that is not JSON. A validator still running after 30 seconds is killed and reported as invalid with `the validator did not finish in 30s`, and `OVERLAY_DOCS_VALIDATOR_TIMEOUT_MS` changes that limit. A validator that cannot start is reported with `the validator could not run: <error>`. The lines print after the `AUDIT` lines and before `checked=`:
+Every walked folder needs a `README.md` or a `README.markdown`, and only a regular file counts, so a README that is a link counts as missing. A folder the walk cannot read is skipped and not counted. Every README there, under either name and shipping or documentation only, goes through sk-doc's own validator, and a folder with both names has both checked. The engine runs `python3 <tree>/.skilled/skills/sk-doc/scripts/validate_document.py <README> --json` once per README, with `PYTHONDONTWRITEBYTECODE=1` set, and lets the validator detect the document type. A README with any `blocking_errors` is invalid, and so is one the validator answers without a `blocking_errors` list, for example with an `error` key or output that is not JSON. A validator still running after 30 seconds is killed and reported as invalid with `the validator did not finish in 30s`, and `OVERLAY_DOCS_VALIDATOR_TIMEOUT_MS` changes that limit. A validator that cannot start is reported with `the validator could not run: <error>`. The lines print after the `AUDIT` lines and before `checked=`:
 
 ```text
 DOCS     missing-readme <overlay label>/<F>

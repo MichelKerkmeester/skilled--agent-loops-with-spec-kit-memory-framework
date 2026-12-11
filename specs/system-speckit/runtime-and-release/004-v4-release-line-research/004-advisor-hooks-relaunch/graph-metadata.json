@@ -43,7 +43,6 @@
       "implementation-summary.md",
       "research/research.md",
       "research/deep-research-state.jsonl",
-      ".skilled/commands/deep/assets/deep-research-auto.yaml",
       "research/deep-research-strategy.md",
       ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
       ".skilled/bin/skill-advisor.cjs",
@@ -92,12 +91,6 @@
         "name": "deep-research-state.jsonl",
         "kind": "file",
         "path": "research/deep-research-state.jsonl",
-        "source": "derived"
-      },
-      {
-        "name": "deep-research-auto.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/deep/assets/deep-research-auto.yaml",
         "source": "derived"
       },
       {
@@ -195,11 +188,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The skill advisor, compiled routing and the hook layer changed in almost every v4 release, from the CLI-only advisor in v4.0.0.0 through session relaunch in v4.0.0.13 and v4.0.0.14, per-skill ROUTER.md files in v4.0.1.0, and compaction history plus question-tool capture in v4.0.2.0",
     "created_at": "2026-11-08T19:49:07Z",
-    "last_save_at": "2026-11-10T05:48:31.327Z",
+    "last_save_at": "2026-12-11T15:11:23.648Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,7 +209,7 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:1295bd34c1cb186bb9aa23c49f3c4217e8a778b930ac6cdf940f9fefa8686fb3",
+    "source_fingerprint": "sha256:1a3b77cdd9269f160cba784e3781c3e5b477358e8dbd5a605dca3fbf6f1ab861",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "48d2847cc5dd51cdfa2bdf7a5de3441ba8fe3caa5a837991f1993f37a1736375",
@@ -218,7 +217,7 @@
       "tasks.md": "633d89f68d360901b62debfa33c270d7bc25bab89b8cf45b833577b109f3e8a7",
       "decision-record.md": "b7f9c53e565bd7c534de00a699c0634891c8b5eef4c24cb079702a3d9cd8e44c",
       "implementation-summary.md": "79769ff3294d9f7ee0b2ee08cb87d43b58efeb8944ab07e5ce5d4b6770d6961b",
-      "research/research.md": "01b179349a26a198e3d4eab4decd4e9a67efb845e2d8b48ea6baf08bfbe9a896"
+      "research/research.md": "fc826a36d6fe7210ad5c08bedec70510ea6128bad0cda78b77fa42f9b1ea3e44"
     },
     "last_active_at": null
   }

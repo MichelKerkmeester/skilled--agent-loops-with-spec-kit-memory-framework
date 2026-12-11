@@ -19,8 +19,8 @@ _memory:
       - "spec.md"
       - "tasks.md"
       - "implementation-summary.md"
-      - ".skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/session-continuity/resume-continue-conversation.md"
-      - ".skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook-conversation.md"
+      - ".skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/session-continuity/resume-continue-conversation.md"
+      - ".skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook-conversation.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "closeout-2026-11-03"
@@ -58,9 +58,9 @@ Two conversation companions cover Devin session resume and later-turn goal injec
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/session-continuity/resume-continue-conversation.md` | Created | Checks fact recall after a Devin restart |
-| `.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook-conversation.md` | Created | Checks goal injection on a later task |
-| `.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md` | Modified | Indexes the two conversation scenarios |
+| `.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/session-continuity/resume-continue-conversation.md` | Created | Checks fact recall after a Devin restart |
+| `.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook-conversation.md` | Created | Checks goal injection on a later task |
+| `.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/manual-testing-playbook.md` | Modified | Indexes the two conversation scenarios |
 <!-- /ANCHOR:what-built -->
 
 ---

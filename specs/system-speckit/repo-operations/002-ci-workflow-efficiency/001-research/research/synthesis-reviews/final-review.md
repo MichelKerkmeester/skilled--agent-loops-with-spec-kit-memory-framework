@@ -41,10 +41,10 @@ The most useful new finding: a `[skip ci]` token in the rebuild commit message w
 - The conclusion still stands. A literal 3x-median rule, which for a 70 s job means about 4 minutes, has too little margin. Sizing must use job-level samples (see R24).
 - Current state confirmed: 7 `timeout-minutes` lines across 6 workflows (`opencode-dual-version.yml:74,172`, `deep-loop-runtime.yml:36`, `hooks-node-tests.yml:46`, `opencode-plugin-tests.yml:54`, `skill-advisor-stress.yml:43`, `sk-doc-rename-harness.yml:31`), so 27 workflows have none.
 
-### P0-2 (rec 8 narrowing drops two suites): accepted with correction
+### P0-2 (rec 8 narrowing drops a suite): accepted with correction
 
 - `.skilled/hooks/vitest.config.ts:38` collects `.skilled/hooks/**/*.{test,spec}.*` and excludes any JS test that does not import vitest (`:17-23`).
-- I enumerated the collected suites. Seven are vitest: five under `dispatch/` (`devin-dispatch-audit.test.mjs`, `codex-shell-tool.test.mjs`, `pi/dispatch-preflight-lint.test.ts`, `pi/directive-dedup.test.ts`, `lib/dispatch-audit.test.mjs`) and two outside it (`session-relaunch/pi/session-relaunch.test.ts`, `classifier-injection-screen/pi/classifier-injection-screen.test.ts`).
+- I enumerated the collected suites. Six are vitest: five under `dispatch/` (`devin-dispatch-audit.test.mjs`, `codex-shell-tool.test.mjs`, `pi/dispatch-preflight-lint.test.ts`, `pi/directive-dedup.test.ts`, `lib/dispatch-audit.test.mjs`) and one outside it (`session-relaunch/pi/session-relaunch.test.ts`).
 - The only workflow consumer is `dispatch-enforcement-guard.yml:67`. Its comment at `:57-60` says the whole-tree run exists because those suites "ran in no job".
 - Correction: the review's "ceiling ~84 runner-min/day" is not derivable. The `hooks-vitest` job would still run, so narrowing it saves seconds of test time, probably zero billed minutes. The real lever in this workflow is the duplicate work described in N11 (R6).
 
@@ -273,9 +273,9 @@ Savings are runner-min/day. "Standalone" means measured on today's volume. "Afte
   - Do NOT narrow `hooks-vitest`.
   - Either merge the two jobs into one (node:test rule suite, then `npm --prefix .skilled ci` once, then the whole-tree vitest run, which already includes `dispatch-audit.test.mjs`), or keep two jobs and drop the duplicate explicit `dispatch-audit` step at `:46-50`.
   - Keep the fail-closed guard at `:31-35`.
-  - Close the open question at `research.md:308`: seven vitest suites, two of them outside `dispatch/`.
+  - Close the open question at `research.md:308`: six vitest suites, one of them outside `dispatch/`.
 - Acceptance check:
-  - All seven vitest suites still appear in the run log.
+  - All six vitest suites still appear in the run log.
   - Deleting `dispatch-rule-checks.test.mjs` on a test branch still fails the job.
 - Saving: inferred ~1-2 billed min per run if merged, about 75-150 standalone and 39-78 after R1. Re-measure.
 - Risk: medium. This is a protected guard (`research.md:187`), and its check names change.
@@ -565,7 +565,7 @@ Each R-id maps to exactly one phase. The ordering fixes from the brief are appli
 - Acceptance gate:
   - gate-inputs passes.
   - Every newly filtered workflow has one recorded positive and one negative trigger probe.
-  - All seven hooks vitest suites still run.
+  - All six hooks vitest suites still run.
   - The README push/PR table matches the YAML.
 
 ### Phase 004: Setup, caching and provisioning
@@ -632,4 +632,4 @@ Each R-id maps to exactly one phase. The ordering fixes from the brief are appli
 - **D10: changed-packet-validation filter (R5).** About 10/day. Recommended default: skip it.
 - Closed by this review, needing no decision:
   - The message-contract required-context question: the bypass actor is confirmed, and the ruleset applies only to `~DEFAULT_BRANCH`.
-  - The hooks vitest include globs: seven suites, two of them outside `dispatch/`.
+  - The hooks vitest include globs: six suites, one of them outside `dispatch/`.

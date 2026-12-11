@@ -51,8 +51,7 @@ review-kept-beside-surface-phrases	surfaceBundle:sk-code-review,sk-code-frontend
   009-parent-hub-rollout/009-sk-design/lib/canary-router.cjs
   009-parent-hub-rollout/009-sk-design/lib/policy-card.cjs
   009-parent-hub-rollout/009-sk-design/lib/registry-compiler.cjs
-  013-live-activation/activation/cli-classifier/manifest.json
-  013-live-activation/activation/cli-external-orchestration/manifest.json
+  013-live-activation/activation/system-cli-orchestration/manifest.json
   013-live-activation/activation/mcp-tooling/manifest.json
   013-live-activation/activation/sk-code/manifest.json
   013-live-activation/activation/sk-design/manifest.json

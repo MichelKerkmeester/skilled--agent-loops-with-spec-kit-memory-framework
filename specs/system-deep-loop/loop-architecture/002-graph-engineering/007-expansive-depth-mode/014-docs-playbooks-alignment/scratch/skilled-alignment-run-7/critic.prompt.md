@@ -665,7 +665,7 @@ PROBES
    "actual": "system-deep-loop",
    "actualMode": "research",
    "confidence": 0.8501,
-   "runnerUp": "cli-external-orchestration"
+   "runnerUp": "system-cli-orchestration"
   }
  ]
 }
@@ -1075,7 +1075,7 @@ LANE D FINDINGS
   "fix_class": "judgment",
   "file": ".skilled/skills/system-deep-loop/deep-research/SKILL.md",
   "line": 30,
-  "issue": "The packet's Keyword triggers list advertises activation the hub cannot route. Four of the eight terms (autonomous research, multi-round research, deep investigation, comprehensive research) are absent from hub-router.json research-aliases; iterative research is absent too, though another scoring lane catches it. The packet's own ROUTER.md LOOP_SETUP carries autonomous research, so stage two advertises a phrase stage one never scores, the exact two-stage disagreement skill-hub-routing.md section 1 and the ci-hub-vocabulary-source triggers leg exist to catch. Probes from the packet's own wording miss: autonomous research, deep investigation and comprehensive research return no recommendation at all, and multi-round research puts cli-external-orchestration top-1. Fix: add the missing multi-word phrases to hub-router.json research-aliases and the hub ROUTER.md RESEARCH intent (refresh graph-metadata with its writer), or prune the packet list to the vocabulary the hub scores, then replay each against an out-of-domain phrase.",
+  "issue": "The packet's Keyword triggers list advertises activation the hub cannot route. Four of the eight terms (autonomous research, multi-round research, deep investigation, comprehensive research) are absent from hub-router.json research-aliases; iterative research is absent too, though another scoring lane catches it. The packet's own ROUTER.md LOOP_SETUP carries autonomous research, so stage two advertises a phrase stage one never scores, the exact two-stage disagreement skill-hub-routing.md section 1 and the ci-hub-vocabulary-source triggers leg exist to catch. Probes from the packet's own wording miss: autonomous research, deep investigation and comprehensive research return no recommendation at all, and multi-round research puts system-cli-orchestration top-1. Fix: add the missing multi-word phrases to hub-router.json research-aliases and the hub ROUTER.md RESEARCH intent (refresh graph-metadata with its writer), or prune the packet list to the vocabulary the hub scores, then replay each against an out-of-domain phrase.",
   "evidence": {
    "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"Do comprehensive research on the caching layer\"}' --format json --timeout-ms 5000 | python3 -c \"import json,sys; d=json.load(sys.stdin)['data']; print(d['recommendations'], d['ambiguous'])\"",
    "exit": 0,

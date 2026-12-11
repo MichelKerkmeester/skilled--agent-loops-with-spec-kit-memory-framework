@@ -207,7 +207,7 @@
     ],
     "causal_summary": "The front door passes only the prompt to `resolveRoute(hub, prompt)` (`.skilled/bin/compiled-route.cjs:42`)",
     "created_at": "2026-10-10T16:18:05Z",
-    "last_save_at": "2026-11-10T05:20:19.869Z",
+    "last_save_at": "2026-12-11T15:08:51.521Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:a46b3f487c0f1e1c2f062e2e640ec9c32b907a715ca66250a828b644cfadff5e",
+    "source_fingerprint": "sha256:5cf8725346c76eb0242d63f58205b17895c375b4bf81d721a90103cfb6665f6a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "493f8a0c7e9eaca5820f3b1251e245bf7727300b4356f5ed874b8b92e610e687",
-      "plan.md": "6235e2088d253b200b1ec8c29f46d1f82f903e1c3161f53aa2e16259011255b6",
-      "tasks.md": "1bc191e88711796d2fb21691742700000421ec778547464deee03a5664747ab7",
-      "implementation-summary.md": "83027a281badd1bc18f902270c6eb09b2a10a7d78b993f5cde9d5d0a55066e83"
+      "spec.md": "a59be3c669cb3f9615b86b4f0107e58c2144c99252302262e7705ceb06df0b67",
+      "plan.md": "aa6fe44d61cd7cd3524ae2dc51f929986b1bec7747eb0cee27bc477daa7b8d0c",
+      "tasks.md": "784158e99baed29b79eeeb39c2ffca2bdd6c307e815fdc8b645807c80dd88b9d",
+      "implementation-summary.md": "36e96927f02e61720912a87f58ef135cd7c547ef5a694ccd82fd7a6be84ce233"
     },
     "last_active_at": null
   }

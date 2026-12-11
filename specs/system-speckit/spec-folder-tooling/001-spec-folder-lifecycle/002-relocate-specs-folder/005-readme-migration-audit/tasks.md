@@ -67,7 +67,7 @@ _memory:
 ## Phase 3: Verification
 
 - [x] T006 `validate.sh --recursive --strict` on the whole `032-relocate-specs-folder` family, 0 errors/0 warnings (`plan.md` §4 Step 3) [evidence: full recursive run across all 6 folders (parent + 001-005), each printed `Summary: Errors: 0  Warnings: 0` / `RESULT: PASSED`; `description.json`/`graph-metadata.json` regenerated for this phase beforehand via the dist scripts]
-- [x] T007 `git status --porcelain` clean of anything outside this phase's scope; commit and push to `skilled/v4.0.0.0` (`plan.md` §4 Step 3) [evidence: precise file-list staging used throughout — a repo-wide `git status` at commit time showed heavy concurrent churn from other sessions (`.pi/agents/*`, `specs/cli-external-orchestration/039-*`, `system-deep-loop/runtime/fanout-run.cjs`, etc.); only files this phase actually touched were staged]
+- [x] T007 `git status --porcelain` clean of anything outside this phase's scope; commit and push to `skilled/v4.0.0.0` (`plan.md` §4 Step 3) [evidence: precise file-list staging used throughout — a repo-wide `git status` at commit time showed heavy concurrent churn from other sessions (`.pi/agents/*`, `specs/system-cli-orchestration/039-*`, `system-deep-loop/runtime/fanout-run.cjs`, etc.); only files this phase actually touched were staged]
 <!-- /ANCHOR:phase-3 -->
 
 ---

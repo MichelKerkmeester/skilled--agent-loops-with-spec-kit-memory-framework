@@ -61,13 +61,13 @@
       "005-leak-and-routing-verification/goal.md",
       ".skilled/skills/sk-code/mode-registry.json",
       "004-private-local-skills/scratch/operator-approvals.md",
-      ".skilled/commands/deep/assets/deep-research-auto.yaml",
       "runtime/data/trigger-index.json",
       "002-hub-surface-removal/acceptance-criteria.md",
       "003-advisor-vocabulary-cleanup/acceptance-criteria.md",
       "002-hub-surface-removal/tasks.md",
       "003-advisor-vocabulary-cleanup/plan.md",
-      "003-advisor-vocabulary-cleanup/tasks.md"
+      "003-advisor-vocabulary-cleanup/tasks.md",
+      "004-private-local-skills/tasks.md"
     ],
     "entities": [
       {
@@ -110,12 +110,6 @@
         "name": "operator-approvals.md",
         "kind": "doc",
         "path": "004-private-local-skills/scratch/operator-approvals.md",
-        "source": "derived"
-      },
-      {
-        "name": "deep-research-auto.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/deep/assets/deep-research-auto.yaml",
         "source": "derived"
       },
       {
@@ -213,11 +207,17 @@
         "kind": "proper_noun",
         "path": "research/research.md",
         "source": "derived"
+      },
+      {
+        "name": "Clone Proof Sufficiency",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The shipped sk-code hub still carries two surface packets the operator alone uses: the Webflow surface (`.skilled/skills/sk-code/sk-code-webflow/`, 1.5M) and the Obsidian surface (`.skilled/skills/sk-code/sk-code-obsidian/`, 504K), 226 tracked files together",
     "created_at": "2026-10-23T07:03:37Z",
-    "last_save_at": "2026-11-10T08:37:16.110Z",
+    "last_save_at": "2026-12-11T15:11:18.511Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

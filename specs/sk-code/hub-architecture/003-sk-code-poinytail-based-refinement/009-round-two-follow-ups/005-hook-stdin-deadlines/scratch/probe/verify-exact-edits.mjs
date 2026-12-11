@@ -12,8 +12,6 @@ const CREATE = "import { createRequire } from 'node:module';\n";
 const FABLE_READER = "function readStdin() {\n  try {\n    return fs.readFileSync(0, 'utf8');\n  } catch {\n    return '';\n  }\n}\n\n";
 
 const ANCHORS = {
-  'classifier-injection-screen/claude/classifier-injection-screen-posttooluse.mjs': FLAGS,
-  'classifier-injection-screen/devin/classifier-injection-screen-posttooluse.mjs': FLAGS,
   'dispatch/claude/dispatch-preflight-lint.mjs': FLAGS,
   'dispatch/codex/dispatch-preflight-lint.mjs': FLAGS,
   'dispatch/cursor/dispatch-preflight-lint.mjs': FLAGS,

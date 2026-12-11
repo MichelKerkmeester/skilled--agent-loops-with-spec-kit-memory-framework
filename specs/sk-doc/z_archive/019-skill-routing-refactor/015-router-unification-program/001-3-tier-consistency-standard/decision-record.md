@@ -120,7 +120,7 @@ At session start, 6 of 7 parent hubs were BLOCKED-BY-ROUTE-GOLD: the determinist
 ### Implementation
 
 **What changes**:
-- Specialized modes across sk-prompt, cli-external-orchestration, system-deep-loop, and sk-doc lost their generic catch-all vocabulary class.
+- Specialized modes across sk-prompt, system-cli-orchestration, system-deep-loop, and sk-doc lost their generic catch-all vocabulary class.
 - Weights were separated where a specific signal must beat a generic default beyond the hardcoded `AMBIGUITY_DELTA=1`; the JSON `ambiguityDelta` field is inert and was never edited.
 - Stale `expected_resources` / `expected_leaf_resources` and contradictory frontmatter intent were reconciled to the scenario prose.
 

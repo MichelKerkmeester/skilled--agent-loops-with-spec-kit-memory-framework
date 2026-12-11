@@ -1,0 +1,28 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/031-cli-pi-creation/006-pi-agent-bridge",
+  "description": "This repo's 13 real `.claude/agents/.md` role files (confirmed via `find .claude/agents -name '.md' | wc -l` = 13, not the 14 files this phase's",
+  "keywords": [
+    "repo",
+    "real",
+    "claude",
+    "agents",
+    "role",
+    "files",
+    "confirmed",
+    "via",
+    "find",
+    "name",
+    "phase"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.701Z",
+  "specId": "006",
+  "folderSlug": "pi-agent-bridge",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "031-cli-pi-creation"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

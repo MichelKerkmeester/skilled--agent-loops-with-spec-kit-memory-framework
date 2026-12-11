@@ -48,7 +48,6 @@
       "goal.md",
       "implementation-summary.md",
       ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/lane-residue-allowlist.json",
-      ".skilled/skills/cli-classifier/benchmark/pi-transport/replay-helpers.mjs",
       ".skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json",
       ".skilled/skills/system-spec-kit/runtime/cli/retrieval/sweep-lane-residue.mjs",
       "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/013-drift-guard-repairs/baseline/routing-baseline.json",
@@ -97,12 +96,6 @@
         "name": "lane-residue-allowlist.json",
         "kind": "config",
         "path": ".skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/lane-residue-allowlist.json",
-        "source": "derived"
-      },
-      {
-        "name": "replay-helpers.mjs",
-        "kind": "file",
-        "path": ".skilled/skills/cli-classifier/benchmark/pi-transport/replay-helpers.mjs",
         "source": "derived"
       },
       {
@@ -200,11 +193,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Data Flow Today",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The lane is dead after phase 003 but its contract is not",
     "created_at": "2026-11-20T21:51:21Z",
-    "last_save_at": "2026-11-29T20:03:21.631Z",
+    "last_save_at": "2026-12-11T10:20:55.736Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,12 +214,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:d82d945532ee55ee4cc0fe795b53b49c1fb56f103183bbd7faf09271b333d678",
+    "source_fingerprint": "sha256:fdd0b087370661750ee07ffb11d0980de42115e7377421d408a99a4c1b73fede",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "a0c00e1aceb826e544f30c6e66f919e8ceeeb45da7805e4145c67a42983b2174",
+      "spec.md": "c079119e8bf25b7e3a64270b2b86b5df07e54c74a0b0b69bc702db6dd09719e6",
       "plan.md": "341e9962d3cf3aafb766f0f6f485f5d7378b1b3378cefeb972f23a60478d5cb0",
-      "tasks.md": "24a5106ff8cb4585a03987290fd9d42f2aa4116aa1c21f579efb34a5aee76896",
+      "tasks.md": "56bc87f30139e39a061b0aea74605396246d843515082efab5ec73a357d15268",
       "implementation-summary.md": "d86a11727cd885feeab7de9a0b3987075cddb8dcbb63352ae6633355006ea437"
     },
     "last_active_at": null

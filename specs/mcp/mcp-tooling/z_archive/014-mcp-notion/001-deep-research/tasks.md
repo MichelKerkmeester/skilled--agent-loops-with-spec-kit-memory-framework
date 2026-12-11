@@ -50,7 +50,7 @@ _memory:
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [x] T001 Read `.opencode/skills/cli-external-orchestration/cli-devin/SKILL.md`; record the fanout flag/env for a GLM-5.2-High dispatch
+- [x] T001 Read `.opencode/skills/system-cli-orchestration/cli-devin/SKILL.md`; record the fanout flag/env for a GLM-5.2-High dispatch
 - [x] T002 Initialize `/deep:research` state (no-early-convergence, `max-iterations`) under `001-deep-research/research/lineages/glm/`
 - [x] T003 [P] Load seed sources (official Notion API docs, `@notionhq/notion-mcp-server` repo, hosted `mcp.notion.com`, Notion data model, 013-mcp-obsidian parity reference) and enumerate the 6 research sub-questions
 <!-- /ANCHOR:phase-1 -->

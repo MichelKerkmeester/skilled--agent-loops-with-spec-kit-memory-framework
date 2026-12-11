@@ -9,7 +9,7 @@ Traceability: each 015 phase's `spec.md`, `goal.md` and `implementation-summary.
 ## Files Reviewed
 
 - Phase docs `001-sk-code-hub-voice`, `002-goal-criteria-refresh`, `003-sk-git-playbook-changelog`, `004-dispatch-guard-and-vitest`, `005-stdin-late-write-coverage`, `006-compiled-route-content-check`, `007-review-reducer-missing-config`, `008-advisor-residuals-and-surface-hint`, `009-open-items-ledger` (`implementation-summary.md`, `tasks.md`).
-- Changelogs for every range release: sk-code `changelog/v2.2.10.0.md`, sk-git `v1.8.4.0.md`, system-spec-kit `v2.7.8.0.md`, system-deep-loop `v1.5.6.0.md`, runtime `v1.9.8.0.md`, advisor `v0.15.1.0.md`, plus the handed-off `cli-classifier/v0.8.1.0.md` and `mcp-tooling/v1.8.1.0.md` entries.
+- Changelogs for every range release: sk-code `changelog/v2.2.10.0.md`, sk-git `v1.8.4.0.md`, system-spec-kit `v2.7.8.0.md`, system-deep-loop `v1.5.6.0.md`, runtime `v1.9.8.0.md`, advisor `v0.15.1.0.md`, plus the handed-off `mcp-tooling/v1.8.1.0.md` entry.
 - Cross-runtime mirrors: `.hermes/skills/{sk-code,system-deep-loop,system-skill-advisor,system-spec-kit}/SKILL.md`.
 - Target derived artifacts: `.skilled/skills/system-spec-kit/runtime/data/trigger-index.json` (via its checker), `specs/sk-code/011-sk-code-poinytail-based-refinement/016-residual-closeout/006-closeout-deep-review/graph-metadata.json` (via its generator `--dry-run`).
 - `.skilled/skills/sk-code/shared/references/stack-detection.md` §2 as the canonical rule cited by the advisor change.

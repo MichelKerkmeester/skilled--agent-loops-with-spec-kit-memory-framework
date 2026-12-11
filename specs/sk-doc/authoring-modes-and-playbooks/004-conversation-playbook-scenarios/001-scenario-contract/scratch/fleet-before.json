@@ -115,57 +115,9 @@
       ]
     },
     {
-      "package": "cli-classifier",
+      "package": "system-cli-orchestration",
       "contract": "operator-scenario",
-      "playbookRoot": ".skilled/skills/cli-classifier/manual-testing-playbook",
-      "status": "PASS",
-      "tier": "FAIL_CLOSED",
-      "derivedCensus": {
-        "scenarioFiles": 7,
-        "categoryDirs": 2,
-        "operatorScenarioFiles": 4,
-        "routingGoldFilesExcluded": 3
-      },
-      "indexedFiles": 7,
-      "featureIds": 4,
-      "violations": [],
-      "warnings": []
-    },
-    {
-      "package": "cli-classifier/cli-jev",
-      "contract": "operator-scenario",
-      "playbookRoot": ".skilled/skills/cli-classifier/cli-jev/manual-testing-playbook",
-      "status": "PASS",
-      "tier": "FAIL_CLOSED",
-      "derivedCensus": {
-        "scenarioFiles": 22,
-        "categoryDirs": 5,
-        "operatorScenarioFiles": 22,
-        "routingGoldFilesExcluded": 0
-      },
-      "indexedFiles": 22,
-      "featureIds": 22,
-      "violations": [],
-      "warnings": [
-        {
-          "code": "HAND_TYPED_CENSUS",
-          "severity": "warning",
-          "file": "manual-testing-playbook.md",
-          "message": "root contains a hand-typed census (22 scenarios, 5 categories); derived census is 22 scenarios across 5 categories"
-        },
-        {
-          "code": "PROMPT_UNSYNCED",
-          "severity": "warning",
-          "file": "cli-invocation/one-judgment-per-type-returns-typed-answer.md",
-          "line": 59,
-          "message": "cli-invocation/one-judgment-per-type-returns-typed-answer.md:29 scenario contract prompt differs from the execution table's Exact Prompt"
-        }
-      ]
-    },
-    {
-      "package": "cli-external-orchestration",
-      "contract": "operator-scenario",
-      "playbookRoot": ".skilled/skills/cli-external-orchestration/manual-testing-playbook",
+      "playbookRoot": ".skilled/skills/system-cli-orchestration/manual-testing-playbook",
       "status": "PASS",
       "tier": "FAIL_CLOSED",
       "derivedCensus": {
@@ -180,9 +132,9 @@
       "warnings": []
     },
     {
-      "package": "cli-external-orchestration/cli-claude-code",
+      "package": "system-cli-orchestration/cli-claude-code",
       "contract": "operator-scenario",
-      "playbookRoot": ".skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook",
+      "playbookRoot": ".skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook",
       "status": "PASS",
       "tier": "FAIL_CLOSED",
       "derivedCensus": {
@@ -211,9 +163,9 @@
       ]
     },
     {
-      "package": "cli-external-orchestration/cli-codex",
+      "package": "system-cli-orchestration/cli-codex",
       "contract": "operator-scenario",
-      "playbookRoot": ".skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook",
+      "playbookRoot": ".skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook",
       "status": "PASS",
       "tier": "FAIL_CLOSED",
       "derivedCensus": {
@@ -256,9 +208,9 @@
       ]
     },
     {
-      "package": "cli-external-orchestration/cli-cursor",
+      "package": "system-cli-orchestration/cli-cursor",
       "contract": "operator-scenario",
-      "playbookRoot": ".skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook",
+      "playbookRoot": ".skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook",
       "status": "PASS",
       "tier": "FAIL_CLOSED",
       "derivedCensus": {
@@ -308,9 +260,9 @@
       ]
     },
     {
-      "package": "cli-external-orchestration/cli-devin",
+      "package": "system-cli-orchestration/cli-devin",
       "contract": "operator-scenario",
-      "playbookRoot": ".skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook",
+      "playbookRoot": ".skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook",
       "status": "PASS",
       "tier": "FAIL_CLOSED",
       "derivedCensus": {
@@ -339,9 +291,9 @@
       ]
     },
     {
-      "package": "cli-external-orchestration/cli-hermes",
+      "package": "system-cli-orchestration/cli-hermes",
       "contract": "operator-scenario",
-      "playbookRoot": ".skilled/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook",
+      "playbookRoot": ".skilled/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook",
       "status": "PASS",
       "tier": "FAIL_CLOSED",
       "derivedCensus": {
@@ -370,9 +322,9 @@
       ]
     },
     {
-      "package": "cli-external-orchestration/cli-opencode",
+      "package": "system-cli-orchestration/cli-opencode",
       "contract": "operator-scenario",
-      "playbookRoot": ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook",
+      "playbookRoot": ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook",
       "status": "PASS",
       "tier": "FAIL_CLOSED",
       "derivedCensus": {
@@ -387,9 +339,9 @@
       "warnings": []
     },
     {
-      "package": "cli-external-orchestration/cli-pi",
+      "package": "system-cli-orchestration/cli-pi",
       "contract": "operator-scenario",
-      "playbookRoot": ".skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook",
+      "playbookRoot": ".skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook",
       "status": "PASS",
       "tier": "FAIL_CLOSED",
       "derivedCensus": {

@@ -56,35 +56,31 @@ export const DISPATCH_SHAPES = [
   {
     test: /\bopencode\d*\s+run\b/,
     skill: 'cli-opencode',
-    packetPath: 'cli-external-orchestration/cli-opencode',
+    packetPath: 'system-cli-orchestration/cli-opencode',
   },
-  { test: /\bclaude\s+(-p|--print)\b/, skill: 'cli-claude-code', packetPath: 'cli-external-orchestration/cli-claude-code' },
+  { test: /\bclaude\s+(-p|--print)\b/, skill: 'cli-claude-code', packetPath: 'system-cli-orchestration/cli-claude-code' },
   // Intervening flags (e.g. pi's required `--offline`, devin's `--model`) may sit
   // between the binary and the print flag, so allow any chars EXCEPT a shell
   // separator -- a `-p` after `&&`/`;`/`|` belongs to a different command.
   // Codex has no print flag: `exec` IS its headless subcommand, so requiring one here
   // matched no real dispatch and left every cli-codex rule unevaluated.
-  { test: /\bcodex\s+exec\b/, skill: 'cli-codex', packetPath: 'cli-external-orchestration/cli-codex' },
-  { test: /\bdevin\b[^\n;&|]*\s(-p|--print)\b/, skill: 'cli-devin', packetPath: 'cli-external-orchestration/cli-devin' },
-  { test: /\bcursor-agent\b[^\n;&|]*\s(-p|--print)\b/, skill: 'cli-cursor', packetPath: 'cli-external-orchestration/cli-cursor' },
-  { test: /\bpi\b[^\n;&|]*\s(-p|--print)\b/, skill: 'cli-pi', packetPath: 'cli-external-orchestration/cli-pi' },
+  { test: /\bcodex\s+exec\b/, skill: 'cli-codex', packetPath: 'system-cli-orchestration/cli-codex' },
+  { test: /\bdevin\b[^\n;&|]*\s(-p|--print)\b/, skill: 'cli-devin', packetPath: 'system-cli-orchestration/cli-devin' },
+  { test: /\bcursor-agent\b[^\n;&|]*\s(-p|--print)\b/, skill: 'cli-cursor', packetPath: 'system-cli-orchestration/cli-cursor' },
+  { test: /\bpi\b[^\n;&|]*\s(-p|--print)\b/, skill: 'cli-pi', packetPath: 'system-cli-orchestration/cli-pi' },
   // Expanded DSH arguments obscure direct parsing, so the profile shape still routes them to its hard rules.
   {
     test: DSH_HEADLESS_SHAPE,
     skill: 'cli-deepseek-harness',
-    packetPath: 'cli-external-orchestration/cli-deepseek-harness',
+    packetPath: 'system-cli-orchestration/cli-deepseek-harness',
   },
-  // Jev has no print flag: the judgment subcommand IS the dispatch, exactly as `codex exec` is for
-  // codex. `jev-mcp` is a stdio server rather than a judgment, and it is matched here so the
-  // packet's host-only rule can refuse a shell start instead of leaving it unclassified.
-  { test: /\bjev\s+(?:noul|choice|score|run)\b|\bjev-mcp\b/, skill: 'cli-classifier', packetPath: 'cli-classifier/cli-jev' },
   // A bare `vibe` is the interactive client and `vibe-acp` a stdio agent, neither a print run.
   // Both are classified so the packet's print-mode rule can refuse them; only the
   // session-free forms are excluded.
   {
     test: VIBE_DISPATCH_SHAPE,
     skill: 'cli-mistral-vibe',
-    packetPath: 'cli-external-orchestration/cli-mistral-vibe',
+    packetPath: 'system-cli-orchestration/cli-mistral-vibe',
   },
 ];
 
@@ -97,8 +93,6 @@ const EXECUTOR_BASENAMES = new Set([
   'cursor-agent',
   'pi',
   'dsh',
-  'jev',
-  'jev-mcp',
   'vibe',
   'vibe-rs',
   'vibe-acp',
@@ -118,8 +112,6 @@ const EXECUTOR_SKILLS = new Map([
   ['cursor', 'cli-cursor'],
   ['pi', 'cli-pi'],
   ['dsh', 'cli-deepseek-harness'],
-  ['jev', 'cli-classifier'],
-  ['jev-mcp', 'cli-classifier'],
   ['vibe', 'cli-mistral-vibe'],
   ['vibe-rs', 'cli-mistral-vibe'],
   ['vibe-acp', 'cli-mistral-vibe'],
@@ -142,7 +134,7 @@ function isExecutorBasename(value) {
 /**
  * Resolve the skill one executor spelling belongs to, so two names for the same CLI compare
  * equal. Accepts every shape a caller can hold: a binary basename (`cursor-agent`), a skill
- * name (`cli-cursor`) and a packet folder name (`cli-jev`), in any case.
+ * name (`cli-cursor`) and a packet folder name (`cli-claude-code`), in any case.
  * @param {unknown} name - executor name as the caller writes it.
  * @returns {string | null} the owning skill name, or null when the name is not an executor.
  */
@@ -414,16 +406,6 @@ function directExecutor(tokens) {
     const usesHeadlessShorthand = rest[0]?.value === 'headless';
     return hasProfile || usesHeadlessShorthand ? EXECUTOR_SKILLS.get(binary) : null;
   }
-  // Jev's judgment subcommands are its headless forms. `jev --version`, `jev auth status` and
-  // `jev install-skills` are management commands, not dispatches; `jev-mcp` is classified so the
-  // packet's host-only rule can refuse a shell start, which is the misuse rather than the use.
-  if (binary === 'jev' || binary === 'jev-mcp') {
-    if (binary === 'jev-mcp') return EXECUTOR_SKILLS.get(binary);
-    const subcommand = tokens[start.index + 1]?.value;
-    return subcommand === 'noul' || subcommand === 'choice' || subcommand === 'score' || subcommand === 'run'
-      ? EXECUTOR_SKILLS.get(binary)
-      : null;
-  }
   // Every Vibe form that starts a session is classified, print mode or not, so the packet's
   // print-mode rule can refuse the interactive client and `vibe-acp`; only the session-free
   // forms start no run.
@@ -443,7 +425,6 @@ function hasDispatchText(value) {
     || /\b(?:claude|devin|cursor-agent|pi)\b[^\n;&|]*\s(?:-p|--print)\b/.test(value)
     || /\bcodex\s+exec\b/.test(value)
     || DSH_HEADLESS_SHAPE.test(value)
-    || /\bjev\s+(?:noul|choice|score|run)\b/.test(value)
     || VIBE_DISPATCH_SHAPE.test(value)
   );
 }

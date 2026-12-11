@@ -260,7 +260,7 @@ Goal criterion 2 asks the cite-drift labels' check mode to exit 0, and the goal 
 - Under A, every check mode the goal names exits 0.
 
 **What it costs**:
-- Under A, the labels file's sha256 changes; only `--jev` reports record it, and no gate reads them.
+- Under A, the labels file's sha256 changes, and no gate reads the recorded hash.
 
 ### Implementation
 

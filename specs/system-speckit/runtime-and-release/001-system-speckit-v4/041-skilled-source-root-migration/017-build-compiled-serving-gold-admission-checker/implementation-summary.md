@@ -78,8 +78,8 @@ One detail differs from phase 15's research: the engine returns destinations as 
   - system-deep-loop answers the `research:` mode hint in `mode-routing/mode-hint-override.md` with `clarify`. The scenario fails exactly that.
   - sk-doc defers on the natural-language holdout `holdout/doc-quality-natural.md`.
 - **Stale gold, 1.** sk-doc's `token-cost-baseline/max-load.md` still expects `sk-design-diagram`, a mode of the dissolved sk-design hub.
-- **No prompt, 5.** Three cli-external-orchestration hook scenarios have none, and two sk-doc agent-dispatch scenarios point at their setup section instead.
-- **Coverage gaps, reported only.** sk-code has gold for 1 of 6 modes and no negative scenario. cli-external-orchestration covers 2 of 7, mcp-tooling 8 of 9, and sk-doc 12 of 14. system-deep-loop covers all five.
+- **No prompt, 5.** Three system-cli-orchestration hook scenarios have none, and two sk-doc agent-dispatch scenarios point at their setup section instead.
+- **Coverage gaps, reported only.** sk-code has gold for 1 of 6 modes and no negative scenario. system-cli-orchestration covers 2 of 7, mcp-tooling 8 of 9, and sk-doc 12 of 14. system-deep-loop covers all five.
 
 The retired parity harness scored these hubs as zero drift. It compared compiled decisions with a replay of the legacy router, so a failure both routers shared never showed up there.
 

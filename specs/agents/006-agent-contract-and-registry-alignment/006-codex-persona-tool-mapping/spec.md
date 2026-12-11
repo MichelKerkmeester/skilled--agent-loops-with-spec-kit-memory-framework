@@ -64,9 +64,9 @@ A Codex child given any agent persona knows which of its own tools stand in for 
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
 ```text
-$ rg -c -i 'tool mapping' .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md || echo 0
+$ rg -c -i 'tool mapping' .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md || echo 0
 0
-$ rg -n 'Codex has no native persona surface' .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md | cut -c1-60
+$ rg -n 'Codex has no native persona surface' .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md | cut -c1-60
 228:   - **Codex has no native persona surface.** `.codex/ag
 ```
 <!-- /ANCHOR:measured-behavior -->
@@ -92,9 +92,9 @@ $ rg -n 'Codex has no native persona surface' .skilled/skills/cli-external-orche
 
 | File Path | Change Type | Description |
 |---|---|---|
-| `.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` | Modify | Rule 17 and the dispatch gotchas |
+| `.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` | Modify | Rule 17 and the dispatch gotchas |
 | `.skilled/skills/sk-prompt/assets/cli-prompt-quality-card.md` | Modify | The canonical persona-injection contract |
-| `.skilled/skills/cli-external-orchestration/cli-codex/changelog/` | Create | One entry for the new packet version |
+| `.skilled/skills/system-cli-orchestration/cli-codex/changelog/` | Create | One entry for the new packet version |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -129,7 +129,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
 
-- **SC-001**: `rg -c -i 'tool mapping' .skilled/skills/cli-external-orchestration/cli-codex/SKILL.md` prints 1 or more, up from 0.
+- **SC-001**: `rg -c -i 'tool mapping' .skilled/skills/system-cli-orchestration/cli-codex/SKILL.md` prints 1 or more, up from 0.
 - **SC-002**: `scratch/codex-probe-report.txt` contains `FILES READ: .skilled/agents/README.txt`.
 - **SC-003**: `scratch/other-modes.md` has a row for each of the six other modes.
 <!-- /ANCHOR:success-criteria -->

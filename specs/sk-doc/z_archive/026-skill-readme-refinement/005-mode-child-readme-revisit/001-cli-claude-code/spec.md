@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: [sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/001-cli-claude-code/spec]"
-description: "Rewrite the mode skill README at .opencode/skills/cli-external-orchestration/cli-claude-code/README.md purpose-first against the refined template from phase 001, with mcp-obsidian as the exemplar, plus a version bump, a changelog entry and validation."
+description: "Rewrite the mode skill README at .opencode/skills/system-cli-orchestration/cli-claude-code/README.md purpose-first against the refined template from phase 001, with mcp-obsidian as the exemplar, plus a version bump, a changelog entry and validation."
 trigger_phrases:
   - "cli claude code readme rewrite"
   - "mode readme revisit"
@@ -16,7 +16,7 @@ _memory:
     next_safe_action: "Hand phase off to 002-cli-codex"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration/cli-claude-code/README.md"
+      - ".opencode/skills/system-cli-orchestration/cli-claude-code/README.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-scaffold/001-cli-claude-code"
@@ -54,7 +54,7 @@ _memory:
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-The cli-claude-code README at `.opencode/skills/cli-external-orchestration/cli-claude-code/README.md` still carries the older tabular reference-card style. Its body is a nine-section card deck with an AT A GLANCE table, a HOW IT WORKS section, a TROUBLESHOOTING table and an FAQ. It predates the mcp-obsidian pilot, which set the standard for mode skill READMEs: narrative, purpose-first documents in the Human Voice Rules, validated by the sk-doc README validator. The frontmatter version field (1.1.0.20) also lags the changelog top (v1.4.0.0), so the rewrite is the moment to re-align the release record.
+The cli-claude-code README at `.opencode/skills/system-cli-orchestration/cli-claude-code/README.md` still carries the older tabular reference-card style. Its body is a nine-section card deck with an AT A GLANCE table, a HOW IT WORKS section, a TROUBLESHOOTING table and an FAQ. It predates the mcp-obsidian pilot, which set the standard for mode skill READMEs: narrative, purpose-first documents in the Human Voice Rules, validated by the sk-doc README validator. The frontmatter version field (1.1.0.20) also lags the changelog top (v1.4.0.0), so the rewrite is the moment to re-align the release record.
 
 ### Purpose
 Rewrite the cli-claude-code README against the refined README template from phase 001, using the mcp-obsidian README as the pilot exemplar. The rewrite opens with a one-line pitch and a problem-first OVERVIEW, keeps every factual surface of the current document (dispatch lifecycle, self-invocation guard, agent delegation, auth pre-flight, memory handback, troubleshooting), bumps the version field and adds a changelog entry, then validates the result.
@@ -84,8 +84,8 @@ Rewrite the cli-claude-code README against the refined README template from phas
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| `.opencode/skills/cli-external-orchestration/cli-claude-code/README.md` | Rewrite | Purpose-first narrative README per the refined template, with a one-line pitch, a problem-first OVERVIEW and a bumped version field |
-| `.opencode/skills/cli-external-orchestration/cli-claude-code/changelog/v<version>.md` | Add | Changelog entry for the README rewrite release, named per the skill changelog convention |
+| `.opencode/skills/system-cli-orchestration/cli-claude-code/README.md` | Rewrite | Purpose-first narrative README per the refined template, with a one-line pitch, a problem-first OVERVIEW and a bumped version field |
+| `.opencode/skills/system-cli-orchestration/cli-claude-code/changelog/v<version>.md` | Add | Changelog entry for the README rewrite release, named per the skill changelog convention |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/001-cli-claude-code/spec.md` | Create | Phase specification (this file) |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/001-cli-claude-code/plan.md` | Create | Phase implementation plan |
 | `.opencode/specs/sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/001-cli-claude-code/tasks.md` | Create | Phase task list |
@@ -104,7 +104,7 @@ Read-only references: the refined template (`.opencode/skills/sk-doc/sk-create-r
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
 | REQ-001 | Template readiness gate | The refined README template exists at `.opencode/skills/sk-doc/sk-create-readme/assets/readme-template.md` and is read before any rewrite starts. The gate blocks the rewrite until the template read is recorded |
-| REQ-002 | Baseline inventory | The current README is inventoried before the rewrite. The baseline record holds the version field value, the validator output and the link state of `.opencode/skills/cli-external-orchestration/cli-claude-code/README.md` |
+| REQ-002 | Baseline inventory | The current README is inventoried before the rewrite. The baseline record holds the version field value, the validator output and the link state of `.opencode/skills/system-cli-orchestration/cli-claude-code/README.md` |
 | REQ-003 | Purpose-first rewrite | The README is rewritten against the refined template. It opens with a one-line pitch and a problem-first OVERVIEW before any feature list or table |
 | REQ-004 | Human Voice Rules | A grep of the rewritten README returns zero em dashes, zero semicolons and zero Oxford commas |
 | REQ-005 | Version bump plus changelog entry | The frontmatter version field is bumped and a matching `changelog/v<version>.md` entry is added. `rg -n '^version:'` on the README shows the new value and `ls` on the changelog folder shows the new entry |

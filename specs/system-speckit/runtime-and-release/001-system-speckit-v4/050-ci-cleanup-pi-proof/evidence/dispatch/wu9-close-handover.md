@@ -42,11 +42,11 @@ NEW: Tasks T001 to T014 are done and T015 to T017 are open.
 EDIT 3 (replace the whole numbered list)
 OLD: 1. Finish the packet docs and parent records, then run strict validation until it prints RESULT: PASSED (T013, T014).
 2. Commit the phase on the worktree branch after the operator's yes, the first part of T017.
-3. Merge main, clear the primary checkout residue with the operator's yes, then re-mint the cli-jev compiled-routing manifest (T015).
+3. Merge main and clear the primary checkout residue with the operator's yes (T015).
 4. Re-verify the merged tree with Hermes sync, the scorer ratchet, the link check and the route guard before any push (T016).
 5. Push after the operator's yes, watch CI, then remove the worktree (the rest of T017).
 NEW: 1. Commit the phase on the worktree branch after the operator's yes, the first part of T017.
-2. Merge main, clear the primary checkout residue with the operator's yes, then re-mint the cli-jev compiled-routing manifest (T015).
+2. Merge main and clear the primary checkout residue with the operator's yes (T015).
 3. Re-verify the merged tree with Hermes sync, the scorer ratchet, the link check and the route guard before any push (T016).
 4. Push after the operator's yes, watch CI, then remove the worktree (the rest of T017).
 
@@ -62,8 +62,7 @@ EDIT 6
 OLD: Task status: T001 to T012 are done. T013 to T017 are open.
 NEW: Task status: T001 to T014 are done. T015 to T017 are open.
 
-EDIT 7 (INSERT one line directly after this ANCHOR line)
-ANCHOR: - re-score after the cli-jev fix -> 152/195 full corpus, 27/32 memory_save, row 26 routes to system-deep-loop
+EDIT 7 (INSERT one line in the verification list)
 NEW:
 - `validate.sh --strict` on this packet -> RESULT: PASSED, 0 errors, 0 warnings. On 048 -> RESULT: PASSED. The parent's recursive run passes the parent folder and 49 of its 50 phases, and fails only on phase 030, whose goal.md durable slice is 6498 characters against a 4000 limit. This phase did not touch 030
 

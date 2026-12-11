@@ -46,7 +46,6 @@
       ".skilled/commands/README.txt",
       ".skilled/agents/README.txt",
       ".claude/agents/README.txt",
-      ".skilled/hooks/git/README.md",
       ".skilled/CROSS-CLI.md",
       ".skilled/scripts/git-hooks/tests/pre-commit.test.sh",
       ".github/workflows/agent-mirror-sync.yml",
@@ -54,7 +53,8 @@
       ".opencode/plugins/system-deep-loop-guard.js",
       ".skilled/skills/system-deep-loop/runtime/lib/authorized-ledger/dark-ledger-adapter.ts",
       ".skilled/skills/system-deep-loop/runtime/references/integration-points.md",
-      ".skilled/skills/system-deep-loop/runtime/feature-catalog/validation/mk-deep-loop-guard.md"
+      ".skilled/skills/system-deep-loop/runtime/feature-catalog/validation/mk-deep-loop-guard.md",
+      ".skilled/skills/system-deep-loop/runtime/manual-testing-playbook/validation/mk-deep-loop-guard.md"
     ],
     "entities": [
       {
@@ -103,12 +103,6 @@
         "name": "README.txt",
         "kind": "file",
         "path": ".skilled/commands/README.txt",
-        "source": "derived"
-      },
-      {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/hooks/git/README.md",
         "source": "derived"
       },
       {
@@ -200,11 +194,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The `agent-improvement` mode of `system-deep-loop` is registered in the hub's mode registry, exposed as the `/deep:agent-improvement` command, dispatched to the `deep-improvement` agent and run by the shared `deep-improvement` packet's loop host",
     "created_at": "2026-10-10T18:24:03Z",
-    "last_save_at": "2026-11-10T05:41:08.034Z",
+    "last_save_at": "2026-12-11T15:09:17.004Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,14 +214,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:87f0440b2fe795bd8cb961a48a444eb1c4f3603491adebbbb7ced9d2770912c1",
+    "source_fingerprint": "sha256:76e2e27c407182c8548d06675c8fc74fea73451a1e185731759bea2afbc6db13",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "724e45a14218e87e0466a16b510fa72a024d80aa004cd4679353cef41656421d",
+      "spec.md": "53b9e467cfc244354ba7ff39db2f7464b58482712c279caf25784afb101096fb",
       "plan.md": "cee608210ef647759b62155dd1cbfcfb6b7002df3ef8e8699cda751c9db53525",
       "tasks.md": "e50973ca4ab3d081c939b8bb3e7323dba46286dcea39991f564f7368fc864b10",
       "implementation-summary.md": "f30063e1f626b1d9ae9ac8aebd155b683b8f4011fedfcfa90c994b4018c093b3",
-      "research/research.md": "1bc352bf6f2a1f6c4f554311a55a62e1147906df6d999debeb19bcc0ca0a7306"
+      "research/research.md": "8f839aa1b58a737b37f63e818ef93d3c667cd57d62679c0990e448d7a5240a15"
     },
     "last_active_at": null
   }

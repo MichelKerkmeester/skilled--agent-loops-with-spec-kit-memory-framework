@@ -88,7 +88,7 @@ the bin README and the parity fixture
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
 | Eight hubs' `SKILL.md` and `ROUTER.md` | Modify | Stdin heredoc instruction |
-| cli-external-orchestration and sk-code `README.md`; five feature catalogs and five compiled-routing catalog entries | Modify | Same |
+| system-cli-orchestration and sk-code `README.md`; five feature catalogs and five compiled-routing catalog entries | Modify | Same |
 | `sk-doc/sk-create-skill/assets/parent-skill/parent-skill-root-router-template.md`, `scripts/init_skill.py`, `references/parent-skill/compiled-routing-architecture.md` | Modify | New hubs are born with the heredoc |
 | `sk-doc/sk-create-skill/scripts/tests/compiled-routing-lockstep-parity.test.cjs` | Modify | Fixture uses the heredoc |
 | `.skilled/bin/README.md` | Modify | Lead with `--prompt-stdin` |

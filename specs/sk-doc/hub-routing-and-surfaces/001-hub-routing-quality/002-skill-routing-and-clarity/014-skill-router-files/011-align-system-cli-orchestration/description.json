@@ -1,0 +1,24 @@
+{
+  "level": "1",
+  "specFolder": "sk-doc/hub-routing-and-surfaces/001-hub-routing-quality/002-skill-routing-and-clarity/014-skill-router-files/011-align-system-cli-orchestration",
+  "description": "The machine router of system-cli-orchestration moved from SKILL.md to ROUTER.md",
+  "keywords": [
+    "machine",
+    "router",
+    "system-cli-orchestration",
+    "moved",
+    "skill"
+  ],
+  "lastUpdated": "2026-11-24T18:15:40.209Z",
+  "specId": "011",
+  "folderSlug": "align-system-cli-orchestration",
+  "parentChain": [
+    "sk-doc",
+    "hub-routing-and-surfaces",
+    "001-hub-routing-quality",
+    "002-skill-routing-and-clarity",
+    "014-skill-router-files"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

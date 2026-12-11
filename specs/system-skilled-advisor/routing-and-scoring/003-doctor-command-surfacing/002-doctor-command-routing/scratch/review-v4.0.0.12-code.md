@@ -34,7 +34,7 @@ None.
 
 - Location: `runtime/lib/scorer/fusion.ts:680` and `runtime/scripts/skill_advisor.py:887`.
 - Defect: since v4.0.0.13 a doctor command counts as typed only when the prompt starts with `/doctor:`. An imperative such as "run /doctor:setup" is therefore treated like a quoted reference, and any passing skill outranks it.
-- Failure scenario: "run /doctor:setup" and "please run /doctor:setup for me" put cli-external-orchestration first at 0.82/0.34, tied with mcp-code-mode and cli-classifier. Through the live CLI the doctor bridge is also cut by P1-2, so the brief names cli-external-orchestration and shows no doctor line at all. "run /doctor:git setup" puts sk-git first. Before v4.0.0.13 the substring rule kept the doctor command first for all three.
+- Failure scenario: "run /doctor:setup" and "please run /doctor:setup for me" put system-cli-orchestration first at 0.82/0.34, tied with mcp-code-mode. Through the live CLI the doctor bridge is also cut by P1-2, so the brief names system-cli-orchestration and shows no doctor line at all. "run /doctor:git setup" puts sk-git first. Before v4.0.0.13 the substring rule kept the doctor command first for all three.
 - Evidence (observed): in-process probe and live CLI. The Python script already keeps a list of invocation verbs for this distinction elsewhere (`skill_advisor.py:2684`: execute, kick off, launch, run, start, use).
 
 **P1-4. `/doctor:setup` reports a stale or missing advisor build as a harmless SKIP.**

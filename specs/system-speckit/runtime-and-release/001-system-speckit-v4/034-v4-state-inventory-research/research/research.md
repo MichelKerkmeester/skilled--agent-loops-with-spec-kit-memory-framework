@@ -22,7 +22,7 @@ Two independent ten-iteration lanes read branch `skilled/v4.0.0.0` on 2026-09-08
 
 | Root | Shape | Modes (workflowMode) | Commands |
 |---|---|---|---|
-| `cli-external-orchestration` | hub | 6: cli-opencode, cli-claude-code, cli-codex, cli-cursor, cli-devin, cli-pi | none; reached through deep-loop fan-out |
+| `system-cli-orchestration` | hub | 6: cli-opencode, cli-claude-code, cli-codex, cli-cursor, cli-devin, cli-pi | none; reached through deep-loop fan-out |
 | `mcp-tooling` | hub | 9: mcp-chrome-devtools, mcp-click-up, mcp-obsidian, mcp-aside-devtools, mcp-notion (workflow); mcp-figma, mcp-refero, mcp-mobbin, mcp-magicpath (transport) | none; `/doctor:mcp` is separate |
 | `sk-code` | hub | 6: sk-code-quality, sk-code-review (workflow); sk-code-webflow, sk-code-skilled, sk-code-mobile-cli, sk-code-obsidian (surface) | none |
 | `sk-design` | hub | 4: sk-design-fundamentals, sk-design-md-generator, sk-design-chart, sk-design-diagram | `/design:chart`, `/design:diagram`, `/design:extract` |

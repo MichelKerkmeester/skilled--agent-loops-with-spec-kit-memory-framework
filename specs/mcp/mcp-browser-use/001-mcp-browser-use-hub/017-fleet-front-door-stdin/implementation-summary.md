@@ -59,7 +59,7 @@ Every hub now tells agents to send the task to the compiled front door on stdin 
 | File | Action | Purpose |
 |------|--------|---------|
 | Eight hubs' `SKILL.md` and `ROUTER.md` | Modified | Stdin heredoc |
-| cli-external-orchestration and sk-code `README.md`, eight feature-catalog files | Modified | Same |
+| system-cli-orchestration and sk-code `README.md`, eight feature-catalog files | Modified | Same |
 | sk-doc template, `init_skill.py`, architecture reference, parity fixture | Modified | New hubs get the heredoc |
 | `.skilled/bin/README.md` | Modified | Leads with `--prompt-stdin` |
 | Seven activation manifests and archive copies | Modified | Re-minted |

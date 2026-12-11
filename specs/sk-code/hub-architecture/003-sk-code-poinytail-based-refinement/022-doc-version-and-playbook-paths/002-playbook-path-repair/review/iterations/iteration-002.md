@@ -1,6 +1,6 @@
 # Iteration 002 -- Correctness (cli playbook backticked path corrections)
 
-Run 1, iteration 2 of 5. Dimension: correctness. Target: the backticked path corrections in commits `f30918f94b`, `3be9030128` and `cd34e1fbbe` on `worktrees/118-playbook-paths`, restricted this iteration to the 127 changed files under the seven `cli-*` packages of `.skilled/skills/cli-external-orchestration` (`git diff 41302e72be..HEAD -- .skilled/skills/cli-external-orchestration`, +146/-147 lines). Iteration 1 covered the validator change; this iteration asks whether each rewritten path names the file the scenario actually means, whether any rewrite changed a command or expected result beyond a path, and whether any removed table row is still needed.
+Run 1, iteration 2 of 5. Dimension: correctness. Target: the backticked path corrections in commits `f30918f94b`, `3be9030128` and `cd34e1fbbe` on `worktrees/118-playbook-paths`, restricted this iteration to the 127 changed files under the seven `cli-*` packages of `.skilled/skills/system-cli-orchestration` (`git diff 41302e72be..HEAD -- .skilled/skills/system-cli-orchestration`, +146/-147 lines). Iteration 1 covered the validator change; this iteration asks whether each rewritten path names the file the scenario actually means, whether any rewrite changed a command or expected result beyond a path, and whether any removed table row is still needed.
 
 ## Dimension
 
@@ -14,26 +14,26 @@ Correctness of the inter-file path corrections: target identity (does the new pa
 
 ## Files Reviewed
 
-- `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md:81`, `:89`
-- `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/agent-routing/multi-ai-council-multi-strategy-planning.md:79`
-- `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/stress/auth-failure.md:29`
-- `.skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/built-in-tools/mcp-server-registration.md:14`, `:29`, `:30`, `:40`, `:48`, `:72`
-- `.skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md:692`
-- `.skilled/skills/cli-external-orchestration/cli-codex/references/codex-tools.md:139`
-- `.skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/prompt-templates/clear-scoring-quality-card.md:18`
-- `.skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/stress/auth-failure.md:29`
-- `.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/cloud-worker/worker-help-inspection-skip-default.md:73`
-- `.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-fires-smoke-test.md:64`
-- `.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/hooks/task-dispatch-guard-live-fire.md:18`, `:48`, `:64`
-- `.skilled/skills/cli-external-orchestration/cli-cursor/manual-testing-playbook/prompt-templates/clear-scoring-quality-card.md:18`
-- `specs/cli-external-orchestration/z_archive/030-cli-cursor-creation/009-cursor-hooks-lifecycle/003-cursor-hooks-claude-parity/implementation-summary.md:55`
-- `.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/rules/rules-list-and-paths.md:82`
-- `.skilled/skills/cli-external-orchestration/cli-devin/manual-testing-playbook/stress/auth-failure.md:29`
-- `.skilled/skills/cli-external-orchestration/cli-hermes/manual-testing-playbook/stress/auth-failure.md:29`
-- `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/general-agent-default.md:18`, `:52`
-- `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/stress/auth-failure.md:29`
-- `.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook.md:57`
-- `.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/auth-failure.md:29`
+- `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md:81`, `:89`
+- `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/agent-routing/multi-ai-council-multi-strategy-planning.md:79`
+- `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/stress/auth-failure.md:29`
+- `.skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/built-in-tools/mcp-server-registration.md:14`, `:29`, `:30`, `:40`, `:48`, `:72`
+- `.skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md:692`
+- `.skilled/skills/system-cli-orchestration/cli-codex/references/codex-tools.md:139`
+- `.skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/prompt-templates/clear-scoring-quality-card.md:18`
+- `.skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/stress/auth-failure.md:29`
+- `.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/cloud-worker/worker-help-inspection-skip-default.md:73`
+- `.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/confirmed-fires-smoke-test.md:64`
+- `.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/hooks/task-dispatch-guard-live-fire.md:18`, `:48`, `:64`
+- `.skilled/skills/system-cli-orchestration/cli-cursor/manual-testing-playbook/prompt-templates/clear-scoring-quality-card.md:18`
+- `specs/system-cli-orchestration/z_archive/030-cli-cursor-creation/009-cursor-hooks-lifecycle/003-cursor-hooks-claude-parity/implementation-summary.md:55`
+- `.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/rules/rules-list-and-paths.md:82`
+- `.skilled/skills/system-cli-orchestration/cli-devin/manual-testing-playbook/stress/auth-failure.md:29`
+- `.skilled/skills/system-cli-orchestration/cli-hermes/manual-testing-playbook/stress/auth-failure.md:29`
+- `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/general-agent-default.md:18`, `:52`
+- `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/stress/auth-failure.md:29`
+- `.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook.md:57`
+- `.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/auth-failure.md:29`
 - `.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs:399` (backtick resolver semantics)
 - `.codex/config.toml:11`
 
@@ -51,7 +51,7 @@ None new this iteration. R1-P1-001 (residual `BACKTICK_PATH_UNRESOLVED` for `.cu
 
 #### R2-P2-001 -- CX-025 now prescribes `.codex/config.toml` with `mcp_servers`, while its root summary and the reference it cites still prescribe `.codex/settings.json` with `mcpServers`
 
-The repair rewrote the CX-025 scenario to the real Codex layout: `.codex/config.toml` and `mcp_servers` ([SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/built-in-tools/mcp-server-registration.md:14], `:29`, `:30`, `:40`, `:48`, `:72`). The repo's own `.codex/config.toml:11` carries `[mcp_servers.code_mode]`, so the scenario now matches reality, and `settings.json` (the old target) does not exist under `.codex/`. However, the two sibling surfaces were not touched: the package root summary still states `Expected signals: .codex/settings.json ... mcpServers` ([SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md:692], identical at `41302e72be` and at HEAD), and the reference the scenario itself points to for stub registration, `references/codex-tools.md` section "MCP Server Integration (codex mcp)", still shows `.codex/settings.json` with a `"mcpServers"` JSON block ([SOURCE: .skilled/skills/cli-external-orchestration/cli-codex/references/codex-tools.md:131] and `:139`). An operator who follows the root summary or the cited reference registers the stub in `settings.json`; the scenario's Step 1 (`cat .codex/config.toml`) then finds no entry and the run reports FAIL although the MCP surface works. Before the repair the same three surfaces agreed with each other, so the repair converted one shared wrong claim into a disagreement between surfaces.
+The repair rewrote the CX-025 scenario to the real Codex layout: `.codex/config.toml` and `mcp_servers` ([SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/built-in-tools/mcp-server-registration.md:14], `:29`, `:30`, `:40`, `:48`, `:72`). The repo's own `.codex/config.toml:11` carries `[mcp_servers.code_mode]`, so the scenario now matches reality, and `settings.json` (the old target) does not exist under `.codex/`. However, the two sibling surfaces were not touched: the package root summary still states `Expected signals: .codex/settings.json ... mcpServers` ([SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md:692], identical at `41302e72be` and at HEAD), and the reference the scenario itself points to for stub registration, `references/codex-tools.md` section "MCP Server Integration (codex mcp)", still shows `.codex/settings.json` with a `"mcpServers"` JSON block ([SOURCE: .skilled/skills/system-cli-orchestration/cli-codex/references/codex-tools.md:131] and `:139`). An operator who follows the root summary or the cited reference registers the stub in `settings.json`; the scenario's Step 1 (`cat .codex/config.toml`) then finds no entry and the run reports FAIL although the MCP surface works. Before the repair the same three surfaces agreed with each other, so the repair converted one shared wrong claim into a disagreement between surfaces.
 
 - claim: The CX-025 path correction exceeded a pure path fix (also renamed the config key) and was not propagated to the root summary or the cited reference, so the package now gives contradictory registration instructions.
 - evidenceRefs: `mcp-server-registration.md:29`, `:48`; `manual-testing-playbook.md:692`; `codex-tools.md:139`; `.codex/config.toml:11`; `git diff --stat 41302e72be..HEAD -- .../cli-codex/manual-testing-playbook/manual-testing-playbook.md` (empty); `ls .codex/` (no settings.json).
@@ -76,7 +76,7 @@ The repair rewrote the CX-025 scenario to the real Codex layout: `.codex/config.
 
 ## Proof Runs
 
-Per-package strict validators (`.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package .skilled/skills/cli-external-orchestration/<pkg>/manual-testing-playbook`): all seven packages exit 0, violations 0, warnings 1 each. Backticked-path warnings: 0 for six packages; cli-cursor keeps the single known `.cursor/worktrees.json` warning that is R1-P1-001. The resolver accepts only a directory path, so bare package ids exit 2 at `validate-playbook-package.cjs:665`; the full-path form above is the one that passes.
+Per-package strict validators (`.skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --strict --package .skilled/skills/system-cli-orchestration/<pkg>/manual-testing-playbook`): all seven packages exit 0, violations 0, warnings 1 each. Backticked-path warnings: 0 for six packages; cli-cursor keeps the single known `.cursor/worktrees.json` warning that is R1-P1-001. The resolver accepts only a directory path, so bare package ids exit 2 at `validate-playbook-package.cjs:665`; the full-path form above is the one that passes.
 
 ## Traceability Checks
 

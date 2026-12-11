@@ -188,9 +188,9 @@
         "source": "derived"
       }
     ],
-    "causal_summary": "Migrate graph-metadata.manual.* (depends_on/related_to) into typed edges.* across the ~10 fleet roots that carry it, reconcile the live cli-external-orchestration drift, and add an unknown-key lint so manual.* cannot silently return. Routing-changing; gated behind the 006 routing-accuracy CI gate.",
+    "causal_summary": "Migrate graph-metadata.manual.* (depends_on/related_to) into typed edges.* across the ~10 fleet roots that carry it, reconcile the live system-cli-orchestration drift, and add an unknown-key lint so manual.* cannot silently return. Routing-changing; gated behind the 006 routing-accuracy CI gate.",
     "created_at": "2026-07-29T08:00:25.630Z",
-    "last_save_at": "2026-10-07T18:13:31.158Z",
+    "last_save_at": "2026-12-11T15:09:00.655Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -199,13 +199,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:384ec2e94da3aae5351f04558cdd113dcca84d2ca23cb9aa2e7b992a689a2339",
+    "source_fingerprint": "sha256:f7c56e630c8a0fed1fd5d6c6ef24c678f0b5fac6ebe082f399804eb2ad8c21b1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b13b0208bdc4227036a2570b0f8e02eb92f66d60d61979cb227a06c285c028e9",
-      "plan.md": "044502531a0b9937ac8080c5b8f319eb4f565c52bb839bd0256d49366866ad86",
-      "tasks.md": "9948b6a10883e5b597468d74309148abef95b50674d3b0092f587183b0a49355",
-      "implementation-summary.md": "7efc2e6df30ddbb0b8ae952359a2c77daf7436073b6a830424348d3761556956"
+      "spec.md": "19a72749a41fccdebeb71005776450bfd564919b1ed98dfde13e16225d1aa65c",
+      "plan.md": "77bb746d4ff3c7453be1447f0f70f69d4944620e2729f75c8ff6e3a9637cb3f8",
+      "tasks.md": "647ed26aef47e8c69774d19c33374195eae61a33f3c9a2b75a5f048521928071",
+      "implementation-summary.md": "be76c81b9e1be0bbd8af2972aeb1406931bed354699e75b17f2152cba0532443"
     },
     "last_active_child_id": null,
     "last_active_at": null

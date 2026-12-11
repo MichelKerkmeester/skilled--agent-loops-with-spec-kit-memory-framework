@@ -83,8 +83,7 @@ Every finding's truth was re-derived before its edit: the seven-CLI count from t
 |----------|-----|
 | Applied the eight mechanical findings now, deferred the five restructures | The restructures need their own checked pass per the 045/046 doctrine, and the review scored each only medium |
 | "of the six" became "of the seven" rather than naming a subset | The seven-CLI count is the section's own; it makes the roster read one way |
-| The jev mention became its own sentence in the Orchestrating introduction | The 491-character hub paragraph would break the 500-character prose wall; a one-sentence paragraph cannot |
-| The glance Two-hubs slot became the source-root fact | Its jev and orca facts moved to their owning sections, freeing the slot for the bigger source-root fact |
+| The glance Two-hubs slot became the source-root fact | Its orca fact moved to its owning section, freeing the slot for the bigger source-root fact |
 | The version claim narrowed to skill definitions | 15 of 15 skill definitions carry the field; several agents and commands do not, and the changelog itself was the counterexample the reviewer caught |
 | Seven extra blanks deleted, not only the reviewer's cited six | The divider before the Design section sat behind the same double blank; the reviewer's own one-blank rule covers it |
 <!-- /ANCHOR:decisions -->

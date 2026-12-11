@@ -69,7 +69,7 @@ N/A: phase 001 measures the baseline for every list, this one included, before a
 ## 3. SCOPE
 
 ### In Scope
-- Rewrite the 99 files in `../scratch/lists/012.txt`: the changelog folders of `sk-prompt` (31), `cli-classifier` (29), `mcp-code-mode` (19), `cli-orca` (11) and `system-skilled-doctor` (9).
+- Rewrite the 99 files in `../scratch/lists/012.txt`: the changelog folders of `sk-prompt` (31), `mcp-code-mode` (19), `cli-orca` (11) and `system-skilled-doctor` (9).
 - Rerun any file the driver restored, then record why any file still fails.
 
 ### Out of Scope

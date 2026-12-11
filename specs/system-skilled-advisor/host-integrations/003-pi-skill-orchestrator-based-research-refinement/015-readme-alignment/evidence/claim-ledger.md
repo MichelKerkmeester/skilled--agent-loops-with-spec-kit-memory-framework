@@ -16,8 +16,8 @@ Four read-only Opus agents checked 404 claims in the root README: 69 in lines 1-
 | Line | Claim before | Source that decided it | Fix | Recheck |
 |------|--------------|------------------------|-----|---------|
 | 60 | The daemon "renders a one-line brief" | `runtime/lib/render.ts:446-449` appends a `Directives:` block to the route line | "renders its pick as a one-line route" | read of the new line |
-| 66 | Runtimes "can dispatch five more AI CLIs" | `cli-external-orchestration/mode-registry.json` lists seven modes | Seven CLI bridges dispatch other AI CLIs | R23 |
-| 70, 806 | "Every skill refuses to call itself" | `cli-external-orchestration/SKILL.md:37,188`: `cli-pi` may dispatch Pi from inside Pi | Every bridge but `cli-pi` refuses, and lineages and dispatch stacks stay bounded | R23 |
+| 66 | Runtimes "can dispatch five more AI CLIs" | `system-cli-orchestration/mode-registry.json` lists seven modes | Seven CLI bridges dispatch other AI CLIs | R23 |
+| 70, 806 | "Every skill refuses to call itself" | `system-cli-orchestration/SKILL.md:37,188`: `cli-pi` may dispatch Pi from inside Pi | Every bridge but `cli-pi` refuses, and lineages and dispatch stacks stay bounded | R23 |
 | 80, 1037 | 32 command entry points | `git ls-files .skilled/commands` gives 33 grouped plus 3 root, 36 in all | 36 | R01 |
 | 80 | "Code Mode MCP single-tool interface" | `mcp-code-mode/mcp-server/index.ts:214-323` registers seven tools, and section 12 already says so | "the Code Mode MCP server" | read of the new line |
 | 145, 371 | `specs/###-feature/` and `specs/022-big-feature/` | `AGENTS.md` section 6 and README line 247 use `specs/<track>/<###-name>/` | Track level added | read of the new lines |

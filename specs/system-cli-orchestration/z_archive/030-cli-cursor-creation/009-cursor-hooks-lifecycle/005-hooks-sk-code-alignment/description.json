@@ -1,0 +1,30 @@
+{
+  "level": "2",
+  "specFolder": "system-cli-orchestration/z_archive/030-cli-cursor-creation/009-cursor-hooks-lifecycle/005-hooks-sk-code-alignment",
+  "description": "The operator asked directly: \"make sure all hook code aligns with sk-code code-skilled standards.\" `sk-code`'s `code-skilled` surface packet is the",
+  "keywords": [
+    "operator",
+    "asked",
+    "directly",
+    "sure",
+    "hook",
+    "code",
+    "aligns",
+    "sk-code",
+    "code-skilled",
+    "standards",
+    "surface",
+    "packet"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.673Z",
+  "specId": "005",
+  "folderSlug": "hooks-sk-code-alignment",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "030-cli-cursor-creation",
+    "009-cursor-hooks-lifecycle"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

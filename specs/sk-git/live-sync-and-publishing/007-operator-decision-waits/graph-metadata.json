@@ -208,7 +208,7 @@
     ],
     "causal_summary": "A session opened and merged two pull requests the operator never chose",
     "created_at": "2026-12-01T05:20:38Z",
-    "last_save_at": "2026-12-09T16:10:47.266Z",
+    "last_save_at": "2026-12-11T15:09:03.020Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,14 +219,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e8bd6c1f0a08260dcb6b908422b0a8c4bbeb0baf223fbb7683c2d5a5d941d4d1",
+    "source_fingerprint": "sha256:3a642feee59115d69b31ebf691dfab429d5231763caaaa9b510c123888b34092",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "50aed6bd0d77afff26a07b7b2d95f3489d80241a6e74146180c3d50c69de8d98",
       "plan.md": "4a27d42344d57ea7bbbb119164b34f98d6fb5ae30b8935939b056d0b4f93404b",
       "tasks.md": "5fa457d802896018fb829654958e3b79c84ac13396dcb8d345c1682b3accd4a2",
       "decision-record.md": "9145196735dddb825ba04109de2dcf6a056ba4fce4e6dcf9decbd23f2b68ec27",
-      "implementation-summary.md": "75fadaae878e8d88d6978a3a1d0f684b1a2a29ed438c463d569f9280c64776a1"
+      "implementation-summary.md": "d0ded95692ddff01bb641c1a24bf45e51af3f5f77d24dd3f4da3aa502840cf74"
     },
     "last_active_at": null
   }

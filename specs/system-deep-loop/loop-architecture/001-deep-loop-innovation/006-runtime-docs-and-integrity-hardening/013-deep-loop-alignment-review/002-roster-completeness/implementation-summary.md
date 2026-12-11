@@ -45,7 +45,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## 2. WHAT WAS BUILT
 
-Every prose roster in the three hubs now names the executor kinds the code registers. `.opencode/skills/cli-external-orchestration/ROUTER.md` names the seventh kind in its opening parenthetical, its leaf bullets and its disambiguation rule rather than only in its machine block; its SKILL.md no longer says six modes in one line and seven in four others; both deep-loop protocols carry an adapter list sourced to `EXECUTOR_KINDS`; and the runtime fan-out catalog lists every kind instead of claiming three and naming one of them twice. Counts that a registry owns now point at the registry. Both compiled contracts are regenerated for the protocol digests they carry.
+Every prose roster in the three hubs now names the executor kinds the code registers. `.opencode/skills/system-cli-orchestration/ROUTER.md` names the seventh kind in its opening parenthetical, its leaf bullets and its disambiguation rule rather than only in its machine block; its SKILL.md no longer says six modes in one line and seven in four others; both deep-loop protocols carry an adapter list sourced to `EXECUTOR_KINDS`; and the runtime fan-out catalog lists every kind instead of claiming three and naming one of them twice. Counts that a registry owns now point at the registry. Both compiled contracts are regenerated for the protocol digests they carry.
 <!-- /ANCHOR:what-built -->
 
 ---

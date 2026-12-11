@@ -58,7 +58,7 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/tests/activity.vitest.ts",
-      ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md"
+      ".skilled/skills/system-skilled-bots/runtime/lib/README.md"
     ],
     "entities": [
       {
@@ -176,9 +176,9 @@
         "source": "derived"
       },
       {
-        "name": "THIRD_PARTY_NOTICES.md",
+        "name": "README.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
         "source": "derived"
       },
       {
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "The status index already holds a row for every run, delivery and needs-you item, but nothing shows them as a timeline: `bots status` prints one line per bot and one line per open item, so a reader cannot tell what is waiting, what is running and what ended without reading three surfaces [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:470]",
     "created_at": "2026-11-25T07:13:37Z",
-    "last_save_at": "2026-12-03T16:19:28.484Z",
+    "last_save_at": "2026-12-11T15:09:19.178Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,11 +219,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:7152e217831330cad1071dca506c1fd40f619e8e14e76097927ecfd4e9124f00",
+    "source_fingerprint": "sha256:1f1f1b5062a4a5b940027250f6befca9e53e18498a9754bc198f72837d8365db",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "a922b811eb022f5b6d5c8709e90e934d6bd547fa5a2c0a0d68d402d5a51d3b29",
-      "plan.md": "9be8e6f8c6b6da309e987fcd0a6281b62097e1583030c2ceab000d9fc17dd6c4",
+      "plan.md": "b53edc75551fd471698d554dafd050b822c62ece21002cdc097859fa186fb37a",
       "tasks.md": "27d16d6c4d7973d6dbb84debfe1ed6b9751b8bac19d06420aba6cc4fd847aab1",
       "implementation-summary.md": "aefb2ff2b3a305466a57eaee2af69981c54d0fe177340903144f92c6fdec950d"
     },

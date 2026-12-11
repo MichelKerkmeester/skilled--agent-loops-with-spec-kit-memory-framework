@@ -12,13 +12,13 @@
 
 - Hermes deliberately keeps provider configuration, trust, plugins, MCP servers and shell hooks at `~/.hermes/`, while the project folder supplies only the surfaces Hermes can discover. Its documented MCP command still names `.opencode/bin/mcp-code-mode-launcher.cjs`, so an operator-level Hermes registration is an absolute dependency on the old project-relative path unless the registration is rewritten. (`.hermes/SYNC.md:8-16`, `.hermes/SYNC.md:37-44`)
 
-- OpenCode’s documented user-level fallback has two distinct external paths: `~/.opencode/agents/<slug>.md` for user agents and `~/.opencode/state/<session_id>/messages.jsonl` for session state. These are not repository files, so a source-root move cannot relocate or rewrite them. (`.opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:35-36`, `.opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:383-385`)
+- OpenCode’s documented user-level fallback has two distinct external paths: `~/.opencode/agents/<slug>.md` for user agents and `~/.opencode/state/<session_id>/messages.jsonl` for session state. These are not repository files, so a source-root move cannot relocate or rewrite them. (`.opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:35-36`, `.opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:383-385`)
 
 - The repository installs its standalone Git hook through a path computed from the checkout’s `.opencode/hooks/git` directory, and the machine-wide prepare-commit hook computes its allocator path under `$REPO_ROOT/.opencode/skills/sk-git`. A global `core.hooksPath` or an installed absolute symlink can continue invoking the old checkout/path after the repository move. (`.opencode/hooks/git/install-hooks.sh:5-18`, `.opencode/scripts/git-hooks/prepare-commit-msg:39-49`)
 
 ### Classification
 
-- `manual` — user-global Codex, Hermes, Pi, OpenCode and Git state is outside the repository and needs an operator-owned inventory and decision. (`.codex/SYNC.md:16-18`, `.hermes/SYNC.md:8-16`, `.pi/SYNC.md:30-35`, `.opencode/skills/cli-external-orchestration/cli-opencode/references/agent-delegation.md:35-36`)
+- `manual` — user-global Codex, Hermes, Pi, OpenCode and Git state is outside the repository and needs an operator-owned inventory and decision. (`.codex/SYNC.md:16-18`, `.hermes/SYNC.md:8-16`, `.pi/SYNC.md:30-35`, `.opencode/skills/system-cli-orchestration/cli-opencode/references/agent-delegation.md:35-36`)
 
 - `blocker` — any installed absolute hook or MCP registration that still names the old checkout/path can fail before repository-local compatibility links are reached. The repository documents the old path in both the hook installer and Hermes MCP command. (`.opencode/hooks/git/install-hooks.sh:5-18`, `.hermes/SYNC.md:37-44`)
 

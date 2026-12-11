@@ -70,7 +70,7 @@ Traceability lens over the changed surfaces: do REQ-001 to REQ-006 and frozen de
 - **skill_agent (overlay): notApplicable.** `spec.md` D6 records that no skill changelog owns these files; `rg` over `.skilled/skills` for the guard, sync, the new failure strings and the README block found no skill doc restating the changed behavior.
 - **agent_cross_runtime (overlay): notApplicable.** `rg` over every runtime's `agents/` directory (`.opencode`, `.claude`, `.codex`, `.pi`, `.cursor`, `.devin`, `.hermes`) for the guard, sync, `authored-missing` and `What Adapting` returned nothing; no agent definition or mirror was changed by these commits.
 - **feature_catalog_code (overlay): partial.** The `bin/README.md` CLI catalog drift is R3-P2-001; `lib/README.md` describes the layout and the generated root correctly and needs no change.
-- **playbook_capability (overlay): notApplicable.** No playbook references the changed behavior; the only skill-tree hit is a cli-classifier benchmark report that records observed CLI output rather than documenting the capability.
+- **playbook_capability (overlay): notApplicable.** No playbook references the changed behavior; the only skill-tree hit is a benchmark report that records observed CLI output rather than documenting the capability.
 
 ## Ruled Out
 

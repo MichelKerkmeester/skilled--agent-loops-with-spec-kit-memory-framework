@@ -54,13 +54,13 @@
       "scratch/rescan-references.py",
       ".opencode/commands/scripts/validate-command-references.cjs",
       ".opencode/plugins/tests/opencode-goal-capabilities.test.cjs",
-      ".opencode/skills/system-skill-advisor/hooks/skill-advisor-hook-validation.md",
-      "templates/changelog/README.md",
       "scratch/census-baseline.json",
       ".opencode/skills/sk-doc/shared/scripts/reference_checker.py",
       "scratch/freeze-baseline.tsv",
       "scratch/batch-manifests/base-sha.txt",
-      "scratch/generators-wave-a-before.txt"
+      "scratch/generators-wave-a-before.txt",
+      "scratch/keep-list.tsv",
+      "scratch/census-728-map-compat.json"
     ],
     "entities": [
       {
@@ -142,12 +142,6 @@
         "source": "derived"
       },
       {
-        "name": "skill-advisor-hook-validation.md",
-        "kind": "doc",
-        "path": ".opencode/skills/system-skill-advisor/hooks/skill-advisor-hook-validation.md",
-        "source": "derived"
-      },
-      {
         "name": "census-baseline.json",
         "kind": "config",
         "path": "scratch/census-baseline.json",
@@ -178,6 +172,18 @@
         "source": "derived"
       },
       {
+        "name": "keep-list.tsv",
+        "kind": "file",
+        "path": "scratch/keep-list.tsv",
+        "source": "derived"
+      },
+      {
+        "name": "census-728-map-compat.json",
+        "kind": "config",
+        "path": "scratch/census-728-map-compat.json",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -200,17 +206,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "After phase 007 moves the authored tree, 2,963 tracked files still name it by its old path: 2,938 mechanical rows in map C carrying 15,648 matching lines plus 27 authored runtime files in map B",
     "created_at": "2026-09-16T17:54:09Z",
-    "last_save_at": "2026-11-10T05:48:20.666Z",
+    "last_save_at": "2026-12-11T15:09:23.194Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +221,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:466ee94de3ea8ce0899d58898b09fa884927138ca0a40985c5012d23e37b6903",
+    "source_fingerprint": "sha256:da140436c0b63429e531a188876a10efcc8746d355ef924ea59058b9ab82ccf7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "1a8243464e7a4d279662243a35565fd948e1402ba9b63cff082db52ec802ea30",
-      "plan.md": "196a52b3ee05443ac13e3e5ca3e90eb7bcf57dc320b40f7329c41b45a13f4933",
-      "tasks.md": "50d60081a0509389558455878a82b9ac9df1c804ba7f47b15ffc88a9f703fdf7",
+      "plan.md": "80ac37aa3bb78b9e3a177b46d393dce4562e06315c704a6f11508d453fca69ed",
+      "tasks.md": "6fbf587d68ae4de3bd7b051ddce3d0c10e5486b3fe2caf495964577bf22506e5",
       "implementation-summary.md": "b2f9956c3f43aa2bee180133e243755e60fa1c50456c6bbbf174463ce7f677e6"
     },
     "last_active_at": null

@@ -48,9 +48,7 @@
       ".pi/models.json",
       ".github/workflows/spec-kit-check.yml",
       ".github/workflows/sk-doc-script-tests.yml",
-      ".skilled/skills/system-skill-advisor/runtime/vitest.config.ts",
       ".github/workflows/advisory-checks.yml",
-      ".skilled/skills/system-spec-kit/runtime/scripts/run-tests-sharded.mjs",
       "research/lineages/opencode-go/research.md",
       "research/lineages/pi-llmgateway/research.md",
       "specs/system-speckit/repo-operations/002-ci-workflow-efficiency/004-setup-caching-provisioning/decision-record.md"
@@ -105,21 +103,9 @@
         "source": "derived"
       },
       {
-        "name": "vitest.config.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skill-advisor/runtime/vitest.config.ts",
-        "source": "derived"
-      },
-      {
         "name": "advisory-checks.yml",
         "kind": "config",
         "path": ".github/workflows/advisory-checks.yml",
-        "source": "derived"
-      },
-      {
-        "name": "run-tests-sharded.mjs",
-        "kind": "file",
-        "path": ".skilled/skills/system-spec-kit/runtime/scripts/run-tests-sharded.mjs",
         "source": "derived"
       },
       {
@@ -199,11 +185,23 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The operator waits minutes on automated tests and CI workflows after most changes",
     "created_at": "2026-11-12T07:29:39Z",
-    "last_save_at": "2026-11-12T07:57:51.885Z",
+    "last_save_at": "2026-12-11T10:21:54.935Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -213,10 +211,10 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:338eb9690e92f96adb9adbf1d0cccea85dc63f7657a3fd2babdc07ca1f247a57",
+    "source_fingerprint": "sha256:093b7ba00c60f072c2482178d97cef7d7e7fdebea42852ad0130baa48b953af7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "c36559da3ccc2f1a765cd1c4f3c60495cb8c32f97ee9bd08ea17c874213b9b00",
+      "spec.md": "3a45d3c334888cccb54dab19b17791557d9001550be30baf97b166d6dff79634",
       "plan.md": "2352ca7f1227c810083dfcfc030f4427fc7dd0421e7e4e9c4f8ca42117412549",
       "tasks.md": "07bb6ae7109e782e59868c717877697379381306093e33ca3d92f998465f27c7",
       "implementation-summary.md": "e2185d6b6eb869b0b07e6147a257d053b6823ae3e499a8b656ab398ba16bfff7",

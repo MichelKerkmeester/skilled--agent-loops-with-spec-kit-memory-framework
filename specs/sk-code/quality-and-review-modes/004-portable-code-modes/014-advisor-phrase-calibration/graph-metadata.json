@@ -42,15 +42,7 @@
       "tasks.md",
       "acceptance-criteria.md",
       "decision-record.md",
-      "implementation-summary.md",
-      ".skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py",
-      ".skilled/skills/system-skill-advisor/runtime/tests/scorer/declared-phrase-specificity.vitest.ts",
-      ".skilled/skills/system-skill-advisor/runtime/tests/python/test_skill_advisor.py",
-      ".skilled/skills/system-skill-advisor/runtime/tests/scorer/fixtures/harder-intent-prompt-corpus.ts",
-      ".skilled/skills/system-skill-advisor/runtime/tests/parity/fixtures/local-native-approved-divergences.json",
-      ".skilled/skills/system-skill-advisor/changelog/v0.17.15.0.md",
-      ".skilled/skills/system-skill-advisor/SKILL.md"
+      "implementation-summary.md"
     ],
     "entities": [
       {
@@ -87,54 +79,6 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "explicit.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skill-advisor/runtime/lib/scorer/lanes/explicit.ts",
-        "source": "derived"
-      },
-      {
-        "name": "skill_advisor.py",
-        "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py",
-        "source": "derived"
-      },
-      {
-        "name": "declared-phrase-specificity.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skill-advisor/runtime/tests/scorer/declared-phrase-specificity.vitest.ts",
-        "source": "derived"
-      },
-      {
-        "name": "test_skill_advisor.py",
-        "kind": "file",
-        "path": ".skilled/skills/system-skill-advisor/runtime/tests/python/test_skill_advisor.py",
-        "source": "derived"
-      },
-      {
-        "name": "harder-intent-prompt-corpus.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skill-advisor/runtime/tests/scorer/fixtures/harder-intent-prompt-corpus.ts",
-        "source": "derived"
-      },
-      {
-        "name": "local-native-approved-divergences.json",
-        "kind": "config",
-        "path": ".skilled/skills/system-skill-advisor/runtime/tests/parity/fixtures/local-native-approved-divergences.json",
-        "source": "derived"
-      },
-      {
-        "name": "v0.17.15.0.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skill-advisor/changelog/v0.17.15.0.md",
-        "source": "derived"
-      },
-      {
-        "name": "SKILL.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skill-advisor/SKILL.md",
         "source": "derived"
       },
       {
@@ -196,11 +140,59 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Test Files",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Sync Hermes",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Verification Checklist",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Acceptance Criteria",
+        "kind": "proper_noun",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The skill advisor's explicit-author lane scores every declared phrase that the prompt mentions, reading a skill's graph-metadata `intentsignals` and its SKILL.md keyword list one after the other with no check for repeats",
     "created_at": "2026-10-27T22:30:26Z",
-    "last_save_at": "2026-11-10T05:20:47.404Z",
+    "last_save_at": "2026-12-11T15:08:52.649Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,13 +203,13 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2c305f4c2186bd1bcc2c9ad7e674d0cf2bca23c1ebce18771e6905874d1d2171",
+    "source_fingerprint": "sha256:dc1826b88e8621cb100a0aafa1e70918c9925c608ff27a2075781f1e760412ed",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "36614a4c09fb04b5ab05641dc4c65280b41c5e4476eddbfc687b09abe761cb01",
       "plan.md": "a27a54671e79aa185746dcb3777238661b9711f408d1f62de85ad1537984afc1",
       "tasks.md": "7bd23918d9a70512a9ab2cf6ac7aa0061501bcf35acddcf2926650f2599eea08",
-      "decision-record.md": "82e5f3dbf670cab01f9a75c282728d5a342c1786a5b99556ec5cad65846cc19b",
+      "decision-record.md": "5e3319edd894602315725ff6b60e997ce2ea386f6c27f2703792c1c5a6661136",
       "implementation-summary.md": "6122ff9b29294e40e4d4a17445d1825fd72f1da4995d5f0a36a68a9a70e191e4"
     },
     "last_active_at": null

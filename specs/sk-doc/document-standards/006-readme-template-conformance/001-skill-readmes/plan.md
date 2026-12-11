@@ -68,7 +68,7 @@ Each writer reads its skill's `SKILL.md`, router, registry and folders, then wri
 - **A**: `system-spec-kit` (716 lines).
 - **B**: `sk-git` and `system-skill-advisor` (609 lines).
 - **C**: `sk-doc`, `sk-prompt` and `sk-code` (713 lines).
-- **D**: `mcp-code-mode`, `mcp-tooling`, `cli-external-orchestration` and `cli-classifier` (650 lines).
+- **D**: `mcp-code-mode`, `mcp-tooling` and `system-cli-orchestration` (650 lines).
 - **E**: `system-skilled-doctor`, `system-deep-loop`, `cli-orca` and the new `sk-design` README.
 
 ### Writer Brief Constraints

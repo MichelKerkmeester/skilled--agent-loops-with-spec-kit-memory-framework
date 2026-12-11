@@ -18,7 +18,7 @@ Review of phase parent `.opencode/specs/sk-doc/019-skill-routing-refactor/030-mo
 ## 4. NON-GOALS
 - Implementing renames or remediations during review (observation-only).
 - Re-running full Lane C gate matrix as a ship gate inside this lineage.
-- Reviewing cli-external-orchestration / mcp-tooling / system-deep-loop hubs.
+- Reviewing system-cli-orchestration / mcp-tooling / system-deep-loop hubs.
 - Rewriting historical changelog/benchmark archive prose.
 
 ## 5. STOP CONDITIONS

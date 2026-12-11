@@ -77,7 +77,7 @@ A runtime, a gate or a consumer names a path. Under the chosen layout that path 
 
 | Reader | What it needs | Evidence |
 |--------|---------------|----------|
-| opencode runtime | Plugins by a flat glob, every skill, agents, the `code_mode` launcher and the `@opencode-ai/plugin` dependency | `.opencode/plugins/README.md:16`, `.opencode/skills/cli-external-orchestration/cli-opencode/README.md:47`, `.opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md:214`, `opencode.json:10-19`, `.opencode/package.json:3-5` |
+| opencode runtime | Plugins by a flat glob, every skill, agents, the `code_mode` launcher and the `@opencode-ai/plugin` dependency | `.opencode/plugins/README.md:16`, `.opencode/skills/system-cli-orchestration/cli-opencode/README.md:47`, `.opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md:214`, `opencode.json:10-19`, `.opencode/package.json:3-5` |
 | Root discovery | The sentinel file, and a literal `.opencode` segment for the fallback hoist | `.opencode/skills/system-spec-kit/shared/workspace/repo-root.mjs:27`, `:38-46` |
 | MCP launcher | A server path built from literal `.opencode` segments | `.opencode/bin/mcp-code-mode-launcher.cjs:19-28` |
 | Devin | A native scan of `.opencode/skills/` with no mirror | `.devin/SYNC.md:20`, `:39` |
@@ -383,7 +383,7 @@ Parent D3 gives the layout, the cutover order and the contract files a second mo
 | R3 | Rule on every finding: accept and amend, reject with evidence, or defer to a named task in a later phase | Orchestrator on Opus | An adjudication table in `decision-record.md`, one row per finding |
 | R4 | Apply the accepted amendments, re-validate, and set ADR-001 to ADR-003 to Accepted | Orchestrator on Opus | `decision-record.md`, `validate.sh` output |
 
-R2's dispatch shape follows the cli-codex contract: the model and effort mapping (`.opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:227`), the read-only sandbox for review (`:269`), stdin from `/dev/null` (`:272`) and the child waiver (`:284`). `gpt-5.6-sol` is the roster's model for verification and review (`.opencode/skills/cli-external-orchestration/cli-codex/references/providers-and-models.md:53`). Run it from the worktree root with `PHASE` set to this folder's path:
+R2's dispatch shape follows the cli-codex contract: the model and effort mapping (`.opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:227`), the read-only sandbox for review (`:269`), stdin from `/dev/null` (`:272`) and the child waiver (`:284`). `gpt-5.6-sol` is the roster's model for verification and review (`.opencode/skills/system-cli-orchestration/cli-codex/references/providers-and-models.md:53`). Run it from the worktree root with `PHASE` set to this folder's path:
 
 ```bash
 AI_SESSION_CHILD=1 codex exec --model gpt-5.6-sol -c model_reasoning_effort="xhigh" -c service_tier="fast" \
@@ -408,7 +408,7 @@ Parent D3 keeps judgment with the orchestrator and Opus (`../goal.md:48`). Bound
 | E3 | "Read-only. List every line of `.gitignore` that names `.opencode`, with its line number and whether it is a comment, an ignore rule or a negation. One markdown table. No commentary." | `evidence/gitignore-root-rules.md` | Row count equals `grep -c '\.opencode' .gitignore`, 62 on 2026-09-16 |
 | E4 | "Read-only. From `specs/system-speckit/runtime-and-release/001-system-speckit-v4/041-skilled-source-root-migration/002-per-runtime-reference-map/research/maps/map-a-symlinks.tsv`, output every row whose `class` column is `mechanical`, with the columns `link`, `raw_target`, `target_if_opencode_compat_kept` and `target_if_no_compat`. One markdown table. No commentary." | `evidence/hand-made-link-targets.md` | Row count equals 27 (`reconciliation.json:12`), and three rows are compared with the TSV |
 
-The dispatch shape follows the cli-pi contract: stdin from `/dev/null` (`.opencode/skills/cli-external-orchestration/cli-pi/SKILL.md:9`), `--offline` (`:17`), a provider-qualified model (`:21`), the read-only tool allowlist (`:165`) and the child waiver (`:217`). The gateway id is `llmgateway/deepseek-v4.1-flash`, which accepts `max` (`.opencode/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md:112`). Run from the worktree root, one unit at a time:
+The dispatch shape follows the cli-pi contract: stdin from `/dev/null` (`.opencode/skills/system-cli-orchestration/cli-pi/SKILL.md:9`), `--offline` (`:17`), a provider-qualified model (`:21`), the read-only tool allowlist (`:165`) and the child waiver (`:217`). The gateway id is `llmgateway/deepseek-v4.1-flash`, which accepts `max` (`.opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md:112`). Run from the worktree root, one unit at a time:
 
 ```bash
 AI_SESSION_CHILD=1 pi -p --offline --model llmgateway/deepseek-v4.1-flash --thinking max \

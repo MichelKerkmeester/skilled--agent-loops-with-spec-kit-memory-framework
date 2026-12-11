@@ -45,7 +45,7 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".opencode/skills/cli-external-orchestration/SKILL.md",
+      ".opencode/skills/system-cli-orchestration/SKILL.md",
       ".opencode/skills/mcp-tooling/SKILL.md",
       ".opencode/skills/sk-code/SKILL.md",
       ".opencode/skills/sk-design/SKILL.md",
@@ -81,7 +81,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/SKILL.md",
+        "path": ".opencode/skills/system-cli-orchestration/SKILL.md",
         "source": "derived"
       },
       {
@@ -201,7 +201,7 @@
     ],
     "causal_summary": "Bring the 7 parent hub SKILL.md files in this batch into full conformance with the parent-hub canon; each file is updated by a fresh GPT-5.6 LUNA MAX agent and independently verified by a fresh Sonnet-5 xhigh agent, then must pass its validator.",
     "created_at": "2026-07-14T04:25:49.673Z",
-    "last_save_at": "2026-10-07T18:12:30.982Z",
+    "last_save_at": "2026-12-11T15:08:58.901Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,12 +210,12 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:1ab57861e42c61440da27778ca9500c109a63934a3d14a60efde7f777d0d7317",
+    "source_fingerprint": "sha256:8f08383bc85ca0bdf472d932427348da21d3c597e65297055d67421080b90625",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "3be420bcee167888d42e68746dd2d717adad24a87a43e5bdb3b2f88bf3affaca",
+      "spec.md": "fd1453b853ead943711610da5f79923c154b88f52283edada6cbcf88031c0ea8",
       "plan.md": "0be7ea3a8999c1e1a0e88327177af4493b210b7b40f2d129ddd444cd75499c59",
-      "tasks.md": "cc2eb196b3b3b9389f0a93d748f204f31dce9b71d14f2c1bb1a4ca7da2db0341",
+      "tasks.md": "ddab69a4a134c6febf707cff4a8c63916fcaa1f259bef7e194a800da7ed26f8a",
       "implementation-summary.md": "136db261a3efdd75ee20f9b07efadd8b7e4e2cf53beb7136a4dd1ec86f431a84"
     },
     "last_active_child_id": null,

@@ -2,10 +2,10 @@
 
 I'll run scenario CL-006. First, STEP 0: the `Advisor:` line visible in this prompt's context is:
 
-`Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
+`Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.`
 
 Now reading the scenario file.Read the scenario. Now running the command block exactly as written, from the repo root.RESULT: PASS | scenario=CL-006 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `skill-advisor.cjs list-tools --format json \| python3 …` | 0 | `ok 9` | `ok 9` — manifest parity with `TOOL_DEFINITIONS` | yes |

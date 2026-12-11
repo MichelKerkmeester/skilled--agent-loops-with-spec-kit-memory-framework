@@ -1,0 +1,6 @@
+{"servingAuthority":"legacy","hubId":"system-cli-orchestration"}
+EXIT=
+{"servingAuthority":"legacy","hubId":"system-cli-orchestration"}
+EXIT=
+{"servingAuthority":"legacy","hubId":"system-cli-orchestration"}
+EXIT=

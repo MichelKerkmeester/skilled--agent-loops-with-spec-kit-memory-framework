@@ -65,8 +65,8 @@ The companion adds a three-turn marker recall check after restart. The recorded 
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork-conversation.md` | Created | Checks marker recall after a Codex session restart. |
-| `.skilled/skills/cli-external-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md` | Modified | Indexes the companion as CX-030. |
+| `.skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/session-continuity/session-resume-fork-conversation.md` | Created | Checks marker recall after a Codex session restart. |
+| `.skilled/skills/system-cli-orchestration/cli-codex/manual-testing-playbook/manual-testing-playbook.md` | Modified | Indexes the companion as CX-030. |
 | `spec.md` | Modified | Records the phase as Complete. |
 | `tasks.md` | Modified | Records task evidence and closeout status. |
 | `implementation-summary.md` | Created | Records the implementation and evidence. |

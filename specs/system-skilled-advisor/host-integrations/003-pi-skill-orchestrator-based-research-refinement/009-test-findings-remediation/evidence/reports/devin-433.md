@@ -1,7 +1,7 @@
 <!-- dispatch: devin 433; ledger: 2026-09-26T23:09:18Z 2026-09-26T23:10:15Z 0 57 -->
 
 STEP 0 noted. Reading the scenario file now.Verifying prerequisites: hook script exists, gtimeout absent, and I'm at the repo root.Running the full scenario block — setup, the three hook invocations without `gtimeout`, the first-line extraction, and the teardown — in one session so env state persists.RESULT: PASS | scenario=433 | runtime=devin
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 | 1 | `echo "$WORK" \| SPECKIT_CLAUDE_HOOK_TIMEOUT_MS=300 node "$HOOK"` | 0 | stderr telemetry `status:"fail_open"`, `durationMs:307`, `errorCode:"NONZERO_EXIT"`, `CLI fallback timed out`; first additionalContext line: `Advisor: outage (fail_open); route by hand: node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"<request>"}' --format json` | exit 0; `short:` first line starts with `Advisor: outage (fail_open); route by hand:` | yes |

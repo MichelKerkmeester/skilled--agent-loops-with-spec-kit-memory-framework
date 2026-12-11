@@ -89,7 +89,7 @@ Give the file a root-enumerating consumer — the fleet gate — and a hub-agnos
 - A pure core-schema validator: `command`, `ownerMode`, `description`, `argumentHint`, `userIntent{job, ownedSignals[]}`, `choreography[{order, skill, resource, action}]`; unknown extension fields legal; command ids and owned signals unique per file.
 - Fleet-gate integration for class-H roots: registry-bound owner modes, on-disk choreography resources, command definition files under `.opencode/commands/`, `COMMAND_METADATA_*` violation codes.
 - Contract flip: required for H, forbidden for S (entries bind to registry modes S lacks); overlay set now empty with the mechanism retained.
-- Authored files for six hubs (sk-design's existing file untouched): sk-doc 11 entries, system-deep-loop 8, sk-prompt 1, and `[]` for cli-external-orchestration, mcp-tooling, sk-code.
+- Authored files for six hubs (sk-design's existing file untouched): sk-doc 11 entries, system-deep-loop 8, sk-prompt 1, and `[]` for system-cli-orchestration, mcp-tooling, sk-code.
 - Scaffolder: the parent-hub path writes `[]`; canonical doc, SKILL.md workflow, and READMEs updated; tests extended.
 
 ### Out of Scope
@@ -106,7 +106,7 @@ Give the file a root-enumerating consumer — the fleet gate — and a hub-agnos
 | `.opencode/skills/sk-doc/create-skill/scripts/lib/skill-root-metadata-contract.cjs` | Modify | H-required, S-forbidden, overlay set emptied |
 | `.opencode/skills/sk-doc/create-skill/scripts/ci-skill-root-metadata.cjs` | Modify | Per-hub command-metadata validation with disk resolution |
 | `.opencode/skills/{sk-doc,system-deep-loop,sk-prompt}/command-metadata.json` | Create | Authored command surfaces (11 + 8 + 1 entries) |
-| `.opencode/skills/{cli-external-orchestration,mcp-tooling,sk-code}/command-metadata.json` | Create | Empty declarations |
+| `.opencode/skills/{system-cli-orchestration,mcp-tooling,sk-code}/command-metadata.json` | Create | Empty declarations |
 | `.opencode/skills/sk-doc/create-skill/scripts/init_skill.py` | Modify | Parent scaffold writes the empty declaration |
 | `.opencode/skills/sk-doc/create-skill/references/shared/skill-root-metadata-contract.md` | Modify | Matrix, rationale, violation codes, adding-a-root; version 1.1.0.0 |
 | `.opencode/skills/sk-doc/create-skill/SKILL.md`, `scripts/README.md`, `scripts/lib/README.md` | Modify | Workflow step and catalog rows |

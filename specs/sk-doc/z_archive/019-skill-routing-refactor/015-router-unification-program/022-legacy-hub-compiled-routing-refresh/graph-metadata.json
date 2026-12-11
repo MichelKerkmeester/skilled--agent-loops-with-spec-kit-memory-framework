@@ -19,8 +19,8 @@
     "trigger_phrases": [
       "legacy hub compiled routing refresh",
       "stale compiled manifests",
-      "system-deep-loop cli-external-orchestration routing",
-      "cli-external-orchestration stale manifest",
+      "system-deep-loop system-cli-orchestration routing",
+      "system-cli-orchestration stale manifest",
       "compiled-route-status all fresh",
       "legacy hub refresh plan",
       "system-deep-loop prior manifest",
@@ -39,7 +39,7 @@
       "stale",
       "manifests",
       "system-deep-loop",
-      "cli-external-orchestration",
+      "system-cli-orchestration",
       "manifest",
       "compiled-route-status",
       "fresh"
@@ -199,9 +199,9 @@
         "source": "derived"
       }
     ],
-    "causal_summary": "The class-H hubs `system-deep-loop` and `cli-external-orchestration` are serving routing through the legacy path with stale compiled manifests; `sk-prompt`, originally in this set, has since been refreshed to `compiled`/`fresh`",
+    "causal_summary": "The class-H hubs `system-deep-loop` and `system-cli-orchestration` are serving routing through the legacy path with stale compiled manifests; `sk-prompt`, originally in this set, has since been refreshed to `compiled`/`fresh`",
     "created_at": "2026-08-16T00:00:00Z",
-    "last_save_at": "2026-10-07T18:12:58.657Z",
+    "last_save_at": "2026-12-11T15:08:59.951Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,10 +210,10 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5045b317b48c561a40cacb8b1c277a003ad1db56fcb2cf05977848c532fcff0b",
+    "source_fingerprint": "sha256:94c88faff20d8ebc570a6fafd0cec9a862f50298d4db972781a73e290c18c396",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "05bede1dbdaaaf899630e4214d0cad5219b96a978783f96936e5185ac7d69299",
+      "spec.md": "5e2f624dc5b2927ecbebb786d47d0806a0f0a973976287bc550810e99c274084",
       "plan.md": "606f564b3990abee37c7c3d56e339a05b9764528ef129decda32c5b8afcb68db",
       "tasks.md": "afdd30d8094128f3abe78cc81b670be46bc17cc25fe6792faf8165b7957a0864",
       "implementation-summary.md": "dc7deb276706d9b3bf494c6494e4331e2832fb455da0819706b72c195c72bfcc"

@@ -111,7 +111,7 @@ The retired reasons come from the phase 14 diff: `auto_turn_cap_reached` and `wa
 ## Known Limitations
 
 1. **The live autonomy run is a SKIP.** The default model route returned a 402 daily-allowance error and no other model was substituted without approval, so AC-002 is Unmet. The harness run shows the counter at 12 with autonomy on, but it calls no model and so supports the claim without proving it.
-2. **The goal-hook playbook states a stale suite count.** `.skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md` says 152/152 on three lines where the suite now reports 155. The file is outside this phase's list, so it is left for the operator.
+2. **The goal-hook playbook states a stale suite count.** `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md` says 152/152 on three lines where the suite now reports 155. The file is outside this phase's list, so it is left for the operator.
 3. **`--budget 0` is rejected, not recorded.** The plugin and the command doc fail it with `INVALID_TOKEN_BUDGET`, as before, so the edge case in the spec that says it is recorded with a notice does not hold.
 4. **An unreadable record is not covered by a new test.** Resume reports it through the existing failure path, which this phase did not change.
 <!-- /ANCHOR:limitations -->

@@ -45,8 +45,8 @@ description: "Auto-generated research resource map from convergence evidence."
 
 | Path | Action | Status | Note |
 |------|--------|--------|------|
-| .skilled/skills/cli-external-orchestration/hub-router.json | Cited | OK | Citations=1; Iterations=1 |
-| .skilled/skills/cli-external-orchestration/mode-registry.json | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/hub-router.json | Cited | OK | Citations=1; Iterations=1 |
+| .skilled/skills/system-cli-orchestration/mode-registry.json | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/mcp-browser-use/hub-router.json | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/mcp-tooling/hub-router.json | Cited | OK | Citations=1; Iterations=1 |
 | .skilled/skills/sk-code/ROUTER.md | Cited | OK | Citations=1; Iterations=1 |

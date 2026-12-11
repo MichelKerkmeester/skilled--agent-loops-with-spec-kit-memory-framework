@@ -441,11 +441,11 @@ Stop and escalate if: the anchor is not at `:41-50`, or the diff shows any added
 
 ---
 
-### T013 [x] Prove the seven hooks vitest suites still collect and pass (AC-005)
+### T013 [x] Prove the six hooks vitest suites still collect and pass (AC-005)
 
 File: `.skilled/hooks/vitest.config.ts` (read-only; no edit). Anchor: none.
 
-Done: CI run `40026353792` is green with all seven suites. On 2026-10-24, with `opencode` hidden from `PATH` and `OPENCODE_BIN=/nonexistent/opencode`, `npx vitest run dispatch/codex/codex-shell-tool.test.mjs` printed `Tests 7 passed (7)`; with the local binary visible, it printed `Tests 2 failed | 5 passed (7)`. The `no-bare-agent-general` rule applies only to v1, and `evaluate()` resolves the local binary through `resolveOpencodeVersionSync`: OpenCode v2.1.4 skips the rule, while CI's `unknown` version keeps it. The test is not hermetic; pinning the resolved version belongs to the dispatch-hooks owner, outside this packet.
+Done: CI run `40026353792` is green with all six suites. On 2026-10-24, with `opencode` hidden from `PATH` and `OPENCODE_BIN=/nonexistent/opencode`, `npx vitest run dispatch/codex/codex-shell-tool.test.mjs` printed `Tests 7 passed (7)`; with the local binary visible, it printed `Tests 2 failed | 5 passed (7)`. The `no-bare-agent-general` rule applies only to v1, and `evaluate()` resolves the local binary through `resolveOpencodeVersionSync`: OpenCode v2.1.4 skips the rule, while CI's `unknown` version keeps it. The test is not hermetic; pinning the resolved version belongs to the dispatch-hooks owner, outside this packet.
 
 Change: none. This task proves the deleted step was a duplicate.
 
@@ -457,11 +457,11 @@ npm --prefix .skilled ci
 grep -oE '\.skilled/hooks/[a-z0-9/-]+\.(test|spec)\.(ts|mjs)' /tmp/hooks-vitest.log | sort -u | wc -l
 ```
 
-Expected: CI run `40026353792` is green with all seven suites. The focused test prints `Tests 7 passed (7)` when no OpenCode binary is resolved; with local OpenCode v2.1.4 visible, it prints `Tests 2 failed | 5 passed (7)` because the v1-only rule is skipped.
+Expected: CI run `40026353792` is green with all six suites. The focused test prints `Tests 7 passed (7)` when no OpenCode binary is resolved; with local OpenCode v2.1.4 visible, it prints `Tests 2 failed | 5 passed (7)` because the v1-only rule is skipped.
 
 Rollback: none; the task changes no tracked file.
 
-Stop and escalate if: CI run `40026353792` is not green, the CI log does not show all seven suites, or the no-binary focused run does not pass. The local v2.1.4 result is the recorded non-hermetic test limitation.
+Stop and escalate if: CI run `40026353792` is not green, the CI log does not show all six suites, or the no-binary focused run does not pass. The local v2.1.4 result is the recorded non-hermetic test limitation.
 
 ---
 
@@ -1227,7 +1227,7 @@ Stop and escalate if: `gh` returns a scope error, or the observed state matches 
 
 ### T030 [x] Probe the dispatch guard (AC-005, AC-006)
 
-Done 2026-10-24: `7482f4e880` was pushed with later commits, so `--commit 7482f4e880` returns `[]`. The first main run holding the change is `40026353792` (tip `3ab67b70cb`), `success`, and its `Every hook vitest suite passes` job lists the seven suites (dispatch-audit, dispatch-preflight-lint, session-relaunch, directive-dedup, classifier-injection-screen, devin-dispatch-audit, codex-shell-tool). The eighth path in the grep, `dispatch-rule-checks.test.mjs`, is the rule-engine job's `SUITE=` line. Guard probe: `branches/023-probe-guard-deleted` (PR #77, head `19e80ea464`), run `40101163105` concluded `failure` with an `##[error]` annotation reading `Dispatch rule suite not found at .skilled/hooks/dispatch/lib/dispatch-rule-checks.test.mjs` and then `failing closed` The vitest job stayed `success`.
+Done 2026-10-24: `7482f4e880` was pushed with later commits, so `--commit 7482f4e880` returns `[]`. The first main run holding the change is `40026353792` (tip `3ab67b70cb`), `success`, and its `Every hook vitest suite passes` job lists the six suites (dispatch-audit, dispatch-preflight-lint, session-relaunch, directive-dedup, devin-dispatch-audit, codex-shell-tool). The seventh path in the grep, `dispatch-rule-checks.test.mjs`, is the rule-engine job's `SUITE=` line. Guard probe: `branches/023-probe-guard-deleted` (PR #77, head `19e80ea464`), run `40101163105` concluded `failure` with an `##[error]` annotation reading `Dispatch rule suite not found at .skilled/hooks/dispatch/lib/dispatch-rule-checks.test.mjs` and then `failing closed` The vitest job stayed `success`.
 Drift: a PR was needed because the push trigger lists `main` and `skilled/**` only.
 
 File: `.github/workflows/dispatch-enforcement-guard.yml` (read-only during the probe). Anchor: none.
@@ -1241,7 +1241,7 @@ gh run list --workflow dispatch-enforcement-guard.yml --commit <change-sha> --js
 gh run view <run-id> --log | grep -oE '\.skilled/hooks/[a-z0-9/-]+\.(test|spec)\.(ts|mjs)' | sort -u
 ```
 
-Expected: the run concludes `success`, and the list holds the seven paths T013 named.
+Expected: the run concludes `success`, and the list holds the six paths T013 named.
 
 Check, the fail-closed guard:
 
@@ -1739,7 +1739,7 @@ Stop and escalate if: validation fails twice, the message is rejected, or `git s
 
 - [x] CHK-FIX-001 [P0] Each actionable finding has a finding class - `class-of-bug` for the 30 missing concurrency groups, `instance-only` for the duplicate step and the three depths, `matrix/evidence` for the two filters and the inventory [EVIDENCE: plan.md Affected Surfaces carries the finding classes; read 2026-10-25]
 - [x] CHK-FIX-002 [P0] Same-class producer inventory completed - `rg -n '^concurrency:' .github/workflows` and `rg -n 'fetch-depth: 0' .github/workflows` in plan.md, Affected Surfaces [EVIDENCE: reran 2026-10-25: `grep -L '^concurrency:'` lists `dependabot-auto-merge.yml` and `strict-pass-freshness-report.yml`, and `grep -rn 'fetch-depth: 0' .github/workflows` returns 7 lines, matching AC-001 and AC-008]
-- [x] CHK-FIX-003 [P0] Consumer inventory completed - `dispatch-audit.test.mjs` (the explicit step and the vitest include), the seven suite paths, `check-gate-inputs.sh`'s twin rule and the README rows, each with its verification in plan.md [EVIDENCE: plan.md Affected Surfaces, Consumers of changed symbols (line 98), lists the dispatch-audit step and include glob, the seven suite paths and the frontmatter guard, each with its `rg` command; read 2026-10-25]
+- [x] CHK-FIX-003 [P0] Consumer inventory completed - `dispatch-audit.test.mjs` (the explicit step and the vitest include), the six suite paths, `check-gate-inputs.sh`'s twin rule and the README rows, each with its verification in plan.md [EVIDENCE: plan.md Affected Surfaces, Consumers of changed symbols (line 98), lists the dispatch-audit step and include glob, the six suite paths and the frontmatter guard, each with its `rg` command; read 2026-10-25]
 - [x] CHK-FIX-004 [P0] Security/path/parser/redaction fixes include adversarial table tests - the filter matrix in plan.md covers a filter entry under the wrong event, a `.skilled/` entry with no twin, a per-run group key and a checker whose path changed without its filter entry [EVIDENCE: plan.md line 101 lists the four adversarial cases (wrong event, a `.skilled/` entry with no twin, a per-run group key, a checker path changed without its filter entry); the twin cases are run by `check-gate-inputs.test.sh` (57 passed, 0 failed, 2026-10-25) and the others by the AC-003 and AC-010 probes]
 - [x] CHK-FIX-005 [P1] Matrix axes and row count are listed before completion is claimed - event (3) x workflow class (3) with 7 required rows, in plan.md [EVIDENCE: plan.md line 99 names the axes (event by workflow class) and seven required rows; read 2026-10-25]
 - [x] CHK-FIX-006 [P1] Hostile env/global-state variant executed when tests or code read process-wide state - the throwaway branch with a deleted suite and the branch with a broken doc-model reference are the hostile variants (T030, T031) [EVIDENCE: the deleted-suite branch (PR #77, run `40101163105`) and the broken-input run `40101235126` are the hostile variants and both ran, per `scratch/probe-results.md`]

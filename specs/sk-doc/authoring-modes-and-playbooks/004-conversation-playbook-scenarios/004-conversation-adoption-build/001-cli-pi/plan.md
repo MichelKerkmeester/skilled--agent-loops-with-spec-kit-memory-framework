@@ -41,7 +41,7 @@ Write each scenario from `.skilled/skills/sk-doc/sk-create-manual-testing-playbo
 
 ### Definition of Done
 - [ ] All acceptance criteria met
-- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook` prints PASS with 0 violations
+- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook` prints PASS with 0 violations
 - [ ] Each live run's `result.json` reports every turn PASS and `repo.changed` false
 <!-- /ANCHOR:quality-gates -->
 
@@ -54,8 +54,8 @@ Write each scenario from `.skilled/skills/sk-doc/sk-create-manual-testing-playbo
 Scripted conversation scenarios
 
 ### Key Components
-- **PI-020** (`.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/session-lifecycle-bridges-conversation.md`): send a request, run `compact`, send a follow-up, then check the compaction audit line and that the follow-up still sees session state
-- **Pi goal hook** (`.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook-conversation.md`): bind a goal, send a later task, check the goal reached that later turn and survives a `restart`
+- **PI-020** (`.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/session-lifecycle-bridges-conversation.md`): send a request, run `compact`, send a follow-up, then check the compaction audit line and that the follow-up still sees session state
+- **Pi goal hook** (`.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook-conversation.md`): bind a goal, send a later task, check the goal reached that later turn and survives a `restart`
 
 ### Data Flow
 The runner reads the scenario's `json conversation` block, plays each `send` into a live pi session in a scratch project, runs each `check` after the turn, and writes `result.json` with per-turn verdicts.

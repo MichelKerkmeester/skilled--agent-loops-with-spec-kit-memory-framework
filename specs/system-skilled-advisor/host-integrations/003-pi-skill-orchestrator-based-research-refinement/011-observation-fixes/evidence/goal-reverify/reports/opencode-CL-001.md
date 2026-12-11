@@ -8,7 +8,7 @@ Step 3 matches. Now the extra casual-prompt run (`thanks`) through the same comp
 Hook ran fine (exit 0); my one-liner used `require` in ESM scope. Reading the captured stdout directly.
 All signals match. Verifying no repo writes, then cleaning up temp files before the report.
 RESULT: PASS | scenario=CL-001 | runtime=opencode
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.18 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

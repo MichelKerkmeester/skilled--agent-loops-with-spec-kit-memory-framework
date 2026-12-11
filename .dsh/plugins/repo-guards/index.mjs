@@ -4,7 +4,6 @@
 
 import { registerAskSurfaceGuard } from './adapters/ask-surface-guard.mjs';
 import { registerCompletionEvidence } from './adapters/completion-evidence.mjs';
-import { registerClassifierInjectionScreen } from './adapters/classifier-injection-screen.mjs';
 import { registerDecisionCapture } from './adapters/decision-capture.mjs';
 import { registerDispatchAudit } from './adapters/dispatch-audit.mjs';
 import { registerEnvSecretGuard } from './adapters/env-secret-guard.mjs';
@@ -57,7 +56,6 @@ export function apply(ctx, config = {}) {
   registerAskSurfaceGuard(ctx, options.askSurfaceGuard);
   registerTaskDispatchGuard(ctx, options.taskDispatchGuard);
   registerPostEditQuality(ctx, options.postEditQuality);
-  registerClassifierInjectionScreen(ctx, options.classifierInjectionScreen);
   registerOverlayGuard(ctx, options.overlayGuard);
   registerEnvSecretGuard(ctx, options.envSecretGuard);
   registerDecisionCapture(ctx, options.decisionCapture);

@@ -137,7 +137,7 @@ Real-tree gates, before and after (exit codes):
 | `command-catalog-mirror-check.cjs`, `agent-roster-mirror-check.cjs` | 0, 0 | 0, 0 |
 | `check-mcp-mutation-class.sh` | 0 (7 scripts) | 0 (21 scripts) |
 | `audit_descriptions.py`, `skill-graph-freshness.cjs`, `fable-mode-check.cjs` | 0, 0, 0 | 0, 0, 0 |
-| `parent-skill-check.cjs` on sk-code, sk-doc, sk-design, cli-external-orchestration, cli-classifier, mcp-tooling, system-deep-loop | all 0 | all 0 |
+| `parent-skill-check.cjs` on sk-code, sk-doc, sk-design, system-cli-orchestration, mcp-tooling, system-deep-loop | all 0 | all 0 |
 | `mcp-doctor.sh --json` | 1 (credential variables unset) | 1 (same) |
 | `release-update.cjs check --offline --json` | 0 | 0, unit keys in `kind:name` form |
 | Codex, Pi and Hermes mirror `--check` scripts, command-tree parity, contract drift, skill-root metadata, router vocabulary reach, journey proof | all 0 | all 0 |

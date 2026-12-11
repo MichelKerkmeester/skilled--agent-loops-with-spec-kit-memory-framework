@@ -45,8 +45,6 @@
       ".skilled/skills/system-spec-kit/runtime/cli/spec/suggest-subtracks.mjs",
       ".skilled/skills/system-spec-kit/runtime/cli/tests/rg-include-archive.vitest.ts",
       ".skilled/skills/system-spec-kit/graph-metadata.json",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json",
-      ".skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/scorer-eval-baseline.json",
       "scratch/build-evidence-code.md",
       "scratch/build-evidence-signals.md",
       "scratch/reproduce.txt",
@@ -108,18 +106,6 @@
         "name": "graph-metadata.json",
         "kind": "config",
         "path": ".skilled/skills/system-spec-kit/graph-metadata.json",
-        "source": "derived"
-      },
-      {
-        "name": "skill-graph.json",
-        "kind": "config",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json",
-        "source": "derived"
-      },
-      {
-        "name": "scorer-eval-baseline.json",
-        "kind": "config",
-        "path": ".skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/scorer-eval-baseline.json",
         "source": "derived"
       },
       {
@@ -199,11 +185,23 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The path recipe of `rg-wrapper.mjs` labels archived hits in text output, but its JSON record lists them as plain strings, as the block below shows",
     "created_at": "2026-11-14T06:11:01Z",
-    "last_save_at": "2026-11-14T09:42:32.389Z",
+    "last_save_at": "2026-12-11T15:11:24.167Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [

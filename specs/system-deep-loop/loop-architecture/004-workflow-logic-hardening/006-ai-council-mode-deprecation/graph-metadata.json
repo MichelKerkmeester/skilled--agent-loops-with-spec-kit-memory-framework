@@ -50,7 +50,6 @@
       "002-hub-two-mode-wiring/acceptance-criteria.md",
       "003-runtime-council-removal/acceptance-criteria.md",
       "004-advisor-council-removal/acceptance-criteria.md",
-      ".skilled/repo-rules/skill-hub-routing.md",
       "001-standalone-agent-and-council-command/goal.md",
       "002-hub-two-mode-wiring/goal.md",
       "003-runtime-council-removal/goal.md",
@@ -81,12 +80,6 @@
         "name": "mode-registry.json",
         "kind": "config",
         "path": ".skilled/skills/system-deep-loop/mode-registry.json",
-        "source": "derived"
-      },
-      {
-        "name": "skill-hub-routing.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/skill-hub-routing.md",
         "source": "derived"
       },
       {
@@ -170,17 +163,17 @@
     ],
     "causal_summary": "On 2026-11-14 the operator decided, in these words: \"let's deprecate deep-ai-council completely as a deep mode and instead make it a isolated .agents file maybe with a command workflow and presentation asset for all runtimes\"",
     "created_at": "2026-11-14T11:56:20Z",
-    "last_save_at": "2026-11-15T00:21:27.779Z",
+    "last_save_at": "2026-12-11T15:09:17.314Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:6c3d36d5e8c74eb3f73184fdac1bd8b2bd7faf09cf83202e6b0c7f6e29d46a29",
+    "source_fingerprint": "sha256:fe1e7c56b4ec6d0c951d57d6cae701bf855de2dc0b95686ff730ec6e3124d815",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "a96d017113a0f6b053f4b2e72fdf50b4ee9ea00328d0f4d6a1d07b2e6e2428c3"
+      "spec.md": "9d8e5e6d9eef4f67a5a62dcc1f50aed9b0fbbe45301944e6fe41927adc578547"
     },
     "last_active_at": null
   }

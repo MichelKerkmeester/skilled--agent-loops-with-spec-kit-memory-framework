@@ -10,7 +10,7 @@ OLD:
 
 ~~~~text
   if [[ -f "$CARD_GUARD" ]] && git diff --cached --name-only --diff-filter=ACM \
-       | grep -Eq '^\.opencode/skills/(cli-external-orchestration/cli-[a-z-]+/(SKILL\.md|assets/prompt-quality-card\.md)|sk-prompt/(assets/cli-prompt-quality-card\.md|references/patterns-evaluation\.md))'; then
+       | grep -Eq '^\.opencode/skills/(system-cli-orchestration/cli-[a-z-]+/(SKILL\.md|assets/prompt-quality-card\.md)|sk-prompt/(assets/cli-prompt-quality-card\.md|references/patterns-evaluation\.md))'; then
     if ! bash "$CARD_GUARD" "$REPO_ROOT"; then
 ~~~~
 
@@ -18,7 +18,7 @@ NEW:
 
 ~~~~text
   if git diff --cached --name-only --diff-filter=ACM \
-       | grep -Eq '^\.(opencode|skilled)/skills/(cli-external-orchestration/cli-[a-z-]+/(SKILL\.md|assets/prompt-quality-card\.md)|sk-prompt/(assets/cli-prompt-quality-card\.md|references/patterns-evaluation\.md))'; then
+       | grep -Eq '^\.(opencode|skilled)/skills/(system-cli-orchestration/cli-[a-z-]+/(SKILL\.md|assets/prompt-quality-card\.md)|sk-prompt/(assets/cli-prompt-quality-card\.md|references/patterns-evaluation\.md))'; then
     if [[ ! -f "$CARD_GUARD" ]]; then
       if _in_toolchain_repo; then
         echo "" >&2
@@ -76,7 +76,7 @@ setup_gate_fixture
 mkdir -p "$TMP/.opencode/skills/system-skill-advisor/runtime/scripts"
 printf '%s\n' 'echo called >> "$1/guard-calls.log"' \
   > "$TMP/.opencode/skills/system-skill-advisor/runtime/scripts/check-prompt-quality-card-sync.sh"
-stage_new ".skilled/skills/cli-external-orchestration/cli-x/SKILL.md" "cli"
+stage_new ".skilled/skills/system-cli-orchestration/cli-x/SKILL.md" "cli"
 SPECKIT_SKIP_CARD_SYNC=0 run_hook; RC=$?
 check "a .skilled prompt surface passes the card-sync gate" 0 "$RC"
 if [[ -s "$TMP/guard-calls.log" ]]; then
@@ -87,7 +87,7 @@ fi
 
 # ── 28. a missing card-sync guard blocks a staged prompt surface where the toolchain ships ──
 setup_gate_fixture toolchain
-stage_new ".opencode/skills/cli-external-orchestration/cli-x/SKILL.md" "cli"
+stage_new ".opencode/skills/system-cli-orchestration/cli-x/SKILL.md" "cli"
 SPECKIT_SKIP_CARD_SYNC=0 run_hook; RC=$?
 check "a missing card-sync guard blocks" 1 "$RC" "drift guard is missing"
 

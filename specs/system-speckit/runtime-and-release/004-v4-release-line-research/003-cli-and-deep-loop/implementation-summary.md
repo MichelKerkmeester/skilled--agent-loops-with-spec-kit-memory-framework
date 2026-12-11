@@ -79,7 +79,6 @@ Cells name the finding ids from `research/research.md`. A dash means the release
 | Confirm-mode YAMLs | B3 and Strongest 2 repeated | - | B9 | - | - | - | E3 (`confirm_parity`) |
 | Council runtime | D12 | - | B4 (narrowed), B10 | - | U8 | O7 | - |
 | Per-executor hard rules | B8 (codex, devin, claude-code) | - | - | - | - | O7 (rule triplication) | - |
-| cli-classifier and Jev | D14 | - | B11 | - | - | O8 | - |
 | Review and council YAML pairs, reducer | D15 | - | B12, B13, B14, B15, B16 | - | - | O8 | - |
 | /deep docs and cli packets | D14, D16 | - | - | - | - | - | - |
 | Unattributed | D1, D2, D11, D13 | M5, M6 | B2, B4, B5, B7 | I4 | U7 | O1, O2, O4 | E3 |
@@ -143,7 +142,7 @@ Cells name the finding ids from `research/research.md`. A dash means the release
 ## Known Limitations
 
 1. **One P1 rests on executor evidence only.** B16 (review restart bookkeeping) was not opened by the orchestrator.
-2. **Two strategy questions stayed unticked.** They were investigated, but the state log drops `answeredQuestions` (finding D1), so the report says 9 of 11.
+2. **Two strategy questions stayed unticked.** They were investigated, but the state log drops `answeredQuestions` (finding D1), so the report says 8 of 10.
 3. **Generation 1 used a different executor.** Its two productive iterations ran on `cli-devin`; their findings were re-verified and carried into generation 2's known context.
 <!-- /ANCHOR:limitations -->
 

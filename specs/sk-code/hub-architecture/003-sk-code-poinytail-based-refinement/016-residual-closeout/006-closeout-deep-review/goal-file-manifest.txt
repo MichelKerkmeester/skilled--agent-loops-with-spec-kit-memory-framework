@@ -15,7 +15,6 @@
 .skilled/hooks/dispatch/lib/dispatch-audit.test.mjs
 .skilled/hooks/dispatch/pi/dispatch-preflight-lint.test.ts
 .skilled/hooks/vitest.config.ts
-.skilled/skills/cli-classifier/changelog/v0.8.1.0.md
 .skilled/skills/mcp-tooling/changelog/v1.8.1.0.md
 .skilled/skills/sk-code/README.md
 .skilled/skills/sk-code/ROUTER.md

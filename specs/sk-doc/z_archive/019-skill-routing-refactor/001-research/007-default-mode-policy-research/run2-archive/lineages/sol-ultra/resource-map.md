@@ -21,7 +21,7 @@ trigger_phrases: []
 ## Config
 
 - `.opencode/skills/sk-prompt/hub-router.json` - two-mode named-default shape.
-- `.opencode/skills/cli-external-orchestration/hub-router.json` - runtime-dependent CLI shape.
+- `.opencode/skills/system-cli-orchestration/hub-router.json` - runtime-dependent CLI shape.
 - `.opencode/skills/system-deep-loop/hub-router.json` - multi-lane deep-loop shape.
 - `.opencode/skills/mcp-tooling/hub-router.json` - named recommendation plus defer/discovery-only shape.
 - `.opencode/skills/sk-design/hub-router.json` - six-mode design shape.
@@ -31,7 +31,7 @@ trigger_phrases: []
 ## Tests And Playbooks
 
 - `.opencode/skills/sk-prompt/manual_testing_playbook/hub_routing/ambiguous_default.md`
-- `.opencode/skills/cli-external-orchestration/manual_testing_playbook/hub_routing/ambiguous_defer.md`
+- `.opencode/skills/system-cli-orchestration/manual_testing_playbook/hub_routing/ambiguous_defer.md`
 - `.opencode/skills/mcp-tooling/manual_testing_playbook/hub_routing/ambiguous_defer.md`
 - `.opencode/skills/system-deep-loop/deep-improvement/scripts/skill-benchmark/tests/design-token-lint.vitest.ts`
 

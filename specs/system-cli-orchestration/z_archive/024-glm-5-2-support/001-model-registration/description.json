@@ -1,0 +1,28 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/z_archive/024-glm-5-2-support/001-model-registration",
+  "description": "GLM-5.2 (served through the Z.AI GLM Coding Plan, surfaced in opencode as \"Z.AI Coding Plan (api)\") is available to the operator but is not registered",
+  "keywords": [
+    "glm-5",
+    "served",
+    "glm",
+    "coding",
+    "plan",
+    "surfaced",
+    "opencode",
+    "api",
+    "available",
+    "operator",
+    "registered"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.403Z",
+  "specId": "001",
+  "folderSlug": "model-registration",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "024-glm-5-2-support"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

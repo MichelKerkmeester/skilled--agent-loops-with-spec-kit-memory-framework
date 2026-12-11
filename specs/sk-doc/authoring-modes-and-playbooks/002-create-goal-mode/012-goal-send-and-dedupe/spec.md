@@ -139,18 +139,18 @@ A parent goal sent in chat carries only its directive and fits the 4,000 limit b
 | `.skilled/hooks/goal/pi/goal-context.ts`, `goal-pi.test.mjs` | Modify | The turn-end nudge waits for the next turn instead of steering the running one |
 | `.skilled/skills/system-spec-kit/runtime/hooks/pi/completion-evidence.ts`, `runtime/tests/completion-evidence-pi-extension.vitest.ts` | Modify, Create | The completion advisory waits for the next turn instead of restarting a finished run |
 | `.opencode/plugins/opencode-goal.js`, `tests/opencode-goal-tool-path.test.cjs` | Modify | A bound packet path and workspace are stored as given, as the shared core stores them |
-| `.skilled/skills/cli-external-orchestration/cli-opencode/`, `cli-pi/`, `cli-devin/` goal-hook playbooks, and the cli-hermes playbook, `references/cli-reference.md` and feature catalog | Modify | Each states what its runtime really does, with tracked evidence |
+| `.skilled/skills/system-cli-orchestration/cli-opencode/`, `cli-pi/`, `cli-devin/` goal-hook playbooks, and the cli-hermes playbook, `references/cli-reference.md` and feature catalog | Modify | Each states what its runtime really does, with tracked evidence |
 | `.skilled/skills/sk-doc/shared/scripts/validate_document.py`, `sk-doc/scripts/tests/test_instruction_file_exclusion.py` | Modify, Create | A file named `AGENTS.md` is skipped as an instruction file, and the test pins the exact-name match |
 | `.skilled/skills/sk-doc/shared/scripts/validate_document.py`, `shared/assets/template-rules.json`, `sk-doc/scripts/tests/test_surface_packet_sections.py` | Modify, Create | A skill that opens with WHEN THE HUB BUNDLES THIS is held to its evidence core, and the test pins the pass and the named missing section |
 | `.skilled/skills/mcp-tooling/SKILL.md`, the serving and authored `activation/mcp-tooling/manifest.json` | Modify, Regenerate | A `---` divider before each H2 section, and the route re-minted from the changed input |
-| `.skilled/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/manual-testing-playbook.md` | Modify | The stated scenario count matches the 36 scenario files |
+| `.skilled/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/manual-testing-playbook.md` | Modify | The stated scenario count matches the 36 scenario files |
 | `.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json` | Regenerate | The frozen manifest lists the directories committed since its last refresh |
 | `.skilled/skills/sk-doc/sk-create-goal/changelog/v1.0.0.0.md`, `v1.1.0.0.md`, `v1.2.0.0.md` | Modify | Aligned with sk-create-changelog: compact v1.0 and v1.1, expanded v1.2, exact spec-folder lines, no test or validation counts |
 | `.skilled/skills/sk-doc/changelog/v2.2.0.0.md`, and the hub's `SKILL.md`, `ROUTER.md`, `description.json`, `hub-router.json`, `mode-registry.json` | Create, Modify | The hub release for the create-goal mode and both validator changes, every version carrier at 2.2.0.0 |
 | `.skilled/skills/mcp-tooling/changelog/v1.8.0.1.md`, and the hub's `SKILL.md`, `README.md`, `ROUTER.md`, `description.json`, `hub-router.json`, `mode-registry.json` | Create, Modify | The build entry for the section dividers, every version carrier at 1.8.0.1 |
-| `.skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.11.1.md`, `cli-pi/SKILL.md` | Create, Modify | The build entry for the scenario count, the version at 1.5.11.1 |
-| The served and authored route manifests for sk-doc, mcp-tooling and cli-external-orchestration | Regenerate | Re-minted after the version bumps |
-| `.skilled/changelog/` links for cli-cursor, cli-devin, cli-hermes, cli-pi, cli-orca, cli-jev and its cli-usage mode, sk-doc create-frontmatter and create-with-human-voice, and the four sk-design modes | Create, Modify | Every skill changelog folder reachable from the tree, and sk-design's link turned into a folder |
+| `.skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.11.1.md`, `cli-pi/SKILL.md` | Create, Modify | The build entry for the scenario count, the version at 1.5.11.1 |
+| The served and authored route manifests for sk-doc, mcp-tooling and system-cli-orchestration | Regenerate | Re-minted after the version bumps |
+| `.skilled/changelog/` links for cli-cursor, cli-devin, cli-hermes, cli-pi, cli-orca, sk-doc create-frontmatter and create-with-human-voice, and the four sk-design modes | Create, Modify | Every skill changelog folder reachable from the tree, and sk-design's link turned into a folder |
 <!-- /ANCHOR:scope -->
 
 ---

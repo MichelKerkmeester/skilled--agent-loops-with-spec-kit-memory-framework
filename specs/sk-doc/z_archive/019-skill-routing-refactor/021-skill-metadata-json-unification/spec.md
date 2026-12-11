@@ -82,7 +82,7 @@ The authoring-time census of 12 skill roots produced twelve distinct metadata sh
 
 | Skill | description | graph-metadata | leaf-manifest | leaf-aliases | leaf-manifest.config | mode-registry | hub-router | command-metadata |
 |-------|-------------|----------------|---------------|--------------|----------------------|---------------|------------|------------------|
-| cli-external-orchestration | yes | yes | yes | no | no | yes | yes | no |
+| system-cli-orchestration | yes | yes | yes | no | no | yes | yes | no |
 | mcp-code-mode | **no** | yes | yes | yes | yes | no | no | no |
 | mcp-tooling | yes | yes | yes | no | no | yes | yes | no |
 | sk-code | yes | yes | yes | no | no | yes | yes | no |

@@ -80,7 +80,7 @@ Worktree reflog sizes (lines per worktree), sorted by activity:
  33  0062-skilled-command-router-generation
  31  0101-system-deep-loop-deep-alignment-multi-executor
  30  0097-sk-doc-documentation-quality
- 25  0108-cli-external-orchestration-cli-pi-creation
+ 25  0108-system-cli-orchestration-cli-pi-creation
  22  0091-system-deep-loop-036-execution
  20  0104-sk-doc-019-audit-remediation
  19  0093-sk-design-012-gap-research
@@ -127,7 +127,7 @@ Operation breakdown across all worktree reflogs (`grep -rh` over `.git/worktrees
 | `origin/skilled/v4.0.0.0` | **489** | the autosync live branch; first push ts `1783512761` (day ~14.8 of the window) |
 | `origin/main` | **3** | allowlisted; 1 of the 4 entries is a `fetch ... fast-forward`, so 3 pushes |
 | `origin/sk-doc/0097-documentation-quality` | small | feature branch |
-| `origin/cli-external-orchestration/0108-cli-pi-creation` | small | feature branch |
+| `origin/system-cli-orchestration/0108-cli-pi-creation` | small | feature branch |
 | **Total `update by push` across all remote reflogs** | **490** | `grep -rh "update by push" .git/logs/refs/remotes/ \| wc -l` |
 | **Force pushes** (`forced ...`) | **0** | `grep -rh "forced" .git/logs/refs/remotes/ \| wc -l` → 0 |
 | **Fetches** | **33,208** | almost all in `origin/HEAD` at **60-second intervals** — an automated background poller (IDE/GitLens or a sync daemon), NOT human-driven |
@@ -175,7 +175,7 @@ For each candidate I give: the measured operation count (denominator), the raw f
 - **Operation count:** 490 pushes / 34 days.
 - **Raw fire rate (gate on "is a push"):** 490/490 = **100%**. **Catastrophic noise.**
 - **Why:** 489 of 490 pushes target `origin/skilled/v4.0.0.0`, the autosync live branch. Under the continuous-integration model (ALWAYS #16), each wrapper-session commit is published by the `post-commit` hook via `git-sync.sh`. These are the *designed, exempt* path. A push advisory that does not exclude them fires on essentially every push.
-- **Gated fire rate:** exclude (a) `SPECKIT_AUTOSYNC=1` invocations, (b) targets in the remote allowlist (`main`, `skilled/v*`, `remote-branch-allowlist.txt`). After that, the candidate set is the handful of feature-branch pushes (`sk-doc/0097-*`, `cli-external-orchestration/0108-*`) — **≤ a few per 34 days**, well under 1% of pushes.
+- **Gated fire rate:** exclude (a) `SPECKIT_AUTOSYNC=1` invocations, (b) targets in the remote allowlist (`main`, `skilled/v*`, `remote-branch-allowlist.txt`). After that, the candidate set is the handful of feature-branch pushes (`sk-doc/0097-*`, `system-cli-orchestration/0108-*`) — **≤ a few per 34 days**, well under 1% of pushes.
 - **Account-mismatch sub-signal (ESCALATE #2):** **unmeasurable from reflog.** The reflog does not record which `gh` account issued the push. Inferred: rare (the operator owns the remote; the incident was a switched-account edge case). Cannot be confirmed here.
 - **Noise verdict:** **RAW = crosses the line catastrophically (100%). GATED = well under the line (<1%).** The gate is not optional; an ungated push advisory is the single worst noise source in this dataset.
 - **Confidence:** operation count **confirmed**; gated rate **confirmed** for the allowlist exclusion; account-mismatch rate **inferred, not measured**.

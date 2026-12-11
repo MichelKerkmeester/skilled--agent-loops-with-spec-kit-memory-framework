@@ -33,7 +33,7 @@ contextType: "general"
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [x] T001 Confirm the executor model resolves (`.skilled/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md`). Verify: `opencode models --standalone | rg -c 'opencode-go/hy4-flash-free'` prints 1 or more. Evidence: the run executed on that model; `research/deep-research-config.json` and `research/dispatch-receipts/` name `opencode-go/hy4-flash-free`. The verify command was not re-run after the fact.
+- [x] T001 Confirm the executor model resolves (`.skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md`). Verify: `opencode models --standalone | rg -c 'opencode-go/hy4-flash-free'` prints 1 or more. Evidence: the run executed on that model; `research/deep-research-config.json` and `research/dispatch-receipts/` name `opencode-go/hy4-flash-free`. The verify command was not re-run after the fact.
 - [x] T002 Confirm no research packet exists yet (`$R`). Verify: `ls $R` reports no such file or directory. Evidence: satisfied before the run started; `research/` now exists because the run created it, so the verify command cannot be re-run truthfully.
 <!-- /ANCHOR:phase-1 -->
 

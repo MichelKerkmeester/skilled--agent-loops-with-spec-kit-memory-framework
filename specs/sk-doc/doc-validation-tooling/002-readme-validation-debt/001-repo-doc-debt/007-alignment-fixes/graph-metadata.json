@@ -206,7 +206,7 @@
     ],
     "causal_summary": "`validatedocument.py` finds no rule for benchmark report companion files or for files in a `review-output-fixture/` folder, falls back to README rules and fails them for a missing Overview",
     "created_at": "2026-10-27T20:01:06Z",
-    "last_save_at": "2026-11-10T05:26:19.267Z",
+    "last_save_at": "2026-12-11T10:19:37.776Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +216,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9b1d1fc63f67e38b84d3cd5bbbf0d9ad80f31172b0cf8da3fc9af45094205186",
+    "source_fingerprint": "sha256:09ce7944a1e4d155816fd60b00ae21e4d578a7038bb1bc9fed60dd9f01e7c758",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "d3b21d50ff5e5f522d116e12097cb79d127d5aab9a1faa04fc2b181a46b40d8d",
       "plan.md": "895dc75ebe39794fbf5165313ecb1814fe8e8d5758345693ad9b227c59350fef",
       "tasks.md": "81f999bb21f6f9f1603ada3eecc94449bdef1563ec858950889b4c691a9b6267",
-      "implementation-summary.md": "ba54495da736db45986b80d8147eba110d98ec8d7095ffcf39f7057e46d4816b"
+      "implementation-summary.md": "ab339027da4f36e16a12c623bf376224d188df1f5102b09cbe031f365d0397c5"
     },
     "last_active_at": null
   }

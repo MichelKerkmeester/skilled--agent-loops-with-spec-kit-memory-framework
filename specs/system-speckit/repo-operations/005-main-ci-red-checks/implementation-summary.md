@@ -61,8 +61,8 @@ The routing guard reported one drift: the CLI hub router sent "opencode go route
 | `.github/workflows/chart-corpus.yml`, `.github/workflows/diagram-corpus.yml` | Modified | Run the mutation suites on Node 22 |
 | Three sk-design READMEs and three `sk-create-goal` READMEs | Modified | Show the command that works on Node 22 |
 | `durable-directory-manifest.json`, `baseline-readme-verdicts.json` | Modified | Match the live tree |
-| `cli-external-orchestration/ROUTER.md` | Modified | Carry the phrase the hub router already routes |
-| `cli-external-orchestration/graph-metadata.json`, `skill-graph.json`, two route manifests | Modified | Regenerated from the router |
+| `system-cli-orchestration/ROUTER.md` | Modified | Carry the phrase the hub router already routes |
+| `system-cli-orchestration/graph-metadata.json`, `skill-graph.json`, two route manifests | Modified | Regenerated from the router |
 | `hook-registration-sync.vitest.ts` | Modified | Expect 116 bindings |
 | `upgrade-legacy-host-root.vitest.ts` | Modified | Leave `.workflow-lock` out of the sandbox copy |
 | `check-template-staleness.sh` | Modified | Read the array length in a form every Bash accepts |

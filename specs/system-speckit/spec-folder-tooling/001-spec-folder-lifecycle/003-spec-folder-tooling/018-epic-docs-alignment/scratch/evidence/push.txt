@@ -9,8 +9,7 @@ WARNING: commit 5343376f91 "docs(changelog): record the spec tooling changes in 
 
 WARNING: commit f3f8583579 "docs(specs): close the epic docs alignment" clarity checks found:
   - [body.line-length] Body line 3 exceeds 100 characters.
-OK   [H] cli-classifier
-OK   [H] cli-external-orchestration
+OK   [H] system-cli-orchestration
 OK   [S] cli-orca
 OK   [S] mcp-code-mode
 OK   [H] mcp-tooling
@@ -32,8 +31,7 @@ WARNING [gate:skill-root-metadata]: skill-root metadata is stale for skills bein
 Not blocking: CI enforces this on every push to main and skilled/v*.
 Fix with:  node .opencode/skills/sk-doc/sk-create-skill/scripts/ci-skill-root-metadata.cjs --fix
 
-  cli-classifier              fresh
-  cli-external-orchestration  fresh
+  system-cli-orchestration  fresh
   mcp-tooling                 fresh
   sk-code                     fresh
   sk-design                   fresh

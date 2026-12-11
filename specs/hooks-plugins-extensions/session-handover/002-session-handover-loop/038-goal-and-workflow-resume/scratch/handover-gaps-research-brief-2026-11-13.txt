@@ -29,7 +29,7 @@ a receiver that claims the note. Start from these files and follow what they ref
 - .skilled/hooks/session-relaunch/lib/ (relaunch-core.cjs, killer.cjs, nudge.cjs, withdraw.cjs, goal-handover.cjs)
 - .skilled/hooks/session-relaunch/claude/, codex/, opencode/, pi/
 - .skilled/bin/skilled-loop and .skilled/bin/skilled-loop-shell.sh
-- .skilled/skills/cli-external-orchestration/ (how cli-* workers are dispatched)
+- .skilled/skills/system-cli-orchestration/ (how cli-* workers are dispatched)
 - .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs (fan-out lineages and their locks)
 
 QUESTIONS

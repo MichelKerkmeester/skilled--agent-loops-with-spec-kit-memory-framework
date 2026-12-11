@@ -2155,7 +2155,7 @@
           "running"
         ],
         "topScoringPaths": [
-          ".opencode/skills/cli-external-orchestration/cli-devin/references/cloud-handoff.md",
+          ".opencode/skills/system-cli-orchestration/cli-devin/references/cloud-handoff.md",
           ".opencode/skills/mcp-tooling/mcp-click-up/feature-catalog/cupt-time-tracking/start-timer.md",
           ".opencode/skills/mcp-tooling/mcp-click-up/feature-catalog/cupt-time-tracking/stop-timer.md"
         ]

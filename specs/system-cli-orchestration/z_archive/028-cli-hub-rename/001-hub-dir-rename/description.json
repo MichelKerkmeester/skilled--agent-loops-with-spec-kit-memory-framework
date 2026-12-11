@@ -1,0 +1,27 @@
+{
+  "level": "3",
+  "specFolder": "system-cli-orchestration/z_archive/028-cli-hub-rename/001-hub-dir-rename",
+  "description": "The external CLI hub used a directory identity that no longer matched the canonical parent-skill name",
+  "keywords": [
+    "external",
+    "cli",
+    "hub",
+    "directory",
+    "identity",
+    "longer",
+    "matched",
+    "canonical",
+    "parent-skill",
+    "name"
+  ],
+  "lastUpdated": "2026-11-13T10:04:38.558Z",
+  "specId": "001",
+  "folderSlug": "hub-dir-rename",
+  "parentChain": [
+    "system-cli-orchestration",
+    "z_archive",
+    "028-cli-hub-rename"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

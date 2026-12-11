@@ -58,15 +58,15 @@ Now let me read the source-of-truth code files.
 [0m→ [0mRead .skilled/commands/deep/assets/deep-review.yaml [90m[limit=40, offset=1232][0m
 > build · deepseek-v4.1-flash
 [0m$ [0mgit -c core.fsmonitor=false grep -n "synthesis_snapshot_pattern\|synthesis-v" -- . ':!*.jsonl' | head -50
-specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/implementation-summary.md:17:      - "synthesis-v3.md"
-specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/implementation-summary.md:18:      - "synthesis-v2.md"
-specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/implementation-summary.md:72:| `scripts/synthesize-v2.cjs` | Created | Reads 113/005/state/eval-loop-state-v2.jsonl, parses v1 baseline from 113/003/synthesis.md, writes synthesis-v2.md with side-by-side ranking + verdict. |
-specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/implementation-summary.md:74:| `synthesis-v2.md` | Created | Final v1-vs-v2 comparison + verdict + cli-devin v1.0.6.0 decision. |
-specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/implementation-summary.md:104:| Keep v2 state in 113/005/state, not 003/state | 003's v1 baseline must survive as the committed reference for future synthesis-v2-style comparisons |
-specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/implementation-summary.md:120:| REQ-005: synthesis-v2 compares v1 vs v2 | side-by-side ranking table + verdict written in synthesis-v2.md | PASS |
-specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/implementation-summary.md:155:Artifacts: `synthesis-v3.md`, `scripts/synthesize-v3.cjs`, `state/{best-variant,eval-loop-state,mutation-coverage,eval-loop-dashboard}-v3`, `iterations/iteration-00{1..8}-v3.md`, `state/extraction-grader-cache/`.
-specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/plan.md:41:| **Storage** | `113/005/state/`, `113/005/iterations/`, `113/005/synthesis-v2.md` |
-specs/cli-external-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/plan.md:62:- [ ] synthesis-v2.md compares v1 vs v2 rankings
+specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/implementation-summary.md:17:      - "synthesis-v3.md"
+specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/implementation-summary.md:18:      - "synthesis-v2.md"
+specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/implementation-summary.md:72:| `scripts/synthesize-v2.cjs` | Created | Reads 113/005/state/eval-loop-state-v2.jsonl, parses v1 baseline from 113/003/synthesis.md, writes synthesis-v2.md with side-by-side ranking + verdict. |
+specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/implementation-summary.md:74:| `synthesis-v2.md` | Created | Final v1-vs-v2 comparison + verdict + cli-devin v1.0.6.0 decision. |
+specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/implementation-summary.md:104:| Keep v2 state in 113/005/state, not 003/state | 003's v1 baseline must survive as the committed reference for future synthesis-v2-style comparisons |
+specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/implementation-summary.md:120:| REQ-005: synthesis-v2 compares v1 vs v2 | side-by-side ranking table + verdict written in synthesis-v2.md | PASS |
+specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/implementation-summary.md:155:Artifacts: `synthesis-v3.md`, `scripts/synthesize-v3.cjs`, `state/{best-variant,eval-loop-state,mutation-coverage,eval-loop-dashboard}-v3`, `iterations/iteration-00{1..8}-v3.md`, `state/extraction-grader-cache/`.
+specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/plan.md:41:| **Storage** | `113/005/state/`, `113/005/iterations/`, `113/005/synthesis-v2.md` |
+specs/system-cli-orchestration/z_archive/018-cli-devin-prompt-quality/005-extraction-rerun/plan.md:62:- [ ] synthesis-v2.md compares v1 vs v2 rankings
 
 [showing lines 42-50 of 50; full output saved to /Users/michelkerkmeester/.local/share/opencode/shell/4c10847297631c3af43d766cf1908920fe00c449/sh_1ec37ff3200190CtA2tOA9Prap.out]
 > build · deepseek-v4.1-flash
@@ -311,10 +311,10 @@ b8912b831c0 feat(system-spec-kit): propose sub-tracks with suggest-subtracks.mjs
 be4285b01e8 feat(system-deep-loop): refuse a one-lineage fan-out and point chat at the card
 aa6838b144b docs(system-deep-loop): label the DeepSeek harness executor fan-out only
 e7398d6c768 fix(system-deep-loop): route single-executor dispatch through the shared builder
-73d5a9b6408 refactor(cli-external-orchestration)!: remove the cli-hermes executor and runtime
+73d5a9b6408 refactor(system-cli-orchestration)!: remove the cli-hermes executor and runtime
 382434d2d5b feat(system-deep-loop): run deep-loop lanes on the DeepSeek Harness executor
-5b5f56720f4 feat(cli-external-orchestration): default DeepSeek flash to its 1017 release
-b1f6c78482a refactor(cli-external-orchestration): retire the Cline provider and MiMo v2.6
+5b5f56720f4 feat(system-cli-orchestration): default DeepSeek flash to its 1017 release
+b1f6c78482a refactor(system-cli-orchestration): retire the Cline provider and MiMo v2.6
 > build · deepseek-v4.1-flash
 [0m$ [0mgit -c core.fsmonitor=false show 391d83fbe6e -- .skilled/commands/deep/assets/deep-research-presentation.txt; git -c core.fsmonitor=false show 2c80c64f391 -- .skilled/commands/deep/assets/deep-research-presentation.txt
 commit 391d83fbe6e9f5acbf02c3554afafd71b9cab6cc

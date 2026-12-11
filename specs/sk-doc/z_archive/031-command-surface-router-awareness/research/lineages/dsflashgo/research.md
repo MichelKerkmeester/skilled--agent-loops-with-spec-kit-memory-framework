@@ -123,7 +123,7 @@ with one cosmetic filename residue (`parent-skill-smart-routing-template.md`).
 | `package_skill.py` SMART ROUTING markers | Validates the FLAT-skill `## SMART ROUTING` section pattern (skill_smart_router.md), a distinct surface; no `shared/references/smart-routing.md` reference |
 | Benchmark replay (`router-replay.cjs`, `compiled-routing-parity.cjs`) | `loadSurfaceRouter` probes ROUTER.md first, legacy paths as ordered fallbacks, hub-router.json projection for migrated hubs (router-replay.cjs:546-572,412-433) |
 | Remaining agent definitions (.opencode/agents/*, .claude/agents/* except markdown.md) | Zero ROUTER.md/smart-routing references; markdown.md ROUTER.md content correct and mirror-synced |
-| The seven hub ROUTER.md files themselves | All `router_state: active` + `skill_pointer: SKILL.md` + four-part version (cli-external-orchestration 1.1.0.0, mcp-tooling 1.1.1.0, sk-code 3.5.0.9, sk-design 1.1.1.0, sk-doc 1.0.1.0, sk-prompt 1.0.1.0, system-deep-loop 1.0.1.0) |
+| The seven hub ROUTER.md files themselves | All `router_state: active` + `skill_pointer: SKILL.md` + four-part version (system-cli-orchestration 1.1.0.0, mcp-tooling 1.1.1.0, sk-code 3.5.0.9, sk-design 1.1.1.0, sk-doc 1.0.1.0, sk-prompt 1.0.1.0, system-deep-loop 1.0.1.0) |
 | Legacy file absence | `find .opencode -name smart-routing.md` → zero results |
 | Playbook/benchmark "smart-routing" folders (sk-prompt, sk-code, deep-review) | Test content describing router behavior, not authoring instructions to create the legacy path |
 

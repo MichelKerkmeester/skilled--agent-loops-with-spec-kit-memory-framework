@@ -61,7 +61,7 @@ _memory:
 ## Phase 2: Implementation
 
 - [x] T010 Fan out mcp-tooling as a single brief-validation dispatch `13/13 route-gold`
-- [x] T011 [P] Fix cli-external-orchestration route-gold defects `7/7, commit e4696f771e`
+- [x] T011 [P] Fix system-cli-orchestration route-gold defects `7/7, commit e4696f771e`
 - [x] T012 [P] Fix system-deep-loop frontmatter/prose intent mismatches `20/20, commit d60cc2c755`
 - [x] T013 [P] Fix sk-code surface RESOURCE_MAP completeness (2 shared refs) `15/15, commit dfc57cf4f8`
 - [x] T014 [P] Fix sk-doc catch-all over-emission (8-mode fan-out) `32/32, commit f3c7ce0ec3`

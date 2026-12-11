@@ -1,0 +1,8 @@
+
+DON'T: touch any file not listed above; add compatibility shims, deprecation stubs or
+"removed" comments; leave dead imports, constants or exports behind.
+
+HANDBACK: end your reply with three lines:
+FILES: <each file you changed or deleted>
+VERIFY: <the verification command(s) and their final pass/fail counts>
+LEFT: <any remaining match of `rg -n -i "jev|cli-classifier|classifier-cite" <your files>`, or none>

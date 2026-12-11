@@ -45,7 +45,7 @@
       "research/deep-research-state.jsonl",
       "research/deep-research-config.json",
       ".skilled/commands/deep/research.md",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
       "research/iterations/iteration-001.md",
       ".skilled/commands/deep/assets/deep-research.yaml",
       ".skilled/commands/deep/assets/deep-research-presentation.txt",
@@ -105,7 +105,7 @@
       {
         "name": "providers-and-models.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/references/providers-and-models.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md",
         "source": "derived"
       },
       {
@@ -201,7 +201,7 @@
     ],
     "causal_summary": "The program has to choose a hub contract, mode names, a CLI-versus-Code-Mode rule and a migration scope before it builds anything, and none of those is settled",
     "created_at": "2026-11-21T08:11:40Z",
-    "last_save_at": "2026-11-24T12:03:14.060Z",
+    "last_save_at": "2026-12-11T15:08:50.782Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,12 +212,12 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:843aecc3bf8f1a8cd2397356aa8cb9e36ce096ccf1e53877e9f9394a7d7f0c65",
+    "source_fingerprint": "sha256:f6f60e432dbeb7c048e92b0785eff387fea0b51500408012bd84d3cd452b45d5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "6e3233d7404234cbc98fd5fcae27a1493455c653eaa70538248297993e09fb7c",
+      "spec.md": "3c54a47e32f3b636c0ee26cc24d77e6937b86608ce8b04f4ed82c8fe18c910d7",
       "plan.md": "13f407b0e5bca1c4b66e15f4a7c28b9c57e4e5c3f1002bec269bc1dd4ba2c90e",
-      "tasks.md": "a2d272153e930dd6834553a66531ef03bb07bea3ba04405d7e1b9bb6bafddd24",
+      "tasks.md": "249805a23baa4c6d13e4d36a4d9e2000dd96339bff177310057608fe1b0df2e7",
       "implementation-summary.md": "7eb7e1c166b295120b22993f8d09536f25e9c369d2e973f76f751d519c1b6764",
       "research/research.md": "bf97c8cd62572c890cb195b1b789bdada7ff5dcf730878a6011f13dce7f72d27"
     },

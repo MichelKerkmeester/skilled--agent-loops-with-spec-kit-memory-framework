@@ -1,4 +1,4 @@
-  cli-external-orchestration  fresh
+  system-cli-orchestration  fresh
   mcp-tooling                 stale-manifest
   sk-code                     stale-manifest
   sk-doc                      stale-manifest

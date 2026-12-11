@@ -42,7 +42,7 @@
 
 | ID | Sev | Title | Dimension | File:line | Fix recommendation |
 |----|-----|-------|-----------|-----------|--------------------|
-| R3-P1-001 | P1 | Goal D5 bump gate fails: 9 of the 14 touched skills have no bump or changelog entry | traceability | `goal.md:48`, `goal.md:61` | Bump the nine skills, or record an amendment of D5 and criterion 4 with the deviation in the goal log |
+| R3-P1-001 | P1 | Goal D5 bump gate fails: 8 of the 14 touched skills have no bump or changelog entry | traceability | `goal.md:48`, `goal.md:61` | Bump the eight skills, or record an amendment of D5 and criterion 4 with the deviation in the goal log |
 | R1-P2-001 | P2 | The template asset lists `version` as a required field for the Skill README and Feature Catalog templates | correctness | `frontmatter-templates.md:480`, `:514` | Drop `version` from both Required Fields lines |
 | R1-P2-002 | P2 | The post-edit quality README still describes the old dispatch scope | correctness | `.skilled/hooks/post-edit-quality/README.md:50` | Say the checker fires for `SKILL.md` only |
 | R1-P2-003 | P2 | A dead child-doc derivation branch and its git walk remain in the engine | correctness | `frontmatter-version.mjs:68`, `:249` | Remove the branch, `realEditCount` and `W_CAP` |
@@ -54,7 +54,7 @@
 
 Each finding's claim, evidence, counterevidence, alternative explanation and downgrade trigger is in `iterations/iteration-NNN.md`. Reproduction commands, run by the review orchestrator after the loop:
 
-- R3-P1-001: the goal's criterion 4 loop prints nine skills: cli-classifier, cli-external-orchestration, cli-orca, mcp-code-mode, mcp-tooling, sk-code, sk-git, sk-prompt and sk-vision.
+- R3-P1-001: the goal's criterion 4 loop prints eight skills: system-cli-orchestration, cli-orca, mcp-code-mode, mcp-tooling, sk-code, sk-git, sk-prompt and sk-vision.
 - R1-P2-001: `grep -n "Required Fields" frontmatter-templates.md` shows `version` at lines 480 and 514.
 - R1-P2-002: line 50 of the README names `README.md`, `references`, `assets`, `feature-catalog` and `manual-testing-playbook`.
 - R1-P2-003 and R4-P2-002: `realEditCount`, `W_CAP` and `openIdx` occur only inside `frontmatter-version.mjs`, and `computeForFile` still branches on `base === 'SKILL.md'`.

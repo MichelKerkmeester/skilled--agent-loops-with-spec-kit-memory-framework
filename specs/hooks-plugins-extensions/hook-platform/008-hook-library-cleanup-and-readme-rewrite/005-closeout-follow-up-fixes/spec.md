@@ -71,7 +71,6 @@ actionlint  state: RAN_FAIL  exit: 1  argv: ["actionlint", ".github/workflows/RE
 
 $ python3 .skilled/skills/sk-doc/sk-create-readme/scripts/check_readme_references.py .skilled/hooks/coverage-rationale.md
   line 79: inline 'pipeline.js': path does not exist
-  line 93: inline 'lib/classifier-injection-advisory.mjs': path does not exist
   line 101: inline 'shared/git-preflight-advisory.mjs': path does not exist
   line 105: inline 'shared/git-message-gate.mjs': path does not exist
 FAIL .skilled/hooks/coverage-rationale.md: references=55 unresolved=4 examples=0 allowed=0

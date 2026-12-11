@@ -198,7 +198,7 @@
     ],
     "causal_summary": "The cli-devin catalog was curated to four families (GLM-5.2, SWE-1.7, Grok 4.5, DeepSeek V4 Pro) with default `swe`, but the deep-loop runtime's enforced allowlist (`DEVINSUPPORTEDMODELS` in `executor-config.ts`) predates that curation",
     "created_at": "2026-07-29T19:35:25Z",
-    "last_save_at": "2026-11-10T05:40:49.005Z",
+    "last_save_at": "2026-12-11T15:09:16.535Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,10 +207,10 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:72b30b1477b451d55f1086c5554b29d41acbb972a05b95c9bc4b43424e0f12b0",
+    "source_fingerprint": "sha256:7aa9752105bf15aa8b826e6a74fda3b2f9ecd33ab468f6cb852e0e4642bda819",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b4119e4b6d7891c4776d62f4ae0a0464ee422eb60bd0d42d6259531629613f38",
+      "spec.md": "518f9ca52dd2c6a455e35d75d75d619cdc33a0361737a1b4b0b159b742678d75",
       "plan.md": "2a5458bf61f1ab4780b4acd46955933cd47100c3f341b429217e773abc46c514",
       "tasks.md": "30b90e0146a3833e64fdede6f898557fb9b199d626c6ca86ed4868ae76dcbd63",
       "implementation-summary.md": "4454118cb647f8ac46847419624921a80036bb45365eb608fbc78f83d4ef4192"

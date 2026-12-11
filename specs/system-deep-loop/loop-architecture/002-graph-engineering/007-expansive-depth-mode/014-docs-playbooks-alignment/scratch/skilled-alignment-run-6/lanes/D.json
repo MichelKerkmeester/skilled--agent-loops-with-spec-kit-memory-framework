@@ -39,11 +39,11 @@
       "fix_class": "judgment",
       "file": ".skilled/skills/system-deep-loop/deep-research/SKILL.md",
       "line": 30,
-      "issue": "The Keyword triggers list advertises activation the router cannot deliver, and the hub SKILL.md section 2 says this list is checked against vocabularyClasses while nothing enforces it. `comprehensive research` returns no recommendation at all; `multi-round research` and `autonomous research` put cli-external-orchestration top-1 (0.142 and 0.118); `deep investigation` returns no recommendation. Only `autoresearch`, `deep research` and `research loop` from the list reach the hub, and `autoresearch` loses to one bare `design` in the same request. Fix by adding the missing multi-word phrases to research-aliases, or by pruning this list to the vocabulary the hub actually scores, and replay each against an out-of-domain phrase as section 4 requires.",
+      "issue": "The Keyword triggers list advertises activation the router cannot deliver, and the hub SKILL.md section 2 says this list is checked against vocabularyClasses while nothing enforces it. `comprehensive research` returns no recommendation at all; `multi-round research` and `autonomous research` put system-cli-orchestration top-1 (0.142 and 0.118); `deep investigation` returns no recommendation. Only `autoresearch`, `deep research` and `research loop` from the list reach the hub, and `autoresearch` loses to one bare `design` in the same request. Fix by adding the missing multi-word phrases to research-aliases, or by pruning this list to the vocabulary the hub actually scores, and replay each against an out-of-domain phrase as section 4 requires.",
       "evidence": {
         "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --prompt \"Do comprehensive research on the cache invalidation strategy\" --format json",
         "exit": 0,
-        "out": "{\"recommendations\":[],\"ambiguous\":false} ; \"Run multi-round research on the cache invalidation strategy\" -> cli-external-orchestration 0.14208 ambiguous true ; \"Start autoresearch on the auth token refresh design\" -> sk-design 0.410889, system-deep-loop second, ambiguous true"
+        "out": "{\"recommendations\":[],\"ambiguous\":false} ; \"Run multi-round research on the cache invalidation strategy\" -> system-cli-orchestration 0.14208 ambiguous true ; \"Start autoresearch on the auth token refresh design\" -> sk-design 0.410889, system-deep-loop second, ambiguous true"
       }
     },
     {

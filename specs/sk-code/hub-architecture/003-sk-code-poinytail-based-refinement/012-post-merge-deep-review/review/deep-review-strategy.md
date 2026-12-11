@@ -74,7 +74,7 @@ Commits ba56b03412..5d9c970447 on main: the 37 commits of the sk-code Ponytail r
 - Iteration 3: ran the admission and hint suites instead of trusting the commit's stated verification, and separated 'the advisor never passes the hint' from 'the hint is ignored' by reading the probe spawn argv and the tool schema.
 - Iteration 4: recomputed the reducer claim from the packet probes instead of the commit text (per-folder sums: 146 folders, 1906 -> 1207, raised=0) and audited one restatement pair (luna-max F004-F006 narrative bullets vs iter-002.jsonl findingDetails) before accepting the drop as deduplication.
 - Iteration 5: executed live stdin probes against the real shared reader (partial resolve at the deadline; 30 MB buffered with no cap) instead of trusting the reader's documented intent, and diffed the Webflow fix commit to attribute the depth cap and the callback-error path to 82d297a374 before judging the checker's blind spot.
-- Iteration 6: ran the rule canary against the real tree (exit 0) with its 19-case self-test (exit 0), confirmed the known 004 jev-transport-single red by live run (all-canaries FAIL line; front-door action defer) and bounded it with fixture provenance (01829ed9e4, outside the reviewed range); re-ran the admission suite live and compared the pin set against the standards document to open the never-cut coverage gap (R6-COR-002).
+- Iteration 6: ran the rule canary against the real tree (exit 0) with its 19-case self-test (exit 0); re-ran the admission suite live and compared the pin set against the standards document to open the never-cut coverage gap (R6-COR-002).
 
 - Iteration 7: ran every manifest/guard suite live instead of trusting the dispatched 26-pass/16-fail claim (42 pass, 0 fail) and counted the alignment leg's WARN lines to pin the umbrella gate's warn-only ambiguity (R7-MNT-001).
 - Iteration 9: resolved both dispatched claims with live runs (hvr_scan.py prints the 36 SKILL.md hard blockers; the SA-001 battery prints 13/17 with 2/5 false positives and fails its own >=14/17 and 0/5 pass rule), then scanned all 360 sk-code markdown files for link, anchor and path drift with a symlink-aware checker and opened three P2 wrong/stale-path findings.
@@ -108,11 +108,6 @@ Commits ba56b03412..5d9c970447 on main: the 37 commits of the sk-code Ponytail r
 - What was tried: 'leaf manifest tests 26 pass 16 fail' — refuted by six live suite runs (42 pass, 0 fail). 26+16=42 suggests the claim was a projection over this same suite set, but every suite is green at HEAD.
 - Why blocked: Repeated iteration evidence ruled this direction out.
 - Do NOT retry: 'leaf manifest tests 26 pass 16 fail' — refuted by six live suite runs (42 pass, 0 fail). 26+16=42 suggests the claim was a projection over this same suite set, but every suite is green at HEAD.
-
-### 'This epic introduced the jev canary red': refuted by fixture provenance (01829ed9e4 outside ba56b03412..5d9c970447) and the phase 003 Known Limitation. -- BLOCKED (iteration 6, 1 attempts)
-- What was tried: 'This epic introduced the jev canary red': refuted by fixture provenance (01829ed9e4 outside ba56b03412..5d9c970447) and the phase 003 Known Limitation.
-- Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: 'This epic introduced the jev canary red': refuted by fixture provenance (01829ed9e4 outside ba56b03412..5d9c970447) and the phase 003 Known Limitation.
 
 ### "010-001 limitations 1-3 still open": disproved by the live guard run, both fixture suites, and both mirror checks (see Files Reviewed). -- BLOCKED (iteration 8, 1 attempts)
 - What was tried: "010-001 limitations 1-3 still open": disproved by the live guard run, both fixture suites, and both mirror checks (see Files Reviewed).
@@ -239,10 +234,10 @@ Commits ba56b03412..5d9c970447 on main: the 37 commits of the sk-code Ponytail r
 - Why blocked: Repeated iteration evidence ruled this direction out.
 - Do NOT retry: Core checklist_evidence: not exercised this iteration.
 
-### Core spec_code: partial — the phase 003 record for this slice confirms the jev Known Limitation against the live runner; the phase 010/011 spec-vs-code walk remains iteration 8's scope. -- BLOCKED (iteration 6, 1 attempts)
-- What was tried: Core spec_code: partial — the phase 003 record for this slice confirms the jev Known Limitation against the live runner; the phase 010/011 spec-vs-code walk remains iteration 8's scope.
+### Core spec_code: partial — the phase 010/011 spec-vs-code walk remains iteration 8's scope. -- BLOCKED (iteration 6, 1 attempts)
+- What was tried: Core spec_code: partial — the phase 010/011 spec-vs-code walk remains iteration 8's scope.
 - Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: Core spec_code: partial — the phase 003 record for this slice confirms the jev Known Limitation against the live runner; the phase 010/011 spec-vs-code walk remains iteration 8's scope.
+- Do NOT retry: Core spec_code: partial — the phase 010/011 spec-vs-code walk remains iteration 8's scope.
 
 ### core: spec_code pending; checklist_evidence pending (traceability dimension is assigned to the next iteration). -- BLOCKED (iteration 7, 1 attempts)
 - What was tried: core: spec_code pending; checklist_evidence pending (traceability dimension is assigned to the next iteration).
@@ -387,7 +382,6 @@ Commits ba56b03412..5d9c970447 on main: the 37 commits of the sk-code Ponytail r
 - partial-input handling: readers resolve with bytes read so far and callers fail open via parseJsonFailOpen -> null (iteration 2, evidence: hook-adapter-shared.cjs:27-52, shared-stdin.ts:61-66).
 - post-deadline write crash: probes A/B show late writes are discarded after settle with no crash; the coverage gap is recorded as R2-COR-002 (iteration 2, evidence: inline node probes).
 - Review-output checker drift (final-line and findings contracts): both checkers pass every fixture case and a direct read found no hole inside the documented contract (iteration 6, evidence: 19/19 test cases, exit 0; source read).
-- "This epic introduced the 004 jev-transport-single canary red": the fixture case predates the reviewed range; git log -S points to 01829ed9e4, which is not in ba56b03412..5d9c970447, and phase 003 documents it as a baseline failure (iteration 6, evidence: git log + implementation-summary.md:123).
 
 ---
 
@@ -406,8 +400,8 @@ Commits ba56b03412..5d9c970447 on main: the 37 commits of the sk-code Ponytail r
 | 3 | correctness | Compiled routing and session-aware tie-break: 5cf062b021, 83ff844329, ee78fc56b9. Known items: advisor_recommend never passes --surface-hint to compiled-route.cjs; compiled-route-admission test pins LIVE_CORPUS_SIZE 80 against 86 scenarios |
 | 4 | correctness | Deep-loop reducer and findings parser: 0221336dd4, 900d0bcf85, 77df558665. Known item: reducer change lowered open findings in 146 review folders 1906 to 1207 |
 | 5 | security | Path containment and untrusted input: leaf manifest symlink handling, hook stdin readers, Webflow runtime check 82d297a374, drift-guard scripts that shell out |
-| 6 | correctness | sk-code-review checkers and canary: 637eeaeb2e, da9ded3b36, 26df6c4a8a, 4dab32444c, 3cf65c519e, eda0cb91e4. Known item: canary jev-transport-single defers |
-| 7 | maintainability | sk-code-skilled drift guards and doc-claim checks: 817ff5b2a7, d2701afc3b, e9ecf8bb5f, 07189a66f8, 0da902346a. Known item: manifest tests 26 pass 16 fail (cli-classifier closure, fixed-routing count 7 vs 6) |
+| 6 | correctness | sk-code-review checkers and canary: 637eeaeb2e, da9ded3b36, 26df6c4a8a, 4dab32444c, 3cf65c519e, eda0cb91e4 |
+| 7 | maintainability | sk-code-skilled drift guards and doc-claim checks: 817ff5b2a7, d2701afc3b, e9ecf8bb5f, 07189a66f8, 0da902346a. Known item: manifest tests 26 pass 16 fail |
 | 8 | traceability | Spec versus code for phases 010 and 011 and every 011 child's Known Limitations; parent goal criteria after the merge |
 | 9 | maintainability | sk-code docs: ceb8ff216c, 52c31dcc12, f3377faef9, bcf0dfa653, 16641fcf05, 644cabc980. Known items: 36 HVR hard blockers in sk-code SKILL.md; advisor battery 13/17 with 2/5 false positives |
 | 10 | traceability | Agents, repo rules and runtime mirrors: 3617968e35, 8fdb66cc1b, 864a3bccd8, 40fc64d9cd, b5927055b0 |

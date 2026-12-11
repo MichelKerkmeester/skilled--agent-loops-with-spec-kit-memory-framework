@@ -873,7 +873,7 @@
       "id": "F-10-4",
       "area": "benchmark",
       "finding": "isHubTypeSkill (run-skill-benchmark.cjs:68-70) keys route-gold auto-on by hub-router.json file existence, NOT by compiled-eligibility (which requires entry in COMPILED_ROUTING_HUBS at advisor-recommend.ts:41-49 AND a manifest at 010-live-activation/activation/<hub>/manifest.json); a hub-type-but-not-compiled-eligible scenario would route-gold ENFORCED while compiledRouting auto -> off, and operators must reason about both flags to know what was scored.",
-      "evidence": "run-skill-benchmark.cjs:68-70 (isHubTypeSkill = fs.existsSync hub-router.json); advisor-recommend.ts:41-49 (COMPILED_ROUTING_HUBS = {sk-code, mcp-tooling, system-deep-loop, cli-external-orchestration, sk-prompt, sk-design, sk-doc}); resolve.cjs:42 (servingAuthority derived from manifest, not hub-router.json); 014 spec.md:242 (compiledRouting flag mirrors route-gold)",
+      "evidence": "run-skill-benchmark.cjs:68-70 (isHubTypeSkill = fs.existsSync hub-router.json); advisor-recommend.ts:41-49 (COMPILED_ROUTING_HUBS = {sk-code, mcp-tooling, system-deep-loop, system-cli-orchestration, sk-prompt, sk-design, sk-doc}); resolve.cjs:42 (servingAuthority derived from manifest, not hub-router.json); 014 spec.md:242 (compiledRouting flag mirrors route-gold)",
       "severity": "P1",
       "actionable": "Add a compiledEligibility field to routeGold.summary that explicitly distinguishes hub-type (file existence) from compiled-eligible (manifest + allowlist) so the verdict block can render 'hub-type-but-not-compiled-eligible' rather than silently scoring under either gate.",
       "novelty": "refines:F-2-5",
@@ -1161,7 +1161,7 @@
       "finding": "Six of the seven compiled-eligible hubs lack the canonical hub-root catalog required before a compiled-routing leaf can be added without creating a misleading partial inventory.",
       "evidence": ".opencode/skills/system-skill-advisor/mcp-server/handlers/advisor-recommend.ts:41-49",
       "severity": "P0",
-      "actionable": "Create complete canonical hub-root catalog packages for sk-code, mcp-tooling, system-deep-loop, cli-external-orchestration, sk-prompt, and sk-doc, then add one routing leaf to all seven hubs.",
+      "actionable": "Create complete canonical hub-root catalog packages for sk-code, mcp-tooling, system-deep-loop, system-cli-orchestration, sk-prompt, and sk-doc, then add one routing leaf to all seven hubs.",
       "novelty": "new",
       "iteration": 19,
       "model": "gpt-5.6-sol"

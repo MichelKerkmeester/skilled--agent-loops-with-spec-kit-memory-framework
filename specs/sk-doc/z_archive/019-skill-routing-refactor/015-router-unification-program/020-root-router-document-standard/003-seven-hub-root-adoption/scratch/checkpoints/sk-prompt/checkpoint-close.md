@@ -24,7 +24,7 @@ trigger_phrases: []
 - Parent doctor: `OK: parent-skill-check — all hard invariants passed, 0 warnings`
 - Package gate: `package_skill.py --check: PASS`; `compiled routing readiness: FAIL (stale-manifest)`
   — sole failure is the downstream Phase-004 manifest refresh (same condition as the already-migrated
-  cli-external-orchestration hub; manifest refresh is out of scope in Phase 003).
+  system-cli-orchestration hub; manifest refresh is out of scope in Phase 003).
 - Canary harness: authored-source digest pins are stale relative to the working tree (pre-existing,
   identical for the golden cli-external hub); classified downstream (Phase-004 / harness owner refresh).
 - Frozen replay: `loadSurfaceRouter` resolves `sourceRel: ROUTER.md`; intents 13, resources 13, default [].

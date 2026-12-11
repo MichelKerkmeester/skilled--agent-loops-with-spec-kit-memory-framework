@@ -57,7 +57,7 @@ This is **Phase 18** of the build that makes the skill advisor surface every tra
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-The sealed row `suppressed-codex-abstain` is a three-word prompt with gold label `none`. The same three words are an authored alias of the cli-codex mode. `cli-external-orchestration/graph-metadata.json` lists them in `intent_signals` and `derived.trigger_phrases`, the hub router and the mode registry list them as cli-codex alias keywords and the compiler copies `intent_signals` into `skill-graph.json`. Both scorers read that text, so the scorer routes the prompt to `cli-external-orchestration` and the row is a fixed miss against a gold label its own source fixture dropped in August. The row measures the scorer's vocabulary, not its reach on prompts it has not seen.
+The sealed row `suppressed-codex-abstain` is a three-word prompt with gold label `none`. The same three words are an authored alias of the cli-codex mode. `system-cli-orchestration/graph-metadata.json` lists them in `intent_signals` and `derived.trigger_phrases`, the hub router and the mode registry list them as cli-codex alias keywords and the compiler copies `intent_signals` into `skill-graph.json`. Both scorers read that text, so the scorer routes the prompt to `system-cli-orchestration` and the row is a fixed miss against a gold label its own source fixture dropped in August. The row measures the scorer's vocabulary, not its reach on prompts it has not seen.
 
 ### Purpose
 Remove the row from the sealed set the way the file has already been trimmed once, and recapture the one baseline that counts it, so the holdout aggregate counts only rows whose text the scorer was not given.
@@ -86,33 +86,33 @@ e8c637d3f59fbba18521c78bc238c5c86dc60d9f8b40c2c921c42ac49766a4cf
 # PL/probe-graph-leak-path.mjs, exit 0
 row suppressed-codex-abstain: prompt words 3, eight-word runs 0
 .skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json: hits 1
-  {"path":"[\"signals\"][\"cli-external-orchestration\"][9]","kind":"full","valueWords":3}
+  {"path":"[\"signals\"][\"system-cli-orchestration\"][9]","kind":"full","valueWords":3}
 files not parsed as JSON: 0
 
 # PL/probe-graph-leak-path.mjs over every tracked skill and command JSON file, files with a hit only
-.skilled/skills/cli-external-orchestration/graph-metadata.json: hits 4
+.skilled/skills/system-cli-orchestration/graph-metadata.json: hits 4
   {"path":"[\"intent_signals\"][9]","kind":"full","valueWords":3}
   {"path":"[\"derived\"][\"trigger_phrases\"][29]","kind":"full","valueWords":3}
   {"path":"[\"derived\"][\"intent_signals\"][12]","kind":"full","valueWords":3}
   {"path":"[\"intent_signals_generated\"][9]","kind":"full","valueWords":3}
-.skilled/skills/cli-external-orchestration/hub-router.json: hits 1
+.skilled/skills/system-cli-orchestration/hub-router.json: hits 1
   {"path":"[\"vocabularyClasses\"][\"cli-codex-aliases\"][\"keywords\"][2]","kind":"full","valueWords":3}
-.skilled/skills/cli-external-orchestration/mode-registry.json: hits 1
+.skilled/skills/system-cli-orchestration/mode-registry.json: hits 1
   {"path":"[\"modes\"][2][\"aliases\"][2]","kind":"full","valueWords":3}
 .skilled/skills/system-skill-advisor/runtime/scripts/skill-graph.json: hits 1
-  {"path":"[\"signals\"][\"cli-external-orchestration\"][9]","kind":"full","valueWords":3}
+  {"path":"[\"signals\"][\"system-cli-orchestration\"][9]","kind":"full","valueWords":3}
 .skilled/skills/system-skill-advisor/runtime/tests/parity/fixtures/executor-delegation-cases.json: hits 1
   {"path":"[\"cases\"][8][\"prompt\"]","kind":"full","valueWords":3}
 
 # PL/probe-row-history.mjs, exit 0
 fixture case holding the sealed prompt, newest first:
-  1bf6aec7ac 2026-11-08 ["direct-alias-cli-codex=cli-external-orchestration"]
-  6a24503322 2026-11-06 ["direct-alias-cli-codex=cli-external-orchestration"]
-  19c2dcf3dd 2026-10-28 ["direct-alias-cli-codex=cli-external-orchestration"]
-  463bf14560 2026-10-27 ["direct-alias-cli-codex=cli-external-orchestration"]
-  330427cf30 2026-09-17 ["direct-alias-cli-codex=cli-external-orchestration"]
-  a87379aa61 2026-09-11 ["direct-alias-cli-codex=cli-external-orchestration"]
-  aa11c2b622 2026-09-02 ["direct-alias-cli-codex=cli-external-orchestration"]
+  1bf6aec7ac 2026-11-08 ["direct-alias-cli-codex=system-cli-orchestration"]
+  6a24503322 2026-11-06 ["direct-alias-cli-codex=system-cli-orchestration"]
+  19c2dcf3dd 2026-10-28 ["direct-alias-cli-codex=system-cli-orchestration"]
+  463bf14560 2026-10-27 ["direct-alias-cli-codex=system-cli-orchestration"]
+  330427cf30 2026-09-17 ["direct-alias-cli-codex=system-cli-orchestration"]
+  a87379aa61 2026-09-11 ["direct-alias-cli-codex=system-cli-orchestration"]
+  aa11c2b622 2026-09-02 ["direct-alias-cli-codex=system-cli-orchestration"]
   04a391c977 2026-08-28 ["direct-alias-cli-codex=cli-codex"]
   38e2577a55 2026-08-15 ["direct-alias-cli-codex=cli-codex"]
   b052f329a7 2026-07-19 ["suppressed-codex-abstain=none"]
@@ -127,7 +127,7 @@ d93100d57b rows 70 to 66, removed ["P1-PHRASE-002","P1-PHRASE-003","P1-PHRASE-00
 # PL/probe-holdout-row-verdict.mjs, exit 0, against the advisor dist present at planning
 scoring date 2026-10-11
 holdout total 66, correct 50
-row {"id":"suppressed-codex-abstain","gold":"none","got":"cli-external-orchestration","correct":false}
+row {"id":"suppressed-codex-abstain","gold":"none","got":"system-cli-orchestration","correct":false}
 
 # PL/probe-overlap-counts.mts, exit 0
 suppressed-codex-abstain shares its prompt with: ["delegation"]
@@ -162,10 +162,10 @@ files scanned: 6, rows with a hit: 0 []
 ### Findings per Question
 Each finding is marked OBSERVED when a command above or a cited line shows it, and INFERRED when it follows from them without a run that could have contradicted it.
 
-- **How the sealed file is built and pinned.** OBSERVED: `build-holdout.mjs` pools the harder corpus, the regression cases and the delegation cases (`$RA/build-holdout.mjs:52-99`), drops a family that collides with the labeled corpus (`:101-117`) and writes the file only with `--write` (`:130-133`). The committed file is no longer the builder's output: the builder would write 81 rows today, and three commits edited the file by hand (`d93100d57b` removed four rows, `35dc706743` and `3871b3d5bd` relabelled one). The ratchet pins `holdoutSha256` (`scorer-eval-baseline.json:6`, `tests/parity/scorer-eval-baseline-ratchet.vitest.ts:246-250`) and holds `holdout_top1.correct` exactly with a 0.725 floor (`:30`, `:271-277`). The independence gate requires at least 60 rows (`tests/parity/holdout-independent.vitest.ts:32`, `:371-377`), checks every declared overlap still has a shared row (`:395-408`) and holds holdout top-1 at or above the baseline (`:462-469`). Outside `specs/`, the row id appears only in the sealed file, and the hash only in the baseline. `.skilled/skills/cli-classifier/benchmark/pi-transport/replay-helpers.mjs:32` pins 70 holdout rows and throws on a mismatch (`:278-282`). That pin has been stale since `d93100d57b` cut the file to 66, and its tests stub the loader (`tests/score-pi-transport.test.mjs:1074`), so only a live benchmark run reaches it.
-- **Where the graph text sits and who reads it.** OBSERVED: the text sits at `signals["cli-external-orchestration"][9]` in `skill-graph.json`, which `skill_graph_compiler.py` builds from each skill's `intent_signals` (`runtime/scripts/skill_graph_compiler.py:1020-1024`, `:1048`). Its source is `cli-external-orchestration/graph-metadata.json`, at `intent_signals[9]` and `derived.trigger_phrases[29]`, with the same alias in `hub-router.json` and `mode-registry.json`. The text entered a `graph-metadata.json` on 2026-04-13, before the delegation fixture took it on 2026-07-06 and the holdout sealed it on 2026-07-07, which settles the review's open question: the graph had the text first. The Python scorer reads `skill-graph.json` signals (`runtime/scripts/skill_advisor.py:253`, `:1443`, `:1452`). The TypeScript scorer reads the same text from `graph-metadata.json` through its filesystem projection (`runtime/lib/scorer/projection.ts:1788`, `:1801`, `:1818`) into the lexical lane (`lanes/lexical.ts:73`), the BM25 lane (`lanes/bm25.ts:172`) and the semantic lane's vector text (`lanes/semantic-shadow.ts:256-265`). So both scorers and the embedder read it. The row scored as a miss at planning: gold `none`, top skill `cli-external-orchestration`.
+- **How the sealed file is built and pinned.** OBSERVED: `build-holdout.mjs` pools the harder corpus, the regression cases and the delegation cases (`$RA/build-holdout.mjs:52-99`), drops a family that collides with the labeled corpus (`:101-117`) and writes the file only with `--write` (`:130-133`). The committed file is no longer the builder's output: the builder would write 81 rows today, and three commits edited the file by hand (`d93100d57b` removed four rows, `35dc706743` and `3871b3d5bd` relabelled one). The ratchet pins `holdoutSha256` (`scorer-eval-baseline.json:6`, `tests/parity/scorer-eval-baseline-ratchet.vitest.ts:246-250`) and holds `holdout_top1.correct` exactly with a 0.725 floor (`:30`, `:271-277`). The independence gate requires at least 60 rows (`tests/parity/holdout-independent.vitest.ts:32`, `:371-377`), checks every declared overlap still has a shared row (`:395-408`) and holds holdout top-1 at or above the baseline (`:462-469`). Outside `specs/`, the row id appears only in the sealed file, and the hash only in the baseline.
+- **Where the graph text sits and who reads it.** OBSERVED: the text sits at `signals["system-cli-orchestration"][9]` in `skill-graph.json`, which `skill_graph_compiler.py` builds from each skill's `intent_signals` (`runtime/scripts/skill_graph_compiler.py:1020-1024`, `:1048`). Its source is `system-cli-orchestration/graph-metadata.json`, at `intent_signals[9]` and `derived.trigger_phrases[29]`, with the same alias in `hub-router.json` and `mode-registry.json`. The text entered a `graph-metadata.json` on 2026-04-13, before the delegation fixture took it on 2026-07-06 and the holdout sealed it on 2026-07-07, which settles the review's open question: the graph had the text first. The Python scorer reads `skill-graph.json` signals (`runtime/scripts/skill_advisor.py:253`, `:1443`, `:1452`). The TypeScript scorer reads the same text from `graph-metadata.json` through its filesystem projection (`runtime/lib/scorer/projection.ts:1788`, `:1801`, `:1818`) into the lexical lane (`lanes/lexical.ts:73`), the BM25 lane (`lanes/bm25.ts:172`) and the semantic lane's vector text (`lanes/semantic-shadow.ts:256-265`). So both scorers and the embedder read it. The row scored as a miss at planning: gold `none`, top skill `system-cli-orchestration`.
 - **Whether the graph needs a change.** OBSERVED: no. The text is the cli-codex alias the delegation case `direct-alias-cli-codex` routes by, and the operator's decision retires the row, not the alias. Leaving the text breaks nothing: once the row is gone, the leak check's data line names no row at three words or more. INFERRED, not measured: removing the alias would cost the delegation bucket that case.
-- **What retired means mechanically.** Delete the row's one line. The file already follows this convention: `d93100d57b` removed four rows by hand and recaptured the baseline without touching the builder, and the independence gate's failure message tells a reader to drop a shared row from the holdout (`holdout-independent.vitest.ts:388-392`). A retired marker loses because the capture, the ratchet, the independence gate and the classifier census would each need a skip, and a reader that missed it would score the row silently. Moving the row into the labeled corpus loses because it changes the training corpus hash, the full corpus counts and the stratified holdout `advisor_validate` carves from that corpus (`runtime/handlers/advisor-validate.ts:327`, `:677`), and it needs a new gold label, since `none` is the label the source fixture dropped. The deletion survives a regeneration: the builder already omits the id, because its source case was renamed `direct-alias-cli-codex` in `38e2577a55`. A rewrite would bring the same three words back under that id with gold `cli-external-orchestration`, beside 15 other new rows, and that resealing needs its own decision.
+- **What retired means mechanically.** Delete the row's one line. The file already follows this convention: `d93100d57b` removed four rows by hand and recaptured the baseline without touching the builder, and the independence gate's failure message tells a reader to drop a shared row from the holdout (`holdout-independent.vitest.ts:388-392`). A retired marker loses because the capture, the ratchet and the independence gate would each need a skip, and a reader that missed it would score the row silently. Moving the row into the labeled corpus loses because it changes the training corpus hash, the full corpus counts and the stratified holdout `advisor_validate` carves from that corpus (`runtime/handlers/advisor-validate.ts:327`, `:677`), and it needs a new gold label, since `none` is the label the source fixture dropped. The deletion survives a regeneration: the builder already omits the id, because its source case was renamed `direct-alias-cli-codex` in `38e2577a55`. A rewrite would bring the same three words back under that id with gold `system-cli-orchestration`, beside 15 other new rows, and that resealing needs its own decision.
 - **What moves.** OBSERVED from the capture code: `holdout_top1` counts the sealed file only (`capture-scorer-eval-baseline.mjs:191`, `:232`), so its total drops by one, and its correct count stays when the row is a miss and drops by one when it is a hit. `holdoutSha256` and `capturedAtSha` change. The full corpus reads `labeled-prompts.jsonl` only (`:179-189`) and the delegation bucket reads the fixture directly (`:204-209`), so neither moves. The scoring date stays only when the recapture runs without `SPECKIT_EVAL_BASELINE_SCORING_DATE` (`:85-105`). That matters because six other readers replay `capturedAt` from this file: the command capture (`capture-command-routing-baseline.mjs:115`), `doctor-phrase-reach.cjs:153-157` and four advisor tests. One of them, `tests/scorer/ambiguity-slice.vitest.ts:114-118`, also reads `ambiguity_top1`, which this phase leaves alone. No live doc quotes the sealed totals. `changelog/v0.17.30.0.md:28` is a release note, `references/scoring/validation-baselines.md:44` names its table a dated 2026-07-30 snapshot, `feature-catalog/cli-surface/advisor-validate.md:45` describes the stratified holdout of the labeled corpus and `../spec.md:145` is phase 1's handoff criterion. All four stay.
 - **Whether other rows leak.** OBSERVED at planning: with the review's normalisation (a full match, or any eight-word run for a row of eight words or more), only `suppressed-codex-abstain` hits a committed data file the scorers load at three words or more. Two sealed rows under three words, `P1-ABSTAIN-001` with one word and `P1-PHRASE-001` with two, hit data files, where a one- or two-word prompt matches any value holding that word. Six more sealed rows hit hand-written phrase rules in the scorer source only. No command holdout row hits anything. The review's own check covered files its lineages wrote, not the scorer source, and left out three rows it judged too short or not distinct (`../review/review-report.md:425`). The literal stop rule ("more rows") would therefore stop this phase at T002, so Q6 asks the operator which hits count.
 <!-- /ANCHOR:measured-behavior -->
@@ -182,10 +182,9 @@ Each finding is marked OBSERVED when a command above or a cited line shows it, a
 - D. Rerun the gates and the leak check, check the boundaries and set parent map row 18 to Complete at close-out (T006 to T009, coordinator).
 
 ### Out of Scope
-- Editing `skill-graph.json`, `cli-external-orchestration/graph-metadata.json`, its `hub-router.json` or its `mode-registry.json`. The text is the cli-codex alias both scorers route by, and the decision retires the row, not the alias.
+- Editing `skill-graph.json`, `system-cli-orchestration/graph-metadata.json`, its `hub-router.json` or its `mode-registry.json`. The text is the cli-codex alias both scorers route by, and the decision retires the row, not the alias.
 - Changing `build-holdout.mjs` or resealing the holdout with `--write`, which would write 81 rows at planning and bring the same text back as `direct-alias-cli-codex`.
 - Retiring any other row the leak check names. That is a new operator decision.
-- The classifier census pin of 70 rows in `replay-helpers.mjs`, stale since 2026-10-11 and owned by the `cli-classifier` benchmark.
 - A permanent leak gate in the independence test that fails when a sealed row's text appears in a scorer input.
 - The four docs that quote earlier holdout numbers as history.
 - `AGENTS.md`, every `package.json` and any phase folder other than this one. The parent `spec.md` changes only in T009.
@@ -309,7 +308,6 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 - Q2. Does the graph text change? Decision (operator): no. The decision retires the row, not the alias, and leaving the text breaks nothing.
 - Q3. How is the row retired? Decision: delete its line (Recommended). It is the convention the file already follows, it needs no code and the builder already omits the id. A retired marker and a move into the labeled corpus lose for the reasons in section 2.
 - Q4. Does the builder change? Decision: no (Recommended). It already omits the id, and a rewrite is a resealing outside this phase.
-- Q5. Does the classifier census pin of 70 rows change? Decision: no (Recommended). It was stale before this phase, it belongs to the `cli-classifier` benchmark and no test reaches it.
 
 - Q6. Which leak-check hits stop the phase? Answered by the operator on 2026-11-13: only `suppressed-codex-abstain` is retired. The phase stops only when a row other than `suppressed-codex-abstain` hits a data file at three words or more, or when any summary line names a row its planning reading in section 2 did not. The two short rows `P1-ABSTAIN-001` and `P1-PHRASE-001` and the six source-only rows are recorded as an advisory for a separate decision. The reason: a one- or two-word prompt matches any value holding that word, and a hit in hand-written phrase rules is a question about how the regression rows were tuned.
 

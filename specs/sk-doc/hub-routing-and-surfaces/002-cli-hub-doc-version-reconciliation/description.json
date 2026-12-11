@@ -1,9 +1,9 @@
 {
   "level": "2",
   "specFolder": "sk-doc/hub-routing-and-surfaces/002-cli-hub-doc-version-reconciliation",
-  "description": "The `cli-external-orchestration` hub carries 363 versioned docs",
+  "description": "The `system-cli-orchestration` hub carries 363 versioned docs",
   "keywords": [
-    "cli-external-orchestration",
+    "system-cli-orchestration",
     "hub",
     "carries",
     "versioned",

@@ -46,7 +46,8 @@
       "scratch/decision.md",
       ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
       ".skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts",
-      ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
+      "scratch/after.txt",
+      ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
       ".skilled/skills/system-deep-loop/SKILL.md",
       ".skilled/agents/README.txt"
     ],
@@ -124,9 +125,15 @@
         "source": "derived"
       },
       {
+        "name": "after.txt",
+        "kind": "file",
+        "path": "scratch/after.txt",
+        "source": "derived"
+      },
+      {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-codex/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-codex/SKILL.md",
         "source": "derived"
       },
       {
@@ -188,17 +195,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Measured Behavior",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "`agentPersonaBlock` in the fan-out runner inlines `.skilled/agents/<name>.md` into the prompt of every lineage whose kind is not `native`, and it adds no tool-mapping line",
     "created_at": "2026-11-14T15:48:56Z",
-    "last_save_at": "2026-11-14T16:32:29.405Z",
+    "last_save_at": "2026-12-11T15:08:49.138Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,11 +208,11 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:78be272e36d9b4648e4b0276f8433f1190c7665ae3f0919f136bc7a53c877158",
+    "source_fingerprint": "sha256:590255e05a96d4488d14756531d0bc68834d1ee9e3c407df9eae45488a13bb4b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "277790d38d76173e80a06b448b55a1d9bf4e1209e38afb04cfe085e5e87162c3",
-      "plan.md": "2d0738dab87a84fd9235677431f21436e0adb3bb5a88a387440e1e935e9b6463",
+      "plan.md": "620ebfe0661cff84c849de284ac563d17653fb8f6e719cf3d55dd029df7b74ec",
       "tasks.md": "9e0895d19700d0f2ae2b0abcb344aade16472a28d9d1e2e7b99d99ae03be9c15",
       "implementation-summary.md": "7a819beffe88152e8a276094928b049fa3836abcc7493e841d2d7860dcacf407"
     },

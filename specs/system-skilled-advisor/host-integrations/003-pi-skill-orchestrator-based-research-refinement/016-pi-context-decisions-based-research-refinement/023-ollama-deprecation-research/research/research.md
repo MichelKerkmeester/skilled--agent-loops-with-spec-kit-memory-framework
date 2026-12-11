@@ -323,7 +323,7 @@ A sibling of `sweep-memory-residue.mjs`, with its exit contract (0 clean, 1 live
 - Does a routing corpus row expect the embedder command?
 - Does `/doctor:env` have a remove mode?
 - Does `generate-leaf-manifest.cjs` also write `leaf-aliases.json`?
-- Unread matches: advisor catalog `watcher.md` 22, one file under `cli-classifier`, `content-normalizer.ts`, `trigger-extractor.vitest.ts`.
+- Unread matches: advisor catalog `watcher.md` 22, `content-normalizer.ts`, `trigger-extractor.vitest.ts`.
 - `SKILL_ADVISOR_DISABLE_BUILTIN_SEMANTIC` has five more writer sites than iteration 1 listed; see iteration 5 F12.
 
 ---

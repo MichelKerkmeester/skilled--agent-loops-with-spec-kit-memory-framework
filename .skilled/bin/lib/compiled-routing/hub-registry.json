@@ -17,13 +17,8 @@
       "defaultOn": true
     },
     {
-      "id": "cli-external-orchestration",
-      "rolloutChild": "009-parent-hub-rollout/004-cli-external-orchestration",
-      "defaultOn": true
-    },
-    {
-      "id": "cli-classifier",
-      "rolloutChild": "009-parent-hub-rollout/008-cli-classifier",
+      "id": "system-cli-orchestration",
+      "rolloutChild": "009-parent-hub-rollout/004-system-cli-orchestration",
       "defaultOn": true
     },
     {

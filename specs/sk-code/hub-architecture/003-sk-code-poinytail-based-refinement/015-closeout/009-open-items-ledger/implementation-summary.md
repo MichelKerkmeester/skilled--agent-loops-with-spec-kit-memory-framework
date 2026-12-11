@@ -49,7 +49,7 @@ Every open item in the 011 and 066 trees now has a final state in the ledger bel
 
 ### Phase 9: open-items-ledger
 
-The parent-hub scaffold now lists its primary packet name and `<hub> primary workflow` alias among the mode's router keywords and the packet name among the description keywords, which the doctor's 5k checks require. The deep/ai-council, deep/review and deep/research command contracts were recompiled, because their recorded digests of the deep-loop SKILL.md, mode registry and mode SKILL.md files had gone stale and five runtime tests failed on it. system-deep-loop releases 1.5.6.0 for that and for deep-loop-runtime 1.9.8.0, and its README now carries the release version. A trial that added the model-benchmark aliases as router keywords, to clear four doctor warnings, made playbook AI-003 drift, because that mode is reached only by its command by design; it was reverted and the warnings are recorded as intended. The cli-classifier and mcp-tooling hub releases the catalog track handed off are listed in each hub's unreleased entry.
+The parent-hub scaffold now lists its primary packet name and `<hub> primary workflow` alias among the mode's router keywords and the packet name among the description keywords, which the doctor's 5k checks require. The deep/ai-council, deep/review and deep/research command contracts were recompiled, because their recorded digests of the deep-loop SKILL.md, mode registry and mode SKILL.md files had gone stale and five runtime tests failed on it. system-deep-loop releases 1.5.6.0 for that and for deep-loop-runtime 1.9.8.0, and its README now carries the release version. A trial that added the model-benchmark aliases as router keywords, to clear four doctor warnings, made playbook AI-003 drift, because that mode is reached only by its command by design; it was reverted and the warnings are recorded as intended. The mcp-tooling hub release the catalog track handed off is listed in that hub's unreleased entry.
 
 ### Open-items ledger
 
@@ -73,8 +73,8 @@ Every item the closeout list named, and every Known Limitation in the 012, 013, 
 | Deep command contracts carry stale source digests (5 runtime tests fail) | closeout 13 (gate run) | FIXED | This phase: recompiled; check-contract-drift OK, the two test files 42 passed |
 | system-deep-loop README carries 1.4.3.0 | closeout 13 (doctor) | FIXED | This phase: README at the release version; the doctor's 13c warning is gone |
 | Four model-benchmark alias warnings in the deep-loop doctor | closeout 13 (doctor) | CLOSED | The mode is a command bridge reached only by `/deep:model-benchmark`. Adding the aliases as keywords made playbook AI-003 drift, so they stay non-routing by design |
-| cli-classifier and mcp-tooling hub releases handed off | 066/003 #2, 066/005 #1 | FIXED | This phase: the work is listed in each hub's unreleased entry, v0.8.1.0 and v1.8.1.0 |
-| Other 066 hub bumps handed off (cli-external-orchestration, sk-code, sk-doc, system-deep-loop, sk-design) | 066/003 #2, 066/004, 066/007, 066/009 | FIXED | Each carries a newer unreleased version: 1.7.3.0, 2.2.10.0, 2.3.2.0, 1.5.6.0, 2.0.1.0 |
+| mcp-tooling hub release handed off | 066/003 #2, 066/005 #1 | FIXED | This phase: the work is listed in the hub's unreleased entry, v1.8.1.0 |
+| Other 066 hub bumps handed off (system-cli-orchestration, sk-code, sk-doc, system-deep-loop, sk-design) | 066/003 #2, 066/004, 066/007, 066/009 | FIXED | Each carries a newer unreleased version: 1.7.3.0, 2.2.10.0, 2.3.2.0, 1.5.6.0, 2.0.1.0 |
 | sk-vision build-dependent case | 012/001 | CLOSED | Passes where `vision-runtime/dist` is built (9 of 9 here). The dist is gitignored build output, so an unbuilt checkout must build first; shipping build output would add a second copy to keep in sync |
 | Skipped Webflow callbacks unchecked | 012/002 | CLOSED | Only a browser run sees code that runs past the cap; the warning names the gap |
 | 277 drift-guard style warnings | 012/003 | CLOSED | Non-blocking style advisories spread over scratch scripts in 20+ unrelated packets. Fixing them folds other tracks' files into this change, the "while we're here" restraint |
@@ -95,7 +95,7 @@ Every item the closeout list named, and every Known Limitation in the 012, 013, 
 | Parent goal over budget | 014/001 #1 | FIXED | 014/002; check-goal on the epic parent passes |
 | JSON version copies, battery jitter, terse decisions | 014/001 #2, #3, 014/002, 014/003 | CLOSED | Decided in 014/003 with the commit hook as backstop; jitter is ties at 0.82 |
 | Commit gate applies after merge | 014/004 #1, 014/014 | CLOSED | Hooks run from the checkout that commits; this worktree's commits ran them (spec-remint, phrase lint) |
-| cli-classifier intent-signal check | 014/004 #2 | FIXED | generate-router-intent-signals --check: 7 hubs, missing 0 |
+| Intent-signal vocabulary check | 014/004 #2 | FIXED | generate-router-intent-signals --check: 7 hubs, missing 0 |
 | Changelog workflow not executed by a test | 014/005 | CLOSED | A YAML recipe for the agent; the commit hook checks its result |
 | Compiled skill graph lags metadata | 014/007 #2 | FIXED | skill_graph_compiler --validate-only passes; derived freshness 14 of 14 |
 | Renumber at merge (advisor, catalog tooling) | 014/008, 014/016 | FIXED | Bumps in this closeout are numbered past origin/main |
@@ -117,7 +117,7 @@ Every item the closeout list named, and every Known Limitation in the 012, 013, 
 | init_skill.py | Modify | Scaffold keywords |
 | Three compiled command contracts | Modify | Recompiled |
 | system-deep-loop hub carriers, README, v1.5.6.0, manifests, Hermes copy | Modify, Create | Release 1.5.6.0 |
-| cli-classifier v0.8.1.0, mcp-tooling v1.8.1.0, sk-create-skill v1.5.2.0 | Modify | Lines |
+| mcp-tooling v1.8.1.0, sk-create-skill v1.5.2.0 | Modify | Lines |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -151,7 +151,7 @@ Each limitation was checked against today's tree before its state was written. T
 | `npx vitest run` check-contract-drift and render-command-contract | 5 failed before, 42 passed after |
 | `parent-skill-check.cjs system-deep-loop` | OK; the 13c README warning is gone, and the four model-benchmark alias warnings stay by design |
 | `compiled-route-guard.cjs`, `compiled-route-sync.cjs --check`, `all-canaries.cjs` | all fresh; 55 of 55 match; all hubs failures 0 |
-| `package_skill.py --check --strict` on system-deep-loop, cli-classifier, mcp-tooling, sk-create-skill | Result: PASS each |
+| `package_skill.py --check --strict` on system-deep-loop, mcp-tooling, sk-create-skill | Result: PASS each |
 <!-- /ANCHOR:verification -->
 
 ---

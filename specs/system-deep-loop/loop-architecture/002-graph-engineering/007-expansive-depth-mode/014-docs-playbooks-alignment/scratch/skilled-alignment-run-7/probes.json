@@ -159,7 +159,7 @@
       "actual": "system-deep-loop",
       "actualMode": "research",
       "confidence": 0.8501,
-      "runnerUp": "cli-external-orchestration"
+      "runnerUp": "system-cli-orchestration"
     }
   ]
 }

@@ -48,8 +48,6 @@
       "implementation-summary.md",
       "research/synthesis.md",
       ".skilled/repo-rules/uncertainty-and-honesty.md",
-      ".skilled/repo-rules/blast-radius.md",
-      ".skilled/repo-rules/communication-decisions.md",
       ".skilled/repo-rules/communication-handoff.md",
       ".skilled/skills/sk-prompt/SKILL.md",
       ".skilled/skills/sk-prompt/README.md",
@@ -60,7 +58,9 @@
       "research/sources.md",
       ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts",
       ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
-      ".skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts"
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts",
+      ".skilled/agents/prompt-improver.md",
+      "research/lens-opus.md"
     ],
     "entities": [
       {
@@ -103,18 +103,6 @@
         "name": "uncertainty-and-honesty.md",
         "kind": "doc",
         "path": ".skilled/repo-rules/uncertainty-and-honesty.md",
-        "source": "derived"
-      },
-      {
-        "name": "blast-radius.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/blast-radius.md",
-        "source": "derived"
-      },
-      {
-        "name": "communication-decisions.md",
-        "kind": "doc",
-        "path": ".skilled/repo-rules/communication-decisions.md",
         "source": "derived"
       },
       {
@@ -184,6 +172,18 @@
         "source": "derived"
       },
       {
+        "name": "prompt-improver.md",
+        "kind": "doc",
+        "path": ".skilled/agents/prompt-improver.md",
+        "source": "derived"
+      },
+      {
+        "name": "lens-opus.md",
+        "kind": "doc",
+        "path": "research/lens-opus.md",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The repository's instruction surfaces predate the current vendor prompting guides",
     "created_at": "2026-09-24T08:05:49Z",
-    "last_save_at": "2026-11-10T05:37:18.001Z",
+    "last_save_at": "2026-12-11T15:08:48.976Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,13 +220,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:403b46d63a2bf2429e5fd7f22d3db274f50c999b3362df8ed295bee956143fcb",
+    "source_fingerprint": "sha256:9b1e22b092d7d96ff37912b74a915365846ad387d18f9324d8b2de9d555a9d07",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "f33205c60ef4ae43e648ce57c9ce8805c0dadff0dca1606d8cb1e1905890cd89",
+      "spec.md": "ef84c8eb29c2960488526e4a08b190cd944e6eccf5c2c11baa82db75202b9dff",
       "plan.md": "92791bf7a740aae34ef1c9f9ddfa403d0c0f7ce8ee3dadd6d94dcecfabde0f28",
       "tasks.md": "321c5ad5b264e3cdfe949730c5bb0fc5d73763712e8e053a8b1453c6d5a3aa9e",
-      "implementation-summary.md": "5cf0f881a88ae4fa1973c9da8d4b4af6c4c25db9488d154bfc2e34ed3470c7bd"
+      "implementation-summary.md": "a82437f6c131f97dab4a19eb9e7ff1155281db6b7ac4d8a6892135c0563955f1"
     },
     "last_active_at": null
   }

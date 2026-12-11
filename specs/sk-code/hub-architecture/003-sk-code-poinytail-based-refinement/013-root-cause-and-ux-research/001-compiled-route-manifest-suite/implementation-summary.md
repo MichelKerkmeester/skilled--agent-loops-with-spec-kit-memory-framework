@@ -49,13 +49,12 @@ The compiled-route rebuild now traces every hub from its authored source, and th
 
 ### Phase 1: compiled-route-manifest-suite
 
-An adopter who ran the documented rebuild on main got `SYNC FAILED` for the cli-classifier hub. The authored harness still mapped a SKILL.md for the removed cli-deem mode. Deleting that line made the authored and served copies identical and the rebuild resolve all 7 hubs. That exposed a second cause: the manifest test pinned the hub count at 6. The test now reads the count from the sync script's own hub list.
+An adopter who ran the documented rebuild on main got `SYNC FAILED`. The authored harness still mapped a SKILL.md for the removed cli-deem mode. Deleting that line made the authored and served copies identical and the rebuild resolve all 7 hubs. That exposed a second cause: the manifest test pinned the hub count at 6. The test now reads the count from the sync script's own hub list.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `specs/sk-doc/z_archive/.../008-cli-classifier/harness/build-artifacts.cjs` | Modified | Removed the stale cli-deem entry |
 | `.skilled/bin/tests/compiled-route-manifest.test.cjs` | Modified | Hub count read from `sync.HUBS` |
 <!-- /ANCHOR:what-built -->
 

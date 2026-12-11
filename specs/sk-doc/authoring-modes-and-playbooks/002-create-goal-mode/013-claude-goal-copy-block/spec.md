@@ -90,8 +90,8 @@ On Claude Code the operator copies the whole slice with one click and pastes byt
 | `.skilled/commands/speckit/assets/speckit-resume-{auto,confirm}.yaml` | Modify | Resend reminder |
 | `.skilled/commands/create/assets/create-goal-{auto,confirm}.yaml` | Modify | `step_print_slice` action |
 | `.skilled/commands/create/assets/create-goal-presentation.txt` | Modify | Fence in place of the dividers on Claude Code |
-| `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` | Modify | CC-029 pass criterion and command |
-| `.skilled/skills/cli-external-orchestration/cli-claude-code/manual-testing-playbook/manual-testing-playbook.md` | Modify | CC-029 summary signal |
+| `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` | Modify | CC-029 pass criterion and command |
+| `.skilled/skills/system-cli-orchestration/cli-claude-code/manual-testing-playbook/manual-testing-playbook.md` | Modify | CC-029 summary signal |
 | `.skilled/skills/sk-doc/sk-create-goal/manual-testing-playbook/goal-authoring/top-level-goal.md` | Modify | SCG-001 pass criterion |
 <!-- /ANCHOR:scope -->
 

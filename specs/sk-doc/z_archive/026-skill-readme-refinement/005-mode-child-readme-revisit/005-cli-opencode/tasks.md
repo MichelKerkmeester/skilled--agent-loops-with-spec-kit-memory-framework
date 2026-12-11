@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 005 cli-opencode [sk-doc/026-skill-readme-refinement/005-mode-child-readme-revisit/005-cli-opencode/tasks]"
-description: "Task list for rewriting the cli-opencode mode skill README in cli-external-orchestration."
+description: "Task list for rewriting the cli-opencode mode skill README in system-cli-orchestration."
 trigger_phrases:
   - "phase 005 tasks"
   - "cli opencode readme tasks"
@@ -44,8 +44,8 @@ _memory:
 ## Phase 1: Setup
 
 - [x] T001 [P0] Read the refined README template (`.opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md`) and the mcp-obsidian exemplar (`.opencode/skills/mcp-tooling/mcp-obsidian/README.md`) and record the required section model and the one-line pitch pattern [evidence: template `Section 2` model read + `Section 6` scaffold; exemplar sections `1/9` AT A GLANCE .. `9/9` RELATED DOCUMENTS, pitch on line `13`]
-- [x] T002 [P0] Read the current README (`.opencode/skills/cli-external-orchestration/cli-opencode/README.md`) and record the baseline: version field value, `validate_document.py --type readme` output and link state [evidence: baseline `version: 1.3.0.29`, validator exit `0` issues `0`, links `8/8` resolve]
-- [x] T003 [P1] [P] Inventory the cli-opencode skill folder (`.opencode/skills/cli-external-orchestration/cli-opencode/`) to confirm the changelog naming convention and the read-only surfaces (`SKILL.md`, `references/`, `assets/`) [evidence: `changelog/` uses `v<version>.md`, latest entry `v1.4.0.0.md`; read-only `SKILL.md` version `1.4.0.0`, `references/` `9` files, `assets/` `5` files]
+- [x] T002 [P0] Read the current README (`.opencode/skills/system-cli-orchestration/cli-opencode/README.md`) and record the baseline: version field value, `validate_document.py --type readme` output and link state [evidence: baseline `version: 1.3.0.29`, validator exit `0` issues `0`, links `8/8` resolve]
+- [x] T003 [P1] [P] Inventory the cli-opencode skill folder (`.opencode/skills/system-cli-orchestration/cli-opencode/`) to confirm the changelog naming convention and the read-only surfaces (`SKILL.md`, `references/`, `assets/`) [evidence: `changelog/` uses `v<version>.md`, latest entry `v1.4.0.0.md`; read-only `SKILL.md` version `1.4.0.0`, `references/` `9` files, `assets/` `5` files]
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -53,7 +53,7 @@ _memory:
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [x] T004 [P0] Rewrite the README at `.opencode/skills/cli-external-orchestration/cli-opencode/README.md` purpose-first per the refined template with a one-line pitch and a problem-first OVERVIEW [evidence: pitch blockquote line `16`, problem-first OVERVIEW `## 2.`, capability section `The Dispatch Surface` `5` rows, H2 `9/9` numbered]
+- [x] T004 [P0] Rewrite the README at `.opencode/skills/system-cli-orchestration/cli-opencode/README.md` purpose-first per the refined template with a one-line pitch and a problem-first OVERVIEW [evidence: pitch blockquote line `16`, problem-first OVERVIEW `## 2.`, capability section `The Dispatch Surface` `5` rows, H2 `9/9` numbered]
 - [x] T005 [P0] Bump the README version field per the changelog convention and add the matching entry at `changelog/<version>.md` [evidence: `version: 1.4.1.0` + `changelog/v1.4.1.0.md` added; decision: field jumped `1.3.0.29` to `1.4.1.0` so the rewrite release sits above the existing `v1.4.0.0` providers-catalog entry]
 - [x] T006 [P1] Run the section-by-section diff of the old and new README and confirm every still-applicable fact is preserved [evidence: fact grep `34/34` tokens present incl. `deepseek-v4-pro`, `</dev/null`, `--agent general`, `OPENCODE_CONFIG_DIR`, `4096`, `opencode.db`, `RM-8`; provider roster corrected to the `4` current catalog providers per `v1.4.0.0`]
 <!-- /ANCHOR:phase-2 -->
@@ -74,7 +74,7 @@ _memory:
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-The README at `.opencode/skills/cli-external-orchestration/cli-opencode/README.md` is purpose-first on the refined template with a one-line pitch and a problem-first OVERVIEW, passes `validate_document.py --type readme` with zero issues, carries a bumped version field with a matching changelog entry and passes the HVR grep. No SKILL.md content, template or other skill README is modified.
+The README at `.opencode/skills/system-cli-orchestration/cli-opencode/README.md` is purpose-first on the refined template with a one-line pitch and a problem-first OVERVIEW, passes `validate_document.py --type readme` with zero issues, carries a bumped version field with a matching changelog entry and passes the HVR grep. No SKILL.md content, template or other skill README is modified.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -88,5 +88,5 @@ The README at `.opencode/skills/cli-external-orchestration/cli-opencode/README.m
 - Parent phase spec: `../spec.md`
 - Refined template: `.opencode/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md`
 - Exemplar: `.opencode/skills/mcp-tooling/mcp-obsidian/README.md`
-- Target README: `.opencode/skills/cli-external-orchestration/cli-opencode/README.md`
+- Target README: `.opencode/skills/system-cli-orchestration/cli-opencode/README.md`
 <!-- /ANCHOR:cross-refs -->

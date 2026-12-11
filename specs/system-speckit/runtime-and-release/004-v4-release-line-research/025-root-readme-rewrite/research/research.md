@@ -62,8 +62,8 @@ Twenty single-iteration dispatches to Devin, each reading externalized state and
 | --- | --- | --- |
 | Shipped skills | 14 | `git ls-tree HEAD .skilled/skills/`; the 15th directory, `local-webflow`, is an operator symlink outside the repo with no tracked files |
 | Skills with `ROUTER.md` | 14 of 14 | every tracked skill |
-| Hub skills with `mode-registry.json` | 7 | `sk-doc` 15, `cli-external-orchestration` 8, `mcp-tooling` 8, `sk-code` 5, `sk-design` 3, `system-deep-loop` 2, `cli-classifier` 1 |
-| Routed modes | 42 | sum of the seven `modes` arrays |
+| Hub skills with `mode-registry.json` | 6 | `sk-doc` 15, `system-cli-orchestration` 8, `mcp-tooling` 8, `sk-code` 5, `sk-design` 3, `system-deep-loop` 2 |
+| Routed modes | 41 | sum of the six `modes` arrays |
 | Standalone skills | 7 | `cli-orca`, `mcp-code-mode`, `sk-git`, `sk-prompt`, `system-skill-advisor`, `system-skilled-doctor`, `system-spec-kit` |
 | Canonical commands | 44 | `.skilled/commands/<group>/<name>.md`: doctor 17, create 13, speckit 8, design 3, deep 2, prompt 1 |
 | Runtime-authored commands | 2 | `.opencode/commands/goal-opencode.md`, `.cursor/commands/goal-cursor.md` (plus `.pi/prompts/goal-pi.md` as a prompt) |
@@ -91,7 +91,7 @@ Twenty single-iteration dispatches to Devin, each reading externalized state and
 | DeepSeek Harness | `.dsh/` | `prompts/`, generated pointer stubs | `/speckit-complete` | one `repo-guards` plugin importing 22 adapters (orchestrator-traced) | hand-authored YAML patch in `.dsh/patches/` |
 | Mistral Vibe | `.vibe/` | `prompts/`, flat files | `/speckit-complete` (unverified: filename evidence only) | 18 `[[hooks]]` entries in `hooks.toml` | none in `config.toml`; whether Vibe supports MCP was not established |
 
-`/doctor:mcp install` writes six of the seven registrations; DSH's is hand-authored. Hermes is not a runtime: `.hermes/` is absent and `cli-hermes` was removed in `cli-external-orchestration` v2.0.0.0.
+`/doctor:mcp install` writes six of the seven registrations; DSH's is hand-authored. Hermes is not a runtime: `.hermes/` is absent and `cli-hermes` was removed in `system-cli-orchestration` v2.0.0.0.
 
 ## 7. Hooks, Plugins and Extensions (Q3)
 
@@ -99,14 +99,13 @@ Twenty single-iteration dispatches to Devin, each reading externalized state and
 
 ### 7.1 Shared hook cores (`.skilled/hooks/<core>/`) with verified runtime coverage
 
-The purpose column comes from each core's own `README.md` frontmatter. The runtime column was traced by the orchestrator from the actual wiring, not from README prose. The sources were `.claude/settings.json`, `.codex/hooks.json`, `.cursor/hooks.json` and `.devin/hooks.v1.json` (each command resolved through its symlink), the imports of the 20 OpenCode plugins and 22 Pi extensions, the 22 imports in `.dsh/plugins/repo-guards/index.mjs`, and the 18 `.vibe/hooks.toml` commands. Composers were followed where one entry runs several cores. Pi's and DSH's `session-start-advisories` run the git and dist session-start checks. Vibe's `session-start` imports the OpenCode `session-cleanup` plugin, which runs the four git primitives. Vibe's `turn-start` composes the advisor brief, and its `turn-end` runs completion, ask-surface and handover. Cursor's `post-tool-use.mjs` runs post-edit-quality and the dispatch audit.
+The purpose column comes from each core's own `README.md` frontmatter. The runtime column was traced by the orchestrator from the actual wiring, not from README prose. The sources were `.claude/settings.json`, `.codex/hooks.json`, `.cursor/hooks.json` and `.devin/hooks.v1.json` (each command resolved through its symlink), the imports of the 19 OpenCode plugins and 21 Pi extensions, the 21 imports in `.dsh/plugins/repo-guards/index.mjs`, and the 17 `.vibe/hooks.toml` commands. Composers were followed where one entry runs several cores. Pi's and DSH's `session-start-advisories` run the git and dist session-start checks. Vibe's `session-start` imports the OpenCode `session-cleanup` plugin, which runs the four git primitives. Vibe's `turn-start` composes the advisor brief, and its `turn-end` runs completion, ask-surface and handover. Cursor's `post-tool-use.mjs` runs post-edit-quality and the dispatch audit.
 
 Runtime abbreviations: C Claude Code, X Codex, Cu Cursor, D Devin, O OpenCode, P Pi, H DeepSeek Harness, V Mistral Vibe.
 
 | Core | Runtimes (traced) | What it does |
 | --- | --- | --- |
 | `ask-surface-guard` | C X D O P H V (not Cu) | Sends a turn that ends in a prose option menu back once, so the agent asks through the runtime's question tool. |
-| `classifier-injection-screen` | C D O P H V (not X, Cu) | After a web fetch, asks the Jev classifier whether the text holds instructions aimed at an agent and adds one advisory line. Runs only when a Jev credential is stored; never blocks. |
 | `cli-dispatch` | preflight lint on all eight; audit trail on C X Cu D O P H | Hard-rule preflight lint and JSONL audit trail for composed CLI dispatch commands. |
 | `codex-global-hooks-check` | C Cu D P H, plus O through `codex-hooks-watchdog.js` (not X, V) | At session start, checks that Codex's user-global hook file holds no copy of this repository's hooks. |
 | `completion-evidence` | all eight | Advisory check that fires when the assistant claims completion and surfaces missing proof. |
@@ -138,21 +137,21 @@ Claude's `settings.json` also starts one backgrounded SessionStart command whose
 
 ### 7.2 Per-runtime adapter files
 
-**Claude Code, `.claude/hooks/` (32 symlinks, wired in `.claude/settings.json`).** `ask-surface-stop.cjs`, `check-dist-staleness.sh`, `check-git-hooks.sh`, `classifier-injection-screen-posttooluse.mjs`, `compact-inject.js`, `completion-evidence-stop.cjs`, `decision-capture-posttooluse.mjs`, `dispatch-audit-posttooluse.mjs`, `dispatch-preflight-lint.mjs`, `env-secret-guard.cjs`, `env-secret-guard-after.cjs`, `fable-subagent-guard.mjs` (Claude only), `git-live-follow.sh`, `git-message-gate.mjs`, `git-preflight-advisory.mjs`, `git-primary-reconcile.sh`, `handover-compact-pointer.mjs`, `handover-context-nudge.mjs`, `handover-stop-arm.mjs`, `handover-subagent-guard.mjs` (Claude only), `install-codex-hooks.mjs`, `mcp-route-guard.cjs`, `overlay-guard.cjs`, `post-edit-quality.cjs`, `session-cleanup.sh`, `session-prime.js` (Claude only), `session-stop.js`, `spec-gate-classify.mjs`, `spec-gate-enforce.mjs`, `task-dispatch-guard.cjs`, `user-prompt-submit.js`, `worktree-guard.sh`.
+**Claude Code, `.claude/hooks/` (31 symlinks, wired in `.claude/settings.json`).** `ask-surface-stop.cjs`, `check-dist-staleness.sh`, `check-git-hooks.sh`, `compact-inject.js`, `completion-evidence-stop.cjs`, `decision-capture-posttooluse.mjs`, `dispatch-audit-posttooluse.mjs`, `dispatch-preflight-lint.mjs`, `env-secret-guard.cjs`, `env-secret-guard-after.cjs`, `fable-subagent-guard.mjs` (Claude only), `git-live-follow.sh`, `git-message-gate.mjs`, `git-preflight-advisory.mjs`, `git-primary-reconcile.sh`, `handover-compact-pointer.mjs`, `handover-context-nudge.mjs`, `handover-stop-arm.mjs`, `handover-subagent-guard.mjs` (Claude only), `install-codex-hooks.mjs`, `mcp-route-guard.cjs`, `overlay-guard.cjs`, `post-edit-quality.cjs`, `session-cleanup.sh`, `session-prime.js` (Claude only), `session-stop.js`, `spec-gate-classify.mjs`, `spec-gate-enforce.mjs`, `task-dispatch-guard.cjs`, `user-prompt-submit.js`, `worktree-guard.sh`.
 
-**Codex, `.codex/hooks/` (27 symlinks, wired in `.codex/hooks.json`).** Same families without the Claude-only files and without classifier screen, decision capture or task dispatch; adds `handover-prompt-seed.mjs` and `session-start.js`. Its README says 26 links and 11 core targets; disk has 27 and 12 (the unlisted link is `handover-compact-pointer.mjs`). [SOURCE: .codex/hooks/README.md:11]
+**Codex, `.codex/hooks/` (27 symlinks, wired in `.codex/hooks.json`).** Same families without the Claude-only files and without decision capture or task dispatch; adds `handover-prompt-seed.mjs` and `session-start.js`. Its README says 26 links and 11 core targets; disk has 27 and 12 (the unlisted link is `handover-compact-pointer.mjs`). [SOURCE: .codex/hooks/README.md:11]
 
-**Cursor, `.cursor/hooks/` (25 symlinks, wired in `.cursor/hooks.json`).** No ask-surface, classifier screen or decision capture adapter. Adds `completion-evidence-response.mjs`, `goal-inject.mjs`, `post-tool-use.mjs`, `precompact.js`, `session-end.js`, `spec-gate-prebind.mjs`.
+**Cursor, `.cursor/hooks/` (25 symlinks, wired in `.cursor/hooks.json`).** No ask-surface or decision capture adapter. Adds `completion-evidence-response.mjs`, `goal-inject.mjs`, `post-tool-use.mjs`, `precompact.js`, `session-end.js`, `spec-gate-prebind.mjs`.
 
 **Devin, `.devin/hooks/` (29 symlinks, wired in `.devin/hooks.v1.json`).** Claude's set minus the Claude-only files, plus `goal-inject.mjs`, `permission-request-policy.mjs` (Devin only), `post-compaction.cjs` and `session-start.js`.
 
-**OpenCode, `.opencode/plugins/` (20 plugins).** `ask-surface-guard.js`, `classifier-injection-screen.js`, `cli-dispatch-audit.js`, `codex-hooks-watchdog.js` (reports Codex hook-install drift), `decision-capture.js`, `env-secret-guard.js`, `mcp-route-guard.js`, `opencode-goal.js` (the goal state machine, supervisor and goal tools, owned here rather than in the shared `goal` core), `overlay-guard.js`, `session-cleanup.js`, `session-handover.js`, `sk-code-post-edit-quality.js`, `sk-git-message-gate.js`, `sk-git-preflight-advisory.js`, `system-completion-sentinel.js`, `system-deep-loop-guard.js`, `system-dist-freshness-guard.js`, `system-skill-advisor.js`, `system-spec-gate.js`, `system-speckit-completion.js` (read-only completion-evidence tool). [SOURCE: .opencode/plugins/README.md]
+**OpenCode, `.opencode/plugins/` (19 plugins).** `ask-surface-guard.js`, `cli-dispatch-audit.js`, `codex-hooks-watchdog.js` (reports Codex hook-install drift), `decision-capture.js`, `env-secret-guard.js`, `mcp-route-guard.js`, `opencode-goal.js` (the goal state machine, supervisor and goal tools, owned here rather than in the shared `goal` core), `overlay-guard.js`, `session-cleanup.js`, `session-handover.js`, `sk-code-post-edit-quality.js`, `sk-git-message-gate.js`, `sk-git-preflight-advisory.js`, `system-completion-sentinel.js`, `system-deep-loop-guard.js`, `system-dist-freshness-guard.js`, `system-skill-advisor.js`, `system-spec-gate.js`, `system-speckit-completion.js` (read-only completion-evidence tool). [SOURCE: .opencode/plugins/README.md]
 
-**Pi, `.pi/extensions/` (22 `.ts` entries).** `ask-surface-guard`, `classifier-injection-screen`, `completion-evidence`, `decision-capture`, `dispatch-audit`, `dispatch-preflight-lint`, `env-secret-guard`, `git-message-gate`, `git-preflight-advisory`, `goal-context`, `mcp-route-guard`, `overlay-guard`, `post-edit-quality`, `prompt-advisor`, `session-compact-context`, `session-handover`, `session-start-advisories`, `session-start-context`, `session-stop-context`, `spec-gate-classify`, `spec-gate-enforce`, `task-dispatch-guard`. Pi also ships two vendored extension packages that are not hook adapters: `pi-cache-optimizer`, which improves provider prompt-cache hit rates, and `pi-fast-mode-w-subagent-support`, a Fast Mode toggle that sends OpenAI's priority service tier for GPT-5.4 to GPT-6 models. No iteration covered these two, and their README treatment is undecided.
+**Pi, `.pi/extensions/` (21 `.ts` entries).** `ask-surface-guard`, `completion-evidence`, `decision-capture`, `dispatch-audit`, `dispatch-preflight-lint`, `env-secret-guard`, `git-message-gate`, `git-preflight-advisory`, `goal-context`, `mcp-route-guard`, `overlay-guard`, `post-edit-quality`, `prompt-advisor`, `session-compact-context`, `session-handover`, `session-start-advisories`, `session-start-context`, `session-stop-context`, `spec-gate-classify`, `spec-gate-enforce`, `task-dispatch-guard`. Pi also ships two vendored extension packages that are not hook adapters: `pi-cache-optimizer`, which improves provider prompt-cache hit rates, and `pi-fast-mode-w-subagent-support`, a Fast Mode toggle that sends OpenAI's priority service tier for GPT-5.4 to GPT-6 models. No iteration covered these two, and their README treatment is undecided.
 
-**DeepSeek Harness, `.dsh/plugins/repo-guards/` (22 registered adapters).** `ask-surface-guard`, `classifier-injection-screen`, `completion-evidence`, `decision-capture`, `dispatch-audit`, `dispatch-preflight-lint`, `env-secret-guard`, `git-message-gate`, `git-preflight-advisory`, `goal-context`, `goal-manage`, `mcp-route-guard`, `overlay-guard`, `post-edit-quality`, `prompt-advisor`, `session-compact-context`, `session-start-advisories`, `session-start-context`, `session-stop-context`, `spec-gate-classify`, `spec-gate-enforce`, `task-dispatch-guard`. `dsh-llm.mjs` and `session-role.mjs` are helpers. A fan-out lineage leaf (`lineage-leaf.mjs`) runs the bundle with four state-writing adapters off.
+**DeepSeek Harness, `.dsh/plugins/repo-guards/` (21 registered adapters).** `ask-surface-guard`, `completion-evidence`, `decision-capture`, `dispatch-audit`, `dispatch-preflight-lint`, `env-secret-guard`, `git-message-gate`, `git-preflight-advisory`, `goal-context`, `goal-manage`, `mcp-route-guard`, `overlay-guard`, `post-edit-quality`, `prompt-advisor`, `session-compact-context`, `session-start-advisories`, `session-start-context`, `session-stop-context`, `spec-gate-classify`, `spec-gate-enforce`, `task-dispatch-guard`. `dsh-llm.mjs` and `session-role.mjs` are helpers. A fan-out lineage leaf (`lineage-leaf.mjs`) runs the bundle with four state-writing adapters off.
 
-**Mistral Vibe, `.vibe/hooks.toml` (18 entries; scripts in `.vibe/plugins/repo-guards/`).** `spec-gate-classify`, `turn-start` (advisor brief and every turn-start part in one entry), `turn-end` (completion advisory plus the ask-surface reprompt), `spec-gate`, `env-secret-guard`, `dispatch-preflight`, `overlay-guard`, `mcp-route-guard`, `git-message-gate`, `deep-loop-guard`, `post-edit-quality`, `dist-freshness-edit`, `dist-freshness-shell`, `classifier-injection-screen`, `compaction-post-tool`, `decision-capture-ask`, `session-start`, `session-cleanup-end`. `.vibe/plugins/README.md:18` says there are 21 OpenCode plugins; disk has 20.
+**Mistral Vibe, `.vibe/hooks.toml` (17 entries; scripts in `.vibe/plugins/repo-guards/`).** `spec-gate-classify`, `turn-start` (advisor brief and every turn-start part in one entry), `turn-end` (completion advisory plus the ask-surface reprompt), `spec-gate`, `env-secret-guard`, `dispatch-preflight`, `overlay-guard`, `mcp-route-guard`, `git-message-gate`, `deep-loop-guard`, `post-edit-quality`, `dist-freshness-edit`, `dist-freshness-shell`, `compaction-post-tool`, `decision-capture-ask`, `session-start`, `session-cleanup-end`. `.vibe/plugins/README.md:18` says there are 21 OpenCode plugins; disk has 20.
 
 ## 8. Claim Audit of the Root README (Q4)
 
@@ -171,7 +170,7 @@ Claude's `settings.json` also starts one backgrounded SessionStart command whose
 | `:1408` | "seven project runtime configs" | Seven files exist, but `/doctor:mcp install` writes six; DSH's is a hand-authored patch. Vibe has none | `.skilled/commands/doctor/mcp.md` |
 | `:1058`, `:1108`, `:1130`, `:1227`, `:1346` | "relaunch" wording | Feature, folder and switches are session handover since v4.0.2.1. This is wording, not a factual error | `v4.0.2.1.md` |
 | `:153` | "4 levels" | Correct count, but "Level 4" also names a validation-verbosity axis. Spell it "four documentation levels (1, 2, 3, 3+)" | `quick-reference.md:72-90` |
-| `:1729` (FAQ) | "No session data, code or context leaves the machine" | True for continuity: a committed index, ripgrep, and Ollama on 127.0.0.1. False as an unscoped guarantee once CLI bridges, MCP servers or the Jev screen are used | iteration 14 |
+| `:1729` (FAQ) | "No session data, code or context leaves the machine" | True for continuity: a committed index, ripgrep, and Ollama on 127.0.0.1. False as an unscoped guarantee once CLI bridges or MCP servers are used | iteration 14 |
 
 ### 8.2 Verified correct: do not "fix"
 
@@ -183,7 +182,7 @@ The four catalogs carry 898 of 1,773 lines (50.6%): §6 Spec Kit 304 (260-563), 
 
 ## 9. Reader-First Order (Q5)
 
-**Measured defects.** No table of contents. Install begins at `:160` behind 149 lines of positioning. The only link hub, §17 Related Documents, is last at `:1751`. Runtime support is stated twice with different answers and never as a table. Eight shipped skill READMEs are never linked from the root (`cli-classifier`, `cli-external-orchestration`, `cli-orca`, `mcp-code-mode`, `mcp-tooling`, `sk-doc`, `sk-git`, `sk-prompt`). `sk-design` has no top-level README.
+**Measured defects.** No table of contents. Install begins at `:160` behind 149 lines of positioning. The only link hub, §17 Related Documents, is last at `:1751`. Runtime support is stated twice with different answers and never as a table. Seven shipped skill READMEs are never linked from the root (`system-cli-orchestration`, `cli-orca`, `mcp-code-mode`, `mcp-tooling`, `sk-doc`, `sk-git`, `sk-prompt`). `sk-design` has no top-level README.
 
 **Proposed order, five tiers, about 500 to 620 lines.**
 
@@ -223,7 +222,7 @@ The runtime roster has four independent oracles (tree, `README.md:184`, `INSTALL
 | Counting commands with a recursive markdown glob | Returns 89 because reference files are nested inside command folders | depth-2 count is 44 | 16, 17 |
 | Counting validation rules from `validation-rules.md` or `runtime/cli/rules/` | The doc lists 16; the directory holds 33 scripts and 10 helpers; the registry holds 42 | `validator-registry.json` | 8, 18 |
 | Treating the six-name runtime line as current | Four oracles give eight | Section 10 | 6, 20 |
-| Listing Hermes as a runtime | Removed in v4.0.2.0 | `cli-external-orchestration/changelog/v2.0.0.0.md:3` | 20 |
+| Listing Hermes as a runtime | Removed in v4.0.2.0 | `system-cli-orchestration/changelog/v2.0.0.0.md:3` | 20 |
 | Inferring "Vibe has no MCP" from a missing registration | Absence of a project file says nothing about the runtime | `.vibe/config.toml` | 11 |
 
 ## Divergence Map

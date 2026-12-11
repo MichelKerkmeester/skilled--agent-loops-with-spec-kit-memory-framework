@@ -33,7 +33,7 @@ delete process.env.SPECKIT_COMPILED_ROUTING;
 
 const { compiledRoute } = require(path.join(ENGINE_DIR, 'compiled-route.cjs'));
 
-const HUB = 'cli-external-orchestration';
+const HUB = 'system-cli-orchestration';
 const policy = compiledRoute(HUB, 'delegate to dsh');
 fs.mkdirSync(path.join(ACTIVATION_ROOT, HUB), { recursive: true });
 fs.writeFileSync(path.join(ACTIVATION_ROOT, HUB, 'manifest.json'), JSON.stringify({

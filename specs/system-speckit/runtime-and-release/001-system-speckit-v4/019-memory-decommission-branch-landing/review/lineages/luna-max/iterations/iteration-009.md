@@ -116,7 +116,7 @@ forbids `[SOURCE: .opencode/skills/system-spec-kit/references/retrieval/retrieva
   `tasks.md` and acceptance rows are open `[SOURCE: .opencode/commands/doctor/assets/doctor-memory.yaml:34-40]`
   `[SOURCE: .opencode/specs/system-speckit/052-memory-decommission-landing/acceptance-criteria.md:33-35,55-60]`.
 - F005 replayed against the cli-codex hard rule and example; the example still
-  omits the documented stdin closure `[SOURCE: .opencode/skills/cli-external-orchestration/cli-codex/SKILL.md:7-10,207-218]`.
+  omits the documented stdin closure `[SOURCE: .opencode/skills/system-cli-orchestration/cli-codex/SKILL.md:7-10,207-218]`.
 - F006 replayed against both forced-depth branches and the count helper; no
   contiguous sequence or state reconciliation is required
   `[SOURCE: .opencode/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:675-683,779-789,827-834]`.

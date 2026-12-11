@@ -27,7 +27,7 @@ No codex-hook-parity assertion depends on confirmation semantics, so nothing is 
 
 ### F12 — No plugin feature-catalog entry documents the delivery-observation layer
 
-No feature-catalog entry inventories `mk-spec-gate.js` or `mk-skill-advisor.js` delivery observation at all. The plugins are covered in `cli-external-orchestration/feature-catalog/feature-catalog.md` and `system-skill-advisor/feature-catalog/hooks-and-plugin/opencode-plugin-bridge.md` as inventory/registration references without delivery semantics. `system-spec-kit/feature-catalog/feature-catalog.md` and `system-skill-advisor/feature-catalog/feature-catalog.md` index the spec-gate/advisor surfaces without the new exports. This confirms F9: the catalog layer has a wholesale omission of the delivery-observation layer, not any contradiction.
+No feature-catalog entry inventories `mk-spec-gate.js` or `mk-skill-advisor.js` delivery observation at all. The plugins are covered in `system-cli-orchestration/feature-catalog/feature-catalog.md` and `system-skill-advisor/feature-catalog/hooks-and-plugin/opencode-plugin-bridge.md` as inventory/registration references without delivery semantics. `system-spec-kit/feature-catalog/feature-catalog.md` and `system-skill-advisor/feature-catalog/feature-catalog.md` index the spec-gate/advisor surfaces without the new exports. This confirms F9: the catalog layer has a wholesale omission of the delivery-observation layer, not any contradiction.
 
 ### F13 — System-spec-kit feature-catalog entries referencing "gate" are classification/enforcement policy, not delivery
 
@@ -35,7 +35,7 @@ No feature-catalog entry inventories `mk-spec-gate.js` or `mk-skill-advisor.js` 
 
 ## Sources Consulted
 
-- [SOURCE: .opencode/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md:49,74-79,110-113]
+- [SOURCE: .opencode/skills/system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/codex-hook-parity.md:49,74-79,110-113]
 - [SOURCE: .opencode/skills/system-spec-kit/mcp-server/hooks/codex/spec-gate-classify.mjs (post-emission observer, read in full)]
 - [SOURCE: .opencode/skills/system-skill-advisor/feature-catalog/mcp-surface/{advisor-recommend,advisor-status}.md; scorer-fusion/attribution.md]
 - [SOURCE: .opencode/skills/system-skill-advisor/feature-catalog/hooks-and-plugin/claude-hook.md:22]

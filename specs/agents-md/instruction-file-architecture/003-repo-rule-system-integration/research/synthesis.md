@@ -103,13 +103,13 @@ One ordered list across all four sub-questions. Nothing here is a new rule. The 
 
 **Change.** Ten `SKILL.md` files cite "AGENTS.md Section 6 decision tree" for tool routing. §6 is Spec Folder Documentation (`AGENTS.md:367`). The Code Search Decision Tree lives in §5 (`AGENTS.md:311`).
 
-**Evidence.** Verified by grep over `SKILL.md` files only, exactly ten hits: `sk-prompt`, `mcp-tooling/mcp-chrome-devtools`, `mcp-tooling/mcp-aside-devtools`, `mcp-code-mode`, `cli-external-orchestration/cli-claude-code`, `cli-devin`, `cli-codex`, `cli-cursor`, `cli-opencode`, `sk-git`. Section headings confirmed at `AGENTS.md:17,59,140,230,311,367,385,403,415,444`.
+**Evidence.** Verified by grep over `SKILL.md` files only, exactly ten hits: `sk-prompt`, `mcp-tooling/mcp-chrome-devtools`, `mcp-tooling/mcp-aside-devtools`, `mcp-code-mode`, `system-cli-orchestration/cli-claude-code`, `cli-devin`, `cli-codex`, `cli-cursor`, `cli-opencode`, `sk-git`. Section headings confirmed at `AGENTS.md:17,59,140,230,311,367,385,403,415,444`.
 
 **Files.** Ten `SKILL.md` files, plus propagation to the `.claude` and `.codex` mirrors where those skills are forked.
 
 **Cost.** Mechanical, zero risk, ten one-line edits.
 
-**Adjacent, same class, reported by iteration 3 but not re-verified by me.** Eight files cite "AGENTS.md §7" for the runtime persona and agent-directory rule, which is §9 (`AGENTS.md:415`): the six `cli-*` mode files, `cli-external-orchestration/SKILL.md:171`, and `sk-prompt/assets/cli-prompt-quality-card.md:113`. `agents/code.md:360-361` cites §4 for confidence thresholds and Logic-Sync, which are §2 and §7, propagated to three mirrors. `agents/code.md:518` names a "Quality and Anti-Patterns table" that no longer exists by that name. `speckit-plan.yaml:647` delegates tool selection to "Section 8", which is Communication. Verify these before editing.
+**Adjacent, same class, reported by iteration 3 but not re-verified by me.** Eight files cite "AGENTS.md §7" for the runtime persona and agent-directory rule, which is §9 (`AGENTS.md:415`): the six `cli-*` mode files, `system-cli-orchestration/SKILL.md:171`, and `sk-prompt/assets/cli-prompt-quality-card.md:113`. `agents/code.md:360-361` cites §4 for confidence thresholds and Logic-Sync, which are §2 and §7, propagated to three mirrors. `agents/code.md:518` names a "Quality and Anti-Patterns table" that no longer exists by that name. `speckit-plan.yaml:647` delegates tool selection to "Section 8", which is Communication. Verify these before editing.
 
 ### 7. Repair the two dead cross-references in `code-quality-standards.md`
 

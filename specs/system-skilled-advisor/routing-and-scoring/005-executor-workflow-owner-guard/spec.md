@@ -31,7 +31,7 @@ contextType: "general"
 ## 2. PROBLEM & PURPOSE
 
 ### Problem Statement
-A prompt such as "run a deep research loop with the cli-pi executor" made the advisor rank `cli-external-orchestration` (confidence 0.95) above `system-deep-loop` (0.9248). The repo rule says the executor CLI is the HOW, runs inside the workflow, and never overrides the skill-owned route, so the caller was told to start a CLI dispatch instead of the deep-loop workflow it asked for. The same ordering hit "run a deep review with cli-codex as the executor". Two further tests also failed on this machine: the local-versus-native divergence ratchet (76 current divergences against 74 ledger entries) and the skill-root reader inventory test.
+A prompt such as "run a deep research loop with the cli-pi executor" made the advisor rank `system-cli-orchestration` (confidence 0.95) above `system-deep-loop` (0.9248). The repo rule says the executor CLI is the HOW, runs inside the workflow, and never overrides the skill-owned route, so the caller was told to start a CLI dispatch instead of the deep-loop workflow it asked for. The same ordering hit "run a deep review with cli-codex as the executor". Two further tests also failed on this machine: the local-versus-native divergence ratchet (76 current divergences against 74 ledger entries) and the skill-root reader inventory test.
 
 ### Purpose
 A prompt that names a workflow-owned route and an executor keeps the workflow skill first and lists the CLI hub directly under it, and the ratchet and inventory test describe the real cause of their failures instead of a bumped number.
@@ -43,11 +43,11 @@ Command, run before the change (`node .skilled/bin/skill-advisor.cjs advisor_rec
 
 ```text
 run a deep research loop with the cli-pi executor
-  cli-external-orchestration 0.95
+  system-cli-orchestration 0.95
   system-deep-loop           0.9248
   mcp-tooling                0.82
 run a deep review with cli-codex as the executor
-  cli-external-orchestration 0.95
+  system-cli-orchestration 0.95
   system-deep-loop           0.9324
   sk-code                    0.8259
 ```
@@ -57,14 +57,14 @@ Same command after the change, once the daemon served the rebuilt `dist/`:
 ```text
 run a deep research loop with the cli-pi executor
   system-deep-loop           0.9248   (workflowMode research)
-  cli-external-orchestration 0.9238   (workflowMode cli-pi)
+  system-cli-orchestration 0.9238   (workflowMode cli-pi)
 run a deep review with cli-codex as the executor
   system-deep-loop           0.9324   (workflowMode review)
-  cli-external-orchestration 0.9314   (workflowMode cli-codex)
+  system-cli-orchestration 0.9314   (workflowMode cli-codex)
   sk-code                    0.8259
 ```
 
-Prompt `delegate this refactor to codex using gpt-6.1 terra`, scored on the old `executor-delegation.ts` from `HEAD` and on the new one by the same temporary probe: both returned `cli-external-orchestration:0.82:0.26`, then `sk-code:0.82:0.34`. `resolveExecutorDelegation` returns `null` for it on both, because the cue `delegate to` does not match "delegate this refactor to" and `codex` alone is not an alias, so the override never runs and the 0.82 is the hub's own fusion score. The other two plain delegations scored 0.95 on both.
+Prompt `delegate this refactor to codex using gpt-6.1 terra`, scored on the old `executor-delegation.ts` from `HEAD` and on the new one by the same temporary probe: both returned `system-cli-orchestration:0.82:0.26`, then `sk-code:0.82:0.34`. `resolveExecutorDelegation` returns `null` for it on both, because the cue `delegate to` does not match "delegate this refactor to" and `codex` alone is not an alias, so the override never runs and the 0.82 is the hub's own fusion score. The other two plain delegations scored 0.95 on both.
 
 Ratchet before: `cd .skilled/skills/system-skill-advisor/runtime && ./node_modules/.bin/vitest run tests/parity/local-native-divergence-ratchet.vitest.ts` printed `{"corpusSize":217,"labeled":195,"harder":22,"currentDivergences":76,"ledgerEntries":74}` and named `rr-iter3-066` (local=sk-code native=sk-doc, gold sk-doc) and `rr-iter3-075` (local=none native=system-spec-kit, gold system-spec-kit). With `SPECKIT_PRIVATE_SKILL_ROOTS` unset the same file passes 9 of 9.
 
@@ -78,8 +78,8 @@ Document a packet-local changelog.
   before  system-spec-kit 0.8421, sk-doc 0.9285
   after   sk-doc 0.9285, system-spec-kit 0.8421
 Review this change iteratively using cli-opencode as the executor.
-  before  cli-external-orchestration 0.95, sk-code 0.88, system-deep-loop 0.82
-  after   system-deep-loop 0.82, cli-external-orchestration 0.819, sk-code 0.88
+  before  system-cli-orchestration 0.95, sk-code 0.88, system-deep-loop 0.82
+  after   system-deep-loop 0.82, system-cli-orchestration 0.819, sk-code 0.88
 how do I turn off the automatic worktree cleanup at session start
   before  sk-git 0.82, sk-code 0.82, system-spec-kit 0.82 (ambiguous)
   after   sk-git 0.8278, sk-code 0.82, system-spec-kit 0.82 (not ambiguous)
@@ -101,7 +101,7 @@ auto review this PR
   before  sk-code 0.9423, sk-git 0.9068, system-deep-loop 0.82 (ambiguous)
   after   sk-code 0.9423, sk-git 0.9068, system-deep-loop 0.82 (ambiguous)
 Review this change iteratively using cli-opencode as the executor.
-  before  system-deep-loop 0.82, cli-external-orchestration 0.819, sk-code 0.88
+  before  system-deep-loop 0.82, system-cli-orchestration 0.819, sk-code 0.88
   after   unchanged
 ```
 
@@ -109,19 +109,19 @@ The Python fallback, force-local with private skills unset, before the port and 
 
 ```text
 run a deep research loop with the cli-pi executor
-  before  cli-external-orchestration 0.95, system-deep-loop 0.95
-  after   system-deep-loop 0.95, cli-external-orchestration 0.949
+  before  system-cli-orchestration 0.95, system-deep-loop 0.95
+  after   system-deep-loop 0.95, system-cli-orchestration 0.949
 run a deep review with cli-codex as the executor
-  before  cli-external-orchestration 0.95, system-deep-loop 0.93
-  after   system-deep-loop 0.93, cli-external-orchestration 0.929
+  before  system-cli-orchestration 0.95, system-deep-loop 0.93
+  after   system-deep-loop 0.93, system-cli-orchestration 0.929
 Review this change iteratively using cli-opencode as the executor.
-  before  cli-external-orchestration 0.95, sk-code 0.88 (system-deep-loop 0.28, failing)
-  after   system-deep-loop 0.82, cli-external-orchestration 0.819
+  before  system-cli-orchestration 0.95, sk-code 0.88 (system-deep-loop 0.28, failing)
+  after   system-deep-loop 0.82, system-cli-orchestration 0.819
 create a spec folder for this feature and use cli-codex to write the code
-  before  cli-external-orchestration 0.95, system-spec-kit 0.95
-  after   system-spec-kit 0.95, cli-external-orchestration 0.949
+  before  system-cli-orchestration 0.95, system-spec-kit 0.95
+  after   system-spec-kit 0.95, system-cli-orchestration 0.949
 delegate this refactor to codex using gpt-6.1 terra
-  before and after  cli-external-orchestration 0.95, sk-code 0.88
+  before and after  system-cli-orchestration 0.95, sk-code 0.88
 ```
 
 The lexical prefix rule, enumerated over the six prompt corpora (416 prompts) against every skill-side token: 46 prompt-word to skill-word pairs got partial credit through `candidate.startsWith(token)`. Real suffix extensions such as `keep -> keeps`, `refactor -> refactoring`, `converge -> convergence` and `perform -> performance` sat beside compounds such as `open -> opencode`, `launch -> launchpad`, `back -> background`, `over -> overview` and `every -> everything`. Declaring `speckit_worktree_autoreap` adds `auto -> autoreap` to the second kind.
@@ -200,8 +200,8 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Requirement |
 |----|-------------|
-| REQ-001 | `scoreAdvisorPrompt("run a deep research loop with the cli-pi executor")` and `("run a deep review with cli-codex as the executor")` return `system-deep-loop` first and `cli-external-orchestration` second, the second passing the threshold with confidence strictly below the first. |
-| REQ-002 | `delegate this refactor to codex using gpt-6.1 terra`, `run this task through opencode with gpt-6.1 terra` and `dispatch a pi agent on gpt-6.1 terra to review this file` still return `cli-external-orchestration` first. |
+| REQ-001 | `scoreAdvisorPrompt("run a deep research loop with the cli-pi executor")` and `("run a deep review with cli-codex as the executor")` return `system-deep-loop` first and `system-cli-orchestration` second, the second passing the threshold with confidence strictly below the first. |
+| REQ-002 | `delegate this refactor to codex using gpt-6.1 terra`, `run this task through opencode with gpt-6.1 terra` and `dispatch a pi agent on gpt-6.1 terra to review this file` still return `system-cli-orchestration` first. |
 
 ### P1 - Required (complete OR user-approved deferral)
 
@@ -232,7 +232,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
 
-- **SC-001**: The two workflow prompts print `system-deep-loop` then `cli-external-orchestration` from `advisor_recommend`.
+- **SC-001**: The two workflow prompts print `system-deep-loop` then `system-cli-orchestration` from `advisor_recommend`.
 - **SC-002**: The routing drift guard and both deep routing parity suites pass 21 of 21.
 - **SC-003**: The full advisor vitest run goes from 7 failed to 0 failed, both with the variable exported and unset.
 <!-- /ANCHOR:success-criteria -->

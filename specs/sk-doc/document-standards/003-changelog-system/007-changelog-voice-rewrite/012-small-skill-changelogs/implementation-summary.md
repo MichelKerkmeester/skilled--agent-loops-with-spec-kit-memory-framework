@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "The 95 queued changelogs of five small skills now read in short sentences with every fact kept, except one file restored to its original. The phase needed no tool change."
+description: "The queued changelogs of four small skills now read in short sentences with every fact kept, except one file restored to its original. The phase needed no tool change."
 trigger_phrases:
   - "small skill changelogs implementation summary"
 importance_tier: "normal"
@@ -55,11 +55,11 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-The changelogs of sk-prompt, cli-classifier, mcp-code-mode, cli-orca and system-skilled-doctor now read in short plain sentences. Across the 95 changelogs this phase queued, the mean sentence fell from 12.3 to 8.6 words. The count of sentences over 22 words fell from 139 to 1, and the 2 files with a hard blocker now have none. The 1 long sentence left is in `.skilled/skills/mcp-code-mode/changelog/v1.0.10.0.md`, which stays at its original text.
+The changelogs of sk-prompt, mcp-code-mode, cli-orca and system-skilled-doctor now read in short plain sentences. Across the changelogs this phase queued, the mean sentence fell from 12.3 to 8.6 words. The count of sentences over 22 words fell from 139 to 1, and the 2 files with a hard blocker now have none. The 1 long sentence left is in `.skilled/skills/mcp-code-mode/changelog/v1.0.10.0.md`, which stays at its original text.
 
 ### Phase 12: small-skill-changelogs
 
-You can read the release history of these five skills without long run-on sentences. Each fact of the original is still there, because a second model checked every kept file against its original.
+You can read the release history of these four skills without long run-on sentences. Each fact of the original is still there, because a second model checked every kept file against its original.
 
 The phase ran on the driver as phase 006 left it. The worker used the Vibe login key, and a 402 budget error would have stopped the run. Neither a limit nor a budget error came up. No gate or prompt needed a change. This was the last phase, so every changelog on the program's lists has now been through the driver.
 
@@ -67,7 +67,7 @@ The phase ran on the driver as phase 006 left it. The worker used the Vibe login
 
 | File | Action | Purpose |
 |------|--------|---------|
-| 69 changelogs under the five skills (sk-prompt 22, cli-classifier 21, mcp-code-mode 13, cli-orca 9, system-skilled-doctor 4) | Modified | Rewritten and kept after every gate passed |
+| 48 changelogs under the four skills (sk-prompt 22, mcp-code-mode 13, cli-orca 9, system-skilled-doctor 4) | Modified | Rewritten and kept after every gate passed |
 | `../scratch/state.jsonl` | Modified | One record per dispatch with tokens and verdict |
 | `scratch/evidence.txt` | Created | Measure, wave and wave-verify results |
 <!-- /ANCHOR:what-built -->

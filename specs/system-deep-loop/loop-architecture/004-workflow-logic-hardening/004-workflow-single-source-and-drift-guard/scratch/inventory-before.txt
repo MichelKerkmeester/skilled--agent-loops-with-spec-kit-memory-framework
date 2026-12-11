@@ -4,7 +4,7 @@
 .codex/agents/deep-review.toml
 .skilled/skills/sk-code/sk-code-skilled/assets/checklists/command-authoring.md
 .skilled/agents/deep-review.md
-.skilled/skills/cli-external-orchestration/cli-opencode/references/destructive-scope-violations.md
+.skilled/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md
 .skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--real--luna-high/skill-benchmark-report.json
 .skilled/skills/sk-code/benchmark/reports/compiled-routing/2026-07-21--acceptance--luna-high/skill-benchmark-report.json
 .skilled/skills/system-deep-loop/deep-review/assets/review-mode-contract.yaml
@@ -82,7 +82,7 @@
 .skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts
 .skilled/skills/system-spec-kit/runtime/cli/tests/deep-review-auto-restart-contract.vitest.ts
 .skilled/skills/sk-doc/sk-create-command/SKILL.md
-.skilled/skills/cli-external-orchestration/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json
+.skilled/skills/system-cli-orchestration/benchmark/reports/compiled-routing/2026-07-21--verify--luna-high/skill-benchmark-report.json
 .skilled/skills/system-deep-loop/runtime/tests/unit/deep-review-marker-scan.vitest.ts
 .skilled/skills/system-deep-loop/runtime/tests/unit/fanout-root-resource-map.vitest.ts
 .skilled/skills/system-deep-loop/runtime/references/integration-points.md

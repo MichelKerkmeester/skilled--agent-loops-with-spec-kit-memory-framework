@@ -17,7 +17,6 @@
   output: '25 25 True', exit=0 (both lists 25 entries, identical)
 
 === [advisor fixer] ADV-1: Python CLI dropped command-bots-run from native results ===
-Fix: skill_advisor.py now screens structural native ids (skillId, shadow skillId, redirectTo, redirectFrom, workflowMode) with an id grammar `[a-z0-9][a-z0-9:_-]{0,159}` (fullmatch) in a new _sanitize_native_id / _sanitize_native_id_list, instead of the free-text injection screen whose word list matched "run" in command-bots-run. _sanitize_native_label stays for the free-text status field; the unused _sanitize_native_label_list was removed. All 83 known skill, command and family ids pass the grammar; "sk-git\n", "ignore previous instructions" and "<script>" are rejected.
 Regression: tests/python/test_skill_advisor.py test_native_bridge_keeps_structural_ids.
 $ python3 .skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py '/bots:run drain' --threshold 0   -> EXIT=0, first row "skill": "command-bots-run" (source native); '/bots:run answer item-43 yes' also first command-bots-run
 $ (cd .skilled/skills/system-skill-advisor/runtime/tests/python && python3 test_skill_advisor.py)   -> EXIT=0, "PASS: BRIDGE-IDS: ...", "Summary: pass=126, fail=0" (baseline before the fix: pass=125, fail=0)
@@ -54,10 +53,10 @@ Gates (final state):
   compiled-route-admission --all: "Every hub passes the admission check." system-skilled-bots 8 pass (exit 0)
   ci-hub-vocabulary-source: RESULT: PASSED; generate-router-intent-signals --check: missing=0, orphans=0, RESULT: PASSED; ci-router-vocabulary-reach: RESULT: PASSED
   derived freshness fresh=16 stale=0; root metadata passed=16; skill_graph_compiler --validate-only VALIDATION PASSED; leaf-manifest OK; frozen scorer: ok (no pinned file touched, no re-freeze); parent-skill-check OK; evaluateHub verdict: pass 8
-  compiled-route-guard: system-skilled-bots fresh, but "1 hub(s) need attention. Re-mint: cli-external-orchestration" (stale-manifest)
-  compiled-route-*.test.cjs: tests 117 pass 103 fail 14, every failure "promoted closure failed to resolve hubs: cli-external-orchestration"
-  foundation vitest: 36 passed 1 failed (move-simulation, same cli-external-orchestration cause)
-  Attribution: cli-external-orchestration/cli-mistral-vibe/SKILL.md and README.md changed at 06:13:09 by concurrent work; this fixer did not touch that hub. Its manifest needs a refresh + mirror by whoever owns those edits; then rerun guard and the two test suites.
+  compiled-route-guard: system-skilled-bots fresh, but "1 hub(s) need attention. Re-mint: system-cli-orchestration" (stale-manifest)
+  compiled-route-*.test.cjs: tests 117 pass 103 fail 14, every failure "promoted closure failed to resolve hubs: system-cli-orchestration"
+  foundation vitest: 36 passed 1 failed (move-simulation, same system-cli-orchestration cause)
+  Attribution: system-cli-orchestration/cli-mistral-vibe/SKILL.md and README.md changed at 06:13:09 by concurrent work; this fixer did not touch that hub. Its manifest needs a refresh + mirror by whoever owns those edits; then rerun guard and the two test suites.
 
 === [lens engine] 2026-11-24 06:25 addendum
 Known behavior change (not covered by the corpus pass): with "drain the bot" and "bot's schedule" now ordered, a compound prompt that pairs them with another mode's plain keyword collapses to that other mode.
@@ -69,4 +68,4 @@ Known behavior change (not covered by the corpus pass): with "drain the bot" and
   Not fixed here: a plain rewrite adds new advisor phrases and forces a skill-graph.json regeneration, which is outside this fixer's set.
 ROUTER.md grammar fix ("they never reach the advisor"). Rebuilt: cases 57, policy 2bdd5c7d1693 unchanged, existing 51/51 identical; manifest refreshed + mirrored (cmp equal); freshness fresh.
 Final rerun: sync --check "all 67 served copies match"; admission "Every hub passes"; hub-vocabulary-source RESULT: PASSED; intent signals orphans=0 RESULT: PASSED.
-Still failing, cause outside this fixer: guard "Re-mint: cli-external-orchestration"; compiled-route-*.test.cjs pass 103 fail 14 (all 14 "promoted closure failed to resolve hubs: cli-external-orchestration"); foundation vitest 1 failed | 36 passed (same message).
+Still failing, cause outside this fixer: guard "Re-mint: system-cli-orchestration"; compiled-route-*.test.cjs pass 103 fail 14 (all 14 "promoted closure failed to resolve hubs: system-cli-orchestration"); foundation vitest 1 failed | 36 passed (same message).

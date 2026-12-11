@@ -24,7 +24,7 @@ Counts are matching lines, not occurrences. Markdown lines are split by whether 
 | Area | Files | Matching lines | Markdown lines in fences | Markdown lines inline |
 |---|---:|---:|---:|---:|
 | `skill:system-deep-loop` | 787 | 3497 | 271 | 2718 |
-| `skill:cli-external-orchestration` | 756 | 1654 | 227 | 1028 |
+| `skill:system-cli-orchestration` | 756 | 1654 | 227 | 1028 |
 | `skill:system-spec-kit` | 729 | 20027 | 673 | 1544 |
 | `skill:system-skill-advisor` | 306 | 1358 | 430 | 478 |
 | `skill:sk-code` | 282 | 1217 | 138 | 971 |

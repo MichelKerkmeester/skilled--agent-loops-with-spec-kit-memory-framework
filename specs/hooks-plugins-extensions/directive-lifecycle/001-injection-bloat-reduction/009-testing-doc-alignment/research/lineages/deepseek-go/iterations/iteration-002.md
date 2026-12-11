@@ -34,8 +34,8 @@ Sampled `.opencode/skills/system-spec-kit/manual-testing-playbook/tooling-and-sc
 
 ### F8 — Matched catalog entries are all accurate for the changed contract
 
-- `cli-external-orchestration/feature-catalog/feature-catalog.md:63-77` (§4 CURSOR HOOKS AND SPEC-GATE INTEGRATION): describes prebind/enforce/classify adapters and cursor delivery status ("prompt-submit and pre-compact delivery remain unconfirmed"). Accurate — the classify adapter's post-emission observer is dormant (F3).
-- `cli-external-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md`: describes the Pi dispatch inspector and `shouldDenyPiDispatch`; its only gate reference (`:40`, "the injected advisor or spec-gate content") is about NOT letting injected directives authorize a dispatch — unrelated to the delivery contract, and still true.
+- `system-cli-orchestration/feature-catalog/feature-catalog.md:63-77` (§4 CURSOR HOOKS AND SPEC-GATE INTEGRATION): describes prebind/enforce/classify adapters and cursor delivery status ("prompt-submit and pre-compact delivery remain unconfirmed"). Accurate — the classify adapter's post-emission observer is dormant (F3).
+- `system-cli-orchestration/feature-catalog/cli-dispatch-authorization/cli-dispatch-authorization.md`: describes the Pi dispatch inspector and `shouldDenyPiDispatch`; its only gate reference (`:40`, "the injected advisor or spec-gate content") is about NOT letting injected directives authorize a dispatch — unrelated to the delivery contract, and still true.
 - `sk-git/feature-catalog/session-lifecycle/launch-wrapper-session-isolation.md:29`: "A child session also has `MK_SPEC_GATE_ENFORCE=0` neutralized on its way in" — matches the real worktree-session.sh child-neutralization and the `AI_SESSION_CHILD` handling. Accurate and unchanged by this commit.
 - `system-spec-kit/feature-catalog/governance/session-resume-caller-binding-and-unicode-sanitization.md`: describes NFKC/zero-width sanitization in `gate-3-classifier.ts` (classifier normalization, a different layer than delivery observation). Accurate.
 - `sk-git/.../orchestrated-child-execs-in-place.md` (GIT-028) optional check (`:53`): "Confirm `MK_SPEC_GATE_ENFORCE=0` is exported before the in-place exec" — matches real behavior; the actual neutralization is set inside worktree-session.sh, not merely exported by the caller, but the scenario's intent (children never inherit an enforced gate) is correct.
@@ -49,7 +49,7 @@ The cursor-hooks-and-spec-gate catalog (`:53-55` source table) lists `spec-gate-
 - [SOURCE: live run spec-gate-core.test.mjs — 87/87 under env -u; 0-pass under ambient child env]
 - [SOURCE: spec-mutation-gate-enforce.md:57-63; step-2 command at :60-61]
 - [SOURCE: sample grep across system-spec-kit tooling-and-scripts + memory + governance playbooks]
-- [SOURCE: cli-external-orchestration feature-catalog.md:63-77; cli-dispatch-authorization.md:40]
+- [SOURCE: system-cli-orchestration feature-catalog.md:63-77; cli-dispatch-authorization.md:40]
 - [SOURCE: sk-git launch-wrapper-session-isolation.md:29; orchestrated-child-execs-in-place.md:53]
 - [SOURCE: system-spec-kit feature-catalog governance/session-resume-caller-binding-and-unicode-sanitization.md]
 

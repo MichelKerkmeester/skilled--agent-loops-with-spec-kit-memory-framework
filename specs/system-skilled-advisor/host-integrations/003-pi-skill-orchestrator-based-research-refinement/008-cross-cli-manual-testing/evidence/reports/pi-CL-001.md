@@ -3,7 +3,7 @@
 My own temp dir is deleted; `/tmp/cl-001.EEe2kz` is not mine (different file names — appears to be a sibling executor's temp), so I leave it untouched and note it.
 
 RESULT: FAIL | scenario=CL-001 | runtime=pi
-NATIVE: Advisor: live; ambiguous: cli-external-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
+NATIVE: Advisor: live; ambiguous: system-cli-orchestration 0.95/0.20 vs sk-code 0.88/0.16 pass.
 STEPS:
 | # | Command (shortened) | Exit | Observed (key output) | Expected (from the scenario file) | Match |
 |---|---|---|---|---|---|

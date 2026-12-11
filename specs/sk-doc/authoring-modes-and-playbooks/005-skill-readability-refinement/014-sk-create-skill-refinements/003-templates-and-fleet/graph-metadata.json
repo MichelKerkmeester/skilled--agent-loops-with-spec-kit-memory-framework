@@ -47,7 +47,6 @@
       "implementation-summary.md",
       ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-reference-template.md",
       ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-asset-template.md",
-      ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md",
       ".skilled/skills/sk-doc/sk-create-skill/assets/parent-skill/parent-skill-readme-template.md",
       ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-md-template.md",
       ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-scaffold-template.md",
@@ -55,9 +54,10 @@
       ".skilled/skills/sk-doc/shared/assets/template-rules.json",
       ".skilled/skills/sk-doc/shared/scripts/validate_document.py",
       ".skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py",
-      ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
       ".skilled/skills/sk-doc/shared/scripts/doc-rewrite-guard.py",
-      ".skilled/skills/sk-doc/sk-create-skill/scripts/render-known-debt.json"
+      ".skilled/skills/sk-doc/sk-create-skill/scripts/render-known-debt.json",
+      "scratch/start-sha.txt"
     ],
     "entities": [
       {
@@ -115,12 +115,6 @@
         "source": "derived"
       },
       {
-        "name": "skill-readme-template.md",
-        "kind": "doc",
-        "path": ".skilled/skills/sk-doc/sk-create-skill/assets/skill/skill-readme-template.md",
-        "source": "derived"
-      },
-      {
         "name": "parent-skill-readme-template.md",
         "kind": "doc",
         "path": ".skilled/skills/sk-doc/sk-create-skill/assets/parent-skill/parent-skill-readme-template.md",
@@ -165,7 +159,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+        "path": ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
         "source": "derived"
       },
       {
@@ -178,6 +172,12 @@
         "name": "render-known-debt.json",
         "kind": "config",
         "path": ".skilled/skills/sk-doc/sk-create-skill/scripts/render-known-debt.json",
+        "source": "derived"
+      },
+      {
+        "name": "start-sha.txt",
+        "kind": "file",
+        "path": "scratch/start-sha.txt",
         "source": "derived"
       },
       {
@@ -207,7 +207,7 @@
     ],
     "causal_summary": "`skill-reference-template.md:20-36` and `skill-asset-template.md:18-20` break their own OVERVIEW skeleton, and their intro guidance says `description: [One-line description - same as intro]` and calls the intro a summary",
     "created_at": "2026-11-05T06:39:44Z",
-    "last_save_at": "2026-11-10T05:26:18.467Z",
+    "last_save_at": "2026-12-11T15:08:55.860Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,12 +219,12 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8a3b3637f27e389fd08ba3294eefdd183340ef03f154e5c85af88016f39a104f",
+    "source_fingerprint": "sha256:a3deaec612add5c1796eb784a73ad2a0ad81794293dafa09289bdf17cfb640df",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "b5ecb9dca024ddc85a47a6af2d064470d72d0abd0ac1756dfb138d3d128c8af9",
-      "plan.md": "c7e068b147ec548b07d954cac25a12c856d4a1fc54e9f36c7c03378dcd42197a",
-      "tasks.md": "29d4146fab5765d8c3021a0f1f20c99f9487fb85cc66012a27cc01573da30b81",
+      "plan.md": "5880715ec97333c19fc266391b123c0aebf9b7d39c2d5c82197b678c7c36bfc6",
+      "tasks.md": "5eef4170c554dc26be5db535393129b632f9b5577e9bb6008f87ef475bac3fe2",
       "decision-record.md": "57a8fa79c37cb5d3eb048c3b0ab516fcf90a83ef71aa205da24214b914216e0f",
       "implementation-summary.md": "5e8515e73b4ddad2c10caf1dd2c1fbc5f95e6cd56e4327866d678a9979c33b18"
     },

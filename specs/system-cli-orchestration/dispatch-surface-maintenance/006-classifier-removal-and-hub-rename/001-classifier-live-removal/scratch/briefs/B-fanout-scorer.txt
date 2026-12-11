@@ -1,0 +1,23 @@
+TASK B: remove the Jev arm from the deep-loop fan-out pair scorer.
+
+FILES (only these):
+1. .skilled/skills/system-deep-loop/runtime/scripts/score-fanout-pairs.cjs
+   Keep the census, selection, merge oracle and pair sheet/labels behavior that runs with no model
+   call. Remove section "7. JEV GATE AND ARM" (jevGate, runJevArm and their helpers), the JEV_*
+   constants, any CLI flag that selects the jev arm, the "planned calls: jev ..." line, stored
+   `columns.jev` handling, and any arm helper in section 8 that only the Jev arm used. If, after that,
+   no backend arm remains, remove the arm machinery entirely and update the module doc comment
+   ("then score one backend's answers ... when an arm is named") to describe what is left.
+   Built-in self-test fixtures that quote Jev or cli-classifier text (around lines 1590-1710):
+   rewrite the label/source strings to neutral wording that does not name Jev, jev,
+   cli-classifier or cli-usage, keeping the same structure so the self-tests still pass.
+2. .skilled/skills/system-deep-loop/runtime/tests/unit/score-fanout-pairs.vitest.ts
+   -> drop tests for the removed Jev arm; keep and adapt the rest.
+3. .skilled/skills/system-deep-loop/runtime/tests/unit/fanout-merge.vitest.ts
+   -> rewrite any fixture string that names Jev or cli-classifier to neutral wording.
+
+VERIFY (from .skilled/skills/system-deep-loop/runtime):
+  npx vitest run --no-coverage tests/unit/score-fanout-pairs.vitest.ts tests/unit/fanout-merge.vitest.ts
+  node scripts/score-fanout-pairs.cjs --help ; echo exit=$?
+
+RESUME NOTE: an earlier attempt at this task was interrupted mid-edit. Some files above may already be partly or fully done (deleted files stay deleted). Read the current state of each file first and finish the job from there.

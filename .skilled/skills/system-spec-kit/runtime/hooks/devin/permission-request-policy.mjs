@@ -50,7 +50,7 @@ const WRITE_TOOL_NAMES = new Set([
 const EXEC_TOOL_NAMES = new Set(['bash', 'exec', 'run-command', 'run_command']);
 const REQUIRED_IDENTITY_FIELDS = ['hook_event_name', 'tool_name', 'tool_use_id', 'session_id', 'prompt_id'];
 const DISPATCH_SKILL_PATH = fileURLToPath(new URL(
-  '../../../../cli-external-orchestration/cli-opencode/SKILL.md',
+  '../../../../system-cli-orchestration/cli-opencode/SKILL.md',
   import.meta.url,
 ));
 

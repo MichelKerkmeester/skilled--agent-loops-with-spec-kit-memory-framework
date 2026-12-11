@@ -139,7 +139,7 @@ The alignment follow-up wrote its tests first and ran them on the unchanged scor
 | Python owner evidence read from its own match labels | The fallback has no explicit lane, so the guard reads the `(signal)`, `(phrase)`, `(keyword)` and `(explicit)` labels its scorer already writes, the counterparts of the native evidence kinds. |
 | Python lifts the loop owner to 0.82 only inside the guard | A global loop boost would move the plain "Review this change iteratively." prompt, which both engines send to sk-code; scoping the lift to delegation prompts keeps every other prompt unchanged. |
 | The explain phrasing left abstaining | The read-only explainer floor is advisor-wide and pinned by `read-only-explainer.vitest.ts`; lifting it for one skill would be the scorer special case the brief ruled out. |
-| Fast-mode mapping prompt left as is | Both phrasings tie three skills at the 0.82 floor and report `ambiguous`, so the advisor already declines to pick. The change is TypeScript in a Pi extension, which is sk-code's surface, while the model roster it maps is cli-external-orchestration's knowledge, and no skill's metadata names the extension. Picking one by tuning would claim an owner nobody has declared. |
+| Fast-mode mapping prompt left as is | Both phrasings tie three skills at the 0.82 floor and report `ambiguous`, so the advisor already declines to pick. The change is TypeScript in a Pi extension, which is sk-code's surface, while the model roster it maps is system-cli-orchestration's knowledge, and no skill's metadata names the extension. Picking one by tuning would claim an owner nobody has declared. |
 
 <!-- /ANCHOR:decisions -->
 

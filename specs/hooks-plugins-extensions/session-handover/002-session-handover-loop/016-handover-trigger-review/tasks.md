@@ -32,7 +32,7 @@ contextType: "general"
 ## Phase 1: Setup
 
 - [x] T001 Read the sk-create-command template and contract (`.skilled/skills/sk-doc/sk-create-command/`)
-- [x] T002 Read the cli-codex skill before composing the review dispatch (`.skilled/skills/cli-external-orchestration/cli-codex/SKILL.md`)
+- [x] T002 Read the cli-codex skill before composing the review dispatch (`.skilled/skills/system-cli-orchestration/cli-codex/SKILL.md`)
 - [x] T003 Read the `/deep:review` contract and the `fanout-run.cjs` single-executor options (`.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs`)
 <!-- /ANCHOR:phase-1 -->
 

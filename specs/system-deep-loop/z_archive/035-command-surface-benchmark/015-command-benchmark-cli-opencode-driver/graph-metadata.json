@@ -37,7 +37,7 @@
     "status": "in_progress",
     "key_files": [
       "spec.md",
-      ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md"
+      ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md"
     ],
     "entities": [
       {
@@ -49,7 +49,7 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".opencode/skills/cli-external-orchestration/cli-opencode/SKILL.md",
+        "path": ".opencode/skills/system-cli-orchestration/cli-opencode/SKILL.md",
         "source": "derived"
       },
       {
@@ -91,16 +91,16 @@
     ],
     "causal_summary": "Phase-parent packet: add a cli-opencode driver leg to the command-surface behavior benchmark so command scenarios run under cli-opencode executors alongside the frozen claude-cli and gpt-fast legs. Decomposed into three Level-2 phases — matrix/driver-leg schema, scheduler dispatch wiring, and integration/evidence/tests. Runtime-affecting.",
     "created_at": "2026-07-22T05:45:31.136Z",
-    "last_save_at": "2026-10-07T18:15:19.610Z",
+    "last_save_at": "2026-12-11T15:09:17.525Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md"
     ],
-    "source_fingerprint": "sha256:8d6f172cc1aef0be5d5eea8ef2f5874bf06c570a27b33e79466456145f7131c6",
+    "source_fingerprint": "sha256:84dc33fdc43f574f9beb38dc0bc2769f5c51431fdfdc06608e7044f8a626dcd0",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "df4a92a99ea42f825b72750114bfacd3587a2b9477d903a98afd101df74c9735"
+      "spec.md": "19db19618e95822095aaf51a1547e6971bd66242d26961faeb1b4b400b988972"
     },
     "last_active_child_id": "system-deep-loop/035-command-surface-benchmark/015-command-benchmark-cli-opencode-driver/001-driver-leg-and-matrix-schema",
     "last_active_at": null

@@ -1,12 +1,4 @@
 .skilled/hooks/README.md
-.skilled/hooks/classifier-injection-screen/README.md
-.skilled/hooks/classifier-injection-screen/claude/README.md
-.skilled/hooks/classifier-injection-screen/devin/README.md
-.skilled/hooks/classifier-injection-screen/dsh/README.md
-.skilled/hooks/classifier-injection-screen/lib/README.md
-.skilled/hooks/classifier-injection-screen/opencode/README.md
-.skilled/hooks/classifier-injection-screen/pi/README.md
-.skilled/hooks/classifier-injection-screen/tests/README.md
 .skilled/hooks/cli-dispatch/README.md
 .skilled/hooks/cli-dispatch/claude/README.md
 .skilled/hooks/cli-dispatch/codex/README.md

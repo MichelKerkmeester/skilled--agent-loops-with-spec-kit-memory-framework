@@ -502,7 +502,6 @@ export function buildRealPipelineRepo(options = {}) {
   copyToolTree(path.join(SKILL_ROOT, 'templates'), path.join(tempSkill, 'templates'));
   fs.copyFileSync(path.join(SKILL_ROOT, 'SKILL.md'), path.join(tempSkill, 'SKILL.md'));
   copyToolTree(path.join(SKILLS_ROOT, 'sk-doc', 'shared'), path.join(root, '.skilled', 'skills', 'sk-doc', 'shared'));
-  copyToolTree(path.join(SKILLS_ROOT, 'cli-classifier', 'shared'), path.join(root, '.skilled', 'skills', 'cli-classifier', 'shared'));
   copyToolTree(path.join(REPO_ROOT, '.skilled', 'hooks', 'shared'), path.join(root, '.skilled', 'hooks', 'shared'));
   linkInstalledPackages(tempSkill, tempRuntime, tempShared);
   attestCopiedRuntime(root);

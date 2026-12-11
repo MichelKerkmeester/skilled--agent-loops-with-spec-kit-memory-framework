@@ -1,0 +1,25 @@
+{
+  "level": "1",
+  "specFolder": "system-cli-orchestration/opencode-platform/002-opencode-v1-v2-dual-compat/025-cli-opencode-docs-and-listings",
+  "description": "The cli-opencode docs disagree with the installed binaries",
+  "keywords": [
+    "cli-opencode",
+    "docs",
+    "disagree",
+    "installed",
+    "binaries"
+  ],
+  "lastUpdated": "2026-11-13T10:04:37.469Z",
+  "specId": "025",
+  "folderSlug": "cli-opencode-docs-and-listings",
+  "parentChain": [
+    "system-cli-orchestration",
+    "opencode-platform",
+    "002-opencode-v1-v2-dual-compat"
+  ],
+  "memorySequence": 2,
+  "memoryNameHistory": [
+    "20-10-26_11-02__the-battery-gains-a-command-listed-leg-on-both.md",
+    "20-10-26_11-24__opencode-dual-version-battery-run-39405362083-at.md"
+  ]
+}

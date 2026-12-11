@@ -1,5 +1,4 @@
-cli-classifier exit=0
-cli-external-orchestration exit=0
+system-cli-orchestration exit=0
 cli-orca exit=0
 mcp-code-mode exit=0
 mcp-tooling exit=0

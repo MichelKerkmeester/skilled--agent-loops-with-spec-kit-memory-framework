@@ -143,7 +143,7 @@ A contract-changing fix is one worker across group M, the golden under `contract
 | Effort | `max` on the four DeepSeek lineages, `xhigh` on `gpt-6-luna` with `service_tier="fast"` |
 | Parallel workers | 5, one per lineage. Each lineage writes only `$R/lineages/<label>/`, so no two workers share a file |
 | Orchestrator verify | `node -e "const s=require('./$R/orchestration-summary.json'); console.log(s.total_cli_lineages, s.orphaned_lineages.length)"` prints `5 0`, and `node -e "const c=require('./$R/deep-review-config.json'); console.log(c.antiConvergence.depthMode)"` prints `expansive` |
-| Fallback order | `vibe` then `pi` then `opencode` then `devin` then `codex`, the parent's ladder. A dropped lineage is replaced by `--count=2` on the first executor in that order that is still up, so the fan-out keeps five lineages and five independent reads. Vibe runs only as a fan-out lineage beside a second executor group, so the matrix always keeps a group that is not Vibe, and if only Vibe would remain the wave stops and reports [SOURCE: .skilled/skills/cli-external-orchestration/cli-mistral-vibe/SKILL.md:190] |
+| Fallback order | `vibe` then `pi` then `opencode` then `devin` then `codex`, the parent's ladder. A dropped lineage is replaced by `--count=2` on the first executor in that order that is still up, so the fan-out keeps five lineages and five independent reads. Vibe runs only as a fan-out lineage beside a second executor group, so the matrix always keeps a group that is not Vibe, and if only Vibe would remain the wave stops and reports [SOURCE: .skilled/skills/system-cli-orchestration/cli-mistral-vibe/SKILL.md:190] |
 
 ### Wave 2 - Synthesis
 

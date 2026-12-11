@@ -8,7 +8,7 @@
     "enhances": [],
     "siblings": [
       {
-        "target": "cli-external-orchestration",
+        "target": "system-cli-orchestration",
         "weight": 0.4,
         "context": "authored toward the cli-opencode packet; carried at its owning hub"
       }

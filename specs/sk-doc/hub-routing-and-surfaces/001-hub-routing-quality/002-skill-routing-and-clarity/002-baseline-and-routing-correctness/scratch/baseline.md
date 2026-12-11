@@ -8,8 +8,7 @@ This file is the "before" record that `tasks.md` T002 and T004 name. `after.md` 
 
 | Gate | Command | Exit | Result line |
 |------|---------|------|-------------|
-| parent-skill-check, cli-classifier | `node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/cli-classifier` | 0 | all hard invariants passed, 0 warnings |
-| parent-skill-check, cli-external-orchestration | same, that hub | 0 | all hard invariants passed, 0 warnings |
+| parent-skill-check, system-cli-orchestration | same, that hub | 0 | all hard invariants passed, 0 warnings |
 | parent-skill-check, mcp-tooling | same, that hub | 0 | all hard invariants passed, 0 warnings |
 | parent-skill-check, sk-code | same, that hub | 0 | all hard invariants passed, 0 warnings |
 | parent-skill-check, sk-design | same, that hub | 0 | all hard invariants passed, 0 warnings |
@@ -39,7 +38,7 @@ The router-sync and router-replay test set, named here so the rerun uses the sam
 - `.skilled/skills/sk-doc/sk-create-skill/scripts/tests/ci-leaf-manifest-freshness.test.cjs`
 - `.skilled/skills/sk-doc/sk-create-skill/scripts/tests/ci-router-vocabulary-reach.test.cjs`
 
-Router reach per hub (declared multi-word phrases probed against the live advisor): cli-classifier 27, cli-external-orchestration 58, mcp-tooling 75, sk-code 70, sk-design 76, sk-doc 184 (2 allowed), system-deep-loop 20 (1 allowed). This answers research open question 3: every probed phrase reaches its hub today.
+Router reach per hub (declared multi-word phrases probed against the live advisor): system-cli-orchestration 58, mcp-tooling 75, sk-code 70, sk-design 76, sk-doc 184 (2 allowed), system-deep-loop 20 (1 allowed). This answers research open question 3: every probed phrase reaches its hub today.
 
 ## 2. Drift recounts
 
@@ -61,14 +60,14 @@ Method: for each mode, the union of its `hub-router.json` `vocabularyClasses` ke
 | mcp-tooling | mcp-mobbin | 14 | 9 | 5 |
 | mcp-tooling | mcp-magicpath | 6 | 6 | 0 |
 | mcp-tooling | **total** | | | **64** |
-| cli-external-orchestration | cli-opencode | 16 | 10 | 8 |
-| cli-external-orchestration | cli-claude-code | 12 | 11 | 2 |
-| cli-external-orchestration | cli-codex | 11 | 11 | 1 |
-| cli-external-orchestration | cli-cursor | 11 | 10 | 5 |
-| cli-external-orchestration | cli-devin | 13 | 11 | 7 |
-| cli-external-orchestration | cli-pi | 12 | 9 | 8 |
-| cli-external-orchestration | cli-hermes | 15 | 10 | 5 |
-| cli-external-orchestration | **total** | | | **36** |
+| system-cli-orchestration | cli-opencode | 16 | 10 | 8 |
+| system-cli-orchestration | cli-claude-code | 12 | 11 | 2 |
+| system-cli-orchestration | cli-codex | 11 | 11 | 1 |
+| system-cli-orchestration | cli-cursor | 11 | 10 | 5 |
+| system-cli-orchestration | cli-devin | 13 | 11 | 7 |
+| system-cli-orchestration | cli-pi | 12 | 9 | 8 |
+| system-cli-orchestration | cli-hermes | 15 | 10 | 5 |
+| system-cli-orchestration | **total** | | | **36** |
 
 The mcp-obsidian gap of 29 includes the two terms the research confirmed (`health`, `health-md`). The rest are the Health.md, Iconic, Excalidraw and theme sub-surface terms (for example `apple health`, `iconic rulebook`, `excalidraw`, `minimal theme`). Many of the other gaps are packet-name aliases such as `mcp-click-up` and `cli codex`. Folding these into one vocabulary is phase 004's work.
 

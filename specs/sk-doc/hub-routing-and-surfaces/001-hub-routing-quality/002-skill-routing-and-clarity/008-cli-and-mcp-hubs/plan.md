@@ -70,7 +70,7 @@ Steps, in order:
 
 1. Restructure one cli packet and run the gates.
 2. Restructure the other cli packets.
-3. Restructure cli-jev and the mcp packets.
+3. Restructure the mcp packets.
 4. Shorten the three hub routing sections and re-mint.
 
 `tasks.md` holds the checkboxes for these steps.

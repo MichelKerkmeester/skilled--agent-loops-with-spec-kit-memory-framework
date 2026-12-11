@@ -202,7 +202,7 @@
     ],
     "causal_summary": "Measured before this phase was written, the documentation surface is not where one would guess:",
     "created_at": "2026-09-08T18:00:24Z",
-    "last_save_at": "2026-11-15T07:08:33.284Z",
+    "last_save_at": "2026-12-11T15:08:50.452Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -213,7 +213,7 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ca83e85a585c638e54a285bfc80218976c6e902f603c1643efed5905a0c79ff0",
+    "source_fingerprint": "sha256:6a8ee314cb4d35e7280ab0d45ecd539c1711b54007a06548b19ad86c83100053",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "66766ffe22ccc86fd3d8b294693f6986444d29de12e504d878bf200c91595fbb",

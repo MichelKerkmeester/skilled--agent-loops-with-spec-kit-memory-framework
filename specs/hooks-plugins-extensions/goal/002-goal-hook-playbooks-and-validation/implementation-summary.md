@@ -62,12 +62,12 @@ Four runtimes were live-validated this session using a shared proof method: seed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `cli-external-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md` | Created (referenced) | DV-### goal-hook scenario, authored in the cli-devin skill tree |
-| `cli-external-orchestration/cli-cursor/manual-testing-playbook/goal-hook/goal-hook.md` | Created (referenced) | CU-### goal-hook scenario, including the RECORDED-EVIDENCE tier |
-| `cli-external-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook.md` | Created (referenced) | PI-### goal-hook scenario, manual-only (not fanout-dispatchable) |
-| `cli-external-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md` | Created (referenced) | CO-### goal-hook scenario, covering mk-goal plus the symlink mirror |
-| `cli-external-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` | Created (referenced) | CC-### goal-hook scenario, native `/goal`, doc-only |
-| `cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md` | Created (referenced) | Shared playbook for the manage CLI |
+| `system-cli-orchestration/cli-devin/manual-testing-playbook/goal-hook/goal-hook.md` | Created (referenced) | DV-### goal-hook scenario, authored in the cli-devin skill tree |
+| `system-cli-orchestration/cli-cursor/manual-testing-playbook/goal-hook/goal-hook.md` | Created (referenced) | CU-### goal-hook scenario, including the RECORDED-EVIDENCE tier |
+| `system-cli-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook.md` | Created (referenced) | PI-### goal-hook scenario, manual-only (not fanout-dispatchable) |
+| `system-cli-orchestration/cli-opencode/manual-testing-playbook/goal-hook/goal-hook.md` | Created (referenced) | CO-### goal-hook scenario, covering mk-goal plus the symlink mirror |
+| `system-cli-orchestration/cli-claude-code/manual-testing-playbook/goal-hook/goal-hook.md` | Created (referenced) | CC-### goal-hook scenario, native `/goal`, doc-only |
+| `system-cli-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md` | Created (referenced) | Shared playbook for the manage CLI |
 | `evidence/pi-injection-excerpt.txt` | Created | Pi live capture, canary `GOALCANARY-PI-2603128151` |
 | `evidence/devin-injection-excerpt.txt`, `evidence/devin-model-reply.txt` | Created | Devin live capture, canary `GOALCANARY-DV-1255523564` |
 | `evidence/cursor-recorded-evidence.txt` | Created | Cursor live capture, turn-counter + transcript-absence evidence |

@@ -124,7 +124,7 @@ exec
   "results": [
     {
       "matchClass": "query-containment",
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/references/native-skills-and-extensions.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/references/native-skills-and-extensions.md",
       "phrases": [
         "pi extensions"
       ],
@@ -151,7 +151,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/benchmark/reports/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/benchmark/reports/README.md",
       "phrases": [
         "cli claude code benchmark index"
       ],
@@ -159,7 +159,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/agent-delegation.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/agent-delegation.md",
       "phrases": [
         "claude code agent flag routing"
       ],
@@ -167,7 +167,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/claude-tools.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/claude-tools.md",
       "phrases": [
         "claude code budget cap flag"
       ],
@@ -175,7 +175,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-claude-code/references/cli-reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-claude-code/references/cli-reference.md",
       "phrases": [
         "claude code cli flags",
         "claude code session resume flags"
@@ -184,7 +184,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/benchmark/reports/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/benchmark/reports/README.md",
       "phrases": [
         "cli codex benchmark index"
       ],
@@ -192,7 +192,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/cli-reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/cli-reference.md",
       "phrases": [
         "codex cli flags"
       ],
@@ -200,7 +200,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-codex/references/codex-tools.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-codex/references/codex-tools.md",
       "phrases": [
         "codex web search flag"
       ],
@@ -208,7 +208,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-cursor/benchmark/reports/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-cursor/benchmark/reports/README.md",
       "phrases": [
         "cli cursor benchmark index"
       ],
@@ -216,7 +216,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-cursor/references/cli-reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-cursor/references/cli-reference.md",
       "phrases": [
         "cursor cli flags"
       ],
@@ -224,7 +224,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/benchmark/reports/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/benchmark/reports/README.md",
       "phrases": [
         "cli devin benchmark index"
       ],
@@ -232,7 +232,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-devin/references/cli-reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-devin/references/cli-reference.md",
       "phrases": [
         "devin cli flags"
       ],
@@ -240,7 +240,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/benchmark/reports/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/benchmark/reports/README.md",
       "phrases": [
         "cli opencode benchmark index"
       ],
@@ -248,7 +248,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-opencode/references/cli-reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-opencode/references/cli-reference.md",
       "phrases": [
         "opencode run flags"
       ],
@@ -256,7 +256,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/README.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/README.md",
       "phrases": [
         "cli pi benchmark index"
       ],
@@ -264,7 +264,7 @@ exec
     },
     {
       "matchClass": "partial",
-      "path": ".opencode/skills/cli-external-orchestration/cli-pi/references/cli-reference.md",
+      "path": ".opencode/skills/system-cli-orchestration/cli-pi/references/cli-reference.md",
       "phrases": [
         "pi cli flags"
       ],
@@ -1053,8 +1053,8 @@ exec
 .opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/README.md
 .opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/failed-runs.md
 .opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/findings-and-recommendations.md
-.opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/cli-external-orchestration.json
-.opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/cli-external-orchestration.md
+.opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.json
+.opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/system-cli-orchestration.md
 .opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/compiled-route-status-all.json
 .opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/mcp-tooling.json
 .opencode/skills/sk-doc/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3/hub-reports/mcp-tooling.md
@@ -3796,270 +3796,270 @@ Restraint constrains *how much you build*, never *how much you deliver*.
 - [ ] Any fallback path I added names the environment that requires it.
 
 exec
-/bin/zsh -lc 'rg --files --hidden .opencode/skills/cli-external-orchestration/cli-pi | sort' in /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public
+/bin/zsh -lc 'rg --files --hidden .opencode/skills/system-cli-orchestration/cli-pi | sort' in /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public
 hook: PostToolUse
  succeeded in 0ms:
-.opencode/skills/cli-external-orchestration/cli-pi/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/SKILL.md
-.opencode/skills/cli-external-orchestration/cli-pi/assets/prompt-quality-card.md
-.opencode/skills/cli-external-orchestration/cli-pi/assets/prompt-templates.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/failed-runs.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/findings-and-recommendations.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/results.csv
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/skill-benchmark-report.json
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/skill-benchmark-report.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/source.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.0.0.0.md
-.opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.1.0.0.md
-.opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.2.0.0.md
-.opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.3.0.0.md
-.opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.4.0.0.md
-.opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.4.1.0.md
-.opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.5.0.0.md
-.opencode/skills/cli-external-orchestration/cli-pi/changelog/v1.5.1.0.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/agent-bridge/project-agent-override.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/cli-invocation/default-invocation-and-settings-merge.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/cli-invocation/hallucination-fixture-undocumented-pi-syntax.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/cli-invocation/headless-exit-code-and-event-semantics.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/command-dispatch/argument-substitution.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/command-dispatch/flat-prompt-discovery.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/extension-auto-discovery.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/fail-open-guard-discipline.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/lifecycle-event-registration.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/session-lifecycle-bridges.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/manual-testing-playbook.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/mcp-host-integration/project-global-mcp-precedence.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/mcp-host-integration/stdio-mcp-transport-discovery.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/mcp-host-integration/streamable-http-positive-control.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/model-dispatch/cline-provider-id-format-dispatch.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/model-dispatch/provider-settings-merge.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/model-dispatch/supported-model-allowlist-smoke.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/prompt-quality/clear-prompt-quality-card.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/skill-discovery/nested-skill-flattening-risk.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/skill-discovery/project-skill-trust-prompt-persistence.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/skill-discovery/recursive-skill-discovery-hub-surface.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/auth-failure.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/budget-rejection.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/child-spec-gate.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/model-or-balance.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/node-modules-integrity.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/orphan-cleanup.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/partial-lineage-death.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/rate-limit.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/sandbox-permission.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/self-invocation.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/stdin-hang.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/timeout.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/transport-missing.md
-.opencode/skills/cli-external-orchestration/cli-pi/manual-testing-playbook/stress/worktree-collision.md
-.opencode/skills/cli-external-orchestration/cli-pi/references/agent-delegation.md
-.opencode/skills/cli-external-orchestration/cli-pi/references/cli-reference.md
-.opencode/skills/cli-external-orchestration/cli-pi/references/integration-patterns.md
-.opencode/skills/cli-external-orchestration/cli-pi/references/mcp-and-third-party-packages.md
-.opencode/skills/cli-external-orchestration/cli-pi/references/native-skills-and-extensions.md
-.opencode/skills/cli-external-orchestration/cli-pi/references/pi-tools.md
-.opencode/skills/cli-external-orchestration/cli-pi/references/providers-and-models.md
+.opencode/skills/system-cli-orchestration/cli-pi/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/SKILL.md
+.opencode/skills/system-cli-orchestration/cli-pi/assets/prompt-quality-card.md
+.opencode/skills/system-cli-orchestration/cli-pi/assets/prompt-templates.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/failed-runs.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/findings-and-recommendations.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/results.csv
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/skill-benchmark-report.json
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/skill-benchmark-report.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/source.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.0.0.0.md
+.opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.1.0.0.md
+.opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.2.0.0.md
+.opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.3.0.0.md
+.opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.4.0.0.md
+.opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.4.1.0.md
+.opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.5.0.0.md
+.opencode/skills/system-cli-orchestration/cli-pi/changelog/v1.5.1.0.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/agent-bridge/project-agent-override.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/cli-invocation/default-invocation-and-settings-merge.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/cli-invocation/hallucination-fixture-undocumented-pi-syntax.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/cli-invocation/headless-exit-code-and-event-semantics.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/command-dispatch/argument-substitution.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/command-dispatch/flat-prompt-discovery.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/git-preflight-advisory/git-preflight-advisory.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/goal-hook/goal-hook.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/extension-auto-discovery.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/fail-open-guard-discipline.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/lifecycle-event-registration.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/hook-extension-layer/session-lifecycle-bridges.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/manual-testing-playbook.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/mcp-host-integration/project-global-mcp-precedence.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/mcp-host-integration/stdio-mcp-transport-discovery.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/mcp-host-integration/streamable-http-positive-control.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/model-dispatch/cline-provider-id-format-dispatch.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/model-dispatch/provider-settings-merge.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/model-dispatch/supported-model-allowlist-smoke.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/prompt-quality/clear-prompt-quality-card.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/skill-discovery/nested-skill-flattening-risk.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/skill-discovery/project-skill-trust-prompt-persistence.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/skill-discovery/recursive-skill-discovery-hub-surface.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/auth-failure.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/budget-rejection.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/child-spec-gate.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/model-or-balance.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/node-modules-integrity.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/orphan-cleanup.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/partial-lineage-death.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/rate-limit.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/sandbox-permission.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/self-invocation.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/stdin-hang.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/timeout.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/transport-missing.md
+.opencode/skills/system-cli-orchestration/cli-pi/manual-testing-playbook/stress/worktree-collision.md
+.opencode/skills/system-cli-orchestration/cli-pi/references/agent-delegation.md
+.opencode/skills/system-cli-orchestration/cli-pi/references/cli-reference.md
+.opencode/skills/system-cli-orchestration/cli-pi/references/integration-patterns.md
+.opencode/skills/system-cli-orchestration/cli-pi/references/mcp-and-third-party-packages.md
+.opencode/skills/system-cli-orchestration/cli-pi/references/native-skills-and-extensions.md
+.opencode/skills/system-cli-orchestration/cli-pi/references/pi-tools.md
+.opencode/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md
 
 hook: PostToolUse
 hook: PostToolUse
@@ -4077,41 +4077,41 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg --files --hidden .opencode/skills/cli-external-orchestration/cli-pi -g 'SKILL.md' -g 'ROUTER.md' -g 'README.md' | sort" in /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public
+/bin/zsh -lc "rg --files --hidden .opencode/skills/system-cli-orchestration/cli-pi -g 'SKILL.md' -g 'ROUTER.md' -g 'README.md' | sort" in /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public
  succeeded in 0ms:
-.opencode/skills/cli-external-orchestration/cli-pi/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/SKILL.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/README.md
-.opencode/skills/cli-external-orchestration/cli-pi/benchmark/reports/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/SKILL.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-07-29--manual-testing-playbook--goal-hook/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--agent-bridge/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--cli-invocation/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--git-preflight-advisory/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration-2/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--mcp-host-integration/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-10/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-11/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-12/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-13/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-14/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-15/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-16/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-17/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-18/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-19/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-2/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-20/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-21/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-22/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-23/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-3/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-4/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-5/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-6/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-7/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-8/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi-9/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/2026-08-08--manual-testing-playbook--pi/README.md
+.opencode/skills/system-cli-orchestration/cli-pi/benchmark/reports/README.md
 
 exec
 /bin/zsh -lc "sed -n '1,220p' .pi/extensions/pi-cache-optimizer/package.json && sed -n '1,260p' .pi/extensions/pi-cache-optimizer/tests/README.md" in /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public
@@ -4387,7 +4387,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat .opencode/skills/cli-external-orchestration/cli-pi/SKILL.md' in /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public
+/bin/zsh -lc 'cat .opencode/skills/system-cli-orchestration/cli-pi/SKILL.md' in /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public
  succeeded in 0ms:
 ---
 name: cli-pi
@@ -4416,7 +4416,7 @@ hard_rules:
 > whose kind already appears in the dispatch stack. Those bound a runaway spawn chain and are
 > unchanged. The sibling cli-X packets keep their own guards; this carve-out is Pi's alone.
 
-Orchestrate Pi's terminal coding agent for headless coding, read-only tool-constrained reviews, JSON event-stream integrations, RPC clients, and Pi-native resource discovery. The pinned contract is the source for confirmed command behavior: [Pi contract pin](../../../specs/cli-external-orchestration/031-cli-pi-creation/001-pi-contract-pin/implementation-summary.md). Pi-native skills, prompt templates, and some package surfaces remain documented but unconfirmed unless a source says otherwise.
+Orchestrate Pi's terminal coding agent for headless coding, read-only tool-constrained reviews, JSON event-stream integrations, RPC clients, and Pi-native resource discovery. The pinned contract is the source for confirmed command behavior: [Pi contract pin](../../../specs/system-cli-orchestration/031-cli-pi-creation/001-pi-contract-pin/implementation-summary.md). Pi-native skills, prompt templates, and some package surfaces remain documented but unconfirmed unless a source says otherwise.
 
 **Core principle**: use Pi for the surfaces it exposes, delegate execution to the shared runtime, validate the returned output, and keep the calling AI as conductor.
 
@@ -4639,7 +4639,7 @@ The full flag glossary and pinned-contract citations are in the ALWAYS-loaded [c
 
 ### External Sources
 
-- [Pi contract pin](../../../specs/cli-external-orchestration/031-cli-pi-creation/001-pi-contract-pin/implementation-summary.md) - Local live-verification evidence
+- [Pi contract pin](../../../specs/system-cli-orchestration/031-cli-pi-creation/001-pi-contract-pin/implementation-summary.md) - Local live-verification evidence
 - [Pi skills documentation](https://pi.dev/docs/latest/skills) - Documentation-only native skill surface
 - [Pi RPC documentation](https://pi.dev/docs/latest/rpc) - Documentation-only RPC surface
 - [Pi JSON documentation](https://pi.dev/docs/latest/json) - Documentation-only JSON event stream
@@ -4697,7 +4697,7 @@ Related skills: cli-opencode, cli-claude-code, cli-codex, cli-cursor, and cli-de
 exec
 /bin/zsh -lc 'cat .opencode/skills/sk-code/sk-code-opencode/assets/checklists/typescript-checklist.md' in /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public
 exec
-/bin/zsh -lc 'cat .opencode/skills/cli-external-orchestration/cli-pi/references/native-skills-and-extensions.md' in /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public
+/bin/zsh -lc 'cat .opencode/skills/system-cli-orchestration/cli-pi/references/native-skills-and-extensions.md' in /Users/michelkerkmeester/MEGA/Development/Code_Environment/Public
  succeeded in 0ms:
 ---
 title: "Pi Native Skills and Extensions"
@@ -4717,7 +4717,7 @@ version: 1.5.0.5
 
 This reference covers Pi's own resource model, which is distinct from this repository's skill system.
 
-Confidence rule: anything marked **Per Pi docs, unconfirmed** is documentation-only for this packet. The local contract pin is the authority for live observations: [Pi contract pin](../../../../specs/cli-external-orchestration/031-cli-pi-creation/001-pi-contract-pin/implementation-summary.md).
+Confidence rule: anything marked **Per Pi docs, unconfirmed** is documentation-only for this packet. The local contract pin is the authority for live observations: [Pi contract pin](../../../../specs/system-cli-orchestration/031-cli-pi-creation/001-pi-contract-pin/implementation-summary.md).
 
 ## 1. OVERVIEW
 

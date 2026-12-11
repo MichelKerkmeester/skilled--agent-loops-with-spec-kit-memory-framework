@@ -15,8 +15,8 @@ _memory:
     next_safe_action: "Review gate on the phase deliverables, then hand to phase 004"
     blockers: []
     key_files:
-      - ".opencode/skills/cli-external-orchestration/cli-cursor/README.md"
-      - ".opencode/skills/cli-external-orchestration/cli-cursor/changelog/v1.2.0.0.md"
+      - ".opencode/skills/system-cli-orchestration/cli-cursor/README.md"
+      - ".opencode/skills/system-cli-orchestration/cli-cursor/changelog/v1.2.0.0.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "003-cli-cursor-rewrite"
@@ -62,8 +62,8 @@ The README version field had drifted from the release trail. It read 1.0.0.0 whi
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.opencode/skills/cli-external-orchestration/cli-cursor/README.md` | Modified | Purpose-first rewrite on the refined template with a one-line pitch, a problem-first OVERVIEW, a capability section and HVR-clean prose. Version bumped to 1.2.0.0 |
-| `.opencode/skills/cli-external-orchestration/cli-cursor/changelog/v1.2.0.0.md` | Created | Changelog entry for the README rewrite under the bumped version |
+| `.opencode/skills/system-cli-orchestration/cli-cursor/README.md` | Modified | Purpose-first rewrite on the refined template with a one-line pitch, a problem-first OVERVIEW, a capability section and HVR-clean prose. Version bumped to 1.2.0.0 |
+| `.opencode/skills/system-cli-orchestration/cli-cursor/changelog/v1.2.0.0.md` | Created | Changelog entry for the README rewrite under the bumped version |
 <!-- /ANCHOR:what-built -->
 
 ---

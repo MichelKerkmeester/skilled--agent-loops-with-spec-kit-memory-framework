@@ -19,7 +19,7 @@ _memory:
     key_files:
       - ".opencode/skills/sk-code/graph-metadata.json"
       - ".opencode/skills/sk-doc/graph-metadata.json"
-      - ".opencode/skills/cli-external-orchestration/hub-router.json"
+      - ".opencode/skills/system-cli-orchestration/hub-router.json"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "2026-09-02-052-004-cross-hub-vocabulary"
@@ -154,8 +154,8 @@ the part that keyword ownership cannot reach is stated plainly rather than absor
 | `.opencode/skills/sk-code/graph-metadata.json` | Modify | Three bare tokens qualified to the code sense they meant (`e96760aa3b`) |
 | `.opencode/skills/sk-doc/graph-metadata.json` | Modify | Documentation-hub phrasings people actually use (`e96760aa3b`) |
 | `.opencode/skills/sk-doc/hub-router.json` | Modify | Stage-two classes for phrases that reached the hub and dropped (`add6602050`, `aa11c2b622`) |
-| `.opencode/skills/cli-external-orchestration/hub-router.json` | Modify | Executor routing rebuilt around the compiled route (`aa11c2b622`) |
-| `.opencode/skills/cli-external-orchestration/mode-registry.json` | Modify | Mode declarations aligned with the router (`aa11c2b622`) |
+| `.opencode/skills/system-cli-orchestration/hub-router.json` | Modify | Executor routing rebuilt around the compiled route (`aa11c2b622`) |
+| `.opencode/skills/system-cli-orchestration/mode-registry.json` | Modify | Mode declarations aligned with the router (`aa11c2b622`) |
 | `.../system-skill-advisor/mcp-server/lib/scorer/executor-delegation.ts` | Modify | The override lifts the hub rather than inserting a routeless entry (`aa11c2b622`) |
 | `.../scripts/routing-accuracy/holdout-prompts.jsonl` | Modify | Gold labels re-captured after the override change (`aa11c2b622`) |
 | `.../013-live-activation/activation/*/manifest.json` | Modify | Compiled-route manifests regenerated with each routing edit |

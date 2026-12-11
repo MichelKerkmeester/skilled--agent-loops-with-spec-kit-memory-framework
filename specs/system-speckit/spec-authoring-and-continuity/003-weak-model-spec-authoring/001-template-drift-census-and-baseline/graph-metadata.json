@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Five template and doc defects are confirmed, but they came from a spot check, not a census, so the full list is unknown",
     "created_at": "2026-10-23T11:27:18Z",
-    "last_save_at": "2026-11-10T05:48:30.844Z",
+    "last_save_at": "2026-12-11T15:09:25.916Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +221,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8677a25b41f1f4794c7015ee841a7d21d597d3ff8f8cb2ea2a14e857c5372908",
+    "source_fingerprint": "sha256:6f2ef5951579a19d1deeb77cd5af9dcca878e8b2a44f76161349f7c9c34c8148",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "7a28a554c7db5cc38f2d592d644e10c12d6daad911a1e19b834287641d5da55e",
-      "plan.md": "795f1f293e548586ffec64580ef881cecbd5ea029c0a1e9ba34de42fa9b09da1",
-      "tasks.md": "2c9128ee39430c35b832d0755f5730a6fd03cd9ac236d5f614eac1aeacecbdef",
+      "plan.md": "4938c802832337cff7c3714d3684c7cdded501f4ec8f961c670bd3de6b11591e",
+      "tasks.md": "741d808129380738c6ec5af1762a2f02405cb7607b3a41ad0939951363bafca4",
       "implementation-summary.md": "5ad869449f361872f328312b1739576a459df467b5e86b48d056d6ce12b25cdb"
     },
     "last_active_at": null

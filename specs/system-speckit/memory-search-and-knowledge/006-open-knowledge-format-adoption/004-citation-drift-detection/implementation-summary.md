@@ -115,7 +115,7 @@ Nothing is committed (root decision D4).
 | Census reproduces | PASS. Four runs with `--corpus all` at `5285608745fe` give sha256 `dec373f6c88f4d47800a6c4018549ff3b27a98bf0d351bef88b1bb45fa0055ec`, 720 lines, exit 0 |
 | Default output unchanged by `--moved` | PASS. A fourth run with the final code gives the same sha256 |
 | Default run writes no file | PASS. `git status --porcelain --untracked-files=all` is identical before and after a full run. Two files changed in the meantime, both the skill advisor daemon's own database, which the scanner never references |
-| Default run makes no model call and reads no credential | PASS. Outside `--jev` the scanner spawns only `git rev-parse`, `git ls-files` and `git show`; a `.env` target is refused before any read, and the `refused .env` test covers it |
+| Default run makes no model call and reads no credential | PASS. The scanner spawns only `git rev-parse`, `git ls-files` and `git show`; a `.env` target is refused before any read, and the `refused .env` test covers it |
 | Redirect table | PASS. 701 rules, smallest 50 records and 95.1% agreement; `source.commit` equals the worktree HEAD |
 | Moved listing spot check | PASS. `--moved` prints 27,320 lines, equal to the two moved fields. Eight drawn at random (seed 4): each old path untracked, each new path tracked, each line inside the new file, including chained packet renumberings |
 | Doctor summary output | PASS. The step's summary, built from the `--moved` listing as the workflow says, gives the per-family table and the ten largest moved prefixes (`scratch/doctor-citation-summary.md`). The interactive `/doctor:speckit` run itself, with its gates, is left to the operator |

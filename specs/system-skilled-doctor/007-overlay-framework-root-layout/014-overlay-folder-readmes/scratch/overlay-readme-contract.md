@@ -44,7 +44,7 @@ There is none. The docs leg is advisory: it never changes `RESULT:`, `result` in
 
 The docs leg runs only under `--audit`. It also runs when the pin is unavailable, because it reads only the overlay folder.
 
-It validates every README in a walked folder, shipping and documentation-only alike, with sk-doc's own validator. The engine runs `python3 <tree>/.skilled/skills/sk-doc/scripts/validate_document.py <abs README> --json` once per README, with `JEV_FEATURE_CITE_DRIFT=0` set. It lets sk-doc auto-detect the document type, and a README is invalid when `blocking_errors` is non-empty.
+It validates every README in a walked folder, shipping and documentation-only alike, with sk-doc's own validator. The engine runs `python3 <tree>/.skilled/skills/sk-doc/scripts/validate_document.py <abs README> --json` once per README. It lets sk-doc auto-detect the document type, and a README is invalid when `blocking_errors` is non-empty.
 
 Human output, printed after the `AUDIT` lines and before `checked=`:
 

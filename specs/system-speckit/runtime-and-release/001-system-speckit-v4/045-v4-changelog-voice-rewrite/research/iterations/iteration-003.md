@@ -50,7 +50,7 @@ Every merge, move or drop from the iteration-2 decision table now has a named ow
 | Smaller templates (KEEP) | `003-spec-doc-template-reduction`, `008-template-contracts-and-acceptance-criteria` | Title-match |
 | CI mirror checks and Dependabot zero (KEEP) | `031-ci-shared-package-resolution`, `033-ci-dependency-hardening` | Title-match |
 | Goals in the packet and its character limits (KEEP) | `010-goal-file-addon`, `029-goal-operator-resync-rule`, `038-goal-unification` | Title-match |
-| Late-cycle entries: Orca graduation, Jev hub, defaults (KEEP trimmed) | `044-v4-changelog-late-cycle-entries` | Title-match |
+| Late-cycle entries: Orca graduation, defaults (KEEP trimmed) | `044-v4-changelog-late-cycle-entries` | Title-match |
 | Adopter reconciliation bullet (KEEP as one pointer) | `043-v4-root-readme` owns standing adoption guidance; the changelog points at `upgrading-a-skill-to-v4.md` | Title-match plus the guide path already in the bullet |
 | `.skilled/` source-root fact and the blanket alias sentence (line 742) | `041-skilled-source-root-migration` | Title-match |
 | `After This Draft` commit-hash narration (DROP) | `044-v4-changelog-late-cycle-entries` (census and late entries), `035-v4-changelog-draft-update` (draft mechanics), `041` (the migration commits `60f0e91764`, `8b2b831184`, `2a57cc635d`, `c34e1bd73b`) | Hash and fact ownership separated; the changelog keeps none of the hashes |

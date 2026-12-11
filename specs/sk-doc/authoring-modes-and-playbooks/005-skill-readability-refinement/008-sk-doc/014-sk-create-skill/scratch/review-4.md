@@ -6,7 +6,7 @@ Every finding is applied or explicitly clean. The single skipped finding, the `R
 
 Evidence checked:
 
-- All 29 scope files report 0 issues and 0 render warnings with `JEV_FEATURES=0 validate_document.py --json`.
+- All 29 scope files report 0 issues and 0 render warnings with `validate_document.py --json`.
 - Frontmatter is byte-identical to HEAD, fence counts match, and every changed fenced block matches `scratch/approved-blocks.md`.
 - All 46 LOST lines are finding-driven corrections, relabels, reflows or moves with their claims preserved; no claim, qualifier or code block was lost.
 - The references index now lists all 11 reference files.

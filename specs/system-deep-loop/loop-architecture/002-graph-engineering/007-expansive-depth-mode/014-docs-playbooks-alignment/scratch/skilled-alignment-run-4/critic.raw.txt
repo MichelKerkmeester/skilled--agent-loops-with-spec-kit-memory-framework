@@ -986,7 +986,7 @@ EOF
       "actual": "system-deep-loop",
       "actualMode": "research",
       "confidence": 0.9242,
-      "runnerUp": "cli-external-orchestration"
+      "runnerUp": "system-cli-orchestration"
     },
     {
       "id": "P02",
@@ -1000,7 +1000,7 @@ EOF
       "actual": "system-deep-loop",
       "actualMode": "research",
       "confidence": 0.8826,
-      "runnerUp": "cli-external-orchestration"
+      "runnerUp": "system-cli-orchestration"
     },
     {
       "id": "P03",
@@ -1042,7 +1042,7 @@ EOF
       "actual": "system-deep-loop",
       "actualMode": "research",
       "confidence": 0.8737,
-      "runnerUp": "cli-external-orchestration"
+      "runnerUp": "system-cli-orchestration"
     },
     {
       "id": "P06",
@@ -1274,14 +1274,14 @@ EOF
         "policy": "ask"
       },
       {
-        "skillId": "cli-external-orchestration",
+        "skillId": "system-cli-orchestration",
         "score": 0.144974,
         "confidence": 0.82,
         "uncertainty": 0.22,
         "dominantLane": "lexical",
         "status": "active",
         "compiledRoute": {
-          "hubId": "cli-external-orchestration",
+          "hubId": "system-cli-orchestration",
           "action": "defer",
           "selectionKind": null,
           "targets": [],
@@ -2913,7 +2913,6 @@ No migration required.
 
 &nbsp;
 
-> Spec folder: `specs/cli-jev/003-cli-jev-workflow-integration/033-validator-residue-flagger` (Level 1)
 ===== .skilled/skills/system-deep-loop/deep-review/changelog/v1.11.1.0.md
 ---
 title: "deep-review v1.11.1.0"
@@ -3290,7 +3289,6 @@ No migration required.
 
 &nbsp;
 
-> Spec folder: `specs/cli-jev/003-cli-jev-workflow-integration/046-deem-deprecation/004-references-sweep-and-verification` (Level 2)
 ===== .skilled/skills/system-deep-loop/deep-review/changelog/v1.11.3.0.md
 ---
 title: "deep-review v1.11.3.0"
@@ -5768,9 +5766,9 @@ You ask for it in plain words, for example "use cli-opencode to review this diff
 [0m$ [0mcd /Users/michelkerkmeester/worktrees/public/455-expansive-depth-integration && node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"Add a custom performance dimension to the deep review of the API module"}' --format json | python3 -c 'import sys,json; j=json.load(sys.stdin); r=j["data"]["recommendations"]; print([(x["skillId"], (x.get("compiledRoute") or {}).get("targets")) for x in r[:3]])'
 [('system-deep-loop', [{'backendKind': 'runtime-loop-type', 'packetId': 'deep-review', 'packetKind': 'workflow', 'runtimeDiscriminator': 'review', 'skillId': 'system-deep-loop', 'workflowMode': 'review'}]), ('sk-code', [{'backendKind': 'review-cache', 'packetId': 'sk-code-review', 'packetKind': 'workflow', 'skillId': 'sk-code', 'workflowMode': 'sk-code-review'}]), ('sk-doc', [])]
 [0m$ [0mcd /Users/michelkerkmeester/worktrees/public/455-expansive-depth-integration && node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"Run a deep review with custom review dimensions for accessibility and performance"}' --format json | python3 -c 'import sys,json; j=json.load(sys.stdin); r=j["data"]["recommendations"]; print([(x["skillId"], (x.get("compiledRoute") or {}).get("targets")) for x in r[:3]])'
-[('system-deep-loop', [{'backendKind': 'runtime-loop-type', 'packetId': 'deep-review', 'packetKind': 'workflow', 'runtimeDiscriminator': 'review', 'skillId': 'system-deep-loop', 'workflowMode': 'review'}]), ('sk-code', [{'backendKind': 'review-cache', 'packetId': 'sk-code-review', 'packetKind': 'workflow', 'skillId': 'sk-code', 'workflowMode': 'sk-code-review'}]), ('cli-external-orchestration', [])]
+[('system-deep-loop', [{'backendKind': 'runtime-loop-type', 'packetId': 'deep-review', 'packetKind': 'workflow', 'runtimeDiscriminator': 'review', 'skillId': 'system-deep-loop', 'workflowMode': 'review'}]), ('sk-code', [{'backendKind': 'review-cache', 'packetId': 'sk-code-review', 'packetKind': 'workflow', 'skillId': 'sk-code', 'workflowMode': 'sk-code-review'}]), ('system-cli-orchestration', [])]
 [0m$ [0mcd /Users/michelkerkmeester/worktrees/public/455-expansive-depth-integration && node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"Use the configured Claude config dir for the next deep research run"}' --format json | python3 -c 'import sys,json; j=json.load(sys.stdin); r=j["data"]["recommendations"]; print([(x["skillId"], (x.get("compiledRoute") or {}).get("targets")) for x in r[:3]])'
-[('system-deep-loop', [{'backendKind': 'runtime-loop-type', 'packetId': 'deep-research', 'packetKind': 'workflow', 'runtimeDiscriminator': 'research', 'skillId': 'system-deep-loop', 'workflowMode': 'research'}]), ('cli-external-orchestration', []), ('mcp-code-mode', None)]
+[('system-deep-loop', [{'backendKind': 'runtime-loop-type', 'packetId': 'deep-research', 'packetKind': 'workflow', 'runtimeDiscriminator': 'research', 'skillId': 'system-deep-loop', 'workflowMode': 'research'}]), ('system-cli-orchestration', []), ('mcp-code-mode', None)]
 > build · deepseek-v4.1-flash
 [0m$ [0mcd /Users/michelkerkmeester/worktrees/public/455-expansive-depth-integration && python3 - <<'EOF'
 import json
@@ -5834,7 +5832,7 @@ EOF
 == Review the payment module in expansive depth mode
 [('sk-code', 'route', [('sk-code-review', 'sk-code-review')]), ('system-deep-loop', 'defer', [])]
 == Start an expansive depth research run
-[('cli-external-orchestration', 'defer', []), ('mcp-tooling', 'defer', [])]
+[('system-cli-orchestration', 'defer', []), ('mcp-tooling', 'defer', [])]
 > build · deepseek-v4.1-flash
 [0m$ [0mcd /Users/michelkerkmeester/worktrees/public/455-expansive-depth-integration && grep -rn "expansive\|frontier\|custom dimension\|completed-continue\|extend" .skilled/skills/system-deep-loop/hub-router.json .skilled/skills/system-deep-loop/mode-registry.json .skilled/skills/system-deep-loop/deep-research/ROUTER.md .skilled/skills/system-deep-loop/deep-review/ROUTER.md 2>/dev/null | head -30
 .skilled/skills/system-deep-loop/deep-research/ROUTER.md:173:            docs.extend(path for path in base.rglob("*.md") if path.is_file())
@@ -5887,7 +5885,7 @@ Date:   Wed Nov 18 01:08:32 2026 +0100
 == Audit this spec folder for release readiness and keep a frontier of sub-targets open until they are exhausted
 [('system-spec-kit', None, [], 0.95), ('system-deep-loop', 'route', [('review', 'deep-review')], 0.89), ('sk-doc', 'clarify', [], 0.82)]
 == Use depth-mode=expansive for the next deep research run
-[('system-deep-loop', 'route', [('research', 'deep-research')], 0.883), ('cli-external-orchestration', 'defer', [], 0.82), ('mcp-code-mode', None, [], 0.82)]
+[('system-deep-loop', 'route', [('research', 'deep-research')], 0.883), ('system-cli-orchestration', 'defer', [], 0.82), ('mcp-code-mode', None, [], 0.82)]
 > build · deepseek-v4.1-flash
 [0m$ [0mcd /Users/michelkerkmeester/worktrees/public/455-expansive-depth-integration && cat .skilled/skills/system-deep-loop/description.json && echo '---' && cat .skilled/skills/system-deep-loop/hub-router.json | head -60
 {
@@ -7501,7 +7499,7 @@ EOF
   ],
   "siblings": [
    {
-    "target": "cli-external-orchestration",
+    "target": "system-cli-orchestration",
     "weight": 0.4,
     "context": "deep-loop iterations dispatch through the cli-* executors"
    }
@@ -7599,7 +7597,6 @@ function admitProposals({ artifactDir, iteration, proposals, knownTexts = [], ta
 #   Code Mode loads a filled-in .env for its provider secrets (Section 1), and
 #   nothing else in this repository loads it. Hooks, validators and git hooks
 #   read the process environment. The validation off switches in Section 5, the
-#   hook kill-switches in Section 8 and the Jev feature switches in Section 17
 > build · deepseek-v4.1-flash
 [0m$ [0mcd /Users/michelkerkmeester/worktrees/public/455-expansive-depth-integration && grep -n "focusAlignment\|findingsCount\|leaf\|minIterations\|claude-config-dir" .skilled/skills/system-deep-loop/deep-research/README.md .skilled/skills/system-deep-loop/deep-review/README.md | head -20
 .skilled/skills/system-deep-loop/deep-research/README.md:127:`--depth-mode=expansive` lets a run grow its own questions. A seed step writes 3 to 6 depth-1 nodes before iteration 1, and the leaf may propose children only when its prompt carries a frontier block. An admission step before the reducer applies six checks in order, relevance, dedupe, depth, fan-out, budget and cycle, and prunes the proposal on the first failure. Next Focus reads the shallowest open node first and writes it as a frontier line, so visiting a node does not read as answering it. While a node stays open the frontier vetoes a soft convergence stop, which never outranks the iteration cap or the other hard stops, and the caps are `maxDepth` 3, `maxChildrenPerNode` 6, a `0.5/0.35/0.15` budget split and `maxFrontierNodes`.
@@ -7625,9 +7622,9 @@ function admitProposals({ artifactDir, iteration, proposals, knownTexts = [], ta
 == Use --depth-mode=expansive on the next review
 [('sk-code', 'route', [('sk-code-review', 'sk-code-review')]), ('system-deep-loop', 'defer', [])]
 == Run with depth mode expansive on the payment module
-[('sk-doc', 'defer', []), ('cli-external-orchestration', 'defer', [])]
+[('sk-doc', 'defer', []), ('system-cli-orchestration', 'defer', [])]
 == Extend the completed review run with --extend=3
-[('sk-code', 'route', [('sk-code-review', 'sk-code-review')]), ('cli-external-orchestration', 'defer', [])]
+[('sk-code', 'route', [('sk-code-review', 'sk-code-review')]), ('system-cli-orchestration', 'defer', [])]
 == Add a custom dimension to the deep review loop
 [('system-deep-loop', 'route', [('review', 'deep-review')]), ('sk-code', 'route', [('sk-code-review', 'sk-code-review')])]
 > build · deepseek-v4.1-flash

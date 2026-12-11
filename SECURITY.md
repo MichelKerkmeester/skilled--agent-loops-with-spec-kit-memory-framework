@@ -125,8 +125,6 @@ The Claude Code, Codex, Cursor, Devin, OpenCode and Pi configs each register one
 
 Apart from the three Chrome DevTools entries, every `npx` entry in `.utcp_config.json` names no fixed version or names `@latest`. A launch can fetch a release you have never run. Four entries connect to remote endpoints through `mcp-remote`. One entry, `aside`, runs a binary from your `PATH`. Code Mode reads the API keys those servers need from the `.env` file at the repository root.
 
-The classifier injection screen sends the text of each fetched web page to the hosted Jev classifier, once a Jev key is stored.
-
 ### Secrets Leak Through Files And Commands
 
 Git ignores `.env` and `.env.*` (`.env.example` excepted), `*.key`, `*.pem`, `*.cert` and the Codex home a dispatched run creates under `specs/**/lineages/*/.codex-home/`, which can hold a linked credential. The commit hooks run no secret scan. A key written into a spec document, a commit message or `.utcp_config.json` is committed as written. A key typed on a command line stays in your shell history and in the session transcript.
@@ -237,6 +235,6 @@ bash .skilled/scripts/install-git-hooks.sh --uninstall
 - **[Git Hooks README](.skilled/scripts/git-hooks/README.md)** - each git hook gate, its bypass and the trust setting
 - **[Permission Policy](.skilled/hooks/permission-policy/README.md)** - the fail-closed Devin permission decision
 - **[Dispatch Hooks](.skilled/hooks/cli-dispatch/README.md)** - the preflight lint and the audit log redaction
-- **[Destructive Scope Violations](.skilled/skills/cli-external-orchestration/cli-opencode/references/destructive-scope-violations.md)** - the recorded deletion incident and the four-layer mitigation
+- **[Destructive Scope Violations](.skilled/skills/system-cli-orchestration/cli-opencode/references/destructive-scope-violations.md)** - the recorded deletion incident and the four-layer mitigation
 - **[Code Mode Install Guide](.skilled/skills/mcp-code-mode/INSTALL-GUIDE.md)** - `.env` setup and prefixed variable names
 - **[Contributing](CONTRIBUTING.md)** - how to contribute a fix

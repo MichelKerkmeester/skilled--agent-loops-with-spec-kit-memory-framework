@@ -76,7 +76,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 <!-- ANCHOR:testing -->
 ## 5. TESTING STRATEGY
 
-Each new test ran red before its fix. After the inspector unwrap, the rule-checks suite failed its `bash -c` jev case, which drove the resolver fix; the whole dispatch tree then passed.
+Each new test ran red before its fix. After the inspector unwrap, the rule-checks suite failed its `bash -c` case, which drove the resolver fix; the whole dispatch tree then passed.
 <!-- /ANCHOR:testing -->
 
 ---

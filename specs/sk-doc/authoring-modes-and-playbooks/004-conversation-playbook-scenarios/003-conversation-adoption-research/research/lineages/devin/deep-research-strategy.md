@@ -91,11 +91,6 @@ Continue the conversation-adoption audit for the 28 manual-testing-playbook pack
 
 <!-- ANCHOR:exhausted-approaches -->
 ## 9. EXHAUSTED APPROACHES (do not retry)
-### Converting cli-classifier's routing scenarios because they gate release. Q3's regression-gate clause still needs turns a shell check can decide; a one-send conversation would add setup cost without a new check. -- BLOCKED (iteration 1, 1 attempts)
-- What was tried: Converting cli-classifier's routing scenarios because they gate release. Q3's regression-gate clause still needs turns a shell check can decide; a one-send conversation would add setup cost without a new check.
-- Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: Converting cli-classifier's routing scenarios because they gate release. Q3's regression-gate clause still needs turns a shell check can decide; a one-send conversation would add setup cost without a new check.
-
 ### Converting RRD-001, RRD-002 or RRD-003. Their refusals name a destination or an owner; only RRD-004 explicitly invites the user to return with new evidence. -- BLOCKED (iteration 6, 1 attempts)
 - What was tried: Converting RRD-001, RRD-002 or RRD-003. Their refusals name a destination or an owner; only RRD-004 explicitly invites the user to return with new evidence.
 - Why blocked: Repeated iteration evidence ruled this direction out.
@@ -121,10 +116,10 @@ Continue the conversation-adoption audit for the 28 manual-testing-playbook pack
 - Why blocked: Repeated iteration evidence ruled this direction out.
 - Do NOT retry: Converting sk-prompt's SP-012 deliver-first scenario. Its rule explicitly forbids a clarifying question before the prompt, so a conversation would contradict the behavior it tests.
 
-### Keyword scanning for "session", "restart" or "compact" alone. The terms appear in cli-jev and mcp-code-mode as command or server lifecycle language, not as runtime-session behavior. -- BLOCKED (iteration 1, 1 attempts)
-- What was tried: Keyword scanning for "session", "restart" or "compact" alone. The terms appear in cli-jev and mcp-code-mode as command or server lifecycle language, not as runtime-session behavior.
+### Keyword scanning for "session", "restart" or "compact" alone. The terms appear in mcp-code-mode as command or server lifecycle language, not as runtime-session behavior. -- BLOCKED (iteration 1, 1 attempts)
+- What was tried: Keyword scanning for "session", "restart" or "compact" alone. The terms appear in mcp-code-mode as command or server lifecycle language, not as runtime-session behavior.
 - Why blocked: Repeated iteration evidence ruled this direction out.
-- Do NOT retry: Keyword scanning for "session", "restart" or "compact" alone. The terms appear in cli-jev and mcp-code-mode as command or server lifecycle language, not as runtime-session behavior.
+- Do NOT retry: Keyword scanning for "session", "restart" or "compact" alone. The terms appear in mcp-code-mode as command or server lifecycle language, not as runtime-session behavior.
 
 ### Looking for a question in the with-human-voice scanner. Its unchecked categories are for a reader, not for the runtime, so the judgment pass is Q1 and never a conversation. -- BLOCKED (iteration 6, 1 attempts)
 - What was tried: Looking for a question in the with-human-voice scanner. Its unchecked categories are for a reader, not for the runtime, so the judgment pass is Q1 and never a conversation.
@@ -187,8 +182,7 @@ Continue the conversation-adoption audit for the 28 manual-testing-playbook pack
 
 <!-- ANCHOR:ruled-out-directions -->
 ## 10. RULED OUT DIRECTIONS
-- Converting cli-classifier's routing scenarios because they gate release. Q3's regression-gate clause still needs turns a shell check can decide; a one-send conversation would add setup cost without a new check. (iteration 1)
-- Keyword scanning for "session", "restart" or "compact" alone. The terms appear in cli-jev and mcp-code-mode as command or server lifecycle language, not as runtime-session behavior. (iteration 1)
+- Keyword scanning for "session", "restart" or "compact" alone. The terms appear in mcp-code-mode as command or server lifecycle language, not as runtime-session behavior. (iteration 1)
 - Treating "restart Code Mode" in CM-021, CM-022 and CM-024 as the runner's `restart` action. The restart is an MCP-server process restart inside the task, not a runtime session restart, so a conversation turn cannot perform it. (iteration 1)
 - Converting sk-code-quality's CQ-009 trust sequence. Setting `skilled.trustRepoChecks` is an operator config action between two command runs, not a scripted answer in a conversation. (iteration 2)
 - Package-level keyword scans for "session" or "OAuth" in the MCP transports. Both terms describe operator prerequisites, not runtime-session behavior. (iteration 2)

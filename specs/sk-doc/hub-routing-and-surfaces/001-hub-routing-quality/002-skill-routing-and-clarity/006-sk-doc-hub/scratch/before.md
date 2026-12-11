@@ -22,4 +22,4 @@ The spec counted five packets with machine blocks. The ledger counts all fourtee
 
 ## 4. Separation rationale
 
-The full "`ROUTER.md` stays a separate document on purpose" paragraph appears in four hub `SKILL.md` files: sk-doc, cli-external-orchestration, system-deep-loop and sk-design.
+The full "`ROUTER.md` stays a separate document on purpose" paragraph appears in four hub `SKILL.md` files: sk-doc, system-cli-orchestration, system-deep-loop and sk-design.

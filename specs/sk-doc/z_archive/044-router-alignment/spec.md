@@ -167,7 +167,7 @@ by trusting the note. Three facts decided it against building:
    gate inline.
 
 `"command": null` is the established shape: `mcp-tooling` uses it for nine modes and
-`cli-external-orchestration` for six. Both binding tests stay green, 3 passed before and
+`system-cli-orchestration` for six. Both binding tests stay green, 3 passed before and
 after.
 
 The nulling falsified three statements written by other packets. All three are repaired

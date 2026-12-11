@@ -50,7 +50,7 @@ All 548 feature catalog files that carried the template-name comment now go stra
 
 ### Phase 2: retroactive-removal
 
-One script, `scratch/remove_template_anchor.py`, ran once over every tracked markdown file inside a `feature-catalog/` folder. It removed 529 copies of `skill_asset_feature_catalog` and the 19 hyphenated copies in mcp-aside-devtools, each with the blank line after it, and wrote `scratch/remove-template-anchor-report.json` with the per-file record. The 27 skills and modes that own those catalogs each moved up one patch version with a short changelog entry, from cli-classifier 0.8.1.0 to system-spec-kit 2.7.3.0.
+One script, `scratch/remove_template_anchor.py`, ran once over every tracked markdown file inside a `feature-catalog/` folder. It removed 529 copies of `skill_asset_feature_catalog` and the 19 hyphenated copies in mcp-aside-devtools, each with the blank line after it, and wrote `scratch/remove-template-anchor-report.json` with the per-file record. The 27 skills and modes that own those catalogs each moved up one patch version with a short changelog entry, ending at system-spec-kit 2.7.3.0.
 
 ### Files Changed
 
@@ -59,7 +59,6 @@ One script, `scratch/remove_template_anchor.py`, ran once over every tracked mar
 | `.skilled/skills/**/feature-catalog/**/*.md` (548 files) | Modified | Comment and one blank line removed |
 | 27 `SKILL.md` files, hub `ROUTER.md`, `description.json`, `hub-router.json`, `mode-registry.json`, equal-version READMEs | Modified | Patch version bump |
 | 27 `changelog/v*.md` files | Created | One entry per unit |
-| `.skilled/skills/cli-classifier/README.md`, `SKILL.md` | Modified | Release table and hub changelog link name v0.8.1.0 |
 | Six hub activation manifests, runtime and authored copies | Modified | Re-minted after the version change |
 | `.hermes/skills/*/SKILL.md` (26 copies), trigger index files | Modified | Regenerated |
 | `scratch/remove_template_anchor.py`, `scratch/remove-template-anchor-report.json` | Created | Sweep script and record |

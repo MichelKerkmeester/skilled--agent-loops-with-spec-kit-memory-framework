@@ -12,7 +12,6 @@
   AGENTS.md
 
 [Skills]
-  btw, cli-classifier, cli-external-orchestration, cli-orca, mcp-code-mode, mcp-tooling, sk-code, sk-design, sk-doc, sk-git, sk-prompt, system-deep-loop, system-skill-advisor, system-skilled-doctor,
 system-spec-kit
 
 [Prompts]

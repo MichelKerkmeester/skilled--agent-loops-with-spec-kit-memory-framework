@@ -68,7 +68,6 @@ Remove every finding this repository can honestly fix, so the listing PR rests o
 | `SECURITY.md` | Create | Vulnerability reporting policy |
 | `.skilled/skills/system-deep-loop/deep-improvement/scripts/model-benchmark/lib/code-task-scorer.cjs` | Modify | Temp-module loading in the runner child |
 | `.skilled/skills/sk-code/sk-code-webflow/assets/scripts/minify-webflow.mjs` | Modify | `execFileSync` for terser |
-| `.skilled/skills/cli-classifier/benchmark/pi-transport/score-pi-transport.mjs` | Modify | Comment wording the eval pattern matched |
 | Five spec-kit and deep-loop test files | Modify | `execFileSync` argument arrays |
 | `.skilled/skills/sk-doc/scripts/tests/code-folder/baseline-readme-verdicts.json` | Modify | Rebuilt from tracked READMEs |
 <!-- /ANCHOR:scope -->

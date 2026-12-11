@@ -34,7 +34,7 @@ contextType: "general"
 ## Phase 1: Setup
 
 - [x] T001 Reproduce each P1 with the reviewer's own case (`../review/lineages/*/iterations/`). Verify: each finding has a check row in `../review/review-report.md`. Evidence: the report's P1 table, corrected for the staging and design rows.
-- [x] T002 Attribute each advisor lift to its anchor clause with a temporary debug line (`$A/lib/scorer/fusion.ts`). Verify: `git diff -- $A/lib/scorer/fusion.ts` is empty after the trace. Evidence: noun-only lifts for system-deep-loop, mcp-tooling, mcp-code-mode, cli-orca and cli-classifier; the debug line was reverted with `git checkout`.
+- [x] T002 Attribute each advisor lift to its anchor clause with a temporary debug line (`$A/lib/scorer/fusion.ts`). Verify: `git diff -- $A/lib/scorer/fusion.ts` is empty after the trace. Evidence: noun-only lifts for system-deep-loop, mcp-tooling, mcp-code-mode and cli-orca; the debug line was reverted with `git checkout`.
 <!-- /ANCHOR:phase-1 -->
 
 ---

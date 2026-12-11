@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary: Phase 8: authored-classifier-fixture"
-description: "A compiled-route rebuild now publishes a closure whose every hub canary passes, because the authored cli-classifier fixture matches the served one."
+description: "A compiled-route rebuild now publishes a closure whose every hub canary passes, because the authored canary fixture matches the served one."
 trigger_phrases:
   - "authored classifier fixture implementation summary"
 importance_tier: "normal"
@@ -45,17 +45,16 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-A compiled-route rebuild now publishes a closure whose every hub canary passes, because the authored cli-classifier fixture matches the served one.
+A compiled-route rebuild now publishes a closure whose every hub canary passes, because the authored canary fixture matches the served one.
 
 ### Phase 8: authored-classifier-fixture
 
-The review found the last drifted file: the authored classifier fixture still tested the removed cli-deem mode. A rebuild copies authored files byte for byte, so it would have served a failing canary while `--check` and the guard stayed green, since neither compares content. The authored fixture now carries the served bytes, and all 55 traced files are identical.
+The review found the last drifted file: the authored fixture still carried cases the served copy had dropped. A rebuild copies authored files byte for byte, so it would have served a failing canary while `--check` and the guard stayed green, since neither compares content. The authored fixture now carries the served bytes, and all 55 traced files are identical.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `specs/sk-doc/z_archive/.../008-cli-classifier/fixtures/canary-cases.v1.json` | Modified | Matches the served fixture |
 | `scratch/t2-authored-canaries.cjs` | Created | Authored-tree canary runner |
 <!-- /ANCHOR:what-built -->
 

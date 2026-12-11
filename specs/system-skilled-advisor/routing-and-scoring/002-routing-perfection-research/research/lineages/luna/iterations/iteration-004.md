@@ -23,7 +23,7 @@ sk-code                      action=route, workflowMode=sk-code-review, generati
 system-deep-loop             action=defer, generation=4
 mcp-tooling                  action=defer, generation=4
 sk-doc                       action=defer, generation=5
-cli-external-orchestration   action=defer, generation=5
+system-cli-orchestration   action=defer, generation=5
 ```
 
 Using hub-appropriate prompts, the five compiled-serving hubs produced deterministic route decisions for `code review`, `deep review`, `use chrome devtools`, `create a skill`, and `codex exec`; `sk-design` still returned the legacy sentinel for `plot this data`. The compiled guard’s read-only `--json --warn-only` probe returned all five compiled hubs as `reason: fresh`, `failures: 0`.

@@ -27,7 +27,7 @@ Every runtime this repo dispatches to (Claude Code, Cursor, Devin, Codex, OpenCo
 
 Answer, for any hook or plugin in this repo: what does it add to the session, on what trigger, and can a human watching the terminal see it without special tooling?
 
-The per-runtime channel lines below cover the first seven runtimes. Mistral Vibe wires the same cores through the `[[hooks]]` entries in `.vibe/hooks.toml`, and [guards-and-hooks.md](../skills/cli-external-orchestration/cli-mistral-vibe/references/guards-and-hooks.md) maps each entry to its Vibe event and to what it adds: a `pre_tool` deny reaches the model as a tool error, and the session-start, `pre_agent` and `post_tool` hooks return `additional_context`, which is model-context-only.
+The per-runtime channel lines below cover the first seven runtimes. Mistral Vibe wires the same cores through the `[[hooks]]` entries in `.vibe/hooks.toml`, and [guards-and-hooks.md](../skills/system-cli-orchestration/cli-mistral-vibe/references/guards-and-hooks.md) maps each entry to its Vibe event and to what it adds: a `pre_tool` deny reaches the model as a tool error, and the session-start, `pre_agent` and `post_tool` hooks return `additional_context`, which is model-context-only.
 
 ### Why this exists
 
@@ -158,7 +158,7 @@ Dispatch blocked by cli-opencode hard-rule(s):
 ```
 
 - **Trigger:** a bash tool call matching a known CLI-dispatch shape (`opencode run`, `claude -p`, etc.).
-- **Owning module:** `.skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs`, relocated from `cli-external-orchestration/cli-opencode/scripts/lib/` since it has no real dependency on `cli-opencode`'s other content.
+- **Owning module:** `.skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs`, relocated from `system-cli-orchestration/cli-opencode/scripts/lib/` since it has no real dependency on `cli-opencode`'s other content.
 - **Channel:** the block path is `[BLOCK]`. The warn-only path is `[SYS]` (`additionalContext`) on Claude/Cursor/Devin/Codex/Pi, or a bounded system-transform append on OpenCode. DSH's `dispatch-preflight-lint` returns a `deny` at `tools/pre-execute` for a blocking rule.
 
 ### MCP Route Guard
@@ -182,16 +182,6 @@ Dispatch blocked by cli-opencode hard-rule(s):
 - **Trigger:** a `run_subagent`/Task-tool/`subagent` dispatch.
 - **Owning module:** `.skilled/hooks/subagent-dispatch-guard/lib/subagent-dispatch-guard.cjs`, relocated from `system-deep-loop/runtime/lib/deep-loop/`.
 - **Channel:** `[BLOCK]` on deny (same envelope shape as spec-gate enforcement). Pi's `.pi/extensions/task-dispatch-guard.ts` is wired on the native `subagent` tool and returns the guard's text as an advisory reason, never a block (`~ partial`: direct `subagent` calls only. Workflow-nested `runs.run` dispatches are not covered). DSH's `task-dispatch-guard` is `[LOG]` only: it writes warnings and audits to the guard's state folder and always calls `next()`, so it never denies.
-
-### Injection Screen
-
-**Injects:** one advisory line naming how many sections of a just-fetched page read as instructions aimed at an agent, the strongest section's position and its probability.
-
-- **Trigger:** a completed fetch tool call: `WebFetch` (Claude Code), `webfetch` (Devin, OpenCode), `fetch_content` (Pi), and `web_fetch`, `web_search` and `mcp__*` results (DSH). The fetch result itself always reaches the model unchanged.
-- **Owning module:** `.skilled/hooks/classifier-injection-screen/lib/classifier-injection-advisory.mjs`, over `lib/classifier-screen-fetched-text.mjs`. Each runtime adapter keeps only its own event, its fetch tool's name and its delivery channel.
-- **Channel per runtime:** Claude Code `[SYS]` (`PostToolUse` -> `hookSpecificOutput.additionalContext`). Devin `[SYS]` (matcher `^webfetch$` -> `additionalContext`). OpenCode `[SYS]` (`tool.execute.after` on `webfetch` buffers the line. The next `experimental.chat.system.transform`, the model call that reads the fetch result, drains it). Pi `[SYS]` (the advisory text block is appended to the `fetch_content` tool result). DSH `[SYS]` (`additionalContexts` on the tool result at `tools/post-execute`).
-- **Why Cursor and Codex are absent:** Cursor's `postToolUse` payload for the `Fetch` tool carries only `url`, `status_code` and `content_length`, so no page text ever reaches a hook. Codex's only web tool is the provider-hosted `web_search`, which runs on the model provider's side, so no local hook ever sees a fetched page.
-- **Kill-switch:** `SYSTEM_INJECTION_SCREEN_DISABLED`, plus the master `SYSTEM_HOOKS_DISABLED`. The Jev feature switches also turn it off: `JEV_FEATURE_INJECTION_SCREEN=0` and `JEV_FEATURES=0`. It stays silent until `jev auth status` passes, and any error exits 0 with no output.
 
 ### Post-Edit Quality
 
@@ -266,7 +256,7 @@ Fire on session start, stop, or compaction, not tied to a single turn or tool ca
 
 **Injects:** an allow/deny decision with reason for a `PermissionRequest` event, composing the same `spec-gate-core`/`dispatch-rule-checks` cores the tool-time hooks already use.
 
-- **Channel:** `[BLOCK]`. Not applicable to Pi/OpenCode/Claude/Cursor/Codex/DSH. Claude's `PermissionRequest` is already covered by its `PreToolUse` deny, Codex fires no permission event, and Pi, OpenCode, Cursor and DSH decide in their tool-call hooks. DSH's `approval/request` carries no tool arguments to judge. See [`../skills/cli-external-orchestration/cli-pi/references/pi-tools.md`](../skills/cli-external-orchestration/cli-pi/references/pi-tools.md) for why this is a confirmed non-gap rather than a missing bridge.
+- **Channel:** `[BLOCK]`. Not applicable to Pi/OpenCode/Claude/Cursor/Codex/DSH. Claude's `PermissionRequest` is already covered by its `PreToolUse` deny, Codex fires no permission event, and Pi, OpenCode, Cursor and DSH decide in their tool-call hooks. DSH's `approval/request` carries no tool arguments to judge. See [`../skills/system-cli-orchestration/cli-pi/references/pi-tools.md`](../skills/system-cli-orchestration/cli-pi/references/pi-tools.md) for why this is a confirmed non-gap rather than a missing bridge.
 
 ### Session-Start Advisories (worktree/git-hooks/dist-staleness/codex-hooks checks)
 
@@ -287,7 +277,7 @@ A fan-out leaf, marked by the lineage patch, keeps every guard and skips the fou
 | Spec-gate enforcement, dispatch preflight lint, MCP route guard, overlay guard, dotenv guard and the sk-git message gate | `tools/pre-execute` | `[BLOCK]`, a `deny` with its reason |
 | Task dispatch guard | `tools/pre-execute` | `[LOG]`. Warnings and audits go to the guard's state folder, and the call is never denied |
 | Dispatch audit | `tools/post-execute` | `[LOG]` |
-| Injection screen, post-edit quality and the sk-git preflight advisory | `tools/post-execute` | `additionalContexts` on the tool result |
+| Post-edit quality and the sk-git preflight advisory | `tools/post-execute` | `additionalContexts` on the tool result |
 | Packet goal slice | `agent/created` | `agent.inject` of the `DSH_SPEC_FOLDER` chat slice |
 | Goal surface: `/goal-dsh`, the `dsh_goal` tool, the goal brief and the verify note | `agent/created`, `agent/pre-step`, `agent/turn-stopping` and `agent/status` | `agent.inject`, interactive only |
 | Session start context | `agent/created` | `agent.inject` of the session-prime output |
@@ -321,4 +311,4 @@ The bundle README, [`../../.dsh/plugins/repo-guards/README.md`](../../.dsh/plugi
 - [`../../.opencode/plugins/README.md`](../../.opencode/plugins/README.md): full OpenCode plugin inventory and hook-event model this doc's OpenCode column cites.
 - [`../../.pi/extensions/README.md`](../../.pi/extensions/README.md): Pi's own extension inventory, including the `session_compact`-untraced caveat this doc's §4 repeats.
 - [`../../.claude/hooks/README.md`](../../.claude/hooks/README.md), [`../../.cursor/hooks/README.md`](../../.cursor/hooks/README.md), [`../../.devin/hooks/README.md`](../../.devin/hooks/README.md), [`../../.codex/hooks/README.md`](../../.codex/hooks/README.md): per-runtime discovery mirrors this doc cross-links from.
-- [`README.md`](./README.md): why the real cores of `cli-dispatch`, `mcp-route-guard`, `overlay-guard`, `env-secret-guard`, `post-edit-quality`, `subagent-dispatch-guard`, `classifier-injection-screen`, `goal`, `decision-capture` and `session-handover` live under `.skilled/hooks/` instead of `.skilled/skills/`, while every skill-owned hook in this doc stays inside its owning skill.
+- [`README.md`](./README.md): why the real cores of `cli-dispatch`, `mcp-route-guard`, `overlay-guard`, `env-secret-guard`, `post-edit-quality`, `subagent-dispatch-guard`, `goal`, `decision-capture` and `session-handover` live under `.skilled/hooks/` instead of `.skilled/skills/`, while every skill-owned hook in this doc stays inside its owning skill.

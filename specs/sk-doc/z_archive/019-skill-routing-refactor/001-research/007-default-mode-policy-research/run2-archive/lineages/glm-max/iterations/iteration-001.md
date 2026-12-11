@@ -37,7 +37,7 @@ The data flow is one-directional: advisor → skill → hub `SKILL.md` router �
 
 ### F1.4 — Where a null default would measurably change Layer-0 behavior: nowhere, unless you also add a deep-routing layer.
 
-For the four flipped hubs (`cli-external-orchestration`, `system-deep-loop`, `mcp-tooling`, `sk-design`), none except system-deep-loop has an advisor deep-routing layer today. Flipping their `defaultMode` to null therefore moves **zero** work to Layer-0: the advisor still returns the skill, the hub still runs its own `INTENT_SIGNALS`/`RESOURCE_MAP` router, and only the *fallback* branch changes (from "lean to the child" to "load the mode-map + ask"). Layer-0 is oblivious to the flip unless someone builds a per-hub mode-projection layer — which is optional and independently costly.
+For the four flipped hubs (`system-cli-orchestration`, `system-deep-loop`, `mcp-tooling`, `sk-design`), none except system-deep-loop has an advisor deep-routing layer today. Flipping their `defaultMode` to null therefore moves **zero** work to Layer-0: the advisor still returns the skill, the hub still runs its own `INTENT_SIGNALS`/`RESOURCE_MAP` router, and only the *fallback* branch changes (from "lean to the child" to "load the mode-map + ask"). Layer-0 is oblivious to the flip unless someone builds a per-hub mode-projection layer — which is optional and independently costly.
 
 ## Sources Consulted
 

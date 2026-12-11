@@ -49,7 +49,7 @@ contextType: "general"
 
 Regenerate each of the 27 packets below with the same three-step sequence: stamp the fingerprint, run `generate-description.js`, run `backfill-graph-metadata.js`, then validate `--strict` before moving to the next packet.
 
-- [x] T006 [P] `specs/cli-external-orchestration/z_archive/006-cli-skill-improved-prompting`
+- [x] T006 [P] `specs/system-cli-orchestration/z_archive/006-cli-skill-improved-prompting`
 - [x] T007 [P] `specs/sk-doc/z_archive/005-sk-doc-changelog-template`
 - [x] T008 [P] `specs/system-deep-loop/z_archive/022-sk-deep-research-evolution/008-sk-deep-research-review-split`
 - [x] T009 [P] `specs/system-deep-loop/z_archive/029-deep-loop-runtime/013-deep-loop-workflow-integrity-audit`

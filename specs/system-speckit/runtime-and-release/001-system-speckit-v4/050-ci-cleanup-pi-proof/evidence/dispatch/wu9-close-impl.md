@@ -36,8 +36,8 @@ OLD:     recent_action: "T001-T012 done with the Pi Gate-3 live proof captured a
 NEW:     recent_action: "T001-T014 done: live Pi proof, six CI surfaces green, packet validates strict"
 
 EDIT 2
-OLD:     next_safe_action: "Strict-validate, commit, merge main, re-mint cli-jev, re-verify"
-NEW:     next_safe_action: "Commit on the worktree branch, merge main, re-mint cli-jev, re-verify"
+OLD:     next_safe_action: "Strict-validate, commit, merge main, re-verify"
+NEW:     next_safe_action: "Commit on the worktree branch, merge main, re-verify"
 
 EDIT 3
 OLD:     completion_pct: 70
@@ -57,8 +57,7 @@ NEW:
 
 The live-proof captures and the dispatch trail first lived in scratch/. They moved to evidence/ before the commit, because the packet docs cite them and the spec-kit folder rules keep cited files out of scratch/.
 
-EDIT 7 (INSERT three rows directly after this ANCHOR line)
-ANCHOR: | Re-score after the cli-jev fix | PASS. 152/195 full corpus and 27/32 memory_save, with row 26 routing to system-deep-loop |
+EDIT 7 (INSERT three rows in the Verification table)
 NEW:
 | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-speckit/031-system-speckit-v4/050-ci-cleanup-pi-proof --strict` | PASS. RESULT: PASSED, 0 errors, 0 warnings |
 | `validate.sh --strict` on `048-gate-3-mutation-time-delivery` after its derived metadata was regenerated | PASS. RESULT: PASSED, 0 errors, 0 warnings |
