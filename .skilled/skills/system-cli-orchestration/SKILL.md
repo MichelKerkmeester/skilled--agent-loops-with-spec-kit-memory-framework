@@ -185,7 +185,7 @@ The layers that bound a spawn chain, fan-out lineage and dispatch stack apply to
 - Resolve packets through `mode-registry.json`; never hardcode packet roots in prose-only logic.
 - Keep `SKILL.md` thin: routing, invariants, and navigation only.
 - Keep every packet in `modes[]` and give every packet a `packetKind`.
-- Keep a transport mode's policy surface minimal: `routingClass: "metadata"`, `mutatesWorkspace: false`, `Write`/`Edit`/`Task` forbidden, and the mode named in the `transport-axis` extension's `transports[]`. `tieBreak` lists workflow modes first, so a prompt that names no mode never resolves to a transport by ordering.
+- Keep every packet a `workflow` packet with `backendKind: "cli-dispatch"` and `mutatesWorkspace: true`, because each of the eight modes conducts a dispatched CLI session whose writes land in this repo's workspace. No `transport-axis` and no `surface-axis` extension is declared.
 - Keep exactly one `graph-metadata.json`, at the hub root.
 - Keep `hub-router.json` signal keys and registry `workflowMode` values bidirectionally aligned.
 - Keep the surface router's `RESOURCE_MAP` in sync with `leaf-manifest.json` — the leaf sets dual-read to canonical typed pairs at the one contract boundary (`sk-doc/sk-create-skill/scripts/lib/leaf-resource-contract.cjs`).
@@ -208,7 +208,7 @@ The layers that bound a spawn chain, fan-out lineage and dispatch stack apply to
 
 ### ⚠️ ESCALATE IF
 
-- A packet cannot be classified as `workflow` or `transport` (every current mode is one of the two; a future mode may be neither — if it is read-only evidence it is a surface, and this hub would then need the surface-axis extension too).
+- A packet cannot be classified as `workflow` with `backendKind: "cli-dispatch"` (every current mode is, and none is read-only evidence. A future read-only mode would be a surface and would need its own axis before joining this hub).
 - Router signals, vocabulary classes, and registry modes cannot be made bidirectionally consistent.
 - The executor-delegation scorer resolves a delegation prompt to `system-cli-orchestration` itself instead of a real executor. That is the exact silent-misroute failure mode ADR-005 rewrote the scorer to prevent. Report it rather than working around it.
 

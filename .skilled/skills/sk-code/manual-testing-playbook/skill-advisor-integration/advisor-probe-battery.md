@@ -1,7 +1,7 @@
 ---
 title: "SA-001: Skill Advisor Probe Battery"
 description: "Run a labeled probe set (12 positives + >=5 negatives) through the skill advisor and verify sk-code routing accuracy meets threshold."
-version: 1.5.5.0
+version: 1.5.6.0
 ---
 
 # SA-001: Skill Advisor Probe Battery
@@ -20,7 +20,7 @@ Prompt: this scenario runs the surviving P1-P11 and P15 / N1-N5 probe battery li
 
 ### Probe Set Construction Rules
 
-**Positive controls (n=12)** — should win sk-code with `passes_threshold` true at the probe's `--threshold 0.8`:
+**Positive controls (n=12)** — should win sk-code with `passes_threshold` true, which requires confidence at or above the probe's `--threshold 0.8` and uncertainty at or below the default uncertainty threshold of 0.35 (`SPECKIT_ADVISOR_UNCERTAINTY_THRESHOLD` overrides it):
 
 | ID | Surface | Sub-language | Prompt |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Prompt: this scenario runs the surviving P1-P11 and P15 / N1-N5 probe battery li
 | N1 | sk-doc | doc edit | `Update the sk-code SKILL.md headline section to clarify the two-axis routing model.` (RD-002 prompt) |
 | N2 | none | read-only analysis | `Explain how skill_advisor.py computes uncertainty.` (golden set rr-iter2-013) |
 | N3 | spec_kit:resume | session continuity | `Resume the deep-review iteration from the last save point.` |
-| N4 | sk-doc | doc structure | `Reorganize the cli-opencode README into Quick Start, Architecture, and Reference sections.` |
+| N4 | system-cli-orchestration | doc structure | `Reorganize the cli-opencode README into Quick Start, Architecture, and Reference sections.` |
 | N5 | deep-research | research, not code | `Investigate why the gate-3 classifier mis-categorizes resume prompts and report findings as a research summary.` |
 
 ### Pass/Fail Aggregate Rules

@@ -150,6 +150,39 @@ function scorerScenario(entry) {
   };
 }
 
+// Build-time expectation check: each case's declared action, selection kind,
+// modes and intents are asserted against the evaluated decision, so a routing
+// change that would rewrite the typed route gold fails the build instead of
+// silently re-baselining it.
+function assertGoldExpectations(entry, decision, projection) {
+  const fail = (detail) => {
+    const error = new Error(`gold mismatch for ${entry.id}: ${detail}`);
+    error.code = 'GOLD_MISMATCH';
+    throw error;
+  };
+  if (decision.action !== entry.expectedAction) {
+    fail(`action ${decision.action} but expected ${entry.expectedAction}`);
+  }
+  if (entry.expectedSelectionKind
+    && decision.action === 'route'
+    && decision.route.selectionKind !== entry.expectedSelectionKind) {
+    fail(`selection kind ${decision.route.selectionKind} but expected ${entry.expectedSelectionKind}`);
+  }
+  const modes = decision.action === 'route'
+    ? decision.route.targets.map((target) => target.destinationId.workflowMode)
+    : [];
+  if (JSON.stringify(modes) !== JSON.stringify(entry.expectedModes || [])) {
+    fail(`modes [${modes.join(', ')}] but expected [${(entry.expectedModes || []).join(', ')}]`);
+  }
+  // Negative gold carries the scorer labels `defer` and `none`, which name an
+  // outcome rather than an intent, and the projector reports no intent for a
+  // decision that does not route; only a routed decision has intents to compare.
+  if (decision.action === 'route'
+    && JSON.stringify(projection.observedIntents) !== JSON.stringify(entry.gold.expectedIntents)) {
+    fail(`intents [${projection.observedIntents.join(', ')}] but expected [${entry.gold.expectedIntents.join(', ')}]`);
+  }
+}
+
 function materializeFixtureInput(fixture, entry) {
   const input = JSON.parse(JSON.stringify(entry));
   const fixtureId = input.certificateFixture;
@@ -170,6 +203,7 @@ function typedGold(snapshot, fixture) {
   const cases = fixture.cases.map((entry) => {
     const result = evaluateRoute(snapshot, materializeFixtureInput(fixture, entry));
     const observed = projectToRouteGold(result.decision, { policy: snapshot.policy });
+    assertGoldExpectations(entry, result.decision, observed);
     const row = {
       assertions: {
         // Every route target must be a destination that acts: a workflow acts on this workspace and

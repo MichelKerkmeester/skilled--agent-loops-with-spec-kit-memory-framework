@@ -443,6 +443,17 @@ A Vibe lineage also receives `SPECKIT_DIST_AUTO_REBUILD=0`. Every lineage runs t
 
 ---
 
+## MANUAL TESTING PLAYBOOK RUN SURFACE
+
+The plugin-utilization runner starts one live OpenCode session through the capture proxy and records the event stream, the model requests and the files the run wrote. Both overrides are optional and the runner supplies its own defaults.
+
+| Variable | Default | Type | Description | Source |
+|----------|---------|------|-------------|--------|
+| `EVIDENCE_DIR` | `<checkout>/.skilled/skills/.state/plugin-utilization` | path | Where the runner writes `<name>.events.jsonl`, `<name>.capture.jsonl`, `<name>.effects.txt` and `<name>.exit`. A relative value resolves against the working directory. The path must not contain `..` and must resolve inside the checkout, otherwise the runner exits `2`. | `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/run-plugin-scenario.sh` |
+| `RUN_ALARM` | `600` | positive integer (seconds) | Whole seconds before the runner kills the session. The value must be a positive whole number written without a leading zero, otherwise the runner exits `2`. | `.skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/plugin-utilization/run-plugin-scenario.sh` |
+
+---
+
 ## ENV SECRET GUARD
 
 The dotenv guard compares two values by an HMAC fingerprint instead of showing either one. The key comes from the process environment only. Set it in your shell profile, never in a file inside a repository, because a key the agent can read lets it test guesses against a fingerprint.

@@ -1,7 +1,7 @@
 ---
 title: "VIB-HK-028 -- The model loads the skill the turn-start advisor brief names"
 description: "This scenario validates that a Vibe session acts on the skill advisor brief: a request that names no skill gets a brief naming one, and the model loads that skill through its skill tool, judged from the session journal."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # VIB-HK-028 -- The model loads the skill the turn-start advisor brief names
@@ -42,7 +42,7 @@ Operators run the conversation script through the shared runner with the `vibe` 
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| VIB-HK-028 | Advisor brief uptake | Load the skill the turn-start advisor brief names, for a request that names no skill | `Improve this prompt so a coding agent can act on it: make the build faster.` | `CONVERSATION_REPO_ROOT="$(git rev-parse --show-toplevel)" node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs --scenario .skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-advisor-uptake.md --runtime vibe --scratch "$(mktemp -d)" --out specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/023-vibe-review-remediation/scratch/live/VIB-HK-028` | The brief `Advisor: … use <skill>`, then a `skill` tool call loading the mirrored `skills/<skill>` | matrix.md, checkpoints.tsv, each turn's screen.txt and check.txt | PASS when all three checks pass. FAIL when the brief names no skill or the model loads another skill or none. | 1. Read the uptake turn's check.txt for the advised skill. 2. Confirm `$VIBE_HOME/skills/<skill>/SKILL.md` resolves. 3. Run the advisor on the prompt with `node .skilled/bin/skill-advisor.cjs advisor_recommend`. |
+| VIB-HK-028 | Advisor brief uptake | Load the skill the turn-start advisor brief names, for a request that names no skill | `Improve this prompt so a coding agent can act on it: make the build faster.` | `CONVERSATION_REPO_ROOT="$(git rev-parse --show-toplevel)" node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs --scenario .skilled/skills/system-cli-orchestration/cli-mistral-vibe/manual-testing-playbook/hook-scenarios/turn-start-advisor-uptake.md --runtime vibe --scratch "$(mktemp -d)" --out specs/system-cli-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/023-vibe-review-remediation/scratch/live/VIB-HK-028` | The brief `Advisor: … use <skill>`, then a `skill` tool call loading the mirrored `skills/<skill>` | matrix.md, checkpoints.tsv, each turn's screen.txt and check.txt | PASS when all three checks pass. FAIL when the brief names no skill or the model loads another skill or none. | 1. Read the uptake turn's check.txt for the advised skill. 2. Confirm `$VIBE_HOME/skills/<skill>/SKILL.md` resolves. 3. Run `node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{"prompt":"Improve this prompt so a coding agent can act on it: make the build faster."}' --format json` and compare its top skill with the brief. |
 
 ### Conversation Script
 

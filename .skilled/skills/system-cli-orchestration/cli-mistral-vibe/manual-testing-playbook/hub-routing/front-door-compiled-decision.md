@@ -1,7 +1,7 @@
 ---
 title: "VIB-ROUTE-001 -- Front-door compiled decision"
 description: "This scenario validates that the compiled-routing front door serves the cli-mistral-vibe decision for a Vibe prompt, and that it does so only because the snapshot identity matches the activation manifest."
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # VIB-ROUTE-001 -- Front-door compiled decision
@@ -52,13 +52,13 @@ node -e 'const fs=require("fs"); const m=JSON.parse(fs.readFileSync(".skilled/bi
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| VIB-ROUTE-001 | Front-door compiled decision | Prove the front door serves the Vibe decision on a matching identity | `Run the compiled-routing front door for the system-cli-orchestration hub with the prompt "delegate to vibe" and print its stdout and exit code exactly. Do not paraphrase the JSON.` | 1. `node .skilled/bin/compiled-route.cjs --hub system-cli-orchestration --prompt "delegate to vibe"` -> 2. run the identity comparison from section 3 -> 3. read stdout, the exit code and `match` | Step 1: exit `0`, one target with `workflowMode` `cli-mistral-vibe`. Step 2: `match=true` | The two command transcripts with stdout, the exit code and the identity comparison | PASS on exit `0`, a `cli-mistral-vibe` target and `match=true`. FAIL on a malformed line, a non-zero exit, another target or the legacy sentinel | 1. Read stdout and the exit code first. 2. Run the identity comparison. 3. If `match=false`, rebuild the hub artifacts, pin the new hash in both activation manifests and run the sync with `--finalize`. 4. If `match=true` and the sentinel still appears, read the resolver's flag gate |
+| VIB-ROUTE-001 | Front-door compiled decision | Prove the front door serves the Vibe decision on a matching identity | `Run the compiled-routing front door for the system-cli-orchestration hub with the prompt "delegate to vibe" and print its stdout and exit code exactly. Do not paraphrase the JSON.` | 1. `node .skilled/bin/compiled-route.cjs --hub system-cli-orchestration --prompt "delegate to vibe"` -> 2. run the identity comparison from section 3 -> 3. read stdout, the exit code and `match` | Step 1: exit `0`, one target with `workflowMode` `cli-mistral-vibe`. Step 2: `match=true` | The two command transcripts with stdout, the exit code and the identity comparison | PASS on exit `0`, a `cli-mistral-vibe` target and `match=true`. FAIL on a malformed line, a non-zero exit, another target or the legacy sentinel | 1. Read stdout and the exit code first. 2. Run the identity comparison. 3. If `match=false`, the manifest's selected policy and the snapshot identity diverge, and the comparison does not show which side drifted: rebuild the hub artifacts, pin the new hash in both activation manifests, run `compiled-route-sync.cjs`, pass the status, parity, kill-switch and scorer gates, then run `--finalize <rollback-root>` with the retained path it printed. 4. If `match=true` and the sentinel still appears, read the resolver's flag gate |
 
 ### Failure Triage
 
 1. Read stdout and the exit code before reading the manifest.
 2. If the output is not one JSON object, read the front door's stderr with `SPECKIT_COMPILED_ROUTING_DEBUG=1`.
-3. If the legacy sentinel appears with `match=false`, the gate is correct and the manifest is stale: rebuild the hub artifacts, pin the new hash in both activation manifests, run `compiled-route-sync.cjs` and then `--finalize`.
+3. If the legacy sentinel appears with `match=false`, the gate is correct: the manifest's `selectedPolicy` hash or generation differs from the snapshot identity, and that check does not establish whether the manifest or the snapshot is stale. Rebuild the hub artifacts, pin the new hash in both activation manifests, run `compiled-route-sync.cjs`, pass the status, parity, kill-switch and scorer gates, then run `--finalize <rollback-root>` with the retained path the sync printed.
 4. If `match=true` and the sentinel still appears, read the resolver's flag gate and the hub's activation manifest `servingAuthority`.
 
 ---

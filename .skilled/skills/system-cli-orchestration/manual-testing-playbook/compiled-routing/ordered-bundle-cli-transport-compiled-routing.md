@@ -23,7 +23,7 @@ evidence_manifest_digest: 8421624a5e7550ff0471728ea9ec6c116c083a21a3880169e5a1b5
 evidence_model: router-replay
 evidence_reasoning_effort: n/a
 created: 2026-07-21
-version: 1.4.3.0
+version: 1.4.4.0
 ---
 
 # system-cli-orchestration opencode transport serves compiled and matches legacy
@@ -60,7 +60,7 @@ node .skilled/bin/compiled-route.cjs --hub system-cli-orchestration --prompt "<t
 ### Pass/Fail Criteria
 
 - **PASS** iff the captured evidence shows `servingAuthority: compiled` and the compiled routing decision (workflow-mode intents) matches the legacy decision.
-- **FAIL** iff the serving authority is not `compiled`, or the compiled routing decision names a different workflow mode than legacy (a real drift), or the compiled path is structurally broken (`resolver-missing`).
+- **FAIL** iff the serving authority is not `compiled`, or the compiled routing decision names a different workflow mode than legacy (a real drift).
 - **SKIP** iff the hub is outside the compiled serving closure (parity status `n/a`).
 
 ---
@@ -69,7 +69,7 @@ node .skilled/bin/compiled-route.cjs --hub system-cli-orchestration --prompt "<t
 
 - `manual-testing-playbook.md` - Root directory page and scenario summary.
 - `.skilled/skills/system-cli-orchestration/ROUTER.md` - The compiled-routing directive at section 5, MACHINE ROUTER; `SKILL.md` carries the hub contract that points at it.
-- `.skilled/skills/system-cli-orchestration/hub-router.json` - Hub vocabulary classes and the transport-mode signal.
+- `.skilled/skills/system-cli-orchestration/hub-router.json` - Hub routing policy and vocabulary classes: the `orderedBundle` outcome for multiple explicitly requested executors, the per-mode signals with their weights, and the tie-break order.
 - `.skilled/bin/compiled-route.cjs` - Compiled route front door.
 
 ---

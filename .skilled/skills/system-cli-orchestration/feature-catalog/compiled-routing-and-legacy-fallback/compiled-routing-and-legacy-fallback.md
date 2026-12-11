@@ -6,7 +6,7 @@ trigger_phrases:
   - "SPECKIT_COMPILED_ROUTING"
   - "compiled route front door"
   - "system-cli-orchestration compiled routing"
-version: 1.4.5.0
+version: 1.4.6.0
 ---
 
 # Compiled Routing And Legacy Fallback (compiled-route.cjs)
@@ -23,7 +23,7 @@ The directive is on by default for `system-cli-orchestration` (a member of the p
 
 ### Resolution Order
 
-By default (and always when `SPECKIT_COMPILED_ROUTING=1`), the directive shells out to `node .skilled/bin/compiled-route.cjs --hub system-cli-orchestration --prompt-file <task-file>` (write the task there with your file tool, never a heredoc) before running the registry-driven routing above. The front door is a thin, promoted delegate: it resolves `.skilled/bin/lib/compiled-routing/014-runtime-engine/lib/resolve.cjs` and calls `resolveRoute(hubId, taskText)`, which authorizes a compiled decision only when BOTH the tri-state runtime flag permits it AND `system-cli-orchestration`'s promoted activation manifest (`.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json`) reports `servingAuthority: "compiled"`. Any other combination, or any error while resolving, prints the legacy sentinel and `system-cli-orchestration` routes unchanged. As of this writing, `system-cli-orchestration`'s promoted manifest already reports `servingAuthority: "compiled"` and `shadowOnly: false`, and `system-cli-orchestration` is a member of the per-hub default-on cohort — so with the flag unset, compiled routing serves by default; `SPECKIT_COMPILED_ROUTING=0` is the only way to withhold it.
+By default (and always when `SPECKIT_COMPILED_ROUTING=1`), the directive shells out to `node .skilled/bin/compiled-route.cjs --hub system-cli-orchestration --prompt-file <task-file>` (write the task there with your file tool, never a heredoc) before running the registry-driven routing above. The front door is a thin, promoted delegate: it resolves `.skilled/bin/lib/compiled-routing/014-runtime-engine/lib/resolve.cjs` and calls `resolveRoute(hubId, taskText)`, which authorizes a compiled decision only when BOTH the tri-state runtime flag permits it AND `system-cli-orchestration`'s promoted activation manifest (`.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-cli-orchestration/manifest.json`) reports `servingAuthority: "compiled"`. Any other combination, or any error while resolving, prints the legacy sentinel and `system-cli-orchestration` routes unchanged. As of this writing, `system-cli-orchestration`'s promoted manifest already reports `servingAuthority: "compiled"` and `shadowOnly: false`, and `system-cli-orchestration` is a member of the per-hub default-on cohort — so with the flag unset, compiled routing serves by default; `SPECKIT_COMPILED_ROUTING=0`, `false`, or `off` forces legacy; unrecognized nonempty values fail closed to legacy, and the activation manifest must still authorize compiled serving.
 
 ### Tri-State Flag
 
@@ -35,7 +35,7 @@ A served compiled decision returns one of four actions — `route` (use the retu
 
 ### Serving Status And Drift
 
-`node .skilled/bin/compiled-route-status.cjs --hub system-cli-orchestration` reports `system-cli-orchestration`'s current serving posture as one stable JSON record with a `causeCode`: `compiled-serving` when the flag permits, the manifest authorizes, and the engine actually routes; `flag-off` or `legacy-authority` when the manifest is ready but the flag or manifest authority withholds it (expected drift, not breakage); `missing-manifest` when no promoted manifest exists; `engine-throw` when the flag and manifest both authorize compiled serving but the engine itself fails (a genuine break, distinct from expected drift). See [`feature-flag-governance.md`](../../../system-spec-kit/feature-catalog/governance/feature-flag-governance.md) for the `SPECKIT_COMPILED_ROUTING` flag-governance entry.
+`node .skilled/bin/compiled-route-status.cjs --hub system-cli-orchestration` reports `system-cli-orchestration`'s current serving posture as one stable JSON record with a `causeCode`: `compiled-serving` when the flag permits, the manifest authorizes, and the engine actually routes; `flag-off` or `legacy-authority` when the manifest is ready but the flag or manifest authority withholds it (expected drift, not breakage); `missing-manifest` when the status probe cannot load a valid promoted manifest; `stale-manifest` when the compiled manifest no longer matches current policy; `identity-mismatch` when the engine returns a different policy hash or generation than the manifest selected; `engine-throw` when the engine throws while the flag and manifest authorize compiled serving (a genuine break, distinct from expected drift). See [`feature-flag-governance.md`](../../../system-spec-kit/feature-catalog/governance/feature-flag-governance.md) for the `SPECKIT_COMPILED_ROUTING` flag-governance entry.
 
 ---
 
