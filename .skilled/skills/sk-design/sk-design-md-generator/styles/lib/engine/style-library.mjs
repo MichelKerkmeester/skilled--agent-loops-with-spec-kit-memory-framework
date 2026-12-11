@@ -19,13 +19,9 @@ import {
   writeManifestAtomic,
 } from './manifest.mjs';
 import { applyEligibility } from './eligibility.mjs';
-import { rankEligibleStyles } from './rank-fts.mjs';
+import { rankEligibleStyles } from './rank-lexical.mjs';
 import { assembleCandidateCards } from './cards.mjs';
 import { bindHydrationManifest, hydrateBoundStyle } from './hydrate.mjs';
-import {
-  dispatchStyleHydrate,
-  dispatchStyleQuery,
-} from './persistent-adapter.mjs';
 import { BUNDLE_ROOT, RETRIEVAL_MANIFEST_PATH } from '../paths.mjs';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -119,7 +115,7 @@ export async function runBuild(argumentsList, options = {}) {
  * @param {Object} [options] - Overridable paths for isolated fixtures.
  * @returns {Promise<Object>} Query result with at most five eligible cards.
  */
-async function runLegacyQuery(request, options = {}) {
+export async function runQuery(request, options = {}) {
   const corpusRoot = options.corpusRoot ?? CORPUS_ROOT;
   const manifestPath = options.manifestPath ?? RETRIEVAL_MANIFEST_PATH;
   const manifest = await loadManifest(manifestPath);
@@ -138,9 +134,6 @@ async function runLegacyQuery(request, options = {}) {
   const eligibility = applyEligibility(manifest.styles, request);
   const ranking = await rankEligibleStyles(eligibility.eligible, request, {
     corpusRoot,
-    generationHash: manifest.generationHash,
-    useFts: request.useFts,
-    acceleratorGenerationHash: request.acceleratorGenerationHash,
     scanLimits: options.scanLimits,
   });
   const cards = assembleCandidateCards(ranking.ranked, manifest.generationHash, request);
@@ -164,7 +157,7 @@ async function runLegacyQuery(request, options = {}) {
  * @param {Object} [options] - Overridable paths for isolated fixtures.
  * @returns {Promise<Object>} Hydration result or refusal.
  */
-async function runLegacyHydrate(request, options = {}) {
+export async function runHydrate(request, options = {}) {
   const corpusRoot = options.corpusRoot ?? CORPUS_ROOT;
   const manifestPath = options.manifestPath ?? RETRIEVAL_MANIFEST_PATH;
   const manifest = await loadManifest(manifestPath);
@@ -172,36 +165,6 @@ async function runLegacyHydrate(request, options = {}) {
   const bound = await bindHydrationManifest(manifest, request, { corpusRoot });
   if (!bound.ok) return bound;
   return hydrateBoundStyle(bound.binding, { corpusRoot });
-}
-
-/**
- * Query through the legacy-default database migration adapter.
- *
- * @param {Object} request - Generic retrieval request.
- * @param {Object} [options] - Paths and explicit adapter mode.
- * @returns {Promise<Object>} Query result preserving the legacy card contract.
- */
-export function runQuery(request, options = {}) {
-  return dispatchStyleQuery(
-    request,
-    { corpusRoot: options.corpusRoot ?? CORPUS_ROOT, ...options },
-    runLegacyQuery,
-  );
-}
-
-/**
- * Hydrate through the legacy-default database migration adapter.
- *
- * @param {Object} request - Existing hydration request.
- * @param {Object} [options] - Paths and explicit adapter mode.
- * @returns {Promise<Object>} Existing hydration result or refusal.
- */
-export function runHydrate(request, options = {}) {
-  return dispatchStyleHydrate(
-    request,
-    { corpusRoot: options.corpusRoot ?? CORPUS_ROOT, ...options },
-    runLegacyHydrate,
-  );
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -222,18 +185,12 @@ export async function runCli(argumentsList = process.argv.slice(2)) {
     return result.ok ? 0 : 1;
   }
   if (command === 'query') {
-    const result = await runQuery(await readRequest(commandArguments), {
-      styleDatabaseMode: optionValue(commandArguments, '--backend') ?? undefined,
-      databasePath: optionValue(commandArguments, '--database') ?? undefined,
-    });
+    const result = await runQuery(await readRequest(commandArguments));
     writeJson(result);
     return 0;
   }
   if (command === 'hydrate') {
-    const result = await runHydrate(await readRequest(commandArguments), {
-      styleDatabaseMode: optionValue(commandArguments, '--backend') ?? undefined,
-      databasePath: optionValue(commandArguments, '--database') ?? undefined,
-    });
+    const result = await runHydrate(await readRequest(commandArguments));
     writeJson(result);
     return result.ok ? 0 : 1;
   }

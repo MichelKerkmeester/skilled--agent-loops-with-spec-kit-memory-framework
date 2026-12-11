@@ -7,14 +7,11 @@ generated or mutable.
 
 ## Contents
 
-- `paths.mjs`: the single path seam. Every filesystem location (bundle root, manifests, database root)
-  resolves here, so the on-disk layout can move without editing the modules.
-- `engine/`: the flat-file retrieval engine + the storage-neutral facade + the mode adapter.
-- `database/`: the SQLite generation/indexer/retrieval plane (opt-in, default off).
+- `paths.mjs`: the single path seam. Every filesystem location (bundle root and manifests) resolves
+  here, so the on-disk layout can move without editing the modules.
+- `engine/`: the flat-file retrieval engine and the facade over it.
 
 ## Architecture fit
 
 `engine/style-library.mjs` is the facade (`runQuery` / `runHydrate`) that all four design-mode corpus
-consumers call: none import the database directly. The adapter (`engine/persistent-adapter.mjs`) chooses
-`legacy` (flat files, default), `shadow`, or `persistent` (SQLite). Data lives in `../library/`; tests in
-`../tests/`.
+consumers call. It reads flat files only. Data lives in `../library/` and tests in `../tests/`.

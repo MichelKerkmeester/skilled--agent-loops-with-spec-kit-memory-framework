@@ -1,5 +1,5 @@
 // ╔══════════════════════════════════════════════════════════════════════════╗
-// ║ Disposable Lexical Ranking                                              ║
+// ║ Lexical Ranking                                                          ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -15,10 +15,12 @@ import { compareRawStrings } from './ordering.mjs';
 // 2. CONSTANTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const MAX_SOURCE_SCAN_RECORDS = 1_290;
-export const MAX_SOURCE_SCAN_BYTES = 24 * 1024 * 1024;
-
 const MAX_DOCUMENT_BYTES = 64 * 1024;
+
+export const MAX_SOURCE_SCAN_RECORDS = 1_290;
+// The scan is the only ranker, so the byte cap must never stop it before the
+// record cap does: a record past the cap scores 0 and silently sinks.
+export const MAX_SOURCE_SCAN_BYTES = MAX_SOURCE_SCAN_RECORDS * MAX_DOCUMENT_BYTES;
 const MAX_QUERY_TERMS = 12;
 const MAX_QUERY_LENGTH = 1_000;
 
@@ -96,39 +98,7 @@ async function readDesignDocument(corpusRoot, corpusRealPath, style) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 4. DISPOSABLE FTS
-// ─────────────────────────────────────────────────────────────────────────────
-
-async function rankWithFts(styles, request, corpusRoot) {
-  const terms = queryTerms(request.text ?? '');
-  if (terms.length === 0) return new Map();
-  const { DatabaseSync } = await import('node:sqlite');
-  const database = new DatabaseSync(':memory:');
-  const corpusRealPath = await realpath(corpusRoot);
-  try {
-    database.exec(
-      'CREATE VIRTUAL TABLE styles_fts USING fts5(id UNINDEXED, title, thesis, body);',
-    );
-    const insert = database.prepare(
-      'INSERT INTO styles_fts(id, title, thesis, body) VALUES (?, ?, ?, ?);',
-    );
-    for (const style of styles) {
-      const body = await readDesignDocument(corpusRoot, corpusRealPath, style);
-      insert.run(style.id, style.title, style.thesis, body.toString('utf8'));
-    }
-    const matchExpression = terms.map((term) => `"${term.replaceAll('"', '""')}"`).join(' OR ');
-    const rows = database.prepare(
-      'SELECT id, bm25(styles_fts, 5.0, 3.0, 1.0) AS rank '
-      + 'FROM styles_fts WHERE styles_fts MATCH ? ORDER BY rank ASC, id ASC;',
-    ).all(matchExpression);
-    return new Map(rows.map((row) => [row.id, Math.max(0, -Number(row.rank))]));
-  } finally {
-    database.close();
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 5. BOUNDED SOURCE SCAN
+// 4. BOUNDED SOURCE SCAN
 // ─────────────────────────────────────────────────────────────────────────────
 
 function countTerm(text, term) {
@@ -150,7 +120,7 @@ function countTerm(text, term) {
  * @param {Object} request - Generic retrieval request.
  * @param {string} corpusRoot - Styles corpus root.
  * @param {Object} [limits] - Scan limits.
- * @returns {Promise<{scores:Map,scannedRecords:number,scannedBytes:number}>} Scan result.
+ * @returns {Promise<{scores:Map,scannedRecords:number,scannedBytes:number,truncated:boolean}>} Scan result.
  */
 export async function rankWithSourceScan(styles, request, corpusRoot, limits = {}) {
   const maxRecords = limits.maxRecords ?? MAX_SOURCE_SCAN_RECORDS;
@@ -160,14 +130,16 @@ export async function rankWithSourceScan(styles, request, corpusRoot, limits = {
   const corpusRealPath = await realpath(corpusRoot);
   let scannedRecords = 0;
   let scannedBytes = 0;
+  let truncated = false;
   const orderedStyles = styles.slice().sort(
     (left, right) => compareRawStrings(left.id, right.id),
   );
   for (const style of orderedStyles) {
     if (scannedRecords >= maxRecords || scannedBytes >= maxBytes) break;
     const remainingBytes = maxBytes - scannedBytes;
-    const body = (await readDesignDocument(corpusRoot, corpusRealPath, style))
-      .subarray(0, remainingBytes);
+    const document = await readDesignDocument(corpusRoot, corpusRealPath, style);
+    const body = document.subarray(0, remainingBytes);
+    if (body.byteLength < document.byteLength) truncated = true;
     scannedRecords += 1;
     scannedBytes += body.byteLength;
     const title = normalize(style.title);
@@ -181,24 +153,22 @@ export async function rankWithSourceScan(styles, request, corpusRoot, limits = {
     }
     scores.set(style.id, score);
   }
-  return { scores, scannedRecords, scannedBytes };
+  return { scores, scannedRecords, scannedBytes, truncated };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 6. PUBLIC RANKING API
+// 5. PUBLIC RANKING API
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Order an already eligible set with disposable FTS or a bounded live fallback.
+ * Order an already eligible set with a bounded live scan of DESIGN.md sources.
  *
  * @param {Object[]} eligibleStyles - Records that passed deterministic gates.
  * @param {Object} request - Generic retrieval request.
- * @param {Object} options - Ranking paths and accelerator controls.
+ * @param {Object} options - Ranking paths and scan controls.
  * @param {string} options.corpusRoot - Styles corpus root.
- * @param {string} options.generationHash - Current manifest generation.
- * @param {boolean} [options.useFts=true] - Allow the disposable accelerator.
- * @param {string} [options.acceleratorGenerationHash] - Cached generation identity.
- * @returns {Promise<Object>} Ranked eligible records and degradation metadata.
+ * @param {Object} [options.scanLimits] - Record and byte limits for the scan.
+ * @returns {Promise<Object>} Ranked eligible records and scan metadata.
  */
 export async function rankEligibleStyles(eligibleStyles, request, options) {
   if (!Array.isArray(eligibleStyles)) {
@@ -206,33 +176,19 @@ export async function rankEligibleStyles(eligibleStyles, request, options) {
     error.code = 'invalid-input';
     throw error;
   }
-  const isStale = options.acceleratorGenerationHash
-    && options.acceleratorGenerationHash !== options.generationHash;
-  if ((options.useFts ?? true) && !isStale) {
-    try {
-      const lexicalScores = await rankWithFts(eligibleStyles, request, options.corpusRoot);
-      return {
-        ranked: applyScores(eligibleStyles, lexicalScores, request),
-        degraded: false,
-        rankingMode: 'fts5-bm25',
-        scannedRecords: eligibleStyles.length,
-      };
-    } catch (error) {
-      if (error.code === 'path-escape' || error.code === 'invalid-query') throw error;
-    }
-  }
-
-  const fallback = await rankWithSourceScan(
+  const scan = await rankWithSourceScan(
     eligibleStyles,
     request,
     options.corpusRoot,
     options.scanLimits,
   );
   return {
-    ranked: applyScores(eligibleStyles, fallback.scores, request),
-    degraded: true,
+    ranked: applyScores(eligibleStyles, scan.scores, request),
+    // A limit that stops the scan early or cuts a document short leaves the
+    // ordering partial, so the caller must be able to tell.
+    degraded: scan.truncated || scan.scannedRecords < eligibleStyles.length,
     rankingMode: 'source-scan',
-    scannedRecords: fallback.scannedRecords,
-    scannedBytes: fallback.scannedBytes,
+    scannedRecords: scan.scannedRecords,
+    scannedBytes: scan.scannedBytes,
   };
 }
