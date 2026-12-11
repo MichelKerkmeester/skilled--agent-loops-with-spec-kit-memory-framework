@@ -2486,7 +2486,6 @@ async function setupVerb(parsed, context, io) {
   } else if (outcome.kind === 'failed') {
     io.stderr.write(`bots: setup-step-failed: ${outcome.step}${detail}\n`);
   } else {
-    if (!removing) io.stderr.write('bots: nothing changed\n');
     io.stderr.write(`bots: setup-waiting: ${outcome.step}${detail}\n`);
   }
   return steps.outcomeExit(outcome);
@@ -2684,7 +2683,6 @@ async function runSetupVerb(argv, io = {}) {
     } else if (outcome.kind === 'failed') {
       stderr.write(`bots: setup-step-failed: ${outcome.step}${detail}\n`);
     } else {
-      if (mode === 'setup') stderr.write('bots: nothing changed\n');
       stderr.write(`bots: setup-waiting: ${outcome.step}${detail}\n`);
     }
     return steps.outcomeExit(outcome);

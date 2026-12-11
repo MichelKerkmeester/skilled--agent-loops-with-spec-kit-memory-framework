@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.75.0
+version: 1.2.76.0
 ---
 
 # Skilled Bots User Guide
@@ -1564,7 +1564,7 @@ The rest of the group:
 Without a roster, `bots channel link` refuses before it writes anything:
 
 ```text
-bots: channel-roster-missing: add an owner first
+bots: channel-roster-missing: add an owner first: run bots channel roster add <name> --role owner
 ```
 
 That line exits 4. A chat answer meets more refusals than the two roster lines. An actor the roster does not name reads `<actor> is not an owner or member of this host's roster, so the answer was not recorded.` A host with no roster at all reads `The host has no roster, so answers from a chat are refused. The operator runs bots channel roster add <name> --role owner.` The rest of the answer path:
