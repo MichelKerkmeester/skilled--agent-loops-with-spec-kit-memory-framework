@@ -57,6 +57,7 @@ function createSandbox(t) {
     psPath,
     [
       '#!/bin/sh',
+      'case "$*" in *args=*) printf "%s\\n" "$SESSION_HANDOVER_TEST_ARGS_OUTPUT"; exit 0;; esac',
       'if [ -n "$SESSION_HANDOVER_TEST_PS_SLEEP" ]; then'
         + ' sleep "$SESSION_HANDOVER_TEST_PS_SLEEP"; fi',
       'if [ -n "$SESSION_HANDOVER_TEST_RUNTIME_PID" ]; then',
@@ -89,6 +90,7 @@ function createSandbox(t) {
     SESSION_HANDOVER_TEST_RUNTIME_PID: '',
     SESSION_HANDOVER_TEST_BUSY_PID: '',
     SESSION_HANDOVER_TEST_EXTRA_PS_OUTPUT: '',
+    SESSION_HANDOVER_TEST_ARGS_OUTPUT: '',
   };
   for (const key of [
     'SKILLED_LOOP_ID',
@@ -936,6 +938,20 @@ test('prepare refuses a live shell child when CLAUDE_PID is outside the loop', (
 
   assert.equal(result.status, 2, result.stderr);
   assert.match(result.stderr, /Claude still has a live shell child \(bash, pid 900002\)/);
+});
+
+test('prepare does not count the harness git file-monitor daemon as a live shell child', (t) => {
+  const sandbox = createSandbox(t);
+  const handoffPath = writeHandoff(sandbox);
+  sandbox.env.SKILLED_LOOP_ID = '900000';
+  sandbox.env.CLAUDE_CODE_SESSION_ID = SESSION_ID;
+  sandbox.env.SESSION_HANDOVER_TEST_RUNTIME_PID = '900001';
+  sandbox.env.SESSION_HANDOVER_TEST_BUSY_PID = '900002';
+  sandbox.env.SESSION_HANDOVER_TEST_ARGS_OUTPUT = 'sh /usr/bin/git -c core.fsmonitor= fsmonitor--daemon run';
+
+  const result = runCli(sandbox, ['prepare', '--handoff', handoffPath]);
+
+  assert.doesNotMatch(result.stderr, /live shell child/);
 });
 
 // The wrapper exports a template that repeats the launch options, and drops to the plain

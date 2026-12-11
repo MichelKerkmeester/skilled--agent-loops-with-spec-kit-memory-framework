@@ -59,7 +59,8 @@
     "hooks-plugins-extensions/session-handover/002-session-handover-loop/053-handover-and-history-deep-review",
     "hooks-plugins-extensions/session-handover/002-session-handover-loop/054-handover-review-remediation",
     "hooks-plugins-extensions/session-handover/002-session-handover-loop/055-cross-checkout-root-pinning",
-    "hooks-plugins-extensions/session-handover/002-session-handover-loop/056-worktree-goal-carry"
+    "hooks-plugins-extensions/session-handover/002-session-handover-loop/056-worktree-goal-carry",
+    "hooks-plugins-extensions/session-handover/002-session-handover-loop/057-ignore-harness-git-daemon"
   ],
   "manual": {
     "depends_on": [],
@@ -263,7 +264,7 @@
     ],
     "causal_summary": "A session near the context limit needs to write a handoff note, end and restart in the same terminal",
     "created_at": "2026-10-16T20:16:19Z",
-    "last_save_at": "2026-11-21T22:26:35.418Z",
+    "last_save_at": "2026-12-11T17:29:48.365Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -279,7 +280,7 @@
       "decision-record.md": "2074cb7ca1ccbf3f48d0b2ee7bcf99ee60dd455fce0f5c81d129b0c9a2c9fc35",
       "research/research.md": "cd715f66fe738274ad12d39730f4c477ce7e636d424fd5c75d0c9ad949f3d338"
     },
-    "last_active_child_id": "hooks-plugins-extensions/session-handover/002-session-handover-loop/056-worktree-goal-carry",
-    "last_active_at": "2026-11-21T22:26:35.418Z"
+    "last_active_child_id": "hooks-plugins-extensions/session-handover/002-session-handover-loop/057-ignore-harness-git-daemon",
+    "last_active_at": "2026-12-11T17:29:48.365Z"
   }
 }

@@ -1,0 +1,30 @@
+{
+  "level": "1",
+  "specFolder": "hooks-plugins-extensions/session-handover/002-session-handover-loop/057-ignore-harness-git-daemon",
+  "description": "Stop the handover live-shell check from counting the harness git file-monitor daemon as running work",
+  "keywords": [
+    "stop",
+    "handover",
+    "live-shell",
+    "check",
+    "counting",
+    "harness",
+    "git",
+    "file-monitor",
+    "daemon",
+    "running",
+    "work"
+  ],
+  "lastUpdated": "2026-12-11T17:29:48.338Z",
+  "specId": "057",
+  "folderSlug": "ignore-harness-git-daemon",
+  "parentChain": [
+    "hooks-plugins-extensions",
+    "session-handover",
+    "002-session-handover-loop"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "11-12-26_18-29__root-cause-so-were-not-blocked.md"
+  ]
+}
