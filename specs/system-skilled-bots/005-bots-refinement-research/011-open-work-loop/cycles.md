@@ -58,6 +58,8 @@ The current live-check report confirms drain and forget. The create and channel-
 | BOT-067 Alt+T over Inbox | bots-ui Inbox, Alt+T | Theme list opens and Inbox stays active | PASS |
 | BOT-075 narrow status row | bots-ui resized narrow | Speaker dropped first, cause stays readable | PASS |
 | BOT-064 parked run and per-tab read label | bots-ui tabs in tmux | Parked run counts as waiting, each tab shows its own read time | PASS, park line text fixed |
+| channel-link-and-reply turn 2, text changed in cycle 07 | `bots channel link telegram --repo <scratch repo>` with no roster, throwaway state root | `bots: channel-roster-missing: add an owner first: run bots channel roster add <name> --role owner`, `exit=4` | PASS |
+| chat-switch-bot too-small forms, text changed in cycle 08 | `bots-ui` in tmux, resized to 50x7, 23x7 and 22x7, then `Ctrl+D` | `Too small 50x7 · needs 24x8 · Ctrl+D exit`; `Too small · Ctrl+D exit`; `Ctrl+D exit`; the screen exited on `Ctrl+D` | PASS |
 | Chat conversation end to end | `bots chat` twice in one conversation and the Chat tab | Both replies land in the same conversation, transcript JSON reads back | PASS |
 
 Full command output for every row is in `scratch/stage3-cli-report.md`, `scratch/stage3-cli-rerun-report.md` and `scratch/stage3-tui-report.md`. Every FAIL those reports list was scenario text, not behavior, and the five texts are corrected.

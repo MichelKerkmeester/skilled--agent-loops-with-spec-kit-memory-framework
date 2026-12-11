@@ -208,7 +208,7 @@
     ],
     "causal_summary": "The bots refinement build is present, but several packet records still show open work, three live `/bots` checks have not been run, and the router scorer and architecture verb table have known drift",
     "created_at": "2026-12-10T17:03:42Z",
-    "last_save_at": "2026-12-11T05:42:12.886Z",
+    "last_save_at": "2026-12-11T05:45:14.452Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,7 +220,7 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:65bb2d397a0f86afc15a290a7f4573f6e4449e8c81bb276e33e5d6c514f59c9c",
+    "source_fingerprint": "sha256:7d17d2c9af7769f587dabaeed0183150a46124a26fd443283cdce0e1ac4bff75",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "844f202fb6d088ccc1c5a816bc5aad2ae50128996bcd0ab8cda350e8521ee4e0",
