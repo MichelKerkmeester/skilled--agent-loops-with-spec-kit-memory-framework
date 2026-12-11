@@ -22,7 +22,7 @@
 // Usage:
 //   node extract-refero.mjs --limit 50          # capture up to 50 not-yet-done styles
 //   node extract-refero.mjs --only <uuid>       # capture one style
-//   node extract-refero.mjs --self-test         # re-capture cursor and diff vs styles/cursor/
+//   node extract-refero.mjs --self-test         # re-capture cursor and diff vs library/bundles/cursor/
 //   node extract-refero.mjs --enumerate-only    # refresh the manifest from the sitemap, capture nothing
 //   node extract-refero.mjs --normalize         # migrate existing folders to the current shape
 //   flags: --delay-ms 2000  --page-timeout-ms 60000  --dry-run
@@ -34,14 +34,17 @@ import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { BUNDLE_ROOT, CRAWL_MANIFEST_PATH } from '../lib/paths.mjs';
+
 // ───────────────────────────────────────────────────────────────────────────
 // 1. CONSTANTS
 // ───────────────────────────────────────────────────────────────────────────
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const STYLES_DIR = resolve(HERE, '..');                 // .../sk-design/styles
-const REPO_ROOT = resolve(HERE, '..', '..', '..', '..', '..');
-const MANIFEST = join(STYLES_DIR, '_manifest.json');
+// Write where the retrieval engine reads, so a capture lands in the queried corpus.
+const STYLES_DIR = BUNDLE_ROOT;
+const REPO_ROOT = resolve(HERE, '..', '..', '..', '..', '..', '..');
+const MANIFEST = CRAWL_MANIFEST_PATH;
 const SITEMAP = 'https://styles.refero.design/sitemaps/styles.xml';
 const STYLE_URL = (uuid) => `https://styles.refero.design/style/${uuid}`;
 const CURSOR_UUID = '4e3b4717-84c8-4599-baaf-a343c3d619b6';

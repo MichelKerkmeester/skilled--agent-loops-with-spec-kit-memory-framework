@@ -8,10 +8,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "sk-design/022-remove-style-database"
-    last_updated_at: "2026-12-11T15:25:30Z"
+    last_updated_at: "2026-12-11T17:25:11Z"
     last_updated_by: "generate-context"
-    recent_action: "Removed the SQLite style database and FTS ranker, review approved"
-    next_safe_action: "Commit the change and run /create:changelog for the skill"
+    recent_action: "Committed the removal as d971a70bb87, alignment runs not started"
+    next_safe_action: "Run /local-skilled-alignment HEAD :auto --lanes codex, then /local-doc-alignment"
     packet_purpose: "Purpose: The style library answers every query and hydration from flat files with one lexical ranker, and no file under the skill imports `node:sqlite`."
     blockers: []
     key_files:
@@ -19,14 +19,14 @@ _memory:
       - ".skilled/skills/sk-design/sk-design-md-generator/styles/lib/engine/style-library.mjs"
       - ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/engine/rank-lexical.test.mjs"
     session_dedup:
-      fingerprint: "sha256:9c4672d90835ea57d55c0ee5c5ebd7a6fcfc589dc43ac725187cfa66c508c930"
+      fingerprint: "sha256:5d8dc6e64f6ee078b9becc73efcc40b085c629ab477e98aeb46665710a30996e"
       session_id: "scaffold-022-remove-style-database"
       parent_session_id: null
     session_ref:
       runtime: "claude"
       sessionId: "df128bdb-3cfe-4343-bbff-c9e13917a8b3"
       workspace: "/Users/michelkerkmeester/MEGA/Development/Skilled"
-      savedAt: "2026-12-11T15:25:30Z"
+      savedAt: "2026-12-11T17:25:11Z"
       locatorKind: "transcript_path"
       version: 1
     completion_pct: 100
@@ -93,7 +93,9 @@ Paths under `styles/` are relative to `.skilled/skills/sk-design/sk-design-md-ge
 ## How It Was Delivered
 <!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
-The baseline came first: engine 20 of 20, database 73 of 73, `build --check` exit 0 and a default query printing `fts5-bm25`. The 43 tracked files went out with `git rm` after `git status --ignored` showed nothing untracked inside them. The ranker and the facade were rewritten, then the docs and the fixtures in other skills. The first post-change query reported `degraded: true`: the 24 MiB byte cap stopped the scan at 1,252 of 1,290 styles because the corpus reads 24.7 MiB. That limit was harmless while FTS5 did the ranking, so the cap now equals the record cap times the 64 KiB document cap. A gate review returned APPROVED with two P2 suggestions, and both were applied: the truncation signal and a stale spec line. The change is uncommitted on `main`.
+The baseline came first: engine 20 of 20, database 73 of 73, `build --check` exit 0 and a default query printing `fts5-bm25`. The 43 tracked files went out with `git rm` after `git status --ignored` showed nothing untracked inside them. The ranker and the facade were rewritten, then the docs and the fixtures in other skills. The first post-change query reported `degraded: true`: the 24 MiB byte cap stopped the scan at 1,252 of 1,290 styles because the corpus reads 24.7 MiB. That limit was harmless while FTS5 did the ranking, so the cap now equals the record cap times the 64 KiB document cap. A gate review returned APPROVED with two P2 suggestions, and both were applied: the truncation signal and a stale spec line. The removal was committed on `main` as `d971a70bb87`.
+
+A follow-up `/local-skilled-alignment` run (Luna xhigh fast lanes, native critic) and a `/local-doc-alignment` run on the style library topic found one code gap and several stale docs. The 64 KiB per-document clip hid a match in `reflect-notes`, the one DESIGN.md over that size at 145,551 bytes, without setting `degraded`. The clip is now 256 KiB and a clipped document marks the rank degraded, with a new engine test. The extractor still wrote to the pre-restructure `styles/<slug>/` and `styles/_manifest.json`, so it now takes its paths from `lib/paths.mjs`. The stale indexer wording, the SKILL.md changelog pointer and the extractor READMEs were corrected.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -119,7 +121,8 @@ Acceptance: 7 of 7 criteria Met, 0 waived or superseded, see `acceptance-criteri
 
 | Check | Result |
 |-------|--------|
-| `node --test styles/tests/engine/index.mjs` | PASS, 21 tests, 0 fail (baseline 20) |
+| `node --test styles/tests/engine/index.mjs` | PASS, 22 tests, 0 fail (baseline 20) |
+| Query `surface-testimonial-card`, limit 5 | PASS, `reflect-notes` ranks first (1,162nd before the clip fix), `degraded: false` |
 | `style-library.mjs build --check` | PASS, exit 0 |
 | CLI query `product interface restrained motion`, limit 3 | PASS, `source-scan`, `degraded: false`, 3 cards. Top three before: `a80507cb`, `1bd3b2ba`, `b38702a0`. After: `96845df2`, `3f56ea4d`, `e327d332` |
 | `rg -l "node:sqlite\|DatabaseSync\|fts5"` over the skill | PASS, no output (baseline 11 files) |
@@ -138,7 +141,7 @@ Acceptance: 7 of 7 criteria Met, 0 waived or superseded, see `acceptance-criteri
 
 1. **Ranking changed.** Default queries now rank by weighted term counts, not BM25, so top cards differ for some text. A consumer that tuned prompts to BM25 order should recheck them.
 2. **Two generated fixtures still list the deleted READMEs.** `system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json` and `generation-diagnostics.json` refresh on the next trigger-index rebuild.
-3. **No changelog entry yet.** The skill sits at 1.1.12.0. Run `/create:changelog` to record the removal.
+3. **The extractor path fix is not exercised live.** `extract-refero.mjs` crawls a remote site, so the path change was checked by `node --check` and by resolving the imported paths, not by a capture run.
 4. **The record cap equals today's corpus size.** If the corpus grows past 1,290 styles, raise `MAX_SOURCE_SCAN_RECORDS` or queries report `degraded: true`.
 <!-- /ANCHOR:limitations -->
 

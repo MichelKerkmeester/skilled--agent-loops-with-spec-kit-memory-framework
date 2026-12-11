@@ -322,6 +322,6 @@ See `references/extraction-workflow.md` (Section 3) for the full class table, em
 ## 8. REFERENCES AND RELATED RESOURCES
 
 - Manual validation scenarios: `manual-testing-playbook/manual-testing-playbook.md`.
-- Release notes: `changelog/`; the latest is `changelog/v1.1.11.0.md`.
+- Release notes: `changelog/`; the latest is `changelog/v1.2.0.0.md`.
 - Tool setup: `INSTALL-GUIDE.md`.
 - The embedded `backend/scripts/` pipeline (28 TypeScript modules) is documented operationally in `references/extraction-workflow.md`.

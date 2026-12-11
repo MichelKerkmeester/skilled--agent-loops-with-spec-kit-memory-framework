@@ -7,7 +7,7 @@ trigger_phrases:
   - "refero sitemap crawler"
 importance_tier: normal
 contextType: general
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Refero style-library extractor
@@ -52,11 +52,11 @@ writes; the browser (chrome-devtools-mcp, spawned over stdio) only reads DOM.
 ## Directory tree
 
 ```text
-_harness/
+scripts/
 ├── extract-refero.mjs   # the extractor (this folder's only executable)
 └── README.md            # this file
 ../library/bundles/crawl-manifest.json        # crawl state, written per style
-../<slug>/               # one folder per captured style (see Output below)
+../library/bundles/<slug>/ # one folder per captured style (see Output below)
 ```
 
 ## Key files
@@ -69,7 +69,7 @@ _harness/
 ## Output (per style)
 
 ```text
-../<slug>/
+../library/bundles/<slug>/
   DESIGN.md  css-variables.css  tailwind-v4.css  design-tokens.json   # the four Extended tabs
   <slug>-canonical.json                                               # raw provenance
   source.md                                                           # link back to the Refero style + original site + preview
@@ -78,7 +78,7 @@ _harness/
 ## Entrypoints
 
 ```bash
-node extract-refero.mjs --enumerate-only     # refresh _manifest.json from the sitemap, capture nothing
+node extract-refero.mjs --enumerate-only     # refresh crawl-manifest.json from the sitemap, capture nothing
 node extract-refero.mjs --self-test          # re-capture cursor and byte-diff vs ../library/bundles/cursor/ (writes nothing real)
 node extract-refero.mjs --limit 50           # capture up to 50 not-yet-done styles
 node extract-refero.mjs --only <uuid|slug>   # (re)capture a single style
@@ -90,7 +90,7 @@ Flags: `--delay-ms 2000` (inter-page delay), `--page-timeout-ms 60000`, `--dry-r
 
 ### Resume & idempotency
 
-The manifest is written after every style. A row's `status` is `pending → captured`
+The manifest is written after every style, except under `--dry-run`, which saves it once after the sitemap pass. A row's `status` is `pending → captured`
 on success or `error` on failure; a captured row whose sitemap `lastmod` later
 changes flips to `stale`. A run only processes `pending`/`stale`/`error` rows, so
 re-running is a no-op over already-captured, unchanged styles and retries failures.
