@@ -1,0 +1,1098 @@
+{
+  "sessionId": "2026-12-10T04:43:38.000Z",
+  "parentSessionId": null,
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 5,
+    "answeredCount": 5,
+    "totalQuestions": 5,
+    "timestamp": "2026-12-10T05:04:20.891Z"
+  },
+  "keyQuestions": [
+    {
+      "id": "question-1-can-two-unattended-starts-of-the-same-scheduled-bot-service-overlap-before-the-l",
+      "inboxId": null,
+      "text": "Can two unattended starts of the same scheduled bot service overlap before the lease is taken, and what recovery path exists for a quarantined request?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "resolved": true
+    },
+    {
+      "id": "question-2-do-the-bots-schedule-and-bots-status-result-paths-keep-the-cli-output-the-way-r3",
+      "inboxId": null,
+      "text": "Do the /bots:schedule and /bots:status result paths keep the CLI output, the way R3 says /bots:run's success template does not?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "resolved": true
+    },
+    {
+      "id": "question-3-can-a-pty-test-case-override-a-shim-s-hard-coded-fixture-scenario-ok-and-does-a-",
+      "inboxId": null,
+      "text": "Can a pty test case override a shim's hard-coded --fixture-scenario ok, and does a fatigue needs-you item reach a configured channel or only the local inbox?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "resolved": true
+    },
+    {
+      "id": "question-4-are-observations-o1-no-intake-health-row-in-bots-status-and-o2-the-inbox-omits-t",
+      "inboxId": null,
+      "text": "Are observations O1 (no intake health row in bots status) and O2 (the inbox omits the notice delivery state) true in code?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 4,
+      "resolved": true
+    },
+    {
+      "id": "question-5-are-o6-bots-run-chat-and-remember-model-one-form-each-and-o7-scheduling-mode-dec",
+      "inboxId": null,
+      "text": "Are O6 (/bots:run chat and remember model one form each) and O7 (scheduling mode declared mutatesWorkspace:false while installing launchd agents) true in code, and does any guard the prior run missed refute R1 to R5?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 5,
+      "resolved": true
+    }
+  ],
+  "openQuestions": [],
+  "resolvedQuestions": [
+    {
+      "id": "question-1-can-two-unattended-starts-of-the-same-scheduled-bot-service-overlap-before-the-l",
+      "inboxId": null,
+      "text": "Can two unattended starts of the same scheduled bot service overlap before the lease is taken, and what recovery path exists for a quarantined request?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1
+    },
+    {
+      "id": "question-2-do-the-bots-schedule-and-bots-status-result-paths-keep-the-cli-output-the-way-r3",
+      "inboxId": null,
+      "text": "Do the /bots:schedule and /bots:status result paths keep the CLI output, the way R3 says /bots:run's success template does not?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2
+    },
+    {
+      "id": "question-3-can-a-pty-test-case-override-a-shim-s-hard-coded-fixture-scenario-ok-and-does-a-",
+      "inboxId": null,
+      "text": "Can a pty test case override a shim's hard-coded --fixture-scenario ok, and does a fatigue needs-you item reach a configured channel or only the local inbox?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3
+    },
+    {
+      "id": "question-4-are-observations-o1-no-intake-health-row-in-bots-status-and-o2-the-inbox-omits-t",
+      "inboxId": null,
+      "text": "Are observations O1 (no intake health row in bots status) and O2 (the inbox omits the notice delivery state) true in code?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 4
+    },
+    {
+      "id": "question-5-are-o6-bots-run-chat-and-remember-model-one-form-each-and-o7-scheduling-mode-dec",
+      "inboxId": null,
+      "text": "Are O6 (/bots:run chat and remember model one form each) and O7 (scheduling mode declared mutatesWorkspace:false while installing launchd agents) true in code, and does any guard the prior run missed refute R1 to R5?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 5
+    }
+  ],
+  "carriedForwardOpenQuestions": [
+    {
+      "text": "Was one-form-per-verb chosen anywhere under wording this search did not use?",
+      "addedAtIteration": 5,
+      "source": "iteration-markdown"
+    }
+  ],
+  "uncoveredQuestions": [],
+  "keyFindings": [
+    {
+      "id": "finding-1-4-a-leftover-child-of-a-dead-scheduled-run-does-not-create-a-pre-lease-overlap-eit",
+      "text": "**A leftover child of a dead scheduled run does not create a pre-lease overlap either.** When the runner process dies, the host sees the job end and the next fire runs alone. Its slot-snapshot write has no concurrent writer, and the leftover child then refuses the run `lease-held` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1404-1407].",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:220, 1238-1440",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:205-238",
+        ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:184-197, 370-399",
+        ".skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts:224",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:815-832",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:16-20, 212-225, 672-720",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:960-990",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:991-992",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:225-229",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md:2782",
+        "specs/system-skilled-bots/001-headless-bots-first-build/005-request-pipeline/decision-record.md:186-191",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:705-735",
+        "local man pages launchd.plist(5), launchd(8), launchctl(1)"
+      ]
+    },
+    {
+      "id": "finding-1-5-no-code-moves-a-request-out-of-quarantine-the-only-write-into-quarantine-is-quar",
+      "text": "**No code moves a request out of quarantine.** The only write into `quarantine/` is `quarantineRequest`'s move from `claimed/` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:681-695]. The other references read it: `readQuarantineReasons` and `quarantineByReason` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:706-720], the `quarantined` status rows [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:991-992] and the advisory `workflow.quarantined-events` check [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:225-229]. `bots chat --reset` rewrites a quarantined chat request's prompt in place and moves nothing [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:967-988]. `.skilled/bin/bots.cjs` holds no quarantine or requeue verb (grep for `requeue|quarantine` returned no line).",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:220, 1238-1440",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:205-238",
+        ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:184-197, 370-399",
+        ".skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts:224",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:815-832",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:16-20, 212-225, 672-720",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:960-990",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:991-992",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:225-229",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md:2782",
+        "specs/system-skilled-bots/001-headless-bots-first-build/005-request-pipeline/decision-record.md:186-191",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:705-735",
+        "local man pages launchd.plist(5), launchd(8), launchctl(1)"
+      ]
+    },
+    {
+      "id": "finding-1-2-only-one-process-per-bot-can-carry-the-scheduled-kind-without-an-operator-the-si",
+      "text": "**Only one process per bot can carry the scheduled kind without an operator.** The single producer of a `scheduled` request is the `--schedule-index` argument the job file passes [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:220] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:184-197]. Each cron bot gets one job, index 0, whose schedule merges every cron start [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:819-829], and `recordScheduledFire` refuses any index other than 0 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:218]. The job is a plain timer job with `RunAtLoad: false` and no `KeepAlive` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:386-396], and the systemd service is `Type=oneshot` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts:224].",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:220, 1238-1440",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:205-238",
+        ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:184-197, 370-399",
+        ".skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts:224",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:815-832",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:16-20, 212-225, 672-720",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:960-990",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:991-992",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:225-229",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md:2782",
+        "specs/system-skilled-bots/001-headless-bots-first-build/005-request-pipeline/decision-record.md:186-191",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:705-735",
+        "local man pages launchd.plist(5), launchd(8), launchctl(1)"
+      ]
+    },
+    {
+      "id": "finding-1-1-the-only-state-a-scheduled-run-writes-before-its-lease-is-the-slot-snapshot-runs",
+      "text": "**The only state a scheduled run writes before its lease is the slot snapshot.** `runSeeded` checks approval, then for `request.kind === 'scheduled'` calls `recordScheduledFire` before the hold checks and before `acquireLoopLock` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1278-1299] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1408-1428]. `recordScheduledFire` reads the snapshot, accounts the fire and replaces the file with `writeStateAtomic`, taking no lock [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:215-238]. The continuation check only reads routine state before the lease [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1366-1371]. A manual run approves the definition before the lease, but that is operator-started [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1269-1276].",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:220, 1238-1440",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:205-238",
+        ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:184-197, 370-399",
+        ".skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts:224",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:815-832",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:16-20, 212-225, 672-720",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:960-990",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:991-992",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:225-229",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md:2782",
+        "specs/system-skilled-bots/001-headless-bots-first-build/005-request-pipeline/decision-record.md:186-191",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:705-735",
+        "local man pages launchd.plist(5), launchd(8), launchctl(1)"
+      ]
+    },
+    {
+      "id": "finding-1-7-the-operator-facing-guide-does-not-carry-that-procedure-the-drain-line-table-tel",
+      "text": "**The operator-facing guide does not carry that procedure.** The drain-line table tells the operator to \"read the reason, then fix the request or the bot\" and names no way to resend [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:2782]. A grep of `USER-GUIDE.md` for quarantine beside recover, requeue, by hand, move or remove found no procedure. [INFERENCE: an operator who reads only the shipped guide cannot recover a quarantined keyed or resume request without the spec ADR.]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:220, 1238-1440",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:205-238",
+        ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:184-197, 370-399",
+        ".skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts:224",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:815-832",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:16-20, 212-225, 672-720",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:960-990",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:991-992",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:225-229",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md:2782",
+        "specs/system-skilled-bots/001-headless-bots-first-build/005-request-pipeline/decision-record.md:186-191",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:705-735",
+        "local man pages launchd.plist(5), launchd(8), launchctl(1)"
+      ]
+    },
+    {
+      "id": "finding-1-6-the-recovery-path-is-a-hand-procedure-recorded-only-in-a-001-decision-record-the",
+      "text": "**The recovery path is a hand procedure recorded only in a 001 decision record.** The retry-bound ADR's costs say \"the operator can re-enqueue by hand\", and for a `resume` request that a second `bots answer` or `bots enqueue --key` prints `duplicate`, \"until a requeue verb exists\", so the operator removes the seen marker by hand first [SOURCE: specs/system-skilled-bots/001-headless-bots-first-build/005-request-pipeline/decision-record.md:190-191]. The seen marker is written exclusively and kept on a crash so an event is lost rather than run twice [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:16-20] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:212-225].",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:220, 1238-1440",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:205-238",
+        ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:184-197, 370-399",
+        ".skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts:224",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:815-832",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:16-20, 212-225, 672-720",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:960-990",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:991-992",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:225-229",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md:2782",
+        "specs/system-skilled-bots/001-headless-bots-first-build/005-request-pipeline/decision-record.md:186-191",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:705-735",
+        "local man pages launchd.plist(5), launchd(8), launchctl(1)"
+      ]
+    },
+    {
+      "id": "finding-1-3-two-starts-of-that-one-job-overlap-only-if-the-host-scheduler-starts-a-job-that-",
+      "text": "**Two starts of that one job overlap only if the host scheduler starts a job that is still running, which neither launchd nor systemd does.** [INFERENCE: launchd runs one process per job label and does not start a timer job whose process is still alive, and starting an active systemd oneshot unit merges into the running start job. Neither guarantee is stated in the local `launchd.plist(5)`, `launchd(8)` or `launchctl(1)` pages, which only say missed calendar intervals coalesce into one event on wake (launchd.plist(5) lines 365-366). Confirming it needs a host test: a job whose run outlasts its interval, checked for a second pid.] The remaining overlaps need an operator: a terminal `bots run <bot> --schedule-index 0` or a `launchctl kickstart` while the job runs. This matches the 004 hold, which records that the routine-state race \"needs an operator's `bots enable` to land inside that window\" [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:714] [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:727].",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:220, 1238-1440",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:205-238",
+        ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:184-197, 370-399",
+        ".skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts:224",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:815-832",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:16-20, 212-225, 672-720",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:960-990",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:991-992",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:225-229",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md:2782",
+        "specs/system-skilled-bots/001-headless-bots-first-build/005-request-pipeline/decision-record.md:186-191",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:705-735",
+        "local man pages launchd.plist(5), launchd(8), launchctl(1)"
+      ]
+    },
+    {
+      "id": "finding-2-2-bots-schedule-preview-loses-its-whole-result-this-is-the-r3-analog-and-a-stronge",
+      "text": "**`/bots:schedule preview` loses its whole result. This is the R3 analog, and a stronger one.** A preview prints the phrase, the cron expression, the zone, up to five fire slots and a \"no fire time in the next five years\" or \"only N fire times\" warning [SOURCE: .skilled/bin/bots.cjs:3056-3060]. The success template has no field for any of that. It shows Action, Bot or job, Held disabled, Full access and a status row [SOURCE: .skilled/commands/bots/assets/bots-schedule-presentation.txt:63-72]. For a bot, the workflow then reads `bots status` and quotes the bot's row [SOURCE: .skilled/commands/bots/assets/bots-schedule-auto.yaml:46]. The status row cannot substitute for the preview. The status next-fire helper covers only \"every installed, unheld bot schedule\" [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:815], and a preview's usual subject is a bot that is not yet installed [SOURCE: .skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:18]. A preview's only purpose is the fire times, which the mode contract names [SOURCE: .skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:51], so a successful preview renders STATUS=OK with nothing the operator asked for.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/005-bots-refinement-research/research/research.md:117-121, 223",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:74-91",
+        ".skilled/commands/bots/assets/bots-schedule-presentation.txt:63-82",
+        ".skilled/commands/bots/assets/bots-status-presentation.txt:55-70",
+        ".skilled/commands/bots/assets/bots-schedule-auto.yaml:42-51, plus the confirm twin by diff",
+        ".skilled/commands/bots/assets/bots-status-auto.yaml:38-47, plus the confirm twin by diff",
+        ".skilled/bin/bots.cjs:2970-3015, 3018-3060, 3490-3507, 4040-4060, 4123-4124",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:415-424",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:815-859",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:18, 51-52",
+        "specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/decision-record.md:362",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443"
+      ]
+    },
+    {
+      "id": "finding-2-1-bots-status-keeps-the-cli-output-its-success-template-reports-rows-as-printed-so",
+      "text": "**`/bots:status` keeps the CLI output.** Its success template reports `- Rows: [as printed]` [SOURCE: .skilled/commands/bots/assets/bots-status-presentation.txt:58], and both workflows say \"Quote the rows as printed\" [SOURCE: .skilled/commands/bots/assets/bots-status-auto.yaml:40]. The confirm YAML differs from the auto YAML only by its checkpoint and the CANCELLED outcome (diff of the `execution:` blocks). No R3-type gap exists here. One residual is unverified: the status read writes `bots: read failed: routine state <bot>` to stderr [SOURCE: .skilled/bin/bots.cjs:3490]. Whether that read still exits 0 was not traced. If it does, \"rows as printed\" may drop the stderr line. This is inference, and tracing `readFailed` to the verb's exit code would confirm it.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/005-bots-refinement-research/research/research.md:117-121, 223",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:74-91",
+        ".skilled/commands/bots/assets/bots-schedule-presentation.txt:63-82",
+        ".skilled/commands/bots/assets/bots-status-presentation.txt:55-70",
+        ".skilled/commands/bots/assets/bots-schedule-auto.yaml:42-51, plus the confirm twin by diff",
+        ".skilled/commands/bots/assets/bots-status-auto.yaml:38-47, plus the confirm twin by diff",
+        ".skilled/bin/bots.cjs:2970-3015, 3018-3060, 3490-3507, 4040-4060, 4123-4124",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:415-424",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:815-859",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:18, 51-52",
+        "specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/decision-record.md:362",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443"
+      ]
+    },
+    {
+      "id": "finding-2-4-a-successful-install-can-carry-a-needs-reinstall-check-and-only-the-verb-output-",
+      "text": "**A successful install can carry a `needs-reinstall` check, and only the verb output shows it for non-bot jobs.** `scheduleVerb` returns 0 after printing `check: ${check.status}`, whatever that status is [SOURCE: .skilled/bin/bots.cjs:3014-3015]. The check status type is `'ok' | 'needs-reinstall'` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:424]. For a bot, the quoted status row is likely to surface the same drift. For drain, daemon, tunnel and intake jobs, finding 3 means the drift line is dropped while the result reads STATUS=OK. That the status row surfaces drift for a bot is inference: it was not traced through the status renderer.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/005-bots-refinement-research/research/research.md:117-121, 223",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:74-91",
+        ".skilled/commands/bots/assets/bots-schedule-presentation.txt:63-82",
+        ".skilled/commands/bots/assets/bots-status-presentation.txt:55-70",
+        ".skilled/commands/bots/assets/bots-schedule-auto.yaml:42-51, plus the confirm twin by diff",
+        ".skilled/commands/bots/assets/bots-status-auto.yaml:38-47, plus the confirm twin by diff",
+        ".skilled/bin/bots.cjs:2970-3015, 3018-3060, 3490-3507, 4040-4060, 4123-4124",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:415-424",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:815-859",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:18, 51-52",
+        "specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/decision-record.md:362",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443"
+      ]
+    },
+    {
+      "id": "finding-2-7-concrete-failure-bots-schedule-preview-daily-digest-succeeds-and-shows-the-actio",
+      "text": "**Concrete failure:** `/bots:schedule preview daily-digest` succeeds and shows the action, the bot and a status row, but none of the five fire times or the zone. `/bots:schedule install drain` shows `none: this job draws no status line` and hides the next fire and a `needs-reinstall` check.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/005-bots-refinement-research/research/research.md:117-121, 223",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:74-91",
+        ".skilled/commands/bots/assets/bots-schedule-presentation.txt:63-82",
+        ".skilled/commands/bots/assets/bots-status-presentation.txt:55-70",
+        ".skilled/commands/bots/assets/bots-schedule-auto.yaml:42-51, plus the confirm twin by diff",
+        ".skilled/commands/bots/assets/bots-status-auto.yaml:38-47, plus the confirm twin by diff",
+        ".skilled/bin/bots.cjs:2970-3015, 3018-3060, 3490-3507, 4040-4060, 4123-4124",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:415-424",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:815-859",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:18, 51-52",
+        "specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/decision-record.md:362",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443"
+      ]
+    },
+    {
+      "id": "finding-2-8-evidence-bots-schedule-presentation-txt-63-72-against-bots-cjs-3056-3060-and-bot",
+      "text": "**Evidence:** `bots-schedule-presentation.txt:63-72` against `bots.cjs:3056-3060` and `bots.cjs:3007-3014`, and the contradiction between `bots-schedule-auto.yaml:46` and `bots-schedule-presentation.txt:69`.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/005-bots-refinement-research/research/research.md:117-121, 223",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:74-91",
+        ".skilled/commands/bots/assets/bots-schedule-presentation.txt:63-82",
+        ".skilled/commands/bots/assets/bots-status-presentation.txt:55-70",
+        ".skilled/commands/bots/assets/bots-schedule-auto.yaml:42-51, plus the confirm twin by diff",
+        ".skilled/commands/bots/assets/bots-status-auto.yaml:38-47, plus the confirm twin by diff",
+        ".skilled/bin/bots.cjs:2970-3015, 3018-3060, 3490-3507, 4040-4060, 4123-4124",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:415-424",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:815-859",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:18, 51-52",
+        "specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/decision-record.md:362",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443"
+      ]
+    },
+    {
+      "id": "finding-2-3-for-drain-daemon-tunnel-and-intake-jobs-the-workflow-and-the-template-contradict",
+      "text": "**For drain, daemon, tunnel and intake jobs, the workflow and the template contradict each other.** The workflow says \"for those skip this read and report the verb's own output\" [SOURCE: .skilled/commands/bots/assets/bots-schedule-auto.yaml:46]. The success template's only output-bearing field tells the renderer to write `none: this job draws no status line` for exactly those jobs [SOURCE: .skilled/commands/bots/assets/bots-schedule-presentation.txt:69]. A renderer that follows the template, which the YAML's `output:` block makes the rendering authority [SOURCE: .skilled/commands/bots/assets/bots-schedule-auto.yaml:50], drops the install output. That output carries the plist path, `next fire` and `check: <status> (<reasons>)` [SOURCE: .skilled/bin/bots.cjs:3007-3014]. The two documents disagree, and this iteration does not resolve which one prevails. The template is the more specific rendering instruction, so the drop is the likely outcome (inference).",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/005-bots-refinement-research/research/research.md:117-121, 223",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:74-91",
+        ".skilled/commands/bots/assets/bots-schedule-presentation.txt:63-82",
+        ".skilled/commands/bots/assets/bots-status-presentation.txt:55-70",
+        ".skilled/commands/bots/assets/bots-schedule-auto.yaml:42-51, plus the confirm twin by diff",
+        ".skilled/commands/bots/assets/bots-status-auto.yaml:38-47, plus the confirm twin by diff",
+        ".skilled/bin/bots.cjs:2970-3015, 3018-3060, 3490-3507, 4040-4060, 4123-4124",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:415-424",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:815-859",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:18, 51-52",
+        "specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/decision-record.md:362",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443"
+      ]
+    },
+    {
+      "id": "finding-2-11-history-no-001-003-or-004-decision-covers-the-schedule-result-template-finding-6",
+      "text": "**History:** no 001, 003 or 004 decision covers the schedule result template (finding 6).",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/005-bots-refinement-research/research/research.md:117-121, 223",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:74-91",
+        ".skilled/commands/bots/assets/bots-schedule-presentation.txt:63-82",
+        ".skilled/commands/bots/assets/bots-status-presentation.txt:55-70",
+        ".skilled/commands/bots/assets/bots-schedule-auto.yaml:42-51, plus the confirm twin by diff",
+        ".skilled/commands/bots/assets/bots-status-auto.yaml:38-47, plus the confirm twin by diff",
+        ".skilled/bin/bots.cjs:2970-3015, 3018-3060, 3490-3507, 4040-4060, 4123-4124",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:415-424",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:815-859",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:18, 51-52",
+        "specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/decision-record.md:362",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443"
+      ]
+    },
+    {
+      "id": "finding-2-6-no-decision-record-settles-these-templates-the-001-decision-records-mention-a-pr",
+      "text": "**No decision record settles these templates.** The 001 decision records mention a presentation file only when `/doctor:bots` was created [SOURCE: specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/decision-record.md:362]. The 004 record touches the status route's docs and `--all` hint and rejects a hint finding, not any output field [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443]. The history check is clear, so the recommendation below reopens no decision.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/005-bots-refinement-research/research/research.md:117-121, 223",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:74-91",
+        ".skilled/commands/bots/assets/bots-schedule-presentation.txt:63-82",
+        ".skilled/commands/bots/assets/bots-status-presentation.txt:55-70",
+        ".skilled/commands/bots/assets/bots-schedule-auto.yaml:42-51, plus the confirm twin by diff",
+        ".skilled/commands/bots/assets/bots-status-auto.yaml:38-47, plus the confirm twin by diff",
+        ".skilled/bin/bots.cjs:2970-3015, 3018-3060, 3490-3507, 4040-4060, 4123-4124",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:415-424",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:815-859",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:18, 51-52",
+        "specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/decision-record.md:362",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443"
+      ]
+    },
+    {
+      "id": "finding-2-10-smallest-change-add-output-the-verb-s-stdout-quoted-to-the-schedule-success-temp",
+      "text": "**Smallest change:** add `- Output: [the verb's stdout, quoted]` to the schedule success template, and change line 69's fallback to point at that field. Make no YAML or CLI change. The same edit as R3 applies, so the R3 fix pass should take this file along.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/005-bots-refinement-research/research/research.md:117-121, 223",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:74-91",
+        ".skilled/commands/bots/assets/bots-schedule-presentation.txt:63-82",
+        ".skilled/commands/bots/assets/bots-status-presentation.txt:55-70",
+        ".skilled/commands/bots/assets/bots-schedule-auto.yaml:42-51, plus the confirm twin by diff",
+        ".skilled/commands/bots/assets/bots-status-auto.yaml:38-47, plus the confirm twin by diff",
+        ".skilled/bin/bots.cjs:2970-3015, 3018-3060, 3490-3507, 4040-4060, 4123-4124",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:415-424",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:815-859",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:18, 51-52",
+        "specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/decision-record.md:362",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443"
+      ]
+    },
+    {
+      "id": "finding-2-5-uninstall-and-enable-warnings-sit-outside-the-template-too-but-they-are-lower-st",
+      "text": "**Uninstall and enable warnings sit outside the template too, but they are lower stakes.** Uninstall prints swept orphans and labels left in the disabled list [SOURCE: .skilled/bin/bots.cjs:2987-2990]. Enable on a bot with no installed schedule writes a stderr warning and exits 0 [SOURCE: .skilled/bin/bots.cjs:4123-4124]. For a bot, the quoted status row partly covers both. These are noted for completeness and are not recommended on their own.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/005-bots-refinement-research/research/research.md:117-121, 223",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:74-91",
+        ".skilled/commands/bots/assets/bots-schedule-presentation.txt:63-82",
+        ".skilled/commands/bots/assets/bots-status-presentation.txt:55-70",
+        ".skilled/commands/bots/assets/bots-schedule-auto.yaml:42-51, plus the confirm twin by diff",
+        ".skilled/commands/bots/assets/bots-status-auto.yaml:38-47, plus the confirm twin by diff",
+        ".skilled/bin/bots.cjs:2970-3015, 3018-3060, 3490-3507, 4040-4060, 4123-4124",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:415-424",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:815-859",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:18, 51-52",
+        "specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/decision-record.md:362",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443"
+      ]
+    },
+    {
+      "id": "finding-2-9-why-the-existing-guard-misses-it-the-failure-template-quotes-the-output-and-the-",
+      "text": "**Why the existing guard misses it:** the failure template quotes the output and the success template does not, the same split R3 found. The status row covers installed, unheld bots only (`status.ts:815`).",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/005-bots-refinement-research/research/research.md:117-121, 223",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:74-91",
+        ".skilled/commands/bots/assets/bots-schedule-presentation.txt:63-82",
+        ".skilled/commands/bots/assets/bots-status-presentation.txt:55-70",
+        ".skilled/commands/bots/assets/bots-schedule-auto.yaml:42-51, plus the confirm twin by diff",
+        ".skilled/commands/bots/assets/bots-status-auto.yaml:38-47, plus the confirm twin by diff",
+        ".skilled/bin/bots.cjs:2970-3015, 3018-3060, 3490-3507, 4040-4060, 4123-4124",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:415-424",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:815-859",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:18, 51-52",
+        "specs/system-skilled-bots/001-headless-bots-first-build/008-hub-wiring/decision-record.md:362",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443"
+      ]
+    },
+    {
+      "id": "finding-3-3-a-fatigue-item-reaches-only-the-local-inbox-no-code-path-sends-it-to-a-channel-e",
+      "text": "**A fatigue item reaches only the local inbox. No code path sends it to a channel.** `evaluateFatigue` writes the item with `writeNeedsYouItem`, writes the routine state and sets the `disabled` switch, and sends nothing [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:492-549]. The runner calls it only after `writeTerminal` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:2137-2163]. The terminal record's sends were already resolved in `buildRecord` from `seed.failureStreak` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:484]. No sender reads needs-you items. `listNeedsYouItems` is called only from `needs-you.ts`, `routine-state.ts` and `status-index.ts` [INFERENCE: grep over runtime/lib for listNeedsYouItems callers, excluding tests]. The channel queue knows an item only as a field on a run's own notice [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:61].",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:211-262,786-798,2878-2903`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots:19-90,118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/README.md:37-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs:95-115`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:470-549`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:484,2120-2180`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:150-198`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:107`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:59`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts:231-245`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:176`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:46`"
+      ]
+    },
+    {
+      "id": "finding-3-1-a-pty-case-cannot-override-the-scenario-by-argument-or-environment-every-shim-ba",
+      "text": "**A pty case cannot override the scenario by argument or environment.** Every shim bakes `'--fixture-scenario', 'ok'` ahead of the screen's own argv [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:219-222] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:248-250] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:2896-2898]. The fixture reads fixture flags only before the verb and stops at the first other argument [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots:73-90] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/README.md:40]. The screen's argv starts with its verb, so a later flag reaches the verb as an argument. The fixture reads no scenario from the environment. Its only path derived outside the flags is `PAYLOADS` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots:118].",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:211-262,786-798,2878-2903`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots:19-90,118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/README.md:37-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs:95-115`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:470-549`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:484,2120-2180`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:150-198`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:107`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:59`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts:231-245`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:176`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:46`"
+      ]
+    },
+    {
+      "id": "finding-3-7-concrete-failure-a-bot-with-onfailure-set-fails-ten-times-the-channel-hears-fail",
+      "text": "**Concrete failure:** a bot with `onFailure` set fails ten times. The channel hears failure 1 only, and the bot is off with no channel word (findings 3 and 4).",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:211-262,786-798,2878-2903`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots:19-90,118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/README.md:37-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs:95-115`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:470-549`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:484,2120-2180`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:150-198`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:107`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:59`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts:231-245`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:176`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:46`"
+      ]
+    },
+    {
+      "id": "finding-3-8-evidence-delivery-ts-179-189-runner-ts-2127-2130-runner-ts-2137-2163-routine-sta",
+      "text": "**Evidence:** `delivery.ts:179-189`, `runner.ts:2127-2130`, `runner.ts:2137-2163`, `routine-state.ts:492-549`.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:211-262,786-798,2878-2903`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots:19-90,118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/README.md:37-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs:95-115`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:470-549`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:484,2120-2180`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:150-198`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:107`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:59`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts:231-245`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:176`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:46`"
+      ]
+    },
+    {
+      "id": "finding-3-11-history-check-req-006-settles-that-the-item-is-listed-in-the-inbox-it-says-nothi",
+      "text": "**History check:** REQ-006 settles that the item is listed in the inbox. It says nothing against a channel send. The 003 decision record's fatigue entry (Q010, `decision-record.md:46`) is about which records the streak counts, not where the stop is told. No 001 or 004 decision record on fatigue delivery was found [INFERENCE: grep for fatigue together with channel, notice or deliver over the 001, 003 and 004 packet docs returned only the 003 routine-layer spec lines and Q010]. The history check is partial: it relies on that grep, and a decision recorded under other wording would not show.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:211-262,786-798,2878-2903`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots:19-90,118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/README.md:37-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs:95-115`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:470-549`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:484,2120-2180`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:150-198`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:107`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:59`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts:231-245`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:176`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:46`"
+      ]
+    },
+    {
+      "id": "finding-3-6-nothing-pins-either-behavior-test-io-21-declares-onfailure-desktop-oncall-runs-t",
+      "text": "**Nothing pins either behavior.** Test `IO-21` declares `onFailure: [desktop:oncall]`, runs two failures at threshold 2, and asserts the switch and one open item. It never asserts what the stub senders received [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts:231-245]. A change that started or stopped telling the channel at the stop would pass that test either way.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:211-262,786-798,2878-2903`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots:19-90,118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/README.md:37-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs:95-115`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:470-549`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:484,2120-2180`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:150-198`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:107`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:59`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts:231-245`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:176`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:46`"
+      ]
+    },
+    {
+      "id": "finding-3-10-smallest-change-at-runner-ts-2130-treat-a-count-that-reaches-context-config-fati",
+      "text": "**Smallest change:** at `runner.ts:2130`, treat a count that reaches `context.config.fatigueThreshold` as untold (`seed.failureStreak = told && failureCount < threshold ? failureCount : 1`), so the tenth failure sends its normal failure notice. Add one assertion to `IO-21` on the stub senders. The notice will not say \"switched off\" unless the message builder learns it, which is a further, optional step.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:211-262,786-798,2878-2903`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots:19-90,118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/README.md:37-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs:95-115`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:470-549`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:484,2120-2180`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:150-198`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:107`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:59`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts:231-245`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:176`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:46`"
+      ]
+    },
+    {
+      "id": "finding-3-5-the-delivery-comment-and-the-code-disagree-on-reading-and-the-spec-sides-with-th",
+      "text": "**The delivery comment and the code disagree on reading, and the spec sides with the code.** The doc comment says \"a streak above one sends nothing until the fatigue stop raises its own item\" [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:156-158]. That reads as if the item is told. REQ-006 asks only that the item be raised \"so `bots inbox` lists it under that bot and `bots enable <bot>` finds it\" [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:176]. The code matches REQ-006. The comment is ambiguous rather than wrong, because \"raises its own item\" can mean the local item. Recorded as a contradiction to settle, not as a bug.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:211-262,786-798,2878-2903`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots:19-90,118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/README.md:37-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs:95-115`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:470-549`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:484,2120-2180`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:150-198`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:107`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:59`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts:231-245`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:176`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:46`"
+      ]
+    },
+    {
+      "id": "finding-3-2-the-one-override-seam-is-a-new-shim-writer-per-scenario-because-the-launcher-tak",
+      "text": "**The one override seam is a new shim writer per scenario, because the launcher takes a plain function pointer.** `spawn_screen_env` takes `shim: fn(&Path, &Path)` and calls it with the bots.cjs path and the log [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:786-798]. A `fn` pointer cannot capture a scenario, which is why the held and holding cases each wrote a whole new writer (`write_held_shim` and `write_holding_shim`) [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:238] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:2878]. The held shim already reads a marker file beside the log [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:238-262]. So the cheapest seam has precedent: the shim reads a scenario from a file beside its log and falls back to `ok`. The fixture already carries the failure scenarios a pinned frame would need, among them `fail-VERB`, `refuse-REASON`, `chat-fail` and `chat-park` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots:21-49]. Answer to open question 4: no as the shims stand, yes with one small test-only change. That change is the cheap path to the O9 gap the prior run named, where screen failure states are unpinned.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:211-262,786-798,2878-2903`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots:19-90,118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/README.md:37-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs:95-115`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:470-549`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:484,2120-2180`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:150-198`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:107`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:59`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts:231-245`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:176`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:46`"
+      ]
+    },
+    {
+      "id": "finding-3-4-the-stopping-run-itself-is-quiet-on-the-channel-a-failed-run-tells-its-declared-",
+      "text": "**The stopping run itself is quiet on the channel.** A failed run tells its declared targets only when the streak is 1, and any streak above 1 resolves to no target with `QUIET_FAILURE_EVIDENCE` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:179-189]. The streak passed in is the real count once the first failure was told [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:2127-2130]. With the default threshold of 10 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:107], a bot with `onFailure: [slack:#oncall]` therefore tells the channel on failure 1, is silent on failures 2 to 10, and is switched off at 10 with an item in the local inbox only. Every later fire is refused `routine-fatigued` with a null class [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:59]. A classless refusal tells nobody [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:172]. An operator who watches only the channel never learns the bot stopped. This partly challenges the prior synthesis line \"Neither stop is silent\" (prior `research.md` section 6): the stop is visible locally but silent on the channel.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:211-262,786-798,2878-2903`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots:19-90,118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/README.md:37-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs:95-115`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:470-549`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:484,2120-2180`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:150-198`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:107`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:59`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts:231-245`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:176`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:46`"
+      ]
+    },
+    {
+      "id": "finding-3-9-why-the-existing-guard-misses-it-the-quiet-streak-rule-exists-so-the-channel-is-",
+      "text": "**Why the existing guard misses it:** the quiet-streak rule exists so the channel is not flooded on failures 2 to N. It treats the stopping failure like any other repeat, and the fatigue item is written after the record's sends are fixed.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:211-262,786-798,2878-2903`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/bots:19-90,118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/fixtures/README.md:37-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs:95-115`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:470-549`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:484,2120-2180`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:150-198`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:107`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:59`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts:231-245`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:176`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:46`"
+      ]
+    },
+    {
+      "id": "finding-4-5-candidate-r-f4-the-needs-you-row-already-holds-runid-and-the-snapshot-already-ho",
+      "text": "**Candidate R-F4.** The needs-you row already holds `runId`, and the snapshot already holds every run's delivery rows. Add `delivery` to `ItemStatusRow` from `snapshot.deliveries` filtered by `identityKey` and `item.runId`, and print it on the status.ts:971 line. Copy the same join into the inbox payload only if the inbox should not need `bots status` alongside. That would need the index opened in `bots.cjs`, so it is the larger step and is not recommended first. History check: the 001 contracts record fixes the delivery-state vocabulary and adds no display rule [SOURCE: specs/system-skilled-bots/001-headless-bots-first-build/001-contracts-and-state-root/decision-record.md:453]. No 003 or 004 entry was found under notice or inbox wording.",
+      "addedAtIteration": 4,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status.ts:310-331,355-430,595-660,940-977`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:764-768`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:176-195,380-410`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:116-175`",
+        "`.skilled/bin/bots.cjs:64,3090-3130`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:512-545`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:338-350`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:90-98,260-276`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1322-1360`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:344-360`",
+        "001, 003 and 004 `decision-record.md` files (grep)"
+      ]
+    },
+    {
+      "id": "finding-4-1-o1-is-true-in-code-the-status-report-draws-rows-only-for-ids-that-pass-isbotid-s",
+      "text": "**O1 is true in code.** The status report draws rows only for ids that pass `isBotId` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:615-616], and `isBotId` rejects any `intake:` id [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:164]. The only non-bot health rows are channel listeners, and they come from a listen lease per configured channel [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:621-629] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:764-768]. The intake writes no lease or health file. It only logs, and its bind failure resolves as `intake-listen-failed` into the job log [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:392-396]. The intake's `needs-reinstall` check result is dropped by the same filter, so a drifted intake job is invisible too [INFERENCE: based on status.ts:404 reading `check` only inside `botRow` and status.ts:616 never building a row for an intake id].",
+      "addedAtIteration": 4,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status.ts:310-331,355-430,595-660,940-977`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:764-768`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:176-195,380-410`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:116-175`",
+        "`.skilled/bin/bots.cjs:64,3090-3130`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:512-545`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:338-350`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:90-98,260-276`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1322-1360`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:344-360`",
+        "001, 003 and 004 `decision-record.md` files (grep)"
+      ]
+    },
+    {
+      "id": "finding-4-3-o2-is-true-for-the-inbox-and-the-needs-you-row-and-partly-refuted-for-the-bot-ro",
+      "text": "**O2 is true for the inbox and the needs-you row, and partly refuted for the bot row.** The channel queue writes the notice's terminal state (`delivered`, `failed`, `unknown`) back onto the originating run's delivery entry [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:517-539]. The status index mirrors each run's delivery entries, channel and state only [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:345-348], and the bot row prints `delivery channel:state` for the last run [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:329-331] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:977]. So a failed notice is visible in `bots status` while its run is the bot's last run. The inbox payload and text carry no delivery field [SOURCE: .skilled/bin/bots.cjs:3098-3124], and the needs-you status row carries only item, run and expiry [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:411-423] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:971].",
+      "addedAtIteration": 4,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status.ts:310-331,355-430,595-660,940-977`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:764-768`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:176-195,380-410`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:116-175`",
+        "`.skilled/bin/bots.cjs:64,3090-3130`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:512-545`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:338-350`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:90-98,260-276`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1322-1360`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:344-360`",
+        "001, 003 and 004 `decision-record.md` files (grep)"
+      ]
+    },
+    {
+      "id": "finding-4-4-the-bot-row-view-lasts-only-until-the-next-scheduled-fire-an-open-item-makes-the",
+      "text": "**The bot-row view lasts only until the next scheduled fire.** An open item makes the next fire write an `awaiting-decision-hold` refusal record [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1326-1339], and that record becomes the bot's last run, so the notice state drops out of the bot row at exactly the moment the operator most needs it [INFERENCE: based on status.ts:319-331 reading only the last run and runner.ts:1332 writing a new record per held fire]. The index drops the `itemId` and the target, so no reader can join a notice to its item today except by `runId` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:346-347].",
+      "addedAtIteration": 4,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status.ts:310-331,355-430,595-660,940-977`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:764-768`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:176-195,380-410`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:116-175`",
+        "`.skilled/bin/bots.cjs:64,3090-3130`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:512-545`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:338-350`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:90-98,260-276`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1322-1360`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:344-360`",
+        "001, 003 and 004 `decision-record.md` files (grep)"
+      ]
+    },
+    {
+      "id": "finding-4-2-the-concrete-o1-failure-is-a-foreign-process-on-the-intake-port-the-installer-re",
+      "text": "**The concrete O1 failure is a foreign process on the intake port.** The installer refuses a port another installed intake or a reserved Skilled port holds [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:119-137], but it cannot see an unrelated process. The intake is kept alive [SOURCE: .skilled/bin/bots.cjs:64], so it restarts and refuses every cycle, and webhooks are lost while `bots status` prints nothing about it. The installer's own comment names this restart loop for the reserved case [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:127]. **Candidate R-F3:** in `buildStatus`, push one `notes` line per installed intake check whose status is not `ok`, or one `intake <provider> installed` row, from `installed.checks` already in hand at status.ts:615. Liveness needs a lease the intake does not write, so the smallest change reports install state only and says so. A full up/down row would mean a new lease writer in `event-intake.ts`, which this bar does not earn yet. History check: no 001, 003 or 004 decision covers intake status. The 003 hits concern the poll reconcile key only [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:1238].",
+      "addedAtIteration": 4,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status.ts:310-331,355-430,595-660,940-977`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:764-768`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:176-195,380-410`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:116-175`",
+        "`.skilled/bin/bots.cjs:64,3090-3130`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:512-545`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:338-350`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:90-98,260-276`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1322-1360`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:344-360`",
+        "001, 003 and 004 `decision-record.md` files (grep)"
+      ]
+    },
+    {
+      "id": "finding-5-2-new-insight-the-prior-run-s-structural-comparator-does-not-catch-o6-the-proposed",
+      "text": "**New insight: the prior run's structural comparator does not catch O6.** The proposed test resolves each command's declared verbs and flags against `VERB_SPECS` and fails on one that is not there (prior `research.md` §11, Structural). O6 is a form the CLI has and the route lacks, so every declared flag still resolves and the test stays green [INFERENCE: based on bots.cjs:234,286 and bots-run-auto.yaml:37-56]. O6 needs its own guard.",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/bin/bots.cjs:234,286,960-980,1560-1580",
+        ".skilled/commands/bots/assets/bots-run-auto.yaml:28-58",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml:69",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:70-92",
+        ".skilled/commands/bots/assets/bots-create-auto.yaml:28-46",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:55-95",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md:25",
+        ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md:49-51",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:51,62",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:497,1494-1498",
+        ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:119-126",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:979-980",
+        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/lib/registry-compiler.cjs:255-260",
+        ".skilled/bin/lib/compiled-routing/005-decision-evaluator/lib/decision-contract.cjs:279-281",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:430-442"
+      ]
+    },
+    {
+      "id": "finding-5-1-o6-is-true-in-code-the-cli-s-chat-verb-takes-message-transcript-list-conversatio",
+      "text": "**O6 is true in code.** The CLI's `chat` verb takes `message`, `transcript`, `list`, `conversation`, `json`, `reset`, `delete`, `prune`, `older-than`, `search` and `rename` [SOURCE: .skilled/bin/bots.cjs:286]. `remember` takes `bot`, `type`, `as`, `list`, `json` and `forget` [SOURCE: .skilled/bin/bots.cjs:234]. The run route declares one input per verb: `message` for chat and `fact` for remember [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:37-39]. It runs only `chat {bot_id} --message '{message}'` and `remember '{fact}'` [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:54-56]. Neither YAML has a refusal for other forms. A grep for `forget`, `search`, `--list` and `refuse` over both run YAMLs finds only the exit-code line. Meanwhile, the mode's own SKILL.md claims \"A request to add, list or forget a fact in a bot's memory\" [SOURCE: .skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md:25]. **Concrete failure:** \"/bots:run remember: forget that the deploy day is Friday\" gets mapped to `fact`, so the route appends that sentence to the bot's memory as a new fact. A chat search request is sent to the bot as a message instead.",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/bin/bots.cjs:234,286,960-980,1560-1580",
+        ".skilled/commands/bots/assets/bots-run-auto.yaml:28-58",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml:69",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:70-92",
+        ".skilled/commands/bots/assets/bots-create-auto.yaml:28-46",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:55-95",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md:25",
+        ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md:49-51",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:51,62",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:497,1494-1498",
+        ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:119-126",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:979-980",
+        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/lib/registry-compiler.cjs:255-260",
+        ".skilled/bin/lib/compiled-routing/005-decision-evaluator/lib/decision-contract.cjs:279-281",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:430-442"
+      ]
+    },
+    {
+      "id": "finding-5-5-o7-does-not-pass-the-five-part-bar-yet-the-one-machine-consequence-found-is-the-",
+      "text": "**O7 does not pass the five-part bar yet.** The one machine consequence found is the decision contract's degraded-fallback rule. It refuses a fallback only when `mutatesWorkspace === true` [SOURCE: .skilled/bin/lib/compiled-routing/005-decision-evaluator/lib/decision-contract.cjs:279-281]. So a degraded fallback may land on `/bots:schedule`. The mode's confirm-before-install rule [SOURCE: .skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:62] still stands between that route and a launchd write. Whether the `:auto` schedule YAML honours it was not read this iteration, so no concrete failure is shown. The history check also leans against a flip. 004 ADR-005 met the same shape on the status route, which writes its index under the state root. It fixed the docs and kept the registry allowlist as a \"declared contract\" [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:430,442]. O7 stays an observation. If it is acted on, the change that fits ADR-005 is one sentence in the scheduling mode's docs, saying the flag means the checkout and that an install writes host state. A registry flip is a larger change that would move the mode's routing effect class and calibration bucket [SOURCE: .skilled/bin/lib/compiled-routing/008-calibration/001-holdout-corpus/lib/calibration-corpus.cjs:146].",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/bin/bots.cjs:234,286,960-980,1560-1580",
+        ".skilled/commands/bots/assets/bots-run-auto.yaml:28-58",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml:69",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:70-92",
+        ".skilled/commands/bots/assets/bots-create-auto.yaml:28-46",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:55-95",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md:25",
+        ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md:49-51",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:51,62",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:497,1494-1498",
+        ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:119-126",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:979-980",
+        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/lib/registry-compiler.cjs:255-260",
+        ".skilled/bin/lib/compiled-routing/005-decision-evaluator/lib/decision-contract.cjs:279-281",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:430-442"
+      ]
+    },
+    {
+      "id": "finding-5-4-o7-is-true-as-a-label-and-arguable-as-a-literal-claim-the-registry-declares-the-",
+      "text": "**O7 is true as a label, and arguable as a literal claim.** The registry declares the scheduling mode `mutatesWorkspace: false` [SOURCE: .skilled/skills/system-skilled-bots/mode-registry.json:69]. The bots compiled-routing compiler maps that flag straight to `effectClass: 'read-only'` [SOURCE: .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/lib/registry-compiler.cjs:255-260]. The mode's own SKILL.md says an install \"writes and loads a launchd agent\" [SOURCE: .skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:62]. So the read-only effect class is wrong. Read literally, though, the install writes nothing in the checkout. The plist goes to `~/Library/LaunchAgents` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:497]. The install record and log go under the user state root [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1494-1498], which resolves to `XDG_STATE_HOME` or `~/.local/state` unless a config pins it [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:119-126].",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/bin/bots.cjs:234,286,960-980,1560-1580",
+        ".skilled/commands/bots/assets/bots-run-auto.yaml:28-58",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml:69",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:70-92",
+        ".skilled/commands/bots/assets/bots-create-auto.yaml:28-46",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:55-95",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md:25",
+        ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md:49-51",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:51,62",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:497,1494-1498",
+        ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:119-126",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:979-980",
+        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/lib/registry-compiler.cjs:255-260",
+        ".skilled/bin/lib/compiled-routing/005-decision-evaluator/lib/decision-contract.cjs:279-281",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:430-442"
+      ]
+    },
+    {
+      "id": "finding-5-3-r-f5-candidate-passes-the-bar-add-one-step-to-both-run-yamls-when-the-request-as",
+      "text": "**R-F5 (candidate, passes the bar):** add one step to both run YAMLs. When the request asks chat to list, search, show a transcript, reset, delete, prune or rename, or asks remember to list or forget, the route stops with STATUS=FAIL and names the CLI form to run. The step goes before the chat and remember run lines. This is smaller than modelling every form, it keeps the 001/008 route-per-mode shape, and it turns a silent wrong write into a refusal. The history check is partial. 004 ADR-005 changed the run workflows only to single-quote operator text [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:442]. No 001, 003 or 004 entry found under these words chooses one form per verb. The search was vocabulary-bound, so \"no decision\" is weak evidence.",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/bin/bots.cjs:234,286,960-980,1560-1580",
+        ".skilled/commands/bots/assets/bots-run-auto.yaml:28-58",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml:69",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:70-92",
+        ".skilled/commands/bots/assets/bots-create-auto.yaml:28-46",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:55-95",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md:25",
+        ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md:49-51",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:51,62",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:497,1494-1498",
+        ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:119-126",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:979-980",
+        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/lib/registry-compiler.cjs:255-260",
+        ".skilled/bin/lib/compiled-routing/005-decision-evaluator/lib/decision-contract.cjs:279-281",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:430-442"
+      ]
+    },
+    {
+      "id": "finding-5-7-r1-to-r4-stand-and-no-missed-guard-was-found-r1-both-not-drained-and-lost-claim-",
+      "text": "**R1 to R4 stand, and no missed guard was found.** R1: both `not drained` and `lost-claim` still return `runFailure` [SOURCE: .skilled/bin/bots.cjs:1567-1574], and the screen still restores the draft for any code but 0, 5 and 6 [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:979-980]. R2: drain still returns `runFailure` when `remaining > 0` [SOURCE: .skilled/bin/bots.cjs:974-976], and both run YAMLs still map 1 to run failure with no drain case [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:58] [SOURCE: .skilled/commands/bots/assets/bots-run-confirm.yaml:69]. R3: the success template still has no output field [SOURCE: .skilled/commands/bots/assets/bots-run-presentation.txt:74-82]. R4: the inputs still offer `item_id` and `answer_text` only for answer [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:33-34].",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/bin/bots.cjs:234,286,960-980,1560-1580",
+        ".skilled/commands/bots/assets/bots-run-auto.yaml:28-58",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml:69",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:70-92",
+        ".skilled/commands/bots/assets/bots-create-auto.yaml:28-46",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:55-95",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md:25",
+        ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md:49-51",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:51,62",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:497,1494-1498",
+        ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:119-126",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:979-980",
+        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/lib/registry-compiler.cjs:255-260",
+        ".skilled/bin/lib/compiled-routing/005-decision-evaluator/lib/decision-contract.cjs:279-281",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:430-442"
+      ]
+    },
+    {
+      "id": "finding-5-6-r5-is-narrowed-not-refuted-the-prior-run-missed-one-prose-guard-the-template-pat",
+      "text": "**R5 is narrowed, not refuted. The prior run missed one prose guard.** The template path loads the create mode's SKILL.md before it copies [SOURCE: .skilled/commands/bots/assets/bots-create-auto.yaml:38], and that file's step 1 says \"Confirm the bot id ... The id is lowercase letters, digits and hyphens\" [SOURCE: .skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md:49]. The YAML input text restates the shape [SOURCE: .skilled/commands/bots/assets/bots-create-auto.yaml:31]. Neither is a stop rule. The only \"Stop with STATUS=FAIL\" on the id sits on the recipe path, in both the YAML [SOURCE: .skilled/commands/bots/assets/bots-create-auto.yaml:42] and the SKILL.md [SOURCE: .skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md:51]. A model is told the shape on the template path but never told to stop, so R5's failure stays possible, with lower likelihood than the prior run implied. The smallest change is the same: move the existing check ahead of the branch.",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/bin/bots.cjs:234,286,960-980,1560-1580",
+        ".skilled/commands/bots/assets/bots-run-auto.yaml:28-58",
+        ".skilled/commands/bots/assets/bots-run-confirm.yaml:69",
+        ".skilled/commands/bots/assets/bots-run-presentation.txt:70-92",
+        ".skilled/commands/bots/assets/bots-create-auto.yaml:28-46",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:55-95",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md:25",
+        ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md:49-51",
+        ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md:51,62",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:497,1494-1498",
+        ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:119-126",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:979-980",
+        ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/lib/registry-compiler.cjs:255-260",
+        ".skilled/bin/lib/compiled-routing/005-decision-evaluator/lib/decision-contract.cjs:279-281",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:430-442"
+      ]
+    }
+  ],
+  "ruledOutDirections": [
+    {
+      "id": "ruled-out-487cbb761fbe",
+      "text": "A web read of the launchd man page: the WebFetch tool is not available to this leaf and sub-agents are barred, so the single-instance guarantee stays marked as inference.",
+      "contentHash": "487cbb761fbe",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-80e3ad1b93dc",
+      "text": "Local man pages for single-instance wording: none of `launchd.plist(5)`, `launchd(8)` or `launchctl(1)` states it.",
+      "contentHash": "80e3ad1b93dc",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-80c713550c54",
+      "text": "An auto versus confirm drift in either route. The diffs show only the checkpoint and the CANCELLED outcome.",
+      "contentHash": "80c713550c54",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-0ea567ade5a0",
+      "text": "None this iteration.",
+      "contentHash": "0ea567ade5a0",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-a46fc8911d01",
+      "text": "Treating the status row as an equivalent of the preview output. The status next fire covers installed, unheld schedules only (`status.ts:815`).",
+      "contentHash": "a46fc8911d01",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-f747ccabe6d2",
+      "text": "A background sweeper that tells open needs-you items. None exists among the `listNeedsYouItems` callers.",
+      "contentHash": "f747ccabe6d2",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-5ac6c65af6a6",
+      "text": "A scenario passed by environment. The fixture reads none, and the shim reads none either.",
+      "contentHash": "5ac6c65af6a6",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-9f92da4fdadb",
+      "text": "An argument-level override after the verb. The fixture loop stops at the verb by design (`fixtures/README.md:40`).",
+      "contentHash": "9f92da4fdadb",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-4bac057a727b",
+      "text": "Looking for a decision-record entry that chose inbox-only for fatigue. None was found under fatigue wording. A search under other words such as \"streak\" or \"switch off\" would be the next narrow check.",
+      "contentHash": "4bac057a727b",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-d2b282794489",
+      "text": "A health lease written by the intake: none exists, and `/healthz` answers only a live listener, so it cannot report a bind failure.",
+      "contentHash": "d2b282794489",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-6aa64e37a214",
+      "text": "Reading the intake's `/healthz` as a status source: it needs a bound port, which the failure case lacks.",
+      "contentHash": "6aa64e37a214",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-cec18ab7c9ad",
+      "text": "The bots-tui as an O2 counterexample: its `deliver` hits are message passing in `update/reads.rs`, not delivery state.",
+      "contentHash": "cec18ab7c9ad",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-a453ef88c2b7",
+      "text": "A grep for an O6 refusal step in either run YAML found none, so it is not worth retrying.",
+      "contentHash": "a453ef88c2b7",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-09d665d2f21c",
+      "text": "Refuting R1 through a new screen exit-code guard: `chat.rs:980` is unchanged.",
+      "contentHash": "09d665d2f21c",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-58c1c089e25b",
+      "text": "Refuting R2 through a drain case in the run YAMLs: the exit step is the only mention of code 1.",
+      "contentHash": "58c1c089e25b",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-23242fb641cc",
+      "text": "Treating the `VERB_SPECS` comparator as covering O6: it checks declared flags exist, not that the CLI's forms are reachable.",
+      "contentHash": "23242fb641cc",
+      "addedAtIteration": 5
+    }
+  ],
+  "rejectedPatterns": [],
+  "rejectedPatternIndex": {
+    "maxEntries": 100,
+    "fuzzyThreshold": 0.85,
+    "entries": []
+  },
+  "rejectedPatternWarnings": [],
+  "suppressedCandidates": [],
+  "minIdeaObservations": 2,
+  "observedIdeas": [],
+  "promotedIdeas": [],
+  "suppressedIdeas": [],
+  "blockedStopHistory": [],
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": "",
+    "activePivotId": null,
+    "activeSourceIteration": null
+  },
+  "metrics": {
+    "iterationsCompleted": 5,
+    "openQuestions": 0,
+    "resolvedQuestions": 5,
+    "carriedForwardOpenQuestions": 1,
+    "keyFindings": 41,
+    "sourceFindings": 41,
+    "rejectedPatterns": 0,
+    "suppressedCandidates": 0,
+    "observedIdeas": 0,
+    "promotedIdeas": 0,
+    "suppressedIdeas": 0,
+    "convergenceScore": 0.81,
+    "coverageBySources": {
+      "code": 98,
+      "other": 3
+    },
+    "completedPivots": 0,
+    "failedPivots": 0,
+    "pivotOverrides": 0
+  },
+  "corruptionWarnings": [],
+  "inboxPath": "/Users/michelkerkmeester/worktrees/public/671-bots-refinement-research/specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/inbox.jsonl",
+  "inboxWarnings": [],
+  "status": "COMPLETE",
+  "advisoryEvents": [],
+  "strategyWarnings": []
+}

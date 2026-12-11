@@ -90,7 +90,7 @@ import { readRepoConfig } from './repo-config.js';
 import { enqueueRequest } from './request-queue.js';
 import { buildRequest } from './request-record.js';
 import { openResultLedger, resultEventKey, sendResultEvent } from './result-ledger.js';
-import { EXIT_CODES, REFUSAL_CAUSES, resolveBotContext } from './run-context.js';
+import { checkShellIdentity, EXIT_CODES, REFUSAL_CAUSES, resolveBotContext } from './run-context.js';
 import { disabledCause, evaluateFatigue, failureStreak, raiseFailureNotice, readRoutineState, recordLastRun, recordUntilOutcome, streakWasTold } from './routine-state.js';
 import { cronExpressions } from './routine.js';
 import { AWAITING_DECISION, POSTCHECK_FAILED, PROVIDER_UNAVAILABLE, readRunRecord, RESULT_EVENT_UNRECORDED, STALLED, STOPPED_BY_OPERATOR, streakExempt, writeRunRecord } from './run-record.js';
@@ -150,7 +150,7 @@ const STOP = lifecycleTaxonomy.STOP_REASONS;
 // The exit codes, the refusal causes and the bot context are named in run-context, so a verb that
 // only reads loads them without the runner. They stay exported here for the callers that already
 // read them from the runner.
-export { EXIT_CODES, REFUSAL_CAUSES, resolveBotContext };
+export { checkShellIdentity, EXIT_CODES, REFUSAL_CAUSES, resolveBotContext };
 export { POSTCHECK_FAILED };
 export type { BotContext, RefusalCause };
 
@@ -1154,7 +1154,9 @@ export async function runBot(input: RunBotInput): Promise<RunOutcome> {
 
   const resolved = resolveBotContext({ checkoutRoot: input.checkoutRoot, skilledTree: input.skilledTree, env: input.resolveEnv ?? env });
   if (!resolved.ok) {
-    return { kind: 'refused', cause: 'identity-unknown', detail: resolved.reason, runId: null, recordPath: null, itemId: null };
+    const cause = resolved.reason === 'identity-mismatch' ? 'identity-mismatch' : 'identity-unknown';
+    const detail = resolved.reason === 'identity-mismatch' ? resolved.detail ?? null : resolved.reason;
+    return { kind: 'refused', cause, detail, runId: null, recordPath: null, itemId: null };
   }
   const context = resolved.value;
   if (!isSafeSegment(input.botId)) {
@@ -2126,7 +2128,9 @@ async function runSeeded(
     if (counted) {
       failureCount = failureStreak(context.stateRoot, context.identity, input.botId, context.config.fatigueThreshold) + 1;
       // A first notice that never went out leaves the streak untold, so this failure tells its targets again.
-      const told = failureCount > 1 && streakWasTold(context.stateRoot, context.identity, input.botId, context.config.fatigueThreshold);
+      // The count that reaches the fatigue threshold is untold as well, so the failure that stops the bot
+      // tells its targets instead of passing as one more quiet repeat.
+      const told = failureCount > 1 && failureCount < context.config.fatigueThreshold && streakWasTold(context.stateRoot, context.identity, input.botId, context.config.fatigueThreshold);
       seed.failureStreak = told ? failureCount : 1;
     }
     observe(seed, 'terminal', 'stopped', {

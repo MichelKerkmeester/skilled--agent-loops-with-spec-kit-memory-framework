@@ -7,7 +7,7 @@ trigger_phrases:
   - "bots inbox"
   - "/bots:status"
   - "which bots are installed"
-version: 1.0.4.1
+version: 1.0.6.0
 ---
 
 # Status and inbox report (bots status, bots inbox)
@@ -26,7 +26,7 @@ Run records alone miss a bot that is installed and never ran, and launchd alone 
 
 Each installed bot gets a row with its last run and delivery and one state: `ok`, `never-run`, `held`, `completed`, `launchd-failed`, `needs-reinstall`, `run-folder-gone`, `missing`, `unreadable`, `retired` or `unknown`. `needs-reinstall` comes from the installer's own install-record check. `completed` comes from the bot's completed switch, which a routine sets when its until check exits 0. Status never opens a run folder. It only asks whether the folder's path still exists, so a folder lost to a re-pin shows as gone instead of crashing.
 
-A row ends with `branch <name>` when the last run recorded a branch and `worktree <path>` when it ran in a worktree, after every part the row already shows, and it ends with `duration <n>m` after those parts when the last run measured its elapsed minutes, at most one decimal, such as `duration 2.5m`. A run on a detached HEAD records no branch, so its row shows neither part. `bots status --json` carries the same facts as `lastRun.branch`, `lastRun.worktreePath` and `lastRun.durationMinutes`, the first two a string or null and the last a number or null.
+A row ends with `branch <name>` when the last run recorded a branch and `worktree <path>` when it ran in a worktree, after every part the row already shows. It ends with `duration <n>m` after those parts when the last run measured its elapsed minutes, at most one decimal, such as `duration 2.5m`. A run on a detached HEAD records no branch, so its row shows neither part. When a needs-you row has delivery entries, it ends with `delivery <channel>:<state>` for each entry in recorded order. A row without delivery entries has no delivery suffix. `bots status --json` carries the same facts as `lastRun.branch`, `lastRun.worktreePath` and `lastRun.durationMinutes`, the first two a string or null and the last a number or null.
 
 ### Listeners
 
@@ -34,11 +34,11 @@ A row ends with `branch <name>` when the last run recorded a branch and `worktre
 
 ### Quarantined Requests
 
-After the listener lines and before the notes, `bots status` prints one tab-separated line per identity and quarantine reason: `quarantined <identity> <reason> <count> <id,id,...>`. A reason file that does not read groups under `reason-unreadable`. `bots status --json` carries the same facts as a top-level key `quarantined`, an array of `{identity, reason, count, requestIds}`.
+After the listener lines and before the notes, `bots status` prints one tab-separated line per identity and quarantine reason: `quarantined <identity> <reason> <count> <id,id,...>`. A reason file that does not read groups under `reason-unreadable`, and a reason file whose quarantined request is gone is not listed. `bots status --json` carries the same facts as a top-level key `quarantined`, an array of `{identity, reason, count, requestIds}`.
 
 ### launchctl print
 
-For each installed label, status reads `launchctl print` through the installer's seam. Its man page says the output is not API, so the reader takes only the state, the run count and the last exit code, skips every line it does not know and answers `unknown` for a field it cannot read. It never guesses a healthy or failed job from output it does not understand.
+For each installed label, status reads `launchctl print` through the installer's seam. Its man page says the output is not API, so the reader takes only the state, the run count and the last exit code, skips every line it does not know and answers `unknown` for a field it cannot read. It never guesses a healthy or failed job from output it does not understand. An installed intake whose last exit code is non-zero adds `note: intake:<provider> is loaded and its last run exited with code <n>` after the listener rows. A successful intake run adds no note.
 
 ### Checkout Paths
 
@@ -70,8 +70,9 @@ A checkout path is judged present, missing or unreadable. An unreadable path jud
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts` | Vitest | Reading launchctl print, row states, needs-you rows and the listener rows |
+| `.skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts` | Vitest | Needs-you delivery suffixes, failed intake notes, launchctl rows and listener rows |
 | `.skilled/skills/system-skilled-bots/runtime/tests/run-history.vitest.ts` | Vitest | Listing the run history, the line format and the skipped record names |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/intake-failure-note.md` | Manual playbook | Status names the loaded intake and its last non-zero exit code |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/status-last-run.md` | Manual playbook | Routes a last-run question to the status mode |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/status-bot-inbox.md` | Manual playbook | Routes an inbox question to the status mode |
 

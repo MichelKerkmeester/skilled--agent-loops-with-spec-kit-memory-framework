@@ -453,6 +453,36 @@
       }
     },
     {
+      "id": "status-plural-bots-runs",
+      "prompt": "bots runs",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "skilled-bot-status"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "skilled-bot-status"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
+      "id": "run-singular-bots-run-named",
+      "prompt": "bots run my-bot",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "skilled-bot-execution"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "skilled-bot-execution"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
       "id": "schedule-ordered-possessive-in-gap",
       "prompt": "pause michel's old triage bot",
       "expectedAction": "route",

@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots answer"
   - "answer the bot"
   - "resume a parked bot run"
-version: 1.0.4.0
+version: 1.0.6.0
 ---
 
 # Needs-you answer (bots answer)
@@ -29,7 +29,7 @@ Every item carries one `grants` object holding `kind`, `action`, `rung`, `scope`
 
 `--scope always --expires <hours>` approves the item once and gives its bot a standing grant for the item's kind of action, for 1 to 24 whole hours. While the grant lasts, that bot's next question of that kind is answered `approve` for the operator, the answer names the grant in `grantId` and no notice asks anyone to decide. The verb prints `bots: grant <bot>.<kind> lets <bot> <kind> without asking until <instant>` before its resume line. The grant is written before the answer, so every refusal leaves the item open: no `--expires` exits 4 with `bots: grant-expiry-required` and 25 hours with `bots: grant-expiry-over-cap: 25`, even on an item already answered, a NO exits 4 with `bots: grant-answer-is-no`, the kind `other` exits 4 with `bots: grant-kind-too-wide: other`, and an item the question gate did not raise, a review item, the fatigue question or a choice question, exits 4 with `bots: grant-item-unsupported: <kind, fatigue or options>`, and an item already answered exits 4 with `bots: grant-item-unsupported: answered`. `--expires` with any other scope exits 2 with `bots: --expires needs --scope always`. `bots grants list [--json]` prints each live grant with its bot, kind and expiry, and `bots grants revoke <bot>.<kind>` ends one so the bot asks again. Both grant verbs and the grant answer are refused inside a bot run.
 
-The answer's identity is its text and its scope together, so a second answer with another text or another scope exits 4 with `bots: item-answered-differently: answered at <instant>`, and the recorded answer stands. The write takes an exclusive lock file beside the item, `<item-id>.lock` in the needs-you folder, holding the writer's pid, a nonce and its creation instant. A lock whose owner pid is gone, or older than 60 seconds, is reclaimed, so a killed process never blocks the next answer. A lock held by a live process is waited on for up to 2,000 ms, then the answer exits 4 with `bots: item-busy: held by pid <pid> since <instant>`, and retrying the same answer is safe. Two answers that race land one, and the loser is refused `item-answered-differently`.
+The answer's identity is its text and its scope together, so a second answer with another text or another scope exits 4 with `bots: item-answered-differently: answered at <instant>`. The recorded answer stands. If the item's resume request was quarantined and no copy is in inbox, claimed or done, answering again queues a fresh copy with the same request id. The quarantine file stays in place. An item a standing grant answered is treated the same way: when its resume request is missing, the operator's answer queues the resume. Once that copy is queued or done, another answer is a duplicate. The write takes an exclusive lock file beside the item, `<item-id>.lock` in the needs-you folder, holding the writer's pid, a nonce and its creation instant. A lock is reclaimed if the owner pid is gone or if it is older than 60 seconds, so a killed process never blocks the next answer. A lock held by a live process is waited on for up to 2,000 ms. Then the answer exits 4 with `bots: item-busy: held by pid <pid> since <instant>`. Retrying the same answer is safe. Two answers that race leave one answer in place. The loser is refused `item-answered-differently`.
 
 The resumed run's prompt is the parked run's own prompt, then the question, any offered options and the answer, with an instruction to continue from where that run stopped. It binds the same spec folder and reopens a kept worktree. A resumed run whose posture changed since it parked is refused as `resume-posture-changed`, and one whose answer holds a secret is refused naming the key. A resume is an unattended run, so a `BOT.md` or `bots/config.json` changed since approval refuses it as `definition-drifted`.
 
@@ -51,8 +51,9 @@ From the answer until the resume has run, the bot's scheduled and queued runs wa
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts` | Vitest | A repeated answer stored once, answer-before-enqueue order, the failure notice's dismiss and the refusals |
+| `.skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts` | Vitest | Repeated answers, answer-before-enqueue order, failure notice dismiss, refusals and quarantined resume requeue |
 | `.skilled/skills/system-skilled-bots/runtime/tests/resume.vitest.ts` | Vitest | Two resume sends drain into one run, a failing resume retries to the bound and other runs wait for the resume |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/quarantined-resume-requeued.md` | Manual playbook | A quarantined resume is requeued once with the same request id |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/run-answer-question.md` | Manual playbook | Routes an answer request to the run mode |
 
 ---

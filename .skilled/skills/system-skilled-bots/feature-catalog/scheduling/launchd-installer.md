@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots schedule install"
   - "install a bot schedule"
   - "/bots:schedule"
-version: 1.0.13.0
+version: 1.0.15.0
 ---
 
 # launchd installer (bots schedule install)
@@ -15,7 +15,7 @@ version: 1.0.13.0
 
 Installs a cron bot, the queue-drain job, a channel's kept-alive listener, one provider's event intake, the Signal daemon or the WhatsApp tunnel as a launchd agent through one preflighted transaction, held disabled on first install.
 
-The installer is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl`. A schedule is the moment an unattended agent gains a trigger, so every install reruns its preflight and refuses before it writes anything. The schedule mode drives it through `bots schedule install`, `bots schedule preview`, `bots schedule uninstall`, `bots enable` and `bots disable`. `bots schedule preview <id>` is a pure read: it prints `bots: <id> fires <phrase> (<cron>) in <zone>`, then the next five fire times as `  YYYY-MM-DD Ddd HH:MM` in the local zone, and it writes nothing and touches no launchd. When fewer than five fire times exist it prints `bots: only <n> fire time(s) in the next five years`, and `bots: no fire time in the next five years` when none does. A start that is not cron, or `drain`, is refused `schedule-not-cron` with exit 4. `bots schedule` stays refused inside a bot run.
+The installer is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl`. A schedule is the moment an unattended agent gains a trigger, so every install reruns its preflight and refuses before it writes anything. The schedule mode drives it through `bots schedule install`, `bots schedule preview`, `bots schedule uninstall`, `bots enable` and `bots disable`. `bots schedule preview <id>` is a pure read: it prints `bots: <id> fires <phrase> (<cron>) in <zone>`, then the next five fire times as `  YYYY-MM-DD Ddd HH:MM` in the local zone, and it writes nothing and touches no launchd. When fewer than five fire times exist it prints `bots: only <n> fire time(s) in the next five years`, and `bots: no fire time in the next five years` when none does. A start that is not cron, or `drain`, is refused `schedule-not-cron` with exit 4. A missing bot definition in `bots schedule preview <id>` is refused with `bots: read failed: <id> BOT.md: definition-missing` and exit 4. `bots schedule` stays refused inside a bot run.
 
 ---
 
@@ -23,7 +23,7 @@ The installer is the one module that writes a job file into `~/Library/LaunchAge
 
 ### Preflight And Transaction
 
-Every install checks the runner, the stop switches, the repository identity, the registered-roots file, the definition checker and the bot's posture first, and a drain, listener or service install, which has no definition, skips those two. A registered-roots file that does not read is refused as `registered-roots-unreadable` before anything is written, because the transaction registers the checkout only after the job is in place. The write is one transaction: render the job to a private temp file, lint it, boot out the old job, move the file into place, bootstrap, print and read back. Every path in a rendered job is absolute and resolved at install time, the interpreter included, because launchd starts a job with a bare `PATH` and no home expansion.
+Every install checks the runner, the stop switches, the repository identity, the registered-roots file, the definition checker and the bot's posture first, and a drain, listener or service install, which has no definition, skips those two. When the checkout has no `.skilled/bin/bots.cjs`, install is refused as `bots: runner-unresolved: <path> is missing; install Skilled in that checkout or link its .skilled folder, then run this again` with exit 4 before the host job file is touched. A registered-roots file that does not read is refused as `registered-roots-unreadable` before anything is written, because the transaction registers the checkout only after the job is in place. The write is one transaction: render the job to a private temp file, lint it, boot out the old job, move the file into place, bootstrap, print and read back. Every path in a rendered job is absolute and resolved at install time, the interpreter included, because launchd starts a job with a bare `PATH` and no home expansion.
 
 ### Held First Install
 
@@ -46,6 +46,8 @@ A definition cannot grant itself full access. `bots schedule install <id> --full
 An install approves the exact `BOT.md` bytes its preflight vetted and the current `bots/config.json`. `bots enable` approves the files as they are now, and for a bot with no installed schedule it only writes that approval and lifts the disable switch, so the bot's queued requests may run.
 
 ### Install Records And Uninstall
+
+Before any job is installed, an absolute `SKILLED_BOTS_STATE_ROOT` from the shell is kept as the state root, so the verbs, the install record and the installed job all use the root the shell named.
 
 Each install writes a record under the user-level state root naming what the job runs, the real path it resolved to, the kind of `.skilled` tree and a vendored tree's pin. It also pins the bot's executor: the absolute path a plain `/bin/sh` resolves for the executor binary in the installing shell, or null when none resolves. launchd starts a job with a bare PATH, so a scheduled fire runs with the pinned executor's folder and the interpreter's folder put first on its PATH, as long as the definition still names that kind. The drain job's record pins every executor the shell resolves, and a scheduled drain pass puts all their folders first on the PATH its runs get, so a bot that is only enabled still finds its executor. The job file itself carries no PATH. A read-only check compares each record with the tree as it is now and names a reinstall reason such as a missing or retargeted runner, a pinned executor that is gone, a changed kind or pin and a changed identity or state root. A listener job's record sits under the key `listen.<channel>`, which no bot id can take, and it names the agent `listen` with a null executor and a null schedule, because a listener runs no bot definition. An event intake job's record sits under the key `intake.<provider>` and names the agent `intake` with the same nulls. A service job's record sits under `daemon.<channel>` or `tunnel.<channel>` and names the agent `daemon` or `tunnel` with the same nulls, and a tunnel record also carries the tunnel kind it ran. `bots schedule uninstall` removes a schedule and sweeps this identity's orphaned jobs, `bots schedule uninstall listen:<channel>` removes that one listener job, the same verb on `intake:<provider>` removes that intake job, and the same verb on `daemon:signal` or `tunnel:whatsapp` removes that service job.
 

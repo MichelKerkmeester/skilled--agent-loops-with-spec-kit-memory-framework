@@ -144,7 +144,8 @@
       "runId": "20261124T201404Z-c8f3a6e2",
       "state": "expired",
       "createdAt": "2026-11-24T20:14:04.000Z",
-      "expiresAt": "2026-11-25T20:14:04.000Z"
+      "expiresAt": "2026-11-25T20:14:04.000Z",
+      "delivery": []
     },
     {
       "kind": "needs-you",
@@ -154,7 +155,8 @@
       "runId": "20261125T210504Z-3f9d2b11",
       "state": "needs-you",
       "createdAt": "2026-11-25T21:05:04.000Z",
-      "expiresAt": "2026-11-26T21:05:04.000Z"
+      "expiresAt": "2026-11-26T21:05:04.000Z",
+      "delivery": []
     },
     {
       "kind": "needs-you",
@@ -164,7 +166,8 @@
       "runId": "20261125T211204Z-7c1e9a40",
       "state": "needs-you",
       "createdAt": "2026-11-25T21:12:04.000Z",
-      "expiresAt": "2026-11-26T21:12:04.000Z"
+      "expiresAt": "2026-11-26T21:12:04.000Z",
+      "delivery": []
     }
   ],
   "duplicateRoots": [],

@@ -52,7 +52,7 @@ state/
 | `chat.rs` | `ChatSending`, `ChatQueued`, `FileList`, `ChatView`, `ChatMode`, `PickerRow`, `HistorySearch`, `TranscriptSearch`, `HELD_REASONS`, `FILE_LIST_MAX`, `NoticeKey`, `print_text`, `chat_bots`, `picker_rows`, `picker_highlighted_row`, `history_matches`, `chat_queued_line`, `file_list_filter`, `file_list_matches`, `file_list_passes`, `refusal_of`, `refusal_words`, `chat_held`, `chat_held_step_words`, `notice_key_label`, `chat_unanswered`, `ChatView::sending_to_chosen` |
 | `context.rs` | `ExitHint`, `EXIT_HINT_MS`, `exit_hint_text`, `context_stack`, `cond`, `chat_fields_open` |
 | `health.rs` | `Health`, `HealthRow`, `CALM_LINE`, `health_rows` |
-| `help.rs` | `Help`, `help_groups`, `help_title`, `help_lines`, `help_key_rows` |
+| `help.rs` | `Help`, `help_groups`, `help_lines`, `help_key_rows` |
 | `identity.rs` | `RenamePrompt`, `trusted_aliases`, `rebuild_aliases`, `bot_alias`, `bot_name`, `bot_name_with_id`, `conversation_title`, `shown_title` |
 | `messages.rs` | `Msg`, `Read`, `Payload`, `AnswerOk`, `ReadError`, `AnswerError`, `ChatOk`, `ChatError`, `FailKind`, `Effect`, `Scope`, `Verb`, `Verb::word` |
 | `overlay.rs` | `GRANT_HOURS`, `Overlay`, `OverlayView`, `Phase`, `grant_expiry`, `ListRow`, `list_rows`, `row_label` |
@@ -94,7 +94,7 @@ A refusal is read once. `refusal_of` pulls the reason and detail out of the JSON
 
 `Overlay` captures the item id, its options and the item as it stood on open, and `Phase` is `Idle`, `Typing`, `Sending`, `Refused` or `Gone`. `OverlayView` keeps the cursor, the first shown line, the grant confirm flag and the killed text. `list_rows` builds the numbered rows a prompt draws: the approve, grant, deny and type rows of a decision, or one choice row per option, deny and type. The grant row appears only on a decision item that carries a grant of another kind, and never while the prompt types. `row_label` names the bot as it is given, `<alias> (<id>)` from the panel, and writes the end of a standing grant in the reader's zone, and `grant_expiry` is `GRANT_HOURS` past the tick time.
 
-`Palette` keeps the filter, the selected entry, the scroll, the confirm the menu waits on and whether a move armed the first row. `palette_listed` builds the entries where the menu opened, ranks word-start matches above matches inside a word and leaves out the keys that open the menu or exit. `palette_armed` reports whether `Enter` runs a row. `theme_choices` offers all four themes, or Mono alone while colour is off. `Help` holds the panel's scroll, `help_groups` builds the groups its opening context and its modes draw, `help_title` names the tab and `help_lines` wraps each key with its description.
+`Palette` keeps the filter, the selected entry, the scroll, the confirm the menu waits on and whether a move armed the first row. `palette_listed` builds the entries where the menu opened, ranks word-start matches above matches inside a word and leaves out the keys that open the menu or exit. `palette_armed` reports whether `Enter` runs a row. `theme_choices` offers all four themes, or Mono alone while colour is off. `Help` holds the panel's scroll, `help_groups` builds the groups its opening context and its modes draw, and `help_lines` wraps each key with its description.
 
 `rows.rs` owns the filters and the selection keys. `filtered_view` clones the state with every list payload narrowed to rows whose bot id contains that tab's filter, and `activity_key` builds a run key or a slot key so the selection follows a run as it moves between groups.
 

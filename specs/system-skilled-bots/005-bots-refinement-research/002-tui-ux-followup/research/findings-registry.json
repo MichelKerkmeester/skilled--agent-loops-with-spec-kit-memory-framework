@@ -1,0 +1,850 @@
+{
+  "sessionId": "2026-12-10T05:58:52.000Z",
+  "parentSessionId": null,
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 5,
+    "answeredCount": 5,
+    "totalQuestions": 5,
+    "timestamp": "2026-12-10T06:25:56.137Z"
+  },
+  "keyQuestions": [
+    {
+      "id": "question-1-navigation-and-discoverability-across-the-key-maps-in-src-keys-the-help-panel-th",
+      "inboxId": null,
+      "text": "Navigation and discoverability: across the key maps in src/keys, the help panel, the palette and footer hints, which bindings are undiscoverable, conflicting or inconsistent for the same action across screens?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "resolved": true
+    },
+    {
+      "id": "question-2-chat-screen-across-composer-sending-and-waiting-states-errors-and-resend-scrolli",
+      "inboxId": null,
+      "text": "Chat screen: across composer, sending and waiting states, errors and resend, scrolling, conversation switching, paste and external editor, can a user always tell what happened to a line they sent?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "resolved": true
+    },
+    {
+      "id": "question-3-inbox-answer-flow-activity-and-routines-screens-where-do-attention-cues-empty-st",
+      "inboxId": null,
+      "text": "Inbox, answer flow, activity and routines screens: where do attention cues, empty states or draft keeping fail, and what must a user remember between screens?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "resolved": true
+    },
+    {
+      "id": "question-4-layout-robustness-under-narrow-and-short-terminals-resize-no-colour-and-ascii-fa",
+      "inboxId": null,
+      "text": "Layout robustness: under narrow and short terminals, resize, no-colour and ASCII fallbacks, and wide or combining characters, where does truncation or layout hide what a user needs?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 4,
+      "resolved": true
+    },
+    {
+      "id": "question-5-feedback-and-first-run-do-loading-stale-data-cli-failure-and-timeout-states-and-",
+      "inboxId": null,
+      "text": "Feedback and first run: do loading, stale data, CLI failure and timeout states, and the first-run and health pages give actionable feedback, and does the screen's wording match the CLI and user guide?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 5,
+      "resolved": true
+    }
+  ],
+  "openQuestions": [],
+  "resolvedQuestions": [
+    {
+      "id": "question-1-navigation-and-discoverability-across-the-key-maps-in-src-keys-the-help-panel-th",
+      "inboxId": null,
+      "text": "Navigation and discoverability: across the key maps in src/keys, the help panel, the palette and footer hints, which bindings are undiscoverable, conflicting or inconsistent for the same action across screens?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1
+    },
+    {
+      "id": "question-2-chat-screen-across-composer-sending-and-waiting-states-errors-and-resend-scrolli",
+      "inboxId": null,
+      "text": "Chat screen: across composer, sending and waiting states, errors and resend, scrolling, conversation switching, paste and external editor, can a user always tell what happened to a line they sent?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2
+    },
+    {
+      "id": "question-3-inbox-answer-flow-activity-and-routines-screens-where-do-attention-cues-empty-st",
+      "inboxId": null,
+      "text": "Inbox, answer flow, activity and routines screens: where do attention cues, empty states or draft keeping fail, and what must a user remember between screens?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3
+    },
+    {
+      "id": "question-4-layout-robustness-under-narrow-and-short-terminals-resize-no-colour-and-ascii-fa",
+      "inboxId": null,
+      "text": "Layout robustness: under narrow and short terminals, resize, no-colour and ASCII fallbacks, and wide or combining characters, where does truncation or layout hide what a user needs?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 4
+    },
+    {
+      "id": "question-5-feedback-and-first-run-do-loading-stale-data-cli-failure-and-timeout-states-and-",
+      "inboxId": null,
+      "text": "Feedback and first run: do loading, stale data, CLI failure and timeout states, and the first-run and health pages give actionable feedback, and does the screen's wording match the CLI and user guide?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 5
+    }
+  ],
+  "carriedForwardOpenQuestions": [
+    {
+      "text": "Do any read verbs print a fix on a second stderr line (finding 3)?",
+      "addedAtIteration": 5,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Does a ruling in the 004 chat UX redesign cover the read label, worded differently than the grep searched?",
+      "addedAtIteration": 5,
+      "source": "iteration-markdown"
+    }
+  ],
+  "uncoveredQuestions": [],
+  "keyFindings": [
+    {
+      "id": "finding-1-1-failure-a-user-typing-in-the-chat-composer-sees-n-lines-above-pgup-above-the-tra",
+      "text": "**Failure.** A user typing in the Chat composer sees `↑ <n> lines above · PgUp` above the transcript, presses PgUp to reread the reply they are answering, and nothing moves. The scroll marker draws `· PgUp` with no check on the chat mode [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:74] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:103]. The composer is the usual Chat state, because the screen opens on Chat in typing mode [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:319-323] and the quote path puts it back there [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:459-460].",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/{mod,shell,lists,overlay,chat,theme,health}.rs`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:72-118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:184-230,315-324,452-461`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:436-450,545-573`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:74,103`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:2900-2915`, `tests/chat/flow.rs:1110-1125`, `tests/golden/keys.txt:15-16`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/design/chat-mockups.md:68,1094`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:127,155,161,1953`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/research/research.md:102,142,170,175`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/research.md:84,173`"
+      ]
+    },
+    {
+      "id": "finding-1-6-failure-a-user-who-learned-alt-t-theme-on-activity-routines-or-chat-presses-it-o",
+      "text": "**Failure.** A user who learned `Alt+T theme` on Activity, Routines or Chat presses it on Inbox and nothing happens. The `Main` context binds Alt+T [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs:137]. The Inbox tab resolves against `[Inbox, List]` with no `Main` fallback [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:101]. The `Inbox` block copies every other global, from Alt+1..4 through Ctrl+D and Alt+N, Alt+J/K, `a` and Alt+S, but has no Alt+T row [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs:182-308] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs:560-614].",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/{mod,shell,lists,overlay,chat,theme,health}.rs`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:72-118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:184-230,315-324,452-461`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:436-450,545-573`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:74,103`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:2900-2915`, `tests/chat/flow.rs:1110-1125`, `tests/golden/keys.txt:15-16`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/design/chat-mockups.md:68,1094`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:127,155,161,1953`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/research/research.md:102,142,170,175`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/research.md:84,173`"
+      ]
+    },
+    {
+      "id": "finding-1-9-history-check-no-003-decision-row-names-alt-t-the-theme-rows-q119-cover-colour-a",
+      "text": "**History check.** No 003 decision row names Alt+T. The theme rows (Q119) cover colour and Esc-restore only [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:155]. The 004 records were not searched, so this is partial on part 5.",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/{mod,shell,lists,overlay,chat,theme,health}.rs`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:72-118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:184-230,315-324,452-461`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:436-450,545-573`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:74,103`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:2900-2915`, `tests/chat/flow.rs:1110-1125`, `tests/golden/keys.txt:15-16`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/design/chat-mockups.md:68,1094`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:127,155,161,1953`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/research/research.md:102,142,170,175`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/research.md:84,173`"
+      ]
+    },
+    {
+      "id": "finding-1-5-history-check-the-003-decision-record-s-pgup-rows-concern-page-distance-and-movi",
+      "text": "**History check.** The 003 decision record's PgUp rows concern page distance and moving the hint to help (Q091, line 1953), not typing-mode scrolling [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:127]. Q125 shortened the typing footer to `Enter send · Ctrl+J new line · Esc leave · ? every key` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:161]. Adding scroll rows that stay on the help line does not reopen it. The 004 chat UX redesign and its decision records were not searched this iteration, so part 5 of the bar is **partial** until that check runs.",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/{mod,shell,lists,overlay,chat,theme,health}.rs`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:72-118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:184-230,315-324,452-461`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:436-450,545-573`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:74,103`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:2900-2915`, `tests/chat/flow.rs:1110-1125`, `tests/golden/keys.txt:15-16`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/design/chat-mockups.md:68,1094`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:127,155,161,1953`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/research/research.md:102,142,170,175`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/research.md:84,173`"
+      ]
+    },
+    {
+      "id": "finding-1-4-smallest-change-add-two-chat-rows-pageup-and-pagedown-with-typing-that-scroll-th",
+      "text": "**Smallest change.** Add two `Chat` rows, PageUp and PageDown with `[Typing]`, that scroll the transcript the way the search remap at `update/chat.rs:188-203` already does, leaving the draft untouched. PgUp and PgDn bind nothing in the composer today, so no binding is taken away. The other option, dropping `· PgUp` from the marker while typing, removes the only hint and leaves the wheel as the one way up.",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/{mod,shell,lists,overlay,chat,theme,health}.rs`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:72-118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:184-230,315-324,452-461`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:436-450,545-573`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:74,103`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:2900-2915`, `tests/chat/flow.rs:1110-1125`, `tests/golden/keys.txt:15-16`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/design/chat-mockups.md:68,1094`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:127,155,161,1953`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/research/research.md:102,142,170,175`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/research.md:84,173`"
+      ]
+    },
+    {
+      "id": "finding-1-8-smallest-change-one-inbox-row-for-alt-t-mirroring-shell-rs-137",
+      "text": "**Smallest change.** One `Inbox` row for `Alt('t')` mirroring `shell.rs:137`.",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/{mod,shell,lists,overlay,chat,theme,health}.rs`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:72-118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:184-230,315-324,452-461`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:436-450,545-573`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:74,103`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:2900-2915`, `tests/chat/flow.rs:1110-1125`, `tests/golden/keys.txt:15-16`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/design/chat-mockups.md:68,1094`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:127,155,161,1953`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/research/research.md:102,142,170,175`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/research.md:84,173`"
+      ]
+    },
+    {
+      "id": "finding-1-2-why-no-key-reaches-it-a-focused-composer-resolves-keys-against-the-chat-context-",
+      "text": "**Why no key reaches it.** A focused composer resolves keys against the `Chat` context alone [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:103-106]. The PgUp and PgDn rows exist only for `Main` on the Chat tab [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs:38-47], and the `Chat` context binds Up and Down to history instead [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs:264-273]. An unresolved key falls to `None => Vec::new()` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:436-450]. The code already knows the gap. The transcript search alone remaps PgUp and PgDn from a focused composer, with the comment that \"the table would give the scroll keys to the caret and the history\" [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:186-203].",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/{mod,shell,lists,overlay,chat,theme,health}.rs`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:72-118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:184-230,315-324,452-461`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:436-450,545-573`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:74,103`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:2900-2915`, `tests/chat/flow.rs:1110-1125`, `tests/golden/keys.txt:15-16`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/design/chat-mockups.md:68,1094`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:127,155,161,1953`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/research/research.md:102,142,170,175`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/research.md:84,173`"
+      ]
+    },
+    {
+      "id": "finding-1-3-why-the-guards-miss-it-every-pgup-chat-test-drives-the-main-mode-first-for-examp",
+      "text": "**Why the guards miss it.** Every PgUp chat test drives the `Main` mode first, for example by asserting `ChatMode::Main` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat/flow.rs:1116-1119] or by pressing Esc before the scroll [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:2903-2911]. The golden key table pins PgUp only for `Main`, `Help` and `List` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/golden/keys.txt:15-16]. No test pairs the marker's `PgUp` word with a key that works in the same state.",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/{mod,shell,lists,overlay,chat,theme,health}.rs`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:72-118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:184-230,315-324,452-461`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:436-450,545-573`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:74,103`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:2900-2915`, `tests/chat/flow.rs:1110-1125`, `tests/golden/keys.txt:15-16`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/design/chat-mockups.md:68,1094`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:127,155,161,1953`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/research/research.md:102,142,170,175`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/research.md:84,173`"
+      ]
+    },
+    {
+      "id": "finding-1-7-why-the-guards-miss-it-help-lists-the-rows-of-the-stack-it-was-opened-from-sourc",
+      "text": "**Why the guards miss it.** Help lists the rows of the stack it was opened from [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:115-118], so on Inbox it never names Alt+T and the panel agrees with the dead key. `keys/tests.rs` has no Alt+T or theme assertion (a grep for `Alt('t')` and `OpenThemes` returned no hits). [INFERENCE: the palette also filters its entries by the `Main`, `Inbox` and `List` contexts (`state/palette.rs:224`), so whether the theme entry stays reachable from the Inbox palette needs one read of that filter.]",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/{mod,shell,lists,overlay,chat,theme,health}.rs`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:72-118`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:184-230,315-324,452-461`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:436-450,545-573`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:74,103`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:2900-2915`, `tests/chat/flow.rs:1110-1125`, `tests/golden/keys.txt:15-16`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/design/chat-mockups.md:68,1094`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md:127,155,161,1953`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/research/research.md:102,142,170,175`",
+        "`specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/research.md:84,173`"
+      ]
+    },
+    {
+      "id": "finding-2-5-failure-a-refused-send-keeps-the-line-only-in-the-shown-conversation-the-failed-",
+      "text": "**Failure:** a refused send keeps the line only in the shown conversation. The failed turn is set only when `here` is true [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:1040-1047], and the draft is restored only when `here` is true [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:1147-1151]. Its doc comment says the history still holds the line \"on another conversation of the same bot\" [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:1137-1140]. On another bot, though, the first read replaces the history with that bot's transcript lines [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:291-308]. Going back re-seeds it from the original transcript, and the CLI appended nothing there. The only trace left is a status line such as `bots: chat --message exited 2: nothing appended`, the shape the test uses [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:3948], which names neither the bot nor the text. A queued line behind it is dropped the same way. Its note names the bot but not the text [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:1287-1290].",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:395-460,705-860,868-1061,1100-1161,1240-1290`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:285-308`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs:96-110,490-496`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs:118-130`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:809`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:3895-4010`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md`, `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` (grep only)"
+      ]
+    },
+    {
+      "id": "finding-2-1-failure-the-user-sends-hi-to-conversation-a-while-it-runs-they-switch-to-convers",
+      "text": "**Failure:** the user sends \"hi\" to conversation A. While it runs they switch to conversation B, or to another bot, and start typing there. The send to A is refused. The text deliberately goes into no draft on B [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:1147-1151]. The status line is still a `ChatSend` line, though, and the notice row offers the resend key whenever the focused draft is not blank [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:178-185]. Its label reads `Enter sends it again` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs:493]. The key is a plain Enter [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:809], so it sends B's own half-written draft into B. \"It\" is not the refused line. The same happens after an exit-1 run on A, because that path restores through the same helper [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:980-985].",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:395-460,705-860,868-1061,1100-1161,1240-1290`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:285-308`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs:96-110,490-496`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs:118-130`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:809`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:3895-4010`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md`, `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` (grep only)"
+      ]
+    },
+    {
+      "id": "finding-2-8-history-no-decision-record-row-this-comes-from-the-same-tx-06-design-as-f3-and-i",
+      "text": "**History:** no decision-record row. This comes from the same tx_06 design as F3 and is not covered by it.",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:395-460,705-860,868-1061,1100-1161,1240-1290`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:285-308`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs:96-110,490-496`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs:118-130`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:809`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:3895-4010`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md`, `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` (grep only)"
+      ]
+    },
+    {
+      "id": "finding-2-4-history-the-tx-06-rows-chose-into-no-draft-there-on-purpose-and-this-change-keep",
+      "text": "**History:** the tx_06 rows chose \"into no draft there\" on purpose, and this change keeps that rule. No 003 or 004 decision-record row covers the notice key on another conversation. The 004 grep hit only Q191, which is about review rounds [SOURCE: specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md:49].",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:395-460,705-860,868-1061,1100-1161,1240-1290`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:285-308`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs:96-110,490-496`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs:118-130`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:809`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:3895-4010`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md`, `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` (grep only)"
+      ]
+    },
+    {
+      "id": "finding-2-3-smallest-change-draw-noticekey-resend-only-when-the-shown-bot-and-conversation-a",
+      "text": "**Smallest change:** draw `NoticeKey::Resend` only when the shown bot and conversation are the ones the failed send was for. Otherwise draw no key, as the typing-with-empty-draft branch already does. That needs the send's bot and conversation kept next to the status line. `ChatFailed` already holds them for the refused case [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:1041-1046]. Add one assertion to the existing tx_06 test.",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:395-460,705-860,868-1061,1100-1161,1240-1290`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:285-308`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs:96-110,490-496`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs:118-130`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:809`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:3895-4010`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md`, `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` (grep only)"
+      ]
+    },
+    {
+      "id": "finding-2-7-smallest-change-set-chat-view-failed-whether-or-not-here-is-true-it-already-carr",
+      "text": "**Smallest change:** set `chat_view.failed` whether or not `here` is true. It already carries the bot and conversation, so on return the failed turn shows the text. `start_chat_send` already clears it for any other line [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:1109-1114]. [INFERENCE: this assumes the failed-turn drawer filters by the shown bot and conversation. Its comment says only the shown conversation keeps one, but I did not open the drawer. Verify it first. If it does not filter, the smaller change is to put the bot name in the refused line's status text, as the queued note does.]",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:395-460,705-860,868-1061,1100-1161,1240-1290`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:285-308`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs:96-110,490-496`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs:118-130`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:809`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:3895-4010`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md`, `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` (grep only)"
+      ]
+    },
+    {
+      "id": "finding-2-10-the-external-editor-puts-the-whole-file-back-and-names-a-failure-on-the-status-r",
+      "text": "**The external editor** puts the whole file back and names a failure on the status row [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:1240-1265]. A stop before saving restores the line with `stopped before it was sent` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:900-915]. Both say what happened, so there is nothing to fix.",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:395-460,705-860,868-1061,1100-1161,1240-1290`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:285-308`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs:96-110,490-496`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs:118-130`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:809`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:3895-4010`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md`, `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` (grep only)"
+      ]
+    },
+    {
+      "id": "finding-2-9-the-failed-line-is-joined-to-a-draft-typed-during-the-wait-with-one-space-source",
+      "text": "**The failed line is joined to a draft typed during the wait with one space** [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:1155-1159]. The failed-run draft uses the stash instead [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:448-456]. The join is deliberate and tested (`hi later` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:3895]), and the failed turn above the composer shows the refused text on its own. No concrete misread is shown, so this is held.",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:395-460,705-860,868-1061,1100-1161,1240-1290`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:285-308`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs:96-110,490-496`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs:118-130`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:809`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:3895-4010`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md`, `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` (grep only)"
+      ]
+    },
+    {
+      "id": "finding-2-2-why-the-guard-misses-it-the-goes-into-no-draft-there-rule-is-tested-source-skill",
+      "text": "**Why the guard misses it:** the \"goes into no draft there\" rule is tested [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:3962-3968], but the test checks only that the status row speaks. It never checks the key the notice row offers on B.",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:395-460,705-860,868-1061,1100-1161,1240-1290`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:285-308`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs:96-110,490-496`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs:118-130`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:809`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:3895-4010`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md`, `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` (grep only)"
+      ]
+    },
+    {
+      "id": "finding-2-6-why-the-guard-misses-it-the-tx-06-tests-cover-the-other-bot-case-only-for-the-qu",
+      "text": "**Why the guard misses it:** the tx_06 tests cover the other-bot case only for the queued line's note [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:3902-3938]. No test switches bots, comes back and looks for the refused line.",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:395-460,705-860,868-1061,1100-1161,1240-1290`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/reads.rs:285-308`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs:96-110,490-496`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs:118-130`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:809`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs:3895-4010`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md`, `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` (grep only)"
+      ]
+    },
+    {
+      "id": "finding-3-4-empty-states-hold-up-ruled-out-as-a-recommendation-each-list-has-its-own-empty-t",
+      "text": "**Empty states hold up (ruled out as a recommendation).** Each list has its own empty title and sentence [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/empty_state.rs:31-47], a failed read with no rows has its own note [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/empty_state.rs:50], and a filter that keeps nothing says \"Nothing matches\" rather than reading as empty on both the Empty and Stale panes [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/inbox.rs:260-275], [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/routines.rs:85-100].",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:28-87,236-289,440-470`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/answers.rs:24-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/lists.rs:318-357`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/overlay.rs:140-160,280-310`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/inbox_row.rs:38-81`, `state/attention.rs:41-64`, `state/status.rs:145-153`, `components/chat_status.rs:75`, `components/tab_bar.rs:193-216`, `components/detail_block.rs:62-134`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/empty_state.rs:31-53`, `screens/inbox.rs:249-280`, `screens/routines.rs:74-100`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md:44`, `003-open-items-closeout/decision-record.md` (no hit)"
+      ]
+    },
+    {
+      "id": "finding-3-5-observation-fails-part-1-of-the-bar-the-next-waiting-jump-clears-the-inbox-filte",
+      "text": "**Observation, fails part 1 of the bar: the next-waiting jump clears the Inbox filter and leaves the user on the Inbox tab.** `open_waiting` clears `filters.inbox` and sets the Inbox tab with no record of the tab it came from [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/lists.rs:346-351]. The filter clear is deliberate and commented (a filter could hide the item), and no return-tab state exists anywhere in the crate. The chat draft is held in chat state, so nothing is lost, only a keypress back. Recorded as an observation, not a recommendation, because no lost work was shown.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:28-87,236-289,440-470`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/answers.rs:24-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/lists.rs:318-357`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/overlay.rs:140-160,280-310`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/inbox_row.rs:38-81`, `state/attention.rs:41-64`, `state/status.rs:145-153`, `components/chat_status.rs:75`, `components/tab_bar.rs:193-216`, `components/detail_block.rs:62-134`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/empty_state.rs:31-53`, `screens/inbox.rs:249-280`, `screens/routines.rs:74-100`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md:44`, `003-open-items-closeout/decision-record.md` (no hit)"
+      ]
+    },
+    {
+      "id": "finding-3-3-r12-still-stands-and-its-smallest-change-is-too-narrow-extension-is-open-ignores",
+      "text": "**R12 still stands, and its smallest change is too narrow (extension).** `is_open` ignores `pending_answers` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/inbox_row.rs:51-54] while `waiting` honors it [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/attention.rs:41-47]. A third predicate, `open_count`, feeds the tab bar's Inbox count and also ignores `pending_answers` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs:145-153], [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/tab_bar.rs:193-216]. The chat status line's needs-you count, the Q186 addition, uses `waiting_items` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/chat_status.rs:75], [SOURCE: specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md:44]. The concrete failure: with one answer in flight, the Chat tab draws Inbox `1` on the tab bar and no waiting count on the status line under the composer at the same moment, and Alt+N answers \"nothing waits on you\" [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/lists.rs:319-327]. `is_open` also feeds the activity detail page's waiting count and its open-item lookup [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/detail_block.rs:62-69], [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/detail_block.rs:127-134], so fixing `is_open` alone leaves the tab count disagreeing. Smallest change: make `attention::waiting` crate-visible and have `is_open` and `open_count` call it, so one predicate draws every needs-you cue. The existing attention test pushes a pending answer only to check where the next-waiting key lands [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/attention_tests.rs:151], so nothing pins the counts against each other. One test: one item pending, assert `open_count == waiting_items().len() == 0`.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:28-87,236-289,440-470`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/answers.rs:24-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/lists.rs:318-357`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/overlay.rs:140-160,280-310`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/inbox_row.rs:38-81`, `state/attention.rs:41-64`, `state/status.rs:145-153`, `components/chat_status.rs:75`, `components/tab_bar.rs:193-216`, `components/detail_block.rs:62-134`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/empty_state.rs:31-53`, `screens/inbox.rs:249-280`, `screens/routines.rs:74-100`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md:44`, `003-open-items-closeout/decision-record.md` (no hit)"
+      ]
+    },
+    {
+      "id": "finding-3-2-r7-extension-new-a-typed-answer-that-is-sent-then-refused-after-the-panel-closed",
+      "text": "**R7 extension (new): a typed answer that is sent, then refused after the panel closed, is lost too, and R7's smallest change does not cover it.** Closing while the answer is in flight is allowed by design (\"The answer in flight still lands\") [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:82-87]. When the refusal arrives, `overlay_on_answered` returns at once if no panel is open [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:436-443], so the `Refused` phase that keeps the buffer for editing [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:281-285] is never reached. The reply reducer receives the sent `text` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/answers.rs:24-30] but on an error only writes the status line [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/answers.rs:59-64]. The user sees the refusal on the status bar, reopens the item, and gets an empty Idle panel. R7's fix (\"save a non-empty typing buffer in Close\") misses it, because by then the phase is `Sending`, and the walk's save also skips `Sending` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/lists.rs:336]. Smallest change: in the `Err` arm of `on_answered`, when no panel holds this item and the scope is `Once` with text that is not `approve` and not one of the item's options, push `(id, text)` into `answer_drafts`. One reducer test: type, send, Esc, deliver a refusal, reopen, expect Typing with the text.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:28-87,236-289,440-470`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/answers.rs:24-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/lists.rs:318-357`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/overlay.rs:140-160,280-310`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/inbox_row.rs:38-81`, `state/attention.rs:41-64`, `state/status.rs:145-153`, `components/chat_status.rs:75`, `components/tab_bar.rs:193-216`, `components/detail_block.rs:62-134`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/empty_state.rs:31-53`, `screens/inbox.rs:249-280`, `screens/routines.rs:74-100`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md:44`, `003-open-items-closeout/decision-record.md` (no hit)"
+      ]
+    },
+    {
+      "id": "finding-3-1-r7-still-stands-unchanged-action-close-sets-the-overlay-to-none-with-no-draft-sa",
+      "text": "**R7 still stands, unchanged.** `Action::Close` sets the overlay to `None` with no draft save [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:82-87]. Esc closes the panel straight from the typing phase, because its row is gated only on `NotConfirming` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/overlay.rs:149-157], and Ctrl+C maps to the same `Close` with no gate [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/overlay.rs:298-306]. The draft save exists only on the next-waiting walk [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/lists.rs:334-342] and is restored on open [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:57-69].",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:28-87,236-289,440-470`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/answers.rs:24-66`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/lists.rs:318-357`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/overlay.rs:140-160,280-310`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/inbox_row.rs:38-81`, `state/attention.rs:41-64`, `state/status.rs:145-153`, `components/chat_status.rs:75`, `components/tab_bar.rs:193-216`, `components/detail_block.rs:62-134`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/empty_state.rs:31-53`, `screens/inbox.rs:249-280`, `screens/routines.rs:74-100`",
+        "`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md:44`, `003-open-items-closeout/decision-record.md` (no hit)"
+      ]
+    },
+    {
+      "id": "finding-4-2-on-a-narrow-screen-a-failure-line-can-lose-its-cause-the-part-a-user-needs-failu",
+      "text": "**On a narrow screen a failure line can lose its cause, the part a user needs.** Failure lines are built as a prefix, then the cause, for example `bots-ui: run did not start: {error}` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/data.rs:387]. The status bar draws only the first line [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs:32-41], and gives it the bar width less the mark [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs:151-155]. The re-run suffix is dropped whole when it does not fit, on the stated rule that a clipped command is worse than none [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs:94-108]. The failure text itself gets no such rule. `clip` keeps the head and cuts the tail [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs:68-89], so at 40 to 60 columns the cut takes the cause and leaves the `bots-ui: ... did not start:` prefix. [INFERENCE: based on the prefix-first builders and the head-keeping clip. I did not read the exact clip call on the bar row, so whether the bar row clips with `clip` or ratatui's own cut is unconfirmed. Either way it is the tail that goes.] The smallest change is to drop the fixed `bots-ui: ` prefix from the status-bar copy of the line, or clip the middle so the tail survives. This extends prior items O3 and O11 only in the narrow-width case. The history check for the 004 chat UX redesign was not run on this point.",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/ascii.rs:11-57",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs:12-58",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs:164-257, 485-525",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs:25-192",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs:64-96, src/text/draft.rs:86-190",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs:260-300, 326, 591"
+      ]
+    },
+    {
+      "id": "finding-4-3-on-a-short-body-the-chat-failure-moves-to-the-status-row-and-loses-its-key-chat-",
+      "text": "**On a short body the chat failure moves to the status row and loses its key.** `chat_notice` draws a chat failure on the notice row with `Resend` or `Retry` beside it, but only where the composer draws its rules. On a short body the status row carries the failure instead [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190]. The status row's failure parts carry a mark and the words, and no key [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs:144-162]. [INFERENCE: whether the footer still names the resend key on a short body was not checked. If it does, this is a cosmetic shift and not a failure.] It is held as a candidate for iteration 5 or a later check, not a recommendation.",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/ascii.rs:11-57",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs:12-58",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs:164-257, 485-525",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs:25-192",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs:64-96, src/text/draft.rs:86-190",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs:260-300, 326, 591"
+      ]
+    },
+    {
+      "id": "finding-4-5-ruled-out-a-resize-mid-answer-leaves-approve-gated-wrongly-ask-shown-recomputes-",
+      "text": "**Ruled out: a resize mid-answer leaves approve gated wrongly.** `ask_shown` recomputes from the current `state.size` on every key, through `body_rect` and `capacity` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs:485-500]. The approve key checks it at press time [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:101-106]. `on_resize` only stores the size and clamps the scroll [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:423-426]. At the floor the panel drops its rule and gap rows under six main rows and pages with at least one row of room [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs:164-170] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs:175-178] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs:248-257]. So the question can always be scrolled into view, and \"read the ask first\" stays true advice.",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/ascii.rs:11-57",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs:12-58",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs:164-257, 485-525",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs:25-192",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs:64-96, src/text/draft.rs:86-190",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs:260-300, 326, 591"
+      ]
+    },
+    {
+      "id": "finding-4-7-ruled-out-the-ascii-status-marks-lose-meaning-each-site-picks-its-own-stand-in-f",
+      "text": "**Ruled out: the ASCII status marks lose meaning.** Each site picks its own stand-in, `!` for needs-you and `+` for a reply [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/sheet.rs:112] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/sheet.rs:123]. The last pass is only a backstop, so the two do not collide in ASCII.",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/ascii.rs:11-57",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs:12-58",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs:164-257, 485-525",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs:25-192",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs:64-96, src/text/draft.rs:86-190",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs:260-300, 326, 591"
+      ]
+    },
+    {
+      "id": "finding-4-6-ruled-out-wide-and-combining-characters-break-clipping-wrapping-or-the-caret-cli",
+      "text": "**Ruled out: wide and combining characters break clipping, wrapping or the caret.** `clip` walks by display width, never splits a double-width character and drops a combining mark with its base [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs:64-89]. `wrap_draft` and `draft_caret` measure by `UnicodeWidthChar` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/draft.rs:90-111] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/draft.rs:170-181], and the composer places its caret from those columns [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs:124-129].",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/ascii.rs:11-57",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs:12-58",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs:164-257, 485-525",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs:25-192",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs:64-96, src/text/draft.rs:86-190",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs:260-300, 326, 591"
+      ]
+    },
+    {
+      "id": "finding-4-1-the-ascii-pass-turns-every-non-ascii-letter-in-a-user-s-own-text-into-the-last-p",
+      "text": "**The ASCII pass turns every non-ASCII letter in a user's own text into `?`.** The last pass maps any non-ASCII symbol outside its table and outside the box-drawing range to `?` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/ascii.rs:36-42]. It runs over every drawn cell [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/mod.rs:392], and the module says it is there so a payload cannot put a byte at or above 0x80 on the screen [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/ascii.rs:11-15]. So a user who passes `--ascii` because their font lacks box glyphs sees `caf?` for `café`, and sees a Dutch, CJK or emoji chat line as a row of `?`, in their own sent lines and in the bot's replies. The guard test only covers the glyphs the frame draws [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/ascii.rs:57]. The flag is opt-in only. Only `NO_COLOR` and `TERM=dumb` add mono from the environment, and nothing adds ASCII [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs:270-275] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs:326]. That keeps the blast radius small. The replacement is a deliberate contract, so I do not recommend changing the pass. The smallest change is in the wording: the usage line lists `[--ascii]` with no meaning [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs:591], and the user guide or `--help` should say that `--ascii` also replaces non-ASCII text, so a user picks `--mono` or a font fix instead. History check: the 001, 003 and 004 decision records were not searched for `--ascii` this iteration, so a ruling on this is UNKNOWN.",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/ascii.rs:11-57",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs:12-58",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs:164-257, 485-525",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs:25-192",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs:64-96, src/text/draft.rs:86-190",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs:260-300, 326, 591"
+      ]
+    },
+    {
+      "id": "finding-4-4-the-too-small-line-does-not-say-how-big-the-window-must-be-the-floor-is-24-colum",
+      "text": "**The too-small line does not say how big the window must be.** The floor is 24 columns and 8 rows [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs:12-15], and below it the screen draws only `Too small · Ctrl+D exit` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/frame.rs:25] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/too_small.rs:22-29]. A user in a 20-column split pane has to guess how far to widen it. The test pins this exact line [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/mod.rs:492-495], so it guards the wording rather than catching the gap. The smallest change is to name the floor, for example `Too small: need 24x8 · Ctrl+D exit`, which still fits 24 columns once clipped. This is low severity: the floor is small, so few users ever see the line.",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/ascii.rs:11-57",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs:12-58",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/overlay.rs:164-257, 485-525",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs:25-192",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:165-190",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs:64-96, src/text/draft.rs:86-190",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs:260-300, 326, 591"
+      ]
+    },
+    {
+      "id": "finding-5-3-held-unknown-the-error-page-keeps-one-line-of-the-cli-s-stderr-exit-line-keeps-t",
+      "text": "**Held, UNKNOWN. The error page keeps one line of the CLI's stderr.** `exit_line` keeps the first non-empty stderr line [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/parse.rs:145-152] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/parse.rs:187-193], and the page draws only the first line of that again [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/error_body.rs:16-19]. If the CLI prints its fix on a second line, the screen drops the actionable part. Whether any `--json` read error prints a two-line message with a fix was not checked. Resolve by grepping `.skilled/bin/bots.cjs` for multi-line stderr writes on the read verbs.",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/{error_body,empty_state,header,tab_bar,first_run,health_page}.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/{read,parse,child,mod}.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs, src/state/chat.rs, src/update/mod.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md, ARCHITECTURE.md",
+        "specs/system-skilled-bots/*/decision-record.md (grep)"
+      ]
+    },
+    {
+      "id": "finding-5-2-held-the-no-rows-error-page-names-no-way-out-unlike-the-chat-failure-the-list-pa",
+      "text": "**Held. The no-rows error page names no way out, unlike the chat failure.** The list pane's `r refresh` row sits on `FooterLine::Help`, so it shows in the help panel only [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs:110-118] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs:270-278]. The failed frame's footer reads `? help Ctrl+D exit` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md:566]. The chat failure carries `r retry` in its notice [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs:495-496]. Held because the screen re-reads on its own poll [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:399-407], so a passing cause heals without a key, and a lasting cause is not fixed by pressing `r` either. The user-facing cost is not knowing a retry is coming, which is below the bar's concrete-failure part.",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/{error_body,empty_state,header,tab_bar,first_run,health_page}.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/{read,parse,child,mod}.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs, src/state/chat.rs, src/update/mod.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md, ARCHITECTURE.md",
+        "specs/system-skilled-bots/*/decision-record.md (grep)"
+      ]
+    },
+    {
+      "id": "finding-5-4-held-two-speakers-name-the-same-pane-failure-a-timeout-reads-bots-ui-verb-timed-",
+      "text": "**Held. Two speakers name the same pane failure.** A timeout reads `bots-ui: {verb} timed out after 10s` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/read.rs:75-80] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs:112], while an exit reads `bots: {call} exited {code}: ...` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/parse.rs:149]. It extends iteration 4's narrow-screen finding, because the `bots-ui: ` prefix is the fixed head that eats width. No user failure beyond that was found, so it stays held.",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/{error_body,empty_state,header,tab_bar,first_run,health_page}.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/{read,parse,child,mod}.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs, src/state/chat.rs, src/update/mod.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md, ARCHITECTURE.md",
+        "specs/system-skilled-bots/*/decision-record.md (grep)"
+      ]
+    },
+    {
+      "id": "finding-5-1-recommended-the-tab-strip-says-read-0s-ago-above-a-page-that-says-its-read-faile",
+      "text": "**Recommended. The tab strip says `read 0s ago` above a page that says its read failed.** `read_label` takes the newest of `activity.last_ok_at` and `status.last_ok_at` only [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/header.rs:186-198]. When the Activity read fails and the status read succeeds, the strip reads fresh while the page body says `No rows yet. The last read failed.` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/empty_state.rs:50]. The Inbox and Routines tabs never feed the label at all, so their failure draws under the same fresh stamp. The mockups draw exactly this pairing for Activity and for Inbox [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md:543-546] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md:847-850]. A user who reads the corner to judge freshness is told the data is current while the tab they look at holds nothing. The guards miss it because the label tests assert success states only [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/header.rs:318] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/tab_bar.rs:467], and a golden frame built from the mockup would pin the contradiction rather than catch it. Smallest change: take the age from the visible tab's own last good read, or leave the label empty while that tab's last read failed. History check: a grep of every `decision-record.md` under `specs/system-skilled-bots` for the read label found no ruling. The grep is lexical, so this is weak evidence of absence. This extends O9: the one failure frame the design pins carries the contradiction.",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/{error_body,empty_state,header,tab_bar,first_run,health_page}.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/{read,parse,child,mod}.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs, src/state/chat.rs, src/update/mod.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md, ARCHITECTURE.md",
+        "specs/system-skilled-bots/*/decision-record.md (grep)"
+      ]
+    },
+    {
+      "id": "finding-5-5-ruled-out-the-first-run-checklist-wording-matches-the-user-guide-the-index-row-r",
+      "text": "**Ruled out. The first-run checklist wording matches the user guide.** The index row reads `not built yet` with `bots status --rebuild` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/first_run.rs:93-98], which is the sentence the guide documents [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:1246]. The bot row points at `/bots:create` [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/first_run.rs:108-112]. ARCHITECTURE.md lists `--rebuild` under a refused column [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:97]. That table governs a restricted caller, not the operator's shell [INFERENCE: the same column refuses `bots answer` and `bots chat` sends, which the operator's shell runs], so it is not a contradiction for first run. Not verified against the table's heading.",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/{error_body,empty_state,header,tab_bar,first_run,health_page}.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/{read,parse,child,mod}.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs, src/state/chat.rs, src/update/mod.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md, ARCHITECTURE.md",
+        "specs/system-skilled-bots/*/decision-record.md (grep)"
+      ]
+    },
+    {
+      "id": "finding-5-6-ruled-out-the-stale-flag-is-honest-about-the-status-read-flag-puts-status-failed",
+      "text": "**Ruled out. The stale flag is honest about the status read.** `flag` puts `status failed` ahead of the stale age, then the listener warning [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/header.rs:104-117]. It speaks for the status read only, so finding 1 is about the tab strip's label, not this flag.",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/{error_body,empty_state,header,tab_bar,first_run,health_page}.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/{read,parse,child,mod}.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs, src/state/chat.rs, src/update/mod.rs",
+        ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md, ARCHITECTURE.md",
+        "specs/system-skilled-bots/*/decision-record.md (grep)"
+      ]
+    }
+  ],
+  "ruledOutDirections": [
+    {
+      "id": "ruled-out-0c15d18a87d7",
+      "text": "`?` opening help only from an empty draft. Q125 settled the one-line typing footer with `? every key`, and Esc then `?` works.",
+      "contentHash": "0c15d18a87d7",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-0ea567ade5a0",
+      "text": "None this iteration.",
+      "contentHash": "0ea567ade5a0",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-1b7a42d100eb",
+      "text": "The `t` collision (rename on Chat at rest, type in the answer panel) and `d` (detail on Chat, detail on a list without a column). They sit in different contexts with different labels drawn, so no user presses one meaning the other.",
+      "contentHash": "1b7a42d100eb",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-dbe032f2f470",
+      "text": "The Activity list's `Enter open` sitting on the help line. The `Enter answer` row covers the waiting row, which is the case that matters.",
+      "contentHash": "dbe032f2f470",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-a19e235c0b5b",
+      "text": "A queued line going out after a failed first send: it is put back, never sent out of order [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:1036-1039].",
+      "contentHash": "a19e235c0b5b",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-fab275bf097c",
+      "text": "A second send racing the first: `SendText` does nothing while a send is out [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:717-719], and only one line can be queued [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:756-761].",
+      "contentHash": "fab275bf097c",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-007fdb0d494f",
+      "text": "None.",
+      "contentHash": "007fdb0d494f",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-bdb5db00e3d7",
+      "text": "Decision-record grep for \"typed answer\", \"in flight\", \"inbox count\" and \"Esc close\" in the 001, 003 and 004 records found no ruling on answer drafts or on which predicate the counts use. Q186 is the only hit and it only names the needs-you count on the chat status line. As in iteration 2, a lexical miss is weak evidence of absence.",
+      "contentHash": "bdb5db00e3d7",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-e71dcf08e45d",
+      "text": "Empty-state wording on Inbox, Activity and Routines: covered, including filter misses and failed reads (finding 4).",
+      "contentHash": "e71dcf08e45d",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-00c0214b7b9c",
+      "text": "The answer error being invisible when the panel is closed: it is not, because `last_error` takes the line on every tab and the status bar appends the re-run command when it fits [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs:86-98]. Only the typed text is lost (finding 2).",
+      "contentHash": "00c0214b7b9c",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-6b3c4a108254",
+      "text": "A resize mid-answer leaving approve gated wrongly (finding 5).",
+      "contentHash": "6b3c4a108254",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-aa89a4f73036",
+      "text": "The ASCII needs-you and reply marks colliding (finding 7).",
+      "contentHash": "aa89a4f73036",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-0804411d5c21",
+      "text": "Wide and combining characters breaking the clip, the wrap or the caret (finding 6).",
+      "contentHash": "0804411d5c21",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-3742e14fa3e9",
+      "text": "First-run wording mismatch with the user guide (finding 5).",
+      "contentHash": "3742e14fa3e9",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-6951bcf5a5d6",
+      "text": "The lexical decision-record grep for the read label returned nothing, which settles nothing on its own.",
+      "contentHash": "6951bcf5a5d6",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-0455ca7ad33e",
+      "text": "The stale flag misreporting (finding 6).",
+      "contentHash": "0455ca7ad33e",
+      "addedAtIteration": 5
+    }
+  ],
+  "rejectedPatterns": [],
+  "rejectedPatternIndex": {
+    "maxEntries": 100,
+    "fuzzyThreshold": 0.85,
+    "entries": []
+  },
+  "rejectedPatternWarnings": [],
+  "suppressedCandidates": [],
+  "minIdeaObservations": 2,
+  "observedIdeas": [],
+  "promotedIdeas": [],
+  "suppressedIdeas": [],
+  "blockedStopHistory": [],
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": "",
+    "activePivotId": null,
+    "activeSourceIteration": null
+  },
+  "metrics": {
+    "iterationsCompleted": 5,
+    "openQuestions": 0,
+    "resolvedQuestions": 5,
+    "carriedForwardOpenQuestions": 2,
+    "keyFindings": 37,
+    "sourceFindings": 37,
+    "rejectedPatterns": 0,
+    "suppressedCandidates": 0,
+    "observedIdeas": 0,
+    "promotedIdeas": 0,
+    "suppressedIdeas": 0,
+    "convergenceScore": 0.55,
+    "coverageBySources": {
+      "code": 48,
+      "other": 23
+    },
+    "completedPivots": 0,
+    "failedPivots": 0,
+    "pivotOverrides": 0
+  },
+  "corruptionWarnings": [],
+  "inboxPath": "/Users/michelkerkmeester/worktrees/public/671-bots-refinement-research/specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup/research/inbox.jsonl",
+  "inboxWarnings": [],
+  "status": "COMPLETE",
+  "advisoryEvents": [],
+  "strategyWarnings": []
+}

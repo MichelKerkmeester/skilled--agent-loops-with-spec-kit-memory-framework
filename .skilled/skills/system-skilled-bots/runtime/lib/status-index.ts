@@ -23,6 +23,7 @@ import { basename, dirname, join, sep } from 'node:path';
 import { identityKey } from './identity.js';
 import { listNeedsYouItems, resumeRequestPending } from './needs-you.js';
 import { DEFAULT_RETENTION, IDENTITY_PATTERN, readRepoConfig } from './repo-config.js';
+import { doneRequestsPastBound, queuePaths } from './request-queue.js';
 import { validateRunRecord } from './run-record.js';
 import {
   generationStampFile,
@@ -53,6 +54,10 @@ export const INDEX_FILE_MODE = 0o600;
 export const INDEX_BUSY_TIMEOUT_MS = 5000;
 
 const SCHEMA_VERSION = '2';
+
+/** The last two segments of a queue's done folder, checked again when a planned file is removed. */
+const REQUESTS_FOLDER = 'requests';
+const DONE_FOLDER = 'done';
 
 type DatabaseCtor = typeof BetterSqlite3;
 type Db = BetterSqlite3.Database;
@@ -171,6 +176,7 @@ export interface RetentionReport {
   /** Run folder paths retention would not delete because they sit outside the identity's runs folder. */
   runFoldersRefused: string[];
   itemsDeleted: string[];
+  doneRequestsDeleted: string[];
 }
 
 /** The binding loader and the clock a build or an open may take. */
@@ -528,11 +534,20 @@ export function pruneRunFolder(runFolder: string, identity: string): PruneOutcom
   return 'deleted';
 }
 
+/** The identity the index holds for one key, or null while it holds no row of that key. */
+function identityOfKey(db: Db, key: string): string | null {
+  const run = db.prepare('SELECT identity FROM runs WHERE identity_key = ? LIMIT 1').get(key) as { identity: string } | undefined;
+  if (run !== undefined) return run.identity;
+  const item = db.prepare('SELECT identity FROM items WHERE identity_key = ? LIMIT 1').get(key) as { identity: string } | undefined;
+  return item === undefined ? null : item.identity;
+}
+
 /** What one retention pass will delete from disk. Its index rows are already gone when the plan is returned. */
 export interface RetentionPlan {
   rowsDeleted: number;
   runFolders: Array<{ path: string; identity: string }>;
   itemFiles: Array<{ itemId: string; path: string }>;
+  doneFiles: Array<{ path: string }>;
 }
 
 /**
@@ -555,7 +570,7 @@ export function planRetention(
   now: Date = new Date(),
 ): RetentionPlan {
   const { db } = index;
-  const plan: RetentionPlan = { rowsDeleted: 0, runFolders: [], itemFiles: [] };
+  const plan: RetentionPlan = { rowsDeleted: 0, runFolders: [], itemFiles: [], doneFiles: [] };
 
   const items = db
     .prepare('SELECT item_id, identity, run_id, expires_at, answered_at, resume_request_id FROM items WHERE identity_key = ? ORDER BY created_at DESC, item_id DESC')
@@ -591,12 +606,20 @@ export function planRetention(
     deleteItem.run(key, item.item_id);
     plan.itemFiles.push({ itemId: item.item_id, path: file });
   }
+
+  // The key is the encoded folder name, so the identity is the one the index holds and only falling back to the
+  // decoded key when the index holds no row of it. Either one is used only while it maps back to the same key.
+  const holder = identityOfKey(db, key) ?? decodeURIComponent(key);
+  if (identityKey(holder) === key) {
+    const folders = queuePaths(stateRoot, holder);
+    for (const name of doneRequestsPastBound(folders, retention.doneRequestsPerIdentity)) plan.doneFiles.push({ path: join(folders.done, name) });
+  }
   return plan;
 }
 
-/** Delete what a plan names. Each run folder goes through the boundary check again at the moment of deletion. */
+/** Delete what a plan names. Every path goes through a boundary check again at the moment of deletion. */
 export function executeRetention(plan: RetentionPlan): RetentionReport {
-  const report: RetentionReport = { rowsDeleted: plan.rowsDeleted, runFoldersDeleted: [], runFoldersRefused: [], itemsDeleted: [] };
+  const report: RetentionReport = { rowsDeleted: plan.rowsDeleted, runFoldersDeleted: [], runFoldersRefused: [], itemsDeleted: [], doneRequestsDeleted: [] };
   for (const target of plan.runFolders) {
     const outcome = pruneRunFolder(target.path, target.identity);
     if (outcome === 'deleted') report.runFoldersDeleted.push(target.path);
@@ -605,6 +628,12 @@ export function executeRetention(plan: RetentionPlan): RetentionReport {
   for (const target of plan.itemFiles) {
     rmSync(target.path, { force: true });
     report.itemsDeleted.push(target.itemId);
+  }
+  for (const target of plan.doneFiles) {
+    // Only a file that sits directly in a request queue's done folder is removed, never one a plan named elsewhere.
+    if (basename(dirname(target.path)) !== DONE_FOLDER || basename(dirname(dirname(target.path))) !== REQUESTS_FOLDER) continue;
+    rmSync(target.path, { force: true });
+    report.doneRequestsDeleted.push(target.path);
   }
   return report;
 }
@@ -712,7 +741,7 @@ export function rebuildIndex(stateRoot: string, options: IndexOptions = {}): Res
     runs: 0,
     items: 0,
     skipped: [],
-    retention: { rowsDeleted: 0, runFoldersDeleted: [], runFoldersRefused: [], itemsDeleted: [] },
+    retention: { rowsDeleted: 0, runFoldersDeleted: [], runFoldersRefused: [], itemsDeleted: [], doneRequestsDeleted: [] },
     retentionSkipped: [],
   };
 
@@ -772,6 +801,7 @@ export function rebuildIndex(stateRoot: string, options: IndexOptions = {}): Res
       report.retention.runFoldersDeleted.push(...pruned.runFoldersDeleted);
       report.retention.runFoldersRefused.push(...pruned.runFoldersRefused);
       report.retention.itemsDeleted.push(...pruned.itemsDeleted);
+      report.retention.doneRequestsDeleted.push(...pruned.doneRequestsDeleted);
     }
   } catch (error: unknown) {
     db?.close();

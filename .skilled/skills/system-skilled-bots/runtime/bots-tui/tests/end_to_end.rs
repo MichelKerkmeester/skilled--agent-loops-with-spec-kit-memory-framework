@@ -840,7 +840,8 @@ fn tx_23_a_piped_screen_writes_no_colour() {
 /// screen was started with the flag.
 #[test]
 fn tx_26_help_names_the_mouse_when_the_app_starts_with_the_flag() {
-    // Tall enough for every group help lists, the mouse group last but one.
+    // Tall enough for the groups help lists, the mouse group last but one, which the composer's
+    // own theme, health and menu keys push past the first page.
     let (cols, rows) = (80u16, 90u16);
     for mouse in [true, false] {
         let fx = common::fixture::fixture(&format!("e2e-help-mouse-{mouse}"), "ok");
@@ -856,6 +857,7 @@ fn tx_26_help_names_the_mouse_when_the_app_starts_with_the_flag() {
             assert_eq!(app.handle(Msg::Resize { cols, rows }), None);
             assert_eq!(app.handle(Msg::Key(Key::Char('?'))), None);
             assert!(app.state.help.is_some(), "help did not open");
+            assert_eq!(app.handle(Msg::Key(Key::PageDown)), None);
             app.draw();
         }
         let drawn = buffer_rows(&terminal, cols, rows).join("\n");

@@ -59,7 +59,7 @@ The machine router, its intent signals and its resource map live in
 
 - Say that a first install is held disabled until `bots enable`.
 - Say when an install would cap a declared `danger-full-access` sandbox, and name `--full-access` as the grant that keeps it.
-- Confirm before an install, because it writes and loads a launchd agent.
+- Confirm before an install run under `:confirm`, because it writes and loads a launchd agent, and choosing `:auto` is the approval that skips that confirm.
 
 ### NEVER
 

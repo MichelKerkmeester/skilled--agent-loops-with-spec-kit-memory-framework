@@ -129,7 +129,8 @@ describe('rejected definitions', () => {
     expect(parseDefinition('no frontmatter')).toMatchObject({ ok: false, reason: 'missing-frontmatter' });
     expect(parseDefinition('---\nid: [unclosed\n---\nbody')).toMatchObject({ ok: false, reason: 'frontmatter-invalid' });
     expect(parseDefinition('---\n- a list\n---\nbody')).toMatchObject({ ok: false, reason: 'frontmatter-invalid' });
-    expect(readDefinition(join(FIXTURES, 'absent.md'))).toMatchObject({ ok: false, reason: 'definition-unreadable' });
+    expect(readDefinition(join(FIXTURES, 'absent.md'))).toMatchObject({ ok: false, reason: 'definition-missing', detail: 'ENOENT' });
+    expect(readDefinition(FIXTURES)).toMatchObject({ ok: false, reason: 'definition-unreadable', detail: 'EISDIR' });
   });
 
   it('validates delivery, budget and posture values', () => {

@@ -12,7 +12,6 @@ use ratatui::Terminal;
 // The resize line's words, read by the resize cases that compare a drawn row against them.
 use bots_tui::ids::{BotId, ItemId, Surface, Tab};
 use bots_tui::keys::{self, Action, Cond, Context, FooterLine, Key, KeyMatch, Row, When};
-use bots_tui::layout::frame::TOO_SMALL;
 use bots_tui::model::{
     parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, LastRun, ListenerRow, Routine,
     RunState, StatusLastRun, StatusPayload, StatusRow,
@@ -66,6 +65,18 @@ fn shell(cols: u16, rows: u16) -> State {
             ..Remote::default()
         },
         inbox: Remote {
+            last_ok_at: Some(now),
+            ..Remote::default()
+        },
+        activity: Remote {
+            last_ok_at: Some(now),
+            ..Remote::default()
+        },
+        routines: Remote {
+            last_ok_at: Some(now),
+            ..Remote::default()
+        },
+        chat: Remote {
             last_ok_at: Some(now),
             ..Remote::default()
         },
@@ -433,12 +444,20 @@ fn ui_02_question_mark_on_chat_opens_help_and_a_second_closes_it() {
     let drawn = draw(&state, 80, 70).join("\n");
     // The panel carries no title, so the sections only the Chat tab lists are what says whose
     // keys it draws.
-    for text in ["Enter type", "b bot", "Typing a message", "Choosing a bot"] {
+    for text in ["Enter type", "b bot", "Typing a message"] {
         assert!(
             drawn.contains(text),
             "the panel does not draw {text:?}:\n{drawn}"
         );
     }
+    // The composer's own theme, health and menu keys sit in the first group, so the group that
+    // closes the list takes a page of its own.
+    assert!(press(&mut state, Key::PageDown).is_empty());
+    let paged = draw(&state, 80, 70).join("\n");
+    assert!(
+        paged.contains("Choosing a bot"),
+        "the panel does not draw the last group:\n{paged}"
+    );
 
     assert!(press(&mut state, Key::Enter).is_empty());
     assert!(state.help.is_some(), "Enter closed the panel");
@@ -676,7 +695,7 @@ fn too_small_draws_resize_line_only() {
     for (cols, rows) in [(23, 8), (24, 7)] {
         let mut state = shell(cols, rows);
         let drawn = draw(&state, cols, rows);
-        assert_eq!(drawn[0], TOO_SMALL, "at {cols}x{rows}");
+        assert_eq!(drawn[0].trim_end(), "Too small · Ctrl+D exit");
         for row in &drawn[1..] {
             assert_eq!(row, "", "at {cols}x{rows}");
         }
@@ -697,10 +716,33 @@ fn too_small_draws_resize_line_only() {
             }
             let state = shell(cols, rows);
             let drawn = draw(&state, cols, rows);
-            let expected: String = TOO_SMALL.chars().take(usize::from(cols)).collect();
-            assert_eq!(drawn[0], expected.trim_end(), "at {cols}x{rows}");
+            let expected = if cols >= 23 {
+                "Too small · Ctrl+D exit"
+            } else {
+                "Ctrl+D exit"
+            };
+            let shown: String = expected.chars().take(usize::from(cols)).collect();
+            assert!(
+                drawn[0].starts_with(shown.trim_end()),
+                "at {cols}x{rows}: {:?}",
+                drawn[0]
+            );
         }
     }
+}
+
+/// An empty Inbox names the keys that still act, but no open or selection keys.
+#[test]
+fn empty_inbox_footer_omits_list_keys() {
+    let state = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 24)
+    };
+    let drawn = draw(&state, 80, 24);
+    assert!(!drawn[23].contains("Enter open"), "{}", drawn[23]);
+    assert!(!drawn[23].contains("↑↓ select"), "{}", drawn[23]);
+    assert!(drawn[23].contains("Alt+1..4 tabs"), "{}", drawn[23]);
+    assert!(drawn[23].contains("? help"), "{}", drawn[23]);
 }
 
 /// The strip ends on the age of the newest read rather than a bot count, because the bots column
@@ -4632,6 +4674,7 @@ fn tx_26_a_chat_failure_draws_on_the_notice_row() {
             source: Source::ChatSend,
             text: "bots-ui: chat refused".to_string(),
         });
+        send.chat_view.notice_target = Some((BotId("hello".to_string()), None));
         let frame = draw(&send, cols, 24);
         let notice = above_composer(&frame);
         assert!(frame[notice].contains("Enter sends it again"), "{cols}");

@@ -6,9 +6,9 @@
 // identity. The shared resolver returns null for a repository with no
 // remote, and two such repositories would then collide on one key. This
 // module adds the declared identity from bots/config.json on top of the
-// shared resolver, and the identity an installed job pins above both, and
-// turns "no answer" into a refusal, never a fallback path, so two unknown
-// repositories can never share state.
+// shared resolver. An installed job keeps its pin for its own state lookup;
+// the invoking shell is checked separately so a leftover pin cannot redirect
+// a command into another repository's folders.
 
 import { IDENTITY_PATTERN, readRepoConfig, repositoryIdentity } from './repo-config.js';
 
@@ -22,9 +22,8 @@ import type { RepoConfig, Result } from './repo-config.js';
 export type IdentitySource = 'job' | 'config' | 'env' | 'origin';
 
 /**
- * The identity an installed job carries in its own environment. It outranks
- * the checkout's `bots/config.json`, which a run with checkout write access
- * could edit to move every lookup under another identity's empty folders.
+ * The identity an installed job carries in its own environment. It keeps
+ * resolving that job's state if the checkout identity changes after install.
  */
 export const PINNED_IDENTITY_ENV = 'SKILLED_BOTS_IDENTITY';
 
@@ -49,16 +48,16 @@ export interface IdentityInput {
 // ───────────────────────────────────────────────────────────────────
 
 /**
- * Resolve a checkout's identity: the one an installed job pinned, then the
- * declared config field, then the environment and the origin remote through
- * the shared resolver. A pinned value that is not `owner/name` is refused
- * rather than skipped, so a damaged job never falls back to the checkout.
+ * Resolve the identity used to access state. An installed job's pin takes
+ * precedence over the checkout config, and a pinned value that is not
+ * `owner/name` is refused rather than skipped.
  *
  * @param input - Checkout root, its config and the environment.
- * @returns The identity and where it came from, or the refusal `identity-unknown`.
+ * @returns The identity and where it came from, or an identity refusal.
  */
 export function resolveIdentity(input: IdentityInput): Result<ResolvedIdentity> {
-  const pinned = (input.env ?? process.env)[PINNED_IDENTITY_ENV]?.trim();
+  const env = input.env ?? process.env;
+  const pinned = env[PINNED_IDENTITY_ENV]?.trim();
   if (pinned) {
     if (!IDENTITY_PATTERN.test(pinned)) return { ok: false, reason: 'identity-unknown', detail: `${PINNED_IDENTITY_ENV} is not owner/name` };
     return { ok: true, value: { identity: pinned, source: 'job' } };
@@ -77,14 +76,38 @@ export function resolveIdentity(input: IdentityInput): Result<ResolvedIdentity> 
 }
 
 /**
- * The one guard install and enqueue call before they touch any state.
+ * Check the invoking shell's identity pin against the repository before a CLI
+ * operation or install can use it. Job contexts continue to resolve their own
+ * installed pin through `resolveIdentity`.
+ *
+ * @param input - Checkout root, its config and the shell environment.
+ * @returns A mismatch refusal, or success when the pin agrees or is unavailable.
+ */
+export function shellIdentityGuard(input: IdentityInput): Result<null> {
+  const env = input.env ?? process.env;
+  const pinned = env[PINNED_IDENTITY_ENV]?.trim();
+  if (!pinned || !IDENTITY_PATTERN.test(pinned)) return { ok: true, value: null };
+
+  const repository = input.config.identity ?? repositoryIdentity.currentRepository({ root: input.checkoutRoot, env }).identity;
+  if (repository === null || identityKey(pinned) === identityKey(repository)) return { ok: true, value: null };
+
+  return {
+    ok: false,
+    reason: 'identity-mismatch',
+    detail: `${PINNED_IDENTITY_ENV} is ${pinned} but this repository is ${repository}; unset ${PINNED_IDENTITY_ENV}, or set "identity" in bots/config.json`,
+  };
+}
+
+/**
+ * Resolve identity before state access, preserving an installed job's pin.
  *
  * It reads bots/config.json itself so no caller can skip the declared
- * identity, and it refuses while identity is unknown.
+ * identity, and it refuses while identity is unknown. Shell pin mismatches
+ * are checked separately at the CLI and install boundaries.
  *
  * @param checkoutRoot - The repository checkout the caller acts for.
  * @param env - The environment; defaults to process.env.
- * @returns The identity, or a refusal (`identity-unknown`, or a config refusal).
+ * @returns The identity, or an identity or config refusal.
  */
 export function identityGuard(checkoutRoot: string, env: NodeJS.ProcessEnv = process.env): Result<ResolvedIdentity> {
   const config = readRepoConfig(checkoutRoot);

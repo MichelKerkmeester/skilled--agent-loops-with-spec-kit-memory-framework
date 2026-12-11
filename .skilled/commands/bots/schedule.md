@@ -1,6 +1,6 @@
 ---
 description: Preview, install or remove a cron bot's schedule or a listener, daemon, tunnel, intake or drain job, or enable, disable, pause or resume a bot. :auto/:confirm.
-argument-hint: "<preview|install|uninstall|enable|disable|pause|resume> <bot-id|drain|listen:<channel>|daemon:signal|tunnel:whatsapp|intake:<provider>> [--repo <path>] [--full-access] [--port <n>] [--team <id>] [:auto|:confirm]"
+argument-hint: "<preview|install|uninstall|enable|disable|pause|resume> <bot-id|drain|listen:<channel>|daemon:signal|tunnel:whatsapp|intake:<provider>> [--repo <path>] [--skilled-tree <path>] [--full-access] [--port <n>] [--team <id>] [:auto|:confirm]"
 allowed-tools: Read, Bash, Grep, Glob
 ---
 
@@ -16,7 +16,7 @@ The reserved id `drain` names this repository's queue-drain job. The id `intake:
 
 The id `listen:<channel>` names one bot channel's kept-alive listener job, on install, uninstall, enable and disable. The channel is telegram, slack, signal or whatsapp, and any other name is refused `listen-channel-invalid`. The id `daemon:signal` names the Signal daemon job and `tunnel:whatsapp` names the WhatsApp tunnel job, and both take the same four verbs. A plain install of either pins the host tool found on PATH, so an install with no tool, or a tunnel with no recorded kind, is refused `tool-path-invalid` or `tunnel-kind-invalid` and names `bots channel setup <channel>`.
 
-Four optional flags pass through to the workflow. `--repo <path>` names the consumer checkout. `--full-access` applies to `schedule install` only: it keeps a definition's danger-full-access sandbox instead of capping it to workspace-write, and it needs a tty. `--port <n>` applies to `schedule install intake:<provider>` only, from 1024 to 65535. `--team <id>` applies to `schedule install intake:clickup` only and names the ClickUp team its poll reads.
+Five optional flags pass through to the workflow. `--repo <path>` names the consumer checkout. `--skilled-tree <path>` names the primary Skilled checkout for `schedule install` and is passed only when the operator supplies it. `--full-access` applies to `schedule install` only: it keeps a definition's danger-full-access sandbox instead of capping it to workspace-write, and it needs a tty. `--port <n>` applies to `schedule install intake:<provider>` only, from 1024 to 65535. `--team <id>` applies to `schedule install intake:clickup` only and names the ClickUp team its poll reads.
 
 ---
 

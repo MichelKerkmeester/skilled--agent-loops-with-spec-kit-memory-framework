@@ -304,6 +304,46 @@ describe('needs-you rows', () => {
     // The read re-read the runs and the items, so nothing is left stale.
     expect(cleared.staleIdentities).toEqual([]);
   });
+
+  it('ends a needs-you line with the delivery state of its run', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, {
+      identity: 'acme/tool',
+      botId: 'asker',
+      runId: 'd1',
+      dispatchedAt: at(1),
+      repositoryPath: checkout,
+      skilledTree: world.skilledTree,
+      exit: { reason: 'awaiting-decision', class: 'operator', needsYouItemId: 'd1' },
+      delivery: [{ channel: 'desktop', target: 'desktop:oncall', state: 'failed', evidence: 'osascript exit 1' }],
+    });
+    writeStatusItem(world.stateRoot, { identity: 'acme/tool', botId: 'asker', id: 'd1', createdAt: at(1), expiresAt: '2026-12-30T00:00:00.000Z' });
+    const now = new Date('2026-11-23T12:00:00Z');
+    rebuild(world, now);
+    const line = formatStatus(report(world, { now })).find((candidate) => candidate.startsWith(`needs-you\tacme/tool\tasker\titem d1\t`));
+    expect(line?.split('\t').at(-1)).toBe('delivery desktop:failed');
+  });
+
+  it('adds no delivery part to a needs-you line whose run delivered nothing', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, {
+      identity: 'acme/tool',
+      botId: 'asker',
+      runId: 'd2',
+      dispatchedAt: at(1),
+      repositoryPath: checkout,
+      skilledTree: world.skilledTree,
+      exit: { reason: 'awaiting-decision', class: 'operator', needsYouItemId: 'd2' },
+      delivery: [],
+    });
+    writeStatusItem(world.stateRoot, { identity: 'acme/tool', botId: 'asker', id: 'd2', createdAt: at(1), expiresAt: '2026-12-30T00:00:00.000Z' });
+    const now = new Date('2026-11-23T12:00:00Z');
+    rebuild(world, now);
+    const line = formatStatus(report(world, { now })).find((candidate) => candidate.startsWith(`needs-you\tacme/tool\tasker\titem d2\t`));
+    expect(line?.split('\t').at(-1)).toBe('see bots inbox');
+  });
 });
 
 // ───────────────────────────────────────────────────────────────────
@@ -638,6 +678,7 @@ describe('working place', () => {
       state: 'needs-you',
       createdAt: '2026-11-25T21:12:04.000Z',
       expiresAt: '2026-11-26T21:12:04.000Z',
+      delivery: [],
     };
   }
 
@@ -926,40 +967,67 @@ describe('IO-13 status shows each listener and no bot row for it', () => {
 // Intake jobs
 // ───────────────────────────────────────────────────────────────────
 
+/** Write the install record an intake job leaves, so a status read finds the job installed. */
+function writeIntakeRecord(world: StatusWorld, identity: string, provider: string, checkout: string): string {
+  const tree = detectSkilledTree(checkout);
+  if (!tree.ok) throw new Error(tree.reason);
+  const label = buildIntakeLabel(identity, provider);
+  if (!label.ok) throw new Error(label.reason);
+  // An intake job is recorded like a bot job, so status must read the installer's own rule for which ids are bots.
+  const record: InstallRecord = {
+    schemaVersion: 1,
+    agent: 'intake',
+    botId: `intake:${provider}`,
+    identity,
+    labels: [label.value],
+    plistPaths: [],
+    checkoutRoot: realpathSync(checkout),
+    interpreter: process.execPath,
+    plistRunnerPath: tree.value.repoRunnerRealPath,
+    repoRunnerPath: tree.value.repoRunnerPath,
+    repoRunnerRealPath: tree.value.repoRunnerRealPath,
+    treeRoot: tree.value.treeRoot,
+    skilledTree: world.skilledTree,
+    skilledKind: tree.value.kind,
+    pinCommit: tree.value.pinCommit,
+    schedule: null,
+    hold: 'first-install',
+    installedAt: '2026-11-20T09:00:00.000Z',
+    enabledAt: null,
+  };
+  writeStateAtomic(installFile(world.stateRoot, identity, `intake.${provider}`), record);
+  return label.value;
+}
+
 describe('WF-09 status draws no bot row for an installed intake job', () => {
   it('draws no bot row for an installed intake:clickup job', () => {
     const world = statusWorld();
     const checkout = statusCheckout(world, 'acme/tool');
     fakeInstall(world, 'acme/tool', 'tick', checkout);
-    const tree = detectSkilledTree(checkout);
-    if (!tree.ok) throw new Error(tree.reason);
-    const label = buildIntakeLabel('acme/tool', 'clickup');
-    if (!label.ok) throw new Error(label.reason);
-    // An intake job is recorded like a bot job, so status must not draw a bot row for it.
-    const record: InstallRecord = {
-      schemaVersion: 1,
-      agent: 'intake',
-      botId: 'intake:clickup',
-      identity: 'acme/tool',
-      labels: [label.value],
-      plistPaths: [],
-      checkoutRoot: realpathSync(checkout),
-      interpreter: process.execPath,
-      plistRunnerPath: tree.value.repoRunnerRealPath,
-      repoRunnerPath: tree.value.repoRunnerPath,
-      repoRunnerRealPath: tree.value.repoRunnerRealPath,
-      treeRoot: tree.value.treeRoot,
-      skilledTree: world.skilledTree,
-      skilledKind: tree.value.kind,
-      pinCommit: tree.value.pinCommit,
-      schedule: null,
-      hold: 'first-install',
-      installedAt: '2026-11-20T09:00:00.000Z',
-      enabledAt: null,
-    };
-    writeStateAtomic(installFile(world.stateRoot, 'acme/tool', 'intake.clickup'), record);
+    writeIntakeRecord(world, 'acme/tool', 'clickup', checkout);
     rebuild(world);
     expect(bots(report(world)).map((row) => row.botId)).toEqual(['tick']);
+  });
+});
+
+describe('a dead intake job is noted', () => {
+  it('prints one note that names the job and the code launchd last exited with', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    const label = writeIntakeRecord(world, 'acme/tool', 'clickup', checkout);
+    world.prints.set(label, { status: 0, stdout: printOutput(label, { runs: '3', lastExit: '4' }), stderr: '' });
+    expect(formatStatus(report(world)).filter((line) => line.startsWith('note: intake:'))).toEqual([
+      'note: intake:clickup is loaded and its last run exited with code 4',
+    ]);
+  });
+
+  it('prints no note for a job that exited 0 and none for a job launchd does not hold', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    const clean = writeIntakeRecord(world, 'acme/tool', 'clickup', checkout);
+    writeIntakeRecord(world, 'acme/tool', 'linear', checkout);
+    world.prints.set(clean, { status: 0, stdout: printOutput(clean, { runs: '3', lastExit: '0' }), stderr: '' });
+    expect(formatStatus(report(world)).filter((line) => line.startsWith('note: intake:'))).toEqual([]);
   });
 });
 

@@ -15,6 +15,7 @@ import { routeOutcome } from '../lib/request-drain.js';
 import { buildRequest, eventDigest } from '../lib/request-record.js';
 import {
   claimRequest,
+  doneRequestsPastBound,
   enqueueRequest,
   finishRequest,
   pruneSeenMarkers,
@@ -140,30 +141,81 @@ describe('WF-11 quarantined requests are grouped by reason', () => {
     ]);
   });
 
+  it('does not list a reason file when its quarantined request is gone', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const sent = request('evt-orphaned-quarantine-reason');
+    const name = `${sent.id}.json`;
+    const record = {
+      name,
+      requestId: sent.id,
+      reason: 'retry-bound',
+      detail: null,
+      quarantinedAt: '2026-11-30T00:00:00.000Z',
+    };
+    writeFileSync(join(folders.quarantine, `${name}${REASON_SUFFIX}`), JSON.stringify(record));
+
+    expect(quarantineByReason(folders)).toEqual([]);
+  });
+
+  it('removes both quarantine files when a claimed request finishes', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const sent = request('evt-finish-quarantined-request');
+    const name = `${sent.id}.json`;
+    const record = {
+      name,
+      requestId: sent.id,
+      reason: 'retry-bound',
+      detail: null,
+      quarantinedAt: '2026-11-30T00:00:00.000Z',
+    };
+    writeFileSync(join(folders.claimed, name), JSON.stringify(sent));
+    writeFileSync(join(folders.quarantine, name), JSON.stringify(sent));
+    writeFileSync(join(folders.quarantine, `${name}${REASON_SUFFIX}`), JSON.stringify(record));
+
+    expect(finishRequest(folders, name).ok).toBe(true);
+    expect(foldersHolding(folders, name)).toEqual(['done']);
+    expect(existsSync(join(folders.quarantine, `${name}${REASON_SUFFIX}`))).toBe(false);
+  });
+
   it('sorts the groups by reason, not by file order', () => {
     const stateRoot = tempDir();
     const folders = queueFolders(stateRoot, IDENTITY);
     const entries = [
-      { name: 'rq-a.json', requestId: 'rq-a', reason: 'paused' },
-      { name: 'rq-b.json', requestId: 'rq-b', reason: 'disabled' },
-      { name: 'rq-c.json', requestId: 'rq-c', reason: 'held-needs-you' },
+      { sent: request('evt-rq-a'), reason: 'paused' },
+      { sent: request('evt-rq-b'), reason: 'disabled' },
+      { sent: request('evt-rq-c'), reason: 'held-needs-you' },
     ];
-    for (const { name, requestId, reason } of entries) {
-      const record = { name, requestId, reason, detail: null, quarantinedAt: '2026-11-30T00:00:00.000Z' };
+    for (const { sent, reason } of entries) {
+      const name = `${sent.id}.json`;
+      const record = {
+        name,
+        requestId: sent.id,
+        reason,
+        detail: null,
+        quarantinedAt: '2026-11-30T00:00:00.000Z',
+      };
+      writeFileSync(join(folders.quarantine, name), JSON.stringify(sent));
       writeFileSync(join(folders.quarantine, `${name}${REASON_SUFFIX}`), JSON.stringify(record));
     }
     expect(quarantineByReason(folders)).toEqual([
-      { reason: 'disabled', count: 1, requestIds: ['rq-b'] },
-      { reason: 'held-needs-you', count: 1, requestIds: ['rq-c'] },
-      { reason: 'paused', count: 1, requestIds: ['rq-a'] },
+      { reason: 'disabled', count: 1, requestIds: [entries[1].sent.id] },
+      { reason: 'held-needs-you', count: 1, requestIds: [entries[2].sent.id] },
+      { reason: 'paused', count: 1, requestIds: [entries[0].sent.id] },
     ]);
   });
 
   it('counts a reason file that does not parse under the unreadable reason, without throwing', () => {
     const stateRoot = tempDir();
     const folders = queueFolders(stateRoot, IDENTITY);
-    writeFileSync(join(folders.quarantine, `rq-torn.json${REASON_SUFFIX}`), 'torn');
-    expect(quarantineByReason(folders)).toEqual([{ reason: 'reason-unreadable', count: 1, requestIds: ['rq-torn'] }]);
+    const sent = request('evt-torn-quarantine-reason');
+    const name = `${sent.id}.json`;
+    writeFileSync(join(folders.quarantine, name), JSON.stringify(sent));
+    writeFileSync(join(folders.quarantine, `${name}${REASON_SUFFIX}`), 'torn');
+    expect(quarantineByReason(folders)).toEqual([
+      { reason: 'reason-unreadable', count: 1, requestIds: [sent.id] },
+    ]);
   });
 
   it('reads a quarantine folder that does not exist as empty and leaves it absent', () => {
@@ -253,6 +305,50 @@ describe('WF-18 seen marker prune', () => {
       ok: false,
       reason: 'seen-prune-age-invalid',
     });
+  });
+});
+
+describe('a bound on the done folder', () => {
+  /** Enqueue one request at a known time and run it to the done folder, under its request id. */
+  function finished(stateRoot: string, eventId: string, now: Date): string {
+    const built = buildRequest({ workflowId: 'review', source: 'webhook', eventId, target: { identity: IDENTITY, path: '/tmp/x' }, now });
+    if (!built.ok) throw new Error(built.reason);
+    const sent = enqueueRequest(stateRoot, built.value);
+    if (!sent.ok) throw new Error(sent.reason);
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const name = `${sent.value.requestId}.json`;
+    const claimed = claimRequest(folders, name);
+    if (!claimed.ok) throw new Error(claimed.reason);
+    const done = finishRequest(folders, name);
+    if (!done.ok) throw new Error(done.reason);
+    return name;
+  }
+
+  it('lists the oldest file past the bound and deletes nothing', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const names = ['evt-1', 'evt-2', 'evt-3'].map((eventId, index) => finished(stateRoot, eventId, new Date(Date.UTC(2026, 10, 20, 9, index))));
+    expect(readdirSync(folders.done)).toHaveLength(3);
+
+    expect(doneRequestsPastBound(folders, 2)).toEqual([names[0]]);
+    expect(readdirSync(folders.done)).toHaveLength(3);
+  });
+
+  it('lists nothing for a bound at or above the file count, for a file that does not read, and for a bound that is not a positive whole number', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+    finished(stateRoot, 'evt-1', new Date(Date.UTC(2026, 10, 20, 9, 0)));
+    expect(doneRequestsPastBound(folders, 1)).toEqual([]);
+    expect(doneRequestsPastBound(folders, 5)).toEqual([]);
+
+    // A file that does not parse is never listed, so a bound can never delete data it could not read.
+    finished(stateRoot, 'evt-2', new Date(Date.UTC(2026, 10, 20, 9, 1)));
+    writeFileSync(join(folders.done, 'junk.json'), '{not json');
+    expect(doneRequestsPastBound(folders, 2)).toEqual([]);
+
+    expect(doneRequestsPastBound(folders, 0)).toEqual([]);
+    expect(doneRequestsPastBound(folders, 1.5)).toEqual([]);
+    expect(doneRequestsPastBound(folders, Number.NaN)).toEqual([]);
   });
 });
 

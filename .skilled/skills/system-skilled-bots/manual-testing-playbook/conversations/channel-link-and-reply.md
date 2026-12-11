@@ -1,7 +1,7 @@
 ---
 title: "BOT-033 -- A link code needs a roster owner, and a terminal chat answers a prompt by number"
 description: "This scenario proves that a send to an unlinked chat is refused `channel-unlinked`, that `bots channel link telegram` refuses `channel-roster-missing` until the roster names an owner and then prints a six-digit code bound to that actor, and that a numbered reply on the terminal transport answers the parked prompt with the scope `once` and queues one resume."
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # BOT-033 -- A link code needs a roster owner, and a terminal chat answers a prompt by number
@@ -99,7 +99,7 @@ rm -rf "$W" && unset -f pbots items codes
 
 ### Turn 2 -- the link needs a roster
 
-- Expected: `bots: channel-roster-missing: add an owner first` and `exit=4`.
+- Expected: `bots: channel-roster-missing: add an owner first: run bots channel roster add <name> --role owner` and `exit=4`.
 
 ### Turn 3 -- the roster gains an owner
 
@@ -134,7 +134,7 @@ rm -rf "$W" && unset -f pbots items codes
 ### Expected
 
 - `bots: channel-unlinked: telegram:terminal-x; link it with bots channel link telegram` and `exit=4` on turn 1.
-- `bots: channel-roster-missing: add an owner first` and `exit=4` on turn 2.
+- `bots: channel-roster-missing: add an owner first: run bots channel roster add <name> --role owner` and `exit=4` on turn 2.
 - Six digits on turn 4 and the operator named as the code's actor on turn 5.
 - A numbered prompt on turn 6.
 - `"scope":"once"` on the item after turn 7.

@@ -319,18 +319,28 @@ pub(super) fn without_progress(stderr: &str) -> String {
         .join("\n")
 }
 
-/// The first stderr line the bots CLI wrote itself, which is the only one a warning may carry.
+/// The CLI stderr line the screen should carry, preferring a quarantine reason
+/// to an earlier warning.
 ///
-/// A send drains a run, and the run's executor writes stderr of its own that the CLI echoes onto
-/// the same stream. That chatter reports on a run that went through and reads like a warning, so
-/// the line a notice draws is picked by its prefix: every line the CLI speaks starts with
-/// `bots: `, while the executor speaks for itself.
+/// A send drains a run, and the executor's stderr is echoed onto the same stream. That chatter
+/// reads like a warning, so only CLI lines beginning with `bots: ` are candidates.
 pub(super) fn cli_line(stderr: &str) -> Option<String> {
-    stderr
-        .lines()
-        .map(str::trim)
-        .find(|line| line.starts_with("bots: "))
-        .map(str::to_string)
+    let mut first = None;
+
+    for line in stderr.lines().map(str::trim) {
+        if !line.starts_with("bots: ") {
+            continue;
+        }
+
+        if first.is_none() {
+            first = Some(line);
+        }
+        if line.contains(" quarantined: ") {
+            return Some(line.to_string());
+        }
+    }
+
+    first.map(str::to_string)
 }
 
 /// Runs one chat send to the bot's own conversation and waits for it with no deadline, because a bot run lasts as long as its own bound.
@@ -351,9 +361,9 @@ pub fn chat_send(program: &Program, bot: &BotId, text: &str) -> Result<ChatOk, C
 /// stdin as one line. Its stderr goes to a temporary file that is read after it exits, so no pipe
 /// reader has to outlive the screen. The file's name is removed as soon as the send holds it open,
 /// so a screen that quits or dies mid-send leaves nothing behind. The executor's own stderr is
-/// echoed onto that same file, so the line the warning carries is the CLI's own first line and
-/// never one a child wrote. A child that exits 6 saved the line and queued it behind a bot busy
-/// with another run, so that line comes back as the notice rather than a composed exit line.
+/// echoed onto that same file. Chat notices prefer a CLI `bots:` line over executor chatter. A
+/// child that exits 6 saved the line and queued it behind a bot busy with another run, so that
+/// line comes back as the notice rather than a composed exit line.
 ///
 /// # Errors
 ///
@@ -376,6 +386,10 @@ pub fn chat_send_in(
         &mut |_step: &str| {},
     )
 }
+
+/// The notice a parked send draws. The line waits on another run until the operator answers it,
+/// so the sentence names the key that reaches the waiting item rather than the CLI's own command.
+const WAITING_SENTENCE: &str = "This run waits on you: Alt+N opens the next waiting item.";
 
 /// Runs one chat send as `chat_send_in` does, watching it while it runs.
 ///
@@ -453,7 +467,13 @@ pub fn chat_send_watched(
         }),
         // A send that exits 6 saved its line and queued it behind a bot busy with another run, so
         // the CLI's own sentence is the notice the row draws and the exit line is never composed.
-        0 | 5 | 6 => Ok(ChatOk { code, warning: cli }),
+        // A send that exits 5 is parked behind a run that waits on the operator, so the screen
+        // names the key that reaches that run rather than relaying a shell command.
+        0 | 6 => Ok(ChatOk { code, warning: cli }),
+        5 => Ok(ChatOk {
+            code,
+            warning: Some(WAITING_SENTENCE.to_string()),
+        }),
         // Any other code composes its exit line from the same line, so the executor chatter that
         // stands before the CLI's own never becomes the failure.
         _ => Ok(ChatOk {

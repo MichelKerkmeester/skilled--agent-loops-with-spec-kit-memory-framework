@@ -539,6 +539,16 @@ pub(super) fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             _ => Vec::new(),
         },
         ChatMode::Typing => match action {
+            // A page moves the transcript and nothing else, so the words typed so far and the
+            // caret in them keep the place they had.
+            Action::PageUp => {
+                scroll_page(state, true);
+                Vec::new()
+            }
+            Action::PageDown => {
+                scroll_page(state, false);
+                Vec::new()
+            }
             Action::TypeChar(c) => {
                 let at = draft_byte(&state.chat_view.draft, state.chat_view.caret);
                 state.chat_view.draft.insert(at, c);
@@ -843,6 +853,15 @@ pub(super) fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
     }
 }
 
+/// The first five words of a line, joined by one space, so a refusal that went into no draft can
+/// name the line it refused without quoting all of it.
+fn first_words(text: &str) -> String {
+    text.split_whitespace()
+        .take(5)
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
 /// The status line a send draws when it removed hidden characters from the draft.
 pub(super) fn removed_notice(count: usize) -> String {
     if count == 1 {
@@ -905,6 +924,7 @@ pub fn on_chat_sent(
     if unsent {
         let note = restore_queued_text(state);
         restore_failed_text(state, &bot, conversation.as_ref(), text);
+        state.chat_view.notice_target = here.then(|| (bot.clone(), conversation.clone()));
         state.last_error = Some(StatusLine {
             source: Source::ChatSend,
             text: "stopped before it was sent".to_string(),
@@ -988,10 +1008,17 @@ pub fn on_chat_sent(
                 Some(warning) => {
                     // A line saved behind a busy bot waits rather than fails, and a reworded
                     // sentence must not change that, so the exit code names the line.
-                    let source = if ok.code == 6 {
+                    let waiting = matches!(ok.code, 5 | 6);
+                    let source = if waiting {
                         Source::ChatWaiting
                     } else {
                         Source::ChatSend
+                    };
+                    // A waiting line offers no resend key, so it names no conversation either.
+                    state.chat_view.notice_target = if waiting {
+                        None
+                    } else {
+                        here.then(|| (bot.clone(), conversation.clone()))
                     };
                     state.last_error = Some(StatusLine {
                         source,
@@ -1008,6 +1035,8 @@ pub fn on_chat_sent(
                                 if matches!(line.source, Source::ChatSend | Source::ChatWaiting)
                         )
                     {
+                        // The line goes, so the send it named goes with it.
+                        state.chat_view.notice_target = None;
                         state.last_error = None;
                     }
                 }
@@ -1048,10 +1077,23 @@ pub fn on_chat_sent(
                     reason: error.line.clone(),
                 });
             }
+            // A refusal that put the text into no draft here names the bot and the first words of
+            // the line, so the row says which line did not go out rather than a reason alone.
+            let said = if here {
+                error.line
+            } else {
+                format!(
+                    "{}: not sent: {}: {}",
+                    crate::state::bot_name(state, &bot.0),
+                    first_words(&text),
+                    error.line
+                )
+            };
             restore_failed_text(state, &bot, conversation.as_ref(), text);
+            state.chat_view.notice_target = here.then(|| (bot.clone(), conversation.clone()));
             state.last_error = Some(StatusLine {
                 source: Source::ChatSend,
-                text: error.line,
+                text: said,
             });
             if let Some(note) = note {
                 add_send_note(state, note);
@@ -1076,6 +1118,8 @@ pub(super) fn draft_for_send(state: &mut State) -> (String, usize) {
     ));
     removed += hidden;
     if removed > 0 {
+        // A removal notice reports no failure, so it names no send to ask for again.
+        state.chat_view.notice_target = None;
         state.last_error = Some(StatusLine {
             source: Source::ChatSend,
             text: removed_notice(removed),
@@ -1290,9 +1334,17 @@ pub(super) fn restore_queued_text(state: &mut State) -> Option<String> {
 
 /// Adds `note` to the send's status line, or makes it the line when the send drew none.
 pub(super) fn add_send_note(state: &mut State, note: String) {
-    let text = match &state.last_error {
-        Some(line) if line.source == Source::ChatSend => format!("{} · {note}", line.text),
-        _ => note,
+    let appended = match &state.last_error {
+        Some(line) if line.source == Source::ChatSend => Some(format!("{} · {note}", line.text)),
+        _ => None,
+    };
+    let text = match appended {
+        Some(text) => text,
+        None => {
+            // A note that makes the line names no send of its own, so it draws no resend key.
+            state.chat_view.notice_target = None;
+            note
+        }
     };
     state.last_error = Some(StatusLine {
         source: Source::ChatSend,

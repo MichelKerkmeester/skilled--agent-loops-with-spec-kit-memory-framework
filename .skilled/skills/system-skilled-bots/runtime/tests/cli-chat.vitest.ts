@@ -7,7 +7,7 @@
 // the paste.
 
 import { spawn, spawnSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -20,7 +20,7 @@ import { liveRunFiles } from '../lib/run-control.js';
 import { readRunRecord, STOPPED_BY_OPERATOR } from '../lib/run-record.js';
 import { setSecret } from '../lib/secrets.js';
 import { ensureIdentityState, identityStatePaths, writeStandingGrant } from '../lib/state-root.js';
-import { drain, records } from './queue-support.js';
+import { drain, entries, queueOf, records } from './queue-support.js';
 import { approveBots, botWorld, BOTS_CLI, commitAll, IDENTITY, stubReceipt, stubRunCount, waitFor, writeBot } from './runner-support.js';
 import { cleanupTemp, REAL_CHECKOUT } from './support.js';
 
@@ -346,6 +346,44 @@ describe('bots chat', () => {
     expect(messages).toHaveLength(2);
     expect(messages[0].role).toBe('human');
     expect(messages[0].text).toBe('one\ntwo\nthree');
+  }, 120_000);
+
+  it('leaves a line held behind a live claim of its conversation in the inbox and exits 6', () => {
+    const world = botWorld();
+    approveBots(world);
+
+    // A later line of a conversation waits for an earlier claim of that conversation, so the earlier
+    // line is planted as claimed with an owner that is alive. A claim read as orphaned would be
+    // quarantined instead, and the new line would run.
+    const earlier = enqueueFromCheckout(world.checkoutRoot, {
+      workflowId: 'manual-ok',
+      source: CHAT_SOURCE,
+      eventId: 'msg-20261210T090000Z-0a1b2c3d',
+      prompt: 'earlier',
+      conversationId: 'manual-ok',
+    }, world.env);
+    if (!earlier.ok) throw new Error(earlier.reason);
+    const folders = queueOf(world);
+    const earlierName = `${earlier.value.requestId}.json`;
+    renameSync(join(folders.inbox, earlierName), join(folders.claimed, earlierName));
+    writeFileSync(join(folders.claimed, `${earlierName}.owner.json`), `${JSON.stringify({ pid: process.pid, claimedAt: new Date().toISOString() })}\n`);
+
+    const held = chat(world, ['chat', 'manual-ok', '--message', 'hello']);
+    expect(held.status).toBe(6);
+    expect(held.stdout).toBe('');
+    expect(held.stderr).toContain('was not drained');
+    expect(records(world)).toHaveLength(0);
+    expect(entries(folders.inbox)).toHaveLength(1);
+  }, 120_000);
+
+  it('exits 1 and names its quarantine cause when the sent line is quarantined', () => {
+    const world = botWorld();
+    approveBots(world);
+
+    const failed = chat(world, ['chat', 'crash', '--message', 'go']);
+    expect(failed.status).toBe(1);
+    const causes = failed.stderr.split('\n').filter((line) => /^bots: \S+ quarantined: .+$/.test(line));
+    expect(causes).toHaveLength(1);
   }, 120_000);
 });
 

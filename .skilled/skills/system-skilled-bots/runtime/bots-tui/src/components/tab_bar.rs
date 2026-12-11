@@ -370,6 +370,18 @@ mod tests {
                 rows: items,
                 ..Remote::default()
             },
+            activity: Remote {
+                last_ok_at: Some(NOW - 12_000),
+                ..Remote::default()
+            },
+            routines: Remote {
+                last_ok_at: Some(NOW - 12_000),
+                ..Remote::default()
+            },
+            chat: Remote {
+                last_ok_at: Some(NOW - 12_000),
+                ..Remote::default()
+            },
             now: NOW,
             ..State::default()
         }

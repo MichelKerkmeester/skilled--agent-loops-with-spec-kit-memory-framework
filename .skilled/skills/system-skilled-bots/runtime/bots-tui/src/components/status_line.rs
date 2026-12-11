@@ -13,7 +13,7 @@ use ratatui::style::Style;
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::status_mark::marker;
-use crate::layout::chat::chat_notice;
+use crate::layout::chat::{chat_notice, chat_status_key};
 use crate::model::RunState;
 use crate::state::{Source, State};
 use crate::style::look::Look;
@@ -24,6 +24,10 @@ use crate::style::look::Look;
 
 /// The columns the failure mark and the blank after it take, which the failure line cannot use.
 const MARK_COLUMNS: usize = 2;
+
+/// The speaker the screen writes on a line it composed, which names where the line came from
+/// rather than what happened.
+const SPEAKER: &str = "bots-ui: ";
 
 // ───────────────────────────────────────────────────────────────────
 // 3. CORE LOGIC
@@ -107,6 +111,24 @@ fn with_rerun(state: &State, line: String, room: usize) -> String {
     }
 }
 
+/// The failure line with the resend label the notice row would carry, while the whole of it fits.
+///
+/// A body too short for the notice row draws the failed send here instead, so the key that sends
+/// the line again rides on this row. A clipped label is worse than none, so the line drops it
+/// rather than leaving the reader half a key.
+fn with_resend(state: &State, look: &Look, line: String, room: usize) -> String {
+    let Some(key) = chat_status_key(state) else {
+        return line;
+    };
+    let label = crate::state::notice_key_label(state, key);
+    let whole = format!("{line} {} {label}", look.glyph(|glyphs| glyphs.separator));
+    if UnicodeWidthStr::width(whole.as_str()) <= room {
+        whole
+    } else {
+        line
+    }
+}
+
 /// The bar end's leading cases as styled parts: the exit hint, a toast, the failure line and the
 /// warning the tab strip could not hold.
 ///
@@ -148,11 +170,11 @@ fn lead_parts(
         if crate::state::is_notice(line) {
             return Some(vec![(failure_text(state), look.role(|roles| roles.status))]);
         }
-        let text = with_rerun(
-            state,
-            failure_text(state),
-            width.saturating_sub(MARK_COLUMNS),
-        );
+        let room = width.saturating_sub(MARK_COLUMNS);
+        // A chat send that failed on a body too short for the notice row keeps its resend key
+        // here, and a re-run command belongs to a write the overlay explains, so one suffix shows.
+        let text = with_resend(state, look, failure_text(state), room);
+        let text = with_rerun(state, text, room);
         return Some(vec![
             (
                 look.glyph(|glyphs| glyphs.failed).to_string(),
@@ -170,6 +192,36 @@ fn lead_parts(
         look.role(|roles| roles.flag_stale)
     };
     Some(vec![(flag.to_string(), style)])
+}
+
+/// The parts with the `bots-ui:` speaker dropped while the line is wider than the room it has.
+///
+/// The clip keeps a line's head and cuts its tail, so the speaker would cost the reader the cause
+/// of the failure, which is the part to act on. A line that fits the room keeps its speaker.
+pub fn without_speaker(parts: Vec<(String, Style)>, room: usize) -> Vec<(String, Style)> {
+    let width: usize = parts
+        .iter()
+        .map(|(text, _)| UnicodeWidthStr::width(text.as_str()))
+        .sum();
+    if width <= room {
+        return parts;
+    }
+    let mut parts = parts;
+    // A failure draws its mark in a part of its own, so the speaker is not always the first one.
+    let Some(at) = parts
+        .iter()
+        .position(|(text, _)| text.trim_start().starts_with(SPEAKER))
+    else {
+        return parts;
+    };
+    let lead = if parts[at].0.starts_with(' ') {
+        " "
+    } else {
+        ""
+    };
+    let rest = parts[at].0.trim_start();
+    parts[at].0 = format!("{lead}{}", &rest[SPEAKER.len()..]);
+    parts
 }
 
 /// What the status bar draws at its right end: the exit hint, a toast, the newest failure, the
@@ -202,10 +254,10 @@ pub fn bar_text(state: &State, width: usize, look: &Look, overflow: Option<&str>
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::ids::{ItemId, Tab};
+    use crate::ids::{BotId, ItemId, Tab};
     use crate::keys::ExitKey;
     use crate::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, RunState};
-    use crate::state::{ExitHint, Overlay, Phase, Remote, Size, Source, StatusLine};
+    use crate::state::{ChatMode, ExitHint, Overlay, Phase, Remote, Size, Source, StatusLine};
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
 
@@ -419,5 +471,44 @@ mod tests {
             bar_text(&state, whole.len() + 2, &look(), None),
             format!("{mark} {line}")
         );
+    }
+
+    /// A state on the Chat tab with a failed send for the bot on screen, on a body of that height.
+    fn failed_send(rows: u16) -> State {
+        let bot = BotId("hello".to_string());
+        let mut state = State {
+            last_error: Some(StatusLine {
+                source: Source::ChatSend,
+                text: "bots: quota-spent".to_string(),
+            }),
+            size: Size { cols: 80, rows },
+            active_tab: Tab::Chat,
+            ..State::default()
+        };
+        state.chat_view.bot = Some(bot.clone());
+        state.chat_view.mode = ChatMode::Typing;
+        state.chat_view.draft = "ship it".to_string();
+        state.chat_view.notice_target = Some((bot, None));
+        state
+    }
+
+    /// A body too short for the notice row names the resend key on the status row, so the failed
+    /// send keeps the step that sends it again.
+    #[test]
+    fn a_short_body_names_the_resend_key() {
+        let look = look();
+        let mark = look.glyph(|glyphs| glyphs.failed);
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        assert_eq!(
+            row_of(80, &failed_send(10), None),
+            format!("{mark} bots: quota-spent {separator} Enter sends it again")
+        );
+    }
+
+    /// A framed body draws the failure on the notice row above the composer, so the status row
+    /// says nothing about it and names no key.
+    #[test]
+    fn a_framed_body_draws_no_status_row_copy() {
+        assert_eq!(row_of(80, &failed_send(24), None), "");
     }
 }

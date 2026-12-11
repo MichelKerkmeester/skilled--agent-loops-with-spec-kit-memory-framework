@@ -25,8 +25,8 @@ use bots_tui::model::{ConversationSummary, Message, Role, StatusPayload, StatusR
 use bots_tui::screens;
 use bots_tui::screens::chat::chat_pane;
 use bots_tui::state::{
-    ChatError, ChatMode, ChatSending, Effect, FailKind, Msg, Palette, Payload, Read, Size, Source,
-    State, StatusLine,
+    ChatError, ChatMode, ChatSending, Effect, FailKind, Msg, NoticeKey, Palette, Payload, Read,
+    Size, Source, State, StatusLine,
 };
 use bots_tui::style::look::{Look, Tier};
 use bots_tui::style::sheet::SHEET;
@@ -616,7 +616,7 @@ fn io_06_f106_a_send_stays_with_its_bot_when_the_operator_picks_another() {
         state.last_error,
         Some(StatusLine {
             source: Source::ChatSend,
-            text: line,
+            text: format!("hello: not sent: hi: {line}"),
         })
     );
 }
@@ -2962,6 +2962,41 @@ fn tx_26_a_scrolled_transcript_offers_jump_to_bottom() {
     }
 }
 
+/// The page keys read the transcript from a focused composer as they do at rest: `PgUp` moves the
+/// window up the conversation while the draft and its caret keep their place, and `PgDn` brings the
+/// window back to the newest line.
+#[test]
+fn composer_page_keys_scroll_and_keep_the_draft() {
+    let mut state = chat_in("rows", 80, 10);
+    update(&mut state, Msg::Key(Key::Enter));
+    for c in "ship it".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    assert_eq!(state.chat_view.mode, ChatMode::Typing);
+    assert_eq!(state.chat_view.draft, "ship it");
+    assert_eq!(state.chat_view.scroll_from_bottom, 0);
+    let caret = state.chat_view.caret;
+
+    update(&mut state, Msg::Key(Key::PageUp));
+    let paged = state.chat_view.scroll_from_bottom;
+    assert!(paged > 0, "PgUp scrolled nothing from the composer");
+    assert_eq!(
+        state.chat_view.mode,
+        ChatMode::Typing,
+        "PgUp took the focus from the composer"
+    );
+    assert_eq!(state.chat_view.draft, "ship it", "PgUp moved the draft");
+    assert_eq!(state.chat_view.caret, caret, "PgUp moved the caret");
+
+    update(&mut state, Msg::Key(Key::PageDown));
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "PgDn did not come back to the newest line"
+    );
+    assert_eq!(state.chat_view.draft, "ship it", "PgDn moved the draft");
+    assert_eq!(state.chat_view.caret, caret, "PgDn moved the caret");
+}
+
 /// Cmd-click or Ctrl-click on an `http` or `https` link in a reply asks to open it, a modified
 /// click on any other word opens nothing, and a plain click on the link selects nothing.
 #[test]
@@ -3981,6 +4016,87 @@ fn tx_06_a_failed_line_returns_only_to_the_conversation_it_was_sent_from() {
     assert_eq!(state.chat_view.draft, "hi");
 }
 
+/// The resend key sends whatever the draft holds, so a refused line keeps its key only on the
+/// conversation it was written for: another conversation shows the refusal without a key, and the
+/// key comes back with the conversation the draft belongs to.
+#[test]
+fn tx_06_a_failed_send_draws_no_resend_key_on_another_conversation() {
+    let refused = || ChatError {
+        kind: FailKind::Exit(2),
+        line: "bots: chat --message exited 2: nothing appended".to_string(),
+    };
+    let mut state = hello_sent();
+    update(
+        &mut state,
+        Msg::ChatSent {
+            bot: support::hello(),
+            conversation: None,
+            text: "hi".to_string(),
+            outcome: Err(refused()),
+        },
+    );
+    assert_eq!(
+        state.chat_view.draft, "hi",
+        "the failed line is back to send again"
+    );
+    let (_, key) = chat_notice(&state).expect("the notice row holds the refusal");
+    assert_eq!(
+        key,
+        Some(NoticeKey::Resend),
+        "the conversation it was written for keeps its key"
+    );
+
+    state.chat_view.conversation = Some("other".to_string());
+    let (line, key) = chat_notice(&state).expect("the notice row holds the refusal");
+    assert_eq!(
+        key, None,
+        "the key would send the shared draft into another conversation: {}",
+        line.text
+    );
+
+    state.chat_view.conversation = None;
+    let (_, key) = chat_notice(&state).expect("the notice row holds the refusal");
+    assert_eq!(
+        key,
+        Some(NoticeKey::Resend),
+        "the key comes back on the conversation the draft belongs to"
+    );
+}
+
+/// A refusal that landed while another bot was on screen put the line into no draft there, so its
+/// row names the bot and the first words of the line that did not go out.
+#[test]
+fn tx_06_a_refusal_on_another_bot_names_the_bot_and_the_first_words() {
+    let mut state = hello_sent();
+    state.chat_view.bot = Some(BotId("charlie".to_string()));
+    update(
+        &mut state,
+        Msg::ChatSent {
+            bot: support::hello(),
+            conversation: None,
+            text: "please check the weekly digest".to_string(),
+            outcome: Err(ChatError {
+                kind: FailKind::Exit(2),
+                line: "bots: chat --message exited 2: nothing appended".to_string(),
+            }),
+        },
+    );
+    assert_eq!(
+        state.last_error,
+        Some(StatusLine {
+            source: Source::ChatSend,
+            text:
+                "hello: not sent: please check the weekly digest: bots: chat --message exited 2: \
+                   nothing appended"
+                    .to_string(),
+        })
+    );
+    assert_eq!(
+        state.chat_view.draft, "",
+        "another bot's draft took no line"
+    );
+}
+
 /// The quit hint says a queued line is not sent, so a second exit press never drops it unseen.
 #[test]
 fn tx_06_the_quit_hint_names_a_queued_line_it_drops() {
@@ -4046,6 +4162,7 @@ fn tx_06_a_click_on_the_queued_line_focuses_the_composer_and_the_notice_keeps_it
         source: Source::ChatSend,
         text: "bots: chat --message exited 2: refused".to_string(),
     });
+    state.chat_view.notice_target = Some((support::hello(), None));
     let frame = draw_frame(&state, 80, 24);
     let notice = frame
         .iter()

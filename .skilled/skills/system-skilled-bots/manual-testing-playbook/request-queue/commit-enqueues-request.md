@@ -1,7 +1,7 @@
 ---
 title: "BOT-025 -- A commit in an opted-in repository queues one request and never runs a bot"
 description: "This scenario validates the post-commit enqueue leg for `BOT-025`. It focuses on one request per commit for a git-hook bot, and on a commit inside a bot run or with the leg switched off queuing nothing."
-version: 1.0.1.0
+version: 1.0.3.0
 ---
 
 # BOT-025 -- A commit in an opted-in repository queues one request and never runs a bot
@@ -27,8 +27,8 @@ Operators run the exact prompt and command sequence for `BOT-025` and confirm th
 - Objective: Prove one commit queues exactly one `git-commit` request for the git-hook bot without running it, and that the run marker and the off switch each stop the leg.
 - Real user request: `Queue a review run for my bot every time I commit, but never let a commit wait on the bot.`
 - Prompt: `Queue a review run for my bot every time I commit, but never let a commit wait on the bot.`
-- Expected execution process: build a trusted throwaway checkout whose toolchain links to this repository, commit once through the real hook, read the inbox, commit once inside a simulated run and once with the leg off, count the inbox again, then remove the world.
-- Expected signals: every commit prints `exit=0`. The inbox holds 1 request after the first commit, its `source` is `git-commit` and its `idempotencyKey` is `git-commit:` plus the printed HEAD sha. The inbox still holds 1 after the two later commits, and no run record exists.
+- Expected execution process: build a trusted throwaway checkout whose toolchain links to this repository, commit once through the real hook, read the inbox, commit once inside a simulated run and once with the leg off, count the inbox again, then commit in a second opted-in checkout with no resolvable identity and read its stderr.
+- Expected signals: every commit prints `exit=0`. The inbox holds 1 request after the first commit. Its `source` is `git-commit` and its `idempotencyKey` is `git-commit:` plus the printed HEAD sha. The inbox still holds 1 after the two later commits and no run record exists. The no-identity commit prints one `bots:` refusal line with its non-zero CLI exit and the `SYSTEM_BOTS_ENQUEUE_DISABLED=1` off switch, then prints `exit=0`.
 - Desired user-visible outcome: the operator sees each commit finish at once and one queued request waiting for the drain.
 - Pass/fail: PASS if the first commit queues one request keyed on its sha, the two later commits queue nothing and no record exists. FAIL if a commit exits non-zero, the first commit queues zero or two requests, a later commit queues one, or a run record appears.
 
@@ -78,6 +78,26 @@ pcommit SYSTEM_BOTS_ENQUEUE_DISABLED=1
 ls "$INBOX" | wc -l
 # 5. Nothing ran: no run record exists.
 find "$W/state" -path '*/records/*' -type f | wc -l
+# 6. A second trusted opted-in checkout has no identity, so its refusal is reported while the commit succeeds.
+R="$W/refused"
+git init -q "$R"
+mkdir -p "$R/.skilled/skills/system-spec-kit" "$R/.skilled/bin" "$R/.skilled/hooks/shared" "$R/.skilled/scripts/git-hooks/lib" "$R/bots/pb-refuse"
+printf -- '---\nname: system-spec-kit\n---\n' > "$R/.skilled/skills/system-spec-kit/SKILL.md"
+ln -s "$REPO_ROOT/.skilled/bin/bots.cjs" "$R/.skilled/bin/bots.cjs"
+ln -s "$REPO_ROOT/.skilled/hooks/shared/hook-flags.sh" "$R/.skilled/hooks/shared/hook-flags.sh"
+ln -s "$REPO_ROOT/.skilled/scripts/git-hooks/lib/autostash-orphan-guard.sh" "$R/.skilled/scripts/git-hooks/lib/autostash-orphan-guard.sh"
+printf '{"gitHookTrigger": true}\n' > "$R/bots/config.json"
+printf -- '---\nid: pb-refuse\ntrigger: {kind: git-hook}\nruntime: {kind: cli-codex}\nisolation: shared\n---\nReview the commit.\n' > "$R/bots/pb-refuse/BOT.md"
+printf 'seed\n' > "$R/file.txt"
+git -C "$R" -c user.email=playbook@example.invalid -c user.name=playbook add -A
+git -C "$R" -c user.email=playbook@example.invalid -c user.name=playbook -c core.hooksPath=/dev/null commit -q -m seed
+git -C "$R" config --local skilled.trustRepoHooks true
+printf 'refused\n' >> "$R/file.txt"
+git -C "$R" add file.txt
+env HOME="$W/acct" SKILLED_BOTS_STATE_ROOT="$W/refused-state" GIT_CONFIG_NOSYSTEM=1 git -C "$R" -c core.hooksPath="$W/hooks" -c user.email=playbook@example.invalid -c user.name=playbook commit -m refused > "$W/refused.stdout" 2> "$W/refused.stderr"
+echo "exit=$?"
+cat "$W/refused.stderr"
+grep -c '^bots:' "$W/refused.stderr"
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pcommit
 ```
@@ -90,6 +110,7 @@ rm -rf "$W" && unset -f pcommit
 - The commit with `SKILLED_BOT_RUN_ID=run-1`: `exit=0`. The commit with `SYSTEM_BOTS_ENQUEUE_DISABLED=1`: `exit=0`.
 - The second inbox count is still `1`.
 - The run record count is `0`.
+- The no-identity commit prints exactly one line that starts `bots: enqueue refused for this commit (exit <non-zero>)`, includes the CLI detail and ends `Set SYSTEM_BOTS_ENQUEUE_DISABLED=1 to switch this leg off.`. The commit prints `exit=0` and `grep -c '^bots:'` prints `1`.
 
 ### Evidence
 
@@ -97,8 +118,8 @@ Every command's output with its exit, both inbox counts, the two `grep` lines wi
 
 ### Pass / Fail
 
-- **Pass**: the first commit queues one `git-commit` request keyed on its sha, the two later commits queue nothing, every commit exits 0 and no run record exists.
-- **Fail**: a commit exits non-zero, the first inbox count is not `1`, the key does not match the sha, the second count is above `1` or a run record exists.
+- **Pass**: the first commit queues one `git-commit` request keyed on its sha, the two later commits queue nothing, every commit exits 0, no run record exists and the no-identity commit prints exactly one refusal line with the off switch.
+- **Fail**: a commit exits non-zero, the first inbox count is not `1`, the key does not match the sha, the second count is above `1`, a run record exists or the refusal line is missing, duplicated or lacks the off switch.
 - **Skip**: only when node or git is unavailable, or the repository path itself contains an executor word, naming that blocker.
 
 ### Failure Triage

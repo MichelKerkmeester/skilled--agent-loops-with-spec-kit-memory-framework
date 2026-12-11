@@ -1,0 +1,29 @@
+{
+  "specFolder": "system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme",
+  "description": "Port the Claude dark and Claude light color systems into the bots terminal screen sheet, replacing today's dark and light inks",
+  "keywords": [
+    "port",
+    "claude",
+    "dark",
+    "light",
+    "color",
+    "systems",
+    "bots",
+    "terminal",
+    "screen",
+    "sheet",
+    "replacing",
+    "today",
+    "inks"
+  ],
+  "lastUpdated": "2026-12-11T15:40:55.682Z",
+  "specId": "013",
+  "folderSlug": "claude-dark-theme",
+  "parentChain": [
+    "system-skilled-bots",
+    "005-bots-refinement-research"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

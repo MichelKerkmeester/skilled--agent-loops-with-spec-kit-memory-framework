@@ -344,7 +344,7 @@ fn every_row_has_a_label() {
             "shell row {key:?} sits in {context:?}"
         );
     }
-    assert_eq!(SHELL_ROWS.len(), 67);
+    assert_eq!(SHELL_ROWS.len(), 68);
 }
 
 /// Alt plus a digit selects the tab that digit numbers, on the main and the inbox stacks.
@@ -876,7 +876,7 @@ fn shell_split_sits_before_the_main_quit_keys() {
 /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
 #[test]
 fn chat_rows_keep_their_count() {
-    assert_eq!(CHAT_ROWS.len(), 59);
+    assert_eq!(CHAT_ROWS.len(), 64);
     assert_eq!(
         CHAT_ROWS
             .iter()
@@ -889,7 +889,7 @@ fn chat_rows_keep_their_count() {
             .iter()
             .filter(|row| row.context == Context::Chat)
             .count(),
-        48
+        53
     );
     let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
     let shell: Vec<&'static str> = SHELL_ROWS
@@ -914,4 +914,33 @@ fn chat_rows_keep_their_count() {
 #[test]
 fn the_inbox_key_reads_the_key_table() {
     assert_eq!(super::inbox_key(), "Alt+2");
+}
+
+/// A composer that types resolves against its own context alone, so the theme, health and palette
+/// pages stay one key away while a line is being written.
+#[test]
+fn the_composer_binds_theme_health_and_palette_keys() {
+    // A 0x0 size is the too-small context, where only Ctrl+D is bound, so the size is set here.
+    let mut state = crate::state::State {
+        size: crate::state::Size { cols: 80, rows: 24 },
+        active_tab: Tab::Chat,
+        ..crate::state::State::default()
+    };
+    state.chat_view.mode = crate::state::ChatMode::Typing;
+    let stack = crate::state::context_stack(&state);
+    assert_eq!(stack, vec![Context::Chat]);
+    let cond = crate::state::cond(&state);
+    assert!(cond.typing, "the composer is not typing");
+    assert_eq!(
+        resolve(&stack, &Key::Alt('t'), &cond),
+        Some(Action::OpenThemes)
+    );
+    assert_eq!(
+        resolve(&stack, &Key::Alt('s'), &cond),
+        Some(Action::OpenHealth)
+    );
+    assert_eq!(
+        resolve(&stack, &Key::Ctrl('p'), &cond),
+        Some(Action::OpenPalette)
+    );
 }

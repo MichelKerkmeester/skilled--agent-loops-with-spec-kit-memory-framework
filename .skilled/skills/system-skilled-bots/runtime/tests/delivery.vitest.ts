@@ -233,11 +233,14 @@ describe('IO-21 fatigue threshold through the runner', () => {
     const world = botWorld();
     writeConfig(world.checkoutRoot, { identity: IDENTITY, fatigueThreshold: 2 });
     writeBot(world, 'notify-crash', bot('notify-crash', '{targets: [desktop:team], onFailure: [desktop:oncall]}', 'STUB:exit=4\n'));
-    const { senders } = stubSender(() => ({ outcome: 'attempted', evidence: null }));
+    const { messages, senders } = stubSender(() => ({ outcome: 'attempted', evidence: null }));
     const first = await runBot(world.input('notify-crash', { senders }));
     const second = await runBot(world.input('notify-crash', { senders }));
     for (const outcome of [first, second]) expect(outcome.kind).toBe('failed');
 
+    // The failure that stops the bot tells its declared failure targets, so the channel hears the stop.
+    expect(messages).toHaveLength(2);
+    expect(messages[1]?.target).toBe('desktop:oncall');
     expect(readSwitch(world.stateRoot, IDENTITY, 'notify-crash', 'disabled')).not.toBeNull();
     const open = listNeedsYouItems(world.stateRoot, IDENTITY).items.filter((listing) => listing.state === 'open');
     expect(open).toHaveLength(1);

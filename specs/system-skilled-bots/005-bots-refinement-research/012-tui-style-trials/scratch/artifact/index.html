@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bots TUI style trials</title>
+<meta name="claude:search" content="A comparison page of six color styles, one shown as a dark theme, tried on a terminal app's real screens, with five screenshots per style and a verdict for each. Pick a style and a screen to view the frame large, or compare one screen across every style side by side. Looks like a design review board for a terminal user interface.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Spectral:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--soft:light-dark(#5b5d66,#a3a5b3);--line:light-dark(#e2e3e8,#262838);--blue:light-dark(#1d2bd8,#8f98ff);--pass:light-dark(#0f7a4a,#3fd58f);--warn:light-dark(#9a5b00,#f2b44a);--fail:light-dark(#c02020,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.05;margin:0 0 12px}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:clamp(24px,3vw,34px)}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:17px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.stage img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;margin-top:16px}
+.sw{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft)}
+.sw span{display:inline-flex;align-items:center;gap:6px}
+.chip{width:22px;height:22px;border-radius:4px;border:1px solid var(--line)}
+.verdict{font-weight:600}
+.verdict.pass{color:var(--pass)}.verdict.warn{color:var(--warn)}.verdict.fail{color:var(--fail)}
+a{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.grid figure{margin:0}
+.grid img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line);cursor:zoom-in}
+.grid figcaption{font-size:14px;margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bars{display:grid;gap:10px;margin-top:20px;max-width:760px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;border-radius:3px}
+.note{font-size:13px;color:var(--soft)}
+@media(max-width:600px){.meta{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7em minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1>Six styles applied by their own rules: Oxide, Warp and Cursor read cleanest</h1>
+<p class="lede">Six DESIGN.md color systems from the sk-design styles library, applied to throwaway builds of the bots terminal screen and captured on five real screens each. Each style follows its own DESIGN.md: grey interfaces stay grey, accents stay where the style allows them, and every state keeps its own hue. Only color values changed; layout, text and glyphs are today’s. Claude is shown as a dark theme.</p>
+<div class="bars" id="bars"></div>
+<p class="note" style="margin-top:14px">Bar length shows how many of the four state signals (focus, working, needs you, failed) stay clearly distinct in the captured frames.</p>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+<h2>One style, one screen</h2>
+<div class="row" id="styles" role="group" aria-label="Style"></div>
+<div class="row" id="screens" role="group" aria-label="Screen"></div>
+<div class="stage"><img id="big" alt=""></div>
+<div class="meta">
+<div><p id="why"></p><div class="sw" id="sw"></div></div>
+<div id="links" style="font-size:14px;text-align:end"></div>
+</div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+<h2 id="cmpTitle">Compare one screen across every style</h2>
+<div class="row" id="screens2" role="group" aria-label="Screen to compare"></div>
+<div class="grid" id="grid"></div>
+<p class="note" style="margin-top:20px">Captured 2026-12-11 at the truecolor tier on each style's own page and panel colors. Every text color passes 4.5:1 contrast on its background. The 16-color, 256-color and mono themes were not changed. Every style in the library is flagged rights unknown, so these are color references, not brand copies.</p>
+</div></section>
+
+<script>
+{
+const styles=[
+ {k:'00-today',n:'Today',v:'Baseline',c:'',s:4,why:'The shipped look: pale blue #afd7ff marks focus and running work, salmon marks what needs you, red marks a failure.',page:'#1e1e1e',sw:[['focus','#afd7ff'],['needs you','#d78787'],['failed','#e40014']],ref:''},
+ {k:'01-oxide',n:'Oxide',v:'Works',c:'pass',s:4,why:'Grey surface steps and slate rules; phosphor green only for active state and status, violet for what needs you, coral for a failure. The picked bot sits on Oxide\u2019s deep-teal fill with green ink, its button pairing.',page:'#0b0e12',sw:[['focus · working','#00d892'],['needs you','#c58aff'],['failed','#ff6285']],ref:'https://styles.refero.design/style/b721fa94-72e6-49ad-a9bc-bab3d075f19c'},
+ {k:'02-warp',n:'Warp code',v:'Works, calmest',c:'pass',s:4,why:'All warm grey: focus is brighter ink, not a hue. Gold and cobalt appear only inside code. The one colour in the chrome is blue, for what needs you, taken from Warp\u2019s single signature glow.',page:'#121212',sw:[['focus','#faf9f6'],['needs you','#4d9aff'],['failed','#ff5f57']],ref:'https://styles.refero.design/style/79714b4e-c89a-44b3-8da4-931daa9a466f'},
+ {k:'03-linear',n:'Linear',v:'Works, bold',c:'pass',s:4,why:'Grey hairlines and white focus; acid lime only on the active indicator, the tab chip and the picked bot. Teal marks what needs you, lavender marks work. The lime chip is the loudest thing on screen.',page:'#08090a',sw:[['active chip','#e4f222'],['needs you','#02b8cc'],['working','#8b5cf6'],['failed','#eb5757']],ref:'https://styles.refero.design/style/90ce5883-bb24-4466-93f7-801cd617b0d1'},
+ {k:'04-cursor',n:'Cursor',v:'Works',c:'pass',s:4,why:'Cream paper and warm ink. Forest green marks focus and work, as Cursor uses it for selected states; ember marks what needs you; crimson marks a failure. The best light theme of the set.',page:'#f7f7f4',sw:[['focus · working','#2c6a50'],['needs you','#c03d00'],['failed','#b8244a']],ref:'https://styles.refero.design/style/4e3b4717-84c8-4599-baaf-a343c3d619b6'},
+ {k:'05-fingerprint',n:'Fingerprint',v:'Works, close',c:'warn',s:3,why:'Black ink on cream: focus is black, never orange, and the one orange marks what needs you. IDE hues stay inside code. Orange needs-you and red failed sit close; the glyphs (dot versus cross) carry the difference.',page:'#fafaf8',sw:[['focus','#141415'],['needs you','#c23e00'],['failed','#a8201a']],ref:'https://styles.refero.design/style/da6ad92d-4f29-4f92-a59a-3a46295d0d1c'},
+ {k:'06-claude',n:'Claude dark',v:'Works, close',c:'warn',s:3,why:'Ivory ink on warm near-black, built from the Anthropic style\u2019s dark footer because the library holds no dark Claude. Clay appears only where you must act. Clay and the failure red are close; the red is derived, as the style has none.',page:'#141413',sw:[['focus','#faf9f5'],['needs you','#d97757'],['failed','#e5534b']],ref:'https://styles.refero.design/style/d469cba4-c448-4a43-a033-883f8bfcdc42'}
+];
+const screens=[['05-activity-rows','Activity'],['10-inbox-rows','Inbox'],['40-overlay-approval','Approval'],['52-palette','Command menu'],['93-chat-markdown','Chat with code']];
+const src=(s,c)=>`img/${s}--${c}.png`;
+let cur={s:1,c:0},cmp=0;
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+$('bars').innerHTML=styles.slice(1).map(x=>`<div class="bar"><span>${x.n} <span class="verdict ${x.c}" style="font-weight:400">· ${x.v}</span></span><i style="width:${x.s*25}%;background:var(--${x.c})"></i></div>`).join('');
+function btns(el,items,on,fn){el.innerHTML=items.map((t,i)=>`<button type="button" aria-pressed="${i===on}" data-i="${i}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)fn(+b.dataset.i)}}
+function show(){
+ const x=styles[cur.s],sc=screens[cur.c];
+ btns($('styles'),styles.map(y=>`<span class="dot" style="background:${y.page};border:1px solid var(--line)"></span>${y.n}`),cur.s,i=>{cur.s=i;show()});
+ btns($('screens'),screens.map(y=>y[1]),cur.c,i=>{cur.c=i;show()});
+ $('big').src=src(x.k,sc[0]);$('big').alt=`${x.n} style, ${sc[1]} screen`;
+ $('why').innerHTML=`<span class="verdict ${x.c}">${esc(x.v)}.</span> ${esc(x.why)}`;
+ $('sw').innerHTML=[['page',x.page],...x.sw].map(([l,h])=>`<span><i class="chip" style="background:${h}"></i>${esc(l)} ${h}</span>`).join('');
+ $('links').innerHTML=x.ref?`<a href="${x.ref}">Refero page</a>`:'';
+}
+function grid(){
+ btns($('screens2'),screens.map(y=>y[1]),cmp,i=>{cmp=i;grid()});
+ $('grid').innerHTML=styles.map((x,i)=>`<figure><img src="${src(x.k,screens[cmp][0])}" alt="${x.n}, ${screens[cmp][1]}" loading="lazy" data-s="${i}"><figcaption><b>${x.n}</b><span class="verdict ${x.c}">${x.v}</span></figcaption></figure>`).join('');
+}
+$('grid').onclick=e=>{const im=e.target.closest('img');if(!im)return;cur={s:+im.dataset.s,c:cmp};show();$('big').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){cur.c=(cur.c+1)%screens.length;show()}if(e.key==='ArrowLeft'){cur.c=(cur.c+screens.length-1)%screens.length;show()}});
+show();grid();
+}
+</script>
+</body>
+</html>

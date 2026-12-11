@@ -57,6 +57,20 @@ pub fn on_answered(
             });
         }
         Err(error) => {
+            // A typed answer the panel no longer holds goes back to its item's draft, so an answer
+            // pressed after Esc keeps its words. An approval and one of the item's own options are
+            // keys rather than typed text, so neither is kept.
+            let typed = scope == Scope::Once
+                && text != "approve"
+                && state.overlay.as_ref().is_none_or(|open| open.item_id != id)
+                && !state
+                    .inbox
+                    .rows
+                    .iter()
+                    .any(|row| row.id == id && row.options.contains(&text));
+            if typed {
+                super::overlay::stash_answer_draft(state, id.clone(), text.clone());
+            }
             state.last_error = Some(StatusLine {
                 source: Source::Answer,
                 text: error.line.clone(),

@@ -1,0 +1,18 @@
+{
+  "specFolder": "system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test",
+  "description": "The `/bots:run`, `/bots:create` and `/bots:schedule` assets copy the CLI grammar and its outcomes by hand",
+  "keywords": [
+    "phase",
+    "command-assets-drift-test"
+  ],
+  "lastUpdated": "2026-12-10T13:29:57.028Z",
+  "specId": "005",
+  "folderSlug": "command-assets-drift-test",
+  "parentChain": [
+    "system-skilled-bots",
+    "005-bots-refinement-research"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

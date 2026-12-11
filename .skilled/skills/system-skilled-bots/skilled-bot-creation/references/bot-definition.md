@@ -7,7 +7,7 @@ trigger_phrases:
   - "bot template fields"
 importance_tier: normal
 contextType: reference
-version: 1.0.22.1
+version: 1.0.23.0
 ---
 
 # Bot Definition: Writing a BOT.md
@@ -78,7 +78,7 @@ The create mode does not run the checker, because it grants no Bash. Hand the ch
 node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs <checkout-root>
 ```
 
-The checker only reads. It prints one `PASS|FAIL|WARN|INFO: <id>: <message>` line per finding and exits 0 when every hard invariant passes, 1 on any failure and 2 when the target is missing or the audit cannot finish. A folder whose name differs from the bot id fails as `folder-id-mismatch`, so keep `bots/<id>/` and the `id` field equal. Across the checkout it fails `duplicate-alias` and `alias-id-clash`, and for each `AGENTS.md` it prints `agents-md` with the file's size, or fails `agents-md-too-large`, `agents-md-unreadable` or `agents-md-secret`. Its secret scan is the token prefixes, because it reads no vault; the run adds every stored value. Two advisory findings, `workflow.quarantined-events` and `workflow.seen-folder-large`, print as `WARN`, and `--strict` turns them into `FAIL`. A failure names its invariant id, such as `definition.missing-trigger` or `isolation-undeclared`, so the field that id names is the one to fix before the next check. Workflow files print under `workflow`, `workflow-steps` and `workflow.<reason>`, and `bots workflow check` runs the same checker read-only and prints only those lines, exiting 0 when none fails, 1 when one fails and 2 when the check cannot finish.
+The checker only reads. It prints one `PASS|FAIL|WARN|INFO: <id>: <message>` line per finding and exits 0 when every hard invariant passes, 1 on any failure and 2 when the target is missing or the audit cannot finish. A folder whose name differs from the bot id fails as `folder-id-mismatch`, so keep `bots/<id>/` and the `id` field equal. Across the checkout it fails `duplicate-alias` and `alias-id-clash`, and for each `AGENTS.md` it prints `agents-md` with the file's size, or fails `agents-md-too-large`, `agents-md-unreadable` or `agents-md-secret`. Its secret scan is the token prefixes, because it reads no vault; the run adds every stored value. Two advisory findings, `workflow.quarantined-events` and `workflow.seen-folder-large`, print as `WARN`, and `--strict` turns them into `FAIL`. A failure names its invariant id, such as `definition.missing-trigger` or `isolation-undeclared`, so the field that id names is the one to fix before the next check. Workflow files print under `workflow`, `workflow-steps`, `workflow-chain` and `workflow.<reason>`, and `bots workflow check` runs the same checker read-only and prints only those lines, exiting 0 when none fails, 1 when one fails and 2 when the check cannot finish.
 
 ---
 

@@ -1,0 +1,20 @@
+**This lineage cannot run in this session. Every write and every command is denied, so no artifact can be created.**
+
+The runtime came up read-only. `invocation-metadata.json` in the lineage records `"sandboxMode":"read-only"` with `"sandboxEnforcement":"compensating"`, and the tools agree:
+
+- `file_system.bash`, `process.start` and `process.list` all return `tool_denied`.
+- `file_system.write_file` returns `tool_denied` on five path forms: absolute, bare relative, `./` relative, repo-relative and the harness-owned `vibe-home/` subtree.
+- `file_system.edit` returns `tool_denied`.
+
+That blocks both halves of the workflow. The iteration narratives and deltas need `write_file`. The append gateway and the reducer need `bash` to run `append-mode-event.cjs` and `reduce-state.cjs`. Writing `deep-research-state.jsonl` by hand instead is exactly what the dispatch forbids, so I did not. I stopped at the three-failure limit on each call instead of cycling through more variants.
+
+**What I confirmed is intact**, so a re-run starts clean rather than half-built:
+
+- The lineage holds only scaffolding: `frontier-nodes.jsonl`, `inbox.jsonl`, `invocation-metadata.json`, the two ledgers and `vibe-prompt.txt`. There is no `steer.md`, no `deep-research-config.json`, no `iterations/`, no `deltas/` and no synthesis. Nothing to salvage and nothing to corrupt.
+- Both frontier nodes in scope are open. `F-1-003` covers chat-turn outcomes and screen-CLI contract cases the Rust screen shows wrongly or forces to the shell. `F-1-006` covers whether module boundaries still hold, CLI thinness, channel transport drift and deep-loop import risk.
+- `append-mode-event.cjs`, `frontier-admit.cjs`, both `reduce-state.cjs` copies and `prompt-pack-iteration.md.tmpl` exist where the workflow expects them, so the failure is permission and not layout.
+- The plan at `scratch/research-plan.md` is complete, with the key questions and the settled and held decision lists needed for the five-part recommendation bar.
+
+**Your action**: relaunch this lineage with a sandbox that permits writes and command execution inside `specs/system-skilled-bots/005-bots-refinement-research/research/lineages/c-screen-vibe`. The session was started as `cli-mistral-vibe` with `model=deepseek-flash` under a read-only sandbox, so the fan-out launcher needs a writable `sandboxMode` for lineage runs. Every lineage spawned this way will stop here, before any research, until that setting changes.
+
+I did not print `FANOUT_LINEAGE_COMPLETE:c-screen-vibe` because no lineage files exist on disk to back it.

@@ -130,7 +130,7 @@ fi
 # asks for the request, and the CLI refuses every write verb to a marked child. The CLI is
 # reached only through the
 # trusted source root, never through PATH, so an untrusted clone enqueues nothing.
-# Every failure is swallowed: this leg must never fail or block the commit.
+# A refused enqueue prints one line on stderr, and the leg never fails the commit.
 if [ -f "$REPO_ROOT/bots/config.json" ] \
   && grep -Eq '"gitHookTrigger"[[:space:]]*:[[:space:]]*true' "$REPO_ROOT/bots/config.json" 2>/dev/null \
   && [ -z "${SKILLED_BOT_RUN_ID:-}" ] \
@@ -150,7 +150,22 @@ if [ -f "$REPO_ROOT/bots/config.json" ] \
     fi
     __pc_bots_sha="$(git rev-parse HEAD 2>/dev/null || true)"
     if [ "$__pc_bots_enabled" = "1" ] && [ -n "$__pc_bots_sha" ]; then
-      env -u AI_SESSION_CHILD node "$SOURCE_ROOT/bin/bots.cjs" enqueue --git-commit "$__pc_bots_sha" --repo "$REPO_ROOT" </dev/null >/dev/null 2>&1
+      # The refusal is the CLI's to word and the hook's to report: a discarded one leaves
+      # a commit that no bot will ever see, so stderr is kept and read back below. The
+      # failed assignment must still record its status, so it is caught, not discarded.
+      __pc_bots_rc=0
+      __pc_bots_err="$(env -u AI_SESSION_CHILD node "$SOURCE_ROOT/bin/bots.cjs" enqueue --git-commit "$__pc_bots_sha" --repo "$REPO_ROOT" </dev/null 2>&1 >/dev/null)" || __pc_bots_rc=$?
+      if [ "$__pc_bots_rc" -ne 0 ]; then
+        __pc_bots_first="${__pc_bots_err%%$'\n'*}"
+        # A CLI that printed nothing would leave a bare separator, so the status stands alone.
+        if [ -n "$__pc_bots_first" ]; then
+          __pc_bots_detail=": ${__pc_bots_first#bots: }"
+        else
+          __pc_bots_detail=""
+        fi
+        printf 'bots: enqueue refused for this commit (exit %s)%s. Set SYSTEM_BOTS_ENQUEUE_DISABLED=1 to switch this leg off.\n' \
+          "$__pc_bots_rc" "$__pc_bots_detail" >&2
+      fi
     fi
   } || true
 fi

@@ -126,17 +126,6 @@ pub fn help_groups(state: &State) -> Vec<(String, Vec<&'static str>)> {
     groups
 }
 
-/// The help panel's title, the tab whose keys it lists.
-pub fn help_title(state: &State) -> String {
-    let tab = match state.active_tab {
-        Tab::Activity => "Activity",
-        Tab::Inbox => "Inbox",
-        Tab::Routines => "Routines",
-        Tab::Chat => "Chat",
-    };
-    format!("Keys \u{b7} {tab} tab")
-}
-
 /// The help panel's text rows at its inner width, a heading row before the keys each group lists and
 /// one row or more per key with its description.
 pub fn help_lines(state: &State) -> Vec<String> {

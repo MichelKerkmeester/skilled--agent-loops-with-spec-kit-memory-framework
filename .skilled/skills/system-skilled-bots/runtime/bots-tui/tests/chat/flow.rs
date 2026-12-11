@@ -140,7 +140,8 @@ fn exit_0_reads_the_transcript_again() {
     assert_eq!(state.last_error, None);
 }
 
-/// A send that exited 5 parked its reply, so the transcript is read again and nothing is reported.
+/// A send that exited 5 parked its reply, so the transcript is read again and the notice names the
+/// key that reaches the run it waits behind.
 #[test]
 fn exit_5_reads_the_parked_reply() {
     let (state, effects) = sent("chat-exit-5", "chat-park");
@@ -152,7 +153,13 @@ fn exit_5_reads_the_parked_reply() {
             generation: state.chat.generation,
         }]
     );
-    assert_eq!(state.last_error, None);
+    assert_eq!(
+        state.last_error,
+        Some(StatusLine {
+            source: Source::ChatWaiting,
+            text: "This run waits on you: Alt+N opens the next waiting item.".to_string(),
+        })
+    );
 }
 
 /// A send that exited 1 appended a failed reply, so the transcript is read again and the line is named.
@@ -239,6 +246,23 @@ fn keys_typing_lines() {
     );
     assert_eq!(two, "Ctrl+D exit");
     assert_labels_drawn(&state, &one, &two);
+}
+
+/// At a narrow width Chat keeps the help label ahead of the lower-priority leave key.
+#[test]
+fn help_stays_ahead_of_leave_at_narrow_width() {
+    let mut state = chat_state(60, 20);
+    state.chat_view.mode = ChatMode::Typing;
+    let drawn = draw_frame(&state, 60, 20);
+    let footer = drawn[19].trim_end();
+    assert!(
+        footer.contains("Esc leave"),
+        "the footer drops leave: {footer}"
+    );
+    assert!(
+        footer.contains("? every key"),
+        "the footer drops help: {footer}"
+    );
 }
 
 /// A send in flight trades the send key for the queue key, which holds one line behind the send.

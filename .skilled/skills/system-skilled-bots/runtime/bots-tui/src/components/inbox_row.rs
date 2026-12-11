@@ -13,8 +13,8 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
 use crate::components::status_mark::state_color;
-use crate::model::{InboxItem, ItemState, RunState};
-use crate::state::{Outcome, State};
+use crate::model::{InboxItem, RunState};
+use crate::state::{waiting, Outcome, State};
 use crate::style::look::{Look, Surface};
 use crate::text::age::age;
 use crate::text::{clip, printable};
@@ -49,8 +49,11 @@ fn answered_word(state: &State, item: &InboxItem) -> Option<&'static str> {
 }
 
 /// Whether an item still waits for an answer, so its row draws the needs-you mark.
+///
+/// It reads the one waiting predicate the counts read, so an answer already out stops marking the
+/// row on the same draw that drops it from the counts.
 pub fn is_open(state: &State, item: &InboxItem) -> bool {
-    item.state == ItemState::Open && answered_word(state, item).is_none()
+    waiting(state, item)
 }
 
 /// The word an inbox row draws for its state, the answered word when one is marked.
@@ -156,7 +159,7 @@ pub fn inbox_bot_line(state: &State, look: &Look, item: &InboxItem, width: usize
 mod tests {
     use super::*;
 
-    use crate::model::parse_utc;
+    use crate::model::{parse_utc, ItemState};
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
 

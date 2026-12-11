@@ -1,6 +1,6 @@
 ---
 description: Run, queue or drain runs, answer an item, chat, manage channels, remember or propose a skill. :auto/:confirm.
-argument-hint: "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer|chat|channel|remember|skill propose> [--as <name>] [--repo <path>] [:auto|:confirm]"
+argument-hint: "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer|chat|channel|remember|skill propose|grants list|grants revoke <grant-id>|workflow approve <workflow-id>|stop> [--as <name>] [--repo <path>] [--skilled-tree <path>] [:auto|:confirm]"
 allowed-tools: Read, Bash, Grep, Glob
 ---
 
@@ -10,9 +10,9 @@ This command is a thin router. It separates execution routing from user-facing p
 
 ## 0. REQUIRED INPUT
 
-`/bots:run` needs a verb and its arguments. The verb is one of `run`, `enqueue`, `drain`, `answer`, `chat`, `channel`, `remember` or `skill propose`. When `$ARGUMENTS` does not carry them, stop and ask for them. Never infer a bot id or an item id from context or conversation history.
+`/bots:run` needs a verb and its arguments. The verb is one of `run`, `enqueue`, `drain`, `answer`, `chat`, `channel`, `remember`, `skill propose`, `grants list`, `grants revoke`, `workflow approve` or `stop`. When `$ARGUMENTS` does not carry them, stop and ask for them. Never infer a bot id or an item id from context or conversation history.
 
-The `channel` verb takes its own action: `setup`, `link`, `unlink`, `roster`, `list`, `send`, `drain` or `listen`. `channel setup <channel>` is the one that takes a channel from nothing to a linked chat, and it asks for one typed yes before it installs a tool or a job.
+The `channel` verb takes its own action: `setup`, `link`, `unlink`, `roster`, `list`, `send` or `drain`. `channel setup <channel>` is the one that takes a channel from nothing to a linked chat, and it asks for one typed yes before it installs a tool or a job. A kept-alive channel job is a schedule job, so `/bots:schedule` owns it.
 
 ---
 

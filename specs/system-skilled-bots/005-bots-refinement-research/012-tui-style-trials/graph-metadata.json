@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/005-bots-refinement-research/012-tui-style-trials",
+  "spec_folder": "system-skilled-bots/005-bots-refinement-research/012-tui-style-trials",
+  "parent_id": "system-skilled-bots/005-bots-refinement-research",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "tui style trials",
+      "bots tui redesign mockups",
+      "design md color trial",
+      "tui style trials plan",
+      "tui style trials tasks",
+      "tui style trials implementation summary"
+    ],
+    "key_topics": [
+      "tui",
+      "style",
+      "trials",
+      "bots",
+      "redesign",
+      "mockups",
+      "design",
+      "color",
+      "trial",
+      "plan",
+      "tasks",
+      "implementation"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "scratch/harness/capture.sh",
+      "scratch/harness/render_wide.py",
+      "scratch/harness/shots-template.tsv"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "capture.sh",
+        "kind": "script",
+        "path": "scratch/harness/capture.sh",
+        "source": "derived"
+      },
+      {
+        "name": "render_wide.py",
+        "kind": "file",
+        "path": "scratch/harness/render_wide.py",
+        "source": "derived"
+      },
+      {
+        "name": "shots-template.tsv",
+        "kind": "file",
+        "path": "scratch/harness/shots-template.tsv",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Six",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Each",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Throwaway",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 2: Implementation",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The bots terminal screen draws every role from one style sheet, `runtime/bots-tui/src/style/sheet.rs`, with one pale-blue accent on grey",
+    "created_at": "2026-12-11T15:03:16Z",
+    "last_save_at": "2026-12-11T15:27:26.662Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:efed637a2b161de70302a3af5030e6b0a2fd781eed8ab16ffda5a09fc5dd2851",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "7f32661e32a7210e322bcfc0571b31bc8a5831e1972abbef260bfb7541a1c158",
+      "plan.md": "526ac99a5b1c36ce4dc005a1af3f98d37211ed8a4d8c4c7ca7884b06f8f87778",
+      "tasks.md": "0277208b9a18a3879a3232a468fdb8c51c729b5eaf743760ed25532c8db008dd",
+      "implementation-summary.md": "b3cc3bb4abc0dc979516b8b33a02ca16b054a8e5844c9df2faf1fb4ae7c76441"
+    },
+    "last_active_at": null
+  }
+}

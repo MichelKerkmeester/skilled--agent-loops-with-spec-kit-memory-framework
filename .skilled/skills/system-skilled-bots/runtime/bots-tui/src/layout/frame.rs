@@ -17,13 +17,6 @@ use crate::style::metrics::{BODY_MARGIN as MARGIN, CHROME_ROWS};
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-/// The one line the shell draws when the terminal is below the floor.
-///
-/// The separator stays inside the sentence because the frame's tests compare the drawn row against
-/// this text, and the frame's ASCII pass draws the stand-in of a terminal that cannot take the
-/// glyph.
-pub const TOO_SMALL: &str = "Too small · Ctrl+D exit";
-
 /// The page columns between two panes, so two rules never touch.
 pub const PANE_GAP: u16 = 1;
 

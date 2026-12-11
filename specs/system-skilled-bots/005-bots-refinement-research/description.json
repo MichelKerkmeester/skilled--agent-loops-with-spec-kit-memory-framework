@@ -1,0 +1,37 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-bots/005-bots-refinement-research",
+  "description": "Bots refinement research: 30-iteration deep research over system-skilled-bots logic, commands, automations, architecture and design to find what needs",
+  "keywords": [
+    "bots",
+    "refinement",
+    "research",
+    "30-iteration",
+    "deep",
+    "system-skilled-bots",
+    "logic",
+    "commands",
+    "automations",
+    "architecture",
+    "design",
+    "find",
+    "needs",
+    "refining",
+    "upgrading",
+    "expanding",
+    "without",
+    "overengineering"
+  ],
+  "lastUpdated": "2026-12-10T12:14:26.615Z",
+  "specId": "005",
+  "folderSlug": "bots-refinement-research",
+  "parentChain": [
+    "system-skilled-bots"
+  ],
+  "memorySequence": 3,
+  "memoryNameHistory": [
+    "10-12-26_00-15__30-iteration-deep-research-luna-12-opencode.md",
+    "10-12-26_10-39__extended-the-30-iteration-bots-refinement.md",
+    "10-12-26_13-14__planned-the-bots-refinement-build-as-eight-phase.md"
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "corpusHash": "29716e3c9104ac5b124645ea78c8e0810849eec1b3a617a9849e19ff56c3efb0",
+  "corpusHash": "4005b8f9d02fb2f02c4c804220d7d3fd292a074da37aaab34cff3edce1b23a03",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31197,
+  "includedPathCount": 31269,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -8700,7 +8700,9 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/slack-chat-follows-its-history.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/telegram-chat-follows-its-history.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/whatsapp-chat-follows-its-history.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/foundations/first-run-setup-declined-step-waits.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/command-assets-match-cli.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/hub-only-defer.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/out-of-domain-defer.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/run-answer-question.md",
@@ -8712,6 +8714,7 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/manual-run-completes.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/manual-run-timeout.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/needs-you-park-and-hold.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/quarantined-resume-requeued.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/timeout-ends-process-group.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/memory/memory-block-injected.md",
@@ -8751,6 +8754,8 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/skills/skills-list-injects-body.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/skills/skills-over-budget.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/capability-report-rows.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/done-request-retention.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/intake-failure-note.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/status-json-open-item.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/status-stale-and-rebuild.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/activity-fold.md",
@@ -8787,6 +8792,7 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/notice-row.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/notices-by-item.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/phone-grid.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/quarantine-cause-line.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-captures.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-look.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/run-progress-elsewhere-and-stop.md",
@@ -8810,6 +8816,7 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/working-place/status-branch-and-worktree.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/working-place/working-place-line.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/worktree-and-delivery/desktop-delivery-recorded.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/worktree-and-delivery/fatigue-stop-notice.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/worktree-and-delivery/worktree-run-cleans-up.md",
     ".skilled/skills/system-skilled-bots/runtime/README.md",
     ".skilled/skills/system-skilled-bots/runtime/bots-tui/README.md",
@@ -22225,6 +22232,71 @@
     "specs/system-skilled-bots/004-continuous-improvement/review/cycle-06/review-report.md",
     "specs/system-skilled-bots/004-continuous-improvement/spec.md",
     "specs/system-skilled-bots/004-continuous-improvement/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/research.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup/research/research.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/003-chat-exit/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/003-chat-exit/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/003-chat-exit/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/003-chat-exit/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/004-notices-status-retention/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/004-notices-status-retention/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/004-notices-status-retention/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/004-notices-status-retention/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/006-answer-send-safety/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/006-answer-send-safety/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/006-answer-send-safety/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/006-answer-send-safety/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/007-commit-hook-trace/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/007-commit-hook-trace/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/007-commit-hook-trace/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/007-commit-hook-trace/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/010-terminal-polish/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/010-terminal-polish/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/010-terminal-polish/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/010-terminal-polish/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/acceptance-criteria.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/decision-record.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/goal.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/012-tui-style-trials/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/012-tui-style-trials/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/012-tui-style-trials/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/012-tui-style-trials/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/acceptance-criteria.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/decision-record.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/research/research.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/tasks.md",
     "specs/system-skilled-doctor/001-skill-and-overlay-build/001-skill-and-tag-move/acceptance-criteria.md",
     "specs/system-skilled-doctor/001-skill-and-overlay-build/001-skill-and-tag-move/decision-record.md",
     "specs/system-skilled-doctor/001-skill-and-overlay-build/001-skill-and-tag-move/goal.md",
@@ -31229,7 +31301,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "52f3b28fe627ca8be84ae03eec3fccce2de6323d5e422722ba959f3df972f985",
+  "manifestHash": "a972a67df15e2778c799379e90beb486451108586efb3a72a78c0113f8a2dbf3",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -41401,6 +41473,138 @@
     },
     {
       "path": "specs/system-skilled-bots/004-continuous-improvement/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/deep-research-audit-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/deep-research-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/deltas",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/dispatch-receipts",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/iterations",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/locks-and-fencing-v1",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/research/prompts",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/001-opus-followup/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup/research/deep-research-audit-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup/research/deep-research-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup/research/deltas",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup/research/dispatch-receipts",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup/research/iterations",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup/research/locks-and-fencing-v1",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup/research/prompts",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/003-chat-exit/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/004-notices-status-retention/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/006-answer-send-safety/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/007-commit-hook-trace/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/010-terminal-polish/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/012-tui-style-trials/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/research/deep-research-audit-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/research/deep-research-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/research/lineages",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/research/locks-and-fencing-v1",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/research_archive/20261209T213942Z-vibe-readonly-abort/lineages",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/scratch",
       "reason": "excluded directory"
     },
     {

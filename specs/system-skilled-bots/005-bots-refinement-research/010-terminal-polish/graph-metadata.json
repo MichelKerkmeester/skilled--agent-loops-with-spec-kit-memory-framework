@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/005-bots-refinement-research/010-terminal-polish",
+  "spec_folder": "system-skilled-bots/005-bots-refinement-research/010-terminal-polish",
+  "parent_id": "system-skilled-bots/005-bots-refinement-research",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "terminal polish",
+      "phase 10 terminal polish",
+      "bots tui observations",
+      "terminal polish plan",
+      "terminal polish tasks",
+      "terminal polish implementation summary"
+    ],
+    "key_topics": [
+      "terminal",
+      "polish",
+      "phase",
+      "bots",
+      "tui",
+      "observations",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "combined",
+      "synthesis"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json",
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/write.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat/flow.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/too_small.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/frame.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/mod.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "status.json",
+        "kind": "config",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json",
+        "source": "derived"
+      },
+      {
+        "name": "USER-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "write.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/write.rs",
+        "source": "derived"
+      },
+      {
+        "name": "mod.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs",
+        "source": "derived"
+      },
+      {
+        "name": "chat.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "flow.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat/flow.rs",
+        "source": "derived"
+      },
+      {
+        "name": "status_line.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs",
+        "source": "derived"
+      },
+      {
+        "name": "footer_keys.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/footer_keys.rs",
+        "source": "derived"
+      },
+      {
+        "name": "too_small.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/too_small.rs",
+        "source": "derived"
+      },
+      {
+        "name": "frame.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/frame.rs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Four Verify",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The combined synthesis keeps 14 terminal app observations that each failed part of its evidence bar",
+    "created_at": "2026-12-10T10:54:02Z",
+    "last_save_at": "2026-12-10T14:26:35.656Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:55a99b1da66f6ef2880a27008c6d62547e0fa02db83f6706f556fe56360e4443",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "fd8a4f1f7b7e1d71a6df0dbe6fb5336167c9885a03033cc27f54c0246865c7e9",
+      "plan.md": "8db78f0c7cb648dd89be14fd10c7f1551cf79c25c92e102bf5c169d04964986c",
+      "tasks.md": "4c9f036fe05b42e7ddc3a2762c27f2dc02386a5887d6b512fbbee7c357804748",
+      "implementation-summary.md": "4f16a9c8ef2538bc0e51fa88109f4cdb1d4b6660430b0cd76b05d105b91c7cc6"
+    },
+    "last_active_at": null
+  }
+}

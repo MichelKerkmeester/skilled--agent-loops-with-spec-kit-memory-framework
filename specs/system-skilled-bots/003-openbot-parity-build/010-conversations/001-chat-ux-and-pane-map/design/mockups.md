@@ -102,7 +102,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
    hello
 
 
@@ -131,7 +131,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       │   hello
   [H]●│
    D ●│
@@ -862,7 +862,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
    hello · 4 messages · stale 2m
 
    ▎ what changed on main since yesterday?
@@ -891,7 +891,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 2m ago
       │   hello · 4 messages · stale 2m
   [H]●│
    D ●│
@@ -938,7 +938,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
    hello
 
 
@@ -967,7 +967,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       │   hello
   [H]●│
    D ●│

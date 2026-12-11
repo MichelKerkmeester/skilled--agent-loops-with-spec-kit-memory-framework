@@ -1,0 +1,22 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-bots/005-bots-refinement-research/011-open-work-loop",
+  "description": "Phase 11: open-work-loop",
+  "keywords": [
+    "phase",
+    "open-work-loop"
+  ],
+  "lastUpdated": "2026-12-11T10:13:10.462Z",
+  "specId": "011",
+  "folderSlug": "open-work-loop",
+  "parentChain": [
+    "system-skilled-bots",
+    "005-bots-refinement-research"
+  ],
+  "memorySequence": 3,
+  "memoryNameHistory": [
+    "10-12-26_22-08__manual-context-save.md",
+    "11-12-26_06-42__the-open-work-loop-is-complete-nine-refinement.md",
+    "11-12-26_11-13__manual-context-save.md"
+  ]
+}

@@ -2237,7 +2237,7 @@ fn tx_17_light_draws_no_dark_gray_and_takes_its_own_quiet_ink() {
     let drawn = colours(&themed_buffer(&activity, &light256));
     // The picked row's quiet ink is the light selection pair's own, which no dark sheet draws.
     assert!(drawn.contains(&Color::Indexed(238)), "the light band");
-    assert!(!drawn.contains(&Color::Indexed(239)), "the dark band");
+    assert!(!drawn.contains(&Color::Indexed(250)), "the dark band");
 }
 
 /// `NO_COLOR=1` with `--theme light` draws no cell with a colour, at the richest tier too.
@@ -2334,6 +2334,27 @@ fn tx_17_alt_t_previews_each_theme_and_esc_restores() {
     );
 }
 
+/// `Alt+T` opens the theme list on the Inbox tab as it does on the other tabs, and the Inbox
+/// command menu lists the key so the list is reachable from the menu too.
+#[test]
+fn alt_t_opens_the_theme_list_on_inbox() {
+    let mut state = themed_state(Tab::Inbox);
+    let listed: Vec<&str> = bots_tui::state::palette_listed(&state)
+        .iter()
+        .map(|entry| entry.command.name())
+        .collect();
+    assert!(
+        listed.contains(&"Alt+T theme"),
+        "the Inbox menu does not list the theme key: {listed:?}"
+    );
+    assert_eq!(state.themes, None);
+    press(&mut state, ThemeKey::Alt('t'));
+    assert!(
+        state.themes.is_some(),
+        "Alt+T opened no theme list on Inbox"
+    );
+}
+
 /// A theme picked while a reply is on its way keeps the working line and the composer, and the
 /// list under `--ascii` marks its cursor with the ASCII stand-in.
 #[test]
@@ -2368,11 +2389,11 @@ fn tx_17_a_switch_while_a_reply_is_sending_keeps_the_working_line() {
     assert!(drawn.join("").is_ascii());
 }
 
-/// The dark theme draws its quiet inks in the soft grey at 256 colours and in the terminal's own
+/// The dark theme draws its quiet inks in the inactive grey at 256 colours and in the terminal's own
 /// foreground at 16, where no grey of the sixteen words reads as the same quiet step.
 #[test]
 fn tx_17_dark_draws_its_quiet_inks_in_soft_grey() {
-    for (tier, want) in [(Tier::C16, Color::Reset), (Tier::C256, Color::Indexed(145))] {
+    for (tier, want) in [(Tier::C16, Color::Reset), (Tier::C256, Color::Indexed(246))] {
         let options = Options {
             tier,
             theme: ThemeName::Dark,

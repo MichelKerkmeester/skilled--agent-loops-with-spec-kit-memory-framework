@@ -117,7 +117,7 @@ pub(crate) fn test_program(log: &Path, scenario: &str) -> Program {
 #[cfg(test)]
 mod tests {
     use super::child::{poll_step, wait_with, Stop};
-    use super::write::{without_progress, LAST_CHAT_STDERR};
+    use super::write::{cli_line, without_progress, LAST_CHAT_STDERR};
     use super::*;
     use std::sync::atomic::Ordering;
     use std::time::Instant;
@@ -654,7 +654,10 @@ mod tests {
         let program = test_program(&dir.join("calls.log"), "chat-park");
         let outcome = chat_send(&program, &bot, "ship it").expect("exit 5 appended a reply");
         assert_eq!(outcome.code, 5);
-        assert_eq!(outcome.warning, None);
+        assert_eq!(
+            outcome.warning,
+            Some("This run waits on you: Alt+N opens the next waiting item.".to_string())
+        );
 
         let dir = test_dir("chat-send-routes-each-code-fail");
         let program = test_program(&dir.join("calls.log"), "chat-fail");
@@ -709,6 +712,27 @@ mod tests {
 
         let with_failure = without_progress("· hello · working…\nbots: x\n");
         assert_eq!(first_line(&with_failure), Some("bots: x".to_string()));
+    }
+
+    #[test]
+    fn quarantine_line_is_preferred_over_last_chat_warning() {
+        let stderr =
+            "bots: could not save last chat: <detail>\nbots: abc123 quarantined: target-mismatch\n";
+
+        assert_eq!(
+            cli_line(stderr),
+            Some("bots: abc123 quarantined: target-mismatch".to_string())
+        );
+    }
+
+    #[test]
+    fn warning_is_kept_when_no_quarantine_line_exists() {
+        let stderr = "bots: could not save last chat: <detail>\n";
+
+        assert_eq!(
+            cli_line(stderr),
+            Some("bots: could not save last chat: <detail>".to_string())
+        );
     }
 
     /// A watched send hands each new step its stderr names to the caller while the child runs, in

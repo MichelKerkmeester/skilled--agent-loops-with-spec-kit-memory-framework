@@ -9,8 +9,8 @@ trigger_phrases:
   - "feature catalog"
   - "recipe gallery"
   - "first-run setup"
-last_updated: "2026-12-06"
-version: 1.0.30.0
+last_updated: "2026-12-10"
+version: 1.0.31.0
 ---
 
 # system-skilled-bots: Feature Catalog

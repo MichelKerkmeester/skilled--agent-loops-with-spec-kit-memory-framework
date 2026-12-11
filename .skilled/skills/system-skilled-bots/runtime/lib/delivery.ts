@@ -154,9 +154,10 @@ export function parseTarget(target: string): { channel: string; known: boolean }
  * question sends a notice for its needs-you item, keyed by the item id.
  *
  * A failed run tells its declared targets only when it is the first failure
- * in a row, so a streak above one sends nothing until the fatigue stop raises
- * its own item. A null streak, from a caller that cannot count one, keeps
- * every send.
+ * in a row. A streak above one sends nothing, except the failure whose count
+ * reaches the fatigue threshold, which is told because it is the run that
+ * stops the bot. The fatigue stop raises its own inbox item as well. A null
+ * streak, from a caller that cannot count one, keeps every send.
  *
  * The reply target is the request's, never the definition's, so a
  * chat-started run answers the chat that asked: its reply and a parked

@@ -258,7 +258,7 @@ describe('retention', () => {
       // A later pass records delivery and even a different exit; the terminal row must not move.
       const changed = { ...records[8], exit: { reason: 'tampered', class: null, needsYouItemId: null }, delivery: [] } as unknown as (typeof records)[number];
       indexRunRecord(opened.value, changed, retention);
-      applyRetention(opened.value, world.stateRoot, identityKey(IDENTITY), { indexRowsPerIdentity: 5, runFoldersPerBot: 200, skippedSlotsPerSummary: 100, closedNeedsYouPerIdentity: 200 });
+      applyRetention(opened.value, world.stateRoot, identityKey(IDENTITY), { indexRowsPerIdentity: 5, runFoldersPerBot: 200, skippedSlotsPerSummary: 100, closedNeedsYouPerIdentity: 200, doneRequestsPerIdentity: 200 });
       const kept = dump();
       expect(kept).toHaveLength(5);
       for (const row of kept) expect(JSON.stringify(row)).toBe(firstWrite.get(row.runId));
@@ -312,6 +312,26 @@ describe('retention', () => {
     // The four newest closed items are the newest expired ones.
     expect(files.filter((name) => name.startsWith('e'))).toEqual(['e4.json', 'e5.json', 'e6.json', 'e7.json']);
     expect(snapshotOf(world.stateRoot).items).toHaveLength(7);
+  });
+
+  it('keeps the newest done requests and removes the rest, leaving the claimed, seen and quarantine folders alone', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, IDENTITY, { retention: { doneRequestsPerIdentity: 2 } });
+    // A done request belongs to an identity the index holds a row of, so the identity has one run.
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(1), dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    const requests = identityStatePaths(world.stateRoot, IDENTITY).requests;
+    for (const folder of [requests.done, requests.claimed, requests.seen, requests.quarantine]) mkdirSync(folder, { recursive: true });
+    for (const [index, name] of ['rq-a', 'rq-b', 'rq-c'].entries()) writeFileSync(join(requests.done, `${name}.json`), JSON.stringify({ enqueuedAt: at(index + 1) }));
+    writeFileSync(join(requests.claimed, 'rq-claimed.json'), '{"enqueuedAt":"2026-11-20T09:00:00.000Z"}');
+    writeFileSync(join(requests.seen, 'marker.txt'), 'seen');
+    writeFileSync(join(requests.quarantine, 'rq-stop.json'), '{"enqueuedAt":"2026-11-20T09:00:00.000Z"}');
+
+    const built = rebuildOrThrow(world.stateRoot);
+    expect(readdirSync(requests.done).sort()).toEqual(['rq-b.json', 'rq-c.json']);
+    expect(built.retention.doneRequestsDeleted).toEqual([join(requests.done, 'rq-a.json')]);
+    expect(readdirSync(requests.claimed)).toEqual(['rq-claimed.json']);
+    expect(readdirSync(requests.seen)).toEqual(['marker.txt']);
+    expect(readdirSync(requests.quarantine)).toEqual(['rq-stop.json']);
   });
 });
 

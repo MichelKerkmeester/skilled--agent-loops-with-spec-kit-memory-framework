@@ -1,0 +1,117 @@
+{
+  "topic": "Terminal app and general UI/UX research for the bots screen at .skilled/skills/system-skilled-bots/runtime/bots-tui (src/, design/mockups.md, design/chat-mockups.md, tests/golden and tests/gallery). Read specs/system-skilled-bots/005-bots-refinement-research/research/research.md and 001-opus-followup/research/research.md first as prior state; do not re-derive their findings, only challenge or extend their screen-side items (R1, R7, R12, R13, O3, O9, O11). Read only. Five focus areas, one per iteration: (1) navigation and discoverability: key maps in src/keys, the help panel, the palette and footer key hints, conflicting or undiscoverable bindings, consistency of the same action across screens; (2) the chat screen: composer, sending and waiting states, errors and resend, scrolling and long messages, conversation switching, paste and external editor, and whether a user can always tell what happened to a line they sent; (3) the inbox and answer flow and the activity and routines screens: attention cues, empty states, draft keeping, what a user must remember between screens; (4) layout robustness: narrow and short terminals, resize, no-colour and ASCII fallbacks (style/ascii.rs), wide and combining characters, truncation that hides the part a user needs; (5) feedback and first run: loading, stale data, CLI failure and timeout states, first-run and health pages, and whether the screen's wording matches the CLI's and the user guide's. Every recommendation must pass the five-part no-overengineering bar: a concrete failure a user hits (not a taste preference), path:line evidence, why the existing guard or test misses it, the smallest change, and a history check against the 004 chat UX redesign and the 001, 003 and 004 decision records. Change no code.",
+  "maxIterations": 5,
+  "convergenceThreshold": 0.05,
+  "antiConvergence": {
+    "minIterations": 3,
+    "convergenceMode": "default",
+    "depthMode": "default",
+    "stopPolicy": "fail-closed",
+    "divergent": {}
+  },
+  "expansiveDepth": {
+    "maxDepth": 3,
+    "maxChildrenPerNode": 6,
+    "budgetSplit": {
+      "depth1": 0.5,
+      "depth2": 0.35,
+      "depth3": 0.15
+    },
+    "maxFrontierNodes": null
+  },
+  "stuckThreshold": 3,
+  "maxDurationMinutes": 240,
+  "maxToolCallsPerIteration": 24,
+  "maxMinutesPerIteration": 10,
+  "progressiveSynthesis": true,
+  "specFolder": "specs/system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup",
+  "createdAt": "2026-12-10T05:58:52.000Z",
+  "status": "complete",
+  "executionMode": "auto",
+  "executor": {
+    "kind": "cli-claude-code",
+    "model": "claude-opus-5-5",
+    "reasoningEffort": "medium",
+    "serviceTier": null,
+    "sandboxMode": "danger-full-access",
+    "timeoutSeconds": 1800
+  },
+  "lineage": {
+    "sessionId": "2026-12-10T05:58:52.000Z",
+    "parentSessionId": null,
+    "lineageMode": "new",
+    "allowedModes": [
+      "new",
+      "resume",
+      "restart",
+      "completed-continue"
+    ],
+    "deferredModes": [
+      "fork"
+    ],
+    "generation": 1,
+    "continuedFromRun": null
+  },
+  "reducer": {
+    "enabled": true,
+    "version": "1.0",
+    "registryFile": "research/findings-registry.json",
+    "dashboardFile": "research/deep-research-dashboard.md",
+    "strategyFile": "research/deep-research-strategy.md",
+    "machineOwnedSections": [
+      "key-questions",
+      "answered-questions",
+      "what-worked",
+      "what-failed",
+      "exhausted-approaches",
+      "ruled-out-directions",
+      "divergence-frontier",
+      "next-focus"
+    ]
+  },
+  "capabilityMatrixPath": ".skilled/skills/system-deep-loop/deep-research/assets/runtime-capabilities.json",
+  "capabilityMatrixDocPath": ".skilled/skills/system-deep-loop/deep-research/references/guides/capability-matrix.md",
+  "runtimeCapabilityResolver": ".skilled/skills/system-deep-loop/deep-research/scripts/runtime-capabilities.cjs",
+  "reducerScriptPath": ".skilled/skills/system-deep-loop/deep-research/scripts/reduce-state.cjs",
+  "pauseSentinelPath": "research/.deep-research-pause",
+  "archiveRoot": "research_archive",
+  "migrationWindowDays": 28,
+  "fileProtection": {
+    "deep-research-config.json": "immutable",
+    "deep-research-state.jsonl": "append-only",
+    "deep-research-strategy.md": "mutable",
+    "deep-research-dashboard.md": "auto-generated",
+    "findings-registry.json": "auto-generated",
+    "iteration-*.md": "write-once",
+    "research/research.md": "mutable"
+  },
+  "_optimizerManaged": {
+    "description": "Fields managed by the offline loop optimizer (042.004). See optimizer-manifest.json for the canonical tunable/locked field registry.",
+    "manifestPath": ".skilled/skills/system-spec-kit/runtime/cli/optimizer/optimizer-manifest.json",
+    "tunableFields": [
+      "convergenceThreshold",
+      "stuckThreshold",
+      "maxIterations"
+    ],
+    "lockedFields": [
+      "lineage",
+      "reducer",
+      "fileProtection",
+      "sessionId",
+      "status",
+      "antiConvergence.convergenceMode",
+      "antiConvergence.depthMode",
+      "antiConvergence.stopPolicy"
+    ],
+    "promotionMode": "advisory-only"
+  },
+  "minIterations": 3,
+  "stopPolicy": "max-iterations",
+  "minIdeaObservations": 2,
+  "resource_map_present": false,
+  "resource_map": {
+    "emit": true
+  },
+  "nextRunAt": null,
+  "remainingDelayMs": null
+}

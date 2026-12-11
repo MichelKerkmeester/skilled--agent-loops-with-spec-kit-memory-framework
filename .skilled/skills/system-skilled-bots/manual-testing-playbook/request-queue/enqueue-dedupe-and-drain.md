@@ -1,7 +1,7 @@
 ---
 title: "BOT-018 -- An event queued twice runs once when the queue drains"
-description: "This scenario validates the request queue for `BOT-018`. It focuses on a repeated event staying one request and the drain running that request once and emptying the watched folder."
-version: 1.0.2.0
+description: "This scenario validates the request queue identity guard and deduplication: a mismatched shell pin is refused, while a repeated event stays one request and the drain runs it once."
+version: 1.0.3.0
 ---
 
 # BOT-018 -- An event queued twice runs once when the queue drains
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-An event source sends the same event twice. `bots enqueue` must store it once and report the second send as a duplicate of the same request. `bots drain` must claim that request, run the bot once and leave the watched folder empty.
+The shell identity pin must agree with the checkout before `bots enqueue` writes. An event source then sends the same event twice. `bots enqueue` must store it once and report the second send as a duplicate of the same request. `bots drain` must claim that request, run the bot once and leave the watched folder empty.
 
 ### Why This Matters
 
@@ -24,13 +24,13 @@ Webhooks and hooks retry. Without the seen-key marker a retried event would run 
 
 Operators run the exact prompt and command sequence for `BOT-018` and confirm the expected signals without contradictory evidence.
 
-- Objective: Prove a repeated event is one request and the drain runs it once.
+- Objective: Prove a mismatched shell identity is refused, then a repeated event stays one request and the drain runs it once.
 - Real user request: `Queue a run for my bot from this event, and make sure a resent event does not run it twice.`
 - Prompt: `Queue a run for my bot from this event, and make sure a resent event does not run it twice.`
-- Expected execution process: build the world, approve the bot with `bots enable`, enqueue the same event twice, list the watched folder, drain, list the watched and done folders, read the records, then remove the world.
-- Expected signals: `bots enable` prints `bots: pb-queue no longer disabled` with `exit=0`. The first enqueue prints `bots: enqueued <request id>`, the second `bots: duplicate <request id>`, both with `exit=0`. The watched folder holds one file. The drain prints `<request id> ran` with `exit=0`.
+- Expected execution process: build the world, try an enqueue with a mismatched shell identity, confirm it writes no state, approve the bot with `bots enable`, enqueue the same event twice, list the watched folder, drain, list the watched and done folders, read the records, then remove the world.
+- Expected signals: the mismatched enqueue prints `bots: identity-mismatch: SKILLED_BOTS_IDENTITY is elsewhere/tool but this repository is local/bots-playbook; unset SKILLED_BOTS_IDENTITY, or set "identity" in bots/config.json` with `exit=4`, and the state folder remains empty. `bots enable` prints `bots: pb-queue no longer disabled` with `exit=0`. The first enqueue prints `bots: enqueued <request id>`, the second `bots: duplicate <request id>`, both with `exit=0`. The watched folder holds one file. The drain prints `<request id> ran` with `exit=0`.
 - Desired user-visible outcome: the operator sees one queued request and one run, whatever the event source does.
-- Pass/fail: PASS if the ids match, the drain runs once and the watched folder ends empty. FAIL if the second enqueue stores a new request, the drain runs twice or the watched folder keeps a file.
+- Pass/fail: PASS if the mismatch is refused without state writes, the ids match, the drain runs once and the watched folder ends empty. FAIL if the mismatch writes state, the second enqueue stores a new request, the drain runs twice or the watched folder keeps a file.
 
 ---
 
@@ -65,7 +65,9 @@ git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playboo
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "bot world"
 pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
 records() { "$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([r.identity.runId,r.identity.botId,r.exit.reason,String(r.exit.class),JSON.stringify(r.delivery),String(r.evidence.worktreePath),JSON.stringify(r.evidence.worktree??null)].join(" | "))}' "$W"/state/*/records; }
-# 3. Approve the bot (a queued run uses only an approved definition), send the same event twice, then look at the watched folder.
+# 3. Refuse a mismatched shell identity before writing, then approve the bot and send the same event twice.
+SKILLED_BOTS_IDENTITY=elsewhere/tool pbots enqueue pb-queue --source webhook --event-id evt-mismatch --prompt "mismatched payload"; echo "exit=$?"
+test -z "$(ls -A "$W/state")" && echo "state empty"
 pbots enable pb-queue; echo "exit=$?"
 pbots enqueue pb-queue --source webhook --event-id evt-42 --prompt "first payload"; echo "exit=$?"
 pbots enqueue pb-queue --source webhook --event-id evt-42 --prompt "changed payload"; echo "exit=$?"
@@ -119,10 +121,12 @@ The enable lines, both enqueue lines, the three folder listings, the drain line,
 
 | File | Role |
 |---|---|
+| `.skilled/skills/system-skilled-bots/runtime/lib/identity.ts` | The shell pin must agree with the checkout before the CLI uses state; installed jobs keep their own pin |
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts` | The file queue and its seen-key marker |
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts` | The request shape and source rule |
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` | One pass over the watched folder |
 | `.skilled/skills/system-skilled-bots/runtime/tests/dedupe.vitest.ts` | Automated duplicate and drain coverage |
+| `.skilled/skills/system-skilled-bots/runtime/tests/identity-refusal.vitest.ts` | CLI coverage for the identity refusal |
 
 ---
 

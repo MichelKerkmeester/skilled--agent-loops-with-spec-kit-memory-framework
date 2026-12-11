@@ -115,6 +115,29 @@ pub fn folds(group: &ActivityGroup) -> bool {
     FOLDED_GROUPS.contains(&group.id.as_str())
 }
 
+/// How many lines an activity row takes, using the same read-only facts its component draws.
+pub fn activity_row_lines(state: &State, row: &ActivityRow) -> usize {
+    let asks = row.state == RunState::NeedsYou
+        && state
+            .inbox
+            .rows
+            .iter()
+            .any(|item| item.state == ItemState::Open && item.bot_id == row.bot_id);
+    let doing = row.state == RunState::Working && row.progress.is_some();
+    let reason = matches!(
+        row.state,
+        RunState::Failed | RunState::Stopped | RunState::Working
+    ) && row
+        .reason
+        .as_deref()
+        .is_some_and(|reason| !reason.trim().is_empty());
+    if asks || doing || reason {
+        2
+    } else {
+        1
+    }
+}
+
 /// Whether the quiet groups fold: the whole list, every group open with a heading over its rows
 /// and a blank row between two groups, is taller than the rows the Activity pane holds, so the
 /// list cannot be read on one screen.
@@ -136,19 +159,7 @@ pub fn activity_folding(state: &State) -> bool {
             let rows: usize = group
                 .rows
                 .iter()
-                .map(|row| {
-                    // A needs-you row draws the question its open item asks on a line of its own.
-                    let asks =
-                        row.state == RunState::NeedsYou
-                            && shown.inbox.rows.iter().any(|item| {
-                                item.state == ItemState::Open && item.bot_id == row.bot_id
-                            });
-                    if asks {
-                        2
-                    } else {
-                        1
-                    }
-                })
+                .map(|row| activity_row_lines(state, row))
                 .sum();
             1 + rows
         })

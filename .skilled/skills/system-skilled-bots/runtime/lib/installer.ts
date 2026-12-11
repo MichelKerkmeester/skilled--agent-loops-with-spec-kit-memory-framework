@@ -59,7 +59,7 @@ import { BOT_ID_PATTERN, definitionPath, parseDefinition } from './definition.js
 import { DEFAULT_INTAKE_PORT, pollStartExpressions } from './event-intake.js';
 import { CLICKUP_TEAM_ID_PATTERN } from './event-poll-clickup.js';
 import { findOnPath, HOST_TOOLS } from './host-tools.js';
-import { identityGuard, identityKey, PINNED_IDENTITY_ENV } from './identity.js';
+import { identityGuard, identityKey, PINNED_IDENTITY_ENV, shellIdentityGuard } from './identity.js';
 import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildIntakeLabel, buildListenLabel, buildTunnelLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
 import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, renderDrainPlist, renderIntakePlist, renderListenPlist, renderTunnelPlist, sameSchedule, scheduleFromPlist, SIGNAL_DAEMON_ADDRESS, stateHomeFromPlist, TUNNEL_NAME_PATTERN, WHATSAPP_LISTEN_PORT } from './plist-render.js';
 import { validatePosture } from './posture.js';
@@ -574,7 +574,7 @@ export function detectSkilledTree(checkoutRoot: string): Result<SkilledTreeInfo>
     repoRunnerRealPath = realpathSync(repoRunnerPath);
     repoReal = realpathSync(checkoutRoot);
   } catch {
-    return { ok: false, reason: 'runner-unresolved', detail: `${repoRunnerPath} not found; run bots from a checkout that holds .skilled/bin/bots.cjs or pass --repo <checkout>` };
+    return { ok: false, reason: 'runner-unresolved', detail: `${repoRunnerPath} is missing; install Skilled in that checkout or link its .skilled folder, then run this again` };
   }
   const treeRoot = dirname(dirname(dirname(repoRunnerRealPath)));
   if (!isWithin(repoReal, repoRunnerRealPath)) {
@@ -637,6 +637,8 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
 
   const config = readRepoConfig(checkoutRoot);
   if (!config.ok) return config;
+  const shellIdentity = shellIdentityGuard({ checkoutRoot, config: config.value, env });
+  if (!shellIdentity.ok) return shellIdentity;
   const identity = identityGuard(checkoutRoot, env);
   if (!identity.ok) return identity;
 
@@ -1080,7 +1082,11 @@ export function jobEnv(input: { checkoutRoot: string; botId?: string; env?: Node
   const config = readRepoConfig(input.checkoutRoot);
   if (!config.ok || config.value.stateRoot !== null) return bare;
   if (found !== undefined) return jobFileEnv(seams, found.job);
-  return launchdJobEnv({ accountHome: seams.accountHome, environmentVariables: jobEnvironmentVariables(config.value, userStateRoot(config.value, env)) });
+  // A shell that pins the state root by absolute path has that pin written into the job an install from it
+  // writes, and the state home beside it names another root, so the fallback carries the pin too.
+  const pinnedRoot = env[PINNED_STATE_ROOT_ENV]?.trim();
+  const pin: Record<string, string> = pinnedRoot !== undefined && pinnedRoot !== '' && isAbsolute(pinnedRoot) ? { [PINNED_STATE_ROOT_ENV]: pinnedRoot } : {};
+  return launchdJobEnv({ accountHome: seams.accountHome, environmentVariables: { ...jobEnvironmentVariables(config.value, userStateRoot(config.value, env)), ...pin } });
 }
 
 /**

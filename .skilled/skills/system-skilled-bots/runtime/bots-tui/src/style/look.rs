@@ -1621,11 +1621,11 @@ mod tests {
     /// fails here rather than in a frame a reader has to eyeball.
     #[test]
     fn vr_01_theme_roles_hold_the_designed_values() {
-        // Muted: one soft grey, the terminal's own foreground dimmed where a colour cannot carry it.
+        // Muted: one inactive grey, the terminal's own foreground dimmed where a colour cannot carry it.
         for (tier, fg, dim) in [
             (Tier::C16, Some(Color::Reset), true),
-            (Tier::C256, Some(Color::Indexed(145)), false),
-            (Tier::Rgb, Some(Color::Rgb(175, 175, 175)), false),
+            (Tier::C256, Some(Color::Indexed(246)), false),
+            (Tier::Rgb, Some(Color::Rgb(0x99, 0x99, 0x99)), false),
         ] {
             let style = Look::new(&SHEET, tier, false, false).role(|r| r.pane_rule);
             assert_eq!(style.fg, fg, "muted at {tier:?}");
@@ -1639,11 +1639,11 @@ mod tests {
             "muted loses its dim under mono"
         );
 
-        // Attention: salmon, bold only where the sixteen words hold no salmon.
+        // Attention: Claude orange, bold only where the sixteen words hold no orange.
         for (tier, fg, bold) in [
             (Tier::C16, Some(Color::Yellow), true),
-            (Tier::C256, Some(Color::Indexed(174)), false),
-            (Tier::Rgb, Some(Color::Rgb(0xd7, 0x87, 0x87)), false),
+            (Tier::C256, Some(Color::Indexed(173)), false),
+            (Tier::Rgb, Some(Color::Rgb(0xd7, 0x77, 0x57)), false),
         ] {
             let style = Look::new(&SHEET, tier, false, false).role(|r| r.mark_needs_you);
             assert_eq!(style.fg, fg, "attention at {tier:?}");
@@ -1657,11 +1657,12 @@ mod tests {
             "attention loses its bold under mono"
         );
 
-        // Working: the accent's pale blue and no weight, so a mono frame reads it by its glyph alone.
+        // Working: the accent's blue-violet and no weight, so a mono frame reads it by its glyph
+        // alone.
         for (tier, fg) in [
             (Tier::C16, Some(Color::LightBlue)),
-            (Tier::C256, Some(Color::Indexed(153))),
-            (Tier::Rgb, Some(Color::Rgb(0xaf, 0xd7, 0xff))),
+            (Tier::C256, Some(Color::Indexed(147))),
+            (Tier::Rgb, Some(Color::Rgb(0xb1, 0xb9, 0xf9))),
         ] {
             let style = Look::new(&SHEET, tier, false, false).role(|r| r.mark_working);
             assert_eq!(style.fg, fg, "working at {tier:?}");
@@ -1676,8 +1677,8 @@ mod tests {
         // Done: the muted values again, so a run that finished reads as quiet as the rule above it.
         for (tier, fg, dim) in [
             (Tier::C16, Some(Color::Reset), true),
-            (Tier::C256, Some(Color::Indexed(145)), false),
-            (Tier::Rgb, Some(Color::Rgb(175, 175, 175)), false),
+            (Tier::C256, Some(Color::Indexed(246)), false),
+            (Tier::Rgb, Some(Color::Rgb(0x99, 0x99, 0x99)), false),
         ] {
             let style = Look::new(&SHEET, tier, false, false).role(|r| r.mark_done);
             assert_eq!(style.fg, fg, "done at {tier:?}");
@@ -1685,11 +1686,11 @@ mod tests {
             assert!(!style.add_modifier.contains(Modifier::BOLD));
         }
 
-        // Error: the red hue and no weight, so the glyph and the word carry it without colour.
+        // Error: the error pink and no weight, so the glyph and the word carry it without colour.
         for (tier, fg) in [
             (Tier::C16, Some(Color::Red)),
-            (Tier::C256, Some(Color::Indexed(160))),
-            (Tier::Rgb, Some(Color::Rgb(0xe4, 0x00, 0x14))),
+            (Tier::C256, Some(Color::Indexed(204))),
+            (Tier::Rgb, Some(Color::Rgb(0xff, 0x6b, 0x80))),
         ] {
             let style = Look::new(&SHEET, tier, false, false).role(|r| r.mark_failed);
             assert_eq!(style.fg, fg, "error at {tier:?}");
@@ -1698,11 +1699,11 @@ mod tests {
         }
 
         // Text: the terminal's own foreground at every tier, so the reader's palette wins. Accent:
-        // one pale blue that marks focus alone, the terminal's own light blue at sixteen colours.
+        // one blue-violet that marks focus alone, the terminal's own light blue at sixteen colours.
         for (tier, blue) in [
             (Tier::C16, Color::LightBlue),
-            (Tier::C256, Color::Indexed(153)),
-            (Tier::Rgb, Color::Rgb(0xaf, 0xd7, 0xff)),
+            (Tier::C256, Color::Indexed(147)),
+            (Tier::Rgb, Color::Rgb(0xb1, 0xb9, 0xf9)),
         ] {
             let text = Look::new(&SHEET, tier, false, false).role(|r| r.row);
             assert_eq!(text.fg, Some(Color::Reset), "text at {tier:?}");
@@ -2009,7 +2010,7 @@ mod tests {
         );
         assert_eq!(
             look.fill(Surface::Selection),
-            Some(Color::Rgb(0x4e, 0x4e, 0x4e)),
+            Some(Color::Rgb(0x37, 0x37, 0x37)),
             "the fixed selection grey"
         );
     }

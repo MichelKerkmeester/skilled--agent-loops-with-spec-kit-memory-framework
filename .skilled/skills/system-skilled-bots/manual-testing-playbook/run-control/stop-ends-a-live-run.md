@@ -1,7 +1,7 @@
 ---
 title: "BOT-145 -- bots stop ends a live run and records it as stopped by the operator"
 description: "This scenario validates run control and recovery for `BOT-145`. It focuses on `bots stop <bot>` ending the bot's run in flight, the run recording `stopped-by-operator`, and a second stop finding nothing to stop."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-145 -- bots stop ends a live run and records it as stopped by the operator
@@ -18,6 +18,8 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 Before this the only way to end a run that went wrong was to find and kill its process by hand, which left no record of why it ended.
 
+A stop with no run in flight prints `bots: no-live-run: <bot> has no run in flight` and exits 4. The `/bots:run stop <bot>` auto workflow treats this case as a successful no-op, ends with `STATUS=OK` and quotes the exact CLI line.
+
 ---
 
 ## 2. SCENARIO CONTRACT
@@ -29,6 +31,7 @@ Operators run the exact prompt and command sequence for `BOT-145` and confirm th
 - Prompt: `My bot is stuck on a long run. Stop it now.`
 - Expected execution process: build one bot with a long run, start it in the background, wait for its lease, stop it, wait for the run, then stop again.
 - Expected signals: `bots: pb-long run <run id> stopped` with exit 0, the run line `failed: stopped-by-operator (class operator)`, and a second stop with exit 4.
+- Workflow signal: when `/bots:run stop pb-long` finds no live run, `bots-run-auto.yaml` requires `STATUS=OK` and quotes `bots: no-live-run: pb-long has no run in flight`.
 - Desired user-visible outcome: the operator ends a stuck run with one command and sees why it ended.
 - Pass/fail: PASS if the stop ends the run within 20 seconds and the record names `stopped-by-operator`. FAIL if the run keeps going or records another reason.
 
@@ -102,6 +105,7 @@ rm -rf "$W" && unset -f pbots records mkbot commit
 - The background run exits 1 within about 20 seconds of the stop, and `$W/run.log` holds `bots: pb-long run <run id> failed: stopped-by-operator (class operator)`.
 - `records` prints `pb-long | <time> | stopped-by-operator | operator | by <name> | ...`.
 - The second stop prints `bots: no-live-run: pb-long has no run in flight` and `exit=4`.
+- The `/bots:run stop pb-long` no-live-run outcome is `STATUS=OK` and quotes the same line, as declared by `.skilled/commands/bots/assets/bots-run-auto.yaml`.
 
 ### Evidence
 
@@ -111,6 +115,8 @@ The stop line and exit, the run exit and seconds, `$W/run.log`, the `records` ro
 
 - **Pass**: the stop ends the run, the record names `stopped-by-operator` with class `operator`, and the second stop exits 4.
 - **Fail**: the run continues past the stop, the record names another reason, or the second stop exits 0.
+- **Workflow pass**: the no-live-run exception ends `/bots:run` with `STATUS=OK` and quotes the exact CLI line.
+- **Workflow fail**: the exception returns `STATUS=FAIL`, changes the quoted line or omits it.
 - **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker. External: when the model finished before the stop, the stop exits 4 or prints `ended converged before the stop`, and the run is a SKIP for timing, never a FAIL.
 
 ### Failure Triage
@@ -136,6 +142,7 @@ The stop line and exit, the run exit and seconds, `$W/run.log`, the `records` ro
 | File | Role |
 |---|---|
 | `.skilled/bin/bots.cjs` | `stopVerb` writes the request and waits for the run to close |
+| `.skilled/commands/bots/assets/bots-run-auto.yaml` | Maps an exit 4 no-live-run stop to `STATUS=OK` and quotes the CLI line |
 | `.skilled/skills/system-skilled-bots/runtime/lib/run-control.ts` | `requestStop`, `readStopRequest` and `liveRunFiles` |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | The control timer that ends the child and records the stop |
 | `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` | `abortSignal` ends the child's process group |
