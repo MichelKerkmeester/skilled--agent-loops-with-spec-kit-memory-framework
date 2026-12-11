@@ -12,7 +12,7 @@ trigger_phrases:
   - "pi openscale deepseek route"
 importance_tier: normal
 contextType: implementation
-version: 1.5.16.0
+version: 1.5.17.0
 ---
 
 # cli-pi Providers, Models & Invocation
@@ -89,7 +89,9 @@ OpenCode Go gateway passthrough (subsidized "2x usage" rate). Select with `--mod
 
 The operator's OpenScale Unlimited plan, base `https://api.openscale.so/v1`, OpenAI-compatible, added to Pi **by config**: a `providers.openscale` block in `.pi/models.json` (`api: openai-completions`, keyed from the macOS Keychain item `openscale-api-key` through a `!security` command) plus one `enabledModels` entry in `.pi/settings.json`. Not a Pi builtin. Setup, verification and removal live in [.pi/custom-providers.md](../../../../../.pi/custom-providers.md) §6. OpenScale names its models with the vendor path, so the Pi selector has **three segments**: `openscale/deepseek/deepseek-v4.1-flash`.
 
-The plan key (`sk-openscale-plan-…`) covers DeepSeek V4.1 Flash only, with unlimited tokens. Any other OpenScale model or `:fast` id returns `400 model_not_in_plan` on that key, so only the row below is on the roster. The plan runs two requests at full speed. A third waits for a free slot rather than failing, and extra slots run slower. That makes it the right default for a direct dispatch and the wrong one for a wide fan-out.
+The plan key (`sk-openscale-plan-…`) covers DeepSeek V4.1 Flash only, with unlimited tokens. Any other OpenScale model or `:fast` id returns `400 model_not_in_plan` on that key, so only the row below is on the roster. That makes it the right default for a direct dispatch and the wrong one for a wide fan-out.
+
+> **The plan allows 2 concurrent requests, machine-wide.** The cap is shared by every session and loop on the machine, not counted per session. Usage is unlimited, so width is the only limit. Run every OpenScale dispatch through [`../scripts/openscale-slot.sh`](../scripts/openscale-slot.sh), which holds one of two `mkdir` locks for the life of the command and reclaims a lock whose owner died. It waits up to `OPENSCALE_SLOT_WAIT` seconds (default 3600) and exits `75` when no slot frees. On `75`, retry later and never bypass the script. Extra width goes to `opencode-go` or to the `cli-mistral-vibe` `deepseek-flash` alias, which this cap does not cover. A run that drops mid-stream with `other side closed` and exit `0` can be the local network rather than OpenScale, so check the connection before blaming the provider. Some sessions call the script through `/private/tmp/openscale-slot/openscale-slot.sh`, a symlink a reboot removes. Recreate it from the repo root with `mkdir -p /private/tmp/openscale-slot && ln -sfn "$PWD/.skilled/skills/cli-external-orchestration/cli-pi/scripts/openscale-slot.sh" /private/tmp/openscale-slot/openscale-slot.sh`.
 
 | Model id | Notes |
 |----------|-------|
@@ -153,13 +155,14 @@ take.
 | Default mode | `--mode text` (print mode) |
 
 ```bash
-# Name the provider-qualified model and the effort explicitly on every dispatch:
-pi -p "<prompt>" \
+# Name the provider-qualified model and the effort explicitly on every dispatch.
+# An OpenScale run goes through the machine-wide two-slot lock (§2 openscale):
+.skilled/skills/cli-external-orchestration/cli-pi/scripts/openscale-slot.sh pi -p "<prompt>" \
   --model openscale/deepseek/deepseek-v4.1-flash \
   --thinking max --mode text --offline </dev/null
 ```
 
-Do not fabricate a model outside the roster when composing a cli-pi dispatch. If the task has no model-specific requirement, use the OpenScale default above, and pick another row from the authenticated roster (§2) only for a reason you state, such as a wide parallel run that would queue behind the plan's two slots. The deep-loop fan-out is different: an unpinned cli-pi lineage still runs `deepseek-v4.1-flash-1017` on DevPass. Since 2026-10-22 the pi-blackhole worker model is `llmgateway/deepseek-v4.1-flash-1017` at `high`.
+Do not fabricate a model outside the roster when composing a cli-pi dispatch. If the task has no model-specific requirement, use the OpenScale default above, and pick another row from the authenticated roster (§2) only for a reason you state, such as a wide parallel run that would queue behind the plan's two machine-wide slots. The deep-loop fan-out is different: an unpinned cli-pi lineage still runs `deepseek-v4.1-flash-1017` on DevPass. Since 2026-10-22 the pi-blackhole worker model is `llmgateway/deepseek-v4.1-flash-1017` at `high`.
 
 ---
 
@@ -192,14 +195,18 @@ Confirm the target model actually honors the requested tier before assuming it c
 ## 5. HOW TO INVOKE
 
 ### Dispatch envelope (child / detached sessions)
-When dispatching as a non-interactive child (spec-gate-neutralized worker), prefix the shared env and capture streams separately:
+When dispatching as a non-interactive child (spec-gate-neutralized worker), prefix the shared env, wrap an OpenScale run in the slot script and capture streams separately:
 
 ```bash
-SYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 PI_BLACKHOLE_PASSIVE=true pi -p "<prompt>" \
+SYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 PI_BLACKHOLE_PASSIVE=true \
+  .skilled/skills/cli-external-orchestration/cli-pi/scripts/openscale-slot.sh \
+  pi -p "<prompt>" \
   --model openscale/deepseek/deepseek-v4.1-flash \
   --thinking max --mode text --offline \
   </dev/null > stdout.log 2> stderr.log
 ```
+
+- **The slot script wraps every OpenScale dispatch.** The plan allows 2 concurrent requests across the whole machine (§2 openscale). The script holds a slot, runs the command with the env above, releases the slot and returns the command's exit code. Exit `75` with `openscale-slot: no slot free` in `stderr.log` means no slot freed in time. A dispatch on another provider runs without the script.
 
 - `SYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1` — neutralizes the spec-gate for a bound child worker so it does not stall waiting on an interactive Gate-3 answer.
 - `PI_BLACKHOLE_PASSIVE=true` switches the operator's global pi-blackhole package to passive, so it does not compact the child mid-run and send it back to reading. The deep-loop fan-out passes this variable through to its Pi children.
