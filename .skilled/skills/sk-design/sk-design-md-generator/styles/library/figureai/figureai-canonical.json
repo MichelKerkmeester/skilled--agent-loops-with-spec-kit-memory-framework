@@ -1,0 +1,998 @@
+{
+  "source": "https://styles.refero.design/style/2997507c-ba60-4653-b217-3eca4858dec8",
+  "uuid": "2997507c-ba60-4653-b217-3eca4858dec8",
+  "name": "FigureAI",
+  "northStar": "Robotics lab catalog. White technical documentation is interrupted by cinematic evidence of a humanoid moving through real interiors.",
+  "capturedAt": "2026-12-12T07:05:43.731Z",
+  "meta": {
+    "url": "https://www.figure.ai/figure",
+    "siteName": "FigureAI",
+    "extractedAt": "2026-09-20T22:15:01.223Z",
+    "durationMs": 52196,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "elementCount": 159,
+    "telemetry": {
+      "enrichment": {
+        "componentHtmlStatus": "pending",
+        "attempts": 0
+      }
+    }
+  },
+  "designSystem": {
+    "dos": [
+      "Keep the primary canvas Lab White #ffffff and reserve Absolute Black #000000 for full-bleed media chapters.",
+      "Set display titles in pp-neue-machina-plain 400; use 122px/122px with -1.22px tracking for the largest light-surface statement.",
+      "Use pp-neue-machina-plain at 14px/14px with +0.28px tracking for uppercase navigation labels.",
+      "Set explanatory paragraphs in neue-haas-grot-text 17px/27.2px with -0.17px tracking.",
+      "Use Figure Black #0c0c0c filled buttons only with a 24px radius and 32px horizontal padding.",
+      "Build specification rows from Machine Gray #6d6d6d type and 1px Calibration Gray #cecece rules.",
+      "Use 20px element gaps, 32px content padding, and 40px section gaps as the default rhythm."
+    ],
+    "donts": [
+      "Do not introduce saturated accent colors, gradients, or colorful status treatments.",
+      "Do not place display headlines in a bold 600 or 700 weight; pp-neue-machina-plain remains 400.",
+      "Do not round photographic frames or turn full-bleed image chapters into floating cards.",
+      "Do not use heavy box shadows; separate sections through white space, image boundaries, and 1px rules.",
+      "Do not use gray filled input fields; contact fields stay transparent with square 0px corners.",
+      "Do not use Machine Gray #6d6d6d for long copy on Absolute Black #000000.",
+      "Do not replace the 24px pill button with a rectangular button or a 9999px capsule."
+    ],
+    "theme": "light",
+    "colors": [
+      {
+        "hex": "#ffffff",
+        "name": "Lab White",
+        "role": "Page canvas, light content surfaces, reversed type, and sparse structural borders",
+        "group": "neutral"
+      },
+      {
+        "hex": "#0c0c0c",
+        "name": "Figure Black",
+        "role": "Primary editorial text, dark pill button fill, navigation marks, and hairline action borders",
+        "group": "neutral"
+      },
+      {
+        "hex": "#000000",
+        "name": "Absolute Black",
+        "role": "Full-bleed dark media chapters, black hero surfaces, and form text",
+        "group": "neutral"
+      },
+      {
+        "hex": "#6d6d6d",
+        "name": "Machine Gray",
+        "role": "Technical measurements, secondary labels, muted navigation text, and subdued metadata",
+        "group": "neutral"
+      },
+      {
+        "hex": "#cecece",
+        "name": "Calibration Gray",
+        "role": "1px navigation separators and light technical rules",
+        "group": "neutral"
+      }
+    ],
+    "layout": "The page is an edge-to-edge editorial sequence rather than a centered card layout. A transparent 98px header overlays the opening white product hero, where an oversized humanoid crop occupies the left half and a large right-side product title with compact explanatory copy occupies the remaining field. Product documentation follows as a split composition: an enlarged torso crop on the left and a vertically stacked, right-aligned specification rail on white at right. Later chapters shift to full-bleed, dark interior photography with lower-corner white copy, then return to light contact and footer areas; navigation is a thin top bar rather than a sidebar or mega-menu.",
+    "imagery": "Photography is the primary graphic system: tightly cropped, high-resolution product portraits expose the robot’s glossy black visor, white shell, textile-like gray body surface, and mechanical joints. The opening uses isolated product imagery on pure white, while later imagery places the humanoid in dark, architectural residential interiors; these frames are full-bleed, square-edged, and used as proof rather than decoration. Icons are minimal and monochrome, including the stepped Figure mark; there are no illustrated scenes, ornamental gradients, or colorful diagrams. Pages are image-led, with sparse type occupying open areas of the same frame or a controlled edge of the photograph.",
+    "similar": [
+      {
+        "why": "Shares oversized product-led compositions, severe monochrome restraint, and hardware details treated as editorial evidence.",
+        "business": "Nothing"
+      },
+      {
+        "why": "Shares full-bleed product photography, sparse conversion controls, and specification-driven storytelling.",
+        "business": "Tesla"
+      },
+      {
+        "why": "Shares isolated object photography on broad white fields and minimal supporting copy around a hero object.",
+        "business": "Apple"
+      },
+      {
+        "why": "Shares humanoid robotics imagery, technical product framing, and dark cinematic demonstrations.",
+        "business": "Unitree Robotics"
+      },
+      {
+        "why": "Shares technical typography, product-catalog pacing, and a monochrome hardware-first visual vocabulary.",
+        "business": "Teenage Engineering"
+      }
+    ],
+    "spacing": {
+      "radius": {
+        "links": "8px",
+        "pills": "9999px",
+        "images": "0px",
+        "inputs": "0px",
+        "buttons": "24px",
+        "content-panels": "12px",
+        "utility-controls": "29px"
+      },
+      "elementGap": "20px",
+      "sectionGap": "40px",
+      "cardPadding": "32px",
+      "pageMaxWidth": null
+    },
+    "industry": "ai",
+    "surfaces": [
+      {
+        "hex": "#ffffff",
+        "name": "Lab White Canvas",
+        "level": 0,
+        "purpose": "Primary page background, product specification field, and light editorial sections."
+      },
+      {
+        "hex": "#0c0c0c",
+        "name": "Figure Black Surface",
+        "level": 1,
+        "purpose": "Filled pill controls, dark marks, and high-contrast editorial text."
+      },
+      {
+        "hex": "#000000",
+        "name": "Absolute Black Media Field",
+        "level": 2,
+        "purpose": "Dark image chapters and immersive hero-level media surfaces."
+      }
+    ],
+    "northStar": "Robotics lab catalog. White technical documentation is interrupted by cinematic evidence of a humanoid moving through real interiors.",
+    "typeScale": [
+      {
+        "role": "nav",
+        "size": 14,
+        "family": "pp-neue-machina-plain",
+        "weight": 400,
+        "lineHeight": 1,
+        "letterSpacing": 0.28
+      },
+      {
+        "role": "button-label",
+        "size": 14,
+        "family": "neue-haas-grot-text",
+        "weight": 500,
+        "lineHeight": 1.2,
+        "letterSpacing": 0
+      },
+      {
+        "role": "body",
+        "size": 16,
+        "family": "neue-haas-grot-text",
+        "weight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": -0.16
+      },
+      {
+        "role": "body-large",
+        "size": 17,
+        "family": "neue-haas-grot-text",
+        "weight": 400,
+        "lineHeight": 1.6,
+        "letterSpacing": -0.17
+      },
+      {
+        "role": "editorial-heading",
+        "size": 22,
+        "family": "neue-haas-grot-text",
+        "weight": 400,
+        "lineHeight": 1.1,
+        "letterSpacing": -0.22
+      },
+      {
+        "role": "media-heading",
+        "size": 28,
+        "family": "pp-neue-machina-plain",
+        "weight": 400,
+        "lineHeight": 1.11,
+        "letterSpacing": 0
+      },
+      {
+        "role": "technical-stat",
+        "size": 52,
+        "family": "pp-neue-machina-plain",
+        "weight": 400,
+        "lineHeight": 1.11,
+        "letterSpacing": 0
+      },
+      {
+        "role": "display",
+        "size": 122,
+        "family": "pp-neue-machina-plain",
+        "weight": 400,
+        "lineHeight": 1,
+        "letterSpacing": -1.22
+      }
+    ],
+    "components": [
+      {
+        "name": "Transparent Overlay Header",
+        "role": "Global navigation placed over hero media",
+        "description": "Use a 98px-tall transparent header over the opening image, with a blurred backdrop of 10px or 16px. Set the Figure mark and six PP Neue Machina navigation labels in Lab White at 14px/14px, 400 weight, uppercase, with +0.28px tracking."
+      },
+      {
+        "name": "Technical Navigation Link",
+        "role": "Desktop section navigation item",
+        "description": "Render as PP Neue Machina 14px/14px, 400 weight, uppercase, +0.28px tracking. Use Lab White on dark media and Figure Black on light sections; separate grouped navigation with Calibration Gray 1px rules where dividers are needed."
+      },
+      {
+        "name": "Figure Display Hero",
+        "role": "Opening product introduction",
+        "description": "Use a white, edge-to-edge hero with the humanoid product crop occupying the left side and a Figure Black PP Neue Machina title at 122px/122px with -1.22px tracking on the right. Place supporting Neue Haas Grotesk text at 16px/24px with -0.16px tracking directly beneath the title."
+      },
+      {
+        "name": "Technical Specification Rail",
+        "role": "Measured product attributes beside a product crop",
+        "description": "Stack right-aligned Machine Gray labels and PP Neue Machina values on Lab White. Use 52px/57.72px values at 400 weight, 16px/24px supporting labels, and divide each row with a 1px Calibration Gray horizontal rule."
+      },
+      {
+        "name": "Cinematic Image Chapter",
+        "role": "Full-bleed contextual robot photography",
+        "description": "Use full-width, square-edged photographic frames with no card treatment. On dark or shadowed photography, anchor a Lab White PP Neue Machina uppercase heading at 28px/31.08px and a Lab White Neue Haas Grotesk paragraph at 17px/27.2px in a lower corner."
+      },
+      {
+        "name": "Black Pill Button",
+        "role": "Filled conversion control",
+        "description": "Fill with Figure Black and use Lab White Neue Haas Grotesk text at 14px/16.8px, 500 weight. Set a 24px radius, 0px vertical padding, 32px horizontal padding, and a Figure Black border."
+      },
+      {
+        "name": "Underlined Contact Control",
+        "role": "Text-led secondary action",
+        "description": "Use a transparent background, Figure Black Neue Haas Grotesk text at 14px/16.8px and 500 weight, 0px radius, and no internal padding. Draw the affordance with a Figure Black 1px border or underline rather than a filled surface."
+      },
+      {
+        "name": "Contact Text Input",
+        "role": "Minimal contact-form field",
+        "description": "Keep the field transparent with 0px radius and no internal padding. Use black 14px Neue Haas Grotesk text at 1.5 line-height and a single black 1px rule; do not enclose it in a rounded gray box."
+      },
+      {
+        "name": "Editorial Section Heading",
+        "role": "Light-surface supporting section title",
+        "description": "Use Neue Haas Grotesk at 22px/24.2px, 400 weight, with -0.22px tracking in Figure Black. This quieter, sentence-case heading sits on Lab White rather than competing with the machine-display headlines."
+      },
+      {
+        "name": "Technical Statistic",
+        "role": "Measurement readout",
+        "description": "Set the value in PP Neue Machina at 52px/57.72px, 400 weight, Machine Gray; pair it with a smaller Machine Gray descriptor and align both to the right edge of the specification rail."
+      },
+      {
+        "name": "Footer Navigation Matrix",
+        "role": "Dense closing site navigation",
+        "description": "Arrange grouped links with 16px to 24px internal gaps and 40px group separation. Use Neue Haas Grotesk body text at 16px/24px for utility content and PP Neue Machina 14px uppercase labels where section navigation repeats."
+      }
+    ],
+    "typography": [
+      {
+        "role": "Uppercase navigation, technical figures, image-overlay headlines, and the 122px display title. Its monospaced-machine character turns labels and specifications into product instrumentation rather than conventional marketing type.",
+        "sizes": "14px, 28px, 52px, 122px",
+        "family": "pp-neue-machina-plain",
+        "weight": "400",
+        "lineHeight": "1.00, 1.11",
+        "substitute": "Space Grotesk",
+        "letterSpacing": "-1.22px at 122px; normal at 28px and 52px; +0.28px at 14px navigation",
+        "fontFeatureSettings": "\"ss12\""
+      },
+      {
+        "role": "Body copy, contact fields, utility links, buttons, and small editorial headings. The slightly tightened grotesk keeps explanatory writing compact beside oversized technical display type.",
+        "sizes": "14px, 16px, 17px, 22px",
+        "family": "neue-haas-grot-text",
+        "weight": "400, 500",
+        "lineHeight": "1.00, 1.10, 1.20, 1.50, 1.60",
+        "substitute": "Inter",
+        "letterSpacing": "-0.14px at 14px, -0.16px at 16px, -0.17px at 17px, -0.22px at 22px",
+        "fontFeatureSettings": "\"ss12\""
+      }
+    ],
+    "description": "FigureAI treats the website as a product dossier: expansive white fields, exact black type, and full-bleed humanoid photography carry nearly all of the visual weight. The mechanical PP Neue Machina display face appears in large uppercase declarations and technical specifications, while Neue Haas Grotesk keeps descriptions, forms, and controls human-scaled. Dark photographic chapters interrupt the white canvas with white overlay copy; color is withheld so the robot’s black visor, pale body, and textured materials remain the visual event.",
+    "customSections": [
+      {
+        "title": "Agent Prompt Guide",
+        "content": "$1e"
+      }
+    ],
+    "elevationPhilosophy": "Avoid floating elevation. Components sit flush on their surface; depth comes from full-bleed photography, black-to-white chapter changes, thin 1px rules, and the header’s restrained backdrop blur."
+  },
+  "raw": {
+    "colors": {
+      "tokens": [
+        {
+          "hex": "#ffffff",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 1.0000000000000002
+          },
+          "contexts": [
+            "nav",
+            "heading",
+            "body",
+            "other",
+            "button"
+          ],
+          "frequency": 30,
+          "confidence": 1,
+          "prominence": 5830742.263583625,
+          "properties": [
+            "color",
+            "borderColor",
+            "backgroundColor",
+            "fill",
+            "stroke"
+          ],
+          "usageCounts": {
+            "nav/color": 6,
+            "body/color": 4,
+            "other/fill": 1,
+            "button/color": 1,
+            "other/stroke": 1,
+            "heading/color": 3,
+            "body/borderColor": 8,
+            "other/borderColor": 4,
+            "other/backgroundColor": 2
+          }
+        },
+        {
+          "hex": "#000000",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0
+          },
+          "contexts": [
+            "hero",
+            "other",
+            "input"
+          ],
+          "frequency": 3,
+          "confidence": 1,
+          "prominence": 2592000,
+          "properties": [
+            "backgroundColor",
+            "color"
+          ],
+          "usageCounts": {
+            "input/color": 1,
+            "hero/backgroundColor": 1,
+            "other/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#0c0c0c",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.1543399938085494
+          },
+          "contexts": [
+            "heading",
+            "body",
+            "button",
+            "nav"
+          ],
+          "frequency": 22,
+          "confidence": 1,
+          "prominence": 373067.201639934,
+          "properties": [
+            "color",
+            "backgroundColor",
+            "borderColor",
+            "fill"
+          ],
+          "usageCounts": {
+            "nav/fill": 4,
+            "nav/color": 6,
+            "body/color": 3,
+            "button/color": 1,
+            "heading/color": 3,
+            "button/borderColor": 4,
+            "button/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#6d6d6d",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.5354574177298427
+          },
+          "contexts": [
+            "other",
+            "heading",
+            "nav",
+            "body"
+          ],
+          "frequency": 23,
+          "confidence": 1,
+          "prominence": 256546.99176535156,
+          "properties": [
+            "borderColor",
+            "color"
+          ],
+          "usageCounts": {
+            "nav/color": 4,
+            "body/color": 1,
+            "other/color": 6,
+            "heading/color": 6,
+            "other/borderColor": 6
+          }
+        },
+        {
+          "hex": "#cecece",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.8526574001621069
+          },
+          "contexts": [
+            "nav"
+          ],
+          "frequency": 5,
+          "confidence": 1,
+          "prominence": 160508.07655727875,
+          "properties": [
+            "borderColor"
+          ],
+          "usageCounts": {
+            "nav/borderColor": 5
+          }
+        }
+      ],
+      "isDarkMode": false,
+      "colorfulness": 0,
+      "contrastPairs": [
+        {
+          "level": "AAA",
+          "ratio": 21,
+          "background": "#000000",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 19.56,
+          "background": "#0c0c0c",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 13.34,
+          "background": "#cecece",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 12.43,
+          "background": "#cecece",
+          "foreground": "#0c0c0c"
+        },
+        {
+          "level": "AA",
+          "ratio": 5.17,
+          "background": "#ffffff",
+          "foreground": "#6d6d6d"
+        },
+        {
+          "level": "fail",
+          "ratio": 4.06,
+          "background": "#000000",
+          "foreground": "#6d6d6d"
+        },
+        {
+          "level": "fail",
+          "ratio": 3.78,
+          "background": "#0c0c0c",
+          "foreground": "#6d6d6d"
+        },
+        {
+          "level": "fail",
+          "ratio": 1.07,
+          "background": "#0c0c0c",
+          "foreground": "#000000"
+        }
+      ]
+    },
+    "shapes": {
+      "radii": [
+        {
+          "value": 8,
+          "contexts": [
+            "link"
+          ],
+          "frequency": 1
+        },
+        {
+          "value": 12,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 1
+        },
+        {
+          "value": 24,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 1
+        },
+        {
+          "value": 29,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1
+        },
+        {
+          "value": 9999,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 1
+        }
+      ],
+      "shadows": []
+    },
+    "spacing": {
+      "tokens": [
+        {
+          "value": 4,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 6,
+          "properties": [
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 5,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 4,
+          "properties": [
+            "paddingTop",
+            "paddingRight",
+            "paddingBottom",
+            "marginRight"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingRight|other",
+            "paddingBottom|other",
+            "marginRight|other"
+          ]
+        },
+        {
+          "value": 8,
+          "contexts": [
+            "other",
+            "heading"
+          ],
+          "frequency": 13,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "marginBottom"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other",
+            "marginBottom|heading"
+          ]
+        },
+        {
+          "value": 16,
+          "contexts": [
+            "other",
+            "nav"
+          ],
+          "frequency": 11,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other",
+            "rowGap|nav"
+          ]
+        },
+        {
+          "value": 20,
+          "contexts": [
+            "other",
+            "body",
+            "nav"
+          ],
+          "frequency": 20,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "paddingRight",
+            "paddingLeft",
+            "paddingBottom",
+            "paddingTop"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other",
+            "paddingRight|body",
+            "paddingLeft|body",
+            "paddingBottom|nav",
+            "paddingTop|nav"
+          ]
+        },
+        {
+          "value": 24,
+          "contexts": [
+            "body",
+            "other",
+            "nav"
+          ],
+          "frequency": 8,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "marginBottom",
+            "marginTop",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "rowGap|body",
+            "columnGap|body",
+            "marginBottom|body",
+            "marginTop|other",
+            "paddingLeft|other",
+            "marginTop|nav",
+            "rowGap|nav",
+            "columnGap|nav"
+          ]
+        },
+        {
+          "value": 28,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 32,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|button",
+            "paddingLeft|button"
+          ]
+        },
+        {
+          "value": 34,
+          "contexts": [
+            "nav"
+          ],
+          "frequency": 1,
+          "properties": [
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "columnGap|nav"
+          ]
+        },
+        {
+          "value": 40,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 10,
+          "properties": [
+            "marginLeft",
+            "rowGap",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "marginLeft|other",
+            "rowGap|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 48,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 17,
+          "properties": [
+            "paddingRight",
+            "paddingLeft",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|other",
+            "paddingLeft|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 56,
+          "contexts": [
+            "nav",
+            "other"
+          ],
+          "frequency": 4,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|nav",
+            "columnGap|nav",
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 60,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 10,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other",
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 80,
+          "contexts": [
+            "image",
+            "button"
+          ],
+          "frequency": 2,
+          "properties": [
+            "marginBottom",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "marginBottom|image",
+            "marginTop|button"
+          ]
+        },
+        {
+          "value": 96,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 3,
+          "properties": [
+            "marginRight",
+            "marginLeft",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "marginRight|other",
+            "marginLeft|other",
+            "marginTop|other"
+          ]
+        },
+        {
+          "value": 110,
+          "contexts": [
+            "hero"
+          ],
+          "frequency": 1,
+          "properties": [
+            "paddingTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|hero"
+          ]
+        }
+      ],
+      "density": "comfortable",
+      "baseUnit": 4
+    },
+    "gradients": [],
+    "typography": {
+      "fonts": [
+        {
+          "family": "neue-haas-grot-text",
+          "source": "custom",
+          "weights": [
+            400,
+            500
+          ],
+          "frequency": 109,
+          "fontFeatureSettings": [
+            "\"ss12\""
+          ]
+        },
+        {
+          "family": "pp-neue-machina-plain",
+          "source": "custom",
+          "weights": [
+            400
+          ],
+          "frequency": 41,
+          "fontFeatureSettings": [
+            "\"ss12\""
+          ]
+        }
+      ],
+      "scale": {
+        "base": 16,
+        "name": "Major Second",
+        "ratio": 1.125,
+        "confidence": 0.86
+      },
+      "steps": [
+        {
+          "size": 14,
+          "family": "pp-neue-machina-plain",
+          "weight": 400,
+          "contexts": [
+            "nav"
+          ],
+          "frequency": 12,
+          "lineHeight": 1,
+          "letterSpacing": 0.02,
+          "textTransform": "uppercase"
+        },
+        {
+          "size": 14,
+          "family": "neue-haas-grot-text",
+          "weight": 500,
+          "contexts": [
+            "other",
+            "body",
+            "icon",
+            "button"
+          ],
+          "frequency": 17,
+          "lineHeight": 1.2,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 14,
+          "family": "neue-haas-grot-text",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 1,
+          "lineHeight": 1,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 14,
+          "family": "neue-haas-grot-text",
+          "weight": 400,
+          "contexts": [
+            "input"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.5,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "neue-haas-grot-text",
+          "weight": 400,
+          "contexts": [
+            "other",
+            "link",
+            "icon",
+            "nav",
+            "hero",
+            "image",
+            "body",
+            "footer"
+          ],
+          "frequency": 84,
+          "lineHeight": 1.5,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 17,
+          "family": "neue-haas-grot-text",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 4,
+          "lineHeight": 1.6,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 22,
+          "family": "neue-haas-grot-text",
+          "weight": 400,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.1,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 28,
+          "family": "pp-neue-machina-plain",
+          "weight": 400,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 4,
+          "lineHeight": 1.11,
+          "letterSpacing": 0,
+          "textTransform": "uppercase"
+        },
+        {
+          "size": 52,
+          "family": "pp-neue-machina-plain",
+          "weight": 400,
+          "contexts": [
+            "other",
+            "heading"
+          ],
+          "frequency": 12,
+          "lineHeight": 1.11,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 52,
+          "family": "pp-neue-machina-plain",
+          "weight": 400,
+          "contexts": [
+            "nav"
+          ],
+          "frequency": 12,
+          "lineHeight": 1.11,
+          "letterSpacing": 0,
+          "textTransform": "uppercase"
+        },
+        {
+          "size": 122,
+          "family": "pp-neue-machina-plain",
+          "weight": 400,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 1,
+          "lineHeight": 1,
+          "letterSpacing": -0.01,
+          "textTransform": "uppercase"
+        }
+      ]
+    }
+  },
+  "screenshot": {
+    "url": "https://images.refero.design/styles/refero.design/image/26c00315-490e-482d-8690-494c538802af.jpg",
+    "thumbnail": "https://images.refero.design/styles/refero.design/image/825be2a0-5007-4861-bc60-4bc1a1c63c1a.jpg"
+  },
+  "agentPromptGuide": null
+}

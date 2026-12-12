@@ -66,7 +66,6 @@ const STYLE_LIBRARY_MANIFEST = path.resolve(
   '..',
   '..',
   'library',
-  'manifests',
   'retrieval-manifest.json',
 );
 const RETRIEVAL_TIMEOUT_MS = 120_000;

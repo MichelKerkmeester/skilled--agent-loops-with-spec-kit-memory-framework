@@ -1,0 +1,1576 @@
+{
+  "source": "https://styles.refero.design/style/e9a1c1e1-2c35-47c0-864f-d1e9fea57579",
+  "uuid": "e9a1c1e1-2c35-47c0-864f-d1e9fea57579",
+  "name": "Devin",
+  "northStar": "Electric ink on drafting paper. Let near-black type and pale technical surfaces do nearly all of the work, with #2200ff appearing as a deliberate switched-on signal.",
+  "capturedAt": "2026-12-12T07:06:19.646Z",
+  "meta": {
+    "url": "https://devin.ai",
+    "siteName": "Devin",
+    "extractedAt": "2026-09-20T22:02:07.054Z",
+    "durationMs": 71653,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "elementCount": 634,
+    "telemetry": {
+      "enrichment": {
+        "componentHtmlStatus": "pending",
+        "attempts": 0
+      }
+    }
+  },
+  "designSystem": {
+    "dos": [
+      "Use Paper (#f7f6f5) as the default page and navigation canvas.",
+      "Set public navigation in nbInternationalPro 14px/19.6px weight 400 with 4px micro-gaps.",
+      "Use Carbon (#141414) fill, White (#ffffff) text, 2px radius, and 6px 12px 5px padding for compact dark buttons.",
+      "Use 16px radius for Tile Gray (#efefef) tiles and Graphite (#1f1f1f) bento cards.",
+      "Set 64px display text at -2.56px tracking and 70.4px hero text at -2.816px tracking.",
+      "Reserve Electric Blue (#2200ff) for emphasized headline fragments, product links, icon strokes, and the rare 7.2px-radius saturated control.",
+      "Keep structural spacing on the 4px base unit; use 4px element gaps and 36px section gaps where the composition is not intentionally expansive."
+    ],
+    "donts": [
+      "Do not use bright color families beyond Electric Blue (#2200ff).",
+      "Do not round standard Carbon buttons beyond 2px; reserve 200px radius for pill filters only.",
+      "Do not give Tile Gray (#efefef) or Graphite (#1f1f1f) cards prominent drop shadows.",
+      "Do not set display headings in 600 or 700 weight; use nbInternationalPro 500.",
+      "Do not loosen large-heading tracking to normal; retain -0.04em on the 64px and 70px display steps.",
+      "Do not use White (#ffffff) as the default page background when Paper (#f7f6f5) is available.",
+      "Do not turn every link or button Electric Blue (#2200ff); most conversion controls remain Carbon (#141414)."
+    ],
+    "theme": "light",
+    "colors": [
+      {
+        "hex": "#f7f6f5",
+        "name": "Paper",
+        "role": "Page background, navigation bar, footer background",
+        "group": "neutral"
+      },
+      {
+        "hex": "#141414",
+        "name": "Carbon",
+        "role": "Primary text, dark buttons, outlines, dark iconography, and dark feature surfaces",
+        "group": "neutral"
+      },
+      {
+        "hex": "#efefef",
+        "name": "Tile Gray",
+        "role": "Logo tiles, integration cards, pale product modules",
+        "group": "neutral"
+      },
+      {
+        "hex": "#e7e7e7",
+        "name": "Mist",
+        "role": "Inverse text on dark surfaces and subdued pale interface areas",
+        "group": "neutral"
+      },
+      {
+        "hex": "#1f1f1f",
+        "name": "Graphite",
+        "role": "Dark bento-card surfaces",
+        "group": "neutral"
+      },
+      {
+        "hex": "#7d7d7d",
+        "name": "Steel",
+        "role": "Eyebrows, muted labels, and monochrome partner marks",
+        "group": "neutral"
+      },
+      {
+        "hex": "#ffffff",
+        "name": "White",
+        "role": "Text and icons on Carbon or Electric Blue controls",
+        "group": "neutral"
+      },
+      {
+        "hex": "#2200ff",
+        "name": "Electric Blue",
+        "role": "Highlighted headline words, inline product links, selected icon strokes, and rare filled controls — the hard violet-blue creates a technical interruption in the otherwise grayscale system",
+        "group": "brand"
+      }
+    ],
+    "layout": "The site is a full-page Paper canvas with a shallow horizontal top bar and centered public navigation groups. The opening screen uses a centered two-line display headline, a compact paired-action row, and a wide contained product-workspace preview directly beneath it. Subsequent sections use generous vertical whitespace for centered statements, then introduce evidence in horizontal logo-tile rows, broad product panels, and a staggered field of integration tiles; dark Graphite bento panels punctuate the otherwise pale sequence. The page remains text-led and editorial at section openings, then resolves each statement with software UI or monochrome marks rather than lifestyle imagery.",
+    "imagery": "Imagery is product-first: large contained screenshots of a coding-agent workspace act as explanatory proof, with pale UI panes, thin dividers, small metadata, and restrained blue code/result highlights. Customer and integration sections replace photography with monochrome logos and simplified tool marks centered in oversized Tile Gray rounded rectangles. Icons are small, mostly mono near-black or Steel marks; Electric Blue appears selectively in product indicators and strokes. The page is text-dominant, with visual space allocated to software evidence and tiled marks rather than lifestyle scenes or decorative illustration.",
+    "similar": [
+      {
+        "why": "Shares dense product-interface proof, tightly tracked grotesk displays, and a restrained monochrome canvas punctuated by a saturated accent.",
+        "business": "Linear"
+      },
+      {
+        "why": "Shares near-black utility controls, sparse public navigation, and software demonstrations that function as the central visual material.",
+        "business": "Vercel"
+      },
+      {
+        "why": "Shares developer-tool positioning through editor-like product screenshots, compact technical labels, and dark product surfaces against a pale marketing page.",
+        "business": "Cursor"
+      },
+      {
+        "why": "Shares warm off-white page fields, thin black outlines, small utility typography, and low-elevation interface cards.",
+        "business": "Notion"
+      }
+    ],
+    "spacing": {
+      "radius": {
+        "cards": "16px",
+        "links": "2px",
+        "pills": "200px",
+        "buttons": "2px",
+        "accentedControls": "7.2px"
+      },
+      "elementGap": "4px",
+      "sectionGap": "36px",
+      "cardPadding": "12px",
+      "pageMaxWidth": null
+    },
+    "industry": "ai",
+    "surfaces": [
+      {
+        "hex": "#f7f6f5",
+        "name": "Paper",
+        "level": 0,
+        "purpose": "Page canvas, header, and footer"
+      },
+      {
+        "hex": "#efefef",
+        "name": "Tile Gray",
+        "level": 1,
+        "purpose": "Pale cards, logo containers, and integration modules"
+      },
+      {
+        "hex": "#e7e7e7",
+        "name": "Mist",
+        "level": 2,
+        "purpose": "Light inverse text and subdued interface treatment"
+      },
+      {
+        "hex": "#1f1f1f",
+        "name": "Graphite",
+        "level": 3,
+        "purpose": "Dark bento feature panels"
+      }
+    ],
+    "northStar": "Electric ink on drafting paper. Let near-black type and pale technical surfaces do nearly all of the work, with #2200ff appearing as a deliberate switched-on signal.",
+    "typeScale": [
+      {
+        "role": "micro",
+        "size": 11,
+        "family": "nbInternationalPro",
+        "weight": 400,
+        "lineHeight": 1.2,
+        "letterSpacing": 0
+      },
+      {
+        "role": "nav",
+        "size": 14,
+        "family": "nbInternationalPro",
+        "weight": 400,
+        "lineHeight": 1.4,
+        "letterSpacing": 0
+      },
+      {
+        "role": "code",
+        "size": 15,
+        "family": "geistMono",
+        "weight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      {
+        "role": "body-strong",
+        "size": 15,
+        "family": "nbInternationalPro",
+        "weight": 500,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      {
+        "role": "body",
+        "size": 16,
+        "family": "nbInternationalPro",
+        "weight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      {
+        "role": "body-large",
+        "size": 17,
+        "family": "nbInternationalPro",
+        "weight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      {
+        "role": "eyebrow",
+        "size": 21,
+        "family": "nbInternationalPro",
+        "weight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      {
+        "role": "heading-small",
+        "size": 24,
+        "family": "nbInternationalPro",
+        "weight": 500,
+        "lineHeight": 1.27,
+        "letterSpacing": -0.48
+      },
+      {
+        "role": "heading-inverse",
+        "size": 26,
+        "family": "nbInternationalPro",
+        "weight": 500,
+        "lineHeight": 1.25,
+        "letterSpacing": 0
+      },
+      {
+        "role": "display",
+        "size": 64,
+        "family": "nbInternationalPro",
+        "weight": 500,
+        "lineHeight": 1.16,
+        "letterSpacing": -2.56
+      },
+      {
+        "role": "hero-display",
+        "size": 70,
+        "family": "nbInternationalPro",
+        "weight": 500,
+        "lineHeight": 1,
+        "letterSpacing": -2.8
+      }
+    ],
+    "components": [
+      {
+        "name": "Global Navigation Bar",
+        "role": "Persistent public-site header",
+        "description": "Use a Paper (#f7f6f5) horizontal bar with a 1px bottom divider in rgba(0,0,0,0.10). Navigation labels use nbInternationalPro 14px/19.6px weight 400 in Carbon (#141414), with 4px and 8px micro-gaps around chevrons and grouped controls."
+      },
+      {
+        "name": "Navigation Text Link",
+        "role": "Public navigation and utility link",
+        "description": "Set nbInternationalPro 14px/19.6px weight 400 in Carbon (#141414). Keep the control visually unfilled; use 4px internal icon/text separation when a chevron is present."
+      },
+      {
+        "name": "Outlined Utility Button",
+        "role": "Secondary navigation conversion control",
+        "description": "Use transparent fill, 1px solid Carbon (#141414), Carbon text, 2px radius, and padding 6px 8px 5px 12px. Keep the footprint compact rather than turning it into a large rounded CTA."
+      },
+      {
+        "name": "Carbon Compact Button",
+        "role": "Dark public-site conversion button",
+        "description": "Use Carbon (#141414) fill, White (#ffffff) text, 2px radius, and padding 6px 12px 5px. Button text follows nbInternationalPro 14px/19.6px weight 400 in navigation or 16px/22.4px weight 400 in main content."
+      },
+      {
+        "name": "Pill Filter Button",
+        "role": "Compact selector or segmented utility control",
+        "description": "Use transparent fill, Carbon (#141414) text and border, 200px radius, and padding 6px 8px 5px 12px. This is the only fully pill-shaped control treatment."
+      },
+      {
+        "name": "Electric Blue Control",
+        "role": "Rare product-level saturated action",
+        "description": "Use Electric Blue (#2200ff) fill with White (#ffffff) text and a 7.2px radius. Preserve the observed zero outer padding when it functions as a colored wrapper around a nested product control; do not substitute it for every public conversion button."
+      },
+      {
+        "name": "Hero Action Pair",
+        "role": "Centered hero conversion controls",
+        "description": "Place a Carbon Compact Button beside an Outlined Utility Button with a 8px gap. Use 16px body sizing for the central pair: Carbon fill with White text for the lead choice, then transparent fill with Carbon border and text for the alternate path."
+      },
+      {
+        "name": "Product Workspace Frame",
+        "role": "Large embedded product demonstration",
+        "description": "Build the software preview as a broad, pale interface composition with Tile Gray (#efefef) module surfaces, 16px outer corners, 1px dividers in rgba(0,0,0,0.10), and no card shadow. Use compact 11px to 17px nbInternationalPro UI text, with geistMono 15px/22.5px only for code-like details."
+      },
+      {
+        "name": "Pale Logo Tile",
+        "role": "Customer proof mark container",
+        "description": "Use Tile Gray (#efefef), 16px radius, no shadow, and 4px 0 padding. Center a monochrome Steel (#7d7d7d) partner mark; arrange repeated tiles in a horizontal multi-column band."
+      },
+      {
+        "name": "Integration Tile",
+        "role": "Tool ecosystem card",
+        "description": "Use Tile Gray (#efefef), 16px radius, no shadow, and 4px 0 padding. Place a subdued Steel (#7d7d7d) tool mark centrally and let repeated tiles form an irregular skyline rather than a dense icon list."
+      },
+      {
+        "name": "Dark Bento Feature Card",
+        "role": "Inverse product capability panel",
+        "description": "Use Graphite (#1f1f1f) fill, 16px radius, no shadow, and 0px padding on the outer card shell. Set headings in Mist (#e7e7e7) at 26.27px/32.84px weight 500; keep any contained interface or media inset rather than floating above the surface."
+      },
+      {
+        "name": "Electric Inline Link",
+        "role": "Product detail link",
+        "description": "Render nbInternationalPro in Electric Blue (#2200ff); use the 16px/24px body treatment where embedded in explanatory copy. Reserve this color for linked product names and selected textual emphasis, not all hyperlinks."
+      },
+      {
+        "name": "Footer Link Group",
+        "role": "Legal and utility navigation",
+        "description": "Use Paper (#f7f6f5) as the footer field with Carbon (#141414) links in nbInternationalPro 16px/24px weight 400. Separate items using 9px to 14px gaps and retain the same quiet, unfilled treatment as header links."
+      }
+    ],
+    "typography": [
+      {
+        "role": "The sole interface and display family: 400 handles compact navigation, links, and reading text; 500 carries headings from 24px through the 70px hero. The 64px and 70px displays use -2.56px and -2.816px tracking respectively; the 24px subheads use -0.48px. This compressed display tracking makes the large statements feel engineered rather than promotional.",
+        "sizes": "11px, 14px, 15px, 16px, 17px, 21px, 24px, 26px, 27px, 64px, 70px",
+        "family": "nbInternationalPro",
+        "weight": "400, 500",
+        "lineHeight": "1.00, 1.16, 1.20, 1.25, 1.27, 1.35, 1.40, 1.50",
+        "substitute": "Inter",
+        "letterSpacing": "-2.816px at 70.4px, -2.56px at 64px, -0.48px at 24.16px; normal elsewhere"
+      },
+      {
+        "role": "Sparse code-like and product-detail text inside technical interface content; use it only where a software artifact needs a distinct machine-readable texture.",
+        "sizes": "15px",
+        "family": "geistMono",
+        "weight": "400",
+        "lineHeight": "1.50",
+        "substitute": "IBM Plex Mono",
+        "letterSpacing": "normal"
+      }
+    ],
+    "description": "Devin uses a warm off-white canvas, near-black typography, and a single electric violet-blue interruption. Large, tightly tracked grotesk headlines sit in expansive centered compositions, while the product is presented as pale, low-elevation software panels with compact utility text. The page alternates roomy editorial statements with dense interface evidence, dark bento panels, and repeated rounded gray tiles; blue is reserved for linked product names, selected words, and the occasional saturated control.",
+    "customSections": [
+      {
+        "title": "Agent Prompt Guide",
+        "content": "$1e"
+      }
+    ],
+    "elevationPhilosophy": "Surfaces separate through Paper-to-Tile Gray contrast, 1px rgba(0,0,0,0.10) dividers, and 16px geometry rather than floating shadows. Keep cards flat; any product-frame lift should be limited to a faint ambient edge such as 0 1px 2px 0 rgb(0 0 0 / 0.05)."
+  },
+  "raw": {
+    "colors": {
+      "tokens": [
+        {
+          "hex": "#f7f6f5",
+          "oklch": {
+            "c": 0.0017106872352846412,
+            "h": 67.80200949374142,
+            "l": 0.9736306621963459
+          },
+          "contexts": [
+            "other",
+            "nav",
+            "footer"
+          ],
+          "frequency": 3,
+          "confidence": 1,
+          "prominence": 23915790,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "nav/backgroundColor": 1,
+            "other/backgroundColor": 1,
+            "footer/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#141414",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.1912512996316179
+          },
+          "contexts": [
+            "button",
+            "nav",
+            "heading",
+            "link",
+            "body",
+            "other",
+            "icon"
+          ],
+          "frequency": 119,
+          "confidence": 1,
+          "prominence": 15304447.040233055,
+          "properties": [
+            "color",
+            "borderColor",
+            "backgroundColor",
+            "stroke",
+            "fill"
+          ],
+          "usageCounts": {
+            "nav/fill": 1,
+            "nav/color": 5,
+            "body/color": 42,
+            "icon/color": 1,
+            "link/color": 4,
+            "nav/stroke": 3,
+            "other/fill": 23,
+            "icon/stroke": 4,
+            "other/color": 1,
+            "button/color": 5,
+            "other/stroke": 4,
+            "heading/color": 12,
+            "nav/borderColor": 4,
+            "link/borderColor": 4,
+            "body/backgroundColor": 1,
+            "other/backgroundColor": 1,
+            "button/backgroundColor": 4
+          }
+        },
+        {
+          "hex": "#e7e7e7",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.9279705767889539
+          },
+          "contexts": [
+            "other",
+            "heading",
+            "body"
+          ],
+          "frequency": 10,
+          "confidence": 1,
+          "prominence": 7038196.330959489,
+          "properties": [
+            "backgroundColor",
+            "color"
+          ],
+          "usageCounts": {
+            "body/color": 6,
+            "heading/color": 3,
+            "other/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#efefef",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.9521308451894797
+          },
+          "contexts": [
+            "card"
+          ],
+          "frequency": 49,
+          "confidence": 1,
+          "prominence": 1152921.298590991,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "card/backgroundColor": 49
+          }
+        },
+        {
+          "hex": "#1f1f1f",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.23929237775790413
+          },
+          "contexts": [
+            "card"
+          ],
+          "frequency": 3,
+          "confidence": 1,
+          "prominence": 666784,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "card/backgroundColor": 3
+          }
+        },
+        {
+          "hex": "#7d7d7d",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.5897123335661424
+          },
+          "contexts": [
+            "heading",
+            "other"
+          ],
+          "frequency": 122,
+          "confidence": 1,
+          "prominence": 296167.66879777197,
+          "properties": [
+            "color",
+            "fill"
+          ],
+          "usageCounts": {
+            "other/fill": 121,
+            "heading/color": 1
+          }
+        },
+        {
+          "hex": "#2200ff",
+          "oklch": {
+            "c": 0.3080954715408345,
+            "h": 267.3933375213712,
+            "l": 0.4591494665189298
+          },
+          "contexts": [
+            "heading",
+            "body",
+            "icon",
+            "button",
+            "other"
+          ],
+          "frequency": 13,
+          "confidence": 1,
+          "prominence": 149354.9188824757,
+          "properties": [
+            "backgroundColor",
+            "color",
+            "stroke"
+          ],
+          "usageCounts": {
+            "body/color": 2,
+            "icon/stroke": 4,
+            "other/stroke": 2,
+            "button/backgroundColor": 1,
+            "heading/backgroundColor": 4
+          }
+        },
+        {
+          "hex": "#ffffff",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 1.0000000000000002
+          },
+          "contexts": [
+            "button",
+            "body",
+            "other",
+            "icon"
+          ],
+          "frequency": 17,
+          "confidence": 1,
+          "prominence": 28563.98625987984,
+          "properties": [
+            "color",
+            "stroke"
+          ],
+          "usageCounts": {
+            "body/color": 4,
+            "icon/stroke": 4,
+            "other/color": 1,
+            "button/color": 5,
+            "other/stroke": 3
+          }
+        },
+        {
+          "hex": "#252525",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.2644796726260613
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 13766.984281263962,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "other/backgroundColor": 2
+          }
+        },
+        {
+          "hex": "#000000",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0
+          },
+          "contexts": [
+            "icon"
+          ],
+          "frequency": 72,
+          "confidence": 1,
+          "prominence": 10058.464908180029,
+          "properties": [
+            "fill"
+          ],
+          "usageCounts": {
+            "icon/fill": 72
+          }
+        },
+        {
+          "hex": "#a7a6a6",
+          "oklch": {
+            "c": 0.001149639990999979,
+            "h": 17.184333870849994,
+            "l": 0.7259796590427552
+          },
+          "contexts": [
+            "icon",
+            "other"
+          ],
+          "frequency": 24,
+          "confidence": 1,
+          "prominence": 7546.266308383927,
+          "properties": [
+            "color",
+            "fill"
+          ],
+          "usageCounts": {
+            "icon/color": 1,
+            "other/fill": 23
+          }
+        },
+        {
+          "hex": "#919191",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.6566564452705039
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1,
+          "confidence": 1,
+          "prominence": 932,
+          "properties": [
+            "color"
+          ],
+          "usageCounts": {
+            "other/color": 1
+          }
+        }
+      ],
+      "isDarkMode": false,
+      "colorfulness": 0.025088316567385534,
+      "contrastPairs": [
+        {
+          "level": "AAA",
+          "ratio": 21,
+          "background": "#ffffff",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 19.46,
+          "background": "#f7f6f5",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 18.42,
+          "background": "#141414",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 18.26,
+          "background": "#efefef",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 17.07,
+          "background": "#f7f6f5",
+          "foreground": "#141414"
+        },
+        {
+          "level": "AAA",
+          "ratio": 16.98,
+          "background": "#e7e7e7",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 16.48,
+          "background": "#1f1f1f",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 16.02,
+          "background": "#efefef",
+          "foreground": "#141414"
+        },
+        {
+          "level": "AAA",
+          "ratio": 15.33,
+          "background": "#252525",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 15.27,
+          "background": "#f7f6f5",
+          "foreground": "#1f1f1f"
+        },
+        {
+          "level": "AAA",
+          "ratio": 14.9,
+          "background": "#e7e7e7",
+          "foreground": "#141414"
+        },
+        {
+          "level": "AAA",
+          "ratio": 14.33,
+          "background": "#efefef",
+          "foreground": "#1f1f1f"
+        },
+        {
+          "level": "AAA",
+          "ratio": 14.2,
+          "background": "#f7f6f5",
+          "foreground": "#252525"
+        },
+        {
+          "level": "AAA",
+          "ratio": 13.33,
+          "background": "#1f1f1f",
+          "foreground": "#e7e7e7"
+        },
+        {
+          "level": "AAA",
+          "ratio": 13.33,
+          "background": "#efefef",
+          "foreground": "#252525"
+        },
+        {
+          "level": "AAA",
+          "ratio": 12.4,
+          "background": "#252525",
+          "foreground": "#e7e7e7"
+        },
+        {
+          "level": "AAA",
+          "ratio": 8.65,
+          "background": "#a7a6a6",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 8.36,
+          "background": "#2200ff",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 7.75,
+          "background": "#f7f6f5",
+          "foreground": "#2200ff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 7.59,
+          "background": "#141414",
+          "foreground": "#a7a6a6"
+        }
+      ]
+    },
+    "shapes": {
+      "radii": [
+        {
+          "value": 16,
+          "contexts": [
+            "other",
+            "card"
+          ],
+          "frequency": 54
+        },
+        {
+          "value": 2,
+          "contexts": [
+            "nav",
+            "button",
+            "link"
+          ],
+          "frequency": 6
+        },
+        {
+          "value": 200,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 5
+        },
+        {
+          "value": 7.2,
+          "contexts": [
+            "other",
+            "button"
+          ],
+          "frequency": 3
+        },
+        {
+          "value": 10,
+          "contexts": [
+            "other",
+            "footer"
+          ],
+          "frequency": 2
+        },
+        {
+          "value": 5,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 1
+        }
+      ],
+      "shadows": []
+    },
+    "spacing": {
+      "tokens": [
+        {
+          "value": 4,
+          "contexts": [
+            "button",
+            "nav",
+            "link",
+            "card"
+          ],
+          "frequency": 58,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "paddingBottom",
+            "paddingTop"
+          ],
+          "propertyContextPairs": [
+            "rowGap|button",
+            "columnGap|button",
+            "paddingBottom|nav",
+            "paddingBottom|link",
+            "paddingTop|card",
+            "paddingBottom|card"
+          ]
+        },
+        {
+          "value": 5,
+          "contexts": [
+            "button",
+            "nav",
+            "link"
+          ],
+          "frequency": 15,
+          "properties": [
+            "paddingBottom",
+            "paddingTop",
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "paddingBottom|button",
+            "paddingTop|nav",
+            "paddingTop|link",
+            "rowGap|link",
+            "columnGap|link"
+          ]
+        },
+        {
+          "value": 6,
+          "contexts": [
+            "button",
+            "nav",
+            "heading"
+          ],
+          "frequency": 15,
+          "properties": [
+            "paddingTop",
+            "rowGap",
+            "columnGap",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|button",
+            "rowGap|nav",
+            "columnGap|nav",
+            "paddingBottom|heading"
+          ]
+        },
+        {
+          "value": 7,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|body",
+            "paddingBottom|body"
+          ]
+        },
+        {
+          "value": 8,
+          "contexts": [
+            "button",
+            "nav",
+            "other"
+          ],
+          "frequency": 20,
+          "properties": [
+            "paddingRight",
+            "paddingLeft",
+            "rowGap",
+            "columnGap",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|button",
+            "paddingRight|nav",
+            "paddingLeft|nav",
+            "rowGap|other",
+            "columnGap|other",
+            "marginTop|other"
+          ]
+        },
+        {
+          "value": 9,
+          "contexts": [
+            "list"
+          ],
+          "frequency": 51,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "rowGap|list",
+            "columnGap|list",
+            "marginTop|list"
+          ]
+        },
+        {
+          "value": 11,
+          "contexts": [
+            "nav",
+            "link"
+          ],
+          "frequency": 4,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|nav",
+            "paddingLeft|nav",
+            "paddingRight|link",
+            "paddingLeft|link"
+          ]
+        },
+        {
+          "value": 12,
+          "contexts": [
+            "button",
+            "other"
+          ],
+          "frequency": 17,
+          "properties": [
+            "paddingLeft",
+            "paddingRight",
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "paddingLeft|button",
+            "paddingRight|button",
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 13,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|body",
+            "paddingLeft|body"
+          ]
+        },
+        {
+          "value": 14,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 8,
+          "properties": [
+            "columnGap",
+            "rowGap"
+          ],
+          "propertyContextPairs": [
+            "columnGap|other",
+            "rowGap|other"
+          ]
+        },
+        {
+          "value": 18,
+          "contexts": [
+            "nav",
+            "body"
+          ],
+          "frequency": 4,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|nav",
+            "paddingBottom|nav",
+            "marginTop|body"
+          ]
+        },
+        {
+          "value": 27,
+          "contexts": [
+            "other",
+            "list",
+            "body",
+            "button"
+          ],
+          "frequency": 15,
+          "properties": [
+            "marginTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "marginTop|other",
+            "paddingBottom|other",
+            "marginTop|list",
+            "marginTop|body",
+            "marginTop|button"
+          ]
+        },
+        {
+          "value": 29,
+          "contexts": [
+            "link",
+            "other"
+          ],
+          "frequency": 4,
+          "properties": [
+            "marginLeft",
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "marginLeft|link",
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 32,
+          "contexts": [
+            "heading",
+            "footer"
+          ],
+          "frequency": 2,
+          "properties": [
+            "marginBottom",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "marginBottom|heading",
+            "paddingBottom|footer"
+          ]
+        },
+        {
+          "value": 36,
+          "contexts": [
+            "heading",
+            "other",
+            "link"
+          ],
+          "frequency": 16,
+          "properties": [
+            "marginBottom",
+            "paddingRight",
+            "paddingLeft",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "marginBottom|heading",
+            "paddingRight|other",
+            "paddingLeft|other",
+            "marginTop|link"
+          ]
+        },
+        {
+          "value": 37,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 3,
+          "properties": [
+            "marginLeft"
+          ],
+          "propertyContextPairs": [
+            "marginLeft|other"
+          ]
+        },
+        {
+          "value": 40,
+          "contexts": [
+            "nav",
+            "other"
+          ],
+          "frequency": 3,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "marginBottom"
+          ],
+          "propertyContextPairs": [
+            "rowGap|nav",
+            "columnGap|nav",
+            "marginBottom|other"
+          ]
+        },
+        {
+          "value": 43,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 16,
+          "properties": [
+            "paddingRight",
+            "paddingLeft",
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|other",
+            "paddingLeft|other",
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 45,
+          "contexts": [
+            "card"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|card",
+            "paddingLeft|card"
+          ]
+        },
+        {
+          "value": 54,
+          "contexts": [
+            "other",
+            "card"
+          ],
+          "frequency": 8,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingTop|card",
+            "paddingBottom|card"
+          ]
+        },
+        {
+          "value": 60,
+          "contexts": [
+            "nav"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|nav",
+            "paddingLeft|nav"
+          ]
+        },
+        {
+          "value": 72,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 3,
+          "properties": [
+            "paddingBottom",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "paddingBottom|other",
+            "marginTop|other"
+          ]
+        },
+        {
+          "value": 108,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 3,
+          "properties": [
+            "paddingTop",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "marginTop|other"
+          ]
+        },
+        {
+          "value": 180,
+          "contexts": [
+            "other",
+            "footer"
+          ],
+          "frequency": 7,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other",
+            "marginTop|other",
+            "paddingTop|footer"
+          ]
+        },
+        {
+          "value": 199,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 7,
+          "properties": [
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 216,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingTop",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "marginTop|other"
+          ]
+        },
+        {
+          "value": 288,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "marginTop|other"
+          ]
+        },
+        {
+          "value": 318,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 11,
+          "properties": [
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingBottom|other"
+          ]
+        }
+      ],
+      "density": "compact",
+      "baseUnit": 4
+    },
+    "gradients": [],
+    "typography": {
+      "fonts": [
+        {
+          "family": "nbInternationalPro",
+          "source": "custom",
+          "weights": [
+            400,
+            500
+          ],
+          "frequency": 411,
+          "fontFeatureSettings": []
+        },
+        {
+          "family": "geistMono",
+          "source": "custom",
+          "weights": [
+            400
+          ],
+          "frequency": 1,
+          "fontFeatureSettings": []
+        }
+      ],
+      "scale": {
+        "base": 14,
+        "name": "Minor Third",
+        "ratio": 1.2,
+        "confidence": 1
+      },
+      "steps": [
+        {
+          "size": 11,
+          "family": "nbInternationalPro",
+          "weight": 400,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 11,
+          "family": "nbInternationalPro",
+          "weight": 400,
+          "contexts": [
+            "button",
+            "icon",
+            "body",
+            "other"
+          ],
+          "frequency": 5,
+          "lineHeight": 1.2,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 14,
+          "family": "nbInternationalPro",
+          "weight": 400,
+          "contexts": [
+            "button",
+            "nav"
+          ],
+          "frequency": 17,
+          "lineHeight": 1.4,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 15,
+          "family": "nbInternationalPro",
+          "weight": 400,
+          "contexts": [
+            "list",
+            "body"
+          ],
+          "frequency": 57,
+          "lineHeight": 1.35,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 15,
+          "family": "nbInternationalPro",
+          "weight": 500,
+          "contexts": [
+            "link",
+            "body",
+            "icon"
+          ],
+          "frequency": 8,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 15,
+          "family": "geistMono",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "uppercase"
+        },
+        {
+          "size": 15,
+          "family": "nbInternationalPro",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 3,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "nbInternationalPro",
+          "weight": 400,
+          "contexts": [
+            "button",
+            "body"
+          ],
+          "frequency": 4,
+          "lineHeight": 1.4,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "nbInternationalPro",
+          "weight": 400,
+          "contexts": [
+            "link",
+            "body",
+            "button",
+            "other"
+          ],
+          "frequency": 11,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "nbInternationalPro",
+          "weight": 400,
+          "contexts": [
+            "link",
+            "body",
+            "icon"
+          ],
+          "frequency": 10,
+          "lineHeight": 1,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 17,
+          "family": "nbInternationalPro",
+          "weight": 400,
+          "contexts": [
+            "other",
+            "nav",
+            "image",
+            "card",
+            "list",
+            "body",
+            "icon",
+            "footer",
+            "link"
+          ],
+          "frequency": 270,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 21,
+          "family": "nbInternationalPro",
+          "weight": 400,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 24,
+          "family": "nbInternationalPro",
+          "weight": 500,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 6,
+          "lineHeight": 1.27,
+          "letterSpacing": -0.02,
+          "textTransform": "none"
+        },
+        {
+          "size": 26,
+          "family": "nbInternationalPro",
+          "weight": 500,
+          "contexts": [
+            "heading",
+            "body"
+          ],
+          "frequency": 5,
+          "lineHeight": 1.25,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 27,
+          "family": "nbInternationalPro",
+          "weight": 500,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.25,
+          "letterSpacing": -0.04,
+          "textTransform": "none"
+        },
+        {
+          "size": 64,
+          "family": "nbInternationalPro",
+          "weight": 500,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 10,
+          "lineHeight": 1.16,
+          "letterSpacing": -0.04,
+          "textTransform": "none"
+        },
+        {
+          "size": 70,
+          "family": "nbInternationalPro",
+          "weight": 500,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 1,
+          "lineHeight": 1,
+          "letterSpacing": -0.04,
+          "textTransform": "none"
+        }
+      ]
+    }
+  },
+  "screenshot": {
+    "url": "https://images.refero.design/styles/refero.design/image/11918a83-a61a-4c8d-89d8-9761e3be7dac.jpg",
+    "thumbnail": "https://images.refero.design/styles/refero.design/image/298744d0-e0fa-48bf-8f92-73301b03d9f0.jpg"
+  },
+  "agentPromptGuide": null
+}

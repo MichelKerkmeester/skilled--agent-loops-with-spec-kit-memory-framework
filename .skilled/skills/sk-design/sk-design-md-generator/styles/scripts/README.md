@@ -7,7 +7,7 @@ trigger_phrases:
   - "refero sitemap crawler"
 importance_tier: normal
 contextType: general
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Refero style-library extractor
@@ -55,8 +55,8 @@ writes; the browser (chrome-devtools-mcp, spawned over stdio) only reads DOM.
 scripts/
 ├── extract-refero.mjs   # the extractor (this folder's only executable)
 └── README.md            # this file
-../library/bundles/crawl-manifest.json        # crawl state, written per style
-../library/bundles/<slug>/ # one folder per captured style (see Output below)
+../library/crawl-manifest.json        # crawl state, written per style
+../library/<slug>/                    # one folder per captured style (see Output below)
 ```
 
 ## Key files
@@ -64,12 +64,12 @@ scripts/
 | File | Role |
 |------|------|
 | `extract-refero.mjs` | Enumerate → capture → write, with throttle, lastmod resume, `--self-test`, and `--normalize`. |
-| `../library/bundles/crawl-manifest.json` | Crawl state: `{ uuid, url, lastmod, slug, status, capturedAt, error }` per style. |
+| `../library/crawl-manifest.json` | Crawl state: `{ uuid, url, lastmod, slug, status, capturedAt, error }` per style. |
 
 ## Output (per style)
 
 ```text
-../library/bundles/<slug>/
+../library/<slug>/
   DESIGN.md  css-variables.css  tailwind-v4.css  design-tokens.json   # the four Extended tabs
   <slug>-canonical.json                                               # raw provenance
   source.md                                                           # link back to the Refero style + original site + preview
@@ -79,7 +79,7 @@ scripts/
 
 ```bash
 node extract-refero.mjs --enumerate-only     # refresh crawl-manifest.json from the sitemap, capture nothing
-node extract-refero.mjs --self-test          # re-capture cursor and byte-diff vs ../library/bundles/cursor/ (writes nothing real)
+node extract-refero.mjs --self-test          # re-capture cursor and byte-diff vs ../library/cursor/ (writes nothing real)
 node extract-refero.mjs --limit 50           # capture up to 50 not-yet-done styles
 node extract-refero.mjs --only <uuid|slug>   # (re)capture a single style
 node extract-refero.mjs --normalize          # migrate existing folders to the current shape
@@ -102,10 +102,10 @@ node extract-refero.mjs --self-test          # expect: MATCH ×4 then PASS
 ```
 
 The self-test re-captures the cursor style and byte-diffs the four Extended tabs
-against the committed [`../library/bundles/cursor/`](../library/bundles/cursor/) reference (timestamp-normalized),
+against the committed [`../library/cursor/`](../library/cursor/) reference (timestamp-normalized),
 without writing to any real style folder. Raise `--delay-ms` if the site returns 429s.
 
 ## Related
 
-- [`../library/bundles/cursor/`](../library/bundles/cursor/): the reference style; the output template every capture mirrors.
+- [`../library/cursor/`](../library/cursor/): the reference style; the output template every capture mirrors.
 - [`../README.md`](../README.md): the extracted-styles index.

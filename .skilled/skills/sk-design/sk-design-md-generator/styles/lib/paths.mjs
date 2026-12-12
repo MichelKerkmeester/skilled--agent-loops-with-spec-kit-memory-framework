@@ -12,17 +12,17 @@ import { fileURLToPath } from 'node:url';
 
 const LIB_DIR = path.dirname(fileURLToPath(import.meta.url));
 
-// Corpus + bundle roots. Bundles live under library/bundles/ so the corpus is
+// Corpus + bundle roots. Bundles live directly under library/ so the corpus is
 // isolated from the engine, tests, and tooling that share the styles root.
 export const STYLES_ROOT = path.resolve(LIB_DIR, '..');
-export const BUNDLE_ROOT = path.join(STYLES_ROOT, 'library', 'bundles');
+export const BUNDLE_ROOT = path.join(STYLES_ROOT, 'library');
 
 // Manifest filenames.
 export const CRAWL_MANIFEST_FILENAME = 'crawl-manifest.json';
 export const RETRIEVAL_MANIFEST_FILENAME = 'retrieval-manifest.json';
 
-// Default manifest locations. The crawl manifest stays co-located with the
-// bundles it enumerates (the corpus root); the retrieval manifest sits beside
-// the library under library/manifests/.
+// Default manifest locations. Both manifests sit in the corpus root beside the
+// bundles they describe; the bundle scan reads directories only, so neither
+// file is mistaken for a style.
 export const CRAWL_MANIFEST_PATH = path.join(BUNDLE_ROOT, CRAWL_MANIFEST_FILENAME);
-export const RETRIEVAL_MANIFEST_PATH = path.join(STYLES_ROOT, 'library', 'manifests', RETRIEVAL_MANIFEST_FILENAME);
+export const RETRIEVAL_MANIFEST_PATH = path.join(BUNDLE_ROOT, RETRIEVAL_MANIFEST_FILENAME);

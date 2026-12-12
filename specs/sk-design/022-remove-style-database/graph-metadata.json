@@ -196,7 +196,7 @@
     ],
     "causal_summary": "The style library in sk-design-md-generator ships a persistent SQLite style database with its own indexer, vector store, operator commands, migration adapter, differential oracle and test suites, and the flat-file engine also builds a throwaway SQLite FTS5 index on every query",
     "created_at": "2026-12-11T15:04:22Z",
-    "last_save_at": "2026-12-12T06:47:59.614Z",
+    "last_save_at": "2026-12-12T07:13:18.013Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,14 +207,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:0c7db46259dd29554617d94423b85fe2fcecace9521e0e44f641a4ea9e0379cd",
+    "source_fingerprint": "sha256:0b09df49d28b340c7c4216f065b402c5ff41e4965a156b0aa04e0f75317e526c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "c18322c79c650a966344f60581c52ed61f62a1e4d5db489c728f910c9c3e450d",
       "plan.md": "3dd384f21fc942fe3b00df86d2a3ece8099e42438321175855499989604c837a",
       "tasks.md": "4e524ce8689a9e684521ae940f13f4b3a4cf646089c5ff57c99a5c13f8d65bd3",
       "decision-record.md": "b685f4414a4a543d5bef382e6efbd6706bfe3ae0456aa66e202659d8f6cd8703",
-      "implementation-summary.md": "389898795645aced76b5cf720791ba64a154217bb0ac7b4e055a8655c1b40aa3"
+      "implementation-summary.md": "a8b035fb8f71d152a25fe04f10d5b35ca9cc8b519a82dab32c94393c07c931f1"
     },
     "last_active_at": null
   }

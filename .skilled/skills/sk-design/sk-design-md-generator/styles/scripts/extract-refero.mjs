@@ -22,7 +22,7 @@
 // Usage:
 //   node extract-refero.mjs --limit 50          # capture up to 50 not-yet-done styles
 //   node extract-refero.mjs --only <uuid>       # capture one style
-//   node extract-refero.mjs --self-test         # re-capture cursor and diff vs library/bundles/cursor/
+//   node extract-refero.mjs --self-test         # re-capture cursor and diff vs library/cursor/
 //   node extract-refero.mjs --enumerate-only    # refresh the manifest from the sitemap, capture nothing
 //   node extract-refero.mjs --normalize         # migrate existing folders to the current shape
 //   flags: --delay-ms 2000  --page-timeout-ms 60000  --dry-run

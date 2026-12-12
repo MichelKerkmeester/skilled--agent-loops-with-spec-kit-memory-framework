@@ -1,0 +1,1425 @@
+{
+  "source": "https://styles.refero.design/style/c0717d1a-b446-4166-a445-6497fe287fea",
+  "uuid": "c0717d1a-b446-4166-a445-6497fe287fea",
+  "name": "Bevel",
+  "northStar": "Morning metrics in cloudlight. Build screens as a bright white health journal punctuated by a softly glowing wearable dashboard.",
+  "capturedAt": "2026-12-12T07:04:49.810Z",
+  "meta": {
+    "url": "https://www.bevel.health",
+    "siteName": "Bevel",
+    "extractedAt": "2026-09-24T17:31:24.413Z",
+    "durationMs": 72449,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "elementCount": 1206,
+    "telemetry": {
+      "enrichment": {
+        "componentHtmlStatus": "pending",
+        "attempts": 0
+      }
+    }
+  },
+  "designSystem": {
+    "dos": [
+      "Use Paper White (#ffffff) as the default canvas and Cloud Card (#ebf0f8) for large feature surfaces.",
+      "Set display headings in Ink (#222326), weight 600, with -0.03em tracking at the 40px, 64px, and 80px steps.",
+      "Use 80px vertical section gaps and 32px padding inside Cloud Feature Cards.",
+      "Use 128px radius, 8px 16px padding, Charcoal (#1f2025) fill, and Cloud Card (#ebf0f8) text for public download buttons.",
+      "Use 24px or 32px card radii and 16px-24px radii for product imagery.",
+      "Keep Body Gray (#747679) supporting copy at 24px/31.2px, weight 400.",
+      "Restrict Recovery Green (#31ce01), Metric Blue (#415eee), Sleep Lilac (#b9a6ff), and Coral Signal (#ffab94) to health-data visuals and soft washes."
+    ],
+    "donts": [
+      "Do not use saturated metric colors as universal page backgrounds or filled public conversion buttons.",
+      "Do not set large headings above 600 weight or remove their -0.03em tracking.",
+      "Do not use square buttons; public download controls require a 128px radius.",
+      "Do not add visible borders to Cloud Feature Cards; use #ebf0f8 surfaces with no border and no shadow.",
+      "Do not replace the 80px section rhythm with dense 24px-40px stacked sections.",
+      "Do not use heavy drop shadows on cards; reserve rgba(0, 0, 0, 0.25) 0px 0px 16px -8px for floating imagery.",
+      "Do not turn the supporting Body Gray (#747679) copy into black or weight 600 text."
+    ],
+    "theme": "light",
+    "colors": [
+      {
+        "hex": "#ffffff",
+        "name": "Paper White",
+        "role": "Page backgrounds, navigation surfaces, footer backgrounds, and open whitespace",
+        "group": "neutral"
+      },
+      {
+        "hex": "#1f2025",
+        "name": "Charcoal",
+        "role": "Filled download controls, dark surface blocks, logos, and monochrome iconography",
+        "group": "neutral"
+      },
+      {
+        "hex": "#222326",
+        "name": "Ink",
+        "role": "Display headings, section headings, feature titles, and primary text",
+        "group": "neutral"
+      },
+      {
+        "hex": "#ebf0f8",
+        "name": "Cloud Card",
+        "role": "Feature-card surfaces, light icon fills, and text inside Charcoal download controls",
+        "group": "neutral"
+      },
+      {
+        "hex": "#747679",
+        "name": "Body Gray",
+        "role": "Body copy, muted navigation links, helper text, and secondary labels",
+        "group": "neutral"
+      },
+      {
+        "hex": "#ffca00",
+        "name": "Signal Gold",
+        "role": "Rating stars and small positive health-data indicators",
+        "group": "accent"
+      },
+      {
+        "hex": "#ffab94",
+        "name": "Coral Signal",
+        "role": "Warm metric accents and lower-edge washes in feature visualizations",
+        "group": "accent"
+      },
+      {
+        "hex": "#31ce01",
+        "name": "Recovery Green",
+        "role": "Recovery rings and green-tinted metric visualizations",
+        "group": "accent"
+      },
+      {
+        "hex": "#415eee",
+        "name": "Metric Blue",
+        "role": "Circular metric indicators and blue gradient treatments in product visuals",
+        "group": "accent"
+      },
+      {
+        "hex": "#b9a6ff",
+        "name": "Sleep Lilac",
+        "role": "Sleep-oriented metric rings and soft violet visual accents",
+        "group": "accent"
+      },
+      {
+        "hex": "#d2e5ff",
+        "name": "Hero Sky",
+        "role": "Top hero atmosphere behind the device composition, fading from cool daylight into warm paper",
+        "group": "accent",
+        "gradient": "linear-gradient(#d2e5ff, #fff9ee)"
+      }
+    ],
+    "layout": "The page is a vertically scrolling, center-aligned public landing page on Paper White, opening with a large rounded full-width hero field rather than a boxed content panel. A floating capsule navigation bar sits over the hero and remains visually available as the page moves through product imagery. The first screen centers a large two-line headline, muted supporting copy, a pill download control, compact rating proof, and overlapping phone-and-watch renders over a pale sky-to-warm gradient. Subsequent sections use broad white bands with centered compatibility logos, award proof, and large centered display statements; a horizontal community-media strip breaks the text rhythm with edge-faded portrait tiles. The lower content shifts to centered introduction copy followed by a three-column row of pale-blue feature cards, creating spacious 80px section intervals rather than dense dashboard stacking.",
+    "imagery": "Product-render imagery leads the page: a realistic iPhone dashboard and Apple Watch overlap within the hero, with soft reflections and raw device edges rather than flat illustrations. Community proof appears as a horizontal sequence of portrait social posts, candid fitness images, food captures, and app screenshots, each rounded at 16px and softly lifted from the white canvas. Product visuals use small multicolor data rings and metric chips against mostly pale UI surfaces; the site shell itself remains almost entirely monochrome. Partner logos are black wordmarks, while award laurels are faint gray editorial marks. The composition is text-dominant between media moments, with imagery used as product evidence and member proof rather than decoration.",
+    "similar": [
+      {
+        "why": "Shares the Apple-platform health framing, large SF-style type, pale surfaces, and wearable-data visualization.",
+        "business": "Gentler Streak"
+      },
+      {
+        "why": "Shares prominent Apple Watch product imagery, dark capsule controls, and restrained metric-color accents.",
+        "business": "Apple Fitness+"
+      },
+      {
+        "why": "Shares a bright wellness canvas with product-led health insights and compact circular score visualizations.",
+        "business": "Oura"
+      },
+      {
+        "why": "Shares wearables-centered performance tracking, recovery-focused metric categories, and member-proof content.",
+        "business": "WHOOP"
+      }
+    ],
+    "spacing": {
+      "radius": {
+        "cards": "24-32px",
+        "pills": "9999px",
+        "images": "16-24px",
+        "buttons": "128px",
+        "navigation": "32px"
+      },
+      "elementGap": "16px",
+      "sectionGap": "80px",
+      "cardPadding": "32px",
+      "pageMaxWidth": null
+    },
+    "industry": "productivity",
+    "surfaces": [
+      {
+        "hex": "#ffffff",
+        "name": "Paper White",
+        "level": 0,
+        "purpose": "Primary page canvas, open sections, navigation, and footer."
+      },
+      {
+        "hex": "#ebf0f8",
+        "name": "Cloud Card",
+        "level": 1,
+        "purpose": "Feature-card backgrounds and pale inset surfaces."
+      },
+      {
+        "hex": "#1f2025",
+        "name": "Charcoal",
+        "level": 2,
+        "purpose": "Download pills, QR prompt surfaces, and dark monochrome blocks."
+      }
+    ],
+    "elevation": [
+      {
+        "style": "rgba(0, 0, 0, 0.25) 0px 0px 16px -8px",
+        "element": "Community Story Carousel Card"
+      },
+      {
+        "style": "rgba(0, 0, 0, 0.15) 0px 2px 16px 0px",
+        "element": "Elevated QR Download Card"
+      }
+    ],
+    "northStar": "Morning metrics in cloudlight. Build screens as a bright white health journal punctuated by a softly glowing wearable dashboard.",
+    "typeScale": [
+      {
+        "role": "caption",
+        "size": 12,
+        "family": "-apple-system",
+        "weight": 400,
+        "lineHeight": 1.1,
+        "letterSpacing": 0
+      },
+      {
+        "role": "nav",
+        "size": 16,
+        "family": "-apple-system",
+        "weight": 500,
+        "lineHeight": 1.4,
+        "letterSpacing": 0
+      },
+      {
+        "role": "brand-nav",
+        "size": 18,
+        "family": "-apple-system",
+        "weight": 500,
+        "lineHeight": 1.4,
+        "letterSpacing": 0.162
+      },
+      {
+        "role": "body",
+        "size": 24,
+        "family": "-apple-system",
+        "weight": 400,
+        "lineHeight": 1.3,
+        "letterSpacing": 0
+      },
+      {
+        "role": "section-label",
+        "size": 24,
+        "family": "-apple-system",
+        "weight": 600,
+        "lineHeight": 0.9,
+        "letterSpacing": -0.24
+      },
+      {
+        "role": "card-heading",
+        "size": 40,
+        "family": "-apple-system",
+        "weight": 600,
+        "lineHeight": 1,
+        "letterSpacing": -1.2
+      },
+      {
+        "role": "display",
+        "size": 64,
+        "family": "-apple-system",
+        "weight": 600,
+        "lineHeight": 1,
+        "letterSpacing": -1.92
+      },
+      {
+        "role": "hero-display",
+        "size": 80,
+        "family": "-apple-system",
+        "weight": 600,
+        "lineHeight": 1,
+        "letterSpacing": -2.4
+      }
+    ],
+    "components": [
+      {
+        "name": "Floating Capsule Navigation",
+        "role": "Public-site header",
+        "description": "Use a Paper White (#ffffff) rounded bar with a 32px radius, a 12-20px backdrop blur, and 16px internal control spacing. Brand text is Ink at 18px/25.2px, weight 500, +0.16px tracking; secondary links are Body Gray at 16px/22.4px, weight 500."
+      },
+      {
+        "name": "Charcoal Download Pill",
+        "role": "Public conversion control",
+        "description": "Fill with Charcoal (#1f2025), set Cloud Card (#ebf0f8) label and Apple icon color, use 128px radius, 8px vertical and 16px horizontal padding, and 16px/22.4px weight-500 text. Keep the control short and capsule-shaped rather than promoting it into a rectangular button."
+      },
+      {
+        "name": "Cloudlight Device Hero",
+        "role": "Hero product showcase",
+        "description": "Use the Hero Sky gradient from #d2e5ff to #fff9ee as a tall rounded visual field, then center layered iPhone and Apple Watch renders beneath an Ink headline. Keep the device artwork raw and dimensional; the hero background, not a card border, contains the composition."
+      },
+      {
+        "name": "Hero Rating Strip",
+        "role": "App-store proof",
+        "description": "Place compact Signal Gold (#ffca00) stars beside small Body Gray metadata below the Charcoal download pill. Use 12px text for metadata and keep the strip visually subordinate to the hero callout."
+      },
+      {
+        "name": "Wearable Partner Row",
+        "role": "Compatibility proof",
+        "description": "Center an Ink 24px/21.6px, weight-600 heading with -0.24px tracking above a single horizontal row of monochrome partner wordmarks. Keep wordmarks Charcoal (#1f2025) with generous 24px gaps and no enclosing cards."
+      },
+      {
+        "name": "Recognition Laurel Pair",
+        "role": "Editorial social proof",
+        "description": "Render two small neutral-gray laurel marks and award labels centered above the next display headline. Use Body Gray (#747679) for the labels and preserve a 16px gap between the two awards."
+      },
+      {
+        "name": "Community Story Carousel Card",
+        "role": "Member social-proof media",
+        "description": "Use portrait-format photographic and app-capture tiles with 16px rounded corners. Apply the image lift shadow rgba(0, 0, 0, 0.25) 0px 0px 16px -8px and allow outer carousel tiles to fade into the page edge."
+      },
+      {
+        "name": "Cloud Feature Card",
+        "role": "Health metric explanation",
+        "description": "Use a Cloud Card (#ebf0f8) surface with a 24px radius and 32px padding. Set the feature name in Ink at 40px/40px, weight 600, -1.2px tracking; body copy uses Body Gray at 24px/31.2px, weight 400."
+      },
+      {
+        "name": "Inset Metric Visualization",
+        "role": "Feature-card product preview",
+        "description": "Layer compact health charts, circular scores, and metric chips inside rounded 16px-24px imagery. Use Recovery Green (#31ce01), Metric Blue (#415eee), Sleep Lilac (#b9a6ff), and Coral Signal (#ffab94) only as data-category accents against pale surfaces."
+      },
+      {
+        "name": "Elevated QR Download Card",
+        "role": "Persistent mobile-download prompt",
+        "description": "Use a compact Charcoal (#1f2025) card with Cloud Card (#ebf0f8) text and a high-contrast QR code. Round the card to 16px and apply rgba(0, 0, 0, 0.15) 0px 2px 16px 0px elevation."
+      },
+      {
+        "name": "Footer Link Group",
+        "role": "Site footer navigation",
+        "description": "Group Ink (#222326) 18px/25.2px weight-500 links under compact headings on Paper White (#ffffff). Use 16px vertical link spacing and preserve the generous 160px section padding used around footer content."
+      }
+    ],
+    "typography": [
+      {
+        "role": "SF Pro system typography carries every interface layer. Use 600-weight display text at 40px–80px with -0.03em tracking: its compact, almost lockup-like lines make wellness claims feel like product labels rather than editorial copy. Use 400-weight body text at 18px–24px and 500-weight navigation/actions at 16px–18px.",
+        "sizes": "12px, 16px, 18px, 24px, 40px, 64px, 80px",
+        "family": "-apple-system, BlinkMacSystemFont, Inter, \"Segoe UI\", sans-serif",
+        "weight": "400, 500, 600",
+        "lineHeight": "0.90, 1.00, 1.10, 1.30, 1.40",
+        "substitute": "Inter",
+        "letterSpacing": "-2.4px at 80px, -1.92px at 64px, -1.2px at 40px, -0.24px at 24px, +0.16px at 18px navigation, and normal at 16px body controls"
+      }
+    ],
+    "description": "Bevel frames health data as a sunlit consumer device experience: a white editorial canvas, near-black SF Pro headlines, mist-blue bento surfaces, and realistic iPhone/Apple Watch product imagery. Oversized 600-weight headings use tight negative tracking and compact line-height, while supporting copy stays soft gray and generously spaced. Color is restrained in the site shell; pale sky gradients and small multicolor health-data rings are reserved for product visuals and feature atmosphere rather than universal controls.",
+    "customSections": [
+      {
+        "title": "Agent Prompt Guide",
+        "content": "$1e"
+      }
+    ]
+  },
+  "raw": {
+    "colors": {
+      "tokens": [
+        {
+          "hex": "#ffffff",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 1.0000000000000002
+          },
+          "contexts": [
+            "other",
+            "heading",
+            "nav",
+            "body"
+          ],
+          "frequency": 46,
+          "confidence": 1,
+          "prominence": 107965087.85976571,
+          "properties": [
+            "backgroundColor",
+            "color",
+            "boxShadow",
+            "fill"
+          ],
+          "usageCounts": {
+            "body/color": 2,
+            "other/fill": 2,
+            "other/color": 10,
+            "heading/color": 3,
+            "other/boxShadow": 20,
+            "nav/backgroundColor": 1,
+            "other/backgroundColor": 8
+          }
+        },
+        {
+          "hex": "#1f2025",
+          "oklch": {
+            "c": 0.009584415273976672,
+            "h": 276.6873156741634,
+            "l": 0.24459979265611317
+          },
+          "contexts": [
+            "nav",
+            "heading",
+            "body",
+            "link",
+            "other",
+            "button",
+            "card"
+          ],
+          "frequency": 144,
+          "confidence": 1,
+          "prominence": 35408726.86468125,
+          "properties": [
+            "color",
+            "fill",
+            "stroke",
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "nav/fill": 7,
+            "nav/color": 1,
+            "body/color": 15,
+            "link/color": 13,
+            "other/fill": 37,
+            "other/color": 6,
+            "other/stroke": 18,
+            "heading/color": 40,
+            "card/backgroundColor": 1,
+            "other/backgroundColor": 3,
+            "button/backgroundColor": 3
+          }
+        },
+        {
+          "hex": "#ebf0f8",
+          "oklch": {
+            "c": 0.012013474005625769,
+            "h": 259.8227791303761,
+            "l": 0.9536590464059721
+          },
+          "contexts": [
+            "button",
+            "nav",
+            "other",
+            "card"
+          ],
+          "frequency": 42,
+          "confidence": 1,
+          "prominence": 4910302.944236495,
+          "properties": [
+            "color",
+            "backgroundColor",
+            "fill"
+          ],
+          "usageCounts": {
+            "nav/fill": 1,
+            "nav/color": 1,
+            "other/fill": 2,
+            "other/color": 2,
+            "button/color": 3,
+            "card/backgroundColor": 33
+          }
+        },
+        {
+          "hex": "#747679",
+          "oklch": {
+            "c": 0.005649330707034012,
+            "h": 263.38058450358005,
+            "l": 0.5640167690052197
+          },
+          "contexts": [
+            "nav",
+            "body",
+            "other",
+            "heading"
+          ],
+          "frequency": 74,
+          "confidence": 1,
+          "prominence": 391730.40744528593,
+          "properties": [
+            "color"
+          ],
+          "usageCounts": {
+            "nav/color": 2,
+            "body/color": 66,
+            "other/color": 2,
+            "heading/color": 4
+          }
+        },
+        {
+          "hex": "#b6b9b9",
+          "oklch": {
+            "c": 0.0027498400181764837,
+            "h": 219.53273944844625,
+            "l": 0.7826070145056362
+          },
+          "contexts": [
+            "image"
+          ],
+          "frequency": 40,
+          "confidence": 1,
+          "prominence": 17128.093758764015,
+          "properties": [
+            "boxShadow"
+          ],
+          "usageCounts": {
+            "image/boxShadow": 40
+          }
+        },
+        {
+          "hex": "#000000",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0
+          },
+          "contexts": [
+            "icon"
+          ],
+          "frequency": 20,
+          "confidence": 1,
+          "prominence": 6628.00699097315,
+          "properties": [
+            "fill"
+          ],
+          "usageCounts": {
+            "icon/fill": 20
+          }
+        },
+        {
+          "hex": "#c2c6ce",
+          "oklch": {
+            "c": 0.011995778185821196,
+            "h": 264.50081919520284,
+            "l": 0.8258203850042194
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 9,
+          "confidence": 1,
+          "prominence": 4062.718060047244,
+          "properties": [
+            "stroke"
+          ],
+          "usageCounts": {
+            "other/stroke": 9
+          }
+        },
+        {
+          "hex": "#ff9500",
+          "oklch": {
+            "c": 0.1752065817056922,
+            "h": 62.57380110251091,
+            "l": 0.7652404955663006
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 75,
+          "confidence": 1,
+          "prominence": 2367.964527595119,
+          "properties": [
+            "fill"
+          ],
+          "usageCounts": {
+            "other/fill": 75
+          }
+        },
+        {
+          "hex": "#8b8c8f",
+          "oklch": {
+            "c": 0.0050744081375275005,
+            "h": 269.1736023158943,
+            "l": 0.6401811000345632
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 4,
+          "confidence": 1,
+          "prominence": 1929.522246851398,
+          "properties": [
+            "fill"
+          ],
+          "usageCounts": {
+            "other/fill": 4
+          }
+        },
+        {
+          "hex": "#616265",
+          "oklch": {
+            "c": 0.005410214401214232,
+            "h": 269.1367342677633,
+            "l": 0.4962685831579173
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 1689.5700257687524,
+          "properties": [
+            "fill"
+          ],
+          "usageCounts": {
+            "other/fill": 2
+          }
+        },
+        {
+          "hex": "#409eff",
+          "oklch": {
+            "c": 0.1772384739456574,
+            "h": 253.74181876177568,
+            "l": 0.6943745074778447
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 611.7955252783662,
+          "properties": [
+            "fill"
+          ],
+          "usageCounts": {
+            "other/fill": 2
+          }
+        },
+        {
+          "hex": "#ff8131",
+          "oklch": {
+            "c": 0.1938772265712796,
+            "h": 45.74666023088838,
+            "l": 0.7604895930225958
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 611.7955252783662,
+          "properties": [
+            "fill"
+          ],
+          "usageCounts": {
+            "other/fill": 2
+          }
+        },
+        {
+          "hex": "#ffca00",
+          "oklch": {
+            "c": 0.20440303842857757,
+            "h": 89.65917123568315,
+            "l": 0.8664487960477552
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 5,
+          "confidence": 1,
+          "prominence": 436.8586626218754,
+          "properties": [
+            "fill"
+          ],
+          "usageCounts": {
+            "other/fill": 5
+          }
+        }
+      ],
+      "isDarkMode": false,
+      "colorfulness": 0.10146228460834121,
+      "contrastPairs": [
+        {
+          "level": "AAA",
+          "ratio": 21,
+          "background": "#ffffff",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 18.35,
+          "background": "#ebf0f8",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 16.26,
+          "background": "#1f2025",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 14.21,
+          "background": "#ebf0f8",
+          "foreground": "#1f2025"
+        },
+        {
+          "level": "AAA",
+          "ratio": 13.7,
+          "background": "#ffca00",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 12.26,
+          "background": "#c2c6ce",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 10.63,
+          "background": "#b6b9b9",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 10.61,
+          "background": "#ffca00",
+          "foreground": "#1f2025"
+        },
+        {
+          "level": "AAA",
+          "ratio": 9.55,
+          "background": "#ff9500",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 9.49,
+          "background": "#c2c6ce",
+          "foreground": "#1f2025"
+        },
+        {
+          "level": "AAA",
+          "ratio": 8.44,
+          "background": "#ff8131",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 8.23,
+          "background": "#b6b9b9",
+          "foreground": "#1f2025"
+        },
+        {
+          "level": "AAA",
+          "ratio": 7.39,
+          "background": "#ff9500",
+          "foreground": "#1f2025"
+        },
+        {
+          "level": "AA",
+          "ratio": 6.53,
+          "background": "#ff8131",
+          "foreground": "#1f2025"
+        },
+        {
+          "level": "AA",
+          "ratio": 6.1,
+          "background": "#ffffff",
+          "foreground": "#616265"
+        },
+        {
+          "level": "AA",
+          "ratio": 5.33,
+          "background": "#ebf0f8",
+          "foreground": "#616265"
+        },
+        {
+          "level": "AA",
+          "ratio": 4.56,
+          "background": "#ffffff",
+          "foreground": "#747679"
+        },
+        {
+          "level": "fail",
+          "ratio": 3.98,
+          "background": "#ebf0f8",
+          "foreground": "#747679"
+        },
+        {
+          "level": "fail",
+          "ratio": 3.98,
+          "background": "#ffca00",
+          "foreground": "#616265"
+        },
+        {
+          "level": "fail",
+          "ratio": 3.57,
+          "background": "#1f2025",
+          "foreground": "#747679"
+        }
+      ]
+    },
+    "shapes": {
+      "radii": [
+        {
+          "value": 16,
+          "contexts": [
+            "other",
+            "image",
+            "card"
+          ],
+          "frequency": 65
+        },
+        {
+          "value": 32,
+          "contexts": [
+            "other",
+            "nav",
+            "card"
+          ],
+          "frequency": 31
+        },
+        {
+          "value": 24,
+          "contexts": [
+            "image",
+            "other",
+            "card"
+          ],
+          "frequency": 23
+        },
+        {
+          "value": 128,
+          "contexts": [
+            "button",
+            "other"
+          ],
+          "frequency": 11
+        },
+        {
+          "value": 9999,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 4
+        }
+      ],
+      "shadows": [
+        {
+          "value": "rgba(0, 0, 0, 0.25) 0px 0px 16px -8px",
+          "contexts": [
+            "image"
+          ],
+          "frequency": 40
+        },
+        {
+          "value": "rgb(255, 255, 255) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.25) 0px 0px 4px 0px inset",
+          "contexts": [
+            "other"
+          ],
+          "frequency": 8
+        },
+        {
+          "value": "rgb(255, 255, 255) 0px 0px 24px 0px inset",
+          "contexts": [
+            "other"
+          ],
+          "frequency": 4
+        },
+        {
+          "value": "rgba(0, 0, 0, 0.15) 0px 2px 16px 0px",
+          "contexts": [
+            "card"
+          ],
+          "frequency": 2
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.36) 0px 1px 0px 0px inset",
+          "contexts": [
+            "card"
+          ],
+          "frequency": 1
+        }
+      ]
+    },
+    "spacing": {
+      "tokens": [
+        {
+          "value": 8,
+          "contexts": [
+            "nav",
+            "button",
+            "hero",
+            "image",
+            "other",
+            "list"
+          ],
+          "frequency": 77,
+          "properties": [
+            "paddingTop",
+            "paddingRight",
+            "paddingBottom",
+            "paddingLeft",
+            "marginRight",
+            "marginLeft",
+            "columnGap",
+            "rowGap"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|nav",
+            "paddingRight|nav",
+            "paddingBottom|nav",
+            "paddingLeft|nav",
+            "paddingTop|button",
+            "paddingBottom|button",
+            "paddingTop|hero",
+            "marginRight|image",
+            "marginLeft|image",
+            "marginRight|other",
+            "marginLeft|other",
+            "columnGap|other",
+            "paddingTop|other",
+            "paddingRight|other",
+            "paddingBottom|other",
+            "paddingLeft|other",
+            "rowGap|other",
+            "rowGap|list"
+          ]
+        },
+        {
+          "value": 12,
+          "contexts": [
+            "button",
+            "other"
+          ],
+          "frequency": 34,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "rowGap|button",
+            "columnGap|button",
+            "paddingTop|button",
+            "paddingBottom|button",
+            "columnGap|other",
+            "rowGap|other"
+          ]
+        },
+        {
+          "value": 13,
+          "contexts": [
+            "card"
+          ],
+          "frequency": 2,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|card",
+            "columnGap|card"
+          ]
+        },
+        {
+          "value": 16,
+          "contexts": [
+            "nav",
+            "button",
+            "other"
+          ],
+          "frequency": 126,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "paddingRight",
+            "paddingLeft",
+            "rowGap",
+            "marginTop",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|nav",
+            "paddingBottom|nav",
+            "paddingRight|nav",
+            "paddingLeft|nav",
+            "paddingRight|button",
+            "paddingLeft|button",
+            "rowGap|other",
+            "paddingRight|other",
+            "paddingLeft|other",
+            "marginTop|other",
+            "columnGap|other",
+            "paddingTop|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 18,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 4,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|button",
+            "paddingLeft|button"
+          ]
+        },
+        {
+          "value": 24,
+          "contexts": [
+            "nav",
+            "other",
+            "card"
+          ],
+          "frequency": 58,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "paddingRight",
+            "paddingLeft",
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "rowGap|nav",
+            "columnGap|nav",
+            "rowGap|other",
+            "paddingRight|other",
+            "paddingLeft|other",
+            "paddingTop|card",
+            "paddingRight|card",
+            "paddingBottom|card",
+            "paddingLeft|card",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 32,
+          "contexts": [
+            "other",
+            "card"
+          ],
+          "frequency": 100,
+          "properties": [
+            "marginRight",
+            "marginLeft",
+            "paddingRight",
+            "rowGap",
+            "columnGap",
+            "paddingTop",
+            "paddingBottom",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "marginRight|other",
+            "marginLeft|other",
+            "paddingRight|other",
+            "rowGap|other",
+            "columnGap|other",
+            "rowGap|card",
+            "columnGap|card",
+            "paddingTop|card",
+            "paddingRight|card",
+            "paddingBottom|card",
+            "paddingLeft|card"
+          ]
+        },
+        {
+          "value": 40,
+          "contexts": [
+            "nav",
+            "other"
+          ],
+          "frequency": 17,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "paddingTop",
+            "paddingBottom",
+            "paddingRight"
+          ],
+          "propertyContextPairs": [
+            "rowGap|nav",
+            "columnGap|nav",
+            "rowGap|other",
+            "columnGap|other",
+            "paddingTop|other",
+            "paddingBottom|other",
+            "paddingRight|other"
+          ]
+        },
+        {
+          "value": 48,
+          "contexts": [
+            "card"
+          ],
+          "frequency": 12,
+          "properties": [
+            "paddingTop",
+            "paddingRight",
+            "paddingBottom",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|card",
+            "paddingRight|card",
+            "paddingBottom|card",
+            "paddingLeft|card"
+          ]
+        },
+        {
+          "value": 80,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 28,
+          "properties": [
+            "rowGap",
+            "paddingRight",
+            "paddingLeft",
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "paddingRight|other",
+            "paddingLeft|other",
+            "paddingTop|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 96,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other"
+          ]
+        },
+        {
+          "value": 160,
+          "contexts": [
+            "other",
+            "footer"
+          ],
+          "frequency": 15,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other",
+            "paddingTop|footer",
+            "paddingBottom|footer"
+          ]
+        }
+      ],
+      "density": "comfortable",
+      "baseUnit": 8
+    },
+    "gradients": [
+      {
+        "type": "linear",
+        "value": "linear-gradient(rgb(210, 229, 255), rgb(255, 249, 238))",
+        "colors": [
+          "rgb(210, 229, 255)",
+          "rgb(255, 249, 238)"
+        ],
+        "frequency": 1
+      },
+      {
+        "type": "linear",
+        "value": "linear-gradient(rgba(255, 255, 255, 0) 40%, rgba(255, 171, 148, 0.2) 90%, rgba(255, 171, 148, 0.4))",
+        "colors": [
+          "rgba(255, 255, 255, 0)",
+          "rgba(255, 171, 148, 0.2)",
+          "rgba(255, 171, 148, 0.4)"
+        ],
+        "frequency": 1
+      },
+      {
+        "type": "linear",
+        "value": "linear-gradient(rgba(255, 255, 255, 0) 40%, rgba(65, 94, 238, 0.2) 90%, rgba(65, 94, 238, 0.4))",
+        "colors": [
+          "rgba(255, 255, 255, 0)",
+          "rgba(65, 94, 238, 0.2)",
+          "rgba(65, 94, 238, 0.4)"
+        ],
+        "frequency": 1
+      },
+      {
+        "type": "linear",
+        "value": "linear-gradient(rgba(255, 255, 255, 0) 40%, rgba(49, 206, 1, 0.2) 90%, rgba(49, 206, 1, 0.4))",
+        "colors": [
+          "rgba(255, 255, 255, 0)",
+          "rgba(49, 206, 1, 0.2)",
+          "rgba(49, 206, 1, 0.4)"
+        ],
+        "frequency": 1
+      },
+      {
+        "type": "linear",
+        "value": "linear-gradient(rgba(255, 255, 255, 0), rgba(185, 166, 255, 0.4) 90%, rgba(185, 166, 255, 0.4))",
+        "colors": [
+          "rgba(255, 255, 255, 0)",
+          "rgba(185, 166, 255, 0.4)",
+          "rgba(185, 166, 255, 0.4)"
+        ],
+        "frequency": 1
+      },
+      {
+        "type": "linear",
+        "value": "linear-gradient(rgba(255, 255, 255, 0), rgba(131, 227, 222, 0.2) 90%, rgba(131, 227, 222, 0.4))",
+        "colors": [
+          "rgba(255, 255, 255, 0)",
+          "rgba(131, 227, 222, 0.2)",
+          "rgba(131, 227, 222, 0.4)"
+        ],
+        "frequency": 1
+      },
+      {
+        "type": "radial",
+        "value": "radial-gradient(circle at 75% 100%, rgba(185, 166, 255, 0.4), rgba(185, 166, 255, 0.4) 10%, rgba(255, 255, 255, 0) 64%)",
+        "colors": [
+          "rgba(185, 166, 255, 0.4)",
+          "rgba(185, 166, 255, 0.4)",
+          "rgba(255, 255, 255, 0)"
+        ],
+        "frequency": 1
+      },
+      {
+        "type": "radial",
+        "value": "radial-gradient(circle at 75% 100%, rgba(244, 108, 65, 0.4), rgba(244, 108, 65, 0.2) 10%, rgba(255, 255, 255, 0) 64%)",
+        "colors": [
+          "rgba(244, 108, 65, 0.4)",
+          "rgba(244, 108, 65, 0.2)",
+          "rgba(255, 255, 255, 0)"
+        ],
+        "frequency": 1
+      },
+      {
+        "type": "radial",
+        "value": "radial-gradient(circle at 75% 100%, rgba(255, 150, 194, 0.4), rgba(255, 150, 194, 0.2) 10%, rgba(255, 255, 255, 0) 64%)",
+        "colors": [
+          "rgba(255, 150, 194, 0.4)",
+          "rgba(255, 150, 194, 0.2)",
+          "rgba(255, 255, 255, 0)"
+        ],
+        "frequency": 1
+      },
+      {
+        "type": "radial",
+        "value": "radial-gradient(circle at 75% 100%, rgba(131, 227, 222, 0.4), rgba(131, 227, 222, 0.2) 10%, rgba(255, 255, 255, 0) 64%)",
+        "colors": [
+          "rgba(131, 227, 222, 0.4)",
+          "rgba(131, 227, 222, 0.2)",
+          "rgba(255, 255, 255, 0)"
+        ],
+        "frequency": 1
+      },
+      {
+        "type": "radial",
+        "value": "radial-gradient(circle at 50% 0px, rgba(255, 255, 255, 0) 40%, rgba(63, 255, 194, 0.2) 90%, rgba(63, 255, 194, 0.4))",
+        "colors": [
+          "rgba(255, 255, 255, 0)",
+          "rgba(63, 255, 194, 0.2)",
+          "rgba(63, 255, 194, 0.4)"
+        ],
+        "frequency": 1
+      }
+    ],
+    "typography": {
+      "fonts": [
+        {
+          "family": "-apple-system",
+          "source": "system",
+          "weights": [
+            400,
+            500,
+            600
+          ],
+          "frequency": 1030,
+          "fontFeatureSettings": []
+        }
+      ],
+      "scale": {
+        "base": 16,
+        "name": "Minor Third",
+        "ratio": 1.2,
+        "confidence": 1
+      },
+      "steps": [
+        {
+          "size": 12,
+          "family": "-apple-system",
+          "weight": 400,
+          "contexts": [
+            "other",
+            "body"
+          ],
+          "frequency": 3,
+          "lineHeight": 1.1,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 12,
+          "family": "-apple-system",
+          "weight": 600,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.1,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "-apple-system",
+          "weight": 500,
+          "contexts": [
+            "nav",
+            "button",
+            "other",
+            "icon"
+          ],
+          "frequency": 29,
+          "lineHeight": 1.4,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "-apple-system",
+          "weight": 500,
+          "contexts": [
+            "other",
+            "icon"
+          ],
+          "frequency": 4,
+          "lineHeight": 1.4,
+          "letterSpacing": 0.011,
+          "textTransform": "none"
+        },
+        {
+          "size": 18,
+          "family": "-apple-system",
+          "weight": 500,
+          "contexts": [
+            "other",
+            "nav",
+            "hero",
+            "image",
+            "card",
+            "body",
+            "icon",
+            "footer",
+            "link",
+            "list"
+          ],
+          "frequency": 858,
+          "lineHeight": 1.4,
+          "letterSpacing": 0.009,
+          "textTransform": "none"
+        },
+        {
+          "size": 18,
+          "family": "-apple-system",
+          "weight": 600,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 19,
+          "lineHeight": 1.3,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 18,
+          "family": "-apple-system",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 72,
+          "lineHeight": 1.3,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 24,
+          "family": "-apple-system",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 16,
+          "lineHeight": 1.3,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 24,
+          "family": "-apple-system",
+          "weight": 600,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 10,
+          "lineHeight": 0.9,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 40,
+          "family": "-apple-system",
+          "weight": 600,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 3,
+          "lineHeight": 1,
+          "letterSpacing": -0.03,
+          "textTransform": "none"
+        },
+        {
+          "size": 64,
+          "family": "-apple-system",
+          "weight": 600,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 14,
+          "lineHeight": 1,
+          "letterSpacing": -0.03,
+          "textTransform": "none"
+        },
+        {
+          "size": 80,
+          "family": "-apple-system",
+          "weight": 600,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 1,
+          "lineHeight": 1,
+          "letterSpacing": -0.03,
+          "textTransform": "none"
+        }
+      ]
+    }
+  },
+  "screenshot": {
+    "url": "https://images.refero.design/styles/refero.design/image/200c5cf3-6b4a-475a-952f-05d7f98b1b02.jpg",
+    "thumbnail": "https://images.refero.design/styles/refero.design/image/7ae06340-2fb1-48c3-92cd-007bb287060d.jpg"
+  },
+  "agentPromptGuide": null
+}

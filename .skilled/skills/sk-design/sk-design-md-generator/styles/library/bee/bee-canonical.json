@@ -1,0 +1,1524 @@
+{
+  "source": "https://styles.refero.design/style/84a0fc5e-3610-4c10-a922-7848daa68b92",
+  "uuid": "84a0fc5e-3610-4c10-a922-7848daa68b92",
+  "name": "Bee",
+  "northStar": "Sunlit honey-yellow talisman. Build each screen as a tactile editorial spread: intimate wrist-worn product imagery contained in generously rounded frames beside bold, near-black type on yellow or pale neutral fields.",
+  "capturedAt": "2026-12-12T07:08:35.012Z",
+  "meta": {
+    "url": "https://www.bee.computer",
+    "siteName": "Bee",
+    "extractedAt": "2026-09-20T19:29:54.519Z",
+    "durationMs": 61671,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "elementCount": 284,
+    "telemetry": {
+      "enrichment": {
+        "componentHtmlStatus": "pending",
+        "attempts": 0
+      }
+    }
+  },
+  "designSystem": {
+    "dos": [
+      "Use Bee Ink #21200b as the default text, border, and dark-surface color.",
+      "Use Pioneer Yellow #ffd900 as a large color-block surface and as text or marks on Bee Ink #21200b surfaces.",
+      "Set hero display type in Fff Acidgrotesk 700 at 96px with -3.19px letter-spacing and 1.0 line-height.",
+      "Set explanatory copy in Inter Variable 400 at 16px with 1.8 line-height and -0.48px tracking.",
+      "Clip photo frames and feature cards to a 38.325px radius with no box shadow.",
+      "Use 1px solid Bee Ink #21200b rules for accordion rows and outlined controls.",
+      "Build local spacing with 16px gaps and use 40px section gaps."
+    ],
+    "donts": [
+      "Do not replace Pioneer Yellow #ffd900 with a muted gold, amber, or gradient.",
+      "Do not use drop shadows to elevate cards; Putty #e5e0dd, Lavender Memory #d2c4ff, and Ink cards stay flat.",
+      "Do not use small-radius rectangles for primary cards or media; use 38.325px.",
+      "Do not use a filled yellow primary button; the supported filled control is Bee Ink #21200b with Pioneer Yellow #ffd900 text.",
+      "Do not set long paragraphs in Fff Acidgrotesk; use Inter Variable 400 at 16px/1.8.",
+      "Do not use white body text on Paper #f7f3f1, Putty #e5e0dd, or Pioneer Yellow #ffd900 surfaces.",
+      "Do not introduce blue, pink, or green interface accents alongside the yellow, lavender, putty, and ink palette."
+    ],
+    "theme": "light",
+    "colors": [
+      {
+        "hex": "#21200b",
+        "name": "Bee Ink",
+        "role": "Headlines, body text, hairline borders, dark surface panels, and outlined action borders",
+        "group": "neutral"
+      },
+      {
+        "hex": "#ffd900",
+        "name": "Pioneer Yellow",
+        "role": "Navigation links, icon marks, colored content fields, and dark-surface button text — vivid yellow makes the near-black/yellow pairing unmistakably Bee",
+        "group": "brand"
+      },
+      {
+        "hex": "#d2c4ff",
+        "name": "Lavender Memory",
+        "role": "Feature-card surfaces and occasional supporting text treatment; this cool interruption prevents the yellow-and-ink system from becoming monochrome",
+        "group": "accent"
+      },
+      {
+        "hex": "#e5e0dd",
+        "name": "Putty",
+        "role": "Large card surfaces and the dominant warm-gray page canvas",
+        "group": "neutral"
+      },
+      {
+        "hex": "#f7f3f1",
+        "name": "Paper",
+        "role": "Light card surfaces and filled light outlined-action backgrounds",
+        "group": "neutral"
+      },
+      {
+        "hex": "#000000",
+        "name": "True Black",
+        "role": "Occasional deepest media or card surface",
+        "group": "neutral"
+      },
+      {
+        "hex": "#ffffff",
+        "name": "White",
+        "role": "Hero text over photography and the lightest canvas surface",
+        "group": "neutral"
+      },
+      {
+        "hex": "#150a45",
+        "name": "Recruiter Indigo",
+        "role": "Full-width recruitment and announcement strip behind white text",
+        "group": "accent"
+      }
+    ],
+    "layout": "The page is an editorial sequence of wide rounded modules inside a lightly framed canvas, with a compact top header and a persistent full-width announcement strip near the viewport bottom. The opening screen is a full-bleed lifestyle-photo hero with oversized white display type anchored low and a compact dark video overlay near the upper-right. Follow it with a split yellow-copy/photography composition, then a long run of large product and feature cards in Putty, Lavender Memory, Bee Ink, and black; the purchase section returns to a centered pale product stage with a large wearable render. Content is spacious rather than dense, using large image fields, centered purchase information, and stacked feature areas rather than tightly packed grids.",
+    "imagery": "Photography is the primary visual material: warm, sunlit, close-cropped scenes of people wearing or handling the black wrist device, with skin, fabric, food, and domestic surroundings filling the frame. Images are contained in very large rounded rectangles and often paired directly with a solid yellow text panel. Product imagery is a dark, studio-like render on pale neutral ground, oversized and cropped so the hardware feels physical. Icons are sparse, compact, and predominantly monochrome or Pioneer Yellow; visuals occupy as much or more area than text in major sections.",
+    "similar": [
+      {
+        "why": "Wearable-AI hardware presented through intimate human-use photography and oversized product storytelling.",
+        "business": "Humane"
+      },
+      {
+        "why": "Consumer electronics language built from stark hardware close-ups, restrained palette blocks, and compact geometric controls.",
+        "business": "Nothing"
+      },
+      {
+        "why": "Product pages treat hardware as an editorial object, using oversized type and deliberately sparse color fields.",
+        "business": "Teenage Engineering"
+      },
+      {
+        "why": "AI device marketing that combines playful saturated color surfaces with large, direct typographic statements.",
+        "business": "Rabbit"
+      }
+    ],
+    "spacing": {
+      "radius": {
+        "cards": "38.325px",
+        "links": "24px",
+        "pills": "1440px",
+        "badges": "9999px",
+        "images": "38.325px",
+        "inputs": "38.325px",
+        "buttons": "38.325px",
+        "darkButtons": "100px"
+      },
+      "elementGap": "16px",
+      "sectionGap": "40px",
+      "cardPadding": "16px",
+      "pageMaxWidth": null
+    },
+    "industry": "ai",
+    "surfaces": [
+      {
+        "hex": "#f7f3f1",
+        "name": "Paper Canvas",
+        "level": 0,
+        "purpose": "Light page fields and outlined-control fill."
+      },
+      {
+        "hex": "#e5e0dd",
+        "name": "Putty Panel",
+        "level": 1,
+        "purpose": "Primary warm-gray card and product-stage surface."
+      },
+      {
+        "hex": "#d2c4ff",
+        "name": "Lavender Memory Panel",
+        "level": 2,
+        "purpose": "Accent feature-card surface."
+      },
+      {
+        "hex": "#21200b",
+        "name": "Bee Ink Panel",
+        "level": 3,
+        "purpose": "Dark media, footer, and filled-control surface."
+      },
+      {
+        "hex": "#000000",
+        "name": "True Black Panel",
+        "level": 4,
+        "purpose": "Deepest occasional media-card surface."
+      }
+    ],
+    "northStar": "Sunlit honey-yellow talisman. Build each screen as a tactile editorial spread: intimate wrist-worn product imagery contained in generously rounded frames beside bold, near-black type on yellow or pale neutral fields.",
+    "typeScale": [
+      {
+        "role": "footer-nav",
+        "size": 13,
+        "family": "Fff Acidgrotesk",
+        "weight": 500,
+        "lineHeight": 1.5,
+        "letterSpacing": -0.39
+      },
+      {
+        "role": "body",
+        "size": 16,
+        "family": "Inter Variable",
+        "weight": 400,
+        "lineHeight": 1.8,
+        "letterSpacing": -0.48
+      },
+      {
+        "role": "section-label",
+        "size": 19,
+        "family": "Fff Acidgrotesk",
+        "weight": 700,
+        "lineHeight": 1.2,
+        "letterSpacing": 0
+      },
+      {
+        "role": "feature-heading",
+        "size": 19,
+        "family": "Fff Acidgrotesk",
+        "weight": 500,
+        "lineHeight": 1.4,
+        "letterSpacing": -0.19
+      },
+      {
+        "role": "section-heading",
+        "size": 48,
+        "family": "Fff Acidgrotesk",
+        "weight": 700,
+        "lineHeight": 1.2,
+        "letterSpacing": 0
+      },
+      {
+        "role": "editorial-heading",
+        "size": 59,
+        "family": "Fff Acidgrotesk",
+        "weight": 700,
+        "lineHeight": 1.2,
+        "letterSpacing": 0
+      },
+      {
+        "role": "hero-display",
+        "size": 96,
+        "family": "Fff Acidgrotesk",
+        "weight": 700,
+        "lineHeight": 1,
+        "letterSpacing": -3.168
+      }
+    ],
+    "components": [
+      {
+        "name": "Public Header",
+        "role": "Top navigation over light or ink sections.",
+        "description": "Use Bee Ink #21200b or Pioneer Yellow #ffd900 for the logo and navigation depending on the surrounding surface. Set navigation in Fff Acidgrotesk 500 at 13px with -0.38px tracking; keep the header as a flat band with no shadow."
+      },
+      {
+        "name": "Outlined Order Button",
+        "role": "Public conversion control on light surfaces.",
+        "description": "Fill with Paper #f7f3f1, use a 1px Bee Ink #21200b border and Bee Ink text, radius 38.325px, and 0px 60px horizontal padding. Pair it with Fff Acidgrotesk at 13px or 16px weight 500."
+      },
+      {
+        "name": "Ink Order Pill",
+        "role": "Dark filled purchase control.",
+        "description": "Fill with Bee Ink #21210a, set Pioneer Yellow #ffd900 text, use no contrasting border, radius 100px, and 22px vertical by 30px horizontal padding. Use Fff Acidgrotesk 500 at 20px."
+      },
+      {
+        "name": "Rounded Lifestyle Hero",
+        "role": "Hero-level product storytelling through photography.",
+        "description": "Use a warm, tightly cropped lifestyle photograph in a 38.325px-radius frame. Place white #ffffff Acidgrotesk display text directly over the lower image area at 96px/1.0/700 with -3.19px tracking; preserve the photograph as the dominant field."
+      },
+      {
+        "name": "Hero Video Tile",
+        "role": "Playable media overlay within the hero.",
+        "description": "Set a Bee Ink #21200b media tile over the photography with a 38.325px radius. Use Pioneer Yellow #ffd900 oversized wordmark-style lettering and a white #ffffff play icon; keep the tile compact relative to the hero image."
+      },
+      {
+        "name": "Yellow Split Feature Panel",
+        "role": "Editorial product explanation beside a lifestyle image.",
+        "description": "Use a Pioneer Yellow #ffd900 text panel paired edge-to-edge with a warm product photograph, clipped as one 38.325px-radius composition. Set the main statement in Fff Acidgrotesk 700 at 59px/1.2 in Bee Ink #21200b and body copy in Inter 400 at 16px/1.8 with -0.48px tracking."
+      },
+      {
+        "name": "Feature Accordion Row",
+        "role": "Expandable capability statement.",
+        "description": "Use Bee Ink #21200b text in Fff Acidgrotesk 700 at 19px/1.2. Separate rows with a 1px Bee Ink divider; maintain 16px internal spacing and avoid filled containers or shadows."
+      },
+      {
+        "name": "Pioneer Purchase Stage",
+        "role": "Centered product-order module.",
+        "description": "Place a centered Fff Acidgrotesk 700 section heading at 48px/1.2 in Bee Ink #21200b above Inter support copy and the Ink Order Pill. Use Paper #f7f3f1 or Putty #e5e0dd as the product-stage background, with the wearable render emerging from below the text."
+      },
+      {
+        "name": "Putty Feature Card",
+        "role": "Neutral feature or product-detail card.",
+        "description": "Fill with Putty #e5e0dd, use no shadow, no visible border, 38.325px radius, and 16px padding when text sits inside. Set headings in Bee Ink #21200b."
+      },
+      {
+        "name": "Lavender Feature Card",
+        "role": "Accent feature or supporting product card.",
+        "description": "Fill with Lavender Memory #d2c4ff, use no shadow and a 38.325px radius. Keep copy Bee Ink #21200b and limit this surface to distinct feature moments rather than the entire page canvas."
+      },
+      {
+        "name": "Ink Media Card",
+        "role": "Dark product or video content tile.",
+        "description": "Fill with Bee Ink #21200b or True Black #000000, use a 38.325px radius and no shadow. Set text in White #ffffff and reserve Pioneer Yellow #ffd900 for graphic marks, labels, or control text."
+      },
+      {
+        "name": "Recruitment Announcement Strip",
+        "role": "Persistent full-width hiring notice.",
+        "description": "Use Recruiter Indigo #150a45 as a flat full-width band with white #ffffff copy. Set the message in Inter 400 around 19px and the destination link in white; avoid radius and shadows."
+      },
+      {
+        "name": "Footer Navigation Link",
+        "role": "Compact footer navigation.",
+        "description": "Set links in Pioneer Yellow #ffd900 using Fff Acidgrotesk 500 at 13px/1.5 with -0.38px tracking. Use a dark Bee Ink #21200b footer field and 16px gaps between grouped items."
+      }
+    ],
+    "typography": [
+      {
+        "role": "The signature display and interface face: use 700 for 48-96px headlines, 700 at 19px for compact section statements, and 500 for navigation, controls, and feature labels. The 96px display tracking is aggressively tight, making large words read as one dense graphic form rather than separate letters.",
+        "sizes": "13px, 16px, 19px, 20px, 48px, 59px, 96px, 734px",
+        "family": "Fff Acidgrotesk",
+        "weight": "400, 500, 700",
+        "lineHeight": "0.80, 1.00, 1.20, 1.40, 1.50",
+        "substitute": "Arial, Helvetica Neue, or Space Grotesk",
+        "letterSpacing": "-3.19px at 96px; -0.38px at 13px; -0.19px at 19px"
+      },
+      {
+        "role": "Use for explanatory paragraphs, introductory copy, and small supporting information. At 16px/1.8 it creates a calm, spacious counterweight to Acidgrotesk’s compressed, emphatic headings.",
+        "sizes": "11px, 13px, 16px, 19px, 22px, 24px, 32px",
+        "family": "Inter Variable",
+        "weight": "400, 500, 600",
+        "lineHeight": "1.00, 1.20, 1.50, 1.80",
+        "substitute": "Inter, Arial, sans-serif",
+        "letterSpacing": "-0.48px at 16px; -0.38px at 13px"
+      }
+    ],
+    "description": "Bee pairs warm, close-cropped lifestyle photography with blocks of saturated honey yellow, pale lavender, putty gray, and near-black. Oversized Acidgrotesk headlines are heavy and tightly tracked, while Inter carries longer explanations with unusually loose leading. Surfaces are large rounded rectangles with no shadow hierarchy; the physical wearable, human hands, and color-blocked panels supply the page’s depth.",
+    "customSections": [
+      {
+        "title": "Agent Prompt Guide",
+        "content": "$1e"
+      }
+    ],
+    "elevationPhilosophy": "Avoid elevation effects entirely: cards, photo frames, and purchase surfaces differentiate through oversized 38.325px clipping, warm surface changes, and product imagery rather than box shadows."
+  },
+  "raw": {
+    "colors": {
+      "tokens": [
+        {
+          "hex": "#21200b",
+          "oklch": {
+            "c": 0.0352470771991432,
+            "h": 106.33058942967,
+            "l": 0.2387175145231231
+          },
+          "contexts": [
+            "link",
+            "other",
+            "button",
+            "heading",
+            "body",
+            "card"
+          ],
+          "frequency": 64,
+          "confidence": 1,
+          "prominence": 5274883.5648109885,
+          "properties": [
+            "color",
+            "borderColor",
+            "backgroundColor",
+            "fill",
+            "stroke"
+          ],
+          "usageCounts": {
+            "body/color": 5,
+            "link/color": 1,
+            "other/fill": 4,
+            "other/color": 12,
+            "button/color": 5,
+            "other/stroke": 6,
+            "heading/color": 14,
+            "other/borderColor": 4,
+            "button/borderColor": 4,
+            "card/backgroundColor": 2,
+            "other/backgroundColor": 6,
+            "button/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#e5e0dd",
+          "oklch": {
+            "c": 0.00682210180184084,
+            "h": 53.43948325872504,
+            "l": 0.9097769372359807
+          },
+          "contexts": [
+            "card"
+          ],
+          "frequency": 5,
+          "confidence": 1,
+          "prominence": 3965702.1257438567,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "card/backgroundColor": 5
+          }
+        },
+        {
+          "hex": "#ffd900",
+          "oklch": {
+            "c": 0.18330547477903056,
+            "h": 96.18679666676177,
+            "l": 0.8907332881788834
+          },
+          "contexts": [
+            "other",
+            "button",
+            "link"
+          ],
+          "frequency": 25,
+          "confidence": 1,
+          "prominence": 3422014.1236010776,
+          "properties": [
+            "backgroundColor",
+            "color",
+            "stroke",
+            "fill"
+          ],
+          "usageCounts": {
+            "link/color": 13,
+            "other/fill": 2,
+            "other/color": 3,
+            "button/color": 1,
+            "other/stroke": 2,
+            "other/backgroundColor": 4
+          }
+        },
+        {
+          "hex": "#f7f3f1",
+          "oklch": {
+            "c": 0.0050720490329151146,
+            "h": 48.686167390882154,
+            "l": 0.9666767251887118
+          },
+          "contexts": [
+            "card",
+            "button"
+          ],
+          "frequency": 6,
+          "confidence": 1,
+          "prominence": 2363105.0424165986,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "card/backgroundColor": 1,
+            "button/backgroundColor": 5
+          }
+        },
+        {
+          "hex": "#d2c4ff",
+          "oklch": {
+            "c": 0.08237801495208602,
+            "h": 295.47934603528876,
+            "l": 0.8515650545444359
+          },
+          "contexts": [
+            "card",
+            "body"
+          ],
+          "frequency": 4,
+          "confidence": 1,
+          "prominence": 2261346.668963656,
+          "properties": [
+            "backgroundColor",
+            "color"
+          ],
+          "usageCounts": {
+            "body/color": 1,
+            "card/backgroundColor": 3
+          }
+        },
+        {
+          "hex": "#000000",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0
+          },
+          "contexts": [
+            "card"
+          ],
+          "frequency": 1,
+          "confidence": 1,
+          "prominence": 689969,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "card/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#ffffff",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 1.0000000000000002
+          },
+          "contexts": [
+            "body",
+            "heading",
+            "link"
+          ],
+          "frequency": 9,
+          "confidence": 1,
+          "prominence": 177490.61810983176,
+          "properties": [
+            "backgroundColor",
+            "color"
+          ],
+          "usageCounts": {
+            "body/color": 1,
+            "link/color": 1,
+            "heading/color": 6,
+            "body/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#150a45",
+          "oklch": {
+            "c": 0.10234341090690782,
+            "h": 281.68926622790536,
+            "l": 0.21156622621340515
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1,
+          "confidence": 1,
+          "prominence": 152055,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "other/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#535b59",
+          "oklch": {
+            "c": 0.010873778482370118,
+            "h": 175.83673653677005,
+            "l": 0.464409500237679
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1,
+          "confidence": 1,
+          "prominence": 23264,
+          "properties": [
+            "color"
+          ],
+          "usageCounts": {
+            "other/color": 1
+          }
+        },
+        {
+          "hex": "#b5b4ac",
+          "oklch": {
+            "c": 0.011352829706882285,
+            "h": 98.8559579429295,
+            "l": 0.7683353944514716
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 3,
+          "confidence": 1,
+          "prominence": 1146,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "other/backgroundColor": 3
+          }
+        }
+      ],
+      "isDarkMode": false,
+      "colorfulness": 0.16760800253794897,
+      "contrastPairs": [
+        {
+          "level": "AAA",
+          "ratio": 21,
+          "background": "#000000",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 19.05,
+          "background": "#f7f3f1",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 18.08,
+          "background": "#150a45",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 16.46,
+          "background": "#ffffff",
+          "foreground": "#21200b"
+        },
+        {
+          "level": "AAA",
+          "ratio": 16.4,
+          "background": "#f7f3f1",
+          "foreground": "#150a45"
+        },
+        {
+          "level": "AAA",
+          "ratio": 16.04,
+          "background": "#e5e0dd",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 15.18,
+          "background": "#000000",
+          "foreground": "#ffd900"
+        },
+        {
+          "level": "AAA",
+          "ratio": 14.92,
+          "background": "#f7f3f1",
+          "foreground": "#21200b"
+        },
+        {
+          "level": "AAA",
+          "ratio": 13.81,
+          "background": "#e5e0dd",
+          "foreground": "#150a45"
+        },
+        {
+          "level": "AAA",
+          "ratio": 13.08,
+          "background": "#000000",
+          "foreground": "#d2c4ff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 13.07,
+          "background": "#150a45",
+          "foreground": "#ffd900"
+        },
+        {
+          "level": "AAA",
+          "ratio": 12.57,
+          "background": "#e5e0dd",
+          "foreground": "#21200b"
+        },
+        {
+          "level": "AAA",
+          "ratio": 11.89,
+          "background": "#ffd900",
+          "foreground": "#21200b"
+        },
+        {
+          "level": "AAA",
+          "ratio": 11.26,
+          "background": "#150a45",
+          "foreground": "#d2c4ff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 10.25,
+          "background": "#d2c4ff",
+          "foreground": "#21200b"
+        },
+        {
+          "level": "AAA",
+          "ratio": 10.09,
+          "background": "#b5b4ac",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 8.69,
+          "background": "#b5b4ac",
+          "foreground": "#150a45"
+        },
+        {
+          "level": "AAA",
+          "ratio": 7.91,
+          "background": "#b5b4ac",
+          "foreground": "#21200b"
+        },
+        {
+          "level": "AA",
+          "ratio": 6.98,
+          "background": "#ffffff",
+          "foreground": "#535b59"
+        },
+        {
+          "level": "AA",
+          "ratio": 6.33,
+          "background": "#f7f3f1",
+          "foreground": "#535b59"
+        }
+      ]
+    },
+    "shapes": {
+      "radii": [
+        {
+          "value": 38.325,
+          "contexts": [
+            "other",
+            "card",
+            "button"
+          ],
+          "frequency": 19
+        },
+        {
+          "value": 1440,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 7
+        },
+        {
+          "value": 24,
+          "contexts": [
+            "link"
+          ],
+          "frequency": 1
+        },
+        {
+          "value": 31.9375,
+          "contexts": [
+            "card"
+          ],
+          "frequency": 1
+        },
+        {
+          "value": 100,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 1
+        },
+        {
+          "value": 9999,
+          "corners": [
+            9999,
+            9999,
+            0,
+            0
+          ],
+          "contexts": [
+            "body"
+          ],
+          "frequency": 1,
+          "asymmetric": true
+        }
+      ],
+      "shadows": []
+    },
+    "spacing": {
+      "tokens": [
+        {
+          "value": 5,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 8,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 6,
+          "contexts": [
+            "hero",
+            "other",
+            "footer",
+            "list"
+          ],
+          "frequency": 18,
+          "properties": [
+            "paddingBottom",
+            "paddingTop",
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "paddingBottom|hero",
+            "paddingTop|other",
+            "paddingBottom|other",
+            "paddingTop|footer",
+            "rowGap|list",
+            "columnGap|list"
+          ]
+        },
+        {
+          "value": 8,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 16,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 10,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 12,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 13,
+          "contexts": [
+            "other",
+            "body"
+          ],
+          "frequency": 18,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "marginBottom",
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other",
+            "marginBottom|body",
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 16,
+          "contexts": [
+            "other",
+            "card"
+          ],
+          "frequency": 20,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "rowGap",
+            "columnGap",
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other",
+            "rowGap|other",
+            "columnGap|other",
+            "paddingRight|card",
+            "paddingBottom|card",
+            "paddingLeft|card"
+          ]
+        },
+        {
+          "value": 18,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 6,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 19,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 13,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "paddingRight"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other",
+            "paddingRight|other"
+          ]
+        },
+        {
+          "value": 20,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 22,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|button",
+            "paddingBottom|button"
+          ]
+        },
+        {
+          "value": 24,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 4,
+          "properties": [
+            "paddingRight",
+            "paddingLeft",
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|other",
+            "paddingLeft|other",
+            "paddingTop|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 26,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 7,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "columnGap",
+            "marginTop",
+            "marginRight",
+            "marginBottom",
+            "marginLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other",
+            "columnGap|other",
+            "marginTop|other",
+            "marginRight|other",
+            "marginBottom|other",
+            "marginLeft|other"
+          ]
+        },
+        {
+          "value": 30,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|button",
+            "paddingLeft|button"
+          ]
+        },
+        {
+          "value": 32,
+          "contexts": [
+            "other",
+            "card"
+          ],
+          "frequency": 20,
+          "properties": [
+            "marginRight",
+            "marginLeft",
+            "rowGap",
+            "columnGap",
+            "paddingTop",
+            "paddingBottom",
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "marginRight|other",
+            "marginLeft|other",
+            "rowGap|other",
+            "columnGap|other",
+            "paddingTop|other",
+            "paddingBottom|other",
+            "paddingRight|card",
+            "paddingLeft|card"
+          ]
+        },
+        {
+          "value": 38,
+          "contexts": [
+            "footer"
+          ],
+          "frequency": 1,
+          "properties": [
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingBottom|footer"
+          ]
+        },
+        {
+          "value": 40,
+          "contexts": [
+            "other",
+            "image"
+          ],
+          "frequency": 5,
+          "properties": [
+            "paddingTop",
+            "paddingRight",
+            "paddingBottom",
+            "paddingLeft",
+            "marginRight"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingRight|other",
+            "paddingBottom|other",
+            "paddingLeft|other",
+            "marginRight|image"
+          ]
+        },
+        {
+          "value": 48,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 24,
+          "properties": [
+            "paddingTop",
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingRight|other",
+            "paddingLeft|other"
+          ]
+        },
+        {
+          "value": 50,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 3,
+          "properties": [
+            "marginTop",
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "marginTop|other",
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 57,
+          "contexts": [
+            "other",
+            "card"
+          ],
+          "frequency": 4,
+          "properties": [
+            "paddingRight",
+            "paddingLeft",
+            "rowGap",
+            "paddingTop"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|other",
+            "paddingLeft|other",
+            "rowGap|other",
+            "paddingTop|card"
+          ]
+        },
+        {
+          "value": 60,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 10,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|button",
+            "paddingLeft|button"
+          ]
+        },
+        {
+          "value": 64,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 3,
+          "properties": [
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingLeft|other"
+          ]
+        },
+        {
+          "value": 77,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 80,
+          "contexts": [
+            "card",
+            "other"
+          ],
+          "frequency": 3,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|card",
+            "paddingBottom|card",
+            "marginTop|other"
+          ]
+        },
+        {
+          "value": 96,
+          "contexts": [
+            "card"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|card"
+          ]
+        },
+        {
+          "value": 110,
+          "contexts": [
+            "hero"
+          ],
+          "frequency": 1,
+          "properties": [
+            "paddingTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|hero"
+          ]
+        },
+        {
+          "value": 295,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "marginRight",
+            "marginLeft"
+          ],
+          "propertyContextPairs": [
+            "marginRight|other",
+            "marginLeft|other"
+          ]
+        }
+      ],
+      "density": "comfortable",
+      "baseUnit": 4
+    },
+    "gradients": [],
+    "typography": {
+      "fonts": [
+        {
+          "family": "Fff Acidgrotesk",
+          "source": "custom",
+          "weights": [
+            400,
+            500,
+            700
+          ],
+          "frequency": 242,
+          "fontFeatureSettings": []
+        },
+        {
+          "family": "Inter Variable",
+          "source": "custom",
+          "weights": [
+            400,
+            500,
+            600
+          ],
+          "frequency": 28,
+          "fontFeatureSettings": []
+        }
+      ],
+      "scale": {
+        "base": 16,
+        "name": "Minor Third",
+        "ratio": 1.2,
+        "confidence": 0.92
+      },
+      "steps": [
+        {
+          "size": 11,
+          "family": "Inter Variable",
+          "weight": 400,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 13,
+          "family": "Fff Acidgrotesk",
+          "weight": 400,
+          "contexts": [
+            "other",
+            "link",
+            "hero",
+            "image",
+            "card",
+            "icon",
+            "button",
+            "footer",
+            "list"
+          ],
+          "frequency": 175,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 13,
+          "family": "Inter Variable",
+          "weight": 400,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 13,
+          "family": "Fff Acidgrotesk",
+          "weight": 500,
+          "contexts": [
+            "link"
+          ],
+          "frequency": 13,
+          "lineHeight": 1.5,
+          "letterSpacing": -0.03,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "Fff Acidgrotesk",
+          "weight": 500,
+          "contexts": [
+            "other",
+            "body"
+          ],
+          "frequency": 6,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "Fff Acidgrotesk",
+          "weight": 500,
+          "contexts": [
+            "other",
+            "icon"
+          ],
+          "frequency": 18,
+          "lineHeight": 1.2,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "Inter Variable",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 5,
+          "lineHeight": 1.8,
+          "letterSpacing": -0.03,
+          "textTransform": "none"
+        },
+        {
+          "size": 19,
+          "family": "Fff Acidgrotesk",
+          "weight": 700,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 2,
+          "lineHeight": 1.2,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 19,
+          "family": "Inter Variable",
+          "weight": 400,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 19,
+          "family": "Fff Acidgrotesk",
+          "weight": 500,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 4,
+          "lineHeight": 1.4,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 20,
+          "family": "Fff Acidgrotesk",
+          "weight": 500,
+          "contexts": [
+            "link"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 20,
+          "family": "Fff Acidgrotesk",
+          "weight": 500,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 1,
+          "lineHeight": 1,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 22,
+          "family": "Inter Variable",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.8,
+          "letterSpacing": -0.017,
+          "textTransform": "none"
+        },
+        {
+          "size": 24,
+          "family": "Inter Variable",
+          "weight": 500,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.2,
+          "letterSpacing": -0.016,
+          "textTransform": "none"
+        },
+        {
+          "size": 24,
+          "family": "Inter Variable",
+          "weight": 500,
+          "contexts": [
+            "link"
+          ],
+          "frequency": 1,
+          "lineHeight": 1,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 32,
+          "family": "Inter Variable",
+          "weight": 600,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 16,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 32,
+          "family": "Inter Variable",
+          "weight": 500,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 48,
+          "family": "Fff Acidgrotesk",
+          "weight": 700,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 2,
+          "lineHeight": 1.2,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 59,
+          "family": "Fff Acidgrotesk",
+          "weight": 700,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 10,
+          "lineHeight": 1.2,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 96,
+          "family": "Fff Acidgrotesk",
+          "weight": 700,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 9,
+          "lineHeight": 1,
+          "letterSpacing": -0.033,
+          "textTransform": "none"
+        },
+        {
+          "size": 734,
+          "family": "Fff Acidgrotesk",
+          "weight": 700,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1,
+          "lineHeight": 0.8,
+          "letterSpacing": -0.023,
+          "textTransform": "none"
+        }
+      ]
+    }
+  },
+  "screenshot": {
+    "url": "https://images.refero.design/styles/refero.design/image/ddd2c3fb-1e2e-450b-bf90-85552979afc0.jpg",
+    "thumbnail": "https://images.refero.design/styles/refero.design/image/01c4ec5a-c289-41b0-961d-ae7a70ea8a68.jpg"
+  },
+  "agentPromptGuide": null
+}
