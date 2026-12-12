@@ -1,5 +1,5 @@
 {
-  "manifestHash": "58d540b845f33c6c0c1afffdeaf9ef490b83a698ebcd6b714541db57817dcdde",
+  "manifestHash": "d264a1cabbb54e32ed16260e40b6f04d14ee69741d609d7db5957d1977358d6d",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -17374,6 +17374,21 @@
     "bots alignment remediation tasks": [
       "bots alignment remediation tasks"
     ],
+    "bots alignment residuals": [
+      "bots alignment residuals"
+    ],
+    "bots alignment residuals acceptance criteria": [
+      "bots alignment residuals acceptance criteria"
+    ],
+    "bots alignment residuals implementation summary": [
+      "bots alignment residuals implementation summary"
+    ],
+    "bots alignment residuals plan": [
+      "bots alignment residuals plan"
+    ],
+    "bots alignment residuals tasks": [
+      "bots alignment residuals tasks"
+    ],
     "bots answer": [
       "bots answer"
     ],
@@ -17484,6 +17499,9 @@
     ],
     "bots four mode wiring": [
       "bots four mode wiring"
+    ],
+    "bots grants list routing": [
+      "bots grants list routing"
     ],
     "bots help block": [
       "bots help block"
@@ -27081,6 +27099,9 @@
     ],
     "closeout verification": [
       "closeout verification"
+    ],
+    "closing list verb routing": [
+      "closing list verb routing"
     ],
     "closure and proof": [
       "closure and proof"
@@ -108747,6 +108768,9 @@
     "rust style guide quick reference split": [
       "rust style_guide quick_reference split"
     ],
+    "rust surface alignment map": [
+      "rust surface alignment map"
+    ],
     "rust toolchain and project structure": [
       "rust toolchain and project structure"
     ],
@@ -131182,6 +131206,9 @@
     "system skilled advisor 2 1 2 0": [
       "system-skilled-advisor 2.1.2.0"
     ],
+    "system skilled advisor 2 1 3 0": [
+      "system-skilled-advisor 2.1.3.0"
+    ],
     "system skilled advisor cli trusted": [
       "SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED"
     ],
@@ -131223,6 +131250,9 @@
     ],
     "system skilled advisor v2 1 2 0": [
       "system-skilled-advisor v2.1.2.0"
+    ],
+    "system skilled advisor v2 1 3 0": [
+      "system-skilled-advisor v2.1.3.0"
     ],
     "system skilled bots": [
       "system-skilled-bots"
@@ -135410,6 +135440,9 @@
     ],
     "tracks are not packets": [
       "tracks are not packets"
+    ],
+    "trailing list verb advisor": [
+      "trailing list verb advisor"
     ],
     "traincontextsize embedding guard": [
       "trainContextSize embedding guard"

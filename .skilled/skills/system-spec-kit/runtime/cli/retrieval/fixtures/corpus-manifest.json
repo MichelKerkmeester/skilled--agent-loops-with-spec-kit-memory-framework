@@ -1,5 +1,5 @@
 {
-  "corpusHash": "9e1993d176f0ab5ae7bb35ad426581ef82a8ea3426e1eaae557cd09eb9432bd1",
+  "corpusHash": "1e13ca66a1b18227213ec6941d78e1b7d765cc824ef5b8a3eb52e614cf0407ac",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -20,7 +20,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30726,
+  "includedPathCount": 30732,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -8311,6 +8311,7 @@
     ".skilled/skills/system-skilled-advisor/changelog/v2.1.0.0.md",
     ".skilled/skills/system-skilled-advisor/changelog/v2.1.1.0.md",
     ".skilled/skills/system-skilled-advisor/changelog/v2.1.2.0.md",
+    ".skilled/skills/system-skilled-advisor/changelog/v2.1.3.0.md",
     ".skilled/skills/system-skilled-advisor/feature-catalog/auto-indexing/anti-stuffing.md",
     ".skilled/skills/system-skilled-advisor/feature-catalog/auto-indexing/derived-extraction.md",
     ".skilled/skills/system-skilled-advisor/feature-catalog/auto-indexing/df-idf-corpus.md",
@@ -21743,6 +21744,11 @@
     "specs/system-skilled-bots/005-bots-refinement-research/014-alignment-remediation/plan.md",
     "specs/system-skilled-bots/005-bots-refinement-research/014-alignment-remediation/spec.md",
     "specs/system-skilled-bots/005-bots-refinement-research/014-alignment-remediation/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/015-alignment-residuals/acceptance-criteria.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/015-alignment-residuals/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/015-alignment-residuals/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/015-alignment-residuals/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/015-alignment-residuals/tasks.md",
     "specs/system-skilled-bots/005-bots-refinement-research/decision-record.md",
     "specs/system-skilled-bots/005-bots-refinement-research/implementation-summary.md",
     "specs/system-skilled-bots/005-bots-refinement-research/plan.md",
@@ -30750,7 +30756,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "58d540b845f33c6c0c1afffdeaf9ef490b83a698ebcd6b714541db57817dcdde",
+  "manifestHash": "d264a1cabbb54e32ed16260e40b6f04d14ee69741d609d7db5957d1977358d6d",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -40522,6 +40528,10 @@
     },
     {
       "path": "specs/system-skilled-bots/005-bots-refinement-research/014-alignment-remediation/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/015-alignment-residuals/scratch",
       "reason": "excluded directory"
     },
     {

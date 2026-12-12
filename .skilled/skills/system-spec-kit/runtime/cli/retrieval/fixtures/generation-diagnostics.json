@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 50,
     "missing-frontmatter": 7713,
-    "ok": 21381,
+    "ok": 21387,
     "valid-empty-list": 1582
   },
-  "documentsScanned": 30726,
+  "documentsScanned": 30732,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -17,7 +17,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "58d540b845f33c6c0c1afffdeaf9ef490b83a698ebcd6b714541db57817dcdde",
+  "manifestHash": "d264a1cabbb54e32ed16260e40b6f04d14ee69741d609d7db5957d1977358d6d",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -35,7 +35,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 47367,
+      "ok": 47378,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -67509,6 +67509,10 @@
     },
     {
       "path": "specs/system-skilled-bots/005-bots-refinement-research/014-alignment-remediation/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/015-alignment-residuals/scratch",
       "reason": "excluded directory"
     },
     {
