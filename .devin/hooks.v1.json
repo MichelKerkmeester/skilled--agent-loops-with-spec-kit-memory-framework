@@ -42,6 +42,11 @@
           "type": "command",
           "command": "bash -c 'cd \"${DEVIN_PROJECT_DIR:-$PWD}\" && bash .skilled/bin/git-live-follow.sh --start'",
           "timeout": 3
+        },
+        {
+          "type": "command",
+          "command": "bash -c 'cd \"${DEVIN_PROJECT_DIR:-$PWD}\" && node .skilled/hooks/native-mcp-advisory/cli/native-mcp-advisory.cjs --runtime devin || { printf \"%s\\n\" \"mk-hook-drift host=devin event=SessionStart adapter=native-mcp-advisory.cjs\" >&2; printf %s \"{\\\"hookSpecificOutput\\\":{\\\"hookEventName\\\":\\\"SessionStart\\\",\\\"additionalContext\\\":\\\"mk devin hook could not resolve; run npm run build in the spec-kit runtime package\\\",\\\"mkHookDrift\\\":true}}\"; }'",
+          "timeout": 5
         }
       ]
     }

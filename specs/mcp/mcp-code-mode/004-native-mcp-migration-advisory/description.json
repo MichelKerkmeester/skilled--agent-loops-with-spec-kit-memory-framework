@@ -1,0 +1,33 @@
+{
+  "level": "2",
+  "specFolder": "mcp/mcp-code-mode/004-native-mcp-migration-advisory",
+  "description": "Advise the AI at session start to ask the user whether native MCP servers should move into the Code Mode UTCP config",
+  "keywords": [
+    "advise",
+    "session",
+    "start",
+    "ask",
+    "user",
+    "whether",
+    "native",
+    "mcp",
+    "servers",
+    "move",
+    "code",
+    "mode",
+    "utcp",
+    "config"
+  ],
+  "lastUpdated": "2026-12-12T06:45:50.319Z",
+  "specId": "004",
+  "folderSlug": "native-mcp-migration-advisory",
+  "parentChain": [
+    "mcp",
+    "mcp-code-mode"
+  ],
+  "memorySequence": 2,
+  "memoryNameHistory": [
+    "12-12-26_00-26__built-the-native-mcp-advisory-hook-one-scanner.md",
+    "12-12-26_07-45__operator-asked-to-fix-figma-remote-duplicate.md"
+  ]
+}

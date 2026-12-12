@@ -48,6 +48,7 @@ Two switches silence a concern: the master `SYSTEM_HOOKS_DISABLED` and the conce
 | `post-edit-quality` | `SK_CODE_POST_EDIT_QUALITY_DISABLED` | none | enabled | warn | wired |
 | `task-dispatch` | `SYSTEM_TASK_DISPATCH_DISABLED` | none | enabled | warn / deny | wired |
 | `mcp-route-guard` | `MCP_ROUTE_GUARD_DISABLED` | none | enabled | warn / audit | wired |
+| `native-mcp-advisory` | `SYSTEM_NATIVE_MCP_ADVISORY_DISABLED` | none | enabled | inject (advisory) | wired |
 | `overlay-guard` | `SYSTEM_OVERLAY_GUARD_DISABLED` | none | enabled | deny | wired |
 | `env-secret-guard` | `SYSTEM_ENV_SECRET_GUARD_DISABLED` | none | enabled | deny | wired |
 | `goal` | `OPENCODE_GOAL_DISABLED` | `OPENCODE_GOAL_PLUGIN_DISABLED` | enabled | inject / tool | wired |
@@ -116,6 +117,7 @@ A core keeps its real code in this tree only when it imports Node builtins and f
 |---|---|---|
 | `dispatch` | Node builtins only | Portable |
 | `mcp-route-guard` | Node builtins only | Portable |
+| `native-mcp-advisory` | Node builtins, mcp-route-guard family helpers and shared hook-flags | Portable |
 | `overlay-guard` | Node builtins, plus the overlay engine loaded only when the tree has an overlay folder or an overlay settings file | Portable |
 | `post-edit-quality` | Node builtins + `spawnSync` to unmoved checker scripts (invoked by path, never imported) | Portable |
 | `task-dispatch` | Node builtins only | Portable |
@@ -152,6 +154,7 @@ hooks/
 +-- git-worktree-guard/              # shared checkout warning
 +-- goal/                            # packet-bound session goals
 +-- mcp-route-guard/                 # native MCP call routing advisory
++-- native-mcp-advisory/             # native MCP migration advisory at session start
 +-- overlay-guard/                   # refusal of edits to overlay-owned files
 +-- permission-policy/               # Devin permission-request decisions
 +-- post-edit-quality/               # comment hygiene and dist checks on write
@@ -236,6 +239,7 @@ For the why behind each absence, see [the coverage rationale](./coverage-rationa
 | `env-secret-guard` | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered |
 | `goal` | by-design: native host goal command, and the packet goal reaches it through the speckit workflows | by-design: native host goal command, as for Claude | ✓ covered (injection + packet read) | ✓ covered (injection only) | ✓ covered | ✓ covered | ✓ covered | ✓ covered |
 | `mcp-route-guard` | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered |
+| `native-mcp-advisory` | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | n/a: DSH mounts only `code_mode` through an opt-in patch | n/a: Vibe has no native MCP config section |
 | `overlay-guard` | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered |
 | `permission-policy` | by-design: permission via `PreToolUse` decision, no dedicated permission-request adapter | n/a: fires no permission event at all, so no approval hook exists | by-design: no dedicated permission-request adapter | ✓ covered | by-design: no dedicated permission-request adapter | by-design: no separate approval event beyond `tool_call` | by-design: `tools/pre-execute` already carries the spec-gate and dispatch decisions, and `approval/request` carries no tool arguments to judge | by-design: the dispatch runs `--auto-approve` behind the strict rendered guards |
 | `post-edit-quality` | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered | ✓ covered |
@@ -314,7 +318,7 @@ Expected result: `Test Files  1 passed (1)` and `Tests  133 passed (133)`. The d
 
 - [The hook injection contract](./injection-contract.md): what every hook injects, the skill-owned ones included.
 - [The coverage rationale](./coverage-rationale.md): why a runtime lacks a concern, by concern.
-- Per-concern detail: [the shared helpers](./shared/README.md), [CLI dispatch](./cli-dispatch/README.md), [the MCP route guard](./mcp-route-guard/README.md), [the overlay guard](./overlay-guard/README.md), [the env secret guard](./env-secret-guard/README.md), [post-edit quality](./post-edit-quality/README.md), [task dispatch](./subagent-dispatch-guard/README.md), [session handover](./session-handover/README.md) and [goal](./goal/README.md).
+- Per-concern detail: [the shared helpers](./shared/README.md), [CLI dispatch](./cli-dispatch/README.md), [the MCP route guard](./mcp-route-guard/README.md), [the native MCP advisory](./native-mcp-advisory/README.md), [the overlay guard](./overlay-guard/README.md), [the env secret guard](./env-secret-guard/README.md), [post-edit quality](./post-edit-quality/README.md), [task dispatch](./subagent-dispatch-guard/README.md), [session handover](./session-handover/README.md) and [goal](./goal/README.md).
 - [The primary git-hooks installer](../scripts/git-hooks/README.md), whose `pre-commit` carries its own comment-hygiene gate.
 - Runtime discovery mirrors: [Claude](../../.claude/hooks/README.md), [Cursor](../../.cursor/hooks/README.md), [Devin](../../.devin/hooks/README.md) and [Codex](../../.codex/hooks/README.md).
 - Runtime plugin trees: [OpenCode plugins](../../.opencode/plugins/README.md), [Pi extensions](../../.pi/extensions/README.md), [the DSH bundle](../../.dsh/plugins/repo-guards/README.md) and [Vibe](../../.vibe/README.md).

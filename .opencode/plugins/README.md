@@ -91,6 +91,7 @@ One row per file at the top of the folder. The Event column names the hook the e
 | `decision-capture.js` | Thin adapter | `tool.execute.after` for `question`, `experimental.chat.system.transform` | `.skilled/hooks/decision-capture/lib/capture-core.mjs` | Queues each answered question under the key the save-time sweep uses, then adds one system line while answers still wait for a decision record. |
 | `env-secret-guard.js` | Thin adapter | `tool.execute.before`, `tool.execute.after`, `tool` | `../hooks/env-secret-guard/lib/env-secret-guard.cjs` | Refuses a dotenv read or write by throwing, takes a dotenv value out of a later result, and registers the `env_secret_*` tools that never return a value. |
 | `mcp-route-guard.js` | Thin adapter | `tool.execute.before` | `../hooks/mcp-route-guard/lib/mcp-route-guard.cjs` | Appends one advisory to a bounded rotated log when a native MCP call has a Code Mode manual for its family. This entry never refuses. |
+| `native-mcp-advisory.js` | Thin adapter | `experimental.chat.system.transform` | `../hooks/native-mcp-advisory/lib/native-mcp-advisory.cjs` | Adds the native MCP migration advisory to system context once per session. |
 | `overlay-guard.js` | Thin adapter | `tool.execute.before` for `write`, `edit`, `multiedit`, `patch` and `apply_patch` | `../hooks/overlay-guard/lib/overlay-guard.cjs` | Refuses a write to a file a vendored tree's overlay owns, and names the overlay file to edit instead. A write it cannot judge is allowed. |
 | `opencode-goal.js` | Full plugin | `event` (session, message, permission and question types), `experimental.chat.system.transform`, `tool` | Its own state machine, plus the helpers in `../hooks/goal/lib/` | Holds a text goal or binds a session to a packet `goal.md` and injects the objective slice. Registers `opencode_goal` and `opencode_goal_status`. |
 | `session-cleanup.js` | Thin adapter | `event` (`session.created`, `session.deleted`), `experimental.chat.system.transform`, `dispose` | `.skilled/scripts/session-cleanup.sh` and the guard scripts in `.skilled/bin/` | Runs the bounded startup guards, reports their warnings once, then runs teardown when the host unloads the plugin. |
@@ -131,6 +132,7 @@ Every entry is on by default except `session-handover.js`. A switch is truthy as
 | `OPENCODE_GOAL_DISABLED=1` | The goal plugin. `OPENCODE_GOAL_PLUGIN_DISABLED` still works. |
 | `CLI_DISPATCH_AUDIT_DISABLED=1` | The dispatch audit. `SYSTEM_DISPATCH_DISABLED` still works and also silences the guard beside it. |
 | `MCP_ROUTE_GUARD_DISABLED=1` | The MCP route advisory. |
+| `SYSTEM_NATIVE_MCP_ADVISORY_DISABLED=1` | The native MCP migration advisory. |
 | `CODEX_HOOKS_WATCHDOG_DISABLED=1` | The Codex hook watchdog. |
 | `SK_GIT_PREFLIGHT_DISABLED=1` | The Git preflight advisory. |
 | `SK_CODE_POST_EDIT_QUALITY_DISABLED=1` | The post-edit quality router. |

@@ -1782,6 +1782,67 @@
           }
         ]
       }
+    },
+    {
+      "id": "native-mcp-advisory",
+      "concern": "Advise the model to ask whether native MCP servers should move into Code Mode",
+      "bindings": {
+        "claude": [
+          {
+            "event": "SessionStart",
+            "group": 0,
+            "slot": 9,
+            "matcher": "",
+            "runner": "node",
+            "script": ".skilled/hooks/native-mcp-advisory/cli/native-mcp-advisory.cjs",
+            "args": "--runtime claude",
+            "timeout": 5,
+            "fallback": "envelope"
+          }
+        ],
+        "codex": [
+          {
+            "event": "SessionStart",
+            "group": 0,
+            "slot": 6,
+            "matcher": null,
+            "runner": "node",
+            "script": ".skilled/hooks/native-mcp-advisory/cli/native-mcp-advisory.cjs",
+            "args": "--runtime codex",
+            "timeout": 5,
+            "fallback": "envelope"
+          }
+        ],
+        "cursor": [
+          {
+            "event": "sessionStart",
+            "group": 0,
+            "slot": 9,
+            "matcher": null,
+            "runner": "node",
+            "script": ".skilled/hooks/native-mcp-advisory/cli/native-mcp-advisory.cjs",
+            "args": "--runtime cursor",
+            "timeout": 5,
+            "fallback": "envelope"
+          }
+        ],
+        "devin": [
+          {
+            "event": "SessionStart",
+            "group": 0,
+            "slot": 8,
+            "matcher": "",
+            "runner": "node",
+            "script": ".skilled/hooks/native-mcp-advisory/cli/native-mcp-advisory.cjs",
+            "args": "--runtime devin",
+            "timeout": 5,
+            "fallback": "envelope"
+          }
+        ]
+      },
+      "pi": {
+        "extension": "native-mcp-advisory.ts"
+      }
     }
   ]
 }

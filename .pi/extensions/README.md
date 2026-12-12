@@ -68,6 +68,7 @@ extensions/
 +-- decision-capture.ts            # Queues each answer and counts what is pending
 +-- ask-surface-guard.ts           # Sends a prose option menu back to be asked properly
 +-- mcp-route-guard.ts             # Returns MCP route warnings on the call
++-- native-mcp-advisory.ts         # Sends a native MCP migration advisory at session start
 +-- env-secret-guard.ts            # Refuses dotenv access and cleans up after a write
 +-- overlay-guard.ts               # Refuses a write to an overlay-owned file
 +-- task-dispatch-guard.ts         # Returns the dispatch-guard text for a subagent call
@@ -102,6 +103,7 @@ extensions/
 | `decision-capture.ts` | `tool_result` on `question` and `ask_user_question`, `turn_end` | `.skilled/hooks/decision-capture/bin/sweep-pi.mjs`, `.skilled/hooks/decision-capture/lib/capture-core.mjs` | Queues each answer for the decision record. At the end of an interactive turn it notifies the number of answers still pending. |
 | `ask-surface-guard.ts` | `agent_end` | `.skilled/hooks/ask-surface-guard/lib/ask-surface-core.cjs` | When a run ends in a typed option menu and no question tool ran, starts one follow-up turn that asks through it. Requires a UI. |
 | `mcp-route-guard.ts` | `tool_call` on `mcp_*` | `.skilled/hooks/mcp-route-guard/lib/mcp-route-guard.cjs` | Returns the route warnings as a `reason` on the call. |
+| `native-mcp-advisory.ts` | `session_start` on `startup` and `new` | `.skilled/hooks/native-mcp-advisory/pi/native-mcp-advisory.ts` | Sends the migration advisory to model context with `display: false`. |
 | `env-secret-guard.ts` | `tool_call`, `tool_result` | `.skilled/hooks/env-secret-guard/lib/env-secret-guard.cjs`, `.skilled/hooks/env-secret-guard/lib/env-secret-watch.cjs` | Refuses a call that would touch a dotenv file. It also undoes a dotenv write and redacts a dotenv value out of the result. |
 | `overlay-guard.ts` | `tool_call` on `edit` and `write` | `.skilled/hooks/overlay-guard/lib/overlay-guard.cjs` | Refuses a write to a file a vendored tree's overlay owns. |
 | `task-dispatch-guard.ts` | `tool_call` on `subagent` | `.skilled/hooks/subagent-dispatch-guard/lib/subagent-dispatch-guard.cjs` | Returns the guard's text as a `reason` and always lets the call run. Direct `subagent` calls only. |
@@ -148,6 +150,7 @@ Most switches below resolve through `.skilled/hooks/shared/hook-flags.cjs`.
 | `SYSTEM_OVERLAY_GUARD_DISABLED=1` | Stops the overlay guard. |
 | `SYSTEM_TASK_DISPATCH_DISABLED=1` | Stops the dispatch advisory. |
 | `MCP_ROUTE_GUARD_DISABLED=1` | Stops the MCP route warnings. |
+| `SYSTEM_NATIVE_MCP_ADVISORY_DISABLED=1` | Stops the native MCP migration advisory. |
 | `SYSTEM_COMPLETION_DISABLED=1` | Stops the completion advisory. |
 | `SK_CODE_POST_EDIT_QUALITY_DISABLED=1` | Stops the post-edit findings. |
 | `SYSTEM_SESSION_LIFECYCLE_DISABLED=1` | Stops every session-lifecycle adapter. |

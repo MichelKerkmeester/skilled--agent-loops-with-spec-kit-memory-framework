@@ -225,6 +225,11 @@
             "type": "command",
             "command": "bash -c 'cd \"${CLAUDE_PROJECT_DIR:-$PWD}\" && { [ -e .skilled/hooks ] || { cd \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)\" && [ -e .skilled/hooks ] && export CLAUDE_PROJECT_DIR=\"$PWD\"; } || exit 0; } && node .skilled/bin/sync-claude-user-hooks.mjs --session-start >/dev/null 2>&1 || { printf \"%s\\n\" \"mk-hook-drift host=claude event=SessionStart adapter=sync-claude-user-hooks.mjs\" >&2; printf %s \"{\\\"hookSpecificOutput\\\":{\\\"hookEventName\\\":\\\"SessionStart\\\",\\\"additionalContext\\\":\\\"[claude-user-hooks] sync failed - run: node .skilled/bin/sync-claude-user-hooks.mjs --check\\\",\\\"mkHookDrift\\\":true}}\"; }'",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash -c 'cd \"${CLAUDE_PROJECT_DIR:-$PWD}\" && { [ -e .skilled/hooks ] || { cd \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)\" && [ -e .skilled/hooks ] && export CLAUDE_PROJECT_DIR=\"$PWD\"; } || exit 0; } && node .skilled/hooks/native-mcp-advisory/cli/native-mcp-advisory.cjs --runtime claude || { printf \"%s\\n\" \"mk-hook-drift host=claude event=SessionStart adapter=native-mcp-advisory.cjs\" >&2; printf %s \"{\\\"hookSpecificOutput\\\":{\\\"hookEventName\\\":\\\"SessionStart\\\",\\\"additionalContext\\\":\\\"mk claude hook could not resolve; rebuild the spec-kit runtime or restore the missing adapter\\\",\\\"mkHookDrift\\\":true}}\"; }'",
+            "timeout": 5
           }
         ]
       }

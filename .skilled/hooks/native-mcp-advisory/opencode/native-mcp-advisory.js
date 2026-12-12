@@ -1,0 +1,1 @@
+../../../../.opencode/plugins/native-mcp-advisory.js

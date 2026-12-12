@@ -32,6 +32,11 @@
             "type": "command",
             "command": "bash -c 'cd \"${CODEX_PROJECT_DIR:-$PWD}\" && node .skilled/hooks/session-handover/codex/handover-compact-pointer.mjs || { printf \"%s\\n\" \"mk-hook-drift host=codex event=SessionStart adapter=handover-compact-pointer.mjs\" >&2; printf %s \"{\\\"hookSpecificOutput\\\":{\\\"hookEventName\\\":\\\"SessionStart\\\",\\\"additionalContext\\\":\\\"mk codex hook could not resolve; build the spec-kit runtime (npm --prefix .skilled/skills/system-spec-kit run build) or restore the missing adapter\\\"}}\"; }'",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash -c 'cd \"${CODEX_PROJECT_DIR:-$PWD}\" && node .skilled/hooks/native-mcp-advisory/cli/native-mcp-advisory.cjs --runtime codex || { printf \"%s\\n\" \"mk-hook-drift host=codex event=SessionStart adapter=native-mcp-advisory.cjs\" >&2; printf %s \"{\\\"hookSpecificOutput\\\":{\\\"hookEventName\\\":\\\"SessionStart\\\",\\\"additionalContext\\\":\\\"mk codex hook could not resolve; build the spec-kit runtime (npm --prefix .skilled/skills/system-spec-kit run build) or restore the missing adapter\\\"}}\"; }'",
+            "timeout": 5
           }
         ]
       },

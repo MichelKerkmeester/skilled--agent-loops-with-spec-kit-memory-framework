@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "packet_id": "mcp/mcp-code-mode/004-native-mcp-migration-advisory",
+  "spec_folder": "mcp/mcp-code-mode/004-native-mcp-migration-advisory",
+  "parent_id": "mcp/mcp-code-mode",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "native mcp migration advisory",
+      "advise the ai at session start to ask",
+      "native mcp server detection",
+      "move mcp to code mode",
+      "native mcp migration advisory plan",
+      "native mcp migration advisory tasks",
+      "native mcp migration advisory acceptance criteria",
+      "native mcp migration advisory implementation summary"
+    ],
+    "key_topics": [
+      "native",
+      "mcp",
+      "migration",
+      "advisory",
+      "advise",
+      "session",
+      "start",
+      "ask",
+      "server",
+      "detection",
+      "move",
+      "code"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      ".skilled/hooks/native-mcp-advisory/lib/native-mcp-advisory.cjs",
+      ".skilled/hooks/native-mcp-advisory/lib/native-mcp-advisory.test.cjs",
+      ".skilled/hooks/native-mcp-advisory/cli/native-mcp-advisory.cjs",
+      ".skilled/hooks/native-mcp-advisory/pi/native-mcp-advisory.ts",
+      ".pi/extensions/native-mcp-advisory.ts",
+      ".opencode/plugins/native-mcp-advisory.js",
+      ".skilled/hooks/native-mcp-advisory/opencode/native-mcp-advisory.js",
+      ".skilled/hooks/native-mcp-advisory/README.md",
+      ".skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/hook-registry.json",
+      ".claude/settings.json",
+      ".codex/hooks.json",
+      ".cursor/hooks.json",
+      ".devin/hooks.v1.json",
+      ".skilled/hooks/hook-flags.env.example",
+      ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "native-mcp-advisory.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/native-mcp-advisory/lib/native-mcp-advisory.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "native-mcp-advisory.test.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/native-mcp-advisory/lib/native-mcp-advisory.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "native-mcp-advisory.ts",
+        "kind": "code",
+        "path": ".skilled/hooks/native-mcp-advisory/pi/native-mcp-advisory.ts",
+        "source": "derived"
+      },
+      {
+        "name": "native-mcp-advisory.js",
+        "kind": "code",
+        "path": ".opencode/plugins/native-mcp-advisory.js",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/hooks/native-mcp-advisory/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "hook-registry.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/hook-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "settings.json",
+        "kind": "config",
+        "path": ".claude/settings.json",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.json",
+        "kind": "config",
+        "path": ".codex/hooks.json",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.v1.json",
+        "kind": "config",
+        "path": ".devin/hooks.v1.json",
+        "source": "derived"
+      },
+      {
+        "name": "hook-flags.env.example",
+        "kind": "file",
+        "path": ".skilled/hooks/hook-flags.env.example",
+        "source": "derived"
+      },
+      {
+        "name": "ENV-REFERENCE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Code Mode",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Code Mode",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose At",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Code",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Code Mode keeps one native MCP server, `codemode`, and reaches every other server through `.utcpconfig.json` manuals, so their tool schemas stay out of the context window",
+    "created_at": "2026-12-11T17:29:33Z",
+    "last_save_at": "2026-12-12T07:00:09.534Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:5453a58ae9c4a81d3d2c1ced4b454fe193fda54e14255aefaecef8666bb673ae",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "db6a89a7e2b2234453c1b9c9554fccc09246ee6b459f9187d163d4f66f8dc41d",
+      "plan.md": "85ca14aaa227bbbbc15412e901482c6364535ca994651dd1597e1e6ca69cc943",
+      "tasks.md": "7ebabb1c8477bc27f2f6e275a0687812c292343d1eebc006e7714edf078984ac",
+      "implementation-summary.md": "a3a83fc78bd88ababf7299ec55edd7dcf6cafdefd0216dff904a2d151139c884"
+    },
+    "last_active_at": null
+  }
+}
