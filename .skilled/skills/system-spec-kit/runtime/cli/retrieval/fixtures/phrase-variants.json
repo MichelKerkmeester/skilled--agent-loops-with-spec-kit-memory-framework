@@ -1,5 +1,5 @@
 {
-  "manifestHash": "7245f13bd14e352181c1ef69c75826cf74afb74569453cde0ceb669ad8764905",
+  "manifestHash": "66861c289501e9ee207c4e5138575a475faa70298e5113111c9654e4872e0324",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -9146,6 +9146,9 @@
     ],
     "adversarial verification round": [
       "adversarial verification round"
+    ],
+    "advise the ai at session start to ask": [
+      "advise the ai at session start to ask"
     ],
     "advisor 018 001": [
       "advisor-018-001"
@@ -78057,6 +78060,9 @@
     "move map plan": [
       "move map plan"
     ],
+    "move mcp to code mode": [
+      "move mcp to code mode"
+    ],
     "move opencode specs": [
       "move .opencode/specs"
     ],
@@ -78536,6 +78542,30 @@
     ],
     "native host advisor evidence": [
       "native host advisor evidence"
+    ],
+    "native mcp advisory": [
+      "native MCP advisory"
+    ],
+    "native mcp migration": [
+      "native MCP migration"
+    ],
+    "native mcp migration advisory": [
+      "native mcp migration advisory"
+    ],
+    "native mcp migration advisory acceptance criteria": [
+      "native mcp migration advisory acceptance criteria"
+    ],
+    "native mcp migration advisory implementation summary": [
+      "native mcp migration advisory implementation summary"
+    ],
+    "native mcp migration advisory plan": [
+      "native mcp migration advisory plan"
+    ],
+    "native mcp migration advisory tasks": [
+      "native mcp migration advisory tasks"
+    ],
+    "native mcp server detection": [
+      "native mcp server detection"
     ],
     "native module checks": [
       "native module checks"

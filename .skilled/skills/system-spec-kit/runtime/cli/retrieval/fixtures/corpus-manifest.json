@@ -1,5 +1,5 @@
 {
-  "corpusHash": "38e884963a3e511500cffd86c775330c47e1d30af5eea42dea5643dcf132c770",
+  "corpusHash": "6237ce0bf4486e665f2a5714ecc104b20679b88a9eb32ac779811448ab451ace",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -20,7 +20,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30863,
+  "includedPathCount": 30869,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -141,6 +141,7 @@
     ".skilled/hooks/mcp-route-guard/lib/README.md",
     ".skilled/hooks/mcp-route-guard/pi/README.md",
     ".skilled/hooks/mcp-route-guard/tests/README.md",
+    ".skilled/hooks/native-mcp-advisory/README.md",
     ".skilled/hooks/overlay-guard/README.md",
     ".skilled/hooks/overlay-guard/claude/README.md",
     ".skilled/hooks/overlay-guard/codex/README.md",
@@ -12565,6 +12566,11 @@
     "specs/mcp/mcp-code-mode/003-code-mode-js-yaml-override/plan.md",
     "specs/mcp/mcp-code-mode/003-code-mode-js-yaml-override/spec.md",
     "specs/mcp/mcp-code-mode/003-code-mode-js-yaml-override/tasks.md",
+    "specs/mcp/mcp-code-mode/004-native-mcp-migration-advisory/acceptance-criteria.md",
+    "specs/mcp/mcp-code-mode/004-native-mcp-migration-advisory/implementation-summary.md",
+    "specs/mcp/mcp-code-mode/004-native-mcp-migration-advisory/plan.md",
+    "specs/mcp/mcp-code-mode/004-native-mcp-migration-advisory/spec.md",
+    "specs/mcp/mcp-code-mode/004-native-mcp-migration-advisory/tasks.md",
     "specs/mcp/mcp-tooling/clickup-figma/001-vendored-copy-review-fixes/acceptance-criteria.md",
     "specs/mcp/mcp-tooling/clickup-figma/001-vendored-copy-review-fixes/goal.md",
     "specs/mcp/mcp-tooling/clickup-figma/001-vendored-copy-review-fixes/implementation-summary.md",
@@ -30887,7 +30893,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "7245f13bd14e352181c1ef69c75826cf74afb74569453cde0ceb669ad8764905",
+  "manifestHash": "66861c289501e9ee207c4e5138575a475faa70298e5113111c9654e4872e0324",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -31159,6 +31165,10 @@
     },
     {
       "path": ".skilled/hooks/mcp-route-guard/vibe/mcp-route-guard.mjs",
+      "reason": "symlink not followed"
+    },
+    {
+      "path": ".skilled/hooks/native-mcp-advisory/opencode/native-mcp-advisory.js",
       "reason": "symlink not followed"
     },
     {
@@ -34027,6 +34037,10 @@
     },
     {
       "path": "specs/mcp/mcp-code-mode/002-clickup-hosted-route-fix/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/mcp/mcp-code-mode/004-native-mcp-migration-advisory/scratch",
       "reason": "excluded directory"
     },
     {

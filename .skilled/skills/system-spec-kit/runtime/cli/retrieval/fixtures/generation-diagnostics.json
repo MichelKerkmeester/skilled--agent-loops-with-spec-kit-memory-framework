@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 50,
     "missing-frontmatter": 7826,
-    "ok": 21405,
+    "ok": 21411,
     "valid-empty-list": 1582
   },
-  "documentsScanned": 30863,
+  "documentsScanned": 30869,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -17,7 +17,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "7245f13bd14e352181c1ef69c75826cf74afb74569453cde0ceb669ad8764905",
+  "manifestHash": "66861c289501e9ee207c4e5138575a475faa70298e5113111c9654e4872e0324",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -35,7 +35,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 47444,
+      "ok": 47454,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -58690,6 +58690,10 @@
       "reason": "symlink not followed"
     },
     {
+      "path": ".skilled/hooks/native-mcp-advisory/opencode/native-mcp-advisory.js",
+      "reason": "symlink not followed"
+    },
+    {
       "path": ".skilled/hooks/overlay-guard/opencode/overlay-guard.js",
       "reason": "symlink not followed"
     },
@@ -61555,6 +61559,10 @@
     },
     {
       "path": "specs/mcp/mcp-code-mode/002-clickup-hosted-route-fix/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/mcp/mcp-code-mode/004-native-mcp-migration-advisory/scratch",
       "reason": "excluded directory"
     },
     {
