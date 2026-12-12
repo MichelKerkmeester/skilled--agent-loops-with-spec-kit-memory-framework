@@ -56,6 +56,21 @@ describe('read-only command bridge exemption', () => {
   });
 });
 
+describe('read-only prompt that carries the skill\'s own multi-word signal', () => {
+  const bots: SkillProjection = { ...skill('system-skilled-bots'), intentSignals: ['bots grants', 'grants'] };
+
+  it('lifts on the signal whether the list or show verb opens or closes the prompt', () => {
+    expect(readOnlyRouteAllowed('list the bots grants', bots)).toBe(true);
+    expect(readOnlyRouteAllowed('bots grants list', bots)).toBe(true);
+    expect(readOnlyRouteAllowed('bots grants show?', bots)).toBe(true);
+  });
+
+  it('keeps the floor when the verb sits mid-prompt or only a single-word signal matches', () => {
+    expect(readOnlyRouteAllowed('bots grants list for the whole team please', bots)).toBe(false);
+    expect(readOnlyRouteAllowed('grants list', bots)).toBe(false);
+  });
+});
+
 describe('read-only prompt that names a cli tool', () => {
   const widget: SkillProjection = { ...skill('cli-widget'), family: 'cli' };
 

@@ -86,6 +86,8 @@ const DEFAULT_CONFIDENCE_THRESHOLD = resolvedConfidenceThreshold();
 const DEFAULT_UNCERTAINTY_THRESHOLD = resolvedUncertaintyThreshold();
 export const ADVISOR_RRF_FUSION_FLAG = 'SPECKIT_ADVISOR_RRF_FUSION';
 export const ADVISOR_RRF_K = 8;
+// A list or show verb that opens or closes the prompt, so a question and a CLI-ordered request both count.
+const LIST_OR_SHOW_AT_EDGE = /^\s*(list|show)\b|\b(list|show)\s*[.?!]?\s*$/;
 const TASK_INTENT = /\b(add|append|build|change|configure|create|edit|fix|generate|implement|modify|move|patch|refactor|rename|replace|review|run|start|sweep|update|write)\b/;
 const TYPED_SLASH_COMMAND = /(?:^|[\s`'"(\[])(?:\/[a-z][a-z0-9_-]*:[a-z][a-z0-9_-]*(?::[a-z][a-z0-9_-]*)*|\/(?:doctor|autoresearch))(?=$|[\s).,!?;`'"])/;
 const DEEP_RESEARCH_CYCLE = /\b(automated research cycle|looped investigation|continue iteration|resume iteration|overnight run|overnight research run|packet-local iteration|delta record|canonical jsonl|same lineage)\b/;
@@ -669,8 +671,10 @@ export function readOnlyRouteAllowed(
   // generic two-word signal such as "task list" or "decision tree" is what many
   // prompts carry, so the signal must also name the noun the skill's id ends in.
   // A read-only command bridge that already lifts on the same prompt is the
-  // route that answers the question, so the skill steps aside for it.
-  if (!readOnlyBridgeLifts && skill.kind === 'skill' && /^\s*(list|show)\b/.test(promptLower)
+  // route that answers the question, so the skill steps aside for it. The verb
+  // may also close the prompt, the order a CLI takes ("bots grants list"),
+  // because the explainer floor fires on the verb wherever it stands.
+  if (!readOnlyBridgeLifts && skill.kind === 'skill' && LIST_OR_SHOW_AT_EDGE.test(promptLower)
     && !/\b(ci workflow|github actions|workflow switch)/.test(promptLower)
     && skill.intentSignals.some((phrase) => /\s/.test(phrase.trim())
       && matchesPhraseBoundary(promptLower, phrase.toLowerCase())
