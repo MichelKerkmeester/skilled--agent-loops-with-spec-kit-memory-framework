@@ -1,0 +1,75 @@
+workflow:
+  phase_prepare:
+    purpose: Draft and validate the bounded loop in its owning packet
+    steps:
+      step_draft_packet:
+        action: "Draft the Loop decision row in goal.md and the matching loop.md table."
+        requirements:
+          - "Use the resolved situation and one supported shape: list, rotation or graph."
+          - "Keep the cap, dependencies, repeat areas and no-progress exit consistent with loop-contract.md."
+          - "Write each verify cell as one command that exits nonzero when the row's evidence bar is unmet, as loop-contract.md requires."
+      step_check_contract:
+        action: "Validate goal.md and loop.md with the loop runner."
+        command: "node .skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs check --packet {spec_folder}"
+        on_exit_0: "Continue only when the JSON result has ok:true."
+        on_exit_1: "Do not start a round. Fix the contract against loop-contract.md and rerun check. Continue only after exit 0."
+        on_exit_2: "Stop and report the usage or missing-file error."
+      gate_confirm:
+        applies_to: confirm
+        type: approval_gate
+        purpose: "Approve the drafted packet loop before its first round."
+        present: "Show the drafted Loop decision row and the complete loop.md."
+        wait_for: "Explicit approval to start round one."
+        on_approval: { proceed_to: phase_loop }
+        on_rejection: { status: "CANCELLED" }
+      step_auto_ready:
+        applies_to: auto
+        action: "Proceed to phase_loop after step_check_contract exits 0."
+
+  phase_loop:
+    purpose: Dispatch and verify ready work until the runner returns a stop value
+    repeat: true
+    steps:
+      step_get_next:
+        action: "Ask the runner for the current round, ready items and stop value."
+        command: "node .skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs next --packet {spec_folder}"
+        outputs: [round, ready, stop]
+        on_exit_0: "Continue to step_check_stop with the printed round, ready and stop."
+        on_exit_1: "Do not dispatch and do not treat the error line as a stop value. Print its errors array and stop with status BLOCKED, naming the refused contract or state binding to repair."
+        on_exit_2: "Stop and report the usage or missing-file error."
+      step_check_stop:
+        branch_on: "next.stop"
+        if_continue: { proceed_to: step_dispatch_ready }
+        if_other: { proceed_to: phase_close }
+      step_dispatch_ready:
+        for_each: "item in next.ready, in returned order"
+        action: "The AI dispatches item.executor with item.evidence_bar."
+        constraints:
+          - "Do not use loop.cjs to launch an executor or worker."
+          - "Run one mutating executor at a time. Finish its verification and record before dispatching another mutating item."
+          - "Run item.verify and capture its real integer exit code, then read the resulting diff."
+          - "Pass area_argument only when item.area is not null."
+        finding_counts: "Read each count from the line the executor prints for it: p0_count and p1_count from its final COUNTS p0=<n> p1=<n> line, fixed_count from its FIXED <n> line. A count the item's role never prints, such as fixed_count on a review-only item, is 0. When a line the item must print is missing, record the row as failed with a note naming the missing line, never as 0."
+        record_command: "node .skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs record --packet {spec_folder} --item {item.id} --status {status} --verify-cmd '{item.verify}' --exit {verify_exit} --diff-read --p0 {p0_count} --p1 {p1_count} --fixed {fixed_count}"
+        quoting_rule: "Single-quote every free-text value: the verify command, the area and the repair values. Inside a single-quoted argument, write each embedded single quote as the four-character shell sequence '\\''. Never wrap a free-text value in double quotes: the shell would expand $, backticks and variables, or end the argument at an embedded double quote before loop.cjs sees the value."
+        area_argument: "Add --area '{item.area}' only when item.area is not null."
+        repair_arguments: "When status is repaired, append --old-cmd '{old_verify}' --reason '{repair_reason}' --new-cmd '{new_verify}'. Do not append these for other statuses."
+        status_rules:
+          verified: "Use only when the current verify command exits 0."
+          failed: "Use when verification remains nonzero and no repair can be completed. Record the exact exit code, then let next return blocked."
+          repaired: "Use when a repair changes the verify command. Set old_verify, repair_reason and new_verify to the observed values, append repair_arguments and include the real exit code. This row is not completion; call next again and record verified only after the current verify command exits 0."
+        on_fail: "Stop with status BLOCKED when record exits nonzero. Print its errors array and do not call next again: the refused row left the item unfinished, so re-dispatching it would repeat the same failure."
+        after_all_ready: { goto: step_get_next }
+
+  phase_close:
+    purpose: Report the bounded loop result
+    steps:
+      step_status:
+        action: "Read the final status and reason from the runner."
+        command: "node .skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs status --packet {spec_folder}"
+        outputs: [shape, cap, round, items_done, items_total, stop, reason]
+        on_exit_0: "Report the printed stop, reason and open items."
+        on_exit_1: "Print the errors array and report the loop as BLOCKED with the runner's refusal. Do not report a stop value the runner did not print."
+        on_exit_2: "Stop and report the usage or missing-file error."
+      step_report:
+        action: "Report stop, reason and every item without a latest verified row as open."

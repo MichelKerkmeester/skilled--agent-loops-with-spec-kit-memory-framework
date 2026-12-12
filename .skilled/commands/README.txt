@@ -24,7 +24,7 @@ Commands are organized into seven groups:
 |-------|------|----------|---------|
 | **bots** | `commands/bots/` | 4 | Create, run, schedule and read file-defined headless bots |
 | **create** | `commands/create/` | 13 | Scaffold Skilled components, documentation packages, changelogs, charts, diagrams, diffs and repo rules |
-| **deep** | `commands/deep/` | 2 | Deep research and review loops |
+| **deep** | `commands/deep/` | 3 | Deep research, review and bounded loop workflows |
 | **doctor** | `commands/doctor/` | 18 | Setup overview, problem-to-command routing, spec-kit retrieval, skill advisor, deep-loop, runtime-mirror, sk-code setup, CI workflow switches, skill format check, git hook and standards, MCP, release-update, project-repo symlink check, link and unlink, ordered install guide, vendored-tree overlay status, apply and re-pin, root instruction-file check and embed, bot definition check, and environment-switch diagnostics |
 | **design** | `commands/design/` | 3 | Style Reference extraction, standalone charts and diagrams |
 | **prompt** | `commands/prompt/` | 1 | Prompt engineering surface (`/prompt:improve`) via sk-prompt |
@@ -75,6 +75,7 @@ command/
 ├── deep/                     # Deep-loop commands
 │   ├── research.md           # Iterative deep research workflow
 │   ├── review.md             # Iterative code review workflow
+│   ├── loop.md               # Bounded, verified loop nested in its packet
 │   └── assets/               # YAML workflow definitions
 ├── doctor/                   # Diagnostic commands, one per area
 │   ├── speckit.md            # Spec-kit retrieval diagnostics
@@ -176,6 +177,7 @@ Run long-form, stateful deep-loop workflows. Each command supports `:auto` and `
 |---------|------------|---------|
 | Research Loop | `/deep:research <topic> [:auto\|:confirm]` | Iterative technical investigation with convergence |
 | Review Loop | `/deep:review <target> [:auto\|:confirm]` | Iterative code review with severity-weighted findings |
+| Bounded Loop | `/deep:loop <situation> [:auto\|:confirm]` | Build and run a bounded, verified loop nested in its packet |
 
 ### Design Commands
 

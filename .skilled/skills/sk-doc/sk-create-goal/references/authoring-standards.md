@@ -8,7 +8,7 @@ trigger_phrases:
   - "goal log and voice"
 importance_tier: important
 contextType: implementation
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # Goal Authoring Standards
@@ -53,6 +53,8 @@ Reader check: Can you test later work against each listed choice, and would chan
 
 Example: "This phase produces findings only. No file outside research/ changes." (`specs/sk-git/commit-standards/001-crawlable-commit-history/001-research/goal.md:53`)
 
+A Decisions row whose text contains `Loop:` followed by `list`, `rotation` or `graph` declares a loop. The row names the shape, a round cap (a number in digits or words such as `three` or `twenty-one`, immediately before `rounds`, `rotations`, `cycles`, `passes`, `generations`, `re-runs` or `re-reviews`, optionally preceded by `review`, with an optional bound phrase such as `at most` or `up to` before it, or the form `round 3 is the last`) and a no-progress exit. Write the cap after a `Cap:` or `Round cap:` key: the first key's count is the cap whatever else the row says, and a first key with no readable count refuses the row. Without a key, a round-type count wins over a count in `passes`, `re-runs` or `re-reviews`, and a row that names a round-type unit but no round-type count the grammar reads, or an unreadable round-type count before a readable one, is refused. The runner and the lint read the cap with the same grammar. Goal lint treats the row as a loop, so a goal with no cap or no exit anywhere in its Decisions and Completion Criteria is a blocking `loop_cap` finding. The runner is stricter: it refuses a Loop row that does not carry both itself. The loop's items live in `loop.md` beside `goal.md`, as documented in the [Loop Contract](../../../system-deep-loop/deep-loop/references/loop-contract.md). Example: `| D3 | Loop: rotation. Round cap: at most 3 rotations. No-progress exit: one full rotation with no fix stops and reports. |`
+
 ---
 
 ## 4. COMPLETION CRITERIA
@@ -67,7 +69,7 @@ Example: "research/lineages/deepseek/deep-research-state.jsonl holds 10 iteratio
 
 ### Review loops
 
-Rule: When a decision or criterion repeats a review or a fix-and-review pass until no P0 or P1 is left, cap it in rounds or generations and give it an exit for a round that makes no progress. The exit keeps the unresolved findings as follow-ups. An iteration count does not cap the loop: it limits one review run, not how often the run repeats. The cap and the exit may sit in another decision or criterion of the same goal.
+Rule: When a decision or criterion repeats a review or a fix-and-review pass until no P0 or P1 is left, cap it in rounds or generations and give it an exit for a round that makes no progress. The exit keeps the unresolved findings as follow-ups. An iteration count does not cap the loop: it limits one review run, not how often the run repeats. The cap and the exit may sit in another decision or criterion of the same goal. A `/deep:loop` goal is the exception: keep both in its `Loop:` row, because the runner reads them only there.
 
 Failure it prevents: An uncapped "review again until clean" ran one packet for 25 rounds. Each round reviewed the records of the round before it and found new P1s in them, so the loop never reached zero.
 

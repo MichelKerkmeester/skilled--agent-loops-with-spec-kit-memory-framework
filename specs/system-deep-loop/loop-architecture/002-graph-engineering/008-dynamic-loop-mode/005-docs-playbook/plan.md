@@ -1,0 +1,97 @@
+---
+title: "Implementation Plan: Phase 5: docs-playbook"
+description: "Setup reads the hub's existing catalog and playbook shape. Implementation adds the entries, scenarios, README section and changelog. Verification runs each scenario and the doc validators."
+trigger_phrases:
+  - "dynamic loop docs-playbook plan"
+importance_tier: "normal"
+contextType: "implementation"
+---
+<!-- SPECKIT_TEMPLATE_SOURCE: plan-core | v2.4 -->
+# Implementation Plan: Phase 5: docs-playbook
+
+<!-- SPECKIT_LEVEL: 1 -->
+
+---
+
+<!-- ANCHOR:summary -->
+## 1. SUMMARY
+
+### Technical Context
+
+| Aspect | Value |
+|--------|-------|
+| **Language/Stack** | Node.js CommonJS scripts and Markdown |
+| **Framework** | system-deep-loop hub and spec-kit |
+| **Storage** | Packet files (`goal.md`, `loop.md`, `loop-state.jsonl`) |
+| **Testing** | `node --test` and the hub and spec-kit validators |
+
+### Overview
+Document the loop mode in the hub README, the feature catalog, the manual testing playbook and the changelog.
+<!-- /ANCHOR:summary -->
+
+---
+
+<!-- ANCHOR:quality-gates -->
+## 2. QUALITY GATES
+
+### Definition of Ready
+- [x] Problem statement clear and scope documented
+- [x] Success criteria measurable
+- [x] Dependencies identified
+
+### Definition of Done
+- [ ] All acceptance criteria met
+- [ ] Every loop playbook scenario was run once and its verdict recorded.
+- [ ] Docs updated (spec/plan/tasks)
+<!-- /ANCHOR:quality-gates -->
+
+---
+
+<!-- ANCHOR:architecture -->
+## 3. ARCHITECTURE
+
+### Pattern
+Small packet-local CLI over packet files.
+
+### Key Components
+- **`.skilled/skills/system-deep-loop/feature-catalog/`**: Loop entry
+- **`.skilled/skills/system-deep-loop/manual-testing-playbook/`**: Loop scenarios
+- **`.skilled/skills/system-deep-loop/README.md`**: Loop mode section
+
+### Data Flow
+The orchestrator reads the contract through `loop.cjs`, dispatches the named executors itself and records verified results back through `loop.cjs`.
+<!-- /ANCHOR:architecture -->
+
+---
+
+<!-- ANCHOR:phases -->
+## 4. IMPLEMENTATION PHASES
+
+Setup reads the hub's existing catalog and playbook shape. Implementation adds the entries, scenarios, README section and changelog. Verification runs each scenario and the doc validators. Follow the ordered tasks in `tasks.md`.
+<!-- /ANCHOR:phases -->
+
+---
+
+<!-- ANCHOR:testing -->
+## 5. TESTING STRATEGY
+
+Every loop playbook scenario was run once and its verdict recorded. The sk-doc validators pass on the changed docs.
+<!-- /ANCHOR:testing -->
+
+---
+
+<!-- ANCHOR:dependencies -->
+## 6. DEPENDENCIES
+
+Phase 004's wiring.
+<!-- /ANCHOR:dependencies -->
+
+---
+
+<!-- ANCHOR:rollback -->
+## 7. ROLLBACK PLAN
+
+Trigger: a check above fails and cannot be repaired. Revert this phase's files with `git checkout -- <file>` in the worktree, since nothing is committed.
+<!-- /ANCHOR:rollback -->
+
+---

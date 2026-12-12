@@ -1,7 +1,7 @@
 ---
 name: system-deep-loop
-version: 2.2.2.0
-description: "Routes research and review modes through registry-selected packets."
+version: 2.3.0.3
+description: "Routes research, review and loop modes through registry-selected packets."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob, Task, WebFetch]
 ---
 
@@ -9,26 +9,27 @@ allowed-tools: [Read, Write, Edit, Bash, Grep, Glob, Task, WebFetch]
 
 # System Deep Loop
 
-One skill has two active workflow families and one nested runtime layer.
-`system-deep-loop` is the public, advisor-routable home for active deep-loop personas.
-`runtime/` is the frozen, MCP-free infrastructure layer it consumes.
+One skill has three active workflow modes and one nested runtime layer.
+`system-deep-loop` is the public, advisor-routable home for active deep-loop workflows.
+`runtime/` is the frozen, MCP-free infrastructure layer consumed by research and review.
 This hub holds NO per-mode convergence, state or synthesis logic.
 Each active mode keeps its own contract in its packet. The hub only routes by `workflowMode` through `mode-registry.json`.
 
 **Version authority.** This file's `version` frontmatter is the hub's release version and matches the newest entry under `changelog/`; `description.json`, `mode-registry.json` and `hub-router.json` carry the same value, so every hub-root JSON routing file states the same release; `ROUTER.md` keeps its own document version.
 
-Use `@context` for one-shot retrieval, `/deep:research` for iterative investigation with a bounded context snapshot, `/deep:review` for iterative audit with a bounded review snapshot, or `/speckit:plan` for implementation planning. Use `/doctor:deep-loop` to diagnose a run whose coverage graph or convergence looks wrong.
+Use `@context` for one-shot retrieval, `/deep:research` for iterative investigation with a bounded context snapshot, `/deep:review` for iterative audit with a bounded review snapshot, `/deep:loop` for a bounded goal-driven workflow loop, or `/speckit:plan` for implementation planning. Use `/doctor:deep-loop` to diagnose a run whose coverage graph or convergence looks wrong.
 
 ---
 
 ## 1. WHEN TO USE
 
-Use this skill (through the hub) for any active deep-loop workflow. Invoke it as `Skill(system-deep-loop)` (optionally with a mode hint such as `research: <request>`); the hub classifies the request, resolves a `workflowMode`, and loads the matching nested mode packet. Active `/deep:*` commands and native agent types remain as complementary surfaces over the same packets.
+Use this skill (through the hub) for any active deep-loop workflow. Invoke it as `Skill(system-deep-loop)` (optionally with a mode hint such as `research: <request>` or `loop: <request>`); the hub classifies the request, resolves a `workflowMode`, and loads the matching nested mode packet. Active `/deep:*` commands and native agent types remain as complementary surfaces over the same packets.
 
 | Mode | Use it for | Packet | Command | Agent |
 |------|-----------|--------|---------|-------|
 | **research** | Outward, web + code iterative investigation → `research/research.md` | `system-deep-loop/deep-research/` | `/deep:research` | `deep-research` |
 | **review** | Iterative review loop → P0/P1/P2 findings + verdict | `system-deep-loop/deep-review/` | `/deep:review` | `deep-review` |
+| **loop** | Bounded, goal-driven workflow loop with verified progress | `system-deep-loop/deep-loop/` | `/deep:loop` | none |
 
 A planning council is not a mode of this hub. It runs as the standalone `@ai-council` agent, reached through `/speckit:ai-council`.
 
@@ -41,7 +42,7 @@ A planning council is not a mode of this hub. It runs as the standalone `@ai-cou
 ## 2. SMART ROUTING
 
 Routing is **registry-driven at runtime and authored in `hub-router.json`** in two stages.
-Stage 1 (hub → mode) selects a mode: `hub-router.json` `vocabularyClasses` is the one authored vocabulary, and its `routerSignals` keys are `research` and `review`.
+Stage 1 (hub → mode) selects a mode: `hub-router.json` `vocabularyClasses` is the one authored vocabulary, and its `routerSignals` keys are `research`, `review` and `loop`.
 The `mode-registry.json` aliases, each packet's `Keyword triggers:` line where one exists and the root `ROUTER.md` intents are checked against it.
 Stage 2 (mode → leaves) lives in the root [`ROUTER.md`](./ROUTER.md), which maps the request's deep-loop intent to the packet-local leaf resources that mode loads.
 The advisor routes every deep-loop query to the single identity `system-deep-loop`.
@@ -57,11 +58,11 @@ Run the compiled-routing directive in [`ROUTER.md`](./ROUTER.md) before selectin
 
 ### Terms
 
-- **`workflowMode`**: the public active mode key, `research` or `review`.
+- **`workflowMode`**: the public active mode key, `research`, `review` or `loop`.
 - **`runtimeLoopType`**: the graph-backed convergence key that `runtime/scripts/convergence.cjs` consumes, validated against `research|review`, explicitly `null` for a custom backend and never inferred from `workflowMode`.
-- **`backendKind`**: `runtime-loop-type` for both modes, which run on the `runtime/` convergence backend.
-- **mode packet**: one of the two nested folders that owns its mode's convergence, state and artifact contract.
-- **`runtime/`**: the frozen, MCP-free layer every mode consumes, holding the executor config, atomic state, coverage graph, Bayesian scoring, fan-out and the seat-dispatch file the divergent pivot uses.
+- **`backendKind`**: `runtime-loop-type` for research and review, which run on the `runtime/` convergence backend, and `custom` for loop.
+- **mode packet**: one of the three nested folders that owns its mode's convergence, state and artifact contract.
+- **`runtime/`**: the frozen, MCP-free layer the research and review modes consume, holding the executor config, atomic state, coverage graph, Bayesian scoring, fan-out and the seat-dispatch file the divergent pivot uses. The loop mode does not use it: its runner needs only Node built-ins.
 - **`mode-registry.json`**: the registry that owns each mode's discriminator and its authoritative `packet` path.
 - **`hub-router.json`**: stage one's signals, vocabulary classes and tie-break order.
 - **`vocabularyClasses`**: the authored deep-loop vocabulary that stage one scores.
@@ -77,7 +78,7 @@ system-deep-loop/
   ROUTER.md              # stage-two surface router (deep-loop intent -> leaf sets)
   mode-registry.json     # the three-tier discriminator + advisorRouting (single source of truth)
   graph-metadata.json    # the ONE advisor identity for the whole skill
-  deep-research/   deep-review/   # active mode packets
+  deep-research/   deep-review/   deep-loop/   # active mode packets
   shared/synthesis/      # workflows-shared synthesis (e.g. emitResourceMap)
 ```
 
@@ -86,7 +87,7 @@ Each active mode packet keeps its own `SKILL.md`, `references/`, `scripts/`, `as
 Mode packets have **no per-packet `graph-metadata.json`**. Only this hub carries one, so the advisor discovers exactly one skill.
 
 ### Backend
-All modes consume `runtime/`, a frozen, MCP-free layer.
+The research and review modes consume `runtime/`, a frozen, MCP-free layer.
 It provides executor config, prompt-pack, validation, atomic state, coverage-graph, Bayesian scoring, fan-out and the seat-dispatch file the divergent pivot uses.
 
 - The offline fan-out pair replay at `runtime/scripts/score-fanout-pairs.cjs` reads the merge's own decisions on near-line and cross-body pairs.
@@ -112,15 +113,15 @@ It provides executor config, prompt-pack, validation, atomic state, coverage-gra
 - **NEVER** let a CLI lineage dispatch a nested executor for its own iteration, and prefer not to edit tracked files in a checkout with a live lineage (write containment reports them against that lineage; it no longer reverts them, and a lane that produced its artifacts still completes). Both rules live in `deep-research/references/protocol/loop-protocol.md` under "Executor Resolution".
 
 ### ⚠️ ESCALATE IF
-- A new mode is needed beyond the two registered — extend `mode-registry.json` and open a packet, do not bolt logic onto the hub.
+- A new mode is needed beyond the three registered — extend `mode-registry.json` and open a packet, do not bolt logic onto the hub.
 - A change would require the runtime to gain MCP tools — that contradicts the architecture; escalate.
 
 ---
 
 ## 5. REFERENCES
 
-- Backend: `.skilled/skills/system-deep-loop/runtime/` (frozen, consumed by every mode; nested infrastructure, not a separate skill).
-- Mode packets: `deep-research/SKILL.md`, `deep-review/SKILL.md` (per-mode detail).
+- Backend: `.skilled/skills/system-deep-loop/runtime/` (frozen, consumed by the research and review modes, nested infrastructure, not a separate skill).
+- Mode packets: `deep-research/SKILL.md`, `deep-review/SKILL.md` and `deep-loop/SKILL.md` (per-mode detail).
 - Commands: the active `/deep:*` commands under `.skilled/commands/deep/` (complementary surface).
 - Registry: `mode-registry.json` (the routing contract — the authoritative `packet` paths).
 - Surface router: `ROUTER.md` (deep-loop intent to packet-local leaf sets).
@@ -141,10 +142,11 @@ It provides executor config, prompt-pack, validation, atomic state, coverage-gra
 ### Modes
 - `research` — outward web + code iterative investigation (`research/research.md`).
 - `review` — iterative review loop, P0/P1/P2 findings + verdict.
+- `loop` — bounded goal-driven workflow loop with verified progress.
 
 ### Surfaces and Consumers
 - `Skill(system-deep-loop)` is the invokable hub; active `/deep:*` commands and the agent types (`deep-research`, `deep-review`) are complementary surfaces over the same packets.
-- `runtime/` is the frozen, MCP-free backend every mode consumes (nested infrastructure, not a separate skill).
+- `runtime/` is the frozen, MCP-free backend the research and review modes consume (nested infrastructure, not a separate skill).
 - `/speckit:plan` consumes `@context` packages plus research/review outputs; spec-folder docs consume research/review output.
 
 ---

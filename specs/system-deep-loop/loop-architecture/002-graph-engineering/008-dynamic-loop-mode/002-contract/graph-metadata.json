@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/002-contract",
+  "spec_folder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/002-contract",
+  "parent_id": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "dynamic loop contract",
+      "phase 2 contract",
+      "dynamic loop contract plan",
+      "dynamic loop contract tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "contract implementation summary"
+    ],
+    "key_topics": [
+      "dynamic",
+      "loop",
+      "contract",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs",
+      ".skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs",
+      ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md",
+      ".skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md",
+      ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "lint-goal-criteria.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "lint-goal-criteria.test.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "authoring-standards.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md",
+        "source": "derived"
+      },
+      {
+        "name": "loop-contract.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md",
+        "source": "derived"
+      },
+      {
+        "name": "loop.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "loop.test.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement No",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Define",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Small",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "No contract exists for a loop whose shape is chosen per run, so every hand-rolled loop invents its own record",
+    "created_at": "2026-12-10T18:14:56Z",
+    "last_save_at": "2026-12-11T09:26:06.992Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:85513749d936e5242eb4f657d010c71144f4f813caa0d48d27be8c1697abfece",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "4504b2d5b3d3965a35b436127d18b4d096a75ab5b119b9563c7edc208e10e87e",
+      "plan.md": "a60f546d77847f83bddde0392eb8f15a0f1547a946bd761d28e814fb6b832ac4",
+      "tasks.md": "72d7e7f4332b1d17a14b2fc80209d44038b18b2dda6ea02607cff7f4600b2191",
+      "implementation-summary.md": "89b3a2ffd0976a353f3ab60ce68cddf1964e7d321ce6ace4a0b47e047b2d5444"
+    },
+    "last_active_at": null
+  }
+}

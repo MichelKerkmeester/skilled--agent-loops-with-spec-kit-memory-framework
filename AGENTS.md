@@ -87,7 +87,7 @@ Trigger: EACH new user message (re-evaluate even in ongoing conversations)
 #### GATE 4: SKILL-OWNED WORKFLOW TIEBREAKERS
 Trigger-phrase routing is Gate 2's, deep-loop state discipline the deep-mode `SKILL.md`'s; both fire before the owning skill loads:
 - **Executor CLI ≠ skill route.** "Use cli-opencode gpt-5.5 high" is the HOW: it runs inside the skill's workflow and never overrides the skill-owned route.
-- **Skill advisor ambiguity.** When the advisor's command row for `/deep:research` or `/deep:review` matches alongside `cli-*` for iteration phrases, the command row wins.
+- **Skill advisor ambiguity.** When the advisor's command row for `/deep:research`, `/deep:review` or `/deep:loop` matches alongside `cli-*` for iteration phrases, the command row wins.
 
 #### GATE 6: REPLY RULES [HARD] BLOCK
 Trigger: before EVERY substantive reply, read-only turns included.

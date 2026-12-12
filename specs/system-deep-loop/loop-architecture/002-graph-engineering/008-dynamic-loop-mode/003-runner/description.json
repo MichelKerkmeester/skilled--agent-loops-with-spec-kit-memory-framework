@@ -1,0 +1,29 @@
+{
+  "level": "1",
+  "specFolder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/003-runner",
+  "description": "With only a checker, a loop still relies on the orchestrator's memory to know what is ready, what was verified and when to stop",
+  "keywords": [
+    "only",
+    "checker",
+    "loop",
+    "still",
+    "relies",
+    "orchestrator",
+    "memory",
+    "know",
+    "ready",
+    "verified",
+    "stop"
+  ],
+  "lastUpdated": "2026-12-11T09:25:36.510Z",
+  "specId": "003",
+  "folderSlug": "runner",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "002-graph-engineering",
+    "008-dynamic-loop-mode"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

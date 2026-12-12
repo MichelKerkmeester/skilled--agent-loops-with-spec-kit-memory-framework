@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode",
+  "spec_folder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode",
+  "parent_id": "system-deep-loop/loop-architecture/002-graph-engineering",
+  "children_ids": [
+    "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/001-research",
+    "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/002-contract",
+    "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/003-runner",
+    "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/004-wiring",
+    "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/005-docs-playbook",
+    "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/006-live-trials",
+    "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/007-graph-teachings-research",
+    "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/008-teachings-build",
+    "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/009-review-remediation",
+    "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/010-integration-polish"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "dynamic loop mode",
+      "on the fly graph loop",
+      "deep loop dynamic mode",
+      "loop spec contract",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "008-dynamic-loop-mode operator decisions"
+    ],
+    "key_topics": [
+      "dynamic",
+      "loop",
+      "mode",
+      "fly",
+      "graph",
+      "deep",
+      "spec",
+      "contract",
+      "packet",
+      "goal",
+      "durable",
+      "directive"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "decision-record.md",
+      "001-research/spec.md",
+      ".skilled/commands/deep/assets/deep-research.yaml",
+      "007-graph-teachings-research/implementation-summary.md",
+      "001-research/goal.md",
+      "002-contract/goal.md",
+      "003-runner/goal.md",
+      "004-wiring/goal.md",
+      "005-docs-playbook/goal.md",
+      "006-live-trials/goal.md",
+      "007-graph-teachings-research/goal.md",
+      "008-teachings-build/goal.md",
+      "009-review-remediation/goal.md",
+      "010-integration-polish/goal.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "deep-research.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/deep/assets/deep-research.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Give",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions Frozen",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Known Limitations",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "passing",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "its",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "three",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decision Record",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Operator Decisions",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Verbatim Operator Answers Each",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "text",
+        "kind": "technology",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "DeepSeek V4.1 Flash",
+        "kind": "key_phrase",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "deepseek",
+        "kind": "key_phrase",
+        "path": "decision-record.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`system-deep-loop` offers two fixed loop modes, `research` and `review`, each with a large pre-defined workflow (`.skilled/commands/deep/assets/deep-research.yaml` alone runs to 2,322 lines)",
+    "created_at": "2026-12-10T17:26:48Z",
+    "last_save_at": "2026-12-11T18:02:35.245Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md",
+      "decision-record.md"
+    ],
+    "source_fingerprint": "sha256:0db0c35891b9f7eb514b3fac7e7b47a797b126de7f30d195b7ec6d7a8711bb68",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c5724f102bd473b5bd4b611af7bf8067a82f3645c6d2de8ed29a5ed3a4a9c2fe",
+      "decision-record.md": "0b7126b68d30061bfc742e8a42e2e88ccf3652fa98697cdc543d10eb500026ad"
+    },
+    "last_active_child_id": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/010-integration-polish",
+    "last_active_at": "2026-12-11T18:02:35.245Z"
+  }
+}

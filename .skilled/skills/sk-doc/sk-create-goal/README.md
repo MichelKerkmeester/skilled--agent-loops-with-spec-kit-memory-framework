@@ -8,7 +8,7 @@ trigger_phrases:
   - "goal chat slice"
 importance_tier: normal
 contextType: general
-version: 1.2.7.0
+version: 1.2.8.0
 ---
 
 # sk-create-goal
@@ -153,7 +153,7 @@ The cap covers a top-level packet and any folder that is a phase parent, meaning
 
 The criteria lint checks the two criteria rules the checker leaves alone. It flags a criterion whose subject the line never names. It also flags one whose check needs another document. Those two rules are advisory and leave the exit code at 0.
 
-The lint also blocks one shape: a review loop that runs until zero P0 or P1 with no round cap or no exit for a round that makes no progress. It reads the Decisions and Completion Criteria sections, prints a `loop_cap` row and exits 1. An iteration count is not a cap, because it limits one run and not how often the run repeats. A usage error exits 2.
+The lint also blocks two shapes: a review loop that runs until zero P0 or P1 with no round cap or no exit for a round that makes no progress, and a Decisions row that contains `Loop:` followed by `list`, `rotation` or `graph` and lacks either one. It reads the Decisions and Completion Criteria sections, prints a `loop_cap` row and exits 1. An iteration count is not a cap, because it limits one run and not how often the run repeats. A usage error exits 2.
 
 ### The Session Boundary
 

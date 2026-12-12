@@ -1,0 +1,1220 @@
+{
+  "sessionId": "fanout-b-vibe-1796923822082-1a8tdu",
+  "parentSessionId": null,
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 5,
+    "answeredCount": 9,
+    "totalQuestions": 10,
+    "timestamp": "2026-12-10T17:41:05.670Z"
+  },
+  "keyQuestions": [
+    {
+      "id": "question-1-primitives-which-existing-artifacts-can-a-dynamic-loop-compose-instead-of-rebuil",
+      "inboxId": null,
+      "text": "PRIMITIVES: which existing artifacts can a dynamic loop compose instead of rebuilding (goal.md and goal hooks, phase children, cycles.md logs, deep-loop runtime state and convergence, CLI fan-out, validate.sh, generate-context.js), and what does each lack?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "resolved": true
+    },
+    {
+      "id": "question-2-contract-what-is-the-smallest-on-the-spot-loop-spec-nodes-edges-executor-per-nod",
+      "inboxId": null,
+      "text": "CONTRACT: what is the smallest on-the-spot loop spec (nodes, edges, executor per node, evidence bar, per-round verify, round cap, no-progress exit, convergence) and where should it live (goal.md section, small YAML or JSON in the packet, or command arguments)?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": null,
+      "resolved": false
+    },
+    {
+      "id": "question-3-graph-vs-rotation-when-is-a-dependency-graph-of-work-items-right-when-an-area-ro",
+      "inboxId": null,
+      "text": "GRAPH VS ROTATION: when is a dependency graph of work items right, when an area rotation, when a plain list, and can one shape cover all three?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "resolved": true
+    },
+    {
+      "id": "question-4-retired-modes-what-made-agent-improvement-and-model-benchmark-costly-in-specs-sy",
+      "inboxId": null,
+      "text": "RETIRED MODES: what made agent-improvement and model-benchmark costly in specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes, and how does a dynamic mode avoid the same fate?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "resolved": true
+    },
+    {
+      "id": "question-5-bounding-how-do-the-fixes-in-specs-system-deep-loop-loop-architecture-007-bounde",
+      "inboxId": null,
+      "text": "BOUNDING: how do the fixes in specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops apply to a loop whose shape is invented per run?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "resolved": true
+    },
+    {
+      "id": "question-6-verification-ownership-how-does-the-mode-make-orchestrator-side-verification-the",
+      "inboxId": null,
+      "text": "VERIFICATION OWNERSHIP: how does the mode make orchestrator-side verification the default rather than optional, given workers that report complete while defects remain?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "resolved": true
+    },
+    {
+      "id": "question-7-nesting-how-does-a-loop-started-inside-a-packet-phase-child-or-goal-record-its-s",
+      "inboxId": null,
+      "text": "NESTING: how does a loop started inside a packet, phase child or goal record its state, survive compaction and session hand-over, and close cleanly?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 4,
+      "resolved": true
+    },
+    {
+      "id": "question-8-concurrency-what-is-the-smallest-rule-serial-isolated-worktrees-per-node-file-lo",
+      "inboxId": null,
+      "text": "CONCURRENCY: what is the smallest rule (serial, isolated worktrees, per-node file locks) that keeps concurrent workers from making each other scope checks lie?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 4,
+      "resolved": true
+    },
+    {
+      "id": "question-9-wiring-cost-what-is-the-minimum-honest-set-of-registry-router-metadata-and-mirro",
+      "inboxId": null,
+      "text": "WIRING COST: what is the minimum honest set of registry, router, metadata and mirror files a new mode must touch, per skill-hub-routing.md and the create:skill-parent rules?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 5,
+      "resolved": true
+    },
+    {
+      "id": "question-10-fit-what-should-the-command-and-its-modes-be-called-how-does-it-differ-from-deep",
+      "inboxId": null,
+      "text": "FIT: what should the command and its modes be called, how does it differ from /deep:research and /deep:review without duplicating them, and should those two become presets of the new mode?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 5,
+      "resolved": true
+    }
+  ],
+  "openQuestions": [
+    {
+      "id": "question-2-contract-what-is-the-smallest-on-the-spot-loop-spec-nodes-edges-executor-per-nod",
+      "inboxId": null,
+      "text": "CONTRACT: what is the smallest on-the-spot loop spec (nodes, edges, executor per node, evidence bar, per-round verify, round cap, no-progress exit, convergence) and where should it live (goal.md section, small YAML or JSON in the packet, or command arguments)?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": null
+    }
+  ],
+  "resolvedQuestions": [
+    {
+      "id": "question-1-primitives-which-existing-artifacts-can-a-dynamic-loop-compose-instead-of-rebuil",
+      "inboxId": null,
+      "text": "PRIMITIVES: which existing artifacts can a dynamic loop compose instead of rebuilding (goal.md and goal hooks, phase children, cycles.md logs, deep-loop runtime state and convergence, CLI fan-out, validate.sh, generate-context.js), and what does each lack?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1
+    },
+    {
+      "id": "question-3-graph-vs-rotation-when-is-a-dependency-graph-of-work-items-right-when-an-area-ro",
+      "inboxId": null,
+      "text": "GRAPH VS ROTATION: when is a dependency graph of work items right, when an area rotation, when a plain list, and can one shape cover all three?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2
+    },
+    {
+      "id": "question-4-retired-modes-what-made-agent-improvement-and-model-benchmark-costly-in-specs-sy",
+      "inboxId": null,
+      "text": "RETIRED MODES: what made agent-improvement and model-benchmark costly in specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes, and how does a dynamic mode avoid the same fate?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2
+    },
+    {
+      "id": "question-5-bounding-how-do-the-fixes-in-specs-system-deep-loop-loop-architecture-007-bounde",
+      "inboxId": null,
+      "text": "BOUNDING: how do the fixes in specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops apply to a loop whose shape is invented per run?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3
+    },
+    {
+      "id": "question-6-verification-ownership-how-does-the-mode-make-orchestrator-side-verification-the",
+      "inboxId": null,
+      "text": "VERIFICATION OWNERSHIP: how does the mode make orchestrator-side verification the default rather than optional, given workers that report complete while defects remain?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3
+    },
+    {
+      "id": "question-7-nesting-how-does-a-loop-started-inside-a-packet-phase-child-or-goal-record-its-s",
+      "inboxId": null,
+      "text": "NESTING: how does a loop started inside a packet, phase child or goal record its state, survive compaction and session hand-over, and close cleanly?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 4
+    },
+    {
+      "id": "question-8-concurrency-what-is-the-smallest-rule-serial-isolated-worktrees-per-node-file-lo",
+      "inboxId": null,
+      "text": "CONCURRENCY: what is the smallest rule (serial, isolated worktrees, per-node file locks) that keeps concurrent workers from making each other scope checks lie?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 4
+    },
+    {
+      "id": "question-9-wiring-cost-what-is-the-minimum-honest-set-of-registry-router-metadata-and-mirro",
+      "inboxId": null,
+      "text": "WIRING COST: what is the minimum honest set of registry, router, metadata and mirror files a new mode must touch, per skill-hub-routing.md and the create:skill-parent rules?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 5
+    },
+    {
+      "id": "question-10-fit-what-should-the-command-and-its-modes-be-called-how-does-it-differ-from-deep",
+      "inboxId": null,
+      "text": "FIT: what should the command and its modes be called, how does it differ from /deep:research and /deep:review without duplicating them, and should those two become presets of the new mode?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 5
+    }
+  ],
+  "carriedForwardOpenQuestions": [],
+  "uncoveredQuestions": [
+    "CONTRACT: what is the smallest on-the-spot loop spec (nodes, edges, executor per node, evidence bar, per-round verify, round cap, no-progress exit, convergence) and where should it live (goal.md section, small YAML or JSON in the packet, or command arguments)?"
+  ],
+  "keyFindings": [
+    {
+      "id": "finding-1-1-goal-md-is-already-a-loop-spec-surface-with-a-linted-cap-and-exit-contract-the-a",
+      "text": "`goal.md` is already a loop-spec surface with a linted cap-and-exit contract. The authoring",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md:46-100",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:55-90, 275-330, 519-560, 639-721",
+        ".skilled/hooks/goal/lib/goal-core.cjs:200-250, 689-760",
+        ".skilled/skills/system-deep-loop/mode-registry.json:1-40",
+        ".skilled/skills/system-spec-kit/SKILL.md:14-30, 100-150",
+        ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh:1-15",
+        ".skilled/commands/deep/assets/deep-research.yaml (line count)",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md (line count)",
+        "specs/.../001-research/goal.md:37-70, spec.md:57-100",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12-20",
+        "specs/.../001-research/scratch/bots-loops/005/fanout-config.json:1-5"
+      ]
+    },
+    {
+      "id": "finding-1-7-goal-state-is-already-isolated-per-workspace-runtime-session-the-scope-key-hashe",
+      "text": "Goal state is already isolated per (workspace, runtime, session): the scope key hashes all three,",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md:46-100",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:55-90, 275-330, 519-560, 639-721",
+        ".skilled/hooks/goal/lib/goal-core.cjs:200-250, 689-760",
+        ".skilled/skills/system-deep-loop/mode-registry.json:1-40",
+        ".skilled/skills/system-spec-kit/SKILL.md:14-30, 100-150",
+        ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh:1-15",
+        ".skilled/commands/deep/assets/deep-research.yaml (line count)",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md (line count)",
+        "specs/.../001-research/goal.md:37-70, spec.md:57-100",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12-20",
+        "specs/.../001-research/scratch/bots-loops/005/fanout-config.json:1-5"
+      ]
+    },
+    {
+      "id": "finding-1-3-that-rule-is-executable-today-lint-goal-criteria-cjs-scans-only-the-decisions-an",
+      "text": "That rule is executable today: `lint-goal-criteria.cjs` scans only the Decisions and Completion",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md:46-100",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:55-90, 275-330, 519-560, 639-721",
+        ".skilled/hooks/goal/lib/goal-core.cjs:200-250, 689-760",
+        ".skilled/skills/system-deep-loop/mode-registry.json:1-40",
+        ".skilled/skills/system-spec-kit/SKILL.md:14-30, 100-150",
+        ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh:1-15",
+        ".skilled/commands/deep/assets/deep-research.yaml (line count)",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md (line count)",
+        "specs/.../001-research/goal.md:37-70, spec.md:57-100",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12-20",
+        "specs/.../001-research/scratch/bots-loops/005/fanout-config.json:1-5"
+      ]
+    },
+    {
+      "id": "finding-1-5-the-cap-vocabulary-is-round-shaped-not-graph-shaped-the-accepted-units-are-round",
+      "text": "The cap vocabulary is round-shaped, not graph-shaped: the accepted units are rounds,",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md:46-100",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:55-90, 275-330, 519-560, 639-721",
+        ".skilled/hooks/goal/lib/goal-core.cjs:200-250, 689-760",
+        ".skilled/skills/system-deep-loop/mode-registry.json:1-40",
+        ".skilled/skills/system-spec-kit/SKILL.md:14-30, 100-150",
+        ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh:1-15",
+        ".skilled/commands/deep/assets/deep-research.yaml (line count)",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md (line count)",
+        "specs/.../001-research/goal.md:37-70, spec.md:57-100",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12-20",
+        "specs/.../001-research/scratch/bots-loops/005/fanout-config.json:1-5"
+      ]
+    },
+    {
+      "id": "finding-1-2-the-failure-that-rule-exists-for-is-recorded-in-the-same-place-an-uncapped-revie",
+      "text": "The failure that rule exists for is recorded in the same place: an uncapped \"review again until",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md:46-100",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:55-90, 275-330, 519-560, 639-721",
+        ".skilled/hooks/goal/lib/goal-core.cjs:200-250, 689-760",
+        ".skilled/skills/system-deep-loop/mode-registry.json:1-40",
+        ".skilled/skills/system-spec-kit/SKILL.md:14-30, 100-150",
+        ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh:1-15",
+        ".skilled/commands/deep/assets/deep-research.yaml (line count)",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md (line count)",
+        "specs/.../001-research/goal.md:37-70, spec.md:57-100",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12-20",
+        "specs/.../001-research/scratch/bots-loops/005/fanout-config.json:1-5"
+      ]
+    },
+    {
+      "id": "finding-1-4-the-guard-s-blind-spot-is-its-trigger-it-fires-only-when-one-line-carries-both-a",
+      "text": "The guard's blind spot is its trigger. It fires only when one line carries both a repeat word",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md:46-100",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:55-90, 275-330, 519-560, 639-721",
+        ".skilled/hooks/goal/lib/goal-core.cjs:200-250, 689-760",
+        ".skilled/skills/system-deep-loop/mode-registry.json:1-40",
+        ".skilled/skills/system-spec-kit/SKILL.md:14-30, 100-150",
+        ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh:1-15",
+        ".skilled/commands/deep/assets/deep-research.yaml (line count)",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md (line count)",
+        "specs/.../001-research/goal.md:37-70, spec.md:57-100",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12-20",
+        "specs/.../001-research/scratch/bots-loops/005/fanout-config.json:1-5"
+      ]
+    },
+    {
+      "id": "finding-1-9-the-hand-rolled-fan-out-spec-is-five-lines-of-json-executor-kind-model-effort-se",
+      "text": "The hand-rolled fan-out spec is five lines of JSON: executor kind, model, effort, service tier,",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md:46-100",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:55-90, 275-330, 519-560, 639-721",
+        ".skilled/hooks/goal/lib/goal-core.cjs:200-250, 689-760",
+        ".skilled/skills/system-deep-loop/mode-registry.json:1-40",
+        ".skilled/skills/system-spec-kit/SKILL.md:14-30, 100-150",
+        ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh:1-15",
+        ".skilled/commands/deep/assets/deep-research.yaml (line count)",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md (line count)",
+        "specs/.../001-research/goal.md:37-70, spec.md:57-100",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12-20",
+        "specs/.../001-research/scratch/bots-loops/005/fanout-config.json:1-5"
+      ]
+    },
+    {
+      "id": "finding-1-8-the-hand-rolled-overnight-loop-s-durable-shape-is-one-prose-rotation-line-plus-o",
+      "text": "The hand-rolled overnight loop's durable shape is one prose rotation line plus one table row per",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md:46-100",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:55-90, 275-330, 519-560, 639-721",
+        ".skilled/hooks/goal/lib/goal-core.cjs:200-250, 689-760",
+        ".skilled/skills/system-deep-loop/mode-registry.json:1-40",
+        ".skilled/skills/system-spec-kit/SKILL.md:14-30, 100-150",
+        ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh:1-15",
+        ".skilled/commands/deep/assets/deep-research.yaml (line count)",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md (line count)",
+        "specs/.../001-research/goal.md:37-70, spec.md:57-100",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12-20",
+        "specs/.../001-research/scratch/bots-loops/005/fanout-config.json:1-5"
+      ]
+    },
+    {
+      "id": "finding-1-6-the-mode-registry-already-reserves-the-extension-point-a-dynamic-mode-needs-exte",
+      "text": "The mode registry already reserves the extension point a dynamic mode needs: `extensions.runtime-loop`",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md:46-100",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:55-90, 275-330, 519-560, 639-721",
+        ".skilled/hooks/goal/lib/goal-core.cjs:200-250, 689-760",
+        ".skilled/skills/system-deep-loop/mode-registry.json:1-40",
+        ".skilled/skills/system-spec-kit/SKILL.md:14-30, 100-150",
+        ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh:1-15",
+        ".skilled/commands/deep/assets/deep-research.yaml (line count)",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md (line count)",
+        "specs/.../001-research/goal.md:37-70, spec.md:57-100",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12-20",
+        "specs/.../001-research/scratch/bots-loops/005/fanout-config.json:1-5"
+      ]
+    },
+    {
+      "id": "finding-1-10-the-packet-layer-already-supplies-the-missing-verification-bar-two-completion-ga",
+      "text": "The packet layer already supplies the missing verification bar: two completion gates, where a",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md:46-100",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:55-90, 275-330, 519-560, 639-721",
+        ".skilled/hooks/goal/lib/goal-core.cjs:200-250, 689-760",
+        ".skilled/skills/system-deep-loop/mode-registry.json:1-40",
+        ".skilled/skills/system-spec-kit/SKILL.md:14-30, 100-150",
+        ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh:1-15",
+        ".skilled/commands/deep/assets/deep-research.yaml (line count)",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md (line count)",
+        "specs/.../001-research/goal.md:37-70, spec.md:57-100",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12-20",
+        "specs/.../001-research/scratch/bots-loops/005/fanout-config.json:1-5"
+      ]
+    },
+    {
+      "id": "finding-2-7-a-rotation-needs-no-edges-the-overnight-loop-s-whole-shape-is-five-named-areas-i",
+      "text": "A rotation needs no edges. The overnight loop's whole shape is five named areas in a fixed order",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/spec.md:46,54-66",
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/007-expansive-depth-mode/spec.md:25",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/spec.md:58,100",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:5,40",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md:81",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs (line count, run output)",
+        ".skilled/skills/system-deep-loop/runtime/scripts/upsert.cjs, frontier-admit.cjs (line counts)",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12",
+        "specs/.../001-research/scratch/bots-loops/005-011/plan.md:59-67"
+      ]
+    },
+    {
+      "id": "finding-2-2-nobody-held-a-complete-map-of-that-wiring-so-a-removal-planned-from-a-grep-alone",
+      "text": "Nobody held a complete map of that wiring, so a removal planned from a grep alone would leave dead",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/spec.md:46,54-66",
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/007-expansive-depth-mode/spec.md:25",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/spec.md:58,100",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:5,40",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md:81",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs (line count, run output)",
+        ".skilled/skills/system-deep-loop/runtime/scripts/upsert.cjs, frontier-admit.cjs (line counts)",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12",
+        "specs/.../001-research/scratch/bots-loops/005-011/plan.md:59-67"
+      ]
+    },
+    {
+      "id": "finding-2-8-one-shape-already-covered-list-plus-rotation-in-a-hand-rolled-run-the-open-work-",
+      "text": "One shape already covered list plus rotation in a hand-rolled run. The open-work plan names its",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/spec.md:46,54-66",
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/007-expansive-depth-mode/spec.md:25",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/spec.md:58,100",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:5,40",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md:81",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs (line count, run output)",
+        ".skilled/skills/system-deep-loop/runtime/scripts/upsert.cjs, frontier-admit.cjs (line counts)",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12",
+        "specs/.../001-research/scratch/bots-loops/005-011/plan.md:59-67"
+      ]
+    },
+    {
+      "id": "finding-2-4-the-four-cost-drivers-a-dynamic-mode-must-not-reproduce-are-therefore-a-second-l",
+      "text": "The four cost drivers a dynamic mode must not reproduce are therefore: a second loop host outside",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/spec.md:46,54-66",
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/007-expansive-depth-mode/spec.md:25",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/spec.md:58,100",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:5,40",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md:81",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs (line count, run output)",
+        ".skilled/skills/system-deep-loop/runtime/scripts/upsert.cjs, frontier-admit.cjs (line counts)",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12",
+        "specs/.../001-research/scratch/bots-loops/005-011/plan.md:59-67"
+      ]
+    },
+    {
+      "id": "finding-2-9-the-graph-contract-a-dynamic-mode-would-build-on-is-not-finished-the-graph-engin",
+      "text": "The graph contract a dynamic mode would build on is not finished: the graph-engineering parent is",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/spec.md:46,54-66",
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/007-expansive-depth-mode/spec.md:25",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/spec.md:58,100",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:5,40",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md:81",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs (line count, run output)",
+        ".skilled/skills/system-deep-loop/runtime/scripts/upsert.cjs, frontier-admit.cjs (line counts)",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12",
+        "specs/.../001-research/scratch/bots-loops/005-011/plan.md:59-67"
+      ]
+    },
+    {
+      "id": "finding-2-6-the-graph-is-not-optional-for-a-stop-on-the-shared-runtime-a-missing-graph-decis",
+      "text": "The graph is not optional for a stop on the shared runtime: a missing graph decision blocks every",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/spec.md:46,54-66",
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/007-expansive-depth-mode/spec.md:25",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/spec.md:58,100",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:5,40",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md:81",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs (line count, run output)",
+        ".skilled/skills/system-deep-loop/runtime/scripts/upsert.cjs, frontier-admit.cjs (line counts)",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12",
+        "specs/.../001-research/scratch/bots-loops/005-011/plan.md:59-67"
+      ]
+    },
+    {
+      "id": "finding-2-5-the-graph-shape-already-carries-production-machinery-not-a-sketch-the-stop-decis",
+      "text": "The graph shape already carries production machinery, not a sketch: the stop decision script is 2637",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/spec.md:46,54-66",
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/007-expansive-depth-mode/spec.md:25",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/spec.md:58,100",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:5,40",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md:81",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs (line count, run output)",
+        ".skilled/skills/system-deep-loop/runtime/scripts/upsert.cjs, frontier-admit.cjs (line counts)",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12",
+        "specs/.../001-research/scratch/bots-loops/005-011/plan.md:59-67"
+      ]
+    },
+    {
+      "id": "finding-2-3-the-removal-itself-became-a-multi-phase-program-the-phase-map-runs-through-runti",
+      "text": "The removal itself became a multi-phase program: the phase map runs through runtime libraries and",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/spec.md:46,54-66",
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/007-expansive-depth-mode/spec.md:25",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/spec.md:58,100",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:5,40",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md:81",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs (line count, run output)",
+        ".skilled/skills/system-deep-loop/runtime/scripts/upsert.cjs, frontier-admit.cjs (line counts)",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12",
+        "specs/.../001-research/scratch/bots-loops/005-011/plan.md:59-67"
+      ]
+    },
+    {
+      "id": "finding-2-1-the-two-retired-modes-did-not-run-on-the-shared-runtime-convergence-loop-they-ra",
+      "text": "The two retired modes did not run on the shared runtime convergence loop. They ran on a separate",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/spec.md:46,54-66",
+        "specs/system-deep-loop/loop-architecture/002-graph-engineering/007-expansive-depth-mode/spec.md:25",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/spec.md:58,100",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:5,40",
+        ".skilled/skills/system-deep-loop/deep-research/SKILL.md:81",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs (line count, run output)",
+        ".skilled/skills/system-deep-loop/runtime/scripts/upsert.cjs, frontier-admit.cjs (line counts)",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:12",
+        "specs/.../001-research/scratch/bots-loops/005-011/plan.md:59-67"
+      ]
+    },
+    {
+      "id": "finding-3-6-a-completion-evidence-surface-already-exists-for-every-runtime-and-checks-the-sa",
+      "text": "A completion-evidence surface already exists for every runtime and checks the same evidence packet",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/spec.md:62,87",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:33-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002..006 child specs (descriptions)",
+        ".skilled/hooks/completion-evidence/README.md:40-80",
+        ".skilled/skills/system-spec-kit/SKILL.md:115-125",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:61",
+        "specs/.../001-research/scratch/bots-loops/005/combined-synthesis.md:110-114"
+      ]
+    },
+    {
+      "id": "finding-3-3-four-of-those-five-fixes-are-shape-independent-and-one-is-not-the-round-cap-the-",
+      "text": "Four of those five fixes are shape-independent and one is not. The round cap, the no-progress exit,",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/spec.md:62,87",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:33-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002..006 child specs (descriptions)",
+        ".skilled/hooks/completion-evidence/README.md:40-80",
+        ".skilled/skills/system-spec-kit/SKILL.md:115-125",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:61",
+        "specs/.../001-research/scratch/bots-loops/005/combined-synthesis.md:110-114"
+      ]
+    },
+    {
+      "id": "finding-3-5-lint-coverage-is-now-two-stage-the-shipped-goal-linter-rejects-an-uncapped-revie",
+      "text": "Lint coverage is now two-stage: the shipped goal linter rejects an uncapped review-until-clean rule,",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/spec.md:62,87",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:33-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002..006 child specs (descriptions)",
+        ".skilled/hooks/completion-evidence/README.md:40-80",
+        ".skilled/skills/system-spec-kit/SKILL.md:115-125",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:61",
+        "specs/.../001-research/scratch/bots-loops/005/combined-synthesis.md:110-114"
+      ]
+    },
+    {
+      "id": "finding-3-7-that-surface-is-advisory-only-by-design-the-completion-path-never-blocks-a-turn-",
+      "text": "That surface is advisory only by design: the completion path never blocks a turn, and every adapter",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/spec.md:62,87",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:33-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002..006 child specs (descriptions)",
+        ".skilled/hooks/completion-evidence/README.md:40-80",
+        ".skilled/skills/system-spec-kit/SKILL.md:115-125",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:61",
+        "specs/.../001-research/scratch/bots-loops/005/combined-synthesis.md:110-114"
+      ]
+    },
+    {
+      "id": "finding-3-8-the-advisory-s-blind-spot-for-a-loop-is-its-trigger-it-reads-the-model-s-own-rep",
+      "text": "The advisory's blind spot for a loop is its trigger. It reads the model's own reply text, so it",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/spec.md:62,87",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:33-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002..006 child specs (descriptions)",
+        ".skilled/hooks/completion-evidence/README.md:40-80",
+        ".skilled/skills/system-spec-kit/SKILL.md:115-125",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:61",
+        "specs/.../001-research/scratch/bots-loops/005/combined-synthesis.md:110-114"
+      ]
+    },
+    {
+      "id": "finding-3-4-the-cap-the-packet-chose-is-a-number-not-a-policy-three-generations-scoped-to-wh",
+      "text": "The cap the packet chose is a number, not a policy: three generations, scoped to what changed plus",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/spec.md:62,87",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:33-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002..006 child specs (descriptions)",
+        ".skilled/hooks/completion-evidence/README.md:40-80",
+        ".skilled/skills/system-spec-kit/SKILL.md:115-125",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:61",
+        "specs/.../001-research/scratch/bots-loops/005/combined-synthesis.md:110-114"
+      ]
+    },
+    {
+      "id": "finding-3-1-the-failure-set-the-bounded-packet-was-built-from-is-named-in-one-paragraph-a-re",
+      "text": "The failure set the bounded packet was built from is named in one paragraph: a review remediation",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/spec.md:62,87",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:33-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002..006 child specs (descriptions)",
+        ".skilled/hooks/completion-evidence/README.md:40-80",
+        ".skilled/skills/system-spec-kit/SKILL.md:115-125",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:61",
+        "specs/.../001-research/scratch/bots-loops/005/combined-synthesis.md:110-114"
+      ]
+    },
+    {
+      "id": "finding-3-2-the-fixes-are-one-child-phase-each-and-each-is-stated-as-a-behavior-rather-than-",
+      "text": "The fixes are one child phase each, and each is stated as a behavior rather than a mechanism: the",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/spec.md:62,87",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:33-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002..006 child specs (descriptions)",
+        ".skilled/hooks/completion-evidence/README.md:40-80",
+        ".skilled/skills/system-spec-kit/SKILL.md:115-125",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:61",
+        "specs/.../001-research/scratch/bots-loops/005/combined-synthesis.md:110-114"
+      ]
+    },
+    {
+      "id": "finding-3-10-the-hand-rolled-synthesis-already-demanded-per-item-proof-in-a-fixed-four-part-s",
+      "text": "The hand-rolled synthesis already demanded per-item proof in a fixed four-part shape: evidence, why",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/spec.md:62,87",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:33-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002..006 child specs (descriptions)",
+        ".skilled/hooks/completion-evidence/README.md:40-80",
+        ".skilled/skills/system-spec-kit/SKILL.md:115-125",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:61",
+        "specs/.../001-research/scratch/bots-loops/005/combined-synthesis.md:110-114"
+      ]
+    },
+    {
+      "id": "finding-3-9-the-packet-layer-already-has-a-blocking-gate-that-the-hook-path-lacks-the-checkl",
+      "text": "The packet layer already has a blocking gate that the hook path lacks: the checklist gate blocks when",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/spec.md:62,87",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:33-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002..006 child specs (descriptions)",
+        ".skilled/hooks/completion-evidence/README.md:40-80",
+        ".skilled/skills/system-spec-kit/SKILL.md:115-125",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:61",
+        "specs/.../001-research/scratch/bots-loops/005/combined-synthesis.md:110-114"
+      ]
+    },
+    {
+      "id": "finding-3-11-the-parent-spec-states-the-gate-3-stop-as-its-own-gap-which-is-the-concrete-work",
+      "text": "The parent spec states the Gate 3 stop as its own gap, which is the concrete worker-side version of",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/spec.md:62,87",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:33-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002..006 child specs (descriptions)",
+        ".skilled/hooks/completion-evidence/README.md:40-80",
+        ".skilled/skills/system-spec-kit/SKILL.md:115-125",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:61",
+        "specs/.../001-research/scratch/bots-loops/005/combined-synthesis.md:110-114"
+      ]
+    },
+    {
+      "id": "finding-4-1-a-packet-bound-session-record-points-to-a-packet-and-the-goal-core-reads-the-cur",
+      "text": "A packet-bound session record points to a packet, and the goal core reads the current `goal.md` before",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/hooks/goal/README.md:20-42",
+        ".skilled/hooks/goal/lib/goal-core.cjs:212-245",
+        ".skilled/hooks/session-handover/README.md:17-45",
+        ".skilled/hooks/git-worktree-guard/README.md:15-30",
+        ".skilled/skills/system-spec-kit/SKILL.md:100-150",
+        ".skilled/commands/deep/assets/deep-research.yaml:222,245,527-545",
+        ".skilled/skills/system-deep-loop/runtime/lib/write-set-conflict-graph/graph.ts:1-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:9-32",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:31",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:47"
+      ]
+    },
+    {
+      "id": "finding-4-9-a-write-set-conflict-graph-already-exists-as-a-library-it-canonicalizes-resource",
+      "text": "A write-set conflict graph already exists as a library: it canonicalizes resource identities and derives",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/hooks/goal/README.md:20-42",
+        ".skilled/hooks/goal/lib/goal-core.cjs:212-245",
+        ".skilled/hooks/session-handover/README.md:17-45",
+        ".skilled/hooks/git-worktree-guard/README.md:15-30",
+        ".skilled/skills/system-spec-kit/SKILL.md:100-150",
+        ".skilled/commands/deep/assets/deep-research.yaml:222,245,527-545",
+        ".skilled/skills/system-deep-loop/runtime/lib/write-set-conflict-graph/graph.ts:1-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:9-32",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:31",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:47"
+      ]
+    },
+    {
+      "id": "finding-4-3-compaction-already-has-a-contract-the-hand-over-hook-nudges-a-session-near-its-c",
+      "text": "Compaction already has a contract: the hand-over hook nudges a session near its configured context",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/hooks/goal/README.md:20-42",
+        ".skilled/hooks/goal/lib/goal-core.cjs:212-245",
+        ".skilled/hooks/session-handover/README.md:17-45",
+        ".skilled/hooks/git-worktree-guard/README.md:15-30",
+        ".skilled/skills/system-spec-kit/SKILL.md:100-150",
+        ".skilled/commands/deep/assets/deep-research.yaml:222,245,527-545",
+        ".skilled/skills/system-deep-loop/runtime/lib/write-set-conflict-graph/graph.ts:1-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:9-32",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:31",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:47"
+      ]
+    },
+    {
+      "id": "finding-4-4-continuity-is-a-document-contract-not-a-hook-side-effect-packet-documents-carry-",
+      "text": "Continuity is a document contract, not a hook side effect: packet documents carry a `_memory.continuity`",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/hooks/goal/README.md:20-42",
+        ".skilled/hooks/goal/lib/goal-core.cjs:212-245",
+        ".skilled/hooks/session-handover/README.md:17-45",
+        ".skilled/hooks/git-worktree-guard/README.md:15-30",
+        ".skilled/skills/system-spec-kit/SKILL.md:100-150",
+        ".skilled/commands/deep/assets/deep-research.yaml:222,245,527-545",
+        ".skilled/skills/system-deep-loop/runtime/lib/write-set-conflict-graph/graph.ts:1-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:9-32",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:31",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:47"
+      ]
+    },
+    {
+      "id": "finding-4-2-goal-state-is-keyed-by-a-hash-of-workspace-runtime-and-session-identity-and-its-",
+      "text": "Goal state is keyed by a hash of workspace, runtime and session identity, and its default state",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/hooks/goal/README.md:20-42",
+        ".skilled/hooks/goal/lib/goal-core.cjs:212-245",
+        ".skilled/hooks/session-handover/README.md:17-45",
+        ".skilled/hooks/git-worktree-guard/README.md:15-30",
+        ".skilled/skills/system-spec-kit/SKILL.md:100-150",
+        ".skilled/commands/deep/assets/deep-research.yaml:222,245,527-545",
+        ".skilled/skills/system-deep-loop/runtime/lib/write-set-conflict-graph/graph.ts:1-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:9-32",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:31",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:47"
+      ]
+    },
+    {
+      "id": "finding-4-8-the-loop-already-owns-a-single-writer-primitive-per-packet-an-advisory-lock-with",
+      "text": "The loop already owns a single-writer primitive per packet: an advisory lock with a TTL and a heartbeat",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/hooks/goal/README.md:20-42",
+        ".skilled/hooks/goal/lib/goal-core.cjs:212-245",
+        ".skilled/hooks/session-handover/README.md:17-45",
+        ".skilled/hooks/git-worktree-guard/README.md:15-30",
+        ".skilled/skills/system-spec-kit/SKILL.md:100-150",
+        ".skilled/commands/deep/assets/deep-research.yaml:222,245,527-545",
+        ".skilled/skills/system-deep-loop/runtime/lib/write-set-conflict-graph/graph.ts:1-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:9-32",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:31",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:47"
+      ]
+    },
+    {
+      "id": "finding-4-6-the-shared-worktree-failure-is-recorded-with-its-mechanism-not-just-its-symptom-",
+      "text": "The shared-worktree failure is recorded with its mechanism, not just its symptom: the first fix wave ran",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/hooks/goal/README.md:20-42",
+        ".skilled/hooks/goal/lib/goal-core.cjs:212-245",
+        ".skilled/hooks/session-handover/README.md:17-45",
+        ".skilled/hooks/git-worktree-guard/README.md:15-30",
+        ".skilled/skills/system-spec-kit/SKILL.md:100-150",
+        ".skilled/commands/deep/assets/deep-research.yaml:222,245,527-545",
+        ".skilled/skills/system-deep-loop/runtime/lib/write-set-conflict-graph/graph.ts:1-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:9-32",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:31",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:47"
+      ]
+    },
+    {
+      "id": "finding-4-5-the-three-nesting-surfaces-already-exist-and-differ-only-in-what-closes-them-a-p",
+      "text": "The three nesting surfaces already exist and differ only in what closes them: a packet closes on the",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/hooks/goal/README.md:20-42",
+        ".skilled/hooks/goal/lib/goal-core.cjs:212-245",
+        ".skilled/hooks/session-handover/README.md:17-45",
+        ".skilled/hooks/git-worktree-guard/README.md:15-30",
+        ".skilled/skills/system-spec-kit/SKILL.md:100-150",
+        ".skilled/commands/deep/assets/deep-research.yaml:222,245,527-545",
+        ".skilled/skills/system-deep-loop/runtime/lib/write-set-conflict-graph/graph.ts:1-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:9-32",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:31",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:47"
+      ]
+    },
+    {
+      "id": "finding-4-7-the-worktree-guard-is-a-warning-not-a-barrier-it-warns-when-a-top-level-session-",
+      "text": "The worktree guard is a warning, not a barrier: it warns when a top-level session starts in the shared",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/hooks/goal/README.md:20-42",
+        ".skilled/hooks/goal/lib/goal-core.cjs:212-245",
+        ".skilled/hooks/session-handover/README.md:17-45",
+        ".skilled/hooks/git-worktree-guard/README.md:15-30",
+        ".skilled/skills/system-spec-kit/SKILL.md:100-150",
+        ".skilled/commands/deep/assets/deep-research.yaml:222,245,527-545",
+        ".skilled/skills/system-deep-loop/runtime/lib/write-set-conflict-graph/graph.ts:1-40",
+        "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md:9-32",
+        "specs/system-deep-loop/loop-architecture/003-deprecate-improvement-modes/001-removal-research/spec.md:31",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:47"
+      ]
+    },
+    {
+      "id": "finding-5-1-adding-a-mode-touches-eleven-named-surfaces-and-only-four-of-them-have-a-gate-pa",
+      "text": "Adding a mode touches eleven named surfaces, and only four of them have a gate. `parent-skill-check`",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md:245-300",
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/skill-hub-routing.md:63-96",
+        ".skilled/skills/system-deep-loop/mode-registry.json:20-40",
+        ".skilled/skills/system-deep-loop/command-metadata.json",
+        ".skilled/commands/deep/research.md:1-5, review.md:1-5",
+        ".skilled/commands/deep/assets/deep-research.yaml:365-376",
+        ".skilled/skills/system-deep-loop/runtime/feature-catalog/executor/executor-audit.md:31",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:457",
+        "specs/.../lineages/b-vibe/invocation-metadata.json",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:21"
+      ]
+    },
+    {
+      "id": "finding-5-5-command-metadata-is-one-fleet-wide-array-with-a-row-per-command-carrying-the-com",
+      "text": "Command metadata is one fleet-wide array with a row per command, carrying the command string, owning",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md:245-300",
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/skill-hub-routing.md:63-96",
+        ".skilled/skills/system-deep-loop/mode-registry.json:20-40",
+        ".skilled/skills/system-deep-loop/command-metadata.json",
+        ".skilled/commands/deep/research.md:1-5, review.md:1-5",
+        ".skilled/commands/deep/assets/deep-research.yaml:365-376",
+        ".skilled/skills/system-deep-loop/runtime/feature-catalog/executor/executor-audit.md:31",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:457",
+        "specs/.../lineages/b-vibe/invocation-metadata.json",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:21"
+      ]
+    },
+    {
+      "id": "finding-5-11-fit-both-shipped-commands-are-thin-routers-that-execute-an-owned-workflow-yaml-b",
+      "text": "Fit: both shipped commands are thin routers that execute an owned workflow YAML, both use the same",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md:245-300",
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/skill-hub-routing.md:63-96",
+        ".skilled/skills/system-deep-loop/mode-registry.json:20-40",
+        ".skilled/skills/system-deep-loop/command-metadata.json",
+        ".skilled/commands/deep/research.md:1-5, review.md:1-5",
+        ".skilled/commands/deep/assets/deep-research.yaml:365-376",
+        ".skilled/skills/system-deep-loop/runtime/feature-catalog/executor/executor-audit.md:31",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:457",
+        "specs/.../lineages/b-vibe/invocation-metadata.json",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:21"
+      ]
+    },
+    {
+      "id": "finding-5-7-hypothesis-confirmed-a-dispatch-from-the-operator-s-own-cli-session-is-refused-b",
+      "text": "Hypothesis confirmed: a dispatch from the operator's own CLI session is refused by an ancestry check and",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md:245-300",
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/skill-hub-routing.md:63-96",
+        ".skilled/skills/system-deep-loop/mode-registry.json:20-40",
+        ".skilled/skills/system-deep-loop/command-metadata.json",
+        ".skilled/commands/deep/research.md:1-5, review.md:1-5",
+        ".skilled/commands/deep/assets/deep-research.yaml:365-376",
+        ".skilled/skills/system-deep-loop/runtime/feature-catalog/executor/executor-audit.md:31",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:457",
+        "specs/.../lineages/b-vibe/invocation-metadata.json",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:21"
+      ]
+    },
+    {
+      "id": "finding-5-6-hypothesis-confirmed-a-fan-out-run-refuses-extend-as-a-hard-stop-before-any-line",
+      "text": "Hypothesis confirmed: a fan-out run refuses `--extend` as a hard stop before any lineage spawns, with a",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md:245-300",
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/skill-hub-routing.md:63-96",
+        ".skilled/skills/system-deep-loop/mode-registry.json:20-40",
+        ".skilled/skills/system-deep-loop/command-metadata.json",
+        ".skilled/commands/deep/research.md:1-5, review.md:1-5",
+        ".skilled/commands/deep/assets/deep-research.yaml:365-376",
+        ".skilled/skills/system-deep-loop/runtime/feature-catalog/executor/executor-audit.md:31",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:457",
+        "specs/.../lineages/b-vibe/invocation-metadata.json",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:21"
+      ]
+    },
+    {
+      "id": "finding-5-10-hypothesis-confirmed-a-verification-command-can-be-green-and-about-something-els",
+      "text": "Hypothesis confirmed: a verification command can be green and about something else. A per-hub gate run",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md:245-300",
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/skill-hub-routing.md:63-96",
+        ".skilled/skills/system-deep-loop/mode-registry.json:20-40",
+        ".skilled/skills/system-deep-loop/command-metadata.json",
+        ".skilled/commands/deep/research.md:1-5, review.md:1-5",
+        ".skilled/commands/deep/assets/deep-research.yaml:365-376",
+        ".skilled/skills/system-deep-loop/runtime/feature-catalog/executor/executor-audit.md:31",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:457",
+        "specs/.../lineages/b-vibe/invocation-metadata.json",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:21"
+      ]
+    },
+    {
+      "id": "finding-5-9-hypothesis-confirmed-literal-line-citations-rot-between-waves-the-bots-cycle-log",
+      "text": "Hypothesis confirmed: literal line citations rot between waves. The bots cycle log records 134",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md:245-300",
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/skill-hub-routing.md:63-96",
+        ".skilled/skills/system-deep-loop/mode-registry.json:20-40",
+        ".skilled/skills/system-deep-loop/command-metadata.json",
+        ".skilled/commands/deep/research.md:1-5, review.md:1-5",
+        ".skilled/commands/deep/assets/deep-research.yaml:365-376",
+        ".skilled/skills/system-deep-loop/runtime/feature-catalog/executor/executor-audit.md:31",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:457",
+        "specs/.../lineages/b-vibe/invocation-metadata.json",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:21"
+      ]
+    },
+    {
+      "id": "finding-5-8-hypothesis-partly-confirmed-partly-corrected-this-executor-kind-cannot-run-as-a-",
+      "text": "Hypothesis partly confirmed, partly corrected: this executor kind cannot run as a single executor at",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md:245-300",
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/skill-hub-routing.md:63-96",
+        ".skilled/skills/system-deep-loop/mode-registry.json:20-40",
+        ".skilled/skills/system-deep-loop/command-metadata.json",
+        ".skilled/commands/deep/research.md:1-5, review.md:1-5",
+        ".skilled/commands/deep/assets/deep-research.yaml:365-376",
+        ".skilled/skills/system-deep-loop/runtime/feature-catalog/executor/executor-audit.md:31",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:457",
+        "specs/.../lineages/b-vibe/invocation-metadata.json",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:21"
+      ]
+    },
+    {
+      "id": "finding-5-4-the-registry-today-holds-exactly-two-modes-both-lexical-both-carrying-a-command-",
+      "text": "The registry today holds exactly two modes, both `lexical`, both carrying a command. That is the whole",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md:245-300",
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/skill-hub-routing.md:63-96",
+        ".skilled/skills/system-deep-loop/mode-registry.json:20-40",
+        ".skilled/skills/system-deep-loop/command-metadata.json",
+        ".skilled/commands/deep/research.md:1-5, review.md:1-5",
+        ".skilled/commands/deep/assets/deep-research.yaml:365-376",
+        ".skilled/skills/system-deep-loop/runtime/feature-catalog/executor/executor-audit.md:31",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:457",
+        "specs/.../lineages/b-vibe/invocation-metadata.json",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:21"
+      ]
+    },
+    {
+      "id": "finding-5-3-the-routing-class-sets-the-floor-a-metadata-mode-skips-the-advisor-projection-ro",
+      "text": "The routing class sets the floor. A `metadata` mode skips the advisor projection row entirely, while a",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md:245-300",
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/skill-hub-routing.md:63-96",
+        ".skilled/skills/system-deep-loop/mode-registry.json:20-40",
+        ".skilled/skills/system-deep-loop/command-metadata.json",
+        ".skilled/commands/deep/research.md:1-5, review.md:1-5",
+        ".skilled/commands/deep/assets/deep-research.yaml:365-376",
+        ".skilled/skills/system-deep-loop/runtime/feature-catalog/executor/executor-audit.md:31",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:457",
+        "specs/.../lineages/b-vibe/invocation-metadata.json",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:21"
+      ]
+    },
+    {
+      "id": "finding-5-2-the-two-surfaces-most-often-missed-are-the-hub-s-own-skill-md-mode-table-because",
+      "text": "The two surfaces most often missed are the hub's own `SKILL.md` mode table, because it is the fallback",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md:245-300",
+        ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/skill-hub-routing.md:63-96",
+        ".skilled/skills/system-deep-loop/mode-registry.json:20-40",
+        ".skilled/skills/system-deep-loop/command-metadata.json",
+        ".skilled/commands/deep/research.md:1-5, review.md:1-5",
+        ".skilled/commands/deep/assets/deep-research.yaml:365-376",
+        ".skilled/skills/system-deep-loop/runtime/feature-catalog/executor/executor-audit.md:31",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:457",
+        "specs/.../lineages/b-vibe/invocation-metadata.json",
+        "specs/.../001-research/scratch/bots-loops/004/cycles.md:21"
+      ]
+    }
+  ],
+  "ruledOutDirections": [
+    {
+      "id": "ruled-out-97a65dbe3d12",
+      "text": "Proposing a new loop-spec file format before checking the goal lint. The lint already covers cap and",
+      "contentHash": "97a65dbe3d12",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-f9f1db52444f",
+      "text": "Reading `goal.md` as prose only. It is the linted durable directive, so any new loop-spec surface",
+      "contentHash": "f9f1db52444f",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-edf2f3ae3c77",
+      "text": "Treating the deep-research YAML as the reusable substrate. Its per-iteration prompt pack, gateway",
+      "contentHash": "edf2f3ae3c77",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-f737edf74e8d",
+      "text": "Reusing the retired modes' host pattern: a mode with its own packet and loop host is the exact shape",
+      "contentHash": "f737edf74e8d",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-38c3a87e2e9a",
+      "text": "Treating \"graph\" and \"rotation\" as different features. They differ by one field, the declared edge,",
+      "contentHash": "38c3a87e2e9a",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-bf57d62c5c16",
+      "text": "Using the graph as the universal shape. It buys dependency ordering and coverage-based stopping, and",
+      "contentHash": "bf57d62c5c16",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-f1a58b9f81e7",
+      "text": "Reading the bounded packet's decision record for the five fixes. It holds two operator decisions about",
+      "contentHash": "f1a58b9f81e7",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-8ad3b1d695cd",
+      "text": "Relying on the completion-evidence hook as the verification gate. It never blocks, so a loop that",
+      "contentHash": "8ad3b1d695cd",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-26a827c90694",
+      "text": "Reusing the three-generation cap as a constant for every shape. It is a policy measured against one",
+      "contentHash": "26a827c90694",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-2aecdfb784b1",
+      "text": "Looking for a literal \"posture\" rule by that name. The behavior exists as the goal's durable-versus-log",
+      "contentHash": "2aecdfb784b1",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-8540a4aa996f",
+      "text": "Per-node file locks as the default. The failure was not two writers to one file; it was readers seeing a",
+      "contentHash": "8540a4aa996f",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-d9b8d9237955",
+      "text": "Relying on the worktree guard. It warns and the incident still happened.",
+      "contentHash": "d9b8d9237955",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-92ef97bfdd2c",
+      "text": "Converting `/deep:research` and `/deep:review` into presets of the new mode. Each owns a workflow YAML of",
+      "contentHash": "92ef97bfdd2c",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-75aee8c48262",
+      "text": "Looking for a gate that covers all eleven surfaces. None exists, and the reference says so explicitly:",
+      "contentHash": "75aee8c48262",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-dae056b94468",
+      "text": "Registering the dynamic mode as `lexical`. It would add the advisor projection maps and their drift",
+      "contentHash": "dae056b94468",
+      "addedAtIteration": 5
+    }
+  ],
+  "rejectedPatterns": [],
+  "rejectedPatternIndex": {
+    "maxEntries": 100,
+    "fuzzyThreshold": 0.85,
+    "entries": []
+  },
+  "rejectedPatternWarnings": [],
+  "suppressedCandidates": [],
+  "minIdeaObservations": 2,
+  "observedIdeas": [],
+  "promotedIdeas": [],
+  "suppressedIdeas": [],
+  "blockedStopHistory": [],
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": "",
+    "activePivotId": null,
+    "activeSourceIteration": null
+  },
+  "metrics": {
+    "iterationsCompleted": 5,
+    "openQuestions": 1,
+    "resolvedQuestions": 9,
+    "carriedForwardOpenQuestions": 0,
+    "keyFindings": 50,
+    "sourceFindings": 50,
+    "rejectedPatterns": 0,
+    "suppressedCandidates": 0,
+    "observedIdeas": 0,
+    "promotedIdeas": 0,
+    "suppressedIdeas": 0,
+    "convergenceScore": 0.9,
+    "coverageBySources": {
+      "code": 56,
+      "other": 11
+    },
+    "completedPivots": 0,
+    "failedPivots": 0,
+    "pivotOverrides": 0
+  },
+  "corruptionWarnings": [],
+  "inboxPath": "/Users/michelkerkmeester/worktrees/public/673-dynamic-loop-mode/specs/system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/001-research/research/lineages/b-vibe/inbox.jsonl",
+  "inboxWarnings": [],
+  "status": "COMPLETE",
+  "advisoryEvents": [],
+  "strategyWarnings": []
+}

@@ -195,6 +195,7 @@ export const RESUME_TRIGGERS: readonly TriggerEntry[] = Object.freeze([
   { pattern: '/deep:start-research-loop', kind: 'phrase', category: 'resume' },
   { pattern: 'speckit:deep-research',   kind: 'phrase', category: 'resume' },
   { pattern: '/deep:review',   kind: 'phrase', category: 'resume' },
+  { pattern: '/deep:loop',     kind: 'phrase', category: 'resume' },
   { pattern: '/deep:start-review-loop', kind: 'phrase', category: 'resume' },
   { pattern: 'speckit:deep-review',     kind: 'phrase', category: 'resume' },
   { pattern: '/speckit:ai-council', kind: 'phrase', category: 'resume' },

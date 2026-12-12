@@ -1,0 +1,2037 @@
+{
+  "sessionId": "2026-12-11T05:00:06Z",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 10,
+    "timestamp": "2026-12-11T05:53:03.898Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "R1-P1-001",
+      "severity": "P1",
+      "title": "Rotation stop ignores non-repeat items that depend on a repeat item; status reports done while a declared item never ran",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      "line": 625,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P1-001",
+      "severity": "P1",
+      "title": "Runner and goal lint accept different Loop-row cap wording in both directions",
+      "file": ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs",
+      "line": 70,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R5-P1-001",
+      "severity": "P1",
+      "title": "/deep:loop has no prompt stub in the dsh and Vibe runtime mirrors; both mirror drift checks fail",
+      "file": ".dsh/SYNC.md",
+      "line": 38,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 5,
+      "lastSeen": 5,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 5,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R9-P1-001",
+      "severity": "P1",
+      "title": "loop-aliases keyword deep-loop matches the hub's own name; hub-only prompts route to loop instead of defer",
+      "file": ".skilled/skills/system-deep-loop/hub-router.json",
+      "line": 45,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 9,
+      "lastSeen": 9,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 9,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-001",
+      "severity": "P2",
+      "title": "check accepts duplicate repeat ids and areas the contract says must appear once",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      "line": 180,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-002",
+      "severity": "P2",
+      "title": "Contract field table says findings on every rotation record; runner writes null for failed, repaired and non-repeat rows",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md",
+      "line": 80,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-003",
+      "severity": "P2",
+      "title": "deep-loop SKILL.md states old per-shape after rules removed by the shape-rule consolidation",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/SKILL.md",
+      "line": 52,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-001",
+      "severity": "P2",
+      "title": "finding_counts asks for a failed row with a note but record template has no --note slot and failed rule covers only nonzero verify",
+      "file": ".skilled/commands/deep/assets/deep-loop.yaml",
+      "line": 52,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R3-P2-001",
+      "severity": "P2",
+      "title": "record --status verified accepts any --verify-cmd; item closes on a command other than its declared or repaired verify",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      "line": 739,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R3-P2-002",
+      "severity": "P2",
+      "title": "approved loop.md/goal.md not pinned; every runner call re-reads them so an executor can rewrite verify or cap mid-loop",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      "line": 752,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R3-P2-003",
+      "severity": "P2",
+      "title": "dangling symlinked loop-state.jsonl creates the target outside the packet",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      "line": 813,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 3,
+      "lastSeen": 8,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        },
+        {
+          "iteration": 8,
+          "from": "P2",
+          "to": "P2",
+          "reason": "Refinement of an earlier finding"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R3-P2-004",
+      "severity": "P2",
+      "title": "git-fallback binding uses unresolved path while git branch uses realpath; same packet via two paths refused",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      "line": 478,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R3-P2-005",
+      "severity": "P2",
+      "title": "{spec_folder} interpolated unquoted into all four runner commands; quoting_rule omits it",
+      "file": ".skilled/commands/deep/assets/deep-loop.yaml",
+      "line": 53,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R4-P2-001",
+      "severity": "P2",
+      "title": "Parent phase map and child spec status still read Pending/Draft for shipped phases",
+      "file": "specs/system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/spec.md",
+      "line": 94,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 4,
+      "lastSeen": 4,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 4,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R4-P2-002",
+      "severity": "P2",
+      "title": "Contract record synopsis omits --p0/--p1/--fixed the runner requires for verified rotation repeat records",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md",
+      "line": 96,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 4,
+      "lastSeen": 4,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 4,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R4-P2-003",
+      "severity": "P2",
+      "title": "Playbook coverage note names hub version 2.3.0.0 after 2.3.0.1 scenario changes",
+      "file": ".skilled/skills/system-deep-loop/manual-testing-playbook/manual-testing-playbook.md",
+      "line": 36,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 4,
+      "lastSeen": 4,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 4,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R5-P2-001",
+      "severity": "P2",
+      "title": "LM-004 closes inspect with --verify-cmd true instead of its declared verify, encoding R3-P2-001 behavior as expected",
+      "file": ".skilled/skills/system-deep-loop/manual-testing-playbook/loop-mode/rotation-stop-status.md",
+      "line": 88,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 5,
+      "lastSeen": 5,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 5,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R5-P2-002",
+      "severity": "P2",
+      "title": "Loop-mode catalog entry omits deep-loop.yaml, the workflow that owns dispatch and verification rules",
+      "file": ".skilled/skills/system-deep-loop/feature-catalog/loop-mode/loop-mode.md",
+      "line": 34,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 5,
+      "lastSeen": 5,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 5,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R6-P2-001",
+      "severity": "P2",
+      "title": "Runner catch-all discards the error; I/O failures and code bugs read as a contract refusal (exit 1)",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      "line": 813,
+      "description": "",
+      "findingClass": "error-handling consistency",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R6-P2-002",
+      "severity": "P2",
+      "title": "check has its own hand-rolled arg parser and error mapping beside parseRunnerArgs",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      "line": 828,
+      "description": "",
+      "findingClass": "duplication",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R6-P2-003",
+      "severity": "P2",
+      "title": "getStatus progress count has two branches computing the same value",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      "line": 651,
+      "description": "",
+      "findingClass": "dead code",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R6-P2-004",
+      "severity": "P2",
+      "title": "Runner tests never exercise error paths (invalid JSON, integer validation, catch-all) or the non-git binding",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs",
+      "line": 59,
+      "description": "",
+      "findingClass": "test coverage gap",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R6-P2-005",
+      "severity": "P2",
+      "title": "step_report asks the AI to derive open items status never prints; prose rule diverges from runner per-area rule",
+      "file": ".skilled/commands/deep/assets/deep-loop.yaml",
+      "line": 75,
+      "description": "",
+      "findingClass": "duplicated logic / doc-code drift",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R6-P2-006",
+      "severity": "P2",
+      "title": "Loop-row patterns copied between runner and goal lint with comment-only coupling; shape token already diverged",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      "line": 13,
+      "description": "",
+      "findingClass": "cross-file duplication",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": "R2-P1-001",
+      "dimension": "maintainability",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "maintainability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R6-P2-007",
+      "severity": "P2",
+      "title": "deep-loop SKILL.md run cycle (status after every record) differs from deep-loop.yaml (loop on next.stop)",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/SKILL.md",
+      "line": 59,
+      "description": "",
+      "findingClass": "doc drift",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R7-P2-001",
+      "severity": "P2",
+      "title": "State-binding refusal has no documented repair; a moved or re-created worktree blocks the loop permanently",
+      "file": ".skilled/commands/deep/assets/deep-loop.yaml",
+      "line": 38,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 7,
+      "lastSeen": 7,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 7,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R8-P2-001",
+      "severity": "P2",
+      "title": "No workflow step carries out the declared no-progress exit and status prints no finding counts; capped or no_progress close reports zero open work while findings remain open",
+      "file": ".skilled/commands/deep/assets/deep-loop.yaml",
+      "line": 75,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 8,
+      "lastSeen": 8,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 8,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "findingId": "R10-P1-001",
+      "severity": "P1",
+      "title": "R1-P1-001 recheck: rotation stop still ignores a non-repeat item that depends on the final repeat item",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      "line": 625,
+      "description": "The rotation branch of `getStatus` (loop.cjs:625-636) still decides `done` from round findings alone, and `getReadyItems` still reads a non-repeat dependency in `currentArea` (loop.cjs:690-701). A fresh scratch probe with rows `inspect` (repeat over `src, tests`) and `publish | inspect | yes` returned `check` exit 0. After two clean verified `inspect` records, `next` printed `{\"round\":2,\"ready\":[],\"stop\":\"done\"}` and `status` printed `items_done 2, items_total 3, stop done`. `publish` was never offered.",
+      "dimension": "correctness",
+      "firstSeen": 10,
+      "lastSeen": 10,
+      "status": "resolved",
+      "transitions": [
+        {
+          "iteration": 10,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "resolution": "false_positive"
+    },
+    {
+      "findingId": "R10-P1-002",
+      "severity": "P1",
+      "title": "R2-P1-001 recheck: runner and goal lint still disagree on Loop-row cap wording in both directions",
+      "file": ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs",
+      "line": 70,
+      "description": "Rerun from the final state. `Cap: 3 rounds`: `loop.cjs check` exit 0, `readLoopCapFindings` returns a `missing round cap` finding. `Cap: at most 3 re-runs` and `Round cap 3`: check exit 1, lint clean. `Cap: at most 3 rotations`: both clean.",
+      "dimension": "correctness",
+      "firstSeen": 10,
+      "lastSeen": 10,
+      "status": "resolved",
+      "transitions": [
+        {
+          "iteration": 10,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "resolution": "false_positive"
+    },
+    {
+      "findingId": "R10-P1-003",
+      "severity": "P1",
+      "title": "R5-P1-001 recheck: dsh and Vibe still have no deep-loop prompt stub and both drift checks still exit 1",
+      "file": ".dsh/SYNC.md",
+      "line": 38,
+      "description": "`.dsh/prompts/` and `.vibe/prompts/` hold `deep-research.md` and `deep-review.md` but no `deep-loop.md`. `sync-prompts-dsh.cjs --check` prints `MISSING .dsh/prompts/deep-loop.md`, exit 1; `sync-prompts-vibe.cjs --check` prints `MISSING .vibe/prompts/deep-loop.md`, exit 1. `.dsh/SYNC.md:63` still says to run the generator when a command file is added.",
+      "dimension": "correctness",
+      "firstSeen": 10,
+      "lastSeen": 10,
+      "status": "resolved",
+      "transitions": [
+        {
+          "iteration": 10,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "resolution": "false_positive"
+    },
+    {
+      "findingId": "R10-P1-004",
+      "severity": "P1",
+      "title": "R9-P1-001 recheck: hub-only prompts still route to the loop mode",
+      "file": ".skilled/skills/system-deep-loop/hub-router.json",
+      "line": 45,
+      "description": "The live front door (`node .skilled/bin/compiled-route.cjs --hub system-deep-loop --prompt ...`, generation 4) still returns `action route, selectionKind single, workflowMode loop` for \"use the system-deep-loop skill\" and for \"which deep loop workflow fits this task\". hub-router.json:18 still says a prompt naming only the hub scores zero modes and defers. The canary fixture still has no hub-identity case (its seven cases at canary-cases.v1.json:7-97).",
+      "dimension": "correctness",
+      "firstSeen": 10,
+      "lastSeen": 10,
+      "status": "resolved",
+      "transitions": [
+        {
+          "iteration": 10,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "resolution": "false_positive"
+    }
+  ],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 11,
+    "stopReason": "maxIterationsReached",
+    "failedRequiredGateIds": [
+      "scope",
+      "coverage"
+    ]
+  },
+  "persistentSameSeverity": [
+    {
+      "findingId": "R3-P2-003",
+      "severity": "P2",
+      "title": "dangling symlinked loop-state.jsonl creates the target outside the packet",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      "line": 813,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 3,
+      "lastSeen": 8,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        },
+        {
+          "iteration": 8,
+          "from": "P2",
+          "to": "P2",
+          "reason": "Refinement of an earlier finding"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "severityChanged": [],
+  "repeatedFindings": [
+    {
+      "findingId": "R3-P2-003",
+      "severity": "P2",
+      "title": "dangling symlinked loop-state.jsonl creates the target outside the packet",
+      "file": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      "line": 813,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 3,
+      "lastSeen": 8,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        },
+        {
+          "iteration": 8,
+          "from": "P2",
+          "to": "P2",
+          "reason": "Refinement of an earlier finding"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": true,
+    "maintainability": true
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 4,
+    "P2": 23
+  },
+  "openFindingsCount": 27,
+  "resolvedFindingsCount": 4,
+  "convergenceScore": 1,
+  "graphConvergenceScore": 0.96,
+  "graphDecision": "CONTINUE",
+  "graphBlockers": [],
+  "graphSignals": {
+    "dimensionCoverage": 1,
+    "evidenceDensity": 0.7714285714285715,
+    "findingStability": 0.9714285714285714,
+    "hotspotSaturation": 1,
+    "p0ResolutionRate": 1,
+    "score": 0.96
+  },
+  "candidateCoverage": {
+    "covered": [
+      "approval-to-execution trust gap",
+      "catalog_code_drift",
+      "contract_drift",
+      "contract_parity",
+      "dead_code",
+      "doc_code_drift",
+      "doc_drift",
+      "duplication",
+      "error_handling",
+      "integrity gap in evidence gate",
+      "integrity_bypass",
+      "parity_drift",
+      "path canonicalisation inconsistency",
+      "path_traversal",
+      "playbook_behavior_mismatch",
+      "runtime_mirror_drift",
+      "shell_injection",
+      "shell-quoting gap in command template",
+      "state_binding_recovery",
+      "state_transition",
+      "symlink_write",
+      "test_gap",
+      "validation_gap",
+      "write-outside-boundary hardening"
+    ],
+    "ruledOut": [
+      "boundary_value",
+      "brittle_tests",
+      "contract_parity",
+      "error_handling",
+      "injection_or_spoofing",
+      "mirror_drift",
+      "off_by_one",
+      "path_traversal",
+      "registry_wiring",
+      "shell_quoting",
+      "state_transition",
+      "trust_boundary"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "byBugClass": {
+      "state_transition": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2,
+          7,
+          8
+        ]
+      },
+      "validation_gap": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "doc_drift": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "off_by_one": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "contract_parity": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2,
+          7
+        ]
+      },
+      "shell_quoting": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "path_traversal": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3,
+          8
+        ]
+      },
+      "symlink_write": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "shell_injection": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "integrity_bypass": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "injection_or_spoofing": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "integrity gap in evidence gate": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "approval-to-execution trust gap": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "write-outside-boundary hardening": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "path canonicalisation inconsistency": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "shell-quoting gap in command template": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "runtime_mirror_drift": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5
+        ]
+      },
+      "playbook_behavior_mismatch": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5
+        ]
+      },
+      "catalog_code_drift": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5
+        ]
+      },
+      "registry_wiring": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5
+        ]
+      },
+      "error_handling": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6,
+          7
+        ]
+      },
+      "duplication": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "dead_code": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "test_gap": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "doc_code_drift": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "parity_drift": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "brittle_tests": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "state_binding_recovery": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          7
+        ]
+      },
+      "mirror_drift": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          7
+        ]
+      },
+      "boundary_value": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          7
+        ]
+      },
+      "contract_drift": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          8
+        ]
+      },
+      "trust_boundary": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          8
+        ]
+      }
+    }
+  },
+  "searchDebt": [],
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "off_by_one",
+      "disposition": "ruled_out",
+      "rationale": "loop bound correct",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:563"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-2-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/deep/assets/deep-loop.yaml"
+      ],
+      "bugClass": "shell_quoting",
+      "disposition": "ruled_out",
+      "rationale": "correct shell practice",
+      "evidenceRefs": [
+        ".skilled/commands/deep/assets/deep-loop.yaml:54"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-2-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/deep/assets/deep-loop.yaml",
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "state_transition",
+      "disposition": "ruled_out",
+      "rationale": "no reachable state",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:553",
+        ".skilled/commands/deep/assets/deep-loop.yaml:41"
+      ],
+      "reason": "rounds complete on repeat units only; deps resolve on verified rows"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-3-R1",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "injection_or_spoofing",
+      "disposition": "ruled_out",
+      "rationale": "splitMarkdownRow unescapes (loop.cjs:56-58), probe confirmed",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:56"
+      ],
+      "reason": "splitMarkdownRow unescapes (loop.cjs:56-58), probe confirmed"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-3-R2",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "injection_or_spoofing",
+      "disposition": "ruled_out",
+      "rationale": "ID_PATTERN enforced (loop.cjs:11,260)",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:56"
+      ],
+      "reason": "ID_PATTERN enforced (loop.cjs:11,260)"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-3-R3",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "injection_or_spoofing",
+      "disposition": "ruled_out",
+      "rationale": "JSON-escaped quotes cannot match",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:56"
+      ],
+      "reason": "JSON-escaped quotes cannot match"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-3-R4",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "injection_or_spoofing",
+      "disposition": "ruled_out",
+      "rationale": "mirrors carry no own command text",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:56"
+      ],
+      "reason": "mirrors carry no own command text"
+    },
+    {
+      "iteration": 5,
+      "id": "SL-004",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/mode-registry.json",
+        ".skilled/skills/system-deep-loop/command-metadata.json"
+      ],
+      "bugClass": "registry_wiring",
+      "disposition": "ruled_out",
+      "rationale": "wiring consistent",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/command-metadata.json:99"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-6-8",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs"
+      ],
+      "bugClass": "brittle_tests",
+      "disposition": "ruled_out",
+      "rationale": "intentional",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs:691"
+      ],
+      "reason": "deliberate lock on quoting and exit rules"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-701",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "state_transition",
+      "disposition": "ruled_out",
+      "rationale": "reconfirms existing R1-P1-001; no new finding",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:625",
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:625"
+      ],
+      "reason": "already recorded as R1-P1-001, reconfirmed at P1"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-702",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs"
+      ],
+      "bugClass": "contract_parity",
+      "disposition": "ruled_out",
+      "rationale": "existing findings reconfirmed, severities unchanged",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:12",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:63"
+      ],
+      "reason": "already recorded as R2-P1-001 and R6-P2-006"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-703",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".dsh/prompts",
+        ".vibe/prompts"
+      ],
+      "bugClass": "mirror_drift",
+      "disposition": "ruled_out",
+      "rationale": "reconfirms R5-P1-001",
+      "evidenceRefs": [
+        ".dsh/SYNC.md:38"
+      ],
+      "reason": "already recorded as R5-P1-001, reconfirmed at P1"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-704",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+        ".skilled/commands/deep/assets/deep-loop.yaml"
+      ],
+      "bugClass": "error_handling",
+      "disposition": "ruled_out",
+      "rationale": "fail-closed; P2 retained",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:813",
+        ".skilled/commands/deep/assets/deep-loop.yaml:38",
+        ".skilled/commands/deep/assets/deep-loop.yaml:61"
+      ],
+      "reason": "no wrong stop value or silent pass reachable"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-705",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "boundary_value",
+      "disposition": "ruled_out",
+      "rationale": "intended and test-pinned",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs:429"
+      ],
+      "reason": "loop.test.cjs:429-430 asserts capped for 0 rotations"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-801",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "trust_boundary",
+      "disposition": "ruled_out",
+      "rationale": "documented trusted-caller model",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:739",
+        ".skilled/skills/system-deep-loop/deep-loop/SKILL.md:65"
+      ],
+      "reason": "caller can equally misreport --exit; cmd matching adds no boundary"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-802",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "path_traversal",
+      "disposition": "ruled_out",
+      "rationale": "packet author already controls executed verify cells",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:487-492",
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:801"
+      ],
+      "reason": "no capability beyond deep-loop.yaml:50 verify execution"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-804",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "state_transition",
+      "disposition": "ruled_out",
+      "rationale": "not reproduced",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:674-710"
+      ],
+      "reason": "every continue state had a ready item"
+    }
+  ],
+  "cleanSearchProof": [
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "off_by_one",
+      "disposition": "ruled_out",
+      "rationale": "loop bound correct",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:563"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-2-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/deep/assets/deep-loop.yaml"
+      ],
+      "bugClass": "shell_quoting",
+      "disposition": "ruled_out",
+      "rationale": "correct shell practice",
+      "evidenceRefs": [
+        ".skilled/commands/deep/assets/deep-loop.yaml:54"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-2-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/deep/assets/deep-loop.yaml",
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "state_transition",
+      "disposition": "ruled_out",
+      "rationale": "no reachable state",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:553",
+        ".skilled/commands/deep/assets/deep-loop.yaml:41"
+      ],
+      "proof": "rounds complete on repeat units only; deps resolve on verified rows"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-3-R1",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "injection_or_spoofing",
+      "disposition": "ruled_out",
+      "rationale": "splitMarkdownRow unescapes (loop.cjs:56-58), probe confirmed",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:56"
+      ],
+      "proof": "splitMarkdownRow unescapes (loop.cjs:56-58), probe confirmed"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-3-R2",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "injection_or_spoofing",
+      "disposition": "ruled_out",
+      "rationale": "ID_PATTERN enforced (loop.cjs:11,260)",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:56"
+      ],
+      "proof": "ID_PATTERN enforced (loop.cjs:11,260)"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-3-R3",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "injection_or_spoofing",
+      "disposition": "ruled_out",
+      "rationale": "JSON-escaped quotes cannot match",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:56"
+      ],
+      "proof": "JSON-escaped quotes cannot match"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-3-R4",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "injection_or_spoofing",
+      "disposition": "ruled_out",
+      "rationale": "mirrors carry no own command text",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:56"
+      ],
+      "proof": "mirrors carry no own command text"
+    },
+    {
+      "iteration": 5,
+      "id": "SL-004",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/mode-registry.json",
+        ".skilled/skills/system-deep-loop/command-metadata.json"
+      ],
+      "bugClass": "registry_wiring",
+      "disposition": "ruled_out",
+      "rationale": "wiring consistent",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/command-metadata.json:99"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-6-8",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs"
+      ],
+      "bugClass": "brittle_tests",
+      "disposition": "ruled_out",
+      "rationale": "intentional",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs:691"
+      ],
+      "proof": "deliberate lock on quoting and exit rules"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-701",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "state_transition",
+      "disposition": "ruled_out",
+      "rationale": "reconfirms existing R1-P1-001; no new finding",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:625",
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:625"
+      ],
+      "proof": "already recorded as R1-P1-001, reconfirmed at P1"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-702",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs"
+      ],
+      "bugClass": "contract_parity",
+      "disposition": "ruled_out",
+      "rationale": "existing findings reconfirmed, severities unchanged",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:12",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:63"
+      ],
+      "proof": "already recorded as R2-P1-001 and R6-P2-006"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-703",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".dsh/prompts",
+        ".vibe/prompts"
+      ],
+      "bugClass": "mirror_drift",
+      "disposition": "ruled_out",
+      "rationale": "reconfirms R5-P1-001",
+      "evidenceRefs": [
+        ".dsh/SYNC.md:38"
+      ],
+      "proof": "already recorded as R5-P1-001, reconfirmed at P1"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-704",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+        ".skilled/commands/deep/assets/deep-loop.yaml"
+      ],
+      "bugClass": "error_handling",
+      "disposition": "ruled_out",
+      "rationale": "fail-closed; P2 retained",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:813",
+        ".skilled/commands/deep/assets/deep-loop.yaml:38",
+        ".skilled/commands/deep/assets/deep-loop.yaml:61"
+      ],
+      "proof": "no wrong stop value or silent pass reachable"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-705",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "boundary_value",
+      "disposition": "ruled_out",
+      "rationale": "intended and test-pinned",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs:429"
+      ],
+      "proof": "loop.test.cjs:429-430 asserts capped for 0 rotations"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-801",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "trust_boundary",
+      "disposition": "ruled_out",
+      "rationale": "documented trusted-caller model",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:739",
+        ".skilled/skills/system-deep-loop/deep-loop/SKILL.md:65"
+      ],
+      "proof": "caller can equally misreport --exit; cmd matching adds no boundary"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-802",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "path_traversal",
+      "disposition": "ruled_out",
+      "rationale": "packet author already controls executed verify cells",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:487-492",
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:801"
+      ],
+      "proof": "no capability beyond deep-loop.yaml:50 verify execution"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-804",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs"
+      ],
+      "bugClass": "state_transition",
+      "disposition": "ruled_out",
+      "rationale": "not reproduced",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:674-710"
+      ],
+      "proof": "every continue state had a ready item"
+    }
+  ],
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "trust_boundary",
+      "path_traversal",
+      "state_transition",
+      "contract_drift"
+    ],
+    "covered": [
+      "contract_drift"
+    ],
+    "ruledOut": [
+      "trust_boundary",
+      "path_traversal",
+      "state_transition"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "traceability": {
+    "summary": {
+      "required": 6,
+      "executed": 6,
+      "pass": 3,
+      "partial": 2,
+      "fail": 1,
+      "blocked": 0,
+      "notApplicable": 0,
+      "gatingFailures": 1
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:625",
+          ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:70"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "partial",
+        "summary": "R1 and R2 reprobes from final state: runner gaps vs loop-contract still open"
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs:730",
+          "specs/system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/008-teachings-build/implementation-summary.md:126"
+        ],
+        "evidenceRefs": [
+          "specs/system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/008-teachings-build/implementation-summary.md:126"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "pass",
+        "summary": "008 tasks Verify lines rerun: runner 51/51, goal-lint 47/47, parent-skill-check exit 0"
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".dsh/SYNC.md:38",
+          ".dsh/SYNC.md:63"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "agent_cross_runtime",
+        "status": "fail",
+        "summary": "dsh and Vibe prompt --check exit 1, deep-loop.md missing (R5-P1-001)"
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-deep-loop/manual-testing-playbook/loop-mode/rotation-stop-status.md:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "playbook_capability",
+        "status": "pass",
+        "summary": "rotation playbook packet shape still passes check"
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-deep-loop/feature-catalog/loop-mode/loop-mode.md:26",
+          ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:752"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "feature_catalog_code",
+        "status": "partial",
+        "summary": "runner claims hold; YAML missing from source table"
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-deep-loop/hub-router.json:33"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "skill_agent",
+        "status": "pass",
+        "summary": "loop signal resources match the registry loop entry"
+      }
+    ],
+    "unfinishedCoreProtocols": [
+      "spec_code"
+    ]
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

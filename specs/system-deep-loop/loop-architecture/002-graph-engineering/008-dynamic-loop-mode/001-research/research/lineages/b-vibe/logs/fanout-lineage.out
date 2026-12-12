@@ -1,0 +1,15 @@
+The b-vibe lineage is complete: 5 iterations run inline, every state row through the append gateway, the reducer run after each iteration and once more after the status flip.
+
+**Result.** All ten research questions carry repository evidence. Nine are answered in the registry, one (the contract cell grammar) is left open deliberately rather than ticked. 50 findings across five iterations, ratios 0.90, 0.92, 0.88, 0.86, 0.90, stop reason `maxIterationsReached`.
+
+**The answer in one paragraph.** A dynamic loop should compose four things that already exist: the `goal.md` directive (the linter already demands a round cap and a no-progress exit), the packet's blocking completion gates, the deep-loop runtime's externalized state and convergence, and the fan-out executor plumbing. Four narrow gaps remain: the goal lint triggers on wording rather than a declared shape (`lint-goal-criteria.cjs:61`), the completion-evidence hook is advisory and never blocks (`completion-evidence/README.md:78`), goal state is scoped to a checkout rather than a packet (`goal-core.cjs:231`), and concurrency is guarded by a warning (`git-worktree-guard/README.md:21`). The recommended contract is one ordered list of work items with an optional `after:` cell, an optional `repeat over:` line and a `Loop:` decision row: list, rotation and graph differ by one field. The command is `/deep:loop` with `:auto` and `:confirm`, registered `metadata` with a null `runtimeLoopType`, nine of eleven integration surfaces, research and review left separate.
+
+**Files written** (all inside the lineage directory, verified by `git status`: one untracked packet directory, nothing else touched):
+
+- `iterations/iteration-001..005.md` and `deltas/iter-001..005.jsonl`
+- `research.md` (363 lines, with Eliminated Alternatives and Divergence Map before Open Questions)
+- `deep-research-config.json` (status complete), `deep-research-state.jsonl` (8 gateway-projected rows), `deep-research-strategy.md`, `findings-registry.json`, `deep-research-dashboard.md`
+
+**Two things the merge should know.** The spec write-back and the `generate-context.js` save were skipped by design and recorded as a deferred `spec_synthesis_deferred` row, because this lineage's write authority stops at its own directory. And the bots build-wave worker logs were not in the copied corpus, so the re-queue guard defect is carried as an observation, not a citation; R2 stands on the Gate 3 child stop instead.
+
+FANOUT_LINEAGE_COMPLETE:b-vibe

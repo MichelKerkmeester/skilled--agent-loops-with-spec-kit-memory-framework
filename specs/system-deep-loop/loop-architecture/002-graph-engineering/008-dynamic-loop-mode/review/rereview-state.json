@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "rereviewGeneration": 1,
+  "cap": 3,
+  "outcome": "fixAndRerun",
+  "stopReason": null,
+  "verdict": "FAIL",
+  "failedRequiredGateIds": [
+    "coverage",
+    "scope"
+  ],
+  "activeP0": 0,
+  "activeP1": 4,
+  "distinctActiveP0": 0,
+  "distinctActiveP1": 4,
+  "priorDistinctActiveP0P1": null,
+  "followUps": []
+}

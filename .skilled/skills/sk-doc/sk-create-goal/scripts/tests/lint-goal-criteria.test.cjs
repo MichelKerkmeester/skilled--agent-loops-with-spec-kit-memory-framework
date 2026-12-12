@@ -86,7 +86,7 @@ const GOOD = [
 
 // A goal whose decisions carry a review loop; the decision and criterion
 // lines vary per case, and the log below the durable slice never counts.
-function loopGoal({ decision, criteria = ['- [ ] `npm test` exits 0'], log = [] }) {
+function loopGoal({ decision, decisionId = 'D1', criteria = ['- [ ] `npm test` exits 0'], log = [] }) {
   return [
     '---',
     'title: x',
@@ -97,7 +97,7 @@ function loopGoal({ decision, criteria = ['- [ ] `npm test` exits 0'], log = [] 
     '',
     '| ID | Decision |',
     '|----|----------|',
-    '| D1 | ' + decision + ' |',
+    '| ' + decisionId + ' | ' + decision + ' |',
     '',
     '<!-- ANCHOR:completion -->',
     '## 3. COMPLETION CRITERIA',
@@ -351,6 +351,50 @@ test('an uncapped review loop in the decisions is flagged with both gaps', () =>
   assert.equal(findings.length, 1);
   assert.equal(findings[0].line, 10);
   assert.deepEqual(findings[0].missing, ['round cap', 'no-progress exit']);
+});
+
+test('a Decisions Loop row is flagged without repeat-and-clean wording', () => {
+  const { findings, error } = readLoopCapFindings(loopGoal({
+    decisionId: 'D3',
+    decision: 'Loop: rotation over the three areas.'
+  }));
+
+  assert.equal(error, null);
+  assert.equal(findings.length, 1);
+  assert.deepEqual(findings[0].missing, ['round cap', 'no-progress exit']);
+});
+
+test('a rotation loop with a round cap and no-progress exit passes', () => {
+  const { findings } = readLoopCapFindings(loopGoal({
+    decisionId: 'D3',
+    decision: 'Loop: rotation. Round cap: at most 3 rotations. No-progress exit: one full rotation with no fix stops and reports.'
+  }));
+
+  assert.deepEqual(findings, []);
+});
+
+test('a list loop can use rotations as its cap unit', () => {
+  const { findings } = readLoopCapFindings(loopGoal({
+    decisionId: 'D3',
+    decision: 'Loop: list. Cap: at most 2 rotations. Stops and reports on no progress.'
+  }));
+
+  assert.deepEqual(findings, []);
+});
+
+test('a worded twenty-one rotation cap passes and a bare round cap is flagged', () => {
+  const capped = readLoopCapFindings(loopGoal({
+    decisionId: 'D3',
+    decision: 'Loop: rotation. Cap: twenty-one rotations. No-progress exit: a stalled rotation stops and reports.'
+  }));
+  const bare = readLoopCapFindings(loopGoal({
+    decisionId: 'D3',
+    decision: 'Loop: rotation. Round cap. No-progress exit: a stalled rotation stops and reports.'
+  }));
+
+  assert.deepEqual(capped.findings, []);
+  assert.equal(bare.findings.length, 1);
+  assert.deepEqual(bare.findings[0].missing, ['round cap']);
 });
 
 test('an uncapped loop in a completion criterion is flagged on its own line', () => {

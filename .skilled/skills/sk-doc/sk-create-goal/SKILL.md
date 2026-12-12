@@ -2,7 +2,7 @@
 name: sk-create-goal
 description: Authors packet goal.md files from existing specs and leaves the goal template and session state with their owners.
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.4.7.0
+version: 1.4.8.0
 ---
 
 # Create Packet Goals
@@ -71,7 +71,7 @@ Read [`ROUTER.md`](./ROUTER.md) before selecting skill-local resources; open onl
    A finding left open for any reason, an operator brief included, stops the run: report it, print no chat slice and end with `STATUS=FAIL`.
    Then run the criteria lint `node .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs <packet>`.
    Its rule 4 and rule 5 rows are advisory and never block the handoff.
-   A `loop_cap` row is blocking and the lint exits 1: a review loop runs until zero P0 or P1 without a round cap or a no-progress exit. It stops the run like a checker finding. Add both to the goal, as section 4 of the authoring standards says.
+   A `loop_cap` row is blocking and the lint exits 1: a review loop runs until zero P0 or P1 without a round cap or a no-progress exit, or a Decisions row contains `Loop:` followed by `list`, `rotation` or `graph` and lacks either one. It stops the run like a checker finding. Add both to the goal, as section 4 of the authoring standards says.
 8. Only after the checker passes, and after authoring or amending a parent goal, load [`references/budget-and-handoff.md`](references/budget-and-handoff.md) for the projection distinction and runtime matrix, then print its chat slice with `node .skilled/hooks/goal/bin/goal.cjs packet <packet> --workspace <root>`. The `chat_slice` is for the operator to set or resend. It is not a session bind.
 
 ---

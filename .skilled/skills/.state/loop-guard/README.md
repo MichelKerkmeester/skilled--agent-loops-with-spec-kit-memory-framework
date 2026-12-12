@@ -5,7 +5,7 @@ trigger_phrases:
   - "deep loop guard state"
   - "loop dispatch warnings"
   - "loop guard archive"
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # Deep Loop Guard Runtime State
@@ -57,7 +57,7 @@ The guard fails open on missing registry data, unreadable state and unexpected a
 
 ## 4. RELATED SKILL WORKFLOW
 
-[`system-deep-loop`](../../system-deep-loop/SKILL.md) routes deep research and deep review workflows to their registered mode packets. The research and review modes use the shared runtime's graph-backed convergence backend. Each mode packet owns its own iteration, state and artifact contract.
+[`system-deep-loop`](../../system-deep-loop/SKILL.md) routes deep research, deep review and loop workflows to their registered mode packets. The research and review modes use the shared runtime's graph-backed convergence backend, and the loop mode uses its packet-owned `loop.cjs` runner. Each mode packet owns its own iteration, state and artifact contract.
 
 The dispatch guard protects the handoff into those workflows. The parent `/deep:*` commands own iteration state and convergence for `deep-research` and `deep-review`. Their iteration prompts carry a bounded iteration marker, so those dispatches remain command-driven and do not increase the non-command-driven count. A caller outside that command path may make one bounded handoff. Repeated handoffs produce an auditable warning and can be rejected when the operator enables rejection.
 

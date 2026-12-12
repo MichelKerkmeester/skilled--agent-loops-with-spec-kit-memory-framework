@@ -1,0 +1,32 @@
+{
+  "level": "2",
+  "specFolder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/009-review-remediation",
+  "description": "The loop mode shipped with four confirmed P1 defects in its own behavior",
+  "keywords": [
+    "loop",
+    "mode",
+    "shipped",
+    "four",
+    "confirmed",
+    "defects",
+    "own",
+    "behavior"
+  ],
+  "lastUpdated": "2026-12-11T14:28:23.716Z",
+  "specId": "009",
+  "folderSlug": "review-remediation",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "002-graph-engineering",
+    "008-dynamic-loop-mode"
+  ],
+  "memorySequence": 5,
+  "memoryNameHistory": [
+    "11-12-26_07-38__planned-phase-009-fix-every-finding-of-the-deep.md",
+    "11-12-26_09-55__built-009-w1-w4-and-t050-t051-with-deepseek-v4-1.md",
+    "11-12-26_12-02__finished-w5-t052-t058-and-verification-t060-t062.md",
+    "11-12-26_15-18__built-t068-to-t076-on-the-deep-loop-cap-grammar.md",
+    "11-12-26_15-28__corrected-the-parent-goal-criterion-6-scope-check.md"
+  ]
+}

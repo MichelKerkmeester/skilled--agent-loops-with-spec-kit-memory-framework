@@ -2,6 +2,13 @@
   "modes": [
     {
       "leaves": [
+        "references/loop-contract.md"
+      ],
+      "packet": "deep-loop",
+      "workflowMode": "loop"
+    },
+    {
+      "leaves": [
         "assets/deep-research-config.json",
         "assets/deep-research-dashboard.md",
         "assets/deep-research-strategy.md",

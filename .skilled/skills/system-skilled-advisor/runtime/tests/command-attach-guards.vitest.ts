@@ -660,7 +660,7 @@ describe('command attach on a deep-loop prompt', () => {
   });
 
   it.each([
-    'run a deep loop on the routing code',
+    'explain how the deep loop handles a routing-code request',
     'run 5 iterations of research and review on the parser',
     'how does the deep loop decide to stop?',
     'do a thorough review of the release packet',
@@ -1002,31 +1002,28 @@ describe('deferred mode cues past a refused loop phrase', () => {
   it.each([
     'skip the deep research and just answer',
     'run 5 iterations of research and review on the parser',
-    'run a deep loop on the routing code',
+    "don't run a deep loop on the routing code, just summarize the code",
   ])('still leaves the deferred route without a command on "%s"', (prompt) => {
     expect(attachCommand('system-deep-loop', { action: 'defer' }, prompt)).toBeUndefined();
   });
 });
 
-// "deep loops" is the hub's own name in the plural, so it names a loop without
-// naming a mode any more than the singular does. The deferred route then keeps
-// the reader's choice, as the hub's disambiguation contract requires, and serves
-// whichever mode a routed route names. A prompt that does name a mode answers for
-// that mode in either route shape, so the two shapes cannot disagree.
-describe('a plural loop name that names no mode', () => {
+// "Deep loop" names the bounded mode, so singular and plural asks serve the loop
+// command even when the scorer picked a different deep-loop mode.
+describe('deep loop asks name the bounded loop mode', () => {
   it.each([
     'run two deep loops on the cache layer',
     'run a deep loop on the cache layer',
     'run two deep loops on the cache layer and one more on the parser',
-  ])('leaves the deferred route without a command on "%s"', (prompt) => {
-    expect(attachCommand('system-deep-loop', { action: 'defer' }, prompt)).toBeUndefined();
+  ])('offers /deep:loop on the deferred route for "%s"', (prompt) => {
+    expect(attachCommand('system-deep-loop', { action: 'defer' }, prompt)).toBe('/deep:loop');
   });
 
   it.each([
     ['review', 'run two deep loops on the cache layer'],
     ['research', 'run two deep loops on the cache layer'],
-  ])('serves the %s route a mode-neutral ask leaves the caller: %s', (mode, prompt) => {
-    expect(attachCommand('system-deep-loop', SINGLE(mode), prompt)).toBe(`/deep:${mode}`);
+  ])('serves the bounded loop from the %s route: %s', (mode, prompt) => {
+    expect(attachCommand('system-deep-loop', SINGLE(mode), prompt)).toBe('/deep:loop');
   });
 
   // Naming the mode anywhere in the ask settles it, so a plural ask that carries
@@ -1190,15 +1187,15 @@ describe('more than one typed command', () => {
   });
 
   it.each([
-    ['research', 'run a deep loop on the cache layer', '/deep:research'],
+    ['research', 'run a deep loop on the cache layer', '/deep:loop'],
     ['review', 'run 5 iterations of deep research on vector indexes', '/deep:research'],
   ])('keeps a %s route the ask supports: %s', (mode, prompt, command) => {
     expect(attachCommand('system-deep-loop', SINGLE(mode), prompt)).toBe(command);
   });
 
   it.each([
-    'run a deep loop to fix the research loop config',
-    'run a deep loop checking that the build passes',
+    'fix the research loop config used by the deep loop',
+    'run the build check and confirm that it passes',
   ])('leaves a deferred route without a command when only a subject or no defect is named: %s', (prompt) => {
     expect(attachCommand('system-deep-loop', { action: 'defer' }, prompt)).toBeUndefined();
   });

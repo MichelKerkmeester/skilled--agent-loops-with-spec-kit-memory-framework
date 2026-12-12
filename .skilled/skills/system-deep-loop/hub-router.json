@@ -1,10 +1,10 @@
 {
   "skill": "system-deep-loop",
-  "version": "2.2.2.0",
+  "version": "2.3.0.3",
   "routerPolicy": {
     "defaultMode": null,
     "ambiguityDelta": 1,
-    "tieBreak": ["research", "review"],
+    "tieBreak": ["research", "review", "loop"],
     "outcomes": {
       "single": "one dominant deep-loop intent routes to one mode",
       "orderedBundle": "clearly separate deep-loop intents route to an ordered mode list",
@@ -27,6 +27,11 @@
       "weight": 4,
       "classes": ["review-aliases"],
       "resources": ["deep-review/SKILL.md"]
+    },
+    "loop": {
+      "weight": 4,
+      "classes": ["loop-aliases"],
+      "resources": ["deep-loop/SKILL.md"]
     }
   },
   "vocabularyClasses": {
@@ -35,6 +40,9 @@
     },
     "review-aliases": {
       "keywords": ["deep-review", "deep review", "before running deep review", "review request", "review loop", "iterative review loop", "severity weighted findings", "convergence review", "release-readiness", "deep-review wave", "release readiness", "deep review of", "iterative review", "severity findings", "review convergence", "audit the diff", "findings stop changing", "review target", "sub-targets"]
+    },
+    "loop-aliases": {
+      "keywords": ["deep loop mode", "/deep:loop", "dynamic loop", "loop mode", "bounded loop", "loop contract", "loop.md", "build a loop", "on the fly loop", "rotation loop", "graph loop", "verified loop"]
     },
     "hub-identity": {
       "keywords": ["system-deep-loop", "deep-loop-workflows", "deep loop workflows", "deep loop workflow", "depth-capped frontier"]

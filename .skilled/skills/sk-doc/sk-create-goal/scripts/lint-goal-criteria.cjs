@@ -18,6 +18,11 @@ const {
   LOG_ANCHOR
 } = require(path.resolve(__dirname, '../../../../../.skilled/hooks/goal/lib/goal-slice.cjs'));
 
+const {
+  LOOP_EXIT_PATTERN,
+  findLoopCap
+} = require(path.resolve(__dirname, '../../../system-deep-loop/deep-loop/scripts/loop-patterns.cjs'));
+
 // ─────────────────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
 // ─────────────────────────────────────────────────────────────────────────────
@@ -59,21 +64,9 @@ const RULE5_UNNAMED_PATTERNS = [
 // end clean is not a loop. A bare "loop" is not a repeat word: "a /deep:review
 // loop" names the command, not a rerun of it.
 const LOOP_REPEAT_PATTERN = /\b(?:until|again|re-?runs?|re-?run|re-?reviews?|repeat(?:s|ed)?|continues?|each round|every round)\b/iu;
+// A goal Decisions row "Loop: <shape>" declares a loop.
+const LOOP_DECISION_PATTERN = /\bLoop:\s*(?:list|rotation|graph)\b/iu;
 const LOOP_CLEAN_PATTERN = /\b(?:0|zero|no)\s+(?:active\s+|open\s+|remaining\s+)?P[01]\b|\b(?:round|review|pass)\b[^.]{0,30}\bclean\b/iu;
-
-// A loop cap must count rounds or generations. An iteration count limits one
-// run, not how often the run repeats, so it never satisfies the cap.
-const NUMBER_WORD = '(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|(?:twenty|thirty)-(?:one|two|three|four|five|six|seven|eight|nine))';
-const LOOP_UNIT = '(?:review\\s+)?(?:rounds?|generations?|re-?reviews?|re-?runs?|passes|cycles)';
-const LOOP_CAP_PATTERNS = [
-  new RegExp('\\b(?:at most|no more than|up to|maximum of|cap(?:ped)? (?:at|of))\\s+' + NUMBER_WORD + '\\s+' + LOOP_UNIT + '\\b', 'iu'),
-  new RegExp('\\b' + NUMBER_WORD + '\\s+' + LOOP_UNIT + '\\s+at most\\b', 'iu'),
-  new RegExp('\\b(?:round|generation|pass)\\s+' + NUMBER_WORD + '\\s+is\\s+the\\s+(?:last|final)\\b', 'iu'),
-  /\b(?:round|generation) cap\b/iu
-];
-
-// The exit a loop takes when it stops making progress, keeping what is left.
-const LOOP_EXIT_PATTERN = /\bno[- ]progress\b|\bstall(?:s|ed)?\b|\bfollow-?ups?\b|\b(?:stops?|halts?) and (?:asks?|escalates?|reports?)\b|\bremaining findings (?:go|are reported|are recorded)\b|\bthe review stops\b/iu;
 
 const LOOP_GAP_CAP = 'round cap';
 const LOOP_GAP_EXIT = 'no-progress exit';
@@ -278,12 +271,14 @@ function getLoopScanIndexes(lines) {
 }
 
 /**
- * Flag every review or remediation loop in a goal's durable Decisions and
- * Completion Criteria that runs until zero active P0 or P1 without a round
- * cap and an explicit no-progress exit. The cap and the exit may sit on any
- * line of those two sections, because a goal often states them in a separate
- * criterion. Quoted and backticked text is masked first, so an example of the
- * unsafe wording is not itself flagged, and the volatile log is never read.
+ * Flag two loop shapes in a goal's durable Decisions and Completion Criteria:
+ * a line that repeats a review or remediation pass until zero active P0 or P1,
+ * and a Decisions row that contains `Loop:` followed by `list`, `rotation` or
+ * `graph`. Either shape needs a round cap and an explicit no-progress exit.
+ * The cap and the exit may sit on any line of those two sections, because a
+ * goal often states them in a separate criterion. Quoted and backticked text
+ * is masked first, so an example of the unsafe wording is not itself flagged,
+ * and the volatile log is never read.
  *
  * @param {string} content - Raw goal.md content.
  * @returns {{ findings: Array<{ line: number, missing: string[] }>, error: string | null }} One finding per loop line with the gaps it leaves, or an empty list and the read error.
@@ -305,11 +300,13 @@ function readLoopCapFindings(content) {
     text: maskNamedText(lines[index])
   }));
   const loops = scanned.filter(
-    (entry) => LOOP_REPEAT_PATTERN.test(entry.text) && LOOP_CLEAN_PATTERN.test(entry.text)
+    (entry) =>
+      (LOOP_REPEAT_PATTERN.test(entry.text) && LOOP_CLEAN_PATTERN.test(entry.text)) ||
+      LOOP_DECISION_PATTERN.test(entry.text)
   );
   if (loops.length === 0) return { findings: [], error: null };
 
-  const hasCap = scanned.some((entry) => LOOP_CAP_PATTERNS.some((pattern) => pattern.test(entry.text)));
+  const hasCap = scanned.some((entry) => findLoopCap(entry.text) !== null);
   const hasExit = scanned.some((entry) => LOOP_EXIT_PATTERN.test(entry.text));
   const missing = [];
   if (!hasCap) missing.push(LOOP_GAP_CAP);

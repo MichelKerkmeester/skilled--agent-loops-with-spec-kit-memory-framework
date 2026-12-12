@@ -1,0 +1,117 @@
+{
+  "topic": "Mine past graph-engineering research and its context repositories for teachings, ideas and logic that improve the /deep:loop mode of system-deep-loop through SMALL changes to its contract (.skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md), its runner (.skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs: check, next, record, status; never spawns; one writer per worktree; verify-required closure; packet and worktree binding; stops blocked, done, no_progress, capped, continue) or its command (.skilled/commands/deep/loop.md and .skilled/commands/deep/assets/deep-loop.yaml). The mode stores a goal.md Loop: row (list, rotation or graph, a round cap, a no-progress exit), a loop.md table (id, after, executor, mutates, evidence bar, verify, optional repeat: line) and an append-only loop-state.jsonl. Known gaps: G1 a list cannot carry a hidden prerequisite; G2 no nested or child convergence loop; G3 cap and no-progress apply only to rotations and one failed row blocks with no retry budget; G4 record trusts a self-reported verify command and exit code that need not match the declared verify; G5 nothing records a dispatched item, so a crash or second session can double-dispatch; G6 state rows carry no contract fingerprint, so a loop.md edit silently changes old rows; G7 evidence bar and findings are unchecked free text; G8 the only budget is a round cap; G9 the operator writes the goal row and table by hand and status shows counts, not open items. The ten research questions and the gap analysis are in specs/system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/007-graph-teachings-research/spec.md (Design Analysis and Research Plan). OPERATOR PRIORITIES: weigh every candidate on operator UX (fewer steps, clearer output, less hand authoring), automation (the loop drafts, runs and stops itself), reliability (correct stops, no lost or wrong state, safe repair) and effectiveness (real loops finish better). ANTI-OVERENGINEERING RULE: overengineering is a reason to reject. Adopt a teaching only when a small change to loop-contract.md, loop.cjs or the command delivers its value; a new file, layer, schema or dependency needs a concrete failure it prevents in our loops; prefer deleting or simplifying over adding. Authority planes, event-sourced ledgers, belief settlement, policy compilers and the P1-P8 schemas are rejected by default unless a small slice earns its place, and each rejection names the cheaper alternative. Every recommendation states a rough cost in lines or files, a four-axis rating and an adopt-now, adopt-later or reject verdict. SOURCES TO MINE, both required: (1) tracked studies in this worktree under specs/system-deep-loop/loop-architecture/002-graph-engineering/: context-index.md, handover.md, 001-agent-swarms, 002-graphene-main, 003-graph-arch, 004-graph-engineering-master, 005-noaa-paper-and-blog-theory, 006-cross-study-integration (each has research/findings-plain-language.md, research/research.md and from 002 research/verification-deepseek-v4-pro.md), 007-expansive-depth-mode and reference/01..05; (2) the gitignored context repositories that exist only in the primary checkout, read in place by absolute path with Bash (rg, sed -n, head), because file tools are confined to the worktree: /Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-deep-loop/loop-architecture/002-graph-engineering/context/ with agent-swarms, blog-posts, graph-arch, graph-engineering-master, graphene-main and research-paper. Never copy, edit or write anything in the context repositories; skip node_modules. Cite every claim as [SOURCE: path:line] and read the line before citing it. Across the run, cite all six studies and the context repositories. GATE 3 IS PRE-RESOLVED to specs/system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/007-graph-teachings-research; write only the iteration artifacts inside its research/ folder and never edit any other file.",
+  "maxIterations": 20,
+  "convergenceThreshold": 0.05,
+  "antiConvergence": {
+    "minIterations": 3,
+    "convergenceMode": "default",
+    "depthMode": "default",
+    "stopPolicy": "fail-closed",
+    "divergent": {}
+  },
+  "expansiveDepth": {
+    "maxDepth": 3,
+    "maxChildrenPerNode": 6,
+    "budgetSplit": {
+      "depth1": 0.5,
+      "depth2": 0.35,
+      "depth3": 0.15
+    },
+    "maxFrontierNodes": null
+  },
+  "stuckThreshold": 3,
+  "maxDurationMinutes": 240,
+  "maxToolCallsPerIteration": 24,
+  "maxMinutesPerIteration": 10,
+  "progressiveSynthesis": true,
+  "specFolder": "specs/system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/007-graph-teachings-research",
+  "createdAt": "2026-12-10T21:00:03Z",
+  "status": "initialized",
+  "executionMode": "auto",
+  "executor": {
+    "kind": "cli-opencode",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "reasoningEffort": "max",
+    "serviceTier": null,
+    "sandboxMode": "workspace-write",
+    "timeoutSeconds": 1200
+  },
+  "lineage": {
+    "sessionId": "2026-12-10T21:00:03Z",
+    "parentSessionId": null,
+    "lineageMode": "completed-continue",
+    "allowedModes": [
+      "new",
+      "resume",
+      "restart",
+      "completed-continue"
+    ],
+    "deferredModes": [
+      "fork"
+    ],
+    "generation": 1,
+    "continuedFromRun": 10
+  },
+  "reducer": {
+    "enabled": true,
+    "version": "1.0",
+    "registryFile": "research/findings-registry.json",
+    "dashboardFile": "research/deep-research-dashboard.md",
+    "strategyFile": "research/deep-research-strategy.md",
+    "machineOwnedSections": [
+      "key-questions",
+      "answered-questions",
+      "what-worked",
+      "what-failed",
+      "exhausted-approaches",
+      "ruled-out-directions",
+      "divergence-frontier",
+      "next-focus"
+    ]
+  },
+  "capabilityMatrixPath": ".skilled/skills/system-deep-loop/deep-research/assets/runtime-capabilities.json",
+  "capabilityMatrixDocPath": ".skilled/skills/system-deep-loop/deep-research/references/guides/capability-matrix.md",
+  "runtimeCapabilityResolver": ".skilled/skills/system-deep-loop/deep-research/scripts/runtime-capabilities.cjs",
+  "reducerScriptPath": ".skilled/skills/system-deep-loop/deep-research/scripts/reduce-state.cjs",
+  "pauseSentinelPath": "research/.deep-research-pause",
+  "archiveRoot": "research_archive",
+  "migrationWindowDays": 28,
+  "fileProtection": {
+    "deep-research-config.json": "immutable",
+    "deep-research-state.jsonl": "append-only",
+    "deep-research-strategy.md": "mutable",
+    "deep-research-dashboard.md": "auto-generated",
+    "findings-registry.json": "auto-generated",
+    "iteration-*.md": "write-once",
+    "research/research.md": "mutable"
+  },
+  "_optimizerManaged": {
+    "description": "Fields managed by the offline loop optimizer (042.004). See optimizer-manifest.json for the canonical tunable/locked field registry.",
+    "manifestPath": ".skilled/skills/system-spec-kit/runtime/cli/optimizer/optimizer-manifest.json",
+    "tunableFields": [
+      "convergenceThreshold",
+      "stuckThreshold",
+      "maxIterations"
+    ],
+    "lockedFields": [
+      "lineage",
+      "reducer",
+      "fileProtection",
+      "sessionId",
+      "status",
+      "antiConvergence.convergenceMode",
+      "antiConvergence.depthMode",
+      "antiConvergence.stopPolicy"
+    ],
+    "promotionMode": "advisory-only"
+  },
+  "minIterations": 3,
+  "stopPolicy": "max-iterations",
+  "resource_map_present": false,
+  "resource_map": {
+    "emit": true
+  },
+  "nextRunAt": null,
+  "remainingDelayMs": null,
+  "minIdeaObservations": 2
+}

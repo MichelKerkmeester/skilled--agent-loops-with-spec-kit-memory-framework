@@ -489,6 +489,11 @@ describe('Gate 3 classifier — satisfaction and spec-folder binding validation'
     expect(result.writeBoundary).toBe(VALID_SPEC_FOLDER);
   });
 
+  it('triggers Gate 3 for a plain /deep:loop invocation', () => {
+    const result = classifyPrompt('/deep:loop specs/123-x :auto');
+    expect(result.triggersGate3).toBe(true);
+  });
+
   it('does not satisfy an autonomous triggered prompt without a bound spec folder', () => {
     const result = classifyPrompt('/deep:review :auto', {
       executionMode: 'AUTONOMOUS',

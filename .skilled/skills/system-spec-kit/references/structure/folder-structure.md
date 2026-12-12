@@ -8,7 +8,7 @@ trigger_phrases:
   - "scratch folder usage"
 importance_tier: normal
 contextType: general
-version: 1.6.16.0
+version: 1.6.17.0
 ---
 
 # Folder Structure Reference
@@ -302,6 +302,14 @@ Deep-research and deep-review artifacts (iterations, deltas, prompts, state logs
 **Forbidden:** creating or continuing child-phase research/review packets under an ancestor/root spec's `research/` or `review/` folder.
 
 **See also:** `system-deep-loop/deep-research/references/protocol/loop-protocol.md`, `system-deep-loop/deep-review/references/protocol/loop-protocol.md`, and the `step_resolve_artifact_root` block in `.skilled/commands/deep/assets/deep-research.yaml`.
+
+### loop.md and loop-state.jsonl (loop files)
+
+A packet that runs `/deep:loop` keeps its loop beside `goal.md`. A `Loop:` row in the goal's Decisions table declares the shape, the round cap and the no-progress exit. The items live in `loop.md`, and the runner appends one JSON line per result to `loop-state.jsonl`. Both files sit at the root of the packet, phase or child that owns the work.
+
+`loop.md` opens with a frontmatter block that carries `title`, `description`, `trigger_phrases`, `importance_tier` and `contextType`, because strict validation fails a packet markdown file without one. Only `loop.cjs` writes `loop-state.jsonl`.
+
+**See also:** `system-deep-loop/deep-loop/references/loop-contract.md`.
 
 ---
 

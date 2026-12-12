@@ -1,0 +1,33 @@
+{
+  "level": "1",
+  "specFolder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/002-contract",
+  "description": "No contract exists for a loop whose shape is chosen per run, so every hand-rolled loop invents its own record",
+  "keywords": [
+    "contract",
+    "exists",
+    "loop",
+    "whose",
+    "shape",
+    "chosen",
+    "per",
+    "run",
+    "every",
+    "hand-rolled",
+    "invents",
+    "own",
+    "record"
+  ],
+  "lastUpdated": "2026-12-11T09:25:36.506Z",
+  "specId": "002",
+  "folderSlug": "contract",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "002-graph-engineering",
+    "008-dynamic-loop-mode"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "10-12-26_19-18__operator-said-go-build-phases-002-006-approved.md"
+  ]
+}

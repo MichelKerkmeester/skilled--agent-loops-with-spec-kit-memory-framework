@@ -8,7 +8,7 @@ trigger_phrases:
   - "quick troubleshooting lookup"
 importance_tier: normal
 contextType: general
-version: 1.6.12.0
+version: 1.6.13.0
 ---
 
 # Quick Reference - Commands, Checklists & Troubleshooting
@@ -121,6 +121,7 @@ If the runtime does not surface command menus clearly, use this compact command 
 **Deep-loop workflow commands**
 - `/deep:research` - run iterative research before planning
 - `/deep:review` - run iterative review and finding synthesis
+- `/deep:loop` - build and run a bounded, verified loop in the packet that owns the work
 
 **Memory commands**
 - `/speckit:save` - write the current session context into the packet's continuity documents

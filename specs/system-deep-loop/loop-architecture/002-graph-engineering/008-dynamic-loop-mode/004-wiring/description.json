@@ -1,0 +1,23 @@
+{
+  "level": "1",
+  "specFolder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/004-wiring",
+  "description": "The runner exists but no request or command can reach it",
+  "keywords": [
+    "runner",
+    "exists",
+    "request",
+    "command",
+    "reach"
+  ],
+  "lastUpdated": "2026-12-11T09:25:36.574Z",
+  "specId": "004",
+  "folderSlug": "wiring",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "002-graph-engineering",
+    "008-dynamic-loop-mode"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

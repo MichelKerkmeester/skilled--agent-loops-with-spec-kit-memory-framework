@@ -6,7 +6,7 @@ trigger_phrases:
   - "goal conformance checker"
   - "goal template parity test"
   - "goal criteria lint"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # sk-create-goal scripts: goal checker and criteria lint
@@ -17,7 +17,7 @@ version: 1.0.4.0
 
 `scripts/` holds the read-only checker the mode runs before it hands off an authored or revised `goal.md`. It catches five things the system-spec-kit validator does not catch on its own: a phase child with no binding row, leftover template placeholders, a criterion count outside three to seven, a parent over the 4,000-character durable budget and a stray `---` line that closed the frontmatter early.
 
-Beside it sits a criteria lint. Its rules 4 and 5, which the checker does not test, are advisory: each criterion self-contained and checkable without opening another file. Its loop-cap rule is blocking: a review loop that runs until zero P0 or P1 must name a round cap and a no-progress exit.
+Beside it sits a criteria lint. Its rules 4 and 5, which the checker does not test, are advisory: each criterion self-contained and checkable without opening another file. Its loop-cap rule is blocking: a review loop that runs until zero P0 or P1, and a Decisions row that contains `Loop:` followed by `list`, `rotation` or `graph`, must each name a round cap and a no-progress exit.
 
 Current state:
 
@@ -51,7 +51,7 @@ scripts/
 | File | Responsibility |
 |---|---|
 | `check-goal.cjs` | Runs the five named checks on one packet, or on every active goal with `--all`. Exports `CHECKS`, `checkMissingBindingRows`, `checkPlaceholders`, `checkCriteriaCount`, `checkParentBudget`, `checkFrontmatterFence`, `checkGoalPacket` and `scanCorpus`. |
-| `lint-goal-criteria.cjs` | Lints the criteria of one packet, or of every active goal with `--all`, for rules 4 and 5. Skips `z_archive` and counts `scratch` goals apart. Also flags a review loop with no round cap or no-progress exit in the Decisions and Completion Criteria. Prints counts and flagged lines, or JSON with `--json`. Exits 1 when a `loop_cap` row exists, otherwise 0. |
+| `lint-goal-criteria.cjs` | Lints the criteria of one packet, or of every active goal with `--all`, for rules 4 and 5. Skips `z_archive` and counts `scratch` goals apart. Also flags a review loop with no round cap or no-progress exit, and a Decisions row that contains `Loop:` followed by `list`, `rotation` or `graph` with no cap or exit, in the Decisions and Completion Criteria. Prints counts and flagged lines, or JSON with `--json`. Exits 1 when a `loop_cap` row exists, otherwise 0. |
 | `tests/check-goal.test.cjs` | Proves the positive fixture passes every check, each negative fixture fails only its named check, and an unfilled copy of each asset template fails the placeholder check. |
 | `tests/lint-goal-criteria.test.cjs` | Holds each rule to its pass and fail cases, the walker to its scratch and archive exclusions, the loop-cap rule to real loop wording, the parser to the checker's criteria count and the command line to its exit codes. |
 | `tests/template-parity.test.cjs` | Fails when an asset template's fixed text drifts from `goal.md.tmpl` at that template's level. |

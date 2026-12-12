@@ -1,17 +1,19 @@
 ---
 title: "system-deep-loop"
-description: "The advisor-routable hub for the active deep-loop workflow families over a nested runtime/ layer."
+description: "The advisor-routable hub for research, review and bounded workflow loops, with shared runtime support for research and review."
 trigger_phrases:
   - "system deep loop"
   - "deep loop workflows"
   - "deep research review"
+  - "loop mode"
+  - "/deep:loop"
   - "deep-loop hub routing"
-version: 1.6.14.0
+version: 1.6.15.0
 ---
 
 # system-deep-loop
 
-> Run iterative research or an iterative code review as a loop that keeps its state on disk and stops on a convergence signal.
+> Run research, review and bounded workflows in loops with state on disk and clear stop conditions.
 
 ---
 
@@ -21,26 +23,30 @@ version: 1.6.14.0
 
 | Aspect | What it delivers |
 |---|---|
-| **Use it for** | Multi-round research or a multi-pass review. Each round builds on what the round before it found |
-| **Invoke with** | `Skill(system-deep-loop)` with a mode hint. A `/deep:*` command such as `/deep:research` or `/deep:review` also reaches it |
-| **Works on** | A research topic with web or code sources. A review target such as a spec folder or a file set |
-| **Produces** | The selected mode's artifacts and convergence state under the target spec folder, such as `research/research.md` or `review/review-report.md` |
+| **Use it for** | Iterative research, iterative review or a bounded goal-driven workflow |
+| **Invoke with** | `Skill(system-deep-loop)` with a mode hint or `/deep:research`, `/deep:review` and `/deep:loop` |
+| **Works on** | Research topics, review targets and packet-owned workflow items |
+| **Produces** | Mode artifacts and state under the target spec folder, including loop contract and state files |
 
 ### What It Does
 
-`system-deep-loop` is one routing hub for two active loops. A request for iterative investigation goes to the `deep-research/` packet, which writes `research/research.md` under the target spec folder. A request for an iterative audit or a release-readiness verdict goes to `deep-review/`, which writes `review/review-report.md` and returns a verdict. Each packet owns its convergence math, state files, artifacts and tool guards. The shared `runtime/` beneath both modes holds executor config, prompt-pack rendering, atomic state, the coverage graph and the frontier node store behind `--depth-mode=expansive`.
+`system-deep-loop` routes three active workflow modes. A request for iterative investigation goes to the `deep-research/` packet, which writes `research/research.md` under the target spec folder. An iterative audit or release-readiness request goes to `deep-review/`, which writes `review/review-report.md` and returns a verdict. A bounded goal-driven workflow goes to `deep-loop/`, which keeps its contract and state beside the goal that owns the work. The research and review packets use the shared `runtime/` for executor config, prompt rendering, atomic state, the coverage graph and the frontier node store behind `--depth-mode=expansive`.
+
+### The Loop Mode
+
+`/deep:loop` builds a bounded workflow from a `Loop:` decision in `goal.md` and an item table in `loop.md`. Its [contract](./deep-loop/references/loop-contract.md) defines list, rotation and graph shapes. The [runner](./deep-loop/scripts/loop.cjs) checks the contract, returns ready work, records results in `loop-state.jsonl` and reports stop status. The assistant dispatches work and runs each item's verification command.
 
 One-shot retrieval belongs to `@context`. Implementation planning belongs to `/speckit:plan`. A single-pass review belongs to the code-review mode in `sk-code`.
 
 ### Why This Skill Exists
 
-A deep-loop request can mean outward investigation or inward audit. The two loops share the same `runtime/` and the same append-only state path. One hub gives the family a single entry point, so the same request reaches the loop that owns it without a guess. The two packets still keep their own contracts, so one entry does not flatten the modes into one.
+Research discovers sources. Review converges findings. A workflow loop orders tasks and checks progress. The three mode packets keep those contracts separate under one entry point.
 
 ---
 
 ## 2. QUICK START
 
-**Step 1: Invoke it.** Run `Skill(system-deep-loop)` with a mode hint such as `research: <request>`. You can also call `/deep:research` or `/deep:review`. Every surface reaches the same packet.
+**Step 1: Invoke it.** Run `Skill(system-deep-loop)` with a mode hint such as `research: <request>` or `loop: <request>`. You can also call `/deep:research`, `/deep:review` or `/deep:loop`. Each surface reaches the packet that owns the selected mode.
 
 **Step 2: Check where a request routes.**
 
@@ -56,7 +62,7 @@ Expected output: one JSON decision with `"action":"route"` and a target where `"
 
 ## 3. HOW IT WORKS
 
-Routing runs in two stages. Stage one picks the mode: the hub scores the request against the vocabulary classes in `hub-router.json`. The winning `workflowMode` selects one entry in `mode-registry.json`. Stage two picks the leaves: `ROUTER.md` maps the request's intent to packet-qualified reference files. Each path resolves to a canonical pair in `leaf-manifest.json`. The packet then runs its loop. It initializes state, dispatches one fresh agent per iteration, checks convergence and synthesizes its artifact. The hub only routes, so per-mode logic stays in the packet.
+Routing runs in two stages. Stage one picks the mode: the hub scores the request against the vocabulary classes in `hub-router.json`. The winning `workflowMode` selects one entry in `mode-registry.json`. Stage two picks the leaves: `ROUTER.md` maps the request's intent to packet-qualified reference files. Each path resolves to a canonical pair in `leaf-manifest.json`. Research and review use the shared runtime to initialize state, dispatch iterations, check convergence and synthesize artifacts. The loop packet follows its own contract and runner. The hub only routes, so per-mode logic stays in the packet.
 
 ```text
                             ┌──────────────────────┐
@@ -65,33 +71,30 @@ Routing runs in two stages. Stage one picks the mode: the hub scores the request
                                        │
                                        ▼
                             ┌──────────────────────┐
-                            │ Hub scores the       │
-                            │ request              │
+                            │ Hub resolves mode    │
+                            │                      │
                             └──────────┬───────────┘
-                                       │
-           ┬───────────────────────────┼───────────────────────────┬
-           ▼ research                  ▼ review                    ▼ no mode
-┌──────────────────────┐    ┌──────────────────────┐    ┌──────────────────────┐
-│ deep-research/       │    │ deep-review/         │    │ defer: ask for       │
-│ packet               │    │ packet               │    │ the mode             │
-└──────────┬───────────┘    └──────────┬───────────┘    └──────────────────────┘
-           │                           │
-           └───────────────────────┐   │
-                                   ▼   ▼
-                            ┌──────────────────────┐
-                            │ runtime/             │
-                            └──────────┬───────────┘
-                                       │
-                                       ▼
-                            ┌──────────────────────┐
-                            │ Artifacts and        │
-                            │ convergence state    │
-                            └──────────────────────┘
+                      ┌───────────────┼───────────────┬─────────────────┐
+                      ▼               ▼               ▼                 ▼
+                   research        review            loop            no mode
+                ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐
+                │deep-research│ │ deep-review │ │  deep-loop  │ │    defer    │
+                │ packet      │ │ packet      │ │ packet      │ │ ask mode    │
+                └─────┬───────┘ └─────┬───────┘ └─────┬───────┘ └─────────────┘
+                      │               │               │
+                      └───────┬───────┘               ▼
+                              ▼                   loop.cjs
+                       ┌────────────┐                 │
+                       │ runtime/   │       goal.md, loop.md,
+                       └─────┬──────┘       loop-state.jsonl
+                             ▼
+                Research and review artifacts
+                    and convergence state
 ```
 
 ### The Three-Tier Discriminator
 
-Every registry entry carries three keys. `workflowMode` is the public mode key. Its values are `research` and `review`. `runtimeLoopType` is the convergence key that `runtime/scripts/convergence.cjs` consumes. The router reads it from the registry rather than inferring it from `workflowMode`. `backendKind` names the backend that runs the mode, `runtime-loop-type` for both active modes. A custom mode would declare an explicit `null` and name its own backend path.
+Every registry entry carries three keys. `workflowMode` is the public mode key, with values `research`, `review` and `loop`. `runtimeLoopType` is the convergence key that `runtime/scripts/convergence.cjs` consumes for research and review. It is `null` for the custom loop backend. The router reads the value from the registry instead of inferring it from `workflowMode`. `backendKind` is `runtime-loop-type` for research and review, and `custom` for loop.
 
 ### One Advisor Identity
 
@@ -103,7 +106,7 @@ Each packet carries no `graph-metadata.json`. The hub root carries the only one,
 
 ### When To Use This Skill
 
-Reach for the hub when a request needs more than one round. Use the research mode for a topic that spans several sources, where each round should shape the next query. Use the review mode for a multi-pass audit of a spec folder or a file set. Use it for a release-readiness verdict. Both modes fit an unattended run, because each keeps its state on disk and checks convergence after every pass. A run can also go wider. `--depth-mode=expansive` keeps a frontier of follow-up questions or sub-targets in the shared runtime, and the loop keeps going while one stays open, within its iteration cap and duration budget. A finished single-executor run can also go further. `--extend=N` reopens it in the same session for N more iterations, `--extend-minutes=M` adds time, and the extension keeps the stop policy the run was created with.
+Reach for the hub when a request needs more than one round. Use research for a topic that spans several sources, where each round shapes the next query. Use review for a multi-pass audit or a release-readiness verdict. Use loop for a bounded workflow with ordered items, verification and an explicit stop condition. Research and review fit an unattended run because each keeps state on disk and checks convergence after every pass. A run can also go wider. `--depth-mode=expansive` keeps a frontier of follow-up questions or sub-targets in the shared runtime, and the loop keeps going while one stays open, within its iteration cap and duration budget. A finished single-executor run can also go further. `--extend=N` reopens it in the same session for N more iterations, `--extend-minutes=M` adds time, and the extension keeps the stop policy the run was created with.
 
 Use `@context` for a one-shot lookup and `/speckit:plan` for implementation planning. A single-pass review belongs to the code-review mode in `sk-code`. A planning council is a separate agent, reached through `/speckit:ai-council`. It is not a mode of this hub.
 
@@ -111,7 +114,7 @@ Use `@context` for a one-shot lookup and `/speckit:plan` for implementation plan
 
 | Skill | Relationship |
 |---|---|
-| `system-spec-kit` | Owns the spec packets, validation and memory continuity that both modes read and write. |
+| `system-spec-kit` | Owns the spec packets, validation and memory continuity that all three modes read and write. |
 | `sk-code` | Its code-review mode handles a single-pass review. The `deep-review/` packet runs the multi-pass loop. |
 
 ---
@@ -120,8 +123,8 @@ Use `@context` for a one-shot lookup and `/speckit:plan` for implementation plan
 
 | What you see | Why | Fix |
 |---|---|---|
-| The compiled route returns `"action":"defer"` | The prompt names no mode, because `routerPolicy.defaultMode` is `null` | Add a mode word such as `deep research` or `deep review`. A mode hint works too. |
-| The loop did not start | The mode was dispatched outside its command, so no workflow owned the state | Run `/deep:research` or `/deep:review`. The command YAML owns state, dispatch and convergence. |
+| The compiled route returns `"action":"defer"` | The prompt names no mode, because `routerPolicy.defaultMode` is `null` | Add a mode word such as `deep research`, `deep review` or `bounded loop`. A mode hint works too. |
+| The loop did not start | The selected workflow was dispatched outside its command | Run the command that owns the mode. `/deep:loop` loads the loop workflow and contract. Its runner checks the packet while the assistant dispatches work. |
 | The drift check reports `registry packet absent from hub index` | This README no longer names a packet folder that `mode-registry.json` registers | Add the folder name with a trailing slash to the README |
 
 ---
@@ -161,6 +164,8 @@ Expected output: `✅ VALID` and `Total issues: 0`.
 | [`ARCHITECTURE.md`](./ARCHITECTURE.md) | Package topology, canonical flows and runtime subsystems |
 | [`deep-research/SKILL.md`](./deep-research/SKILL.md) | The research mode's operating contract |
 | [`deep-review/SKILL.md`](./deep-review/SKILL.md) | The review mode's operating contract |
+| [`deep-loop/SKILL.md`](./deep-loop/SKILL.md) | The bounded loop mode's operating contract |
+| [`deep-loop/references/loop-contract.md`](./deep-loop/references/loop-contract.md) | The loop files, runner commands and stop conditions |
 | [`runtime/README.md`](./runtime/README.md) | The shared runtime surface and its validation commands |
 | [`shared/synthesis/README.md`](./shared/synthesis/README.md) | The shared resource-map render seam |
 | [`manual-testing-playbook/`](./manual-testing-playbook/) | Operator scenarios for hub routing, state discipline and per-mode artifact ownership |

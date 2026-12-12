@@ -1,0 +1,4 @@
+{"executors":[
+{"kind":"cli-opencode","model":"opencode-go/deepseek-v4.1-flash","reasoningEffort":"max","iterations":5,"label":"a-opencode-go","count":1},
+{"kind":"cli-mistral-vibe","model":"deepseek-flash","iterations":5,"label":"b-vibe","count":1}
+],"concurrency":2}

@@ -8,7 +8,7 @@ trigger_phrases:
   - "deep-loop resource map"
 importance_tier: important
 contextType: general
-version: 1.6.14.0
+version: 1.6.15.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -20,7 +20,7 @@ skill_pointer: SKILL.md
 This is system-deep-loop's second-layer (surface) router, first-class at the hub root
 as `ROUTER.md`. The hub selects a
 workflow mode in [`hub-router.json`](hub-router.json) (`research`,
-`review`); this doc
+`review`, `loop`); this doc
 maps a request's deep-loop intent to the exact packet-local leaf resources that
 mode should load. Every path is packet-qualified (`<packet>/references|assets/…`,
 where `<packet>` is the mode's `mode-registry.json` `packet` field) and converts
@@ -39,9 +39,11 @@ emits leaf paths, and this router never re-decides the mode.
   convergence references a `/deep:research` iteration loads.
 - **review leaves** — the deep-review loop protocol, completion criteria, and
   convergence references a `/deep:review` audit loop loads.
+- **loop leaves** — the bounded workflow contract that the `/deep:loop` runner
+  validates and advances.
 
-A bare deep-loop identity term (e.g. "deep loop") names no mode, so it fires no
-intent and falls back to the hub default (disambiguation).
+The unqualified phrase "deep loop" alone names no mode, so it fires no intent
+and falls back to the hub default (disambiguation).
 
 ---
 
@@ -61,7 +63,8 @@ DEFAULT_RESOURCE = []
 
 INTENT_SIGNALS = {
     "RESEARCH":          {"weight": 4, "keywords": ["deep research", "iterative investigation", "research loop", "research summary", "investigate why", "autoresearch", "research convergence", "deep-research", "iterative investigation workflow", "research convergence detection", "iterative-research", "find out everything", "this research run", "follow-up question frontier", "frontier of follow-up questions", "iterative research", "multi-round research"]},
-    "REVIEW":            {"weight": 4, "keywords": ["deep-review", "deep review of", "before running deep review", "review request", "review loop", "iterative review", "severity findings", "release readiness", "review convergence", "audit the diff", "deep review", "iterative review loop", "severity weighted findings", "convergence review", "release-readiness", "deep-review wave", "findings stop changing", "review target", "sub-targets"]}
+    "REVIEW":            {"weight": 4, "keywords": ["deep-review", "deep review of", "before running deep review", "review request", "review loop", "iterative review", "severity findings", "release readiness", "review convergence", "audit the diff", "deep review", "iterative review loop", "severity weighted findings", "convergence review", "release-readiness", "deep-review wave", "findings stop changing", "review target", "sub-targets"]},
+    "LOOP":              {"weight": 4, "keywords": ["deep loop mode", "/deep:loop", "dynamic loop", "loop mode", "bounded loop", "loop contract", "loop.md", "build a loop", "on the fly loop", "rotation loop", "graph loop", "verified loop"]}
 }
 
 RESOURCE_MAP = {
@@ -74,6 +77,9 @@ RESOURCE_MAP = {
         "deep-review/references/protocol/loop-protocol.md",
         "deep-review/references/protocol/completion-criteria.md",
         "deep-review/references/convergence/convergence.md"
+    ],
+    "LOOP": [
+        "deep-loop/references/loop-contract.md"
     ]
 }
 ```
@@ -105,7 +111,7 @@ The hub's detailed routing prose, moved here from `SKILL.md` so the skill body k
 ### Surface Router — per-mode leaf sets
 
 Stage 2 of routing lives in section 3 of this file. It defines three things:
-- The per-mode leaf-intent model: the research loop protocol/state/convergence leaves and the review loop protocol/completion/convergence leaves.
+- The per-mode leaf-intent model: the research loop protocol/state/convergence leaves, the review loop protocol/completion/convergence leaves and the loop contract.
 - The machine-readable `DEFAULT_RESOURCE` / `INTENT_SIGNALS` / `RESOURCE_MAP` block that the deterministic router-replay and benchmarks parse.
 - The how-to-read rules: a dominant intent → one leaf set; near-tied intents → deduped union; no keyword match → hub `defer`, never a silent default to a mode.
 
@@ -122,20 +128,20 @@ The surface layer never re-decides the mode and is not a runtime hub discovery s
 The hub still routes by `workflowMode` through `mode-registry.json` alone.
 
 ### The three-tier discriminator
-- **`workflowMode`** — the public active mode key: `research` and `review`.
+- **`workflowMode`** — the public active mode keys: `research`, `review` and `loop`.
 - **`runtimeLoopType`** — the graph-backed convergence key consumed by `runtime/scripts/convergence.cjs` (validated against active `research|review`). **Explicit `null` for custom backends; never inferred from `workflowMode`.**
-- **`backendKind`** — which backend runs the mode: `runtime-loop-type` (research/review).
+- **`backendKind`** — which backend runs the mode: `runtime-loop-type` (research/review) or `custom` (loop).
 
 ### Routing rule
 ```
 UNKNOWN_FALLBACK_CHECKLIST = [
-    "Confirm whether this is research or review work",
-    "Confirm the target artifact: research.md or a review verdict",
+    "Confirm whether this is research, review or loop work",
+    "Confirm the target artifact: research.md, a review verdict or a loop contract",
     "Confirm the matching /deep:* command or agent type when one is already known",
-    "Confirm the backend expectations: runtimeLoopType (research/review)",
+    "Confirm the backend expectations: runtimeLoopType (research/review) or the custom packet runner",
 ]
 
-classify the request to a workflowMode (dominant deep-loop intent; mode hint like "research: ..." overrides)
+classify the request to a workflowMode (dominant deep-loop intent; mode hint like "research: ...", "review: ..." or "loop: ..." overrides)
 guard mode-registry.json inside SKILL_ROOT and read it as data
 if classifier confidence is low or no mode dominates:
   → return UNKNOWN_FALLBACK with disambiguation_checklist = UNKNOWN_FALLBACK_CHECKLIST
@@ -143,8 +149,9 @@ else:
   → resolve workflowMode from the hint / classified intent (or the /deep:* command / advisor alias)
   → find registry[mode]; if missing, return UNKNOWN_FALLBACK instead of loading a guessed path
   → guard registry[mode].packet/SKILL.md inside SKILL_ROOT and load it only if the packet directory and SKILL.md both exist
-       e.g. registry["research"].packet → system-deep-loop/deep-research/SKILL.md
+       e.g. registry["loop"].packet → system-deep-loop/deep-loop/SKILL.md
   → if registry[mode].runtimeLoopType !== null: backend = convergence.cjs --loop-type <runtimeLoopType>
+  → if registry[mode].backendKind === "custom": use the packet-owned runner contract
 ```
 
 - Before router-driven loads call `load()`, use `_guard_in_skill(relative_path)`.
@@ -153,7 +160,7 @@ else:
 - The fallback must name the unresolved `workflowMode` when known and avoid loading any guessed packet.
   Ask the operator to provide one of the registered modes or the matching `/deep:*` command.
 - Intent classification favors the single dominant active deep-loop mode.
-  A mode hint (`research: ...`, `review: ...`) overrides the classifier.
+  A mode hint (`research: ...`, `review: ...`, `loop: ...`) overrides the classifier.
   The legacy advisor projection maps stay hardcoded and drift-guarded against the registry.
   The command files remain static routers with hardcoded asset/mode routing. Neither resolves from `mode-registry.json` at runtime, but both stay equal to its projection.
 - Per-mode behavior is **not flattened**.

@@ -106,15 +106,14 @@ describe('command attach for a single routed mode', () => {
     const modes = Object.entries(MODE_COMMANDS['system-deep-loop']);
     expect(modes.length).toBeGreaterThan(0);
 
-    // The probe names the loop without naming a mode, because a prompt that names
-    // one mode answers for that mode whichever mode the route picked, and this
-    // case is about the route's own row.
-    const modeNeutralAsk = 'run a deep loop on the parser';
+    // The bounded loop is its own mode, so the ask serves that command from every
+    // route shape even when the scorer picked another deep-loop mode.
+    const boundedLoopAsk = 'run a deep loop on the parser';
 
     for (const [mode, command] of modes) {
       const route = singleRoute(mode);
       expect(attachCommand('system-deep-loop', route, PLAIN_PROMPT), mode).toBeUndefined();
-      expect(attachCommand('system-deep-loop', route, modeNeutralAsk), mode).toBe(command);
+      expect(attachCommand('system-deep-loop', route, boundedLoopAsk), mode).toBe('/deep:loop');
       expect(attachCommand('system-deep-loop', route, `run ${command} for me`), mode).toBe(command);
     }
 
@@ -127,6 +126,7 @@ describe('command attach for a single routed mode', () => {
     const topicOnly: ReadonlyArray<readonly [string, string]> = [
       ['research', 'what is research mode?'],
       ['review', 'how does the review mode work?'],
+      ['loop', 'what does bounded loop mode do?'],
     ];
     for (const [mode, prompt] of topicOnly) {
       expect(MODE_COMMANDS['system-deep-loop'], mode).toHaveProperty(mode);

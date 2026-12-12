@@ -1,12 +1,12 @@
 {
   "skill": "system-deep-loop",
-  "version": "2.2.2.0",
+  "version": "2.3.0.3",
   "resourceContractVersion": 1,
   "description": "Declarative mode registry: the single source of truth for the three-tier discriminator (workflowMode/runtimeLoopType/backendKind) PLUS the advisorRouting projection. The advisor keeps its hardcoded projection maps (Python DEEP_ROUTING_MODE_BY_KEY, TypeScript DEEP_MODE_BY_CANONICAL) in sync with this registry via a CI drift-guard test (maps == registry projection); the advisor does NOT read this file at runtime, which avoids cross-skill import coupling on the advisor hot path.",
   "discriminator": {
     "workflowMode": "Public command/advisor/mode key. Stable identity used in commands, advisor aliases, and this registry. Carried by every mode.",
     "runtimeLoopType": "The graph-backed convergence loop key consumed by runtime/scripts/convergence.cjs. Validated against exactly research|review. NEVER inferred from workflowMode.",
-    "backendKind": "Which backend actually runs the mode: runtime-loop-type (runtime/ convergence)."
+    "backendKind": "Which backend actually runs the mode: runtime-loop-type (runtime/ convergence) or custom (packet-owned execution)."
   },
   "advisorRoutingContract": {
     "routingClass": "How the advisor finds the mode. 'lexical' = weighted-regex scoring in skill_advisor.py AND present in both projection maps. 'alias-fold' = TS DEEP_MODE_BY_CANONICAL only (alias projection, not lexically scored). 'metadata' = resolved by skill membership; no advisor map entry. 'command-bridge' = routed by its /deep:* command, not an advisor map entry.",
@@ -74,6 +74,27 @@
         "routingClass": "lexical",
         "legacyAdvisorId": "deep-review",
         "legacyAliases": ["command-spec-kit-deep-review", "/deep:review", "spec_kit:deep-review", "deep-review", "sk-deep-review"]
+      }
+    },
+    {
+      "workflowMode": "loop",
+      "runtimeLoopType": null,
+      "backendKind": "custom",
+      "packetKind": "workflow",
+      "grandfatheredFolderMismatch": false,
+      "toolSurface": {
+        "allowed": ["Read", "Write", "Edit", "Bash", "Grep", "Glob", "Task"],
+        "forbidden": [],
+        "mutatesWorkspace": true,
+        "bashAllowlist": []
+      },
+      "packet": "deep-loop",
+      "packetSkillName": "deep-loop",
+      "command": "/deep:loop",
+      "agent": null,
+      "aliases": ["dynamic loop", "loop mode", "bounded loop", "loop contract"],
+      "advisorRouting": {
+        "routingClass": "metadata"
       }
     }
   ]

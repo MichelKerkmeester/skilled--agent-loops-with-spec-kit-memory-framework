@@ -1,0 +1,28 @@
+{
+  "level": "2",
+  "specFolder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/010-integration-polish",
+  "description": "`/deep:loop` routes and runs, but three standards still fail on it",
+  "keywords": [
+    "deep",
+    "loop",
+    "routes",
+    "runs",
+    "three",
+    "standards",
+    "still",
+    "fail"
+  ],
+  "lastUpdated": "2026-12-11T18:02:35.146Z",
+  "specId": "010",
+  "folderSlug": "integration-polish",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "002-graph-engineering",
+    "008-dynamic-loop-mode"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "11-12-26_19-02__phase-010-complete-deep-loop-integration-finished.md"
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/007-graph-teachings-research",
+  "spec_folder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/007-graph-teachings-research",
+  "parent_id": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "graph teachings research",
+      "phase 7 graph teachings research",
+      "deep loop improvement research",
+      "graph teachings research plan",
+      "graph teachings research tasks",
+      "graph teachings research goal",
+      "graph teachings research implementation summary",
+      "graph teachings synthesis",
+      "deep loop improvement findings",
+      "graph teachings final synthesis"
+    ],
+    "key_topics": [
+      "graph",
+      "teachings",
+      "research",
+      "phase",
+      "deep",
+      "loop",
+      "improvement",
+      "plan",
+      "tasks",
+      "goal",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      ".skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md",
+      ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs",
+      ".skilled/commands/deep/assets/deep-loop.yaml",
+      "research/steering-wave-2.md",
+      "research/inbox.jsonl",
+      ".skilled/commands/deep/loop.md",
+      "research/synthesis-wave-1.md",
+      "research/deep-research-state.jsonl",
+      "research/synthesis-initial-final.md",
+      "research/final-pass-brief.md",
+      "research/deep-research-config.json",
+      "research/iterations/iteration-001.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "loop-contract.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md",
+        "source": "derived"
+      },
+      {
+        "name": "loop.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "loop.test.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "deep-loop.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/deep/assets/deep-loop.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "steering-wave-2.md",
+        "kind": "doc",
+        "path": "research/steering-wave-2.md",
+        "source": "derived"
+      },
+      {
+        "name": "inbox.jsonl",
+        "kind": "file",
+        "path": "research/inbox.jsonl",
+        "source": "derived"
+      },
+      {
+        "name": "loop.md",
+        "kind": "doc",
+        "path": ".skilled/commands/deep/loop.md",
+        "source": "derived"
+      },
+      {
+        "name": "synthesis-wave-1.md",
+        "kind": "doc",
+        "path": "research/synthesis-wave-1.md",
+        "source": "derived"
+      },
+      {
+        "name": "deep-research-state.jsonl",
+        "kind": "file",
+        "path": "research/deep-research-state.jsonl",
+        "source": "derived"
+      },
+      {
+        "name": "synthesis-initial-final.md",
+        "kind": "doc",
+        "path": "research/synthesis-initial-final.md",
+        "source": "derived"
+      },
+      {
+        "name": "final-pass-brief.md",
+        "kind": "doc",
+        "path": "research/final-pass-brief.md",
+        "source": "derived"
+      },
+      {
+        "name": "deep-research-config.json",
+        "kind": "config",
+        "path": "research/deep-research-config.json",
+        "source": "derived"
+      },
+      {
+        "name": "iteration-001.md",
+        "kind": "doc",
+        "path": "research/iterations/iteration-001.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The `/deep:loop` mode was designed from in-repo evidence only",
+    "created_at": "2026-12-10T20:55:29Z",
+    "last_save_at": "2026-12-10T23:50:50.068Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:1de7c4f32053aaea5a6257bb30e7161dc618744e05ae3b7ec89ca5e69976449a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "bd575f3342c00335ee8f1fdaa4366e8b3c01ad3e6808834370d3726b76ed2415",
+      "plan.md": "d95b5120570f8fc1c38fde7dd94a165d28807627d7e585e9ddc55aa9fd4a4cd2",
+      "tasks.md": "106535f6ede2b88003619b49705288f003d92cf3d0d54e3d221ae28f97343bb6",
+      "implementation-summary.md": "a8c8dd349fba3b67fc454054e7262538aaeab1d6d131930ffc3ce36cad8bf8c1",
+      "research/research.md": "53d3957788d674eb0ae201ed03e84c5f6b982a93f0c32c99eef6836477e92902"
+    },
+    "last_active_at": null
+  }
+}

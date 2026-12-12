@@ -1,0 +1,28 @@
+{
+  "level": "1",
+  "specFolder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/001-research",
+  "description": "The only loop modes are `research` and `review`, both bound to a fixed runtime loop type",
+  "keywords": [
+    "only",
+    "loop",
+    "modes",
+    "research",
+    "review",
+    "bound",
+    "runtime",
+    "type"
+  ],
+  "lastUpdated": "2026-12-11T09:23:43.696Z",
+  "specId": "001",
+  "folderSlug": "research",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "002-graph-engineering",
+    "008-dynamic-loop-mode"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "10-12-26_18-58__deep-research-for-the-dynamic-loop-mode-finished.md"
+  ]
+}

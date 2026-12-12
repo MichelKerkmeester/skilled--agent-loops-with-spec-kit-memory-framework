@@ -452,16 +452,6 @@
       "approvedAt": "2026-06-13"
     },
     {
-      "id": "rr-iter3-132",
-      "corpus": "labeled",
-      "promptHash": "sha256:5d7779286e5c66b55c15f1e959b60ed8ce2ee3203e7bc8961633aa941a750b7f",
-      "gold": "system-spec-kit",
-      "localTop": "sk-code",
-      "nativeTop": "system-deep-loop",
-      "reason": "divergence captured 2026-07-06: local/native routing disagreement (local=sk-code, native=system-deep-loop)",
-      "approvedAt": "2026-07-06"
-    },
-    {
       "id": "rr-iter3-134",
       "corpus": "labeled",
       "promptHash": "sha256:8d71b9e06b68a990f1bca13f6059f2d7c85804bd2ef1a5c0bf1506b1ed92fba4",

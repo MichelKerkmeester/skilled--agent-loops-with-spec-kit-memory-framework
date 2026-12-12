@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "generatedBy": "scripts/command-bridges/derive-command-bridges.cjs",
   "counts": {
-    "commandMetadata": 31,
+    "commandMetadata": 32,
     "doctorRoutes": 36,
-    "generated": 67,
+    "generated": 68,
     "typescriptActive": 51,
     "pythonActive": 57
   },
@@ -623,6 +623,29 @@
       "standalone": false,
       "mutating": "mutates",
       "source": ".skilled/skills/sk-doc/command-metadata.json",
+      "runtime": {
+        "typescript": {
+          "enabled": false
+        },
+        "python": {
+          "enabled": false
+        }
+      }
+    },
+    {
+      "id": "command-deep-loop",
+      "command": "/deep:loop",
+      "skillId": "system-deep-loop",
+      "ownerMode": "loop",
+      "description": "Build and run a bounded, verified loop nested in its packet: list, rotation or graph. Modes :auto, :confirm.",
+      "ownedSignals": [
+        "run a bounded loop nested in a packet",
+        "execute list, rotation or graph work",
+        "verify each loop item before recording it"
+      ],
+      "standalone": false,
+      "mutating": "mutates",
+      "source": ".skilled/skills/system-deep-loop/command-metadata.json",
       "runtime": {
         "typescript": {
           "enabled": false
@@ -3040,6 +3063,15 @@
       "mutating": "mutates",
       "askFirst": [],
       "policy": "start"
+    },
+    {
+      "command": "/deep:loop",
+      "route": null,
+      "mutating": "mutates",
+      "askFirst": [
+        "spend"
+      ],
+      "policy": "ask"
     },
     {
       "command": "/deep:research",
