@@ -7,7 +7,7 @@ trigger_phrases:
   - "which bots are installed"
 importance_tier: normal
 contextType: reference
-version: 1.0.14.0
+version: 1.0.15.0
 ---
 
 # Bot Status and Inbox
@@ -37,7 +37,7 @@ Give the status mode the four read verbs and the flags that change what they sho
 | Command | Shows | Run by the status mode |
 |---------|-------|------------------------|
 | `bots status` | Every installed bot, its last run and delivery, and open needs-you items, read from the status index, then one `listener` line per configured channel and one `quarantined` line per identity and quarantine reason | Yes |
-| `bots status --json` | The same rows as JSON, with a top-level `listeners` array and a last top-level `quarantined` array | Yes |
+| `bots status --json` | The same rows as JSON, with a top-level `listeners` array, a top-level `quarantined` array and a closing `checkout` object that names this checkout's identity and bots | Yes |
 | `bots inbox` | Open and expired needs-you items | Yes |
 | `bots inbox --json` | Open and expired needs-you items as one JSON document | Yes |
 | `bots inbox --all` | Also the answered items, with who answered and the scope, and ` grant <grant-id>` after the scope when a standing grant answered the item | Yes, read only |
@@ -59,7 +59,7 @@ A `bots status` row ends with `branch <name>` when the last run recorded a branc
 
 A `bots status` report also prints one `listener <identity> <channel> up since <instant>` or `listener <identity> <channel> down` line for each channel the identity's `channels/config.json` names, after the bot and item rows. A listener is up while its listen lease names a process that is alive and started since boot, and `since` is the instant that lease took. A listener job is a channel's, not a bot's, so it never shows as a bot row. `bots status --json` carries the same facts in a top-level `listeners` array of `{identity, channel, state, since}`, where `state` is `up` or `down` and `since` is `null` while it is down.
 
-After the listener lines and before the notes, the report prints one line per identity and quarantine reason, tab-separated: `quarantined <identity> <reason> <count> <id,id,...>`. A reason file that does not read groups under `reason-unreadable`. `bots status --json` carries the same facts in a last top-level `quarantined` array of `{identity, reason, count, requestIds}`.
+After the listener lines and before the notes, the report prints one line per identity and quarantine reason, tab-separated: `quarantined <identity> <reason> <count> <id,id,...>`. A reason file that does not read groups under `reason-unreadable`. `bots status --json` carries the same facts in a top-level `quarantined` array of `{identity, reason, count, requestIds}`, followed by the `checkout` object.
 
 A `bots inbox` item line carries three columns after the bot id: the grant's kind, its rung and its scope. A scope not yet granted reads `-`, and an item with no grant reads `-` in all three. For example:
 

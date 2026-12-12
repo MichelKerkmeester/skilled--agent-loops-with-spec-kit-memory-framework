@@ -1,7 +1,7 @@
 ---
 title: "skilled-bot-execution"
 description: "Run mode of system-skilled-bots: run, queue, drain or answer a bot, chat, link a channel and write memory or a skill proposal."
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # skilled-bot-execution
@@ -27,7 +27,7 @@ The run mode is the one mode that starts an executor. A run dispatches a real ex
 
 ## 2. VERBS
 
-The mode runs eight verbs. Each takes `--repo <path>` for the consumer checkout.
+The mode runs twelve verbs. Each takes `--repo <path>` for the consumer checkout.
 
 ```text
 bots run <id> --repo <path>
@@ -38,11 +38,15 @@ bots remember <fact> [--bot <id>] [--type <type>] --repo <path>
 bots skill propose <run-id> [--name <skill-name>] --repo <path>
 bots chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>] --repo <path>
 bots channel <action> --repo <path>
+bots grants list [--json] --repo <path>
+bots grants revoke <grant-id> --repo <path>
+bots workflow approve <workflow-id> [--json] --repo <path>
+bots stop <bot> --repo <path>
 ```
 
 `bots run` starts one bot now, in the shared checkout or, for a bot whose isolation is `worktree`, in its own worktree. `bots enqueue` queues one request, and an event sent twice is a duplicate. `bots drain` claims every queued request once and routes each outcome. `bots answer` answers a needs-you item and queues the run that continues it. Read the item id from `bots inbox`, which the status mode owns.
 
-`bots remember` appends one fact to the shared memory file, or to the bot's own file with `--bot`, and `--list` reads the facts and `--forget` removes one. `bots skill propose` writes a draft `SKILL.md` and a `proposal.json` from one finished run into the state root and raises one review item to answer with `confirm` or `reject`. `bots chat` sends each message as one run and appends the message and the reply to a conversation file under the state root. `bots channel` holds `roster`, `link`, `unlink`, `list`, `listen`, `send`, `drain` and `setup`, and its setup per transport is in [`references/messaging-channels.md`](./references/messaging-channels.md). `bots channel setup <channel>` runs the whole of one channel's setup from the stored secret to the linked chat and asks for one typed yes before it installs a tool or a job.
+`bots remember` appends one fact to the shared memory file, or to the bot's own file with `--bot`, and `--list` reads the facts and `--forget` removes one. `bots skill propose` writes a draft `SKILL.md` and a `proposal.json` from one finished run into the state root and raises one review item to answer with `confirm` or `reject`. `bots chat` sends each message as one run and appends the message and the reply to a conversation file under the state root. `bots channel` holds `roster`, `link`, `unlink`, `list`, `listen`, `send`, `drain` and `setup`, and its setup per transport is in [`references/messaging-channels.md`](./references/messaging-channels.md). `bots channel setup <channel>` runs the whole of one channel's setup from the stored secret to the linked chat and asks for one typed yes before it installs a tool or a job. `bots channel listen <channel>` runs one transport in the foreground until stopped, so it is the operator's own call in a terminal, and the kept-alive listener job belongs to the schedule mode as `listen:<channel>`. `bots grants list` prints each live standing grant and `bots grants revoke` ends one, `bots workflow approve` approves one workflow file by its hash, and `bots stop` ends a bot's run in flight.
 
 ---
 

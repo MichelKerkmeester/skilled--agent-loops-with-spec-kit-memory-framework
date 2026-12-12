@@ -31,7 +31,7 @@ Reply with the missing value, or "go" to proceed.
 
 ```text
 /bots:status needs a valid input: [field].
-Usage: /bots:status [status|inbox] [--json] [--all] | [activity|routines] [--json] [--explain <bot>] [--repo <path>] [:auto|:confirm]
+Usage: /bots:status [status|inbox] [--json] [--all] | activity [--json] [--explain <bot>] | routines [--json] [--repo <path>] [:auto|:confirm]
 
 STATUS=FAIL ERROR="Invalid input: [field]"
 ```

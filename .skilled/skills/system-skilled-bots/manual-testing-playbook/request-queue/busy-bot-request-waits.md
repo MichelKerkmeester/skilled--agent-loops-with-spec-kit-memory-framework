@@ -1,7 +1,7 @@
 ---
 title: "BOT-091 -- A request for a busy bot waits for the bot instead of going to quarantine"
 description: "This scenario validates the request queue for `BOT-091`. It focuses on a request queued while the bot is inside another run being deferred with no attempt counted until the bot is free, then run by a later drain."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-091 -- A request for a busy bot waits for the bot instead of going to quarantine
@@ -142,7 +142,7 @@ records
 rm -rf "$W" && unset -f pbots records
 ```
 
-Both variants report the same queue signals, so the lists below hold for either. With the external executor each run is a live model call, so `$W/run.log` holds a real reply and the run takes as long as the model and its shell call take.
+Both variants report the same queue signals, so the lists below hold for either. With the external executor each run is a live model call, so `$W/run.log` holds a real reply and the run takes as long as the model call takes.
 
 ### Expected
 

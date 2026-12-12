@@ -1,7 +1,7 @@
 ---
 title: "BOT-076 -- The phone sizes dock the detail, bare the composer and say a failed read on the status bar"
 description: "This scenario proves that 46x36 docks four detail lines of the selected row under a rule in the pane's last six rows, that the Chat tab keeps the newest turn above a framed composer, that Inbox Enter swaps the dock for the answer panel under one rule at the bottom of the main pane, that 92x12 draws a pane of eight text rows with no dock and the chat composer as one bare row with the newest turn still in view, and that on a short body a chat read failure is said at the status bar's right end."
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # BOT-076 -- The phone sizes dock the detail, bare the composer and say a failed read on the status bar
@@ -205,7 +205,7 @@ Copy the frame at six decisive moments: the Activity dock at 46x36 with its rule
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | The failure line at 35, the lead order at 115 and the bar's right end at 191 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/lists.rs` | The `Enter open` row on an Inbox tab at 74 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/overlay.rs` | The overlay's `Esc close` row at 149 |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes/wide.rs` | `vr_15_portrait_keeps_the_selected_row_in_the_bottom_rows` at 526, `vr_15_landscape_draws_every_screen_without_a_cut_key` at 618 and `vr_15_a_turn_redraws_the_whole_frame` at 733 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes/wide.rs` | `vr_15_portrait_keeps_the_selected_row_in_the_bottom_rows` at 528, `vr_15_landscape_draws_every_screen_without_a_cut_key` at 620 and `vr_15_a_turn_redraws_the_whole_frame` at 735 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs` | The folded ask beside the sidebar only at 713 and the short body's bare composer at 779 |
 
 The phone sizes and the rows a phone's keyboard leaves are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:279] and [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:282]. The dock, the bare composer and the redraw across the two sizes are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:139]. The panel docked under one rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:134]. The two frames the sizes draw are [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/README.md:383] and [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/README.md:384].

@@ -36,7 +36,7 @@ fn shell(cols: u16, rows: u16, tab: Tab, opts: &Options) -> (State, Buffer) {
     (state, buffer)
 }
 
-/// Every cell of the active tab's run stands on the accent chip and no cell outside it does,
+/// Every cell of the active tab's run stands on the grey chip and no cell outside it does,
 /// while a screen that draws no fill keeps every word where the chip draws it.
 #[test]
 fn dl_05_active_tab_run_stands_on_the_page() {

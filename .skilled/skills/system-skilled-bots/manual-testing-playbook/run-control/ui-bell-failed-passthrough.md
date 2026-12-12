@@ -1,7 +1,7 @@
 ---
 title: "BOT-152 -- bots ui --bell-failed and --no-motion pass their switches to the screen binary"
 description: "This scenario validates run control and recovery for `BOT-152`. It focuses on the `--bell-failed` and `--no-motion` switches travelling from `bots ui` to the `bots-ui` binary, and only when asked."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-152 -- bots ui --bell-failed and --no-motion pass their switches to the screen binary
@@ -101,7 +101,7 @@ rm -rf "$W" && unset -f pbots records mkbot commit
 
 ### Evidence
 
-The contract line, both opens with exits and the two `argv:` lines, or the external help count.
+The contract line, all three opens with exits and the three `argv:` lines, or the external help count.
 
 ### Pass / Fail
 

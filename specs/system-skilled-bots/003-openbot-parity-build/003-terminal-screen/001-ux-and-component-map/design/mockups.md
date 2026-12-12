@@ -12,13 +12,15 @@ version: 1.0.0.0
 
 # Terminal screen mockups
 
+## 1. OVERVIEW
+
 Every frame below is a state the screen can be in, drawn at the two sizes the packet fixes. A frame is a contract: the shell, the panes and the overlays are settled here, so a later phase draws cells rather than deciding layout.
 
 The frames are ours. openhuman's client is the design reference and is GPL-3.0-only, so no frame reproduces its text or its code. Each section names the file and line range whose shape it follows. [SOURCE: specs/system-skilled-bots/context/openhuman-main/LICENSE:1-2]
 
 ---
 
-## 1. THE FRAME GRAMMAR
+## 2. THE FRAME GRAMMAR
 
 | Row | 80x24 | 120x40 | Content |
 |-----|-------|--------|---------|
@@ -40,7 +42,7 @@ Trailing blanks are trimmed in this document. Each frame is exactly 24, 40 or 7 
 
 ---
 
-## 2. THE STATE INDEX
+## 3. THE STATE INDEX
 
 | # | State | Components in the frame | What the frame settles |
 |---|-------|-------------------------|------------------------|
@@ -73,7 +75,7 @@ Trailing blanks are trimmed in this document. Each frame is exactly 24, 40 or 7 
 
 ---
 
-## 3. THE FRAMES
+## 4. THE FRAMES
 
 Each section names the state, then draws it at 80x24 and at 120x40. The too-small screen is drawn at 30x7, a size below the 8-row floor. The message is 23 columns, so it fits whole at 23 columns.
 
@@ -1995,12 +1997,12 @@ Too small · Ctrl+D exit
 
 ---
 
-## 4. WHAT THE FRAMES DO NOT SHOW
+## 5. WHAT THE FRAMES DO NOT SHOW
 
 | Not shown | Why, and where it is settled |
 |-----------|------------------------------|
 | Colour | System is the default palette and Mono is the one the `ui` verb selects when `NO_COLOR` is set, by passing `--mono`. Meaning is always in the glyph and the label, so a Mono frame is the same frame with every colour reset. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:61-82] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:61-62] |
-| Reverse video on the focused row | Drawn here as `❯` in the gutter and `[ ]` on the active tab, so the frame reads the same in a plain-text diff. The reverse video is added on top of the mark, never instead of it. |
+| The fills on the focused row and the active tab | The selected row draws bold behind its `❯` mark, and the active tab stands on a solid grey chip that falls back to reverse video only at the 16-colour tier. A plain-text frame cannot show either fill, so the `❯` mark and the tab's label carry the meaning and the frame reads the same in a diff. Reverse video is kept for a mouse selection. |
 | The cursor in free text | Drawn as `> ` before the typed text. The real cursor sits after the last character. |
 | The 5-second refresh | No frame changes when a read returns the same rows. The read age at the tab strip's right end is the only cell that moves. |
 | A 2,000-row list | The frame shows 15 list lines at 80x24 and 31 at 120x40. The list scrolls, and the selection stays visible. The frame is the window, not the list. |
@@ -2011,7 +2013,7 @@ Too small · Ctrl+D exit
 
 ---
 
-## 5. THE VISUAL REFERENCES
+## 6. THE VISUAL REFERENCES
 
 The frames above are drawn from the payload shapes and the reference sources, not traced from a picture. These are the pictures they were checked against, and each one is named so a reader can open it. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/research/ui-advisory.md:72] The pictures are gitignored and stay local. Rows I01 to I04 and section 4 of `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/research/context-manifest.md` give each one's source and sha256.
 
@@ -2027,7 +2029,7 @@ The openhuman captures are the only place a real terminal's output is compared w
 
 ---
 
-## 6. SOURCES
+## 7. SOURCES
 
 Every pointer below resolves in a checkout that has the gitignored `specs/system-skilled-bots/context/` folder. Section 2 of `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/research/context-manifest.md` names each repo's upstream and the commit, where one is recorded. The openhuman rows are design references only: the shape is followed, the code and the text are not copied.
 

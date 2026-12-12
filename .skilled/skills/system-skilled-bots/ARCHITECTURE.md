@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.105.0
+version: 1.0.106.0
 ---
 
 # Architecture: system-skilled-bots
@@ -151,7 +151,7 @@ Three facts hold for every verb:
     ├── assets/                       # bot-template.txt and the architecture map
     ├── scripts/bot-check.cjs         # The definition checker
     └── runtime/
-        ├── lib/                      # 65 flat TypeScript modules, no build step
+        ├── lib/                      # 67 flat TypeScript modules, no build step
         ├── tests/                    # Vitest suites, one per module and per CLI leg
         ├── package.json              # Its own dependency root: tsx, yaml, better-sqlite3
         └── bots-tui/                 # The terminal app crate, binary bots-ui

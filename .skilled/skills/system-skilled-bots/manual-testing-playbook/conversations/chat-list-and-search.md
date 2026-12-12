@@ -1,7 +1,7 @@
 ---
 title: "BOT-115 -- Chat list names each conversation's channel and search finds stored text literally"
 description: "This scenario validates the conversations for `BOT-115`. It holds one Telegram exchange through the local stand-in and one shell exchange, then proves `bots chat --list` names each conversation with its channel and `bots chat --search` finds stored messages literally, ignoring case, newest first, within a second, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-115 -- Chat list names each conversation's channel and search finds stored text literally
@@ -107,7 +107,7 @@ rm -rf "$W" && unset -f pbots standin roles
 
 ### Turn 3 -- the search
 
-- Expected: at least two lines of the form `<conversation id>  <time>  <role>  <text>`, one holding `The deploy window is Thursday at noon.` in the Telegram conversation and one holding `DEPLOY checklist` in `pb-chat`, the shell line first, then `exit=0`.
+- Expected: at least two lines of the form `<conversation id>  <time>  <role>  <text>` (` [<title>]` follows the id when the conversation has a title, and a text longer than 160 characters is cut to 160 characters ending in `…`), one holding `The deploy window is Thursday at noon.` in the Telegram conversation and one holding `DEPLOY checklist` in `pb-chat`, the shell line first, then `exit=0`.
 - Expected: `human hits: 2`, because the match ignores case; with the external executor a reply may add bot hits.
 - Expected: `pattern hits: 0`, because `.*` is matched as text, not as a pattern.
 - Expected: `search ms:` under `1000`, the whole CLI call over this fixture.

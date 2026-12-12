@@ -1,7 +1,7 @@
 ---
 title: "BOT-120 -- The screen draws three bands, titled panes and a status bar of keys"
 description: "This scenario proves that the screen draws a tab strip with the active tab on a chip and the read age at its right end, every pane inside a thin rounded rule with its title on the top edge, and a status bar that names only keys, with the counts on the pane titles and the strip, at 132x30, 80x24 and under mono and ASCII."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-120 -- The screen draws three bands, titled panes and a status bar of keys
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-120`. It names the world, the s
 
 ## 1. OVERVIEW
 
-The operator builds the release binary and a throwaway world with one asking bot, parks its question and opens the screen at 132 columns by 30 rows. The first row is the tab strip: the brand, the four tabs with the one in use on a solid accent chip, and the read age at the right end. Under it the bots column stands open on the page behind one thin rule, with its caption on its first row. The Activity pane and the detail pane each stand in a thin rounded rule with a title on the top edge, one blank column apart. The last row is the status bar, which names the keys that act now and nothing else: the ask is counted on the strip's `2 Inbox (1)` and on the Activity title, never on the bar. The operator resizes to 80 by 24, opens the selected row's page with `d`, and opens the screen again under `NO_COLOR=1` and under `--ascii`.
+The operator builds the release binary and a throwaway world with one asking bot, parks its question and opens the screen at 132 columns by 30 rows. The first row is the tab strip: the brand, the four tabs with the one in use on a solid grey chip, and the read age at the right end. Under it the bots column stands open on the page behind one thin rule, with its caption on its first row. The Activity pane and the detail pane each stand in a thin rounded rule with a title on the top edge, one blank column apart. The last row is the status bar, which names the keys that act now and nothing else: the ask is counted on the strip's `2 Inbox (1)` and on the Activity title, never on the bar. The operator resizes to 80 by 24, opens the selected row's page with `d`, and opens the screen again under `NO_COLOR=1` and under `--ascii`.
 
 The scenario runs twice, once per executor variant: the stub variant with the shipped stand-in executor, and the external variant with real `cli-pi` bots on llmgateway `glm-5.3-flash`.
 
@@ -99,7 +99,7 @@ rm -rf "$W" && unset -f bot
 ### Turn 1 -- the tab strip at 132x30
 
 - Action: press `Alt+1`, then `Up` or `Down` until the `pb-ask` row under `Needs you 1` is selected, and read row 0.
-- Expected: row 0 reads ` bots`, then `1 Activity`, `2 Inbox (1)`, `3 Routines` and `4 Chat`, with `1 Activity` on a solid accent chip, and its right end reads `read <age> ago`, where the age is a few seconds.
+- Expected: row 0 reads ` bots`, then `1 Activity`, `2 Inbox (1)`, `3 Routines` and `4 Chat`, with `1 Activity` on a solid grey chip, and its right end reads `read <age> ago`, where the age is a few seconds.
 - Expected: no rule row draws under the strip: row 1 already holds the bots column's caption and the panes' top rules.
 
 ### Turn 2 -- three titled panes and a bar of keys
@@ -166,7 +166,7 @@ Copy rows 0, 1 and the last row at 132x30 and at 80x24, rows 1 and 2 of the page
 | File | Role |
 |---|---|
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/frame.rs` | The three bands: tab strip, body and status bar |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/tab_bar.rs` | The strip, the accent chip and the read age at its right end |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/tab_bar.rs` | The strip, the grey chip and the read age at its right end |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/rule.rs` | The rounded rule with the title on its top edge |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_frame.rs` | Panes on the page, the detail pane and the page lifting their first line onto the rule |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/status_line.rs` | The status bar: keys at the left, a toast, failure or exit hint at the right |

@@ -12,7 +12,7 @@ trigger_phrases:
 
 ## 1. OVERVIEW
 
-This folder holds the bots domain logic as 65 flat modules, one concern per file. The front door CLI and the definition checker load these files through the runtime's own `tsx` and hold no rules themselves. A defect in a definition, a config or a request comes back as a refusal with a named reason, not a throw, so a caller can report it and keep going.
+This folder holds the bots domain logic as 67 flat modules, one concern per file. The front door CLI and the definition checker load these files through the runtime's own `tsx` and hold no rules themselves. A defect in a definition, a config or a request comes back as a refusal with a named reason, not a throw, so a caller can report it and keep going.
 
 The modules lean on the deep-loop runtime for the parts a bot run shares with a loop iteration: atomic state writes, the executor tables, the audited spawn, the loop lock and the mode append gateway. They add the bot-specific layers on top: BOT.md parsing, cron translation, the file queue, launchd jobs, channel setup, delivery and the status index.
 
@@ -118,6 +118,7 @@ Allowed direction: a contracts module imports no `lib/` module outside its own g
 | `status-index.ts` | Status index | One derived SQLite file under the state root, built from run records and needs-you items. `rebuildIndex` restores it from those sources. `identityRowCount` counts the status rows of one identity, and each run summary carries `durationMinutes`. |
 | `status.ts` | Status index | `statusReport` joins index rows, install records and `launchctl print` so a bot that never ran still shows. A row ends with `branch <name>` when the last run recorded its tree or checkout branch and `worktree <path>` when it ran in a tree. Each configured channel's listener is reported from its lease in a `listeners` array and one text line. A listener job never draws a bot row. `routineNextFire` names the next fire of one bot's installed schedule with no hold, and null when there is none to name. A row ends with `duration <n>m` when the run measured one. The report lists quarantined requests by reason, and `unregisterIdentity` reports how many rows it hid. |
 | `run-history.ts` | Status index | `listRunHistory` lists every run record under the state root newest first with its bot, exit, duration and cost, and `formatRunLine` prints one tab-separated line per run for `bots runs`. A pure read that creates nothing, so a bot run may call it. Imports `status-index.ts`. |
+| `ui-window.ts` | Status index | Decides where `bots ui` opens and with which argv: the current terminal by default, or a new ghostty, wezterm, kitty or Terminal window when `--terminal` names one. `TERMINALS` and `TERMINAL_CHOICES` are the lists `bots.cjs` mirrors, and the pick is pure, reading the platform, the env, the TTYs and a file probe. |
 | `activity.ts` | Status index | The seven activity groups and their order, and the pure grouping of index runs and items, live leases, queued requests and schedule fires into the bots activity payload and its text lines. It reads no file and imports status-index types only. |
 | `better-sqlite3.d.ts` | Status index | Ambient types for the slice of `better-sqlite3` the status index calls, since the package ships none. |
 

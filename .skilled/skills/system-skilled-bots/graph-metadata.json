@@ -156,7 +156,21 @@
     "installed bots",
     "bot recipe",
     "make a bot that triggers when",
-    "a bot from a recipe"
+    "a bot from a recipe",
+    "bots grants",
+    "standing grant",
+    "revoke the grant",
+    "bots workflow approve",
+    "approve the workflow",
+    "bots stop",
+    "stop the bot run",
+    "link my slack channel",
+    "link my telegram chat",
+    "link my signal chat",
+    "link my whatsapp chat",
+    "channel listener",
+    "listener job for the bot",
+    "bots runs"
   ],
   "derived": {
     "trigger_phrases": [
@@ -354,7 +368,21 @@
     "installed bots",
     "bot recipe",
     "make a bot that triggers when",
-    "a bot from a recipe"
+    "a bot from a recipe",
+    "bots grants",
+    "standing grant",
+    "revoke the grant",
+    "bots workflow approve",
+    "approve the workflow",
+    "bots stop",
+    "stop the bot run",
+    "link my slack channel",
+    "link my telegram chat",
+    "link my signal chat",
+    "link my whatsapp chat",
+    "channel listener",
+    "listener job for the bot",
+    "bots runs"
   ],
   "intent_signals_keep": [
     "drain the bot",

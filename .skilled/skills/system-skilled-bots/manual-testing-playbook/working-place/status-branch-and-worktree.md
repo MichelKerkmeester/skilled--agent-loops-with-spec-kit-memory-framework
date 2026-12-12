@@ -1,7 +1,7 @@
 ---
 title: "BOT-047 -- Status prints the branch and the worktree the last run recorded"
 description: "This scenario proves that `bots status` prints `branch <name>` for a run that recorded a branch and `worktree <path>` for a run that recorded a tree, that `bots status --json` carries `lastRun.branch` and `lastRun.worktreePath` as a string or null, and that a row whose last run recorded neither prints neither."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-047 -- Status prints the branch and the worktree the last run recorded
@@ -91,11 +91,11 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 2 -- the plain rows carry their parts
 
-- Expected: `exit=0`, a row for `pb-shared` carrying `branch <name>` and a row for `pb-tree` carrying `worktree <path>`.
+- Expected: `exit=0`, a row for `pb-shared` carrying `branch <name>` and a row for `pb-tree` carrying `branch <name>` and then `worktree <path>`, because a worktree run records the tree's branch too.
 
-### Turn 3 -- exactly two parts print
+### Turn 3 -- exactly two rows print their parts
 
-- Expected: two lines, one `branch ` and one `worktree `, and no third.
+- Expected: two lines and no third: the `pb-shared` line with `branch ` alone, and the `pb-tree` line with `branch ` and then `worktree `.
 
 ### Turn 4 -- the JSON carries both keys on every row
 
@@ -113,7 +113,7 @@ rm -rf "$W" && unset -f pbots
 ### Expected
 
 - Two `completed` runs and one run refused before dispatch.
-- `branch <name>` on the shared row and `worktree <path>` on the tree row.
+- `branch <name>` on the shared row, and `branch <name>` then `worktree <path>` on the tree row.
 - Both JSON keys present on all three rows, null where absent.
 - No part on the refused row.
 - `schemaVersion=2` on the index.

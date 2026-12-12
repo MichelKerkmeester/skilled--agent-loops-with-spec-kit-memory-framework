@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.79.0
+version: 1.2.80.0
 ---
 
 # Skilled Bots User Guide
@@ -1197,7 +1197,7 @@ The notification and the bell wait for you to look away. The screen asks its ter
 
 `Alt+S`, or the `Alt+S health` entry of the command menu, opens the health page, docked under the pane as the help panel is. It draws a block for each bot that needs a look, in the bots column's order: the bot's name and state word, then what it needs, such as a checkout path that is missing or moved, why its schedule needs a reinstall, the command that repairs it on a line of its own for you to copy, the item that holds it, and each launchd job that is not loaded. The screen only shows the command and never runs it. A listener that is down gets one line, and with nothing to name the page reads `Nothing needs a look.`. `Up`, `Down`, `PgUp` and `PgDn` scroll it, and `Esc` or `Alt+S` closes it. The warning at the tab strip's right end stays as it is.
 
-The frame has three bands. The tab strip on the first row holds the brand, the four tabs with the one you are on standing on a solid accent chip, and at its right end the age of the screen's read, as `read 4s ago`. The panes fill the rows between. A list pane stands inside a thin rounded rule with its title on the top edge: the Activity title counts what needs you, what works and what failed, the Inbox title counts what waits and what expired, and the pane beside a list names the selected bot and what it does now. The Chat pane draws no rule: its caption stands as plain text on its first row and names the bot, the conversation's title when it has one and the message count. The status bar on the last row names the keys that act now, the key in the accent and its label quiet, and its right end holds a failure, a toast, a finished run or the exit hint while one stands.
+The frame has three bands. The tab strip on the first row holds the brand, the four tabs with the one you are on standing on a solid grey chip, and at its right end the age of the screen's read, as `read 4s ago`. The panes fill the rows between. A list pane stands inside a thin rounded rule with its title on the top edge: the Activity title counts what needs you, what works and what failed, the Inbox title counts what waits and what expired, and the pane beside a list names the selected bot and what it does now. The Chat pane draws no rule: its caption stands as plain text on its first row and names the bot, the conversation's title when it has one and the message count. The status bar on the last row names the keys that act now, the key in the accent and its label quiet, and its right end holds a failure, a toast, a finished run or the exit hint while one stands.
 
 The frame below is the Activity tab with rows, at 80 columns by 24 rows:
 

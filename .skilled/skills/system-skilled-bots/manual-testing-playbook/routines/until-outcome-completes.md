@@ -1,7 +1,7 @@
 ---
 title: "BOT-037 -- An until check sets completed only when it exits zero"
 description: "This scenario proves that a completed run runs `until_check`, that a non-zero check records `met: false` and leaves the bot enabled, that a zero check records `untilMetAt` and sets the `completed` switch, that a later run is refused `routine-completed`. It also proves that two malformed until blocks are refused by name and that an until with no check runs and never completes."
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # BOT-037 -- An until check sets completed only when it exits zero
@@ -167,7 +167,8 @@ The three loop lines with their exits, the three record lines, both routine JSON
 |---|---|
 | `.skilled/bin/bots.cjs` | Owns the run and routines verbs |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Runs the check after a completed run |
-| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Owns the switch, `untilMetAt` and the two until refusals |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Owns the two until refusals |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts` | Owns the switch and `untilMetAt` |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | The stand-in executor, so no model is called |
 
 The check and the record shape are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:174]. The two until rules are the metacharacter scan and the check-without-outcome refusal.
