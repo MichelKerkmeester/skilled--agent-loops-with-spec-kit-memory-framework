@@ -55,18 +55,3 @@ test('a scan stopped by its byte limit reports a degraded rank', async (context)
   assert.equal(result.degraded, true);
   assert.equal(result.scannedBytes, 10);
 });
-
-test('a document clipped by its per-document limit reports a degraded rank', async (context) => {
-  const fixture = await createFixtureCorpus();
-  context.after(fixture.cleanup);
-  const manifest = await buildManifest(fixture.root);
-  const request = { text: 'warm cream editorial' };
-  const { eligible } = applyEligibility(manifest.styles, request);
-
-  const result = await rankEligibleStyles(eligible, request, {
-    corpusRoot: fixture.root,
-    scanLimits: { maxDocumentBytes: 10 },
-  });
-  assert.equal(result.scannedRecords, eligible.length);
-  assert.equal(result.degraded, true);
-});

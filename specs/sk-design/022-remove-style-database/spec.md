@@ -172,7 +172,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- FILL: Name the empty input, the maximum input and the failure path. One line each. Write `N/A` with one reason, or delete the whole section. GOOD: Empty input: an empty `logs/archive/` deletes nothing and exits 0. Maximum: `--keep 3` over 10,000 archives keeps the newest 3. Failure path: a missing `--keep` value exits 2 with usage. WEAK: Handle edge cases. -->
 
 - Empty input: a request with no text scores every eligible record 0 on the lexical axis and orders by the deterministic score, then by id.
-- Maximum input: past 1,290 records the scan stops, the unscanned records score 0 and the result reports `degraded: true`. The byte cap is 1,290 times the 64 KiB document cap, so it never binds first under the defaults, and a custom cap that truncates a document also reports `degraded: true`.
+- Maximum input: past 1,290 records the scan stops, the unscanned records score 0 and the result reports `degraded: true`. The 64 MiB byte cap sits well above the 26 MB corpus, so it never binds first under the defaults, and a custom cap that truncates a document also reports `degraded: true`.
 - Failure path: query text over 1,000 characters throws `invalid-query`, and a DESIGN.md that resolves outside the corpus throws `path-escape`.
 <!-- /ANCHOR:edge-cases -->
 
