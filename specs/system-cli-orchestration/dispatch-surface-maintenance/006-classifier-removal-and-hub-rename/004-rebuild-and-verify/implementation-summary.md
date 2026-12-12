@@ -132,7 +132,7 @@ Main's numbers were recorded first. Then each store was rebuilt with its own gen
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The benchmark report finding stays open.** BAT-01 flags `hub-reports/system-cli-orchestration.md` in the 2026-07-21 benchmark sweep, but all seven hub reports in that sweep fail `validate_document.py` the same way, because the validator falls back to README rules for this report type. The fix is a document-type rule in sk-doc's validator, a separate change.
+1. **None open.** BAT-01, the benchmark hub reports that fell back to README rules, was fixed separately in `specs/sk-doc/doc-validation-tooling/006-benchmark-report-doc-type`.
 <!-- /ANCHOR:limitations -->
 
 ---
