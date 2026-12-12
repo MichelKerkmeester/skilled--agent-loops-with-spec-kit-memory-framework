@@ -196,12 +196,14 @@ tests/
 | `workflow.vitest.ts` | The workflow file shape and its refusals, the cross-file step check, the `bots workflow check` verb with its exit codes and `--json` document, and the precheck gate that starts no run. |
 | `chain.vitest.ts` | WF-10. The step after one completes queued exactly once, even before the finished step leaves the claimed folder, a step waiting for every step it needs, two workflows one run starts kept apart, and nothing queued once the workflow file drifted or no workflow is approved. The approval owner-only and hashed from the bytes it parsed, the chain lock waited on then taken over, and a ninth step, a second queueing of one step, a chain start from chat or a resume, a continuation after a failed step and a progress file that is torn or names another chain all refused. `bots enqueue` and `bots drain` are refused with exit 2 inside a bot run. The workflow and step recorded on the run the chain queued. |
 | `cli-ui.vitest.ts` | `bots ui` handing the screen binary the resolved repo and the Skilled tree, passing its exit code through, `--mono` under `NO_COLOR`, `--ascii`, the `ui-unavailable`, `ui-not-built` and `ui-contract-mismatch` refusals and the unknown-option exit. |
+| `ui-window.vitest.ts` | Where `bots ui` opens: the current terminal by default, a new ghostty, wezterm, kitty or Terminal window when `--terminal` names one, the argv each window gets and a named terminal that runs in place where there is no desktop, each case on a fake filesystem and env so no window opens. |
 
 ### Command Assets
 
 | File | Responsibility |
 |---|---|
 | `command-assets.vitest.ts` | Every CLI call a `/bots:*` workflow asset names, parsed by the exported `parseArgs` so an unknown verb, option or extra argument fails. The reverse direction holds every option of an owned verb to a step that names it or a waiver with its reason, a stale waiver fails, and every CLI verb is either owned by a route or recorded as CLI or screen only. |
+| `hub-routing.vitest.ts` | The plural `bots runs` scored through the hub's compiled router and its built snapshot lands on the status mode, and `bots run` with a bot name on the run mode, so the run keyword's prefix match cannot take the status phrase. |
 
 ### Suite Shape
 

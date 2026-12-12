@@ -1,7 +1,7 @@
 ---
 title: "BOT-065 -- The help panel lists the tab you are on and the command menu runs nothing until a confirm line is confirmed"
 description: "This scenario proves that `?` outside typing opens a key panel whose rows are the bound keys of the Chat tab and, after `Alt+1`, of the Activity tab, that PgDn pages it and `?`, Esc or Ctrl+C closes it, that `/` and Ctrl+P open a `Commands` panel with a filter line, an entry count, arrow moves and a filter that narrows the list, that a verb entry draws its confirm line and Esc cancels it without running the verb, and that Ctrl+C draws `Second Ctrl+C quits` before a second press leaves."
-version: 1.0.3.2
+version: 1.0.4.0
 ---
 
 # BOT-065 -- The help panel lists the tab you are on and the command menu runs nothing until a confirm line is confirmed
@@ -108,7 +108,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Turn 4 -- Alt+1 then `?` lists the Activity tab's keys
 
-- Expected: `Alt+1` selects the Activity tab, which then stands as `1 Activity` on the tab strip's accent chip.
+- Expected: `Alt+1` selects the Activity tab, which then stands as `1 Activity` on the tab strip's grey chip.
 - Expected: `?` opens the panel on that tab's keys, so ` ↑↓ select               Select the row above or below in the list` and ` Enter open              Open the selected row` are listed.
 - Expected: paging the whole panel shows no ` b bot`, ` Home End jump` or ` Enter type` row, so the list is the Activity tab's and not the Chat tab's.
 - Expected: the status bar is the panel's own again, `↑↓ scroll` first, then `Esc/? close`, then `Ctrl+D exit`, on the one line with no separator between pairs.

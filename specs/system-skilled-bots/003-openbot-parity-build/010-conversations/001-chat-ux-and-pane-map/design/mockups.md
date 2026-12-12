@@ -12,13 +12,15 @@ version: 1.0.0.0
 
 # Chat pane mockups
 
+## 1. OVERVIEW
+
 Every frame below is a state the Chat tab can be in, drawn at the two sizes the terminal screen fixes. The frames replace the one placeholder frame the screen draws today. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:311-386] A frame is a contract in the same sense the screen's frames are: the build draws cells and decides no layout.
 
 The frames are ours. openhuman's composer is a design reference for the draft line and its history, and its client is GPL-3.0-only, so no frame reproduces its text or code. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/composer.rs:45-53] [SOURCE: specs/system-skilled-bots/context/openhuman-main/LICENSE:1-2]
 
 ---
 
-## 1. THE FRAME GRAMMAR
+## 2. THE FRAME GRAMMAR
 
 The frame is three bands: the tab strip, the body and the status bar. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/frame.rs:59-77] The body is 22 rows at 80x24 and 38 rows at 120x40. The two rows a ruled pane spends on its own edges leave 20 text rows at 80x24 and 36 at 120x40, which is what the screen's `body_rows()` gives. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs:515-521] The Chat pane draws no box: its caption stands on the row a top edge would take and the row a bottom edge would take stays blank. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/body.rs:60-66] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_frame.rs:317-329] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs:605-609] The Chat tab only decides what the body holds.
 
@@ -45,7 +47,7 @@ Trailing blanks are trimmed, as in the screen's mockups. [SOURCE: specs/system-s
 
 ---
 
-## 2. HOW ONE MESSAGE DRAWS
+## 3. HOW ONE MESSAGE DRAWS
 
 A message is a turn: its text, then one muted facts line two columns in, and one blank line separates two turns. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:444-448] The text is the stored `text` split on each line feed, made printable and wrapped to a text column that leaves two cells for the turn's mark and grows to 100 columns at most, so a reply keeps its paragraph breaks (D10 in `contracts/decisions.md`). [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:371-379] A reply's markdown renders as structure, and its lines after the first hang two columns in under its text. The message record and its nine keys are `contracts/records.md` section 10.
 
@@ -63,7 +65,7 @@ A message is a turn: its text, then one muted facts line two columns in, and one
 | Bot message, a redacted reply | as a reply | `  <bot> · <age>` | Nothing. The `[redacted: <name>]` token is drawn as stored |
 | A role this build does not know | `? <text>` | `  <role> · <bot> · <age>` | `role` is neither `human` nor `bot` |
 
-The marks are the crate's glyph sheet: `▎` the operator's bar, `●` a reply, `●` needs you in its own ink, `✗` failed, `⊘` stopped and `?` unknown, each with its ASCII stand-in (`|`, `+`, `!`, `x`, `-` and `?`). [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/sheet.rs:110-133] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:228-250] `<bot>` is the bot's shown name, its alias or else its id. `<age>` reads `now` for a turn under a minute old and otherwise `4m ago`, `3h ago` or `7d ago`, never a clock time or a date, and a facts line too wide for the pane drops its age first. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:47-102]
+The marks are the crate's glyph sheet: `▎` the operator's bar, `●` a reply, `●` needs you in its own ink, `✗` failed, `⊘` stopped and `?` unknown, each with its ASCII stand-in (`|`, `+`, `!`, `x`, `-` and `?`). [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/sheet.rs:114-136] [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:228-250] `<bot>` is the bot's shown name, its alias or else its id. `<age>` reads `now` for a turn under a minute old and otherwise `4m ago`, `3h ago` or `7d ago`, never a clock time or a date, and a facts line too wide for the pane drops its age first. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs:47-102]
 
 A window at rest that cannot hold every turn drops whole turns from the top and draws `  ↑ <n> lines above · PgUp` in their place, followed by a blank line, so no turn is ever drawn without its mark. A window scrolled up instead fills every row it has: under the marker and its blank come the lines above the scroll position, cut by line rather than at the start of a turn, so one notch of the wheel moves the text by one line, and then the blank and the `↓ <n> newer messages · Jump to bottom · End` marker that lead back down, which reads `↓ Jump to bottom · End` when no whole message is below. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:684-698] The upper marker counts display lines, because one notch of the scroll moves the window by one line, and after a separator it names the newest operator line among the turns wholly above the window, in the muted facts ink and clipped to the row. Where only lines of the first message stand above the window the marker names no operator line, reading `  ↑ <n> lines above · PgUp`, which a narrow row shortens to `  ↑ <n> lines above` and then `  ↑ <n>`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/scroll_marker.rs:53-112] Under a turn too tall for the window the last row reads `  ↓ <n> more lines · Ctrl+O read all`.
 
@@ -71,7 +73,7 @@ The composer wraps the draft and draws the rows around the caret, so the charact
 
 ---
 
-## 3. THE STATE INDEX
+## 4. THE STATE INDEX
 
 | # | State | Context | What the frame settles |
 |---|-------|---------|------------------------|
@@ -93,7 +95,7 @@ Every frame uses one data set, the screen's: clock `2026-11-25T21:14:04Z`, opera
 
 ---
 
-## 4. THE FRAMES
+## 5. THE FRAMES
 
 Each section names the state, then draws it at 80x24 and at 120x40.
 
@@ -1085,7 +1087,9 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ↑↓ select   Enter choose   Esc close   Ctrl+D exit
 ```
 
-## 5. WHAT THE FRAMES DO NOT SHOW
+---
+
+## 6. WHAT THE FRAMES DO NOT SHOW
 
 | Not shown | Why, and where it is settled |
 |-----------|------------------------------|
@@ -1099,7 +1103,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 ---
 
-## 6. SOURCES
+## 7. SOURCES
 
 | What the frame follows | Pointer |
 |------------------------|---------|

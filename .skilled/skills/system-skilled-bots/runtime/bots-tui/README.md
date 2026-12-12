@@ -346,7 +346,7 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 | `src/paste_burst.rs` | The paste-burst detector that takes a fast run of keys as one paste, an adapted port under Apache-2.0 |
 | `src/external_editor.rs` | The `Ctrl+G` editor run on an owner-only draft file and the start sweep of drafts a crashed screen left, an adapted port under Apache-2.0 |
 | `src/text/` | The pure string functions: the sanitizers, the cut, the pad, the count and the age forms |
-| `src/style/` | The styling: `sheet.rs` holds the inks, roles, glyphs, border, column widths and the four surface pairs, `look.rs` the types, the resolver and `Look::on`, which scopes a part to one surface, `mod.rs` the theme, `metrics.rs` the sizes and `ascii.rs` the fallback table |
+| `src/style/` | The styling: `sheet.rs` holds the inks, roles, glyphs, border, column widths and the two sets of three surface pairs, `look.rs` the types, the resolver and `Look::on`, which scopes a part to one surface, `mod.rs` the theme, `metrics.rs` the sizes and `ascii.rs` the fallback table |
 | `src/layout/` | The three bands, a pane's geometry, the answer panel's rows and the palette's fit |
 | `src/components/` | The 36 visual parts of the screen, one part per file |
 | `src/screens/` | The band split, the draw order, the ASCII pass and the four pane screens |

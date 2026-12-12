@@ -7,7 +7,7 @@ trigger_phrases:
   - "bot repository identity"
   - "identity-unknown refusal"
   - "identity-mismatch refusal"
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # Repository config and identity (bots/config.json)
@@ -28,7 +28,7 @@ A consumer repository keeps its bot policy in `bots/config.json`. A missing file
 
 ### Defaults
 
-Git-hook triggers stay off unless the file opts in. A needs-you item expires after seven days by default. A routine bot stops after ten failed runs in a row unless the file sets `fatigueThreshold`, a positive integer whose other values are refused `fatigueThreshold-invalid`. Retention bounds the status index rows per identity, the run folders kept per bot, the skipped slots listed per summary, the closed needs-you items kept per identity and the days a seen marker of a source that signs a timestamp is kept, each with a fixed default. `retention.seenMarkerDays` is a positive whole number and null by default, which keeps every marker, and any other value is refused `retention.seenMarkerDays-invalid`.
+Git-hook triggers stay off unless the file opts in. A needs-you item expires after seven days by default. A routine bot stops after ten failed runs in a row unless the file sets `fatigueThreshold`, a positive integer whose other values are refused `fatigueThreshold-invalid`. Retention bounds the status index rows per identity, the run folders kept per bot, the skipped slots listed per summary, the closed needs-you items kept per identity, the finished request files kept per identity in the queue's done folder and the days a seen marker of a source that signs a timestamp is kept, each with a fixed default. `retention.seenMarkerDays` is a positive whole number and null by default, which keeps every marker, and any other value is refused `retention.seenMarkerDays-invalid`.
 
 ### Identity Resolution
 

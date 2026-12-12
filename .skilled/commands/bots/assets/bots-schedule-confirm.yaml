@@ -2,7 +2,7 @@
 # BOTS: SCHEDULE WORKFLOW (CONFIRM MODE)
 # ─────────────────────────────────────────────────────────────────
 # Same steps as the auto workflow. This variant adds one checkpoint
-# before the verb runs, because an install writes and loads a launchd agent.
+# before the verb runs, because an install writes and loads a launchd agent, or systemd user units on Linux.
 role: "Bots schedule operator for the system-skilled-bots hub"
 purpose: "Run exactly one schedule or posture verb of the bots CLI, after one checkpoint, then read the bot's status row"
 action: "Resolve the inputs, load the skilled-bot-scheduling mode contract, confirm the verb, run it and render the result through the presentation contract"
@@ -19,7 +19,7 @@ mutation_boundaries:
   read_only: false
   mutates_workspace: false
   allowed_targets:
-    - "a launchd agent under ~/Library/LaunchAgents, through the installer only, on install and uninstall"
+    - "a launchd agent under ~/Library/LaunchAgents, or on Linux a systemd user unit, through the installer only, on install and uninstall"
     - "control state under the user-level state root"
   invariant: "This route runs only the bots CLI verbs its steps name and the files the skilled-bot-scheduling contract names. It never writes a plist, calls launchctl or edits the bots runtime by hand."
 

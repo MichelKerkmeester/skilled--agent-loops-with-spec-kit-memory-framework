@@ -137,9 +137,9 @@ pub enum Ink {
     Literal,
     /// A line a highlighted diff adds.
     Added,
-    /// The words of the active tab on its accent chip.
+    /// The words of the active tab on its chip.
     TabInk,
-    /// The accent chip behind the active tab.
+    /// The grey chip behind the active tab.
     TabFill,
 }
 
@@ -187,7 +187,7 @@ pub struct Inks {
     pub added: Colour,
     /// The words of the active tab on its chip, chosen against the chip's fill.
     pub tab_ink: Colour,
-    /// The accent chip behind the active tab, which the 16-colour tier leaves to the terminal so
+    /// The grey chip behind the active tab, which the 16-colour tier leaves to the terminal so
     /// the tab draws in reverse there.
     pub tab_fill: Colour,
 }
@@ -307,7 +307,7 @@ pub struct Roles {
     pub tab: Role,
     /// The tab the frame is showing.
     pub tab_active: Role,
-    /// The active tab drawn as a solid accent chip on the tab strip.
+    /// The active tab drawn as a solid grey chip on the tab strip.
     pub tab_chip: Role,
     /// The count of waiting items beside the Inbox tab.
     pub tab_count: Role,

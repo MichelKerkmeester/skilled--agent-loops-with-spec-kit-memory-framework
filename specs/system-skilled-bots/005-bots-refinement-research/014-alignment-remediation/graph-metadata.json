@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/005-bots-refinement-research/014-alignment-remediation",
+  "spec_folder": "system-skilled-bots/005-bots-refinement-research/014-alignment-remediation",
+  "parent_id": "system-skilled-bots/005-bots-refinement-research",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "bots alignment remediation",
+      "bots doc alignment findings",
+      "bots skilled alignment findings",
+      "bots alignment remediation plan",
+      "bots alignment remediation tasks",
+      "bots alignment remediation acceptance criteria",
+      "bots alignment remediation implementation summary"
+    ],
+    "key_topics": [
+      "bots",
+      "alignment",
+      "remediation",
+      "doc",
+      "findings",
+      "skilled",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      ".skilled/commands/README.txt",
+      ".skilled/changelog/skilled/v4.2.2.0.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md",
+      ".skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/look.rs",
+      ".skilled/skills/system-skilled-bots/ROUTER.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.txt",
+        "kind": "file",
+        "path": ".skilled/commands/README.txt",
+        "source": "derived"
+      },
+      {
+        "name": "v4.2.2.0.md",
+        "kind": "doc",
+        "path": ".skilled/changelog/skilled/v4.2.2.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "mockups.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "index.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md",
+        "source": "derived"
+      },
+      {
+        "name": "look.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/look.rs",
+        "source": "derived"
+      },
+      {
+        "name": "ROUTER.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ROUTER.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Two",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Rust",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Other",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The bots work merged on 2026-12-11 changed the terminal screen's palette and refreshed its docs, but several docs still describe the old screen",
+    "created_at": "2026-12-11T23:05:34Z",
+    "last_save_at": "2026-12-12T02:43:30.977Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:e228c8b792937a1c836c8c6a2c272794e3f22869bf10600000fcf832c0069917",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "e76ef6e62bd890054ec3d6e293f6a679d6f49a95de7ac69c3ecaade82a54a04a",
+      "plan.md": "865999741fd3ee16f0a613f161a2d9b6e2bea87513cea5cd5e52b5e23ace5f2b",
+      "tasks.md": "0f36105b4b69e18efe298df3a3f3f7e75fcaff77753dde8250021ea1f3d40e76",
+      "implementation-summary.md": "35307ecdeed8f2cb22cb166d33f39654a85d190c653c4572c2098ab5b3b52132"
+    },
+    "last_active_at": null
+  }
+}

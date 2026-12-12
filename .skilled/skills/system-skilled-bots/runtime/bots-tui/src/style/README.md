@@ -139,7 +139,7 @@ A terminal can report either background at start, so both pair sets ship with th
 
 `Look::role(|roles| roles.tab_active)` takes the tier's value out of the ink, then adds `weights` at every tier and `weights16` at the 16-colour tier. `Tier` has three values: `C16`, `C256` and `Rgb`.
 
-A part that needs a background asks the look for it rather than testing the tier. `Look::filled(role)` is true while the background a role names draws at this tier and `Look::banded(role)` while that background survives an ASCII frame, so a bot's initial keeps its lavender and the active tab keeps its chip where the terminal has them. Both are false under Mono. `banded` is false in an ASCII frame as well. The operator's turn names no background, so the accent bar `▎` in front of each of its lines is what names the turn at every tier.
+A part that needs a background asks the look for it rather than testing the tier. `Look::filled(role)` is true while the background a role names draws at this tier and `Look::banded(role)` while that background survives an ASCII frame, so a bot's initial keeps its grey tile and the active tab keeps its chip where the terminal has them. Both are false under Mono. `banded` is false in an ASCII frame as well. The operator's turn names no background, so the accent bar `▎` in front of each of its lines is what names the turn at every tier.
 
 Mono is a rule and not a table. Under `--mono`, which the binary also sets when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`, the style is built again with both weight sets and no colour and no background. This happens after the sheet is resolved, so no value in the sheet can put a colour back.
 

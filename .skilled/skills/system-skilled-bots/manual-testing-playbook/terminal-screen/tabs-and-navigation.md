@@ -1,7 +1,7 @@
 ---
 title: "BOT-064 -- Every tab key reaches its tab and a drill returns to its row"
 description: "This scenario proves that `Alt+1` to `Alt+4` select the four tabs and `[` and `]` cycle them wrapping at both ends, that the Inbox tab label carries the open count, that `Enter` on a needs-you Activity row drills to the item's prompt with the status bar naming `Esc back` once the prompt closes, that the next `Esc` returns to the row the drill left, and that `r`, `Ctrl+L` and an `Alt+2` taken while a Chat draft is typed reread, repaint and keep the draft."
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # BOT-064 -- Every tab key reaches its tab and a drill returns to its row
@@ -98,7 +98,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 2 -- Alt+1 selects Activity
 
 - Action: press `Alt+1`.
-- Expected: the tab bar's first tab reads `1 Activity` and stands on the accent chip, with no rule row under the bar. Once the reads land, the Activity pane's title on its top rule reads `Activity · 1 needs you`, the group heading reads `Needs you 1`, and the selected row reads `❯ ● pb-ask` with its age at the right end and the ask `Ship the release notes now or wait for review?` under it. The tab bar's right end reads `read 0s ago`. The status bar names `Enter answer` first, then `Alt+1..4 tabs`, `↑↓ select`, `/ commands`, `? help` and `Ctrl+D exit`, and draws no cycle label, because `[` and `]` still cycle the tabs and their label stands in the help panel.
+- Expected: the tab bar's first tab reads `1 Activity` and stands on the grey chip, with no rule row under the bar. Once the reads land, the Activity pane's title on its top rule reads `Activity · 1 needs you`, the group heading reads `Needs you 1`, and the selected row reads `❯ ● pb-ask` with its age at the right end and the ask `Ship the release notes now or wait for review?` under it. The tab bar's right end reads `read 0s ago`. The status bar names `Enter answer` first, then `Alt+1..4 tabs`, `↑↓ select`, `/ commands`, `? help` and `Ctrl+D exit`, and draws no cycle label, because `[` and `]` still cycle the tabs and their label stands in the help panel.
 
 ### Turn 3 -- Alt+2, Alt+3 and Alt+4 walk the rest
 
@@ -108,7 +108,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 4 -- [ and ] cycle and wrap
 
 - Action: press `]`, then `[`, then `]`.
-- Expected: `]` from Chat lands on Activity, wrapping past the end of the tab list; `[` returns to Chat, wrapping past its start; the second `]` lands on Activity again. The accent chip follows the active label on every press, so the bar always names the tab the keys landed on.
+- Expected: `]` from Chat lands on Activity, wrapping past the end of the tab list; `[` returns to Chat, wrapping past its start; the second `]` lands on Activity again. The grey chip follows the active label on every press, so the bar always names the tab the keys landed on.
 
 ### Turn 5 -- Enter on the needs-you row drills to the prompt
 

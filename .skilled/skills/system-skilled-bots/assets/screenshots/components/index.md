@@ -7,10 +7,24 @@ trigger_phrases:
   - "bots ui component pictures"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.0.10.0
+version: 1.0.11.0
 ---
 
 # Component reference
+
+Every picture of a single drawn component in the published set, and what it was drawn from.
+
+## 1. OVERVIEW
+
+### Purpose
+
+This page records the component gallery pictures: one picture per drawn component, with the head and font they were drawn from.
+
+### Usage
+
+Open a picture from the table below. Redraw the set with `BOTS_GALLERY_NERD_FONT=1 cargo test --test gallery` after a change to a component's cells or its 16-colour inks.
+
+### Run record
 
 Head: a2e3ffb31c732caf0ecad031cfdd4414e55749d4
 font: JetBrainsMono Nerd Font 14, the fallbacks Menlo 14 and Apple Symbols 14, one cell line plus two pixels

@@ -1,7 +1,7 @@
 ---
 title: "BOT-039 -- Ten consecutive failures fatigue a bot and one enable brings it back"
 description: "This scenario proves that ten consecutive failed runs set the `disabled` switch, record `fatiguedAt` and raise the fatigue item under the bot's own id, that a later run is refused `routine-fatigued`, and that `bots enable` answers the item, clears the record and restarts the count."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-039 -- Ten consecutive failures fatigue a bot and one enable brings it back
@@ -146,7 +146,7 @@ The ten loop lines, the ten record lines, both routine JSON outputs, the inbox b
 
 1. The switch trips before ten: a parked run is being counted. Read the failure test and confirm it excludes `awaiting-decision`.
 2. The switch never trips: a refused run is being counted as a failure, or the count resets. Read the count and confirm it stops at the first record that is not a failure.
-3. The item's `botId` reads a sentinel: the fatigue item uses the wrong writer. Read the item write in the routine module.
+3. The item's `botId` reads a sentinel: the fatigue item uses the wrong writer. Read the item write in the routine-state module.
 4. The fatigue item's id differs from the tenth run's id: read the id rule and make them equal.
 5. The refusal reads `disabled`: the fatigue name is decided at the wrong check. Read the `disabled` branch and confirm it reads `fatiguedAt`.
 6. The enable leaves the streak at ten: `enabledAt` is not written. Read the three writes the enable makes.
@@ -168,7 +168,7 @@ The ten loop lines, the ten record lines, both routine JSON outputs, the inbox b
 | File | Role |
 |---|---|
 | `.skilled/bin/bots.cjs` | Owns the run and enable verbs |
-| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/routine.ts` | Counts the streak and writes the switch |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts` | Counts the streak and writes the switch |
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Writes the fatigue item |
 | `.skilled/skills/system-skilled-bots/runtime/lib/answer.ts` | Answers the item with the no-resume option |
 

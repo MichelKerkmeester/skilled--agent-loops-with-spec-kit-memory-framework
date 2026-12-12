@@ -7,7 +7,7 @@ version: 1.0.0.0
 
 # Bots Schedule
 
-The schedule mode of the `system-skilled-bots` hub. It prints a cron bot's next fire times, installs its launchd schedule held disabled, lifts or sets the holds on a bot, and removes a schedule, all through `.skilled/bin/bots.cjs`.
+The schedule mode of the `system-skilled-bots` hub. It prints a cron bot's next fire times, installs its launchd schedule, or its systemd user units on Linux, held disabled, lifts or sets the holds on a bot, and removes a schedule, all through `.skilled/bin/bots.cjs`.
 
 ---
 
@@ -59,7 +59,7 @@ The machine router, its intent signals and its resource map live in
 
 - Say that a first install is held disabled until `bots enable`.
 - Say when an install would cap a declared `danger-full-access` sandbox, and name `--full-access` as the grant that keeps it.
-- Confirm before an install run under `:confirm`, because it writes and loads a launchd agent, and choosing `:auto` is the approval that skips that confirm.
+- Confirm before an install run under `:confirm`, because it writes and loads a launchd agent, or systemd user units on Linux, and choosing `:auto` is the approval that skips that confirm.
 
 ### NEVER
 

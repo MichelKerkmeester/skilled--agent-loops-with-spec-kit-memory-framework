@@ -1040,6 +1040,81 @@
       }
     },
     {
+      "id": "run-grants-list",
+      "prompt": "bots grants list",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "skilled-bot-execution"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "skilled-bot-execution"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
+      "id": "run-workflow-approve",
+      "prompt": "bots workflow approve nightly-digest",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "skilled-bot-execution"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "skilled-bot-execution"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
+      "id": "run-stop-live-run",
+      "prompt": "bots stop the nightly-digest bot",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "skilled-bot-execution"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "skilled-bot-execution"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
+      "id": "run-link-slack-channel",
+      "prompt": "link my Slack channel to the release bot",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "skilled-bot-execution"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "skilled-bot-execution"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
+      "id": "schedule-channel-listener",
+      "prompt": "start the signal channel listener for the release bot",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "skilled-bot-scheduling"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "skilled-bot-scheduling"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
       "id": "hub-identity-defer",
       "prompt": "what does system-skilled-bots route through its hub-router",
       "expectedAction": "defer",

@@ -1,7 +1,7 @@
 ---
 title: "BOT-043 -- The ui verb refuses a missing crate and a missing binary, and the crate is MIT and Apache-2.0"
 description: "This scenario proves that `bots ui` refuses `ui-unavailable` with exit 4 when the skilled tree holds no crate, refuses `ui-not-built` with exit 4 and the build command when the crate is present and the binary is absent, passes a stub binary's exit code through, and that the crate declares the `MIT AND Apache-2.0` licence with no GPL header."
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # BOT-043 -- The ui verb refuses a missing crate and a missing binary, and the crate is MIT and Apache-2.0
@@ -77,7 +77,7 @@ rm -rf "$W"
 
 ### Turn 2 -- a missing binary is refused with the build command
 
-- Expected: `bots: ui-not-built` and `exit=4`, then a line naming `cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml`.
+- Expected: `exit=4` and one stderr line that starts `bots: ui-not-built: no bots-ui binary at <path>. Build it with` and names `cargo build --release --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml`.
 
 ### Turn 3 -- the stub's exit code passes through
 

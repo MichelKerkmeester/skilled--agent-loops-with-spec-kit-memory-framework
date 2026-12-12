@@ -650,7 +650,7 @@ fn ui_24_ctrl_d_exit_survives_a_narrow_footer() {
     );
 }
 
-/// The chat tab stands on the solid accent chip and the activity tab does not.
+/// The chat tab stands on the solid grey chip and the activity tab does not.
 #[test]
 fn chat_tab_carries_the_active_mark() {
     let state = State {

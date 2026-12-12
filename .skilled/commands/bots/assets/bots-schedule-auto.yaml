@@ -17,7 +17,7 @@ mutation_boundaries:
   read_only: false
   mutates_workspace: false
   allowed_targets:
-    - "a launchd agent under ~/Library/LaunchAgents, through the installer only, on install and uninstall"
+    - "a launchd agent under ~/Library/LaunchAgents, or on Linux a systemd user unit, through the installer only, on install and uninstall"
     - "control state under the user-level state root"
   invariant: "This route runs only the bots CLI verbs its steps name and the files the skilled-bot-scheduling contract names. It never writes a plist, calls launchctl or edits the bots runtime by hand."
 

@@ -59,12 +59,15 @@ src/
 ├── clipboard.rs    # where a copy goes: the clipboard tool, the tmux buffer or OSC 52
 ├── data.rs         # the read worker, the chat worker and the thread guard
 ├── event.rs        # the key loop's events, the clock and the signal message
+├── external_editor.rs # the operator's editor for a long draft, run on a temp file
 ├── input/          # the pseudo-terminal interposer in front of crossterm's own reader
 ├── ids.rs          # the names every module shares: the ids, the clock, the tabs and the surfaces
 ├── keys/           # the key table, its contexts and the footer labels
 ├── lib.rs          # the argument parser, the version line and the run entry
 ├── main.rs         # passes argv in and the exit code out
 ├── model.rs        # the payload shapes and the chat transcript
+├── notify_osc.rs   # the desktop notification, posted as an OSC 9 escape
+├── paste_burst.rs  # tells a pasted burst of keys from typing
 ├── selection.rs    # the in-app text selection and the text it holds
 ├── state/          # the screen state, its messages and the questions the screen asks of it
 ├── update/         # the reducer: how a message becomes an effect
@@ -96,11 +99,14 @@ src/
 | `data.rs` | The worker thread that runs every read, the merged refresh and the writes, the rename among them, and the chat worker that runs each send. | `Job`, `Job::FetchRefresh`, `Job::Rename`, `Worker`, `ChatJob`, `ChatWorker`, `ThreadGuard` |
 | `input/` | The pseudo-terminal interposer: the real terminal on a saved descriptor, a slave on descriptor 0 for crossterm's own reader, and a copy thread whose filter takes the mode-2031 colour-scheme reports out and passes every other byte unchanged. It pauses around the editor and a stop and restores descriptor 0 on every way out. | `install`, `start`, `pause`, `uninstall`, `terminal_stdin`, `Filter` |
 | `event.rs` | The terminal events and the clock. | `EventSource`, `Clock`, `SystemClock`, `TerminalEvents`, `ScriptedEvents`, `map_key`, `map_event`, `signal_message` |
+| `external_editor.rs` | Opens the operator's `$VISUAL` or `$EDITOR` on a temp file seeded with the draft and reads the edited text back, then sweeps stale draft files. | `EditorError`, `resolve_editor_command`, `run_editor`, `sweep_stale_drafts` |
+| `notify_osc.rs` | The desktop notification, posted as an OSC 9 escape on a terminal that supports one and wrapped for tmux. | `NotificationCapabilities`, `OscBackend` |
+| `paste_burst.rs` | Tells a burst of pasted keys from typing on a terminal without bracketed paste, so a pasted newline does not send. | `PasteBurst`, `CharDecision`, `RetroGrab`, `FlushResult`, `retro_start_index` |
 | `terminal.rs` | The terminal guard, the signal handling and the suspend. | `Mode`, `Modes`, `CrosstermModes`, `Guard`, `suspend`, `install_signal_handler`, `take_signal`, `input_is_terminal`, `hung_up` |
 | `text/` | The pure string functions: the sanitizers, the title cleaner, the cut, the pad, the count and the age forms. | `printable`, `strip_hidden`, `title_line`, `clip`, `pad`, `count`, `tail`, `head_within`, `tail_within`, `age::span`, `age::age_label`, `age::stale_label`, `age::instant`, `age::age`, `age::clock`, `age::short_date`, `age::when` |
 | `style/` | The style sheet, its types and resolver, the theme, the sizes and the ASCII table. | `SHEET`, `Sheet`, `Inks`, `Roles`, `Glyphs`, `Spacing`, `Borders`, `Colour`, `Ink`, `Role`, `Glyph`, `Look`, `Tier`, `BorderKind`, `idx`, `hex`, `tiers`, `role`, `on_top`, `glyph`, `Theme`, `Colors`, `MIN_COLS`, `MIN_ROWS`, `CHROME_ROWS`, `BODY_MARGIN`, `SIDEBAR_FROM`, `SIDEBAR_WIDTH`, `DETAIL_FROM`, `WIDE`, `DETAIL_WIDTH`, `DOCK_ROWS`, `PROMPT_MAX_ROWS`, `ascii_symbol` |
 | `layout/` | The three bands and the body split, a pane's geometry by kind, the blank rows between groups and the dock and windows every panel takes. | `Bands`, `BodySplit`, `bands`, `split_body`, `body_rect`, `PaneKind`, `Geometry`, `geometry`, `rhythm`, `Ink`, `Run`, `ContentLine`, `Content`, `ListLayout`, `rule_rows`, `dock`, `split`, `content`, `ask_shown`, `status_text`, `grant_confirm_text`, `answer_value`, `view_size`, `layout`, `Menu`, `HelpRow`, `Help`, `menu`, `help`, `pane`, `help_rows`, `palette_window`, `window_start`, `confirm_text`, `confirm_view`, `palette_confirm_shown` |
-| `components/` | The 34 visual parts of the screen, one part per file. | `clip_spans` and one draw or line builder per part, such as `header::draw_top_bar`, `sidebar::sidebar_lines`, `tab_bar::row` and `overlay_panel::draw` |
+| `components/` | The 36 visual parts of the screen, one part per file. | `clip_spans` and one draw or line builder per part, such as `header::draw_top_bar`, `sidebar::sidebar_lines`, `tab_bar::row` and `overlay_panel::draw` |
 | `screens/` | The band split, the draw order, the ASCII pass, the covered-column mark and the four pane screens. | `draw`, `draw_shell`, `ascii_pass`, `skip_covered_columns`, `body::draw`, `activity::activity_pane`, `inbox::inbox_pane`, `routines::routines_pane`, `chat::chat_pane` |
 
 `style/` holds the sheet the frame draws with. `sheet.rs` holds one line per ink, role, glyph, border and column width, `look.rs` holds the types behind those lines and the resolver, `mod.rs` holds the theme, `metrics.rs` holds the sizes the key logic reads beside the frame and `ascii.rs` maps a drawn symbol to its ASCII stand-in. [`style/README.md`](style/README.md) is the guide to changing a look.
@@ -113,7 +119,7 @@ src/
 
 | Boundary | Rule |
 |---|---|
-| Child processes | Only `cli/` builds a `Command` and spawns a child. `data.rs` asks it for a call and never starts one itself. |
+| Child processes | `cli/` builds the `Command` for every bots verb and helper tool. Two other spawns stand apart: `external_editor.rs` runs the operator's own editor on a draft, and `data.rs` runs `git ls-files` for the `@` file list, with a time limit. |
 | Terminal modes | Only `terminal.rs` turns raw mode, the alternate screen, bracketed paste and the hidden cursor on and off, and only it installs the signal handler. |
 | Terminal events | Only `input/` reads the terminal's input bytes and the size after a resize, and only `event.rs` runs the key loop over what it reads. |
 | Key table | Only `keys/` defines a `Row`. `update/` resolves a press through `keys::resolve`, `state/palette.rs` asks the same call which action a menu entry runs, and `components/footer_keys.rs` reads the table for its labels. |

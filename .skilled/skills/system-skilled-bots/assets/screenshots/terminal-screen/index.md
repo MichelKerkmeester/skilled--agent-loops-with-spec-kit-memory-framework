@@ -7,10 +7,24 @@ trigger_phrases:
   - "bots ui terminal captures"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.4.0.0
+version: 1.4.1.0
 ---
 
 # Terminal screen captures
+
+Every picture of the terminal screen in the published set, and how each one was taken.
+
+## 1. OVERVIEW
+
+### Purpose
+
+This page records the current captures of the bots-ui terminal screen: the tree and binary they came from, how each shot was driven and where its picture lives.
+
+### Usage
+
+Open a picture from the tables below, or `contact-sheet.html` to see every frame on one page. Retake the set with the capture harness after a change the screen draws differently.
+
+### Run record
 
 Head: ee577ae65615e2275f00a8ab9ece8f7dbcef38a3
 tree: working tree with uncommitted crate changes, the Claude Code dark sheet in `src/style/sheet.rs`

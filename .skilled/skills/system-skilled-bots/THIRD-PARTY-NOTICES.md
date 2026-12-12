@@ -316,9 +316,7 @@ Copyright (c) 2023-2025 The Ratatui Developers
 
 What was lifted is the following, each item with its path in the Orca source:
 
-- three hue values of its phone palette, `#ea580c` for a question, `#e40014` for a failure as Orca has them and `#be8104` for work in progress, which is Orca's `#ca8a04` darkened by about 6 percent, from `mobile/src/theme/mobile-theme.ts` lines 165, 169 and 173
 - the status shapes, a dashed ring, a ring with its right half filled, a dot, a check and a slashed circle, from `src/renderer/src/components/bots/items/BotItemStatusIcon.tsx` lines 1 to 4
-- the initial tile colour `#b3dbf4`, from `src/shared/bots/bot-avatar-color.ts` line 6
 - the active tab's foreground line, from `docs/reference/plugin-theme-tokens.md` line 56
 - the words `N need you` and, for a single row, `1 needs you` from `src/shared/bots/bot-row-line.ts` lines 214 to 218, plus `N working` from line 220
 - the group heading with its count, from `src/renderer/src/components/bots/ActivitySection.tsx` lines 30 to 50, a second line only on a needs-you row, from `mobile/src/bots/items/MobileBotItemRow.tsx` lines 64 to 70 and the Inbox groups in their order with the words `Permission needed`, from `src/renderer/src/components/bots/BotNeedsYouSection.tsx` lines 1 to 3 and line 120, plus `Waiting for you` from `src/renderer/src/components/bots/BotChatOriginIcon.tsx` line 48
@@ -328,7 +326,7 @@ What was lifted is the following, each item with its path in the Orca source:
 - the order of an ask, its request and its replies as rows of one group, from `mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx` lines 43 and 44
 - the bots sidebar row, from `src/renderer/src/components/bots/BotSidebarRow.tsx` lines 21 to 58
 
-What changed: no Orca code is copied. The values, the shapes, the words and the orders are redrawn in Rust for a terminal, the shapes as Unicode glyphs with an ASCII stand-in each and the colours as named roles that carry a 16-colour value, a 256-colour value and a truecolor value. Not lifted is the name Orca, its logo, third-party icons and fonts, vendored packages, any mascot and any surface that hands work from bot to bot or starts a run from the screen.
+What changed: no Orca code is copied, and no Orca colour is carried any longer. Earlier releases took three hue values of its phone palette, `#ea580c`, `#e40014` and `#be8104`, from `mobile/src/theme/mobile-theme.ts` lines 165, 169 and 173, and the initial tile colour `#b3dbf4` from `src/shared/bots/bot-avatar-color.ts` line 6. The screen now draws Claude Code's dark theme and Claude's light palette instead. The shapes, the words and the orders are redrawn in Rust for a terminal, the shapes as Unicode glyphs with an ASCII stand-in each and the colours as named roles that carry a 16-colour value, a 256-colour value and a truecolor value. Not lifted is the name Orca, its logo, third-party icons and fonts, vendored packages, any mascot and any surface that hands work from bot to bot or starts a run from the screen.
 
 The licence is MIT. The full text follows, copied verbatim from the source project's `LICENSE` file.
 

@@ -74,5 +74,5 @@ The router must not invent visible wording for those surfaces. It selects the wo
 
 The bound workflow YAML (`bots-schedule-auto.yaml` for `:auto`, `bots-schedule-confirm.yaml` for `:confirm` or an omitted mode) loads the `skilled-bot-scheduling` mode contract and runs exactly one schedule or posture verb step by step.
 `:auto` executes autonomously.
-`:confirm` runs the same steps and stops once, before the verb runs, because an install writes and loads a launchd agent.
+`:confirm` runs the same steps and stops once, before the verb runs, because an install writes and loads a launchd agent, or systemd user units on Linux.
 All prompts, displays and result wording come from the presentation contract, not this router.

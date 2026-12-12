@@ -1,18 +1,18 @@
 ---
 title: "skilled-bot-scheduling"
 description: "Schedule mode of system-skilled-bots: install or remove a cron bot's launchd schedule, and enable, disable, pause or resume a bot."
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # skilled-bot-scheduling
 
-> The schedule mode of `system-skilled-bots`. It prints a cron bot's next fire times, installs its launchd schedule held disabled, lifts or sets the holds on a bot, and removes a schedule, all through `.skilled/bin/bots.cjs`.
+> The schedule mode of `system-skilled-bots`. It prints a cron bot's next fire times, installs its launchd schedule, or its systemd user units on Linux, held disabled, lifts or sets the holds on a bot, and removes a schedule, all through `.skilled/bin/bots.cjs`.
 
 ---
 
 ## 1. OVERVIEW
 
-The schedule mode decides when a bot may fire. A cron bot runs from a launchd agent that only the installer writes, and a first install is always held disabled, so nothing fires until the operator lifts the hold. The table names what it covers and what it hands to the sibling modes.
+The schedule mode decides when a bot may fire. A cron bot runs from a launchd agent, or systemd user units on Linux, that only the installer writes, and a first install is always held disabled, so nothing fires until the operator lifts the hold. The table names what it covers and what it hands to the sibling modes.
 
 | Aspect | What it gives you |
 |---|---|
@@ -46,7 +46,7 @@ bots schedule uninstall <id> --repo <path>
 
 ## 3. SAFETY
 
-Installing writes a launchd agent into the user's `~/Library/LaunchAgents` and loads it. Confirm the bot id and the repository before an install, and never write a plist or call launchctl by hand, because only the installer does that. Never enable a schedule the operator has not asked to enable.
+Installing writes a launchd agent into the user's `~/Library/LaunchAgents` and loads it, or on Linux writes systemd user units and loads them with `systemctl --user`. Confirm the bot id and the repository before an install, and never write a plist or call launchctl by hand, because only the installer does that. Never enable a schedule the operator has not asked to enable.
 
 After any verb, read `bots status` and report the bot's row. An install whose recorded runner path no longer resolves shows as needing reinstall, and that row is the signal to escalate rather than retry.
 
