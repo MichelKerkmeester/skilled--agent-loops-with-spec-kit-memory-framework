@@ -1,0 +1,1611 @@
+{
+  "source": "https://styles.refero.design/style/3a4d1008-0bd1-4ebb-9efe-0c146c45a99b",
+  "uuid": "3a4d1008-0bd1-4ebb-9efe-0c146c45a99b",
+  "name": "Kagi",
+  "northStar": "Private reading room. Build open white space around decisive graphite text, with small violet cues and warm pastel product surfaces interrupting the calm.",
+  "capturedAt": "2026-12-12T07:05:07.268Z",
+  "meta": {
+    "url": "https://kagi.com",
+    "siteName": "Kagi",
+    "extractedAt": "2026-09-24T17:40:25.239Z",
+    "durationMs": 71839,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "elementCount": 368,
+    "telemetry": {
+      "enrichment": {
+        "componentHtmlStatus": "pending",
+        "attempts": 0
+      }
+    }
+  },
+  "designSystem": {
+    "dos": [
+      "Use White (#ffffff) as the primary canvas and Graphite 1000 (#18181a) for all major headlines and public navigation.",
+      "Set display headlines in Lufga 60px/600/67.98px and section headings in Lufga 46px/600/51.98px.",
+      "Use a 1176px page maximum, 64px section gaps, 24px card padding, and 24px internal element gaps.",
+      "Use 48px radius with 7px 24px padding for filled Graphite 1000 (#18181a) capsule buttons.",
+      "Reserve Kagi Violet (#6c5edc) for links and ecosystem labels; pair selected-link fills with Chrome Lavender (#efecff).",
+      "Use Sunlit Gold (#ffb319), Lavender Panel (#c9c1ff), Soft Apricot (#ffe1a4), and Mist (#d6e3e8) as isolated 24px-radius product showcase surfaces.",
+      "Invert FAQ and footer sections with Graphite 1000 (#18181a), White (#ffffff) questions, and Graphite 900 (#2f2f31) dividers."
+    ],
+    "donts": [
+      "Do not use Kagi Violet (#6c5edc) as a filled public conversion button.",
+      "Do not use radii below 24px for promotional cards or product showcase panels.",
+      "Do not replace the 48px capsule button radius with a rectangular 5px or 8px control.",
+      "Do not put every content section inside bordered cards; leave editorial copy directly on the White (#ffffff) canvas.",
+      "Do not add gradients; use flat Sunlit Gold (#ffb319), Lavender Panel (#c9c1ff), Soft Apricot (#ffe1a4), or Mist (#d6e3e8) surfaces.",
+      "Do not use heavy elevation beyond rgba(0, 0, 0, 0.09) 1px 8px 30px 0px for hero controls and rgba(0, 0, 0, 0.22) 0px 0px 24px 0px for framed screenshots.",
+      "Do not set footer or FAQ body copy in pure White (#ffffff); use Graphite 200 (#cfcfd1) for supporting text."
+    ],
+    "theme": "light",
+    "colors": [
+      {
+        "hex": "#18181a",
+        "name": "Graphite 1000",
+        "role": "Primary text, navigation, dark FAQ and footer surfaces, filled capsule buttons",
+        "group": "neutral"
+      },
+      {
+        "hex": "#ffffff",
+        "name": "White",
+        "role": "Page canvas, search field, white utility cards, text on Graphite 1000",
+        "group": "neutral"
+      },
+      {
+        "hex": "#454549",
+        "name": "Graphite 800",
+        "role": "Secondary body copy, dark-section dividers, subdued card copy",
+        "group": "neutral"
+      },
+      {
+        "hex": "#2f2f31",
+        "name": "Graphite 900",
+        "role": "Inset dark surfaces, dark-field background, dark accordion separators",
+        "group": "neutral"
+      },
+      {
+        "hex": "#e6e6e8",
+        "name": "Graphite 100",
+        "role": "Hairline borders, pale outlined-card edges, quiet surface separators",
+        "group": "neutral"
+      },
+      {
+        "hex": "#cfcfd1",
+        "name": "Graphite 200",
+        "role": "Footer copy and subdued inverted text",
+        "group": "neutral"
+      },
+      {
+        "hex": "#b7b7bb",
+        "name": "Graphite 300",
+        "role": "Muted footer labels, disabled-looking icon strokes, low-emphasis details",
+        "group": "neutral"
+      },
+      {
+        "hex": "#707077",
+        "name": "Graphite 600",
+        "role": "Placeholder text, secondary icon strokes, muted control text",
+        "group": "neutral"
+      },
+      {
+        "hex": "#efecff",
+        "name": "Chrome Lavender",
+        "role": "Pale selected-chip and minor highlighted-link surface",
+        "group": "neutral"
+      },
+      {
+        "hex": "#d6e3e8",
+        "name": "Mist",
+        "role": "Cool-tinted product-card and supporting showcase surface",
+        "group": "neutral"
+      },
+      {
+        "hex": "#6c5edc",
+        "name": "Kagi Violet",
+        "role": "Inline links, ecosystem eyebrows, and textual product signposts — the single vivid signal within the graphite-and-white interface",
+        "group": "brand"
+      },
+      {
+        "hex": "#c9c1ff",
+        "name": "Lavender Panel",
+        "role": "Assistant and product-demo card backgrounds",
+        "group": "accent"
+      },
+      {
+        "hex": "#ffb319",
+        "name": "Sunlit Gold",
+        "role": "Search product-demo card background",
+        "group": "accent"
+      },
+      {
+        "hex": "#ffe1a4",
+        "name": "Soft Apricot",
+        "role": "Supporting promotional card background",
+        "group": "accent"
+      }
+    ],
+    "layout": "A 64px white top bar frames a centered, max-width 1176px editorial page. The opening screen is a centered stack: a large display headline, short centered supporting copy, then a wide pill-shaped search field with generous surrounding white space. Product content moves into a two-column grid of equal showcase cards, then alternates an unboxed text-left/product-visual-right split for broader platform features. Later content remains spacious and centered before switching to a full-width Graphite 1000 FAQ band with a narrow centered accordion column; the page resolves into a deep graphite, multi-column information footer. Sections flow without decorative dividers on the white canvas, while the dark FAQ uses horizontal row rules to create its rhythm.",
+    "imagery": "Imagery is product-focused rather than lifestyle-based: browser windows, search results, assistant interfaces, and multi-device mockups demonstrate the tools directly. Product screens sit contained inside white, softly rounded frames over flat pastel panels, often with a shallow floating shadow; they are isolated from copy rather than overlapping it. The page is text-dominant at the hero and FAQ, while product imagery occupies the visual center of feature sections. Icons are sparse, small, and monochrome graphite or white line marks; vivid color belongs to panel backgrounds rather than illustration.",
+    "similar": [
+      {
+        "why": "Uses contained browser-product visuals and rounded showcase surfaces that make the browser interface itself the illustration.",
+        "business": "Arc"
+      },
+      {
+        "why": "Shares privacy-centered white space, graphite typography, and restrained purple as a functional link and product cue.",
+        "business": "Proton"
+      },
+      {
+        "why": "Shares a search-first landing-page model with a prominent search control and plain-language privacy positioning, but Kagi uses softer pastel product panels.",
+        "business": "DuckDuckGo"
+      },
+      {
+        "why": "Shares the dark graphite inversion pattern, sparse dividers, compact pill controls, and product UI presented as the primary visual evidence.",
+        "business": "Linear"
+      }
+    ],
+    "spacing": {
+      "radius": {
+        "cards": "24px",
+        "links": "5px",
+        "pills": "48px",
+        "images": "12px",
+        "inputs": "32px",
+        "buttons": "48px"
+      },
+      "elementGap": "24px",
+      "sectionGap": "64px",
+      "cardPadding": "24px",
+      "pageMaxWidth": "1176px"
+    },
+    "industry": "saas",
+    "surfaces": [
+      {
+        "hex": "#ffffff",
+        "name": "White Canvas",
+        "level": 0,
+        "purpose": "Primary page background, header, fields, and utility tiles"
+      },
+      {
+        "hex": "#efecff",
+        "name": "Chrome Lavender",
+        "level": 1,
+        "purpose": "Small selected and highlighted-link surface"
+      },
+      {
+        "hex": "#c9c1ff",
+        "name": "Pastel Product Panels",
+        "level": 2,
+        "purpose": "Lavender showcase-card surface; alternate with Sunlit Gold, Soft Apricot, and Mist for product families"
+      },
+      {
+        "hex": "#18181a",
+        "name": "Graphite Inversion",
+        "level": 3,
+        "purpose": "FAQ, footer, filled buttons, and high-contrast dark sections"
+      }
+    ],
+    "elevation": [
+      {
+        "style": "rgba(0, 0, 0, 0.09) 1px 8px 30px 0px",
+        "element": "Search Field"
+      },
+      {
+        "style": "rgba(0, 0, 0, 0.22) 0px 0px 24px 0px",
+        "element": "Product Screenshot Inset"
+      }
+    ],
+    "northStar": "Private reading room. Build open white space around decisive graphite text, with small violet cues and warm pastel product surfaces interrupting the calm.",
+    "typeScale": [
+      {
+        "role": "button-label",
+        "size": 14,
+        "family": "system-ui",
+        "weight": 400,
+        "lineHeight": 1.6,
+        "letterSpacing": 0
+      },
+      {
+        "role": "footer-label",
+        "size": 14,
+        "family": "Arial",
+        "weight": 400,
+        "lineHeight": 1.43,
+        "letterSpacing": 0
+      },
+      {
+        "role": "nav",
+        "size": 16,
+        "family": "Lufga",
+        "weight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      {
+        "role": "body",
+        "size": 16,
+        "family": "system-ui",
+        "weight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      {
+        "role": "body-relaxed",
+        "size": 16,
+        "family": "system-ui",
+        "weight": 400,
+        "lineHeight": 1.6,
+        "letterSpacing": 0
+      },
+      {
+        "role": "ecosystem-eyebrow",
+        "size": 18,
+        "family": "Lufga",
+        "weight": 400,
+        "lineHeight": 1.6,
+        "letterSpacing": 0
+      },
+      {
+        "role": "card-heading",
+        "size": 24,
+        "family": "Lufga",
+        "weight": 600,
+        "lineHeight": 1.33,
+        "letterSpacing": 0
+      },
+      {
+        "role": "inverted-section-heading",
+        "size": 24,
+        "family": "Lufga",
+        "weight": 500,
+        "lineHeight": 1.33,
+        "letterSpacing": 0
+      },
+      {
+        "role": "section-heading",
+        "size": 46,
+        "family": "Lufga",
+        "weight": 600,
+        "lineHeight": 1.13,
+        "letterSpacing": 0
+      },
+      {
+        "role": "display",
+        "size": 60,
+        "family": "Lufga",
+        "weight": 600,
+        "lineHeight": 1.13,
+        "letterSpacing": 0
+      }
+    ],
+    "components": [
+      {
+        "name": "Public Header",
+        "role": "Top-level brand navigation",
+        "description": "Use a 64px-tall white header with the Kagi wordmark at left and right-aligned Lufga navigation at 16px/400/24px in Graphite 1000 (#18181a). Keep 32px gaps between navigation groups; dropdown triggers remain text-first with a small chevron rather than bordered controls."
+      },
+      {
+        "name": "Filled Capsule Button",
+        "role": "Conversion and product-entry control",
+        "description": "Set a Graphite 1000 (#18181a) fill and white text, with 48px radius and 7px 24px padding. Use system-ui 14px/400/22.4px; its low 36px visual height makes the control a compact punctuation mark below product copy."
+      },
+      {
+        "name": "Search Field",
+        "role": "Hero search entry",
+        "description": "Use a white field with Graphite 1000 (#18181a) text and 1px Graphite 1000 border, 32px radius, and 11px 21px padding. Set placeholder text in Graphite 600 (#707077); on focus retain a Graphite 1000 (#18181a) outline, and apply rgba(0, 0, 0, 0.09) 1px 8px 30px 0px shadow."
+      },
+      {
+        "name": "Inverted Search Field",
+        "role": "Dark-surface search or utility input",
+        "description": "Use Graphite 900 (#2f2f31) background, White (#ffffff) text, and a 1px White (#ffffff) border with 32px radius and 11px 21px padding. Use Graphite 300 (#b7b7bb) for placeholder text and a White (#ffffff) focus outline."
+      },
+      {
+        "name": "White Utility Tile",
+        "role": "Linked ecosystem-tool card",
+        "description": "Use a white surface, 1px Graphite 100 (#e6e6e8) border, 24px radius, and 24px padding. Keep text in Graphite 1000 (#18181a), with 24px internal gaps; this treatment supports compact tool entries without turning the page into a dense dashboard."
+      },
+      {
+        "name": "Sunlit Search Showcase Card",
+        "role": "Search product demonstration",
+        "description": "Use Sunlit Gold (#ffb319) as the 24px-radius outer card with 24px padding. Place the product screenshot in a white 12px-radius inset with rgba(0, 0, 0, 0.22) 0px 0px 24px 0px shadow; pair it with a Lufga 24px/600/31.92px Graphite 1000 title and a Filled Capsule Button."
+      },
+      {
+        "name": "Lavender Assistant Showcase Card",
+        "role": "Assistant product demonstration",
+        "description": "Use Lavender Panel (#c9c1ff) as the 24px-radius outer card with 24px padding. Keep the screenshot as a white framed inset with 12px radius and rgba(0, 0, 0, 0.22) 0px 0px 24px 0px shadow; use the same Graphite 1000 Lufga 24px/600 title treatment as the search showcase."
+      },
+      {
+        "name": "Editorial Product Split",
+        "role": "Browser or platform feature section",
+        "description": "Arrange Graphite 1000 (#18181a) Lufga 24px/600/31.92px copy and Graphite 800 (#454549) body text beside a contained device/product image. Use a Filled Capsule Button below the copy and preserve a 24px element gap; do not enclose the text side in a card."
+      },
+      {
+        "name": "Violet Inline Link",
+        "role": "Textual cross-link and ecosystem marker",
+        "description": "Render system-ui 16px/400/25.6px in Kagi Violet (#6c5edc). Use Chrome Lavender (#efecff) only for a selected or highlighted inline-link surface, with 5px radius; never use violet as a filled public-navigation button."
+      },
+      {
+        "name": "FAQ Accordion Row",
+        "role": "Question-and-answer disclosure",
+        "description": "Place rows on Graphite 1000 (#18181a) with 1px Graphite 900 (#2f2f31) bottom borders. Use white Lufga 24px/500/32px questions, a right-aligned thin white chevron, and Graphite 200 (#cfcfd1) answer copy; expanded answers sit 24px below the question without a separate panel."
+      },
+      {
+        "name": "Footer Link Group",
+        "role": "Dense lower-page information navigation",
+        "description": "Use Graphite 1000 (#18181a) background with Arial 14px/400/20px labels in Graphite 300 (#b7b7bb) and links in Graphite 200 (#cfcfd1). Keep the footer as text columns with 12px row gaps rather than carded navigation."
+      }
+    ],
+    "typography": [
+      {
+        "role": "Brand face for navigation, ecosystem labels, headings, and prominent editorial copy. The 600-weight 60px and 46px headings are broad and rounded rather than condensed; this gives privacy messaging a personable, non-corporate voice.",
+        "sizes": "16px, 18px, 24px, 46px, 60px",
+        "family": "Lufga",
+        "weight": "400, 500, 600",
+        "lineHeight": "1.13, 1.25, 1.33, 1.50, 1.60",
+        "substitute": "DM Sans, system-ui, sans-serif",
+        "letterSpacing": "normal"
+      },
+      {
+        "role": "Utility face for body copy, links, inputs, compact button labels, and product-interface content; its neutral platform texture separates functional UI from Lufga’s branded editorial voice.",
+        "sizes": "12px, 14px, 16px, 20px",
+        "family": "system-ui",
+        "weight": "400",
+        "lineHeight": "1.33, 1.40, 1.50, 1.60",
+        "substitute": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+        "letterSpacing": "normal"
+      },
+      {
+        "role": "Footer navigation and small utility lists, creating a deliberately plain information layer beneath the branded page content.",
+        "sizes": "14px",
+        "family": "Arial",
+        "weight": "400",
+        "lineHeight": "1.43",
+        "substitute": "Arial, Helvetica, sans-serif",
+        "letterSpacing": "normal"
+      }
+    ],
+    "description": "Kagi — private reading room. The interface uses an expansive white canvas, near-black type, and centered editorial compositions that make search feel like a quiet utility rather than an advertising surface. Lufga’s rounded geometric forms carry large, weight-600 headlines and compact navigation, while purple links and pastel product panels introduce color only at ecosystem touchpoints. Dark graphite bands invert the system for FAQs and the footer, with restrained shadows reserved for the search field and framed product screens.",
+    "customSections": [
+      {
+        "title": "Agent Prompt Guide",
+        "content": "$1e"
+      }
+    ]
+  },
+  "raw": {
+    "colors": {
+      "tokens": [
+        {
+          "hex": "#18181a",
+          "oklch": {
+            "c": 0.0039017397060462948,
+            "h": 286.05875695409196,
+            "l": 0.2098857002720383
+          },
+          "contexts": [
+            "button",
+            "nav",
+            "body",
+            "heading",
+            "input",
+            "other",
+            "footer",
+            "icon"
+          ],
+          "frequency": 76,
+          "confidence": 1,
+          "prominence": 9498505.691865854,
+          "properties": [
+            "color",
+            "backgroundColor",
+            "borderColor",
+            "stroke",
+            "fill"
+          ],
+          "usageCounts": {
+            "nav/color": 6,
+            "body/color": 7,
+            "nav/stroke": 2,
+            "other/fill": 5,
+            "icon/stroke": 2,
+            "input/color": 1,
+            "button/color": 5,
+            "other/stroke": 1,
+            "heading/color": 19,
+            "button/borderColor": 20,
+            "other/backgroundColor": 2,
+            "button/backgroundColor": 5,
+            "footer/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#ffffff",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 1.0000000000000002
+          },
+          "contexts": [
+            "other",
+            "input",
+            "button",
+            "body",
+            "link",
+            "icon",
+            "heading"
+          ],
+          "frequency": 64,
+          "confidence": 1,
+          "prominence": 594702.7991687468,
+          "properties": [
+            "backgroundColor",
+            "color",
+            "stroke",
+            "fill"
+          ],
+          "usageCounts": {
+            "body/color": 14,
+            "link/color": 16,
+            "other/fill": 2,
+            "icon/stroke": 4,
+            "input/color": 1,
+            "button/color": 5,
+            "other/stroke": 13,
+            "heading/color": 2,
+            "input/backgroundColor": 1,
+            "other/backgroundColor": 3,
+            "button/backgroundColor": 3
+          }
+        },
+        {
+          "hex": "#e6e6e8",
+          "oklch": {
+            "c": 0.002682420274411255,
+            "h": 286.34709223877934,
+            "l": 0.9255094690508328
+          },
+          "contexts": [
+            "other",
+            "button"
+          ],
+          "frequency": 24,
+          "confidence": 1,
+          "prominence": 458576.1548840643,
+          "properties": [
+            "borderColor",
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "other/borderColor": 8,
+            "button/borderColor": 12,
+            "other/backgroundColor": 4
+          }
+        },
+        {
+          "hex": "#d6e3e8",
+          "oklch": {
+            "c": 0.015550939772232342,
+            "h": 222.69380705978656,
+            "l": 0.9075023997102313
+          },
+          "contexts": [
+            "card"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 375059.1863206515,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "card/backgroundColor": 2
+          }
+        },
+        {
+          "hex": "#c9c1ff",
+          "oklch": {
+            "c": 0.08624086612027915,
+            "h": 290.321523469371,
+            "l": 0.8386877226503793
+          },
+          "contexts": [
+            "card",
+            "other"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 366551.1076167803,
+          "properties": [
+            "backgroundColor",
+            "fill"
+          ],
+          "usageCounts": {
+            "other/fill": 1,
+            "card/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#ffb319",
+          "oklch": {
+            "c": 0.1668554213984403,
+            "h": 77.09279606332062,
+            "l": 0.8183601835134591
+          },
+          "contexts": [
+            "card",
+            "other"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 366484.53919175005,
+          "properties": [
+            "backgroundColor",
+            "fill"
+          ],
+          "usageCounts": {
+            "other/fill": 1,
+            "card/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#cfcfd1",
+          "oklch": {
+            "c": 0.0027362333912964603,
+            "h": 286.34161418465345,
+            "l": 0.8550952927172
+          },
+          "contexts": [
+            "body"
+          ],
+          "frequency": 7,
+          "confidence": 1,
+          "prominence": 362895,
+          "properties": [
+            "color"
+          ],
+          "usageCounts": {
+            "body/color": 7
+          }
+        },
+        {
+          "hex": "#454549",
+          "oklch": {
+            "c": 0.006673467483704461,
+            "h": 286.08772923969326,
+            "l": 0.39187045578427016
+          },
+          "contexts": [
+            "body",
+            "card",
+            "link"
+          ],
+          "frequency": 51,
+          "confidence": 1,
+          "prominence": 317468.8887827137,
+          "properties": [
+            "color",
+            "borderColor"
+          ],
+          "usageCounts": {
+            "body/color": 15,
+            "card/color": 8,
+            "link/borderColor": 28
+          }
+        },
+        {
+          "hex": "#c7c7c7",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.829367881544913
+          },
+          "contexts": [
+            "card"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 296473.5756098951,
+          "properties": [
+            "boxShadow"
+          ],
+          "usageCounts": {
+            "card/boxShadow": 2
+          }
+        },
+        {
+          "hex": "#2f2f31",
+          "oklch": {
+            "c": 0.003545312896164982,
+            "h": 286.1882645148994,
+            "l": 0.3059548519984461
+          },
+          "contexts": [
+            "other",
+            "input",
+            "link"
+          ],
+          "frequency": 9,
+          "confidence": 1,
+          "prominence": 121821.74709570935,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "link/backgroundColor": 7,
+            "input/backgroundColor": 1,
+            "other/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#707077",
+          "oklch": {
+            "c": 0.010747797500609276,
+            "h": 286.0393979038186,
+            "l": 0.5475133106554366
+          },
+          "contexts": [
+            "other",
+            "button"
+          ],
+          "frequency": 7,
+          "confidence": 1,
+          "prominence": 110016,
+          "properties": [
+            "borderColor",
+            "color",
+            "stroke"
+          ],
+          "usageCounts": {
+            "button/color": 1,
+            "other/stroke": 2,
+            "other/borderColor": 4
+          }
+        },
+        {
+          "hex": "#6c5edc",
+          "oklch": {
+            "c": 0.18537014320148618,
+            "h": 283.7416984582538,
+            "l": 0.5627804797262453
+          },
+          "contexts": [
+            "body",
+            "link"
+          ],
+          "frequency": 11,
+          "confidence": 1,
+          "prominence": 86329.48197986616,
+          "properties": [
+            "color"
+          ],
+          "usageCounts": {
+            "body/color": 3,
+            "link/color": 8
+          }
+        },
+        {
+          "hex": "#ffe1a4",
+          "oklch": {
+            "c": 0.08425510538543543,
+            "h": 84.62568643157134,
+            "l": 0.9204881004802369
+          },
+          "contexts": [
+            "card"
+          ],
+          "frequency": 1,
+          "confidence": 1,
+          "prominence": 78111,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "card/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#9f9fa5",
+          "oklch": {
+            "c": 0.008635913984231445,
+            "h": 286.17588123987196,
+            "l": 0.7043726749772119
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 28199.65281283081,
+          "properties": [
+            "color",
+            "fill"
+          ],
+          "usageCounts": {
+            "other/fill": 1,
+            "other/color": 1
+          }
+        },
+        {
+          "hex": "#b7b7bb",
+          "oklch": {
+            "c": 0.005604278054623011,
+            "h": 286.2691060565178,
+            "l": 0.780639205410947
+          },
+          "contexts": [
+            "button",
+            "heading",
+            "other"
+          ],
+          "frequency": 6,
+          "confidence": 1,
+          "prominence": 5665.242232712245,
+          "properties": [
+            "color",
+            "stroke"
+          ],
+          "usageCounts": {
+            "button/color": 1,
+            "other/stroke": 2,
+            "heading/color": 3
+          }
+        },
+        {
+          "hex": "#efecff",
+          "oklch": {
+            "c": 0.024970540447510826,
+            "h": 291.8488165811015,
+            "l": 0.9516185958239161
+          },
+          "contexts": [
+            "link"
+          ],
+          "frequency": 1,
+          "confidence": 1,
+          "prominence": 3904,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "link/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#84cc16",
+          "oklch": {
+            "c": 0.20440050214157204,
+            "h": 130.8498308008598,
+            "l": 0.7681408777494187
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1,
+          "confidence": 1,
+          "prominence": 808,
+          "properties": [
+            "fill"
+          ],
+          "usageCounts": {
+            "other/fill": 1
+          }
+        }
+      ],
+      "isDarkMode": false,
+      "colorfulness": 0.03800365926071109,
+      "contrastPairs": [
+        {
+          "level": "AAA",
+          "ratio": 17.73,
+          "background": "#ffffff",
+          "foreground": "#18181a"
+        },
+        {
+          "level": "AAA",
+          "ratio": 15.29,
+          "background": "#efecff",
+          "foreground": "#18181a"
+        },
+        {
+          "level": "AAA",
+          "ratio": 14.23,
+          "background": "#e6e6e8",
+          "foreground": "#18181a"
+        },
+        {
+          "level": "AAA",
+          "ratio": 13.98,
+          "background": "#ffe1a4",
+          "foreground": "#18181a"
+        },
+        {
+          "level": "AAA",
+          "ratio": 13.52,
+          "background": "#d6e3e8",
+          "foreground": "#18181a"
+        },
+        {
+          "level": "AAA",
+          "ratio": 13.36,
+          "background": "#2f2f31",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 11.52,
+          "background": "#efecff",
+          "foreground": "#2f2f31"
+        },
+        {
+          "level": "AAA",
+          "ratio": 11.4,
+          "background": "#18181a",
+          "foreground": "#cfcfd1"
+        },
+        {
+          "level": "AAA",
+          "ratio": 10.72,
+          "background": "#e6e6e8",
+          "foreground": "#2f2f31"
+        },
+        {
+          "level": "AAA",
+          "ratio": 10.6,
+          "background": "#c9c1ff",
+          "foreground": "#18181a"
+        },
+        {
+          "level": "AAA",
+          "ratio": 10.53,
+          "background": "#ffe1a4",
+          "foreground": "#2f2f31"
+        },
+        {
+          "level": "AAA",
+          "ratio": 10.49,
+          "background": "#c7c7c7",
+          "foreground": "#18181a"
+        },
+        {
+          "level": "AAA",
+          "ratio": 10.19,
+          "background": "#d6e3e8",
+          "foreground": "#2f2f31"
+        },
+        {
+          "level": "AAA",
+          "ratio": 9.89,
+          "background": "#ffb319",
+          "foreground": "#18181a"
+        },
+        {
+          "level": "AAA",
+          "ratio": 9.54,
+          "background": "#ffffff",
+          "foreground": "#454549"
+        },
+        {
+          "level": "AAA",
+          "ratio": 8.97,
+          "background": "#84cc16",
+          "foreground": "#18181a"
+        },
+        {
+          "level": "AAA",
+          "ratio": 8.87,
+          "background": "#18181a",
+          "foreground": "#b7b7bb"
+        },
+        {
+          "level": "AAA",
+          "ratio": 8.59,
+          "background": "#2f2f31",
+          "foreground": "#cfcfd1"
+        },
+        {
+          "level": "AAA",
+          "ratio": 8.23,
+          "background": "#efecff",
+          "foreground": "#454549"
+        },
+        {
+          "level": "AAA",
+          "ratio": 7.99,
+          "background": "#c9c1ff",
+          "foreground": "#2f2f31"
+        }
+      ]
+    },
+    "shapes": {
+      "radii": [
+        {
+          "value": 24,
+          "contexts": [
+            "card",
+            "button"
+          ],
+          "frequency": 7
+        },
+        {
+          "value": 48,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 5
+        },
+        {
+          "value": 5,
+          "contexts": [
+            "button",
+            "link"
+          ],
+          "frequency": 4
+        },
+        {
+          "value": 12,
+          "contexts": [
+            "card",
+            "other"
+          ],
+          "frequency": 3
+        },
+        {
+          "value": 16,
+          "contexts": [
+            "card"
+          ],
+          "frequency": 2
+        },
+        {
+          "value": 32,
+          "contexts": [
+            "input"
+          ],
+          "frequency": 2
+        },
+        {
+          "value": 60,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2
+        }
+      ],
+      "shadows": [
+        {
+          "value": "rgba(0, 0, 0, 0.09) 1px 8px 30px 0px",
+          "contexts": [
+            "other",
+            "button"
+          ],
+          "frequency": 6
+        },
+        {
+          "value": "rgba(0, 0, 0, 0.22) 0px 0px 24px 0px",
+          "contexts": [
+            "card"
+          ],
+          "frequency": 2
+        }
+      ]
+    },
+    "spacing": {
+      "tokens": [
+        {
+          "value": 2,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 8,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 4,
+          "contexts": [
+            "button",
+            "other"
+          ],
+          "frequency": 6,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|button",
+            "columnGap|button",
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 6,
+          "contexts": [
+            "link"
+          ],
+          "frequency": 4,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|link",
+            "columnGap|link"
+          ]
+        },
+        {
+          "value": 7,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 10,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|button",
+            "paddingBottom|button"
+          ]
+        },
+        {
+          "value": 8,
+          "contexts": [
+            "list",
+            "other",
+            "link"
+          ],
+          "frequency": 18,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "paddingTop",
+            "paddingRight",
+            "paddingBottom",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "rowGap|list",
+            "columnGap|list",
+            "rowGap|other",
+            "columnGap|other",
+            "paddingTop|other",
+            "paddingRight|other",
+            "paddingBottom|other",
+            "paddingLeft|other",
+            "paddingRight|link",
+            "paddingLeft|link"
+          ]
+        },
+        {
+          "value": 11,
+          "contexts": [
+            "input"
+          ],
+          "frequency": 4,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|input",
+            "paddingBottom|input"
+          ]
+        },
+        {
+          "value": 12,
+          "contexts": [
+            "card",
+            "badge",
+            "other"
+          ],
+          "frequency": 48,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|card",
+            "columnGap|card",
+            "rowGap|badge",
+            "columnGap|badge",
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 16,
+          "contexts": [
+            "other",
+            "card"
+          ],
+          "frequency": 22,
+          "properties": [
+            "paddingRight",
+            "paddingLeft",
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|other",
+            "paddingLeft|other",
+            "rowGap|card",
+            "columnGap|card",
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 20,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 21,
+          "contexts": [
+            "input"
+          ],
+          "frequency": 4,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|input",
+            "paddingLeft|input"
+          ]
+        },
+        {
+          "value": 24,
+          "contexts": [
+            "other",
+            "body",
+            "card",
+            "button"
+          ],
+          "frequency": 89,
+          "properties": [
+            "paddingRight",
+            "paddingLeft",
+            "paddingBottom",
+            "rowGap",
+            "columnGap",
+            "marginTop",
+            "paddingTop"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|other",
+            "paddingLeft|other",
+            "paddingBottom|other",
+            "rowGap|other",
+            "columnGap|other",
+            "marginTop|body",
+            "rowGap|card",
+            "columnGap|card",
+            "paddingTop|card",
+            "paddingRight|card",
+            "paddingBottom|card",
+            "paddingLeft|card",
+            "paddingRight|button",
+            "paddingLeft|button",
+            "paddingTop|button",
+            "paddingBottom|button",
+            "rowGap|button",
+            "columnGap|button",
+            "marginTop|other"
+          ]
+        },
+        {
+          "value": 32,
+          "contexts": [
+            "nav",
+            "other",
+            "body"
+          ],
+          "frequency": 28,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "paddingRight",
+            "paddingLeft",
+            "paddingTop",
+            "paddingBottom",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "rowGap|nav",
+            "columnGap|nav",
+            "paddingRight|other",
+            "paddingLeft|other",
+            "paddingTop|other",
+            "paddingBottom|other",
+            "paddingBottom|body",
+            "marginTop|other"
+          ]
+        },
+        {
+          "value": 42,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 48,
+          "contexts": [
+            "other",
+            "heading",
+            "footer"
+          ],
+          "frequency": 13,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "marginBottom",
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other",
+            "marginBottom|heading",
+            "paddingTop|footer",
+            "paddingBottom|footer"
+          ]
+        },
+        {
+          "value": 64,
+          "contexts": [
+            "other",
+            "hero",
+            "card"
+          ],
+          "frequency": 15,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other",
+            "paddingTop|hero",
+            "rowGap|hero",
+            "columnGap|hero",
+            "rowGap|card",
+            "columnGap|card"
+          ]
+        },
+        {
+          "value": 125,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 4,
+          "properties": [
+            "marginRight",
+            "marginLeft"
+          ],
+          "propertyContextPairs": [
+            "marginRight|other",
+            "marginLeft|other"
+          ]
+        },
+        {
+          "value": 128,
+          "contexts": [
+            "hero",
+            "other"
+          ],
+          "frequency": 5,
+          "properties": [
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingBottom|hero",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 164,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 4,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|other",
+            "paddingLeft|other"
+          ]
+        }
+      ],
+      "density": "comfortable",
+      "baseUnit": 4
+    },
+    "gradients": [],
+    "typography": {
+      "fonts": [
+        {
+          "family": "system-ui",
+          "source": "system",
+          "weights": [
+            400
+          ],
+          "frequency": 201,
+          "fontFeatureSettings": []
+        },
+        {
+          "family": "Arial",
+          "source": "system",
+          "weights": [
+            400
+          ],
+          "frequency": 67,
+          "fontFeatureSettings": []
+        },
+        {
+          "family": "Lufga",
+          "source": "custom",
+          "weights": [
+            400,
+            500,
+            600
+          ],
+          "frequency": 66,
+          "fontFeatureSettings": []
+        }
+      ],
+      "scale": {
+        "base": 16,
+        "name": "Minor Third",
+        "ratio": 1.2,
+        "confidence": 1
+      },
+      "steps": [
+        {
+          "size": 12,
+          "family": "system-ui",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 4,
+          "lineHeight": 1.33,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 14,
+          "family": "system-ui",
+          "weight": 400,
+          "contexts": [
+            "button",
+            "body"
+          ],
+          "frequency": 11,
+          "lineHeight": 1.6,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 14,
+          "family": "Arial",
+          "weight": 400,
+          "contexts": [
+            "footer",
+            "other",
+            "link",
+            "heading",
+            "list",
+            "icon"
+          ],
+          "frequency": 66,
+          "lineHeight": 1.43,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "Lufga",
+          "weight": 400,
+          "contexts": [
+            "other",
+            "link",
+            "nav",
+            "button",
+            "body"
+          ],
+          "frequency": 21,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "system-ui",
+          "weight": 400,
+          "contexts": [
+            "other",
+            "body",
+            "input",
+            "button",
+            "icon",
+            "hero",
+            "card",
+            "image",
+            "badge",
+            "link"
+          ],
+          "frequency": 151,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "system-ui",
+          "weight": 400,
+          "contexts": [
+            "body",
+            "card",
+            "link"
+          ],
+          "frequency": 29,
+          "lineHeight": 1.6,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "Lufga",
+          "weight": 400,
+          "contexts": [
+            "other",
+            "icon",
+            "body",
+            "list",
+            "link"
+          ],
+          "frequency": 11,
+          "lineHeight": 1.25,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "Lufga",
+          "weight": 600,
+          "contexts": [
+            "link",
+            "body",
+            "icon"
+          ],
+          "frequency": 3,
+          "lineHeight": 1.25,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 18,
+          "family": "Lufga",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 3,
+          "lineHeight": 1.6,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 20,
+          "family": "system-ui",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 6,
+          "lineHeight": 1.4,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 24,
+          "family": "Lufga",
+          "weight": 600,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 14,
+          "lineHeight": 1.33,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 24,
+          "family": "Lufga",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 7,
+          "lineHeight": 1.33,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 24,
+          "family": "Lufga",
+          "weight": 500,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.33,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 46,
+          "family": "Lufga",
+          "weight": 600,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 5,
+          "lineHeight": 1.13,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 60,
+          "family": "Lufga",
+          "weight": 600,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.13,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        }
+      ]
+    }
+  },
+  "screenshot": {
+    "url": "https://images.refero.design/styles/refero.design/image/b37f3ada-c7a7-4e9d-9474-c6553e787ed5.jpg",
+    "thumbnail": "https://images.refero.design/styles/refero.design/image/d40d59de-0dbf-43fa-9c0a-84304086cc53.jpg"
+  },
+  "agentPromptGuide": null
+}

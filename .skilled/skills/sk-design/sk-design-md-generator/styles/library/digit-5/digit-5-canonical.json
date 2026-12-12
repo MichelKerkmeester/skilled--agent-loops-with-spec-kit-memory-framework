@@ -1,0 +1,1535 @@
+{
+  "source": "https://styles.refero.design/style/e31435dd-d4fc-4534-8a40-35a1e38ebae5",
+  "uuid": "e31435dd-d4fc-4534-8a40-35a1e38ebae5",
+  "name": "Digit 5",
+  "northStar": "Agility — robot workshop at dusk. Warm-white technical documentation emerges from a near-black machine bay, with soft industrial photography and restrained instrument-panel details.",
+  "capturedAt": "2026-12-12T07:05:25.806Z",
+  "meta": {
+    "url": "https://www.agilityrobotics.com/solutions/digit-5",
+    "siteName": "Digit 5",
+    "extractedAt": "2026-09-20T22:16:21.191Z",
+    "durationMs": 72977,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "elementCount": 375,
+    "telemetry": {
+      "enrichment": {
+        "componentHtmlStatus": "pending",
+        "attempts": 0
+      }
+    }
+  },
+  "designSystem": {
+    "dos": [
+      "Use #f0eeeb as the default page canvas and #292827 as the default text color.",
+      "Set display headlines in Agility Diatype 400 with negative tracking: 62px uses -1.86px and 36px uses -1.08px.",
+      "Set all technical eyebrows and compact action labels in Agility Diatype Mono 700 at 12px/12px with 0.72px tracking.",
+      "Use 12px radius for cards, clipped media, and navigation containers; use 6px radius for compact buttons.",
+      "Use #d6d3ce utility cards with no box shadow and 18px bottom padding.",
+      "Use #393837 24px-radius panels only for large dark destination controls with #f0eeeb text.",
+      "Keep standard component gaps at 18px and section gaps at 55px."
+    ],
+    "donts": [
+      "Do not introduce saturated UI colors; the interface palette remains neutral from #f0eeeb through #000000.",
+      "Do not use a 9999px pill radius; only large destination panels use the 24px pill treatment.",
+      "Do not add drop shadows to #ffffff or #d6d3ce cards.",
+      "Do not set public navigation in generic system sans-serif; use Agility Diatype 14px/14px with -0.14px tracking.",
+      "Do not use 600-700 weight for large display headlines; use Agility Diatype 400 at 62px or 36px.",
+      "Do not place light-section copy on pure white by default; reserve #ffffff for contained cards and use #f0eeeb for the surrounding canvas.",
+      "Do not use border radii larger than 12px for media cards, utility cards, or compact buttons."
+    ],
+    "theme": "light",
+    "colors": [
+      {
+        "hex": "#f0eeeb",
+        "name": "Warm White",
+        "role": "Page canvas, light-on-dark text, navigation text, pale action fills, and hero overlay copy",
+        "group": "neutral"
+      },
+      {
+        "hex": "#292827",
+        "name": "Off Black",
+        "role": "Primary text, dark sections, footer surfaces, and dark photographic overlays",
+        "group": "neutral"
+      },
+      {
+        "hex": "#000000",
+        "name": "True Black",
+        "role": "Deepest media treatment and black feature surfaces",
+        "group": "neutral"
+      },
+      {
+        "hex": "#393837",
+        "name": "Graphite",
+        "role": "Large dark conversion panels and pill-shaped destination controls",
+        "group": "neutral"
+      },
+      {
+        "hex": "#30302f",
+        "name": "Charcoal",
+        "role": "Alternate dark filled controls",
+        "group": "neutral"
+      },
+      {
+        "hex": "#d6d3ce",
+        "name": "Light Gray",
+        "role": "Utility card surfaces and quiet diagram panels",
+        "group": "neutral"
+      },
+      {
+        "hex": "#ffffff",
+        "name": "Bright White",
+        "role": "Raised media and content-card surfaces",
+        "group": "neutral"
+      },
+      {
+        "hex": "#938f89",
+        "name": "Middle Gray",
+        "role": "Secondary copy, section numerals, and hairline strokes",
+        "group": "neutral"
+      },
+      {
+        "hex": "#c2bfba",
+        "name": "Pale Steel",
+        "role": "Medium-contrast borders, control outlines, and structural separators. Do not promote it to the primary CTA color",
+        "group": "neutral"
+      }
+    ],
+    "layout": "The page begins with a full-bleed, near-black robot-film hero and a floating translucent navigation bar. Hero copy sits low and left over the footage, while a small playback control occupies the lower-right edge. The page then shifts to a warm-white editorial canvas: a narrow technical eyebrow aligns left while an oversized introduction block is offset to the right, followed by a wide rounded industrial photograph. Explanatory content uses a three-column row of equal #d6d3ce utility cards, then returns to large rounded media modules and dark conversion/footer bands. The structure is spacious and vertically paced, using uninterrupted canvas areas rather than frequent ruled dividers.",
+    "imagery": "Imagery is product-focused industrial photography and cinematic robot footage rather than lifestyle scenes. The hero uses an extreme, low-key machine crop with black negative space and narrow pools of green, amber, and white reflected light; the robot is treated as a monumental moving object. Interior imagery is contained in wide 12px-radius panels and shifts to pale, slightly misted factory or workwear crops. Graphics inside utility cards are monochrome, thin outlined diagrams with dotted placeholder blocks, functioning as explanatory system diagrams rather than decoration. The page is text-dominant outside these large image moments; icons are sparse, small, and mostly monochrome.",
+    "similar": [
+      {
+        "why": "Uses oversized tightly tracked sans-serif typography, sparse monochrome surfaces, and industrial product photography.",
+        "business": "Nothing"
+      },
+      {
+        "why": "Shares equipment-label typography, technical diagram language, and a physical-product-first visual composition.",
+        "business": "Teenage Engineering"
+      },
+      {
+        "why": "Pairs humanoid robotics imagery with dark cinematic hero treatment and restrained monochrome interface framing.",
+        "business": "Figure AI"
+      },
+      {
+        "why": "Uses large light-weight display typography and roomy light editorial sections broken by contained visual modules.",
+        "business": "Figma"
+      }
+    ],
+    "spacing": {
+      "radius": {
+        "cards": "12px",
+        "icons": "2px",
+        "pills": "24px",
+        "buttons": "6px",
+        "navigation": "12px"
+      },
+      "elementGap": "18px",
+      "sectionGap": "55px",
+      "cardPadding": "18px",
+      "pageMaxWidth": null
+    },
+    "industry": "other",
+    "surfaces": [
+      {
+        "hex": "#f0eeeb",
+        "name": "Warm White Canvas",
+        "level": 0,
+        "purpose": "Primary page background and light dark-section typography."
+      },
+      {
+        "hex": "#d6d3ce",
+        "name": "Light Gray Utility Surface",
+        "level": 1,
+        "purpose": "Capability cards and quiet technical panels."
+      },
+      {
+        "hex": "#ffffff",
+        "name": "Bright White Raised Surface",
+        "level": 2,
+        "purpose": "Contained media and content cards."
+      },
+      {
+        "hex": "#393837",
+        "name": "Graphite Destination Surface",
+        "level": 3,
+        "purpose": "Large dark conversion panels."
+      },
+      {
+        "hex": "#292827",
+        "name": "Off Black Depth Surface",
+        "level": 4,
+        "purpose": "Hero overlays, dark sections, and footer."
+      }
+    ],
+    "northStar": "Agility — robot workshop at dusk. Warm-white technical documentation emerges from a near-black machine bay, with soft industrial photography and restrained instrument-panel details.",
+    "typeScale": [
+      {
+        "role": "hero-eyebrow",
+        "size": 12,
+        "family": "Agility Diatype Mono",
+        "weight": 700,
+        "lineHeight": 1,
+        "letterSpacing": 0.96
+      },
+      {
+        "role": "technical-label",
+        "size": 12,
+        "family": "Agility Diatype Mono",
+        "weight": 700,
+        "lineHeight": 1,
+        "letterSpacing": 0.72
+      },
+      {
+        "role": "nav",
+        "size": 14,
+        "family": "Agility Diatype",
+        "weight": 400,
+        "lineHeight": 1.25,
+        "letterSpacing": -0.14
+      },
+      {
+        "role": "interface-text",
+        "size": 19,
+        "family": "Agility Diatype",
+        "weight": 400,
+        "lineHeight": 1.2,
+        "letterSpacing": -0.19
+      },
+      {
+        "role": "feature-heading",
+        "size": 19,
+        "family": "Agility Diatype",
+        "weight": 700,
+        "lineHeight": 1.2,
+        "letterSpacing": -0.19
+      },
+      {
+        "role": "card-heading",
+        "size": 28,
+        "family": "Agility Diatype",
+        "weight": 400,
+        "lineHeight": 1,
+        "letterSpacing": -0.56
+      },
+      {
+        "role": "section-heading",
+        "size": 36,
+        "family": "Agility Diatype",
+        "weight": 400,
+        "lineHeight": 1,
+        "letterSpacing": -1.08
+      },
+      {
+        "role": "hero-heading",
+        "size": 62,
+        "family": "Agility Diatype",
+        "weight": 400,
+        "lineHeight": 0.93,
+        "letterSpacing": -1.86
+      }
+    ],
+    "components": [
+      {
+        "name": "Translucent Global Navigation",
+        "role": "Floating public-site navigation over dark hero media.",
+        "description": "Use a rounded 12px bar with #e8e3d8b3 translucent tan fill, 57px backdrop blur, and #f0eeeb navigation text in Agility Diatype 14px/14px, weight 400, -0.14px tracking. Keep item gaps at 10px and use 6px rounded compact controls inside the bar."
+      },
+      {
+        "name": "Hero Media Stage",
+        "role": "Opening full-bleed product-film container.",
+        "description": "Set machine photography against #000000 or #292827 with a strong dark overlay; overlay #f0eeeb monospace eyebrow text at 12px/12px, weight 700, 0.96px tracking and a #f0eeeb display headline at 62px/57.66px, weight 400, -1.86px tracking. Keep controls minimal and place the pause indicator at the lower edge."
+      },
+      {
+        "name": "Warm White Compact Button",
+        "role": "Light filled link control on dark media and dark surfaces.",
+        "description": "Fill with #f0eeeb, set #292827 label text in Agility Diatype Mono 12px/12px weight 700 with 0.72px tracking, use 6px radius, and apply 13px vertical by 15px horizontal padding."
+      },
+      {
+        "name": "Black Outline Button",
+        "role": "Dark media control with a light perimeter.",
+        "description": "Use rgba(0, 0, 0, 0.8) fill, #f0eeeb text and a 1px #f0eeeb border; set 6px radius and 15px padding on every side."
+      },
+      {
+        "name": "Graphite Pill Destination Panel",
+        "role": "Large paired conversion destination.",
+        "description": "Use #393837 fill with #f0eeeb text, a 1px #f0eeeb border, 24px radius, and 18px padding on every side. Keep the entire panel clickable rather than nesting a second filled control."
+      },
+      {
+        "name": "Utility Diagram Card",
+        "role": "Three-up explanatory capability card.",
+        "description": "Use #d6d3ce background, 12px radius, no shadow, 18px bottom padding, and generous 88.3281px top space for the title and diagram. Pair a 28px/28px Agility Diatype 400 heading with compact dark body copy, then anchor thin #292827 outlined diagram blocks near the bottom."
+      },
+      {
+        "name": "White Media Card",
+        "role": "Contained video, resource, or product-image panel.",
+        "description": "Use #ffffff fill, 12px radius, no box shadow, and full-bleed imagery clipped to the rounded edge."
+      },
+      {
+        "name": "Rounded Editorial Image",
+        "role": "Large contained industrial photograph between text sections.",
+        "description": "Use a 12px radius with the image cropped edge-to-edge; favor washed, pale factory imagery on #f0eeeb sections and preserve the photograph's soft low-contrast treatment."
+      },
+      {
+        "name": "Technical Section Eyebrow",
+        "role": "Section index and category marker.",
+        "description": "Set uppercase Agility Diatype Mono at 12px/12px, weight 700, with 0.72px tracking in #292827 on light sections and #f0eeeb on dark sections. Use it above the content with an 18px gap."
+      },
+      {
+        "name": "Text-First Introduction Block",
+        "role": "Offset editorial introduction beside a technical label.",
+        "description": "Use a small mono eyebrow on the left and a large text column on the right; set the main copy in Agility Diatype 36px/36px, weight 400, -1.08px tracking, in #292827. Keep the surrounding #f0eeeb canvas uninterrupted by card borders."
+      },
+      {
+        "name": "Dark Resource Footer",
+        "role": "Closing navigation and resource region.",
+        "description": "Use a #292827 background with #f0eeeb headings and links, preserving the 12px uppercase mono label treatment for category markers. Avoid elevation; divide groups with spacing and thin #938f89 strokes."
+      }
+    ],
+    "typography": [
+      {
+        "role": "Primary interface and editorial family. Use 400-weight display faces at 62px/0.93 with -1.86px tracking and 36px/1.0 with -1.08px tracking; the compressed tracking and light weight make large statements feel engineered rather than promotional. Use 700 at 19px/1.2 for compact feature headings.",
+        "sizes": "12px, 13px, 14px, 15px, 16px, 19px, 28px, 36px, 62px, 120px",
+        "family": "Agility Diatype",
+        "weight": "400, 700",
+        "lineHeight": "0.93, 1.00, 1.20, 1.25",
+        "substitute": "Inter",
+        "letterSpacing": "-4.8px at 120px, -1.86px at 62px, -1.08px at 36px, -0.56px at 28px, -0.19px at 19px, -0.14px at 14px",
+        "fontFeatureSettings": "\"ss01\", \"ss07\", \"ss09\", \"ss10\", \"ss11\""
+      },
+      {
+        "role": "Technical label family for uppercase eyebrows, compact section identifiers, button labels, and small metadata. Its 700-weight 12px setting with 0.72px or 0.96px tracking turns ordinary labels into equipment markings.",
+        "sizes": "12px, 13px, 24px",
+        "family": "Agility Diatype Mono",
+        "weight": "400, 700",
+        "lineHeight": "1.00",
+        "substitute": "IBM Plex Mono",
+        "letterSpacing": "0.36px at 12px for regular mono labels; 0.72px at 12px for standard uppercase labels; 0.96px at 12px for hero eyebrows",
+        "fontFeatureSettings": "\"ss01\", \"ss07\", \"ss09\", \"ss10\", \"ss11\""
+      },
+      {
+        "role": "Secondary fallback treatment for isolated badge or utility copy.",
+        "sizes": "15px",
+        "family": "Helvetica Neue",
+        "weight": "400",
+        "lineHeight": "1.50",
+        "substitute": "Arial",
+        "letterSpacing": "-0.195px at 15px"
+      }
+    ],
+    "description": "Agility frames industrial robotics as a sequence of cinematic machine studies and precise technical diagrams. A warm-white canvas carries near-black typography, while the opening hero drops into a black, low-key robot film with oversized white type; color is deliberately almost absent so material, motion, and engineering forms hold attention. The custom Diatype family alternates tightly tracked display text with uppercase monospace labels, and rounded 12px panels organize explanatory content without shadows.",
+    "customSections": [
+      {
+        "title": "Agent Prompt Guide",
+        "content": "$1e"
+      }
+    ],
+    "elevationPhilosophy": "Surfaces separate through warm neutral shifts, clipped 12px geometry, and photographic contrast rather than cast shadows. The navigation is the exception: translucency and heavy backdrop blur create depth without a visible shadow."
+  },
+  "raw": {
+    "colors": {
+      "tokens": [
+        {
+          "hex": "#f0eeeb",
+          "oklch": {
+            "c": 0.004554811773747956,
+            "h": 78.29758300785598,
+            "l": 0.949822795247408
+          },
+          "contexts": [
+            "nav",
+            "button",
+            "body",
+            "heading",
+            "hero",
+            "other",
+            "icon",
+            "card",
+            "link"
+          ],
+          "frequency": 97,
+          "confidence": 1,
+          "prominence": 68346608.52909759,
+          "properties": [
+            "color",
+            "backgroundColor",
+            "borderColor",
+            "fill"
+          ],
+          "usageCounts": {
+            "nav/color": 10,
+            "body/color": 5,
+            "card/color": 6,
+            "link/color": 23,
+            "other/fill": 4,
+            "other/color": 3,
+            "button/color": 4,
+            "heading/color": 6,
+            "other/borderColor": 1,
+            "button/borderColor": 16,
+            "hero/backgroundColor": 1,
+            "icon/backgroundColor": 12,
+            "other/backgroundColor": 1,
+            "button/backgroundColor": 5
+          }
+        },
+        {
+          "hex": "#292827",
+          "oklch": {
+            "c": 0.0023405077427572775,
+            "h": 67.7289160523481,
+            "l": 0.2775248307248222
+          },
+          "contexts": [
+            "other",
+            "button",
+            "body",
+            "heading",
+            "card",
+            "footer"
+          ],
+          "frequency": 70,
+          "confidence": 1,
+          "prominence": 7195204.129820478,
+          "properties": [
+            "backgroundColor",
+            "color"
+          ],
+          "usageCounts": {
+            "body/color": 25,
+            "card/color": 3,
+            "other/color": 10,
+            "button/color": 5,
+            "heading/color": 15,
+            "other/backgroundColor": 11,
+            "footer/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#000000",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0
+          },
+          "contexts": [
+            "card",
+            "other"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 1823112.6262295141,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "card/backgroundColor": 1,
+            "other/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#393837",
+          "oklch": {
+            "c": 0.002222718658869918,
+            "h": 67.7501847263152,
+            "l": 0.34133594817569113
+          },
+          "contexts": [
+            "button"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 695649.5513415197,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "button/backgroundColor": 2
+          }
+        },
+        {
+          "hex": "#d6d3ce",
+          "oklch": {
+            "c": 0.007585357289089254,
+            "h": 80.71945713246171,
+            "l": 0.8678183193952315
+          },
+          "contexts": [
+            "card"
+          ],
+          "frequency": 3,
+          "confidence": 1,
+          "prominence": 468172,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "card/backgroundColor": 3
+          }
+        },
+        {
+          "hex": "#ffffff",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 1.0000000000000002
+          },
+          "contexts": [
+            "other",
+            "card"
+          ],
+          "frequency": 5,
+          "confidence": 1,
+          "prominence": 192465.9679536944,
+          "properties": [
+            "color",
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "other/color": 1,
+            "card/backgroundColor": 4
+          }
+        },
+        {
+          "hex": "#938f89",
+          "oklch": {
+            "c": 0.009981763891569476,
+            "h": 78.25806375892039,
+            "l": 0.6516588782074988
+          },
+          "contexts": [
+            "other",
+            "body"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 32282.51621468851,
+          "properties": [
+            "color"
+          ],
+          "usageCounts": {
+            "body/color": 1,
+            "other/color": 1
+          }
+        },
+        {
+          "hex": "#c2bfba",
+          "oklch": {
+            "c": 0.007115236395421399,
+            "h": 78.28360968874428,
+            "l": 0.8042074821809302
+          },
+          "contexts": [
+            "other",
+            "button"
+          ],
+          "frequency": 9,
+          "confidence": 1,
+          "prominence": 26329.60208007723,
+          "properties": [
+            "borderColor",
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "other/borderColor": 1,
+            "button/borderColor": 4,
+            "other/backgroundColor": 4
+          }
+        },
+        {
+          "hex": "#a8a7a4",
+          "oklch": {
+            "c": 0.0034081234281026335,
+            "h": 78.29794642547049,
+            "l": 0.7276161530496843
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 8343.242603796165,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "other/backgroundColor": 2
+          }
+        },
+        {
+          "hex": "#30302f",
+          "oklch": {
+            "c": 0.0012076587537339291,
+            "h": 78.30039518882447,
+            "l": 0.3077752305257689
+          },
+          "contexts": [
+            "button"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 2729.305426241831,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "button/backgroundColor": 2
+          }
+        },
+        {
+          "hex": "#5c6066",
+          "oklch": {
+            "c": 0.010820129116446328,
+            "h": 258.3570858643894,
+            "l": 0.4875903536615735
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1,
+          "confidence": 1,
+          "prominence": 1098,
+          "properties": [
+            "color"
+          ],
+          "usageCounts": {
+            "other/color": 1
+          }
+        }
+      ],
+      "isDarkMode": false,
+      "colorfulness": 0.010213529342392514,
+      "contrastPairs": [
+        {
+          "level": "AAA",
+          "ratio": 21,
+          "background": "#000000",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 18.13,
+          "background": "#000000",
+          "foreground": "#f0eeeb"
+        },
+        {
+          "level": "AAA",
+          "ratio": 14.72,
+          "background": "#ffffff",
+          "foreground": "#292827"
+        },
+        {
+          "level": "AAA",
+          "ratio": 14.07,
+          "background": "#d6d3ce",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 13.21,
+          "background": "#30302f",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 12.71,
+          "background": "#292827",
+          "foreground": "#f0eeeb"
+        },
+        {
+          "level": "AAA",
+          "ratio": 11.7,
+          "background": "#393837",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "AAA",
+          "ratio": 11.46,
+          "background": "#c2bfba",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 11.41,
+          "background": "#30302f",
+          "foreground": "#f0eeeb"
+        },
+        {
+          "level": "AAA",
+          "ratio": 10.1,
+          "background": "#393837",
+          "foreground": "#f0eeeb"
+        },
+        {
+          "level": "AAA",
+          "ratio": 9.86,
+          "background": "#d6d3ce",
+          "foreground": "#292827"
+        },
+        {
+          "level": "AAA",
+          "ratio": 8.85,
+          "background": "#d6d3ce",
+          "foreground": "#30302f"
+        },
+        {
+          "level": "AAA",
+          "ratio": 8.73,
+          "background": "#a8a7a4",
+          "foreground": "#000000"
+        },
+        {
+          "level": "AAA",
+          "ratio": 8.03,
+          "background": "#c2bfba",
+          "foreground": "#292827"
+        },
+        {
+          "level": "AAA",
+          "ratio": 7.84,
+          "background": "#d6d3ce",
+          "foreground": "#393837"
+        },
+        {
+          "level": "AAA",
+          "ratio": 7.21,
+          "background": "#c2bfba",
+          "foreground": "#30302f"
+        },
+        {
+          "level": "AA",
+          "ratio": 6.53,
+          "background": "#000000",
+          "foreground": "#938f89"
+        },
+        {
+          "level": "AA",
+          "ratio": 6.38,
+          "background": "#c2bfba",
+          "foreground": "#393837"
+        },
+        {
+          "level": "AA",
+          "ratio": 6.33,
+          "background": "#ffffff",
+          "foreground": "#5c6066"
+        },
+        {
+          "level": "AA",
+          "ratio": 6.12,
+          "background": "#a8a7a4",
+          "foreground": "#292827"
+        }
+      ]
+    },
+    "shapes": {
+      "radii": [
+        {
+          "value": 2,
+          "contexts": [
+            "other",
+            "icon"
+          ],
+          "frequency": 24
+        },
+        {
+          "value": 6,
+          "contexts": [
+            "nav",
+            "button",
+            "other"
+          ],
+          "frequency": 16
+        },
+        {
+          "value": 12,
+          "contexts": [
+            "nav",
+            "card"
+          ],
+          "frequency": 14
+        },
+        {
+          "value": 24,
+          "contexts": [
+            "card",
+            "button"
+          ],
+          "frequency": 6
+        }
+      ],
+      "shadows": []
+    },
+    "spacing": {
+      "tokens": [
+        {
+          "value": 1,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 4,
+          "properties": [
+            "marginBottom"
+          ],
+          "propertyContextPairs": [
+            "marginBottom|other"
+          ]
+        },
+        {
+          "value": 2,
+          "contexts": [
+            "link"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|link",
+            "paddingBottom|link"
+          ]
+        },
+        {
+          "value": 3,
+          "contexts": [
+            "other",
+            "card",
+            "link"
+          ],
+          "frequency": 43,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|other",
+            "paddingLeft|other",
+            "paddingRight|card",
+            "paddingLeft|card",
+            "paddingRight|link",
+            "paddingLeft|link"
+          ]
+        },
+        {
+          "value": 5,
+          "contexts": [
+            "nav",
+            "other",
+            "card"
+          ],
+          "frequency": 28,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "paddingTop",
+            "paddingRight",
+            "paddingBottom",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "rowGap|nav",
+            "columnGap|nav",
+            "paddingTop|nav",
+            "paddingRight|nav",
+            "paddingBottom|nav",
+            "paddingLeft|nav",
+            "paddingRight|other",
+            "paddingLeft|other",
+            "rowGap|other",
+            "columnGap|other",
+            "rowGap|card",
+            "columnGap|card"
+          ]
+        },
+        {
+          "value": 6,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 6,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 8,
+          "contexts": [
+            "nav",
+            "other"
+          ],
+          "frequency": 26,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "rowGap",
+            "marginRight",
+            "marginLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|nav",
+            "paddingBottom|nav",
+            "rowGap|other",
+            "marginRight|other",
+            "marginLeft|other"
+          ]
+        },
+        {
+          "value": 10,
+          "contexts": [
+            "nav",
+            "other",
+            "button",
+            "link"
+          ],
+          "frequency": 21,
+          "properties": [
+            "paddingRight",
+            "paddingLeft",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|nav",
+            "paddingLeft|nav",
+            "columnGap|other",
+            "columnGap|button",
+            "columnGap|link"
+          ]
+        },
+        {
+          "value": 11,
+          "contexts": [
+            "button",
+            "other"
+          ],
+          "frequency": 10,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|button",
+            "paddingBottom|button",
+            "paddingTop|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 12,
+          "contexts": [
+            "other",
+            "button",
+            "body",
+            "card",
+            "link"
+          ],
+          "frequency": 57,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "marginBottom"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other",
+            "columnGap|button",
+            "rowGap|body",
+            "columnGap|body",
+            "rowGap|card",
+            "columnGap|card",
+            "marginBottom|card",
+            "rowGap|link"
+          ]
+        },
+        {
+          "value": 13,
+          "contexts": [
+            "button",
+            "other"
+          ],
+          "frequency": 14,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|button",
+            "paddingBottom|button",
+            "paddingRight|button",
+            "paddingLeft|button",
+            "paddingRight|other",
+            "paddingLeft|other"
+          ]
+        },
+        {
+          "value": 15,
+          "contexts": [
+            "button",
+            "other"
+          ],
+          "frequency": 18,
+          "properties": [
+            "paddingTop",
+            "paddingRight",
+            "paddingBottom",
+            "paddingLeft",
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|button",
+            "paddingRight|button",
+            "paddingBottom|button",
+            "paddingLeft|button",
+            "rowGap|other",
+            "columnGap|other",
+            "paddingTop|other"
+          ]
+        },
+        {
+          "value": 18,
+          "contexts": [
+            "other",
+            "card",
+            "button"
+          ],
+          "frequency": 78,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "paddingRight",
+            "paddingBottom",
+            "paddingTop",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other",
+            "paddingRight|other",
+            "paddingBottom|other",
+            "paddingBottom|card",
+            "paddingTop|other",
+            "paddingLeft|other",
+            "paddingTop|card",
+            "paddingRight|card",
+            "paddingTop|button",
+            "paddingRight|button",
+            "paddingBottom|button",
+            "paddingLeft|button"
+          ]
+        },
+        {
+          "value": 19,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 30,
+          "contexts": [
+            "other",
+            "heading",
+            "card"
+          ],
+          "frequency": 16,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "paddingRight",
+            "rowGap",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other",
+            "paddingRight|heading",
+            "rowGap|other",
+            "paddingRight|other",
+            "paddingLeft|other",
+            "paddingRight|card"
+          ]
+        },
+        {
+          "value": 50,
+          "contexts": [
+            "card"
+          ],
+          "frequency": 6,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|card",
+            "paddingLeft|card"
+          ]
+        },
+        {
+          "value": 53,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|other",
+            "paddingLeft|other"
+          ]
+        },
+        {
+          "value": 55,
+          "contexts": [
+            "other",
+            "card"
+          ],
+          "frequency": 32,
+          "properties": [
+            "paddingRight",
+            "paddingLeft",
+            "paddingBottom",
+            "marginTop",
+            "paddingTop",
+            "rowGap"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|other",
+            "paddingLeft|other",
+            "paddingBottom|other",
+            "paddingBottom|card",
+            "marginTop|other",
+            "paddingTop|card",
+            "rowGap|other",
+            "paddingTop|other"
+          ]
+        },
+        {
+          "value": 88,
+          "contexts": [
+            "card"
+          ],
+          "frequency": 3,
+          "properties": [
+            "paddingTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|card"
+          ]
+        },
+        {
+          "value": 100,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 4,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 143,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 16,
+          "properties": [
+            "marginRight",
+            "marginLeft"
+          ],
+          "propertyContextPairs": [
+            "marginRight|other",
+            "marginLeft|other"
+          ]
+        },
+        {
+          "value": 150,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 7,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other",
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        }
+      ],
+      "density": "comfortable",
+      "baseUnit": null
+    },
+    "gradients": [],
+    "typography": {
+      "fonts": [
+        {
+          "family": "Agility Diatype",
+          "source": "custom",
+          "weights": [
+            400,
+            700
+          ],
+          "frequency": 323,
+          "fontFeatureSettings": [
+            "\"ss01\", \"ss07\", \"ss09\", \"ss10\", \"ss11\""
+          ]
+        },
+        {
+          "family": "Agility Diatype Mono",
+          "source": "custom",
+          "weights": [
+            400,
+            700
+          ],
+          "frequency": 43,
+          "fontFeatureSettings": [
+            "\"ss01\", \"ss07\", \"ss09\", \"ss10\", \"ss11\""
+          ]
+        },
+        {
+          "family": "Helvetica Neue",
+          "source": "system",
+          "weights": [
+            400
+          ],
+          "frequency": 5,
+          "fontFeatureSettings": []
+        }
+      ],
+      "scale": {
+        "base": 19,
+        "name": "Major Third",
+        "ratio": 1.25,
+        "confidence": 1
+      },
+      "steps": [
+        {
+          "size": 12,
+          "family": "Agility Diatype Mono",
+          "weight": 700,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 1,
+          "lineHeight": 1,
+          "letterSpacing": 0.08,
+          "textTransform": "uppercase"
+        },
+        {
+          "size": 12,
+          "family": "Agility Diatype Mono",
+          "weight": 700,
+          "contexts": [
+            "body",
+            "other",
+            "heading"
+          ],
+          "frequency": 25,
+          "lineHeight": 1,
+          "letterSpacing": 0.06,
+          "textTransform": "uppercase"
+        },
+        {
+          "size": 12,
+          "family": "Agility Diatype Mono",
+          "weight": 400,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 5,
+          "lineHeight": 1,
+          "letterSpacing": 0.06,
+          "textTransform": "uppercase"
+        },
+        {
+          "size": 12,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 8,
+          "lineHeight": 1.2,
+          "letterSpacing": -0.016,
+          "textTransform": "none"
+        },
+        {
+          "size": 13,
+          "family": "Agility Diatype Mono",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 8,
+          "lineHeight": 1,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 13,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 4,
+          "lineHeight": 1.2,
+          "letterSpacing": -0.015,
+          "textTransform": "none"
+        },
+        {
+          "size": 13,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "link"
+          ],
+          "frequency": 23,
+          "lineHeight": 1.2,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 13,
+          "family": "Agility Diatype",
+          "weight": 700,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 3,
+          "lineHeight": 1.2,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 13,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.25,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 14,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "nav"
+          ],
+          "frequency": 10,
+          "lineHeight": 1,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 14,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "card",
+            "body"
+          ],
+          "frequency": 7,
+          "lineHeight": 1.25,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 15,
+          "family": "Helvetica Neue",
+          "weight": 400,
+          "contexts": [
+            "other",
+            "badge"
+          ],
+          "frequency": 4,
+          "lineHeight": 1.5,
+          "letterSpacing": -0.013,
+          "textTransform": "none"
+        },
+        {
+          "size": 15,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "card"
+          ],
+          "frequency": 2,
+          "lineHeight": 1.25,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.25,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "card"
+          ],
+          "frequency": 2,
+          "lineHeight": 1.2,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 19,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "other",
+            "link",
+            "nav",
+            "hero",
+            "button",
+            "card",
+            "icon",
+            "image",
+            "footer"
+          ],
+          "frequency": 234,
+          "lineHeight": 1.2,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 19,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "button",
+            "body",
+            "other",
+            "icon"
+          ],
+          "frequency": 8,
+          "lineHeight": 1.2,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 19,
+          "family": "Agility Diatype",
+          "weight": 700,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 8,
+          "lineHeight": 1.2,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 24,
+          "family": "Agility Diatype Mono",
+          "weight": 400,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 4,
+          "lineHeight": 1,
+          "letterSpacing": 0.03,
+          "textTransform": "uppercase"
+        },
+        {
+          "size": 28,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 5,
+          "lineHeight": 1,
+          "letterSpacing": -0.02,
+          "textTransform": "none"
+        },
+        {
+          "size": 36,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 3,
+          "lineHeight": 1,
+          "letterSpacing": -0.03,
+          "textTransform": "none"
+        },
+        {
+          "size": 62,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "heading",
+            "card"
+          ],
+          "frequency": 3,
+          "lineHeight": 0.93,
+          "letterSpacing": -0.03,
+          "textTransform": "none"
+        },
+        {
+          "size": 120,
+          "family": "Agility Diatype",
+          "weight": 400,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1,
+          "lineHeight": 1,
+          "letterSpacing": -0.04,
+          "textTransform": "none"
+        }
+      ]
+    }
+  },
+  "screenshot": {
+    "url": "https://images.refero.design/styles/refero.design/image/16b3e340-84d0-40cf-9b44-4be37ebf0634.jpg",
+    "thumbnail": "https://images.refero.design/styles/refero.design/image/c8734649-efa9-4f4b-85fa-cfcfa0ccb6f5.jpg"
+  },
+  "agentPromptGuide": null
+}

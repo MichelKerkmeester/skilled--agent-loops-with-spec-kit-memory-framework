@@ -16,7 +16,7 @@ import {
 
 import type { RetrievalManifest } from '../scripts/corpus-baseline-v3';
 
-const MANIFEST_PATH = path.resolve(__dirname, '../../styles/library/manifests/retrieval-manifest.json');
+const MANIFEST_PATH = path.resolve(__dirname, '../../styles/library/retrieval-manifest.json');
 
 function retrievalManifest(): RetrievalManifest {
   return JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8')) as RetrievalManifest;
@@ -25,7 +25,7 @@ function retrievalManifest(): RetrievalManifest {
 describe('corpus baseline through the retrieval manifest', () => {
   it('rebuilds the compact checked baseline from all retrieval records', () => {
     const manifest = retrievalManifest();
-    expect(manifest.recordCount).toBe(1_290);
+    expect(manifest.recordCount).toBe(1_341);
     expect(buildCorpusBaseline(manifest)).toEqual(CORPUS_BASELINE_V3);
   });
 

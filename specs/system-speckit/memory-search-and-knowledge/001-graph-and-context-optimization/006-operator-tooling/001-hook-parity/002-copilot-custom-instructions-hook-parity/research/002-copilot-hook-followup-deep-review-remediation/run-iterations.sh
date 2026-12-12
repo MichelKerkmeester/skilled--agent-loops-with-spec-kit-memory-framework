@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Driver script: run deep-research iterations 3..10 for pt-03.
 # Waits for iter-002 to complete, then dispatches each subsequent iteration.
 # Reads prior iteration's Next Focus to seed the next prompt pack.

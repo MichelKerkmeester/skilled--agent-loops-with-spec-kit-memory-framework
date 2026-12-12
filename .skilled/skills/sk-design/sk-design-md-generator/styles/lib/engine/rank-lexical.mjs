@@ -15,7 +15,7 @@ import { compareRawStrings } from './ordering.mjs';
 // 2. CONSTANTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const MAX_SOURCE_SCAN_RECORDS = 1_290;
+export const MAX_SOURCE_SCAN_RECORDS = 1_341;
 // The scan is the only ranker, so the byte cap must never stop it before the
 // record cap does: a record past the cap scores 0 and silently sinks. Each
 // document is read whole, and the corpus reads about 26 MB.

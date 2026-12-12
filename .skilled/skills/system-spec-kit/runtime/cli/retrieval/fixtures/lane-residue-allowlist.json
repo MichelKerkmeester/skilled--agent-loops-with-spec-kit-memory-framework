@@ -50,11 +50,11 @@
       "reason": "It holds an optional-require example with sqlite-vec. Not the advisor lane."
     },
     {
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/library/bundles/neverhack/DESIGN.md",
+      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/library/neverhack/DESIGN.md",
       "reason": "It uses semantic lanes for colour roles in a design system. Not the advisor lane."
     },
     {
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/library/bundles/neverhack/neverhack-canonical.json",
+      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/library/neverhack/neverhack-canonical.json",
       "reason": "It uses semantic lanes for colour roles in a design system. Not the advisor lane."
     },
     {

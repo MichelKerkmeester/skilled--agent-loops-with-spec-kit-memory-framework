@@ -1,0 +1,1398 @@
+{
+  "source": "https://styles.refero.design/style/2d78835a-fffe-4416-8e3d-ac37207fbd6b",
+  "uuid": "2d78835a-fffe-4416-8e3d-ac37207fbd6b",
+  "name": "AWE",
+  "northStar": "robot observatory after midnight. Build black, gallery-like screens where pale editorial type floats above contained AI-world imagery and tiny instrument-panel labels.",
+  "capturedAt": "2026-12-12T07:07:58.616Z",
+  "meta": {
+    "url": "https://www.awenetwork.ai",
+    "siteName": "AWE",
+    "extractedAt": "2026-09-20T19:23:25.686Z",
+    "durationMs": 62642,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "elementCount": 1301,
+    "telemetry": {
+      "enrichment": {
+        "componentHtmlStatus": "pending",
+        "attempts": 0
+      }
+    }
+  },
+  "designSystem": {
+    "dos": [
+      "Use #010101 as the default page canvas and reserve #16191b for contained media or card interiors.",
+      "Set display statements in Office Times Round 400 at 100px/100px with -3px tracking; use the 200px treatment only as an isolated section marker.",
+      "Use Messina Sans 600 only at 26px or 32px feature-heading sizes with -0.02em tracking.",
+      "Set utility navigation in ABC Laica Mono 300 at 13px with 1.04px tracking and uppercase text.",
+      "Use #1f1f23-filled navigation controls with 100px radius and 8px gaps.",
+      "Draw structural separators as 1px #252525 rules and keep cards shadowless.",
+      "Use 16px card corners, 8px compact-card corners, and 80px radii only for large image-led containers."
+    ],
+    "donts": [
+      "Do not introduce white page backgrounds; keep base sections on #010101.",
+      "Do not use bright UI accent colors, gradients of saturated hues, or semantic status-color families.",
+      "Do not replace the 100px-radius navigation pills with 16px rounded rectangles.",
+      "Do not use heavy font weights for display type; Office Times Round remains 400.",
+      "Do not set body copy in #e0e0e0 when #828b8d is appropriate for explanatory paragraphs.",
+      "Do not add drop shadows to cards, pills, media frames, or separators.",
+      "Do not add padded filled primary buttons when the available public controls are charcoal navigation pills and transparent underlined text controls."
+    ],
+    "theme": "dark",
+    "colors": [
+      {
+        "hex": "#010101",
+        "name": "Void",
+        "role": "Page canvas, full-screen dark sections, and dark-image overlays",
+        "group": "neutral",
+        "gradient": "linear-gradient(0deg, #010101 30%, rgba(26, 26, 26, 0.9))"
+      },
+      {
+        "hex": "#1f1f23",
+        "name": "Charcoal Control",
+        "role": "Navigation pills, compact filled controls, secondary surface fills, and high-frequency 1px outlines",
+        "group": "neutral"
+      },
+      {
+        "hex": "#e0e0e0",
+        "name": "Porcelain",
+        "role": "Primary headlines, UI labels, links, icons, strokes, and input text",
+        "group": "neutral"
+      },
+      {
+        "hex": "#16191b",
+        "name": "Machine Well",
+        "role": "Contained card interiors and dark media panels",
+        "group": "neutral"
+      },
+      {
+        "hex": "#252525",
+        "name": "Hairline Ash",
+        "role": "Section rules, list separators, and restrained structural borders",
+        "group": "neutral"
+      },
+      {
+        "hex": "#828b8d",
+        "name": "Muted Steel",
+        "role": "Body copy, descriptions, and secondary explanatory text",
+        "group": "neutral"
+      },
+      {
+        "hex": "#444444",
+        "name": "Dormant Graphite",
+        "role": "Inactive step numerals and low-emphasis heading-adjacent metadata",
+        "group": "neutral"
+      },
+      {
+        "hex": "#646e71",
+        "name": "Faint Steel",
+        "role": "Navigation counters and tertiary mono metadata",
+        "group": "neutral"
+      }
+    ],
+    "layout": "The page uses a black, full-bleed narrative canvas with a compact top header and a centered content column constrained to 940px for text-led sections. It opens with a full-width, high-key robot image band beneath the header, then transitions into a centered dark hero with a large serif statement and narrow supporting copy. Subsequent sections are vertically staged rather than card-grid dense: an oversized serif section marker introduces a left-aligned process row, right-aligned step counter, divider, explanatory copy, and a large rounded dark media panel below. Navigation appears both as a standard header and as a centered floating pill cluster inside later dark sections; the page closes with a compact link-heavy footer.",
+    "imagery": "Imagery is dominated by cinematic 3D robot-world renders: glossy white humanoid agents with black face screens and small cyan-lit details, staged in bright seamless environments. The opening visual is full-bleed and wide, with cropped foreground robots framing a central figure; later visuals are contained inside deeply rounded dark media wells. This creates a deliberate contrast between almost colorless black interface chrome and high-key simulation imagery. Icons and marks are predominantly monochrome, compact, and geometric; imagery carries the only conspicuous cyan color and functions as world-building content rather than a reusable UI accent.",
+    "similar": [
+      {
+        "why": "Black editorial canvas, oversized serif display typography, and restrained utility navigation.",
+        "business": "MUBI"
+      },
+      {
+        "why": "Immersive black-space storytelling with contained digital-world imagery and sparse navigation.",
+        "business": "On Cyber"
+      },
+      {
+        "why": "Dark product presentation that lets interactive or rendered visuals carry the strongest color.",
+        "business": "Rive"
+      },
+      {
+        "why": "Mono utility typography and gallery-like black layouts structured with quiet rules and sparse controls.",
+        "business": "Dithered"
+      }
+    ],
+    "spacing": {
+      "radius": {
+        "cards": "16px",
+        "pills": "100px",
+        "badges": "100px",
+        "images": "80px",
+        "inputs": "0px",
+        "buttons": "100px",
+        "compact-cards": "8px"
+      },
+      "elementGap": "8px",
+      "sectionGap": "40px",
+      "cardPadding": "16px",
+      "pageMaxWidth": "940px"
+    },
+    "industry": "ai",
+    "surfaces": [
+      {
+        "hex": "#010101",
+        "name": "Void Canvas",
+        "level": 0,
+        "purpose": "Page background and full-bleed narrative sections."
+      },
+      {
+        "hex": "#16191b",
+        "name": "Machine Well",
+        "level": 1,
+        "purpose": "Contained visual wells and dark card interiors."
+      },
+      {
+        "hex": "#1f1f23",
+        "name": "Charcoal Control",
+        "level": 2,
+        "purpose": "Navigation pills, compact controls, and outlined surface details."
+      }
+    ],
+    "northStar": "robot observatory after midnight. Build black, gallery-like screens where pale editorial type floats above contained AI-world imagery and tiny instrument-panel labels.",
+    "typeScale": [
+      {
+        "role": "micro-label",
+        "size": 10,
+        "family": "Messina Sans",
+        "weight": 600,
+        "lineHeight": 1.4,
+        "letterSpacing": 2.4
+      },
+      {
+        "role": "utility-nav",
+        "size": 13,
+        "family": "ABC Laica Mono",
+        "weight": 300,
+        "lineHeight": 1.4,
+        "letterSpacing": 1.04
+      },
+      {
+        "role": "utility-nav-tight",
+        "size": 13,
+        "family": "ABC Laica Mono",
+        "weight": 300,
+        "lineHeight": 1.3,
+        "letterSpacing": 1.04
+      },
+      {
+        "role": "body",
+        "size": 16,
+        "family": "Messina Sans",
+        "weight": 400,
+        "lineHeight": 1.4,
+        "letterSpacing": 0
+      },
+      {
+        "role": "body-large",
+        "size": 18,
+        "family": "Messina Sans",
+        "weight": 400,
+        "lineHeight": 1.4,
+        "letterSpacing": 0
+      },
+      {
+        "role": "module-heading",
+        "size": 26,
+        "family": "Messina Sans",
+        "weight": 600,
+        "lineHeight": 1.2,
+        "letterSpacing": -0.52
+      },
+      {
+        "role": "feature-heading",
+        "size": 32,
+        "family": "Messina Sans",
+        "weight": 600,
+        "lineHeight": 1.2,
+        "letterSpacing": -0.64
+      },
+      {
+        "role": "display",
+        "size": 100,
+        "family": "Office Times Round",
+        "weight": 400,
+        "lineHeight": 1,
+        "letterSpacing": -3
+      },
+      {
+        "role": "display-monumental",
+        "size": 200,
+        "family": "Office Times Round",
+        "weight": 400,
+        "lineHeight": 0.8,
+        "letterSpacing": -6
+      }
+    ],
+    "components": [
+      {
+        "name": "Desktop Portal Header",
+        "role": "Persistent public navigation",
+        "description": "Use a 76px-tall #010101 bar with the AWE mark and ABC Laica Mono metadata at 13px/300, 1.04px tracking. Place navigation links in separate #1f1f23 pills with 100px radius and 8px gaps; use #e0e0e0 link text and #646e71 for parenthetical counters."
+      },
+      {
+        "name": "Floating Section Navigation",
+        "role": "Centered navigation for dark content sections",
+        "description": "Center a compact row of individual #1f1f23 navigation pills over the #010101 canvas. Keep 100px radius, 8px inter-pill gaps, #e0e0e0 mono labels, and 4px spacing between a label and its muted #646e71 numeric marker."
+      },
+      {
+        "name": "Portal Display Hero",
+        "role": "Primary editorial opening",
+        "description": "Set the hero on #010101 with a centered Office Times Round headline at 100px/400, 100px line-height, and -3px tracking in #e0e0e0. Position a narrow centered Messina Sans supporting paragraph in #828b8d below it; do not add a filled conversion button."
+      },
+      {
+        "name": "Monumental Section Marker",
+        "role": "Section-opening title treatment",
+        "description": "Use Office Times Round at 200px/400 with 0.8 line-height and -6px tracking in #e0e0e0. Keep it isolated on the black canvas before dense module content rather than placing it inside a card."
+      },
+      {
+        "name": "Process Step Header",
+        "role": "Sequential feature navigation",
+        "description": "Build a full-width row with a Messina Sans 16px/400 step title in #e0e0e0 on the left and ABC Laica Mono 13px/300 step metadata on the right. Separate the row from its description with a 1px #252525 rule; render the active numeral in #e0e0e0 and inactive numerals in #444444."
+      },
+      {
+        "name": "Feature Module Heading",
+        "role": "Technical capability heading",
+        "description": "Use Messina Sans 600 at either 26px/31.2px with -0.52px tracking or 32px/38.4px with -0.64px tracking. Set the heading in #e0e0e0 and follow it with 16px/1.4 Messina Sans body copy in #828b8d."
+      },
+      {
+        "name": "Framed Media Card",
+        "role": "Product visual and world-preview container",
+        "description": "Use a 16px outer radius with a 1px structural frame and 1px inset padding; do not use a shadow. Hold the visual in a #16191b well, reserving the 80px radius for oversized image-focused compositions."
+      },
+      {
+        "name": "Compact Translucent Card",
+        "role": "Small data or control grouping",
+        "description": "Use rgba(54, 61, 67, 0.4) over #010101 with an 8px radius, no shadow, and no internal padding. Keep any contained text in #e0e0e0 or #828b8d."
+      },
+      {
+        "name": "Underlined Text Control",
+        "role": "Minimal text-led action",
+        "description": "Render as transparent background, 0px radius, 0px padding, #e0e0e0 text, and a 1px #e0e0e0 border edge. Use this sparingly for terse controls such as viewing an index; do not convert it into a filled pill."
+      },
+      {
+        "name": "Inline Search or Command Input",
+        "role": "Unboxed utility input",
+        "description": "Use a transparent background, transparent border, 0px radius, #e0e0e0 text, and 24px horizontal padding. Pair with a 24px Messina Sans treatment only where a large command-like input is needed."
+      },
+      {
+        "name": "Footer Link Cluster",
+        "role": "Closing utility navigation",
+        "description": "Arrange links as compact mono labels on #010101 with #e0e0e0 primary text, #646e71 counters, 8px gaps, and #252525 dividers where groups need separation."
+      }
+    ],
+    "typography": [
+      {
+        "role": "Display headlines. The rounded, high-contrast serif turns large statements into editorial placards; the -3% tracking keeps its broad letterforms from becoming stately or classical.",
+        "sizes": "100px, 200px",
+        "family": "Office Times Round",
+        "weight": "400",
+        "lineHeight": "1.00 at 100px; 0.80 at 200px",
+        "substitute": "Cormorant Garamond",
+        "letterSpacing": "-3px at 100px; -6px at 200px"
+      },
+      {
+        "role": "Primary interface and reading face. Use 400 for body, labels, and controls; use 600 only for 26px and 32px feature headings, where the slight negative tracking gives modules a compressed technical voice.",
+        "sizes": "10px, 13px, 16px, 18px, 24px, 26px, 32px",
+        "family": "Messina Sans",
+        "weight": "400, 600",
+        "lineHeight": "1.20, 1.40",
+        "substitute": "Inter",
+        "letterSpacing": "-0.52px at 26px; -0.64px at 32px; normal at 13-24px; 2.4px at 10px"
+      },
+      {
+        "role": "Navigation, counters, steps, and uppercase metadata. Its light mono weight plus expanded tracking makes microcopy read as coordinates rather than ordinary navigation.",
+        "sizes": "13px",
+        "family": "ABC Laica Mono",
+        "weight": "300",
+        "lineHeight": "1.20, 1.30, 1.40, 1.50",
+        "substitute": "IBM Plex Mono",
+        "letterSpacing": "1.04px at 13px"
+      }
+    ],
+    "description": "AWE stages an autonomous-systems portal as a near-black field punctuated by porcelain-white robot imagery and luminous cyan details inside the visual content. Oversized Office Times Round headlines create an editorial, almost ceremonial pause against compact Messina Sans explanations, while mono, letter-spaced utility labels make navigation feel like an instrument panel. Surfaces remain nearly flat: charcoal pills, hairline dividers, translucent dark media wells, and rounded image containers carry structure without lifting from the black canvas.",
+    "customSections": [
+      {
+        "title": "Agent Prompt Guide",
+        "content": "$1e"
+      }
+    ],
+    "elevationPhilosophy": "Depth comes from nested charcoal surfaces, 1px #252525 rules, broad blur treatments, and black-to-charcoal overlays rather than box shadows. A surface should appear embedded in the void, not raised above it."
+  },
+  "raw": {
+    "colors": {
+      "tokens": [
+        {
+          "hex": "#010101",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.06720461569746486
+          },
+          "contexts": [
+            "nav",
+            "other"
+          ],
+          "frequency": 5,
+          "confidence": 1,
+          "prominence": 57051293.37892874,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "nav/backgroundColor": 2,
+            "other/backgroundColor": 3
+          }
+        },
+        {
+          "hex": "#1f1f23",
+          "oklch": {
+            "c": 0.007557444656963773,
+            "h": 285.818968811495,
+            "l": 0.2409714127846969
+          },
+          "contexts": [
+            "nav",
+            "link",
+            "other",
+            "footer"
+          ],
+          "frequency": 99,
+          "confidence": 1,
+          "prominence": 4250705.97093692,
+          "properties": [
+            "backgroundColor",
+            "borderColor",
+            "fill"
+          ],
+          "usageCounts": {
+            "other/fill": 2,
+            "other/borderColor": 80,
+            "nav/backgroundColor": 10,
+            "link/backgroundColor": 5,
+            "other/backgroundColor": 1,
+            "footer/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#e0e0e0",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.9067006916295425
+          },
+          "contexts": [
+            "nav",
+            "body",
+            "heading",
+            "other",
+            "input",
+            "button"
+          ],
+          "frequency": 426,
+          "confidence": 1,
+          "prominence": 2236951.6184628457,
+          "properties": [
+            "color",
+            "stroke",
+            "fill"
+          ],
+          "usageCounts": {
+            "nav/color": 56,
+            "body/color": 61,
+            "other/fill": 1,
+            "input/color": 1,
+            "other/color": 149,
+            "button/color": 2,
+            "other/stroke": 117,
+            "heading/color": 39
+          }
+        },
+        {
+          "hex": "#16191b",
+          "oklch": {
+            "c": 0.006406834469385703,
+            "h": 243.8928515408584,
+            "l": 0.21145952713221708
+          },
+          "contexts": [
+            "card"
+          ],
+          "frequency": 4,
+          "confidence": 1,
+          "prominence": 1187845.0089981921,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "card/backgroundColor": 4
+          }
+        },
+        {
+          "hex": "#252525",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.2644796726260613
+          },
+          "contexts": [
+            "list",
+            "other"
+          ],
+          "frequency": 12,
+          "confidence": 1,
+          "prominence": 799243.1729624219,
+          "properties": [
+            "borderColor"
+          ],
+          "usageCounts": {
+            "list/borderColor": 6,
+            "other/borderColor": 6
+          }
+        },
+        {
+          "hex": "#828b8d",
+          "oklch": {
+            "c": 0.010985653366268706,
+            "h": 212.53589798085187,
+            "l": 0.6299914089088744
+          },
+          "contexts": [
+            "nav",
+            "other",
+            "body"
+          ],
+          "frequency": 35,
+          "confidence": 1,
+          "prominence": 287080.7654050902,
+          "properties": [
+            "color"
+          ],
+          "usageCounts": {
+            "nav/color": 2,
+            "body/color": 29,
+            "other/color": 4
+          }
+        },
+        {
+          "hex": "#444444",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 0.3862771762580009
+          },
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 6,
+          "confidence": 1,
+          "prominence": 193996.64717894662,
+          "properties": [
+            "color"
+          ],
+          "usageCounts": {
+            "heading/color": 6
+          }
+        },
+        {
+          "hex": "#293033",
+          "oklch": {
+            "c": 0.011123497556303751,
+            "h": 225.45910018063418,
+            "l": 0.30367290583054235
+          },
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "confidence": 1,
+          "prominence": 1461.3354256649059,
+          "properties": [
+            "color"
+          ],
+          "usageCounts": {
+            "other/color": 2
+          }
+        },
+        {
+          "hex": "#646e71",
+          "oklch": {
+            "c": 0.013059659933893915,
+            "h": 217.6393530533893,
+            "l": 0.5307633239171493
+          },
+          "contexts": [
+            "nav",
+            "other"
+          ],
+          "frequency": 15,
+          "confidence": 1,
+          "prominence": 1016,
+          "properties": [
+            "color"
+          ],
+          "usageCounts": {
+            "nav/color": 10,
+            "other/color": 5
+          }
+        }
+      ],
+      "isDarkMode": true,
+      "colorfulness": 0.0061591825705091165,
+      "contrastPairs": [
+        {
+          "level": "AAA",
+          "ratio": 15.81,
+          "background": "#010101",
+          "foreground": "#e0e0e0"
+        },
+        {
+          "level": "AAA",
+          "ratio": 13.38,
+          "background": "#16191b",
+          "foreground": "#e0e0e0"
+        },
+        {
+          "level": "AAA",
+          "ratio": 12.44,
+          "background": "#1f1f23",
+          "foreground": "#e0e0e0"
+        },
+        {
+          "level": "AAA",
+          "ratio": 11.61,
+          "background": "#e0e0e0",
+          "foreground": "#252525"
+        },
+        {
+          "level": "AAA",
+          "ratio": 10.17,
+          "background": "#e0e0e0",
+          "foreground": "#293033"
+        },
+        {
+          "level": "AAA",
+          "ratio": 7.38,
+          "background": "#e0e0e0",
+          "foreground": "#444444"
+        },
+        {
+          "level": "AA",
+          "ratio": 5.99,
+          "background": "#010101",
+          "foreground": "#828b8d"
+        },
+        {
+          "level": "AA",
+          "ratio": 5.07,
+          "background": "#16191b",
+          "foreground": "#828b8d"
+        },
+        {
+          "level": "AA",
+          "ratio": 4.71,
+          "background": "#1f1f23",
+          "foreground": "#828b8d"
+        },
+        {
+          "level": "fail",
+          "ratio": 3.99,
+          "background": "#010101",
+          "foreground": "#646e71"
+        },
+        {
+          "level": "fail",
+          "ratio": 3.37,
+          "background": "#16191b",
+          "foreground": "#646e71"
+        },
+        {
+          "level": "fail",
+          "ratio": 3.14,
+          "background": "#1f1f23",
+          "foreground": "#646e71"
+        },
+        {
+          "level": "fail",
+          "ratio": 2.14,
+          "background": "#010101",
+          "foreground": "#444444"
+        },
+        {
+          "level": "fail",
+          "ratio": 1.81,
+          "background": "#16191b",
+          "foreground": "#444444"
+        },
+        {
+          "level": "fail",
+          "ratio": 1.69,
+          "background": "#1f1f23",
+          "foreground": "#444444"
+        },
+        {
+          "level": "fail",
+          "ratio": 1.56,
+          "background": "#010101",
+          "foreground": "#293033"
+        },
+        {
+          "level": "fail",
+          "ratio": 1.32,
+          "background": "#16191b",
+          "foreground": "#293033"
+        },
+        {
+          "level": "fail",
+          "ratio": 1.22,
+          "background": "#1f1f23",
+          "foreground": "#293033"
+        }
+      ]
+    },
+    "shapes": {
+      "radii": [
+        {
+          "value": 16,
+          "contexts": [
+            "card",
+            "other"
+          ],
+          "frequency": 25
+        },
+        {
+          "value": 100,
+          "contexts": [
+            "nav",
+            "link",
+            "other"
+          ],
+          "frequency": 17
+        },
+        {
+          "value": 80,
+          "contexts": [
+            "image",
+            "card"
+          ],
+          "frequency": 4
+        },
+        {
+          "value": 8,
+          "contexts": [
+            "card"
+          ],
+          "frequency": 3
+        }
+      ],
+      "shadows": []
+    },
+    "spacing": {
+      "tokens": [
+        {
+          "value": 1,
+          "contexts": [
+            "card",
+            "list",
+            "other",
+            "link"
+          ],
+          "frequency": 33,
+          "properties": [
+            "paddingTop",
+            "paddingRight",
+            "paddingBottom",
+            "paddingLeft",
+            "rowGap"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|card",
+            "paddingRight|card",
+            "paddingBottom|card",
+            "paddingLeft|card",
+            "paddingTop|list",
+            "paddingBottom|list",
+            "paddingTop|other",
+            "paddingRight|other",
+            "paddingBottom|other",
+            "paddingLeft|other",
+            "rowGap|other",
+            "paddingTop|link",
+            "paddingRight|link",
+            "paddingBottom|link",
+            "paddingLeft|link"
+          ]
+        },
+        {
+          "value": 4,
+          "contexts": [
+            "nav",
+            "other"
+          ],
+          "frequency": 61,
+          "properties": [
+            "marginLeft",
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "marginLeft|nav",
+            "marginLeft|other",
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 8,
+          "contexts": [
+            "nav",
+            "other",
+            "card",
+            "button",
+            "link"
+          ],
+          "frequency": 196,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "rowGap|nav",
+            "columnGap|nav",
+            "rowGap|other",
+            "columnGap|other",
+            "rowGap|card",
+            "columnGap|card",
+            "rowGap|button",
+            "columnGap|button",
+            "paddingTop|link",
+            "paddingBottom|link",
+            "paddingTop|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 11,
+          "contexts": [
+            "link"
+          ],
+          "frequency": 104,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|link",
+            "columnGap|link"
+          ]
+        },
+        {
+          "value": 12,
+          "contexts": [
+            "card",
+            "other"
+          ],
+          "frequency": 18,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "paddingLeft",
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "rowGap|card",
+            "columnGap|card",
+            "paddingLeft|other",
+            "rowGap|other",
+            "columnGap|other",
+            "paddingTop|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 15,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "marginBottom"
+          ],
+          "propertyContextPairs": [
+            "marginBottom|other"
+          ]
+        },
+        {
+          "value": 16,
+          "contexts": [
+            "nav",
+            "other",
+            "heading",
+            "card"
+          ],
+          "frequency": 87,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "marginBottom",
+            "paddingTop",
+            "paddingRight",
+            "paddingBottom",
+            "paddingLeft",
+            "marginRight",
+            "marginLeft"
+          ],
+          "propertyContextPairs": [
+            "rowGap|nav",
+            "columnGap|nav",
+            "rowGap|other",
+            "columnGap|other",
+            "marginBottom|heading",
+            "paddingTop|other",
+            "paddingRight|other",
+            "paddingBottom|other",
+            "paddingLeft|other",
+            "rowGap|card",
+            "columnGap|card",
+            "marginRight|other",
+            "paddingTop|card",
+            "marginLeft|other"
+          ]
+        },
+        {
+          "value": 18,
+          "contexts": [
+            "nav",
+            "other"
+          ],
+          "frequency": 19,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "paddingRight"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|nav",
+            "paddingBottom|nav",
+            "paddingRight|nav",
+            "paddingRight|other"
+          ]
+        },
+        {
+          "value": 20,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 24,
+          "contexts": [
+            "nav",
+            "other",
+            "input"
+          ],
+          "frequency": 68,
+          "properties": [
+            "paddingLeft",
+            "marginRight",
+            "marginLeft",
+            "paddingTop",
+            "paddingRight",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingLeft|nav",
+            "paddingLeft|other",
+            "marginRight|other",
+            "marginLeft|other",
+            "paddingTop|other",
+            "paddingRight|other",
+            "paddingBottom|other",
+            "paddingRight|input",
+            "paddingLeft|input"
+          ]
+        },
+        {
+          "value": 28,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 6,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|other",
+            "paddingLeft|other"
+          ]
+        },
+        {
+          "value": 32,
+          "contexts": [
+            "card",
+            "other"
+          ],
+          "frequency": 8,
+          "properties": [
+            "paddingTop",
+            "paddingRight",
+            "paddingBottom",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|card",
+            "paddingRight|card",
+            "paddingBottom|card",
+            "paddingLeft|card",
+            "paddingTop|other",
+            "paddingRight|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 40,
+          "contexts": [
+            "nav",
+            "other",
+            "heading"
+          ],
+          "frequency": 45,
+          "properties": [
+            "paddingRight",
+            "paddingLeft",
+            "marginBottom",
+            "paddingTop",
+            "paddingBottom",
+            "marginTop",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|nav",
+            "paddingLeft|nav",
+            "paddingRight|other",
+            "paddingLeft|other",
+            "marginBottom|heading",
+            "paddingTop|other",
+            "paddingBottom|other",
+            "marginTop|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 48,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 26,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "marginTop",
+            "marginRight",
+            "marginLeft"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other",
+            "marginTop|other",
+            "marginRight|other",
+            "marginLeft|other"
+          ]
+        },
+        {
+          "value": 60,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other"
+          ]
+        },
+        {
+          "value": 96,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other"
+          ]
+        },
+        {
+          "value": 120,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 3,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 187,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 6,
+          "properties": [
+            "marginLeft"
+          ],
+          "propertyContextPairs": [
+            "marginLeft|other"
+          ]
+        },
+        {
+          "value": 192,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 4,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 224,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 6,
+          "properties": [
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "marginTop|other"
+          ]
+        },
+        {
+          "value": 296,
+          "contexts": [
+            "image"
+          ],
+          "frequency": 2,
+          "properties": [
+            "marginRight",
+            "marginLeft"
+          ],
+          "propertyContextPairs": [
+            "marginRight|image",
+            "marginLeft|image"
+          ]
+        }
+      ],
+      "density": "compact",
+      "baseUnit": 4
+    },
+    "gradients": [
+      {
+        "type": "linear",
+        "value": "linear-gradient(0deg, rgb(1, 1, 1) 30%, rgba(26, 26, 26, 0.9))",
+        "colors": [
+          "rgb(1, 1, 1)",
+          "rgba(26, 26, 26, 0.9)"
+        ],
+        "frequency": 6
+      },
+      {
+        "type": "linear",
+        "value": "linear-gradient(rgb(1, 1, 1) 15%, rgba(31, 31, 34, 0.8))",
+        "colors": [
+          "rgb(1, 1, 1)",
+          "rgba(31, 31, 34, 0.8)"
+        ],
+        "frequency": 1
+      },
+      {
+        "type": "linear",
+        "value": "linear-gradient(270deg, rgb(1, 1, 1), rgba(31, 31, 34, 0.8))",
+        "colors": [
+          "rgb(1, 1, 1)",
+          "rgba(31, 31, 34, 0.8)"
+        ],
+        "frequency": 1
+      }
+    ],
+    "typography": {
+      "fonts": [
+        {
+          "family": "Messina Sans",
+          "source": "custom",
+          "weights": [
+            400,
+            600
+          ],
+          "frequency": 888,
+          "fontFeatureSettings": []
+        },
+        {
+          "family": "ABC Laica Mono",
+          "source": "custom",
+          "weights": [
+            300
+          ],
+          "frequency": 282,
+          "fontFeatureSettings": []
+        },
+        {
+          "family": "Office Times Round",
+          "source": "custom",
+          "weights": [
+            400
+          ],
+          "frequency": 11,
+          "fontFeatureSettings": []
+        }
+      ],
+      "scale": {
+        "base": 16,
+        "name": "Minor Third",
+        "ratio": 1.2,
+        "confidence": 0.89
+      },
+      "steps": [
+        {
+          "size": 10,
+          "family": "Messina Sans",
+          "weight": 600,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.4,
+          "letterSpacing": 0.24,
+          "textTransform": "uppercase"
+        },
+        {
+          "size": 13,
+          "family": "ABC Laica Mono",
+          "weight": 300,
+          "contexts": [
+            "nav",
+            "link",
+            "other"
+          ],
+          "frequency": 123,
+          "lineHeight": 1.4,
+          "letterSpacing": 0.08,
+          "textTransform": "uppercase"
+        },
+        {
+          "size": 13,
+          "family": "Messina Sans",
+          "weight": 400,
+          "contexts": [
+            "nav"
+          ],
+          "frequency": 2,
+          "lineHeight": 1.2,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 13,
+          "family": "ABC Laica Mono",
+          "weight": 300,
+          "contexts": [
+            "nav"
+          ],
+          "frequency": 40,
+          "lineHeight": 1.2,
+          "letterSpacing": 0.08,
+          "textTransform": "uppercase"
+        },
+        {
+          "size": 13,
+          "family": "ABC Laica Mono",
+          "weight": 300,
+          "contexts": [
+            "nav",
+            "body"
+          ],
+          "frequency": 114,
+          "lineHeight": 1.3,
+          "letterSpacing": 0.08,
+          "textTransform": "uppercase"
+        },
+        {
+          "size": 13,
+          "family": "Messina Sans",
+          "weight": 400,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.4,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 13,
+          "family": "ABC Laica Mono",
+          "weight": 300,
+          "contexts": [
+            "other",
+            "icon"
+          ],
+          "frequency": 5,
+          "lineHeight": 1.5,
+          "letterSpacing": 0.08,
+          "textTransform": "uppercase"
+        },
+        {
+          "size": 16,
+          "family": "Messina Sans",
+          "weight": 400,
+          "contexts": [
+            "other",
+            "nav",
+            "hero",
+            "image",
+            "body",
+            "card",
+            "icon",
+            "list",
+            "button",
+            "link",
+            "footer"
+          ],
+          "frequency": 753,
+          "lineHeight": 1.4,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "Messina Sans",
+          "weight": 400,
+          "contexts": [
+            "nav"
+          ],
+          "frequency": 16,
+          "lineHeight": 1.2,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 18,
+          "family": "Messina Sans",
+          "weight": 400,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 46,
+          "lineHeight": 1.4,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 24,
+          "family": "Messina Sans",
+          "weight": 400,
+          "contexts": [
+            "other",
+            "input"
+          ],
+          "frequency": 2,
+          "lineHeight": 1.2,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 26,
+          "family": "Messina Sans",
+          "weight": 600,
+          "contexts": [
+            "heading",
+            "other"
+          ],
+          "frequency": 28,
+          "lineHeight": 1.2,
+          "letterSpacing": -0.02,
+          "textTransform": "none"
+        },
+        {
+          "size": 32,
+          "family": "Messina Sans",
+          "weight": 600,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 12,
+          "lineHeight": 1.2,
+          "letterSpacing": -0.02,
+          "textTransform": "none"
+        },
+        {
+          "size": 32,
+          "family": "Messina Sans",
+          "weight": 600,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 12,
+          "lineHeight": 1.2,
+          "letterSpacing": -0.01,
+          "textTransform": "none"
+        },
+        {
+          "size": 100,
+          "family": "Office Times Round",
+          "weight": 400,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 8,
+          "lineHeight": 1,
+          "letterSpacing": -0.03,
+          "textTransform": "none"
+        },
+        {
+          "size": 200,
+          "family": "Office Times Round",
+          "weight": 400,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 3,
+          "lineHeight": 0.8,
+          "letterSpacing": -0.03,
+          "textTransform": "none"
+        }
+      ]
+    }
+  },
+  "screenshot": {
+    "url": "https://images.refero.design/styles/refero.design/image/aab78573-96eb-4c4d-bc15-7c1184b0e1a4.jpg",
+    "thumbnail": "https://images.refero.design/styles/refero.design/image/a981b125-99b3-4552-80d2-3076c9b74cee.jpg"
+  },
+  "agentPromptGuide": null
+}

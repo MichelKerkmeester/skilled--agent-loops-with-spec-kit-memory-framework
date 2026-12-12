@@ -8,10 +8,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-advisor/routing-and-scoring/012-deep-loop-command-offers"
-    last_updated_at: "2026-11-25T07:36:54Z"
+    last_updated_at: "2026-12-12T07:25:05Z"
     last_updated_by: "generate-context"
-    recent_action: "Removed the Python offer gate copy under ADR-011, packet Complete again"
-    next_safe_action: "Run the merge of worktree 543 to main and push, then remove the worktree"
+    recent_action: "Cleared the remaining sk-code drift-guard warnings"
+    next_safe_action: "None, the drift gate is clean"
     packet_purpose: "Purpose: A deep-loop command is offered when, and only when, the request asks for the loop itself."
     blockers: []
     key_files:
@@ -21,7 +21,7 @@ _memory:
       - "specs/system-skill-advisor/routing-and-scoring/012-deep-loop-command-offers/tasks.md"
       - ".skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py"
     session_dedup:
-      fingerprint: "sha256:638a731095ed58c9b46373418d5486e2c7aeabee12f789a790a86b7cc43b5825"
+      fingerprint: "sha256:76cd4298e8bcca6dbb99ad7c8e1ef33aec213914ab49a427f5630b5c1f261b9f"
       session_id: "scaffold-012-deep-loop-command-offers"
       parent_session_id: null
     session_ref:
@@ -129,6 +129,8 @@ Each worker changed only its own files and ran its own checks. The orchestrator 
 | "autonomous research" alias dropped | Its out-of-domain replay pulled a slide-deck prompt to the hub |
 | Three holdout rows replaced by a worker that never saw the tuned probes | The analysis had read the old ones |
 | The Python fallback keeps a deep-loop row only when its command is typed (ADR-011) | Its copy of the gate served only when the native advisor was down, and every gate change landed twice |
+| Give the two review probe scripts a `MODULE:` header, and run the sk-code Rust panic check only for crates that cross a JS/WASM boundary | The probes were the only two errors failing the sk-code drift gate. The panic check flagged 95 lines in the bots terminal app, which builds no cdylib and has no binding, so a panic there never reaches a host |
+| Skip run lineages, ES-module `.js` files and router test fixtures in the drift guard, and edit only live scripts | The guard already skips archived run scripts because rewriting them changes the record. A live lineage folder holds the same scripts, an ES module is strict by default, and a router fixture is shaped to fail on purpose |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -205,6 +207,8 @@ Each worker changed only its own files and ran its own checks. The orchestrator 
 | Thirteenth round: Python suite and probes | `PY` printed `cases=368` and `pass=138, fail=0`, and the probe compare printed `changes=0 guarded_failures=0`, in that round |
 | Thirteenth round: deep-loop runtime | `npx vitest run tests/unit` reported 192 files, 3,637 passed, 2 skipped, 0 failed in that round |
 | Python fallback cut: advisor runtime | At `73d98332fff`, `npm run build` exit 0, `npx vitest run` 193 files, 3,530 passed, 4 skipped, 0 failed, and `PY` pass=134, fail=0. The baseline before the cut was 3,637 passed and pass=140; the drop is the drift guard's Python cases and the six retired Python gate cases |
+| Drift gate follow-up: probe headers and Rust boundary scope | `run-all-drift-guards.sh` went from 2 errors and 219 warnings (exit 1) to 0 errors and 124 warnings (exit 0). The 95 removed warnings are all `RUST-PANIC-BOUNDARY` in the bots terminal app. `test_verify_alignment_drift.py` 41 passed (baseline 39) |
+| Drift gate warnings cleared | The guard treats `specs/**/lineages/` as a run record, a `.js` file in a `"type": "module"` package as strict, and a `SKILL.md` under `tests/fixtures/` as a router fixture, which cleared 114 warnings. DeepSeek Flash max on OpenScale fixed the other 10 in 7 files. `run-all-drift-guards.sh` exits 0 with 0 warnings, `test_verify_alignment_drift.py` 44 passed, repo-guards `node --test` 28 passed |
 <!-- /ANCHOR:verification -->
 
 ---

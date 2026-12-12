@@ -1,0 +1,1341 @@
+{
+  "source": "https://styles.refero.design/style/80a282fa-4fb5-48ce-a9c7-bb3df5ddbc43",
+  "uuid": "80a282fa-4fb5-48ce-a9c7-bb3df5ddbc43",
+  "name": "Bejamas",
+  "northStar": "Bejamas — acid lime through black glass. Build quiet light-gray editorial pages interrupted by immersive black panels where blurred green light streaks cut across the surface.",
+  "capturedAt": "2026-12-12T07:08:16.043Z",
+  "meta": {
+    "url": "https://bejamas.com",
+    "siteName": "Bejamas",
+    "extractedAt": "2026-09-20T19:30:38.652Z",
+    "durationMs": 55335,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "elementCount": 316,
+    "telemetry": {
+      "enrichment": {
+        "componentHtmlStatus": "pending",
+        "attempts": 0
+      }
+    }
+  },
+  "designSystem": {
+    "dos": [
+      "Use Paper Gray #f3f3f4 as the default page and footer canvas.",
+      "Reserve Voltage Lime #befc65 for filled conversion buttons and selected controls.",
+      "Set display statements in Neue Montreal 72px/86.4px weight 400 with -2.52px tracking.",
+      "Use Neue Montreal 56px/66.08px weight 500 with -1.40px tracking for large editorial section statements.",
+      "Round project cards and media to 17.6px; round immersive hero panels to 32px.",
+      "Use 1px Divider Ash #e0dfdf rules to separate pale sections and split editorial columns.",
+      "Keep filled public conversion buttons at 9999px radius with 24px horizontal padding."
+    ],
+    "donts": [
+      "Do not use Voltage Lime #befc65 as a page background, project-card fill, or decorative gradient.",
+      "Do not replace the dark hero treatment with a flat lime or white hero surface.",
+      "Do not use heavy card shadows; project cards use no shadow.",
+      "Do not set major headlines in weight 600 or 700; use weight 400 at 72px and weight 500 at 56px or below.",
+      "Do not use square project imagery; retain the 17.6px media radius.",
+      "Do not introduce saturated blue, red, purple, or orange interface accents.",
+      "Do not turn every section into a white card; preserve Paper Gray #f3f3f4 as uninterrupted editorial ground."
+    ],
+    "theme": "light",
+    "colors": [
+      {
+        "hex": "#f3f3f4",
+        "name": "Paper Gray",
+        "role": "Page backgrounds, footer ground, quiet section bands, pale action outlines",
+        "group": "neutral"
+      },
+      {
+        "hex": "#131314",
+        "name": "Carbon Ink",
+        "role": "Primary text, black hero and statement-card surfaces, dark icons",
+        "group": "neutral"
+      },
+      {
+        "hex": "#ffffff",
+        "name": "Cloud White",
+        "role": "Text over dark imagery, card and popover surfaces",
+        "group": "neutral"
+      },
+      {
+        "hex": "#e0dfdf",
+        "name": "Divider Ash",
+        "role": "Project-card surfaces, 1px dividers, quiet link and outline borders",
+        "group": "neutral"
+      },
+      {
+        "hex": "#66646d",
+        "name": "Muted Graphite",
+        "role": "Section labels, supporting copy, subdued navigation and metadata",
+        "group": "neutral"
+      },
+      {
+        "hex": "#838384",
+        "name": "Disabled Steel",
+        "role": "Disabled or inactive control fills",
+        "group": "neutral"
+      },
+      {
+        "hex": "#befc65",
+        "name": "Voltage Lime",
+        "role": "Filled conversion buttons and selected controls — the sudden vivid green punctuates an otherwise near-monochrome interface",
+        "group": "brand"
+      }
+    ],
+    "layout": "The page is a light, full-bleed editorial canvas with a minimal top bar and large interruptions of black visual content. The opening composition uses a dark abstract-image hero with left-aligned display copy, proof marks, and a conversion control; another dark rounded panel uses a right-aligned explanatory block and paired pill buttons. Pale content sections flow with fine horizontal and vertical rules into asymmetric two-column editorial statements, followed by a featured-project grid with one larger left tile and a narrower right tile. Navigation stays as a sparse horizontal top bar, while the footer expands into grouped link columns on Paper Gray.",
+    "imagery": "Imagery is sparse but dominant when present: dark, abstract macro photography of blurred lime-green ribbons and glassy highlights fills hero panels, creating atmospheric contrast behind white text. Work cards use contained product-focused photography or bold brand graphics, rounded to 17.6px and presented as explanatory portfolio evidence rather than decorative lifestyle imagery. Icons and marks are predominantly monochrome; visual space alternates between text-dominant pale sections and image-dominant black or project-card blocks.",
+    "similar": [
+      {
+        "why": "Large editorial typography, sparse navigation, and image-led agency portfolio compositions.",
+        "business": "Instrument"
+      },
+      {
+        "why": "Near-monochrome layouts punctuated by a single vivid acid-green accent.",
+        "business": "Uncommon"
+      },
+      {
+        "why": "Immersive dark visual bands paired with restrained, spacious editorial text layouts.",
+        "business": "Locomotive"
+      },
+      {
+        "why": "Project-first agency grids with oversized type and minimal surface elevation.",
+        "business": "Ueno"
+      }
+    ],
+    "spacing": {
+      "radius": {
+        "hero": "32px",
+        "cards": "17.6px",
+        "links": "17.6px",
+        "images": "17.6px",
+        "buttons": "9999px",
+        "compactButtons": "8px"
+      },
+      "elementGap": "20px",
+      "sectionGap": "32px",
+      "cardPadding": "20px",
+      "pageMaxWidth": null
+    },
+    "industry": "agency",
+    "surfaces": [
+      {
+        "hex": "#f3f3f4",
+        "name": "Paper Gray Canvas",
+        "level": 0,
+        "purpose": "Main page ground, footer, and pale editorial sections."
+      },
+      {
+        "hex": "#ffffff",
+        "name": "Cloud White",
+        "level": 1,
+        "purpose": "Popover, chip, and light content surface."
+      },
+      {
+        "hex": "#e0dfdf",
+        "name": "Ash Project Surface",
+        "level": 2,
+        "purpose": "Project visual backdrops and structural borders."
+      },
+      {
+        "hex": "#131314",
+        "name": "Carbon Ink Surface",
+        "level": 3,
+        "purpose": "Hero, testimonial, and high-contrast statement panels."
+      }
+    ],
+    "northStar": "Bejamas — acid lime through black glass. Build quiet light-gray editorial pages interrupted by immersive black panels where blurred green light streaks cut across the surface.",
+    "typeScale": [
+      {
+        "role": "skip-link",
+        "size": 14,
+        "family": "NeueMontreal",
+        "weight": 600,
+        "lineHeight": 1.43,
+        "letterSpacing": 0
+      },
+      {
+        "role": "metadata",
+        "size": 14,
+        "family": "NeueMontreal",
+        "weight": 400,
+        "lineHeight": 1.43,
+        "letterSpacing": 0
+      },
+      {
+        "role": "body",
+        "size": 16,
+        "family": "NeueMontreal",
+        "weight": 500,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      {
+        "role": "navigation",
+        "size": 18,
+        "family": "NeueMontreal",
+        "weight": 400,
+        "lineHeight": 1.56,
+        "letterSpacing": 0
+      },
+      {
+        "role": "button",
+        "size": 20,
+        "family": "NeueMontreal",
+        "weight": 500,
+        "lineHeight": 1.4,
+        "letterSpacing": 0
+      },
+      {
+        "role": "footer-nav",
+        "size": 20,
+        "family": "NeueMontreal",
+        "weight": 500,
+        "lineHeight": 1.6,
+        "letterSpacing": 0
+      },
+      {
+        "role": "lead",
+        "size": 24,
+        "family": "NeueMontreal",
+        "weight": 500,
+        "lineHeight": 1.2,
+        "letterSpacing": 0
+      },
+      {
+        "role": "section-heading",
+        "size": 30,
+        "family": "NeueMontreal",
+        "weight": 500,
+        "lineHeight": 1.2,
+        "letterSpacing": 0
+      },
+      {
+        "role": "testimonial",
+        "size": 30,
+        "family": "NeueMontreal",
+        "weight": 500,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      {
+        "role": "problem-heading",
+        "size": 32,
+        "family": "NeueMontreal",
+        "weight": 500,
+        "lineHeight": 1.18,
+        "letterSpacing": -0.64
+      },
+      {
+        "role": "editorial-display",
+        "size": 56,
+        "family": "NeueMontreal",
+        "weight": 500,
+        "lineHeight": 1.18,
+        "letterSpacing": -1.4
+      },
+      {
+        "role": "hero-display",
+        "size": 72,
+        "family": "NeueMontreal",
+        "weight": 400,
+        "lineHeight": 1.2,
+        "letterSpacing": -2.52
+      }
+    ],
+    "components": [
+      {
+        "name": "Overlay Site Header",
+        "role": "Top-level navigation placed over both dark hero imagery and pale page sections.",
+        "description": "Use Neue Montreal 18px/28px weight 400 for the horizontal navigation and a compact wordmark at the left. On dark imagery, use Cloud White text; switch to Carbon Ink on Paper Gray sections. Keep the header visually unboxed with no card fill or shadow."
+      },
+      {
+        "name": "Lime Pill Conversion Button",
+        "role": "Public contact and conversion control.",
+        "description": "Fill with Voltage Lime #befc65 and Carbon Ink #131314 text. Use Neue Montreal 20px/28px weight 500, 9999px radius, and 0px 24px horizontal padding; the compact header version uses 18px/28px text, 8px 16px padding, and an 8px radius."
+      },
+      {
+        "name": "Dark Outline Pill Button",
+        "role": "Secondary control over black photographic surfaces.",
+        "description": "Use a transparent fill, Cloud White #ffffff text, a 1px solid Paper Gray #f3f3f4 border, 9999px radius, and 10px 20px padding. Set label text in Neue Montreal 18px/28px weight 400."
+      },
+      {
+        "name": "Translucent Dark Pill Button",
+        "role": "Secondary button when a dark fill must remain visible over variable imagery.",
+        "description": "Use rgba(19, 19, 20, 0.5) fill with Cloud White text, a 1px solid rgba(255, 255, 255, 0.25) border, 9999px radius, and 0px 24px horizontal padding."
+      },
+      {
+        "name": "Immersive Hero Panel",
+        "role": "Primary introductory band and high-contrast conversion surface.",
+        "description": "Use a Carbon Ink #131314 base with abstract blurred green photographic light; round contained versions to 32px. Set display copy in Cloud White using Neue Montreal 72px/86.4px weight 400 with -2.52px tracking, with muted supporting labels in 16px/24px weight 500 at reduced white opacity."
+      },
+      {
+        "name": "Trust Mark Row",
+        "role": "Small proof strip inside dark hero compositions.",
+        "description": "Set the lead-in in 16px/24px Neue Montreal weight 500 using translucent Cloud White, then place monochrome Cloud White customer marks in a horizontal row with 20px gaps. Do not place these logos in individual cards."
+      },
+      {
+        "name": "Editorial Problem Split",
+        "role": "Two-column issue or narrative section on the pale canvas.",
+        "description": "Separate the columns with a 1px Divider Ash #e0dfdf rule. Use Carbon Ink headings: smaller problem statements use 32px/37.76px weight 500 with -0.64px tracking, while the adjacent statement uses 56px/66.08px weight 500 with -1.40px tracking."
+      },
+      {
+        "name": "Featured Project Card",
+        "role": "Work showcase tile with a large visual and concise editorial caption.",
+        "description": "Use a 17.6px radius and no shadow. Visual areas can be Divider Ash #e0dfdf or contained photography; retain rounded image corners. Place project title and caption in Carbon Ink beneath the image, using Neue Montreal 20px/32px weight 500 for titles and 16px/24px weight 500 for metadata."
+      },
+      {
+        "name": "Project Metric Chip",
+        "role": "Compact evidence label over a project image.",
+        "description": "Use Cloud White #ffffff fill, Carbon Ink #131314 text, 9999px radius, and 8px 16px padding. Set labels in Neue Montreal 14px/20px weight 600 and stack multiple chips with a 6px gap."
+      },
+      {
+        "name": "Dark Testimonial Card",
+        "role": "Large quote or statement module.",
+        "description": "Fill with Carbon Ink #131314, use a 17.6px radius, no shadow, and 128px 90px padding. Set the quote in near-white Neue Montreal 30px/45px weight 500."
+      },
+      {
+        "name": "Footer Navigation Column",
+        "role": "Grouped footer links beneath the final conversion area.",
+        "description": "Use Carbon Ink #131314 for 20px/32px weight-500 group labels and 14px/20px weight-400 indexing text. Keep the surrounding footer on Paper Gray #f3f3f4 with Divider Ash #e0dfdf rules rather than raised panels."
+      }
+    ],
+    "typography": [
+      {
+        "role": "Single-family system for display, editorial body, navigation, buttons, and footer. The 72px weight-400 display treatment is intentionally lighter than the medium-weight supporting hierarchy; it makes major statements feel open rather than dense.",
+        "sizes": "14px, 16px, 18px, 20px, 24px, 30px, 32px, 56px, 72px",
+        "family": "NeueMontreal",
+        "weight": "400, 500, 600",
+        "lineHeight": "1.00, 1.18, 1.20, 1.33, 1.40, 1.43, 1.50, 1.56, 1.60",
+        "substitute": "Inter",
+        "letterSpacing": "-2.52px at 72px, -1.40px at 56px, -0.64px at 32px, and normal tracking from 30px downward."
+      }
+    ],
+    "description": "Bejamas pairs a pale gray editorial canvas with black, image-led hero bands and a single acid-lime conversion color. Neue Montreal carries nearly everything: oversized light-weight display copy feels direct and spacious, while medium-weight supporting copy and navigation keep the interface grounded. Content moves between large, dark photographic panels, restrained white and gray work grids, hairline divisions, and rounded project tiles rather than shadowed containers.",
+    "customSections": [
+      {
+        "title": "Agent Prompt Guide",
+        "content": "$1e"
+      }
+    ],
+    "elevationPhilosophy": "Surfaces are separated by color fields, 1px Divider Ash rules, and radius changes rather than persistent elevation. Limit shadows to the rare floating control treatment: 0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -4px rgba(0, 0, 0, 0.1)."
+  },
+  "raw": {
+    "colors": {
+      "tokens": [
+        {
+          "hex": "#f3f3f4",
+          "oklch": {
+            "c": 0.0013,
+            "h": 286.38,
+            "l": 0.9644
+          },
+          "contexts": [
+            "other",
+            "hero",
+            "button",
+            "footer"
+          ],
+          "frequency": 10,
+          "confidence": 1,
+          "prominence": 35908485.06966091,
+          "properties": [
+            "backgroundColor",
+            "borderColor"
+          ],
+          "usageCounts": {
+            "other/borderColor": 2,
+            "button/borderColor": 4,
+            "hero/backgroundColor": 1,
+            "other/backgroundColor": 1,
+            "button/backgroundColor": 1,
+            "footer/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#131314",
+          "oklch": {
+            "c": 0.002,
+            "h": 286.2,
+            "l": 0.1872
+          },
+          "contexts": [
+            "button",
+            "hero",
+            "heading",
+            "body",
+            "link",
+            "card",
+            "nav",
+            "other"
+          ],
+          "frequency": 81,
+          "confidence": 1,
+          "prominence": 13073161.338136258,
+          "properties": [
+            "color",
+            "backgroundColor",
+            "fill",
+            "stroke"
+          ],
+          "usageCounts": {
+            "nav/color": 13,
+            "body/color": 32,
+            "link/color": 1,
+            "other/fill": 1,
+            "button/color": 6,
+            "other/stroke": 12,
+            "heading/color": 10,
+            "body/backgroundColor": 4,
+            "card/backgroundColor": 1,
+            "hero/backgroundColor": 1
+          }
+        },
+        {
+          "hex": "#e0dfdf",
+          "oklch": {
+            "c": 0.0010878396666461402,
+            "h": 17.178088620655597,
+            "l": 0.9044299693911142
+          },
+          "contexts": [
+            "other",
+            "card",
+            "link",
+            "button"
+          ],
+          "frequency": 20,
+          "confidence": 1,
+          "prominence": 7292652.463388032,
+          "properties": [
+            "borderColor",
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "card/borderColor": 2,
+            "link/borderColor": 4,
+            "other/borderColor": 4,
+            "button/borderColor": 4,
+            "card/backgroundColor": 6
+          }
+        },
+        {
+          "hex": "#ffffff",
+          "oklch": {
+            "c": 0,
+            "h": 0,
+            "l": 1.0000000000000002
+          },
+          "contexts": [
+            "button",
+            "heading",
+            "body",
+            "other"
+          ],
+          "frequency": 48,
+          "confidence": 1,
+          "prominence": 873199.6749567972,
+          "properties": [
+            "color",
+            "backgroundColor",
+            "fill",
+            "stroke",
+            "borderColor"
+          ],
+          "usageCounts": {
+            "body/color": 14,
+            "other/fill": 2,
+            "button/color": 7,
+            "other/stroke": 1,
+            "heading/color": 12,
+            "button/borderColor": 4,
+            "body/backgroundColor": 8
+          }
+        },
+        {
+          "hex": "#66646d",
+          "oklch": {
+            "c": 0.014255937753520862,
+            "h": 296.06979054134985,
+            "l": 0.5081396935250607
+          },
+          "contexts": [
+            "body",
+            "heading",
+            "nav",
+            "link"
+          ],
+          "frequency": 22,
+          "confidence": 1,
+          "prominence": 404125.9780302214,
+          "properties": [
+            "color"
+          ],
+          "usageCounts": {
+            "nav/color": 2,
+            "body/color": 17,
+            "link/color": 1,
+            "heading/color": 2
+          }
+        },
+        {
+          "hex": "#befc65",
+          "oklch": {
+            "c": 0.1905,
+            "h": 128.5,
+            "l": 0.9198
+          },
+          "contexts": [
+            "button"
+          ],
+          "frequency": 5,
+          "confidence": 1,
+          "prominence": 70724.57401973083,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "button/backgroundColor": 5
+          }
+        },
+        {
+          "hex": "#838384",
+          "oklch": {
+            "c": 0.0014730781410996065,
+            "h": 286.3585072224106,
+            "l": 0.610282834624212
+          },
+          "contexts": [
+            "button"
+          ],
+          "frequency": 1,
+          "confidence": 1,
+          "prominence": 27360,
+          "properties": [
+            "backgroundColor"
+          ],
+          "usageCounts": {
+            "button/backgroundColor": 1
+          }
+        }
+      ],
+      "isDarkMode": false,
+      "colorfulness": 0.021164337361634363,
+      "contrastPairs": [
+        {
+          "level": "AAA",
+          "ratio": 18.57,
+          "background": "#ffffff",
+          "foreground": "#131314"
+        },
+        {
+          "level": "AAA",
+          "ratio": 16.74,
+          "background": "#f3f3f4",
+          "foreground": "#131314"
+        },
+        {
+          "level": "AAA",
+          "ratio": 15.3,
+          "background": "#befc65",
+          "foreground": "#131314"
+        },
+        {
+          "level": "AAA",
+          "ratio": 13.96,
+          "background": "#e0dfdf",
+          "foreground": "#131314"
+        },
+        {
+          "level": "AA",
+          "ratio": 5.82,
+          "background": "#ffffff",
+          "foreground": "#66646d"
+        },
+        {
+          "level": "AA",
+          "ratio": 5.25,
+          "background": "#f3f3f4",
+          "foreground": "#66646d"
+        },
+        {
+          "level": "AA",
+          "ratio": 4.9,
+          "background": "#838384",
+          "foreground": "#131314"
+        },
+        {
+          "level": "AA",
+          "ratio": 4.79,
+          "background": "#befc65",
+          "foreground": "#66646d"
+        },
+        {
+          "level": "fail",
+          "ratio": 4.38,
+          "background": "#e0dfdf",
+          "foreground": "#66646d"
+        },
+        {
+          "level": "fail",
+          "ratio": 3.79,
+          "background": "#838384",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "fail",
+          "ratio": 3.19,
+          "background": "#131314",
+          "foreground": "#66646d"
+        },
+        {
+          "level": "fail",
+          "ratio": 1.54,
+          "background": "#838384",
+          "foreground": "#66646d"
+        },
+        {
+          "level": "fail",
+          "ratio": 1.33,
+          "background": "#e0dfdf",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "fail",
+          "ratio": 1.21,
+          "background": "#befc65",
+          "foreground": "#ffffff"
+        },
+        {
+          "level": "fail",
+          "ratio": 1.11,
+          "background": "#f3f3f4",
+          "foreground": "#ffffff"
+        }
+      ]
+    },
+    "shapes": {
+      "radii": [
+        {
+          "value": 17.6,
+          "contexts": [
+            "link",
+            "card"
+          ],
+          "frequency": 13
+        },
+        {
+          "value": 40,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 8
+        },
+        {
+          "value": 6.4,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 2
+        },
+        {
+          "value": 32,
+          "contexts": [
+            "hero"
+          ],
+          "frequency": 2
+        }
+      ],
+      "shadows": [
+        {
+          "value": "rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -4px",
+          "contexts": [
+            "button"
+          ],
+          "frequency": 1
+        }
+      ]
+    },
+    "spacing": {
+      "tokens": [
+        {
+          "value": 2,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 4,
+          "properties": [
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "marginTop|body"
+          ]
+        },
+        {
+          "value": 4,
+          "contexts": [
+            "other",
+            "body",
+            "heading"
+          ],
+          "frequency": 17,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other",
+            "marginTop|body",
+            "marginTop|heading"
+          ]
+        },
+        {
+          "value": 5,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 4,
+          "properties": [
+            "paddingTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|body"
+          ]
+        },
+        {
+          "value": 6,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 4,
+          "properties": [
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "rowGap|button",
+            "columnGap|button"
+          ]
+        },
+        {
+          "value": 8,
+          "contexts": [
+            "button",
+            "body",
+            "other"
+          ],
+          "frequency": 24,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "rowGap",
+            "columnGap",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|button",
+            "paddingBottom|button",
+            "rowGap|button",
+            "columnGap|button",
+            "paddingTop|body",
+            "paddingBottom|body",
+            "paddingTop|other",
+            "marginTop|body"
+          ]
+        },
+        {
+          "value": 10,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 10,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|button",
+            "paddingBottom|button"
+          ]
+        },
+        {
+          "value": 16,
+          "contexts": [
+            "button",
+            "list",
+            "body"
+          ],
+          "frequency": 9,
+          "properties": [
+            "paddingRight",
+            "paddingLeft",
+            "paddingBottom",
+            "marginRight"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|button",
+            "paddingLeft|button",
+            "paddingBottom|list",
+            "marginRight|body"
+          ]
+        },
+        {
+          "value": 20,
+          "contexts": [
+            "button",
+            "heading",
+            "link",
+            "body"
+          ],
+          "frequency": 48,
+          "properties": [
+            "paddingRight",
+            "paddingLeft",
+            "marginTop",
+            "paddingTop",
+            "paddingBottom",
+            "marginRight",
+            "marginBottom",
+            "marginLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|button",
+            "paddingLeft|button",
+            "marginTop|heading",
+            "paddingTop|link",
+            "paddingBottom|link",
+            "marginRight|body",
+            "marginBottom|heading",
+            "marginLeft|body",
+            "paddingRight|body",
+            "paddingLeft|body",
+            "paddingTop|body"
+          ]
+        },
+        {
+          "value": 24,
+          "contexts": [
+            "button",
+            "list",
+            "other",
+            "body"
+          ],
+          "frequency": 41,
+          "properties": [
+            "paddingRight",
+            "paddingLeft",
+            "paddingTop",
+            "paddingBottom",
+            "marginBottom",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|button",
+            "paddingLeft|button",
+            "paddingTop|list",
+            "paddingBottom|list",
+            "paddingBottom|other",
+            "paddingRight|body",
+            "paddingLeft|body",
+            "paddingLeft|other",
+            "marginBottom|body",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 32,
+          "contexts": [
+            "other",
+            "card",
+            "heading",
+            "footer"
+          ],
+          "frequency": 22,
+          "properties": [
+            "marginTop",
+            "paddingBottom",
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "marginTop|other",
+            "paddingBottom|other",
+            "paddingRight|other",
+            "paddingLeft|other",
+            "paddingRight|card",
+            "marginTop|heading",
+            "marginTop|footer"
+          ]
+        },
+        {
+          "value": 40,
+          "contexts": [
+            "other",
+            "card",
+            "heading",
+            "button",
+            "nav",
+            "link",
+            "image"
+          ],
+          "frequency": 13,
+          "properties": [
+            "paddingTop",
+            "paddingBottom",
+            "marginBottom",
+            "marginTop",
+            "rowGap"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other",
+            "paddingBottom|card",
+            "marginBottom|heading",
+            "marginTop|button",
+            "rowGap|other",
+            "marginTop|nav",
+            "marginTop|link",
+            "marginTop|image"
+          ]
+        },
+        {
+          "value": 46,
+          "contexts": [
+            "card"
+          ],
+          "frequency": 3,
+          "properties": [
+            "paddingTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|card"
+          ]
+        },
+        {
+          "value": 48,
+          "contexts": [
+            "body",
+            "other"
+          ],
+          "frequency": 5,
+          "properties": [
+            "marginTop",
+            "rowGap",
+            "columnGap"
+          ],
+          "propertyContextPairs": [
+            "marginTop|body",
+            "rowGap|other",
+            "columnGap|other"
+          ]
+        },
+        {
+          "value": 64,
+          "contexts": [
+            "other",
+            "heading"
+          ],
+          "frequency": 3,
+          "properties": [
+            "paddingTop",
+            "marginBottom",
+            "marginTop"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "marginBottom|heading",
+            "marginTop|other"
+          ]
+        },
+        {
+          "value": 80,
+          "contexts": [
+            "other",
+            "heading",
+            "link"
+          ],
+          "frequency": 19,
+          "properties": [
+            "marginTop",
+            "marginRight",
+            "marginBottom",
+            "marginLeft",
+            "paddingTop"
+          ],
+          "propertyContextPairs": [
+            "marginTop|other",
+            "marginRight|other",
+            "marginBottom|other",
+            "marginLeft|other",
+            "paddingTop|other",
+            "marginTop|heading",
+            "marginBottom|link"
+          ]
+        },
+        {
+          "value": 90,
+          "contexts": [
+            "card"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingRight",
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingRight|card",
+            "paddingLeft|card"
+          ]
+        },
+        {
+          "value": 96,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "paddingTop|other",
+            "paddingBottom|other"
+          ]
+        },
+        {
+          "value": 105,
+          "contexts": [
+            "card"
+          ],
+          "frequency": 3,
+          "properties": [
+            "paddingLeft"
+          ],
+          "propertyContextPairs": [
+            "paddingLeft|card"
+          ]
+        },
+        {
+          "value": 128,
+          "contexts": [
+            "other",
+            "card"
+          ],
+          "frequency": 4,
+          "properties": [
+            "rowGap",
+            "columnGap",
+            "paddingTop",
+            "paddingBottom"
+          ],
+          "propertyContextPairs": [
+            "rowGap|other",
+            "columnGap|other",
+            "paddingTop|card",
+            "paddingBottom|card"
+          ]
+        },
+        {
+          "value": 272,
+          "contexts": [
+            "other"
+          ],
+          "frequency": 2,
+          "properties": [
+            "marginRight",
+            "marginLeft"
+          ],
+          "propertyContextPairs": [
+            "marginRight|other",
+            "marginLeft|other"
+          ]
+        }
+      ],
+      "density": "comfortable",
+      "baseUnit": 4
+    },
+    "gradients": [],
+    "typography": {
+      "fonts": [
+        {
+          "family": "NeueMontreal",
+          "source": "custom",
+          "weights": [
+            400,
+            500,
+            600
+          ],
+          "frequency": 300,
+          "fontFeatureSettings": []
+        }
+      ],
+      "scale": {
+        "base": 15,
+        "name": "Minor Third",
+        "ratio": 1.2,
+        "confidence": 1
+      },
+      "steps": [
+        {
+          "size": 14,
+          "family": "NeueMontreal",
+          "weight": 600,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.43,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 14,
+          "family": "NeueMontreal",
+          "weight": 400,
+          "contexts": [
+            "nav",
+            "body"
+          ],
+          "frequency": 4,
+          "lineHeight": 1.43,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 14,
+          "family": "NeueMontreal",
+          "weight": 500,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.43,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "NeueMontreal",
+          "weight": 500,
+          "contexts": [
+            "other",
+            "link",
+            "nav",
+            "hero",
+            "body",
+            "list",
+            "image",
+            "card",
+            "icon",
+            "button",
+            "footer"
+          ],
+          "frequency": 151,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 16,
+          "family": "NeueMontreal",
+          "weight": 400,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 4,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 18,
+          "family": "NeueMontreal",
+          "weight": 500,
+          "contexts": [
+            "nav",
+            "button"
+          ],
+          "frequency": 8,
+          "lineHeight": 1.56,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 18,
+          "family": "NeueMontreal",
+          "weight": 400,
+          "contexts": [
+            "button"
+          ],
+          "frequency": 5,
+          "lineHeight": 1.56,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 20,
+          "family": "NeueMontreal",
+          "weight": 500,
+          "contexts": [
+            "button",
+            "body"
+          ],
+          "frequency": 5,
+          "lineHeight": 1.4,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 20,
+          "family": "NeueMontreal",
+          "weight": 500,
+          "contexts": [
+            "nav",
+            "link",
+            "body"
+          ],
+          "frequency": 43,
+          "lineHeight": 1.6,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 24,
+          "family": "NeueMontreal",
+          "weight": 500,
+          "contexts": [
+            "body"
+          ],
+          "frequency": 5,
+          "lineHeight": 1.2,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 24,
+          "family": "NeueMontreal",
+          "weight": 500,
+          "contexts": [
+            "body",
+            "link"
+          ],
+          "frequency": 2,
+          "lineHeight": 1.2,
+          "letterSpacing": -0.015,
+          "textTransform": "none"
+        },
+        {
+          "size": 24,
+          "family": "NeueMontreal",
+          "weight": 500,
+          "contexts": [
+            "other",
+            "list",
+            "link",
+            "body"
+          ],
+          "frequency": 43,
+          "lineHeight": 1.33,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 30,
+          "family": "NeueMontreal",
+          "weight": 500,
+          "contexts": [
+            "heading",
+            "link"
+          ],
+          "frequency": 5,
+          "lineHeight": 1.2,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 30,
+          "family": "NeueMontreal",
+          "weight": 500,
+          "contexts": [
+            "heading",
+            "footer",
+            "other"
+          ],
+          "frequency": 5,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 32,
+          "family": "NeueMontreal",
+          "weight": 500,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 1,
+          "lineHeight": 1.18,
+          "letterSpacing": -0.02,
+          "textTransform": "none"
+        },
+        {
+          "size": 56,
+          "family": "NeueMontreal",
+          "weight": 500,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 3,
+          "lineHeight": 1.18,
+          "letterSpacing": -0.025,
+          "textTransform": "none"
+        },
+        {
+          "size": 72,
+          "family": "NeueMontreal",
+          "weight": 400,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 11,
+          "lineHeight": 1.2,
+          "letterSpacing": -0.035,
+          "textTransform": "none"
+        },
+        {
+          "size": 72,
+          "family": "NeueMontreal",
+          "weight": 500,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 2,
+          "lineHeight": 1,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        },
+        {
+          "size": 72,
+          "family": "NeueMontreal",
+          "weight": 400,
+          "contexts": [
+            "heading"
+          ],
+          "frequency": 1,
+          "lineHeight": 1,
+          "letterSpacing": 0,
+          "textTransform": "none"
+        }
+      ]
+    }
+  },
+  "screenshot": {
+    "url": "https://images.refero.design/styles/refero.design/image/52e6ead2-7af3-4425-93a7-beb528d0903a.jpg",
+    "thumbnail": "https://images.refero.design/styles/refero.design/image/b4a2febd-5678-4e60-bf37-2307c09717c1.jpg"
+  },
+  "agentPromptGuide": null
+}

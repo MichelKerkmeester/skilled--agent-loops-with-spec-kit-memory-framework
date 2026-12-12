@@ -256,6 +256,57 @@ class VerifyAlignmentDriftTests(unittest.TestCase):
             self.assertEqual(0, result.returncode)
             self.assertIn("[RUST-PANIC-BOUNDARY] [WARN]", result.stdout)
 
+    def test_rust_panic_skipped_in_an_app_crate_with_no_binding(self) -> None:
+        # An app binary owns its exit code, so a panic there crosses no JS/WASM host.
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            self.write_file(root / "Cargo.toml", '[package]\nname = "app"\n\n[dependencies]\nserde = "1"\n')
+            file_path = root / "src" / "main.rs"
+            self.write_file(file_path, "fn main() {\n    let n: i64 = \"1\".parse().unwrap();\n}\n")
+
+            findings = self.module.check_file(str(file_path))
+            self.assertFalse(any(item.rule_id == "RUST-PANIC-BOUNDARY" for item in findings))
+
+    def test_rust_panic_still_warns_in_a_binding_crate(self) -> None:
+        manifests = {
+            "cdylib": '[package]\nname = "bind"\n\n[lib]\ncrate-type = ["cdylib"]\n',
+            "napi": '[package]\nname = "bind"\n\n[dependencies]\nnapi = "2"\n',
+        }
+        for label, manifest in manifests.items():
+            with self.subTest(label), tempfile.TemporaryDirectory() as temp_dir:
+                root = Path(temp_dir)
+                self.write_file(root / "Cargo.toml", manifest)
+                file_path = root / "src" / "lib.rs"
+                self.write_file(file_path, "pub fn parse(input: &str) -> i64 {\n    input.parse().unwrap()\n}\n")
+
+                findings = self.module.check_file(str(file_path))
+                self.assertTrue(any(item.rule_id == "RUST-PANIC-BOUNDARY" for item in findings))
+
+    def test_spec_run_lineage_folder_is_a_record(self) -> None:
+        # A live deep-loop run keeps the scripts it wrote in its lineage folder.
+        self.assertTrue(self.module.is_unscanned_record_path("specs/track/001-x/research/lineages/a/probe.cjs"))
+        self.assertTrue(self.module.is_unscanned_record_path("specs/track/001-x/review/lineages/b/run.sh"))
+        self.assertFalse(self.module.is_unscanned_record_path("specs/track/001-x/scripts/probe.cjs"))
+        self.assertFalse(self.module.is_unscanned_record_path(".skilled/skills/x/lineages/tool.cjs"))
+
+    def test_js_in_an_esm_package_needs_no_use_strict(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            self.write_file(root / "esm" / "package.json", '{"type": "module"}\n')
+            self.write_file(root / "cjs" / "package.json", '{"type": "commonjs"}\n')
+            for folder in ("esm", "cjs"):
+                self.write_file(root / folder / "plugin.js", "export const x = 1;\n")
+
+            esm = self.module.check_file(str(root / "esm" / "plugin.js"))
+            cjs = self.module.check_file(str(root / "cjs" / "plugin.js"))
+            self.assertFalse(any(item.rule_id == "JS-USE-STRICT" for item in esm))
+            self.assertTrue(any(item.rule_id == "JS-USE-STRICT" for item in cjs))
+
+    def test_test_fixture_path_needs_a_tests_ancestor(self) -> None:
+        self.assertTrue(self.module.is_test_fixture_path("cmd/tests/fixtures/skills/dual/SKILL.md"))
+        self.assertFalse(self.module.is_test_fixture_path("plugins/guards/fixtures/sample.sh"))
+        self.assertFalse(self.module.is_test_fixture_path("skills/x/SKILL.md"))
+
     def _write_router_fixture(self, root: Path, resource_rel: str, create_target: bool) -> None:
         # A minimal SKILL.md whose machine-router section names one RESOURCE_MAP leaf.
         self.write_file(
