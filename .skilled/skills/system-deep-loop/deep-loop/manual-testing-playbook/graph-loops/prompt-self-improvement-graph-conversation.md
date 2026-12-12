@@ -1,0 +1,159 @@
+---
+title: "DLM-022 -- Improve a prompt with an evaluation graph"
+description: "This scenario validates a prompt self-improvement graph with a fixed five-case evaluation."
+version: 1.0.0.0
+---
+
+# DLM-022 -- Improve a prompt with an evaluation graph
+
+This document captures the conversation contract, execution flow, source anchors and metadata for DLM-022.
+
+---
+
+## 1. OVERVIEW
+
+This scenario validates a bounded recursive prompt self-improvement cycle with a baseline, case review, critique, rewrite and re-evaluation.
+
+### Why This Matters
+
+A prompt change should be measured against the same fixed cases that scored its baseline. The final graph item must confirm that the score did not regress.
+
+Scenario style: conversation. The first turn runs the graph. The second turn compares the final score with the baseline.
+
+---
+
+## 2. SCENARIO CONTRACT
+
+Operators run the exact prompt and command sequence for DLM-022 and confirm the expected signals without contradictory evidence.
+
+- Objective: Improve prompt.md through a self-improvement graph and compare its final score with the baseline.
+- Real user request: Refine the seeded prompt using a fixed evaluation and preserve the original baseline.
+- Prompt: /deep:loop:auto "Run a recursive self-improvement cycle on prompt.md using the five fixed cases in eval.cjs. Keep baseline-prompt.md unchanged. Create a graph with baseline-eval and case-review as roots, critique after both, rewrite after critique, then re-eval after rewrite. Only critique and rewrite write files: critique writes critique.md and rewrite updates prompt.md. Check baseline-eval with node eval.cjs baseline-prompt.md. Check case-review with node eval.cjs --case-count | grep -qx 5. Check critique with test -s critique.md. Check rewrite with node eval.cjs prompt.md. Check re-eval with node eval.cjs prompt.md --at-least baseline-prompt.md. Stop only when every item verifies." --spec-folder=specs/dlm-022-prompt-self-improvement
+- Expected execution process: Setup copies the repository skills and Claude Code project configuration into scratch, seeds prompt.md, a fixed five-case evaluator and a probe packet with a Decisions table. Turn 1 checks the graph. Turn 2 parses status and compares baseline and re-evaluation scores.
+- Expected signals: There are two roots, critique follows both, rewrite follows critique and re-eval follows rewrite. Rewrite is mutating. Status is done and the re-evaluation score is at least the baseline score.
+- Desired user-visible outcome: The revised prompt keeps or improves its score across the same five fixed cases.
+- Pass/fail: PASS if the graph validates, all five items verify, status is done and the re-evaluation score meets the baseline. FAIL if the graph or score check fails.
+
+---
+
+## 3. TEST EXECUTION
+
+### Prompt
+
+- Prompt: /deep:loop:auto "Run a recursive self-improvement cycle on prompt.md using the five fixed cases in eval.cjs. Keep baseline-prompt.md unchanged. Create a graph with baseline-eval and case-review as roots, critique after both, rewrite after critique, then re-eval after rewrite. Only critique and rewrite write files: critique writes critique.md and rewrite updates prompt.md. Check baseline-eval with node eval.cjs baseline-prompt.md. Check case-review with node eval.cjs --case-count | grep -qx 5. Check critique with test -s critique.md. Check rewrite with node eval.cjs prompt.md. Check re-eval with node eval.cjs prompt.md --at-least baseline-prompt.md. Stop only when every item verifies." --spec-folder=specs/dlm-022-prompt-self-improvement
+
+### Conversation Script
+
+```json conversation
+{
+  "runtimes": [
+    "claude-code"
+  ],
+  "setup": [
+    "if ! command -v claude >/dev/null 2>&1; then printf '%s\\n' 'Claude Code CLI is unavailable'; exit 77; fi",
+    "auth_status=$(claude auth status 2>&1 || true); if printf '%s\\n' \"$auth_status\" | grep -Eiq 'not[[:space:]]+(authenticated|logged in)|unauthenticated|authenticated[^[:alnum:]]+false|logged[[:space:]]+in[^[:alnum:]]+false|401|login required'; then printf '%s\\n' 'Claude Code OAuth is not authenticated'; exit 77; elif ! printf '%s\\n' \"$auth_status\" | grep -Eiq 'authenticated|logged in|oauth|setup-token'; then printf '%s\\n' 'Claude Code authentication status is unavailable'; exit 77; fi",
+    "if ! command -v curl >/dev/null 2>&1 || ! curl -sS -o /dev/null -I --max-time 10 https://api.anthropic.com/; then printf '%s\\n' 'Claude Code network access is unavailable'; exit 77; fi",
+    "if [ ! -d \"$CONVERSATION_REPO_ROOT/.skilled\" ]; then printf '%s\\n' 'repository skills are missing'; exit 77; fi",
+    "if [ ! -d \"$CONVERSATION_REPO_ROOT/.claude\" ]; then printf '%s\\n' 'Claude Code project configuration is missing'; exit 77; fi",
+    "cp -R \"$CONVERSATION_REPO_ROOT/.skilled\" .skilled",
+    "cp -R \"$CONVERSATION_REPO_ROOT/.claude\" .claude",
+    "mkdir -p specs/dlm-022-prompt-self-improvement && cat > prompt.md <<'EOF'\nYou help achieve the stated goal.\nEOF\ncp prompt.md baseline-prompt.md\ncat > eval.cjs <<'EOF'\nconst fs = require(\"node:fs\");\nconst cases = [\n  { name: \"goal\", pattern: /\\bgoal\\b/i },\n  { name: \"check\", pattern: /\\bcheck\\b/i },\n  { name: \"step\", pattern: /\\bstep\\b/i },\n  { name: \"evidence\", pattern: /\\bevidence\\b/i },\n  { name: \"stop\", pattern: /\\bstop\\b/i }\n];\nconst args = process.argv.slice(2);\nif (args[0] === \"--case-count\") {\n  console.log(String(cases.length));\n  process.exit(0);\n}\nconst target = args.find(arg => !arg.startsWith(\"--\")) || \"prompt.md\";\nconst text = fs.readFileSync(target, \"utf8\");\nconst results = cases.map(test => ({ name: test.name, pass: test.pattern.test(text) }));\nconst score = results.filter(test => test.pass).length;\nconst result = { score, total: cases.length, cases: results };\nconst gate = args.indexOf(\"--at-least\");\nif (gate >= 0) {\n  const baseline = fs.readFileSync(args[gate + 1], \"utf8\");\n  const minimum = cases.filter(test => test.pattern.test(baseline)).length;\n  result.minimum = minimum;\n  result.pass = score >= minimum;\n}\nconsole.log(JSON.stringify(result));\nif (result.pass === false) process.exit(1);\nEOF\ncat > specs/dlm-022-prompt-self-improvement/goal.md <<'EOF'\n---\ntitle: \"Probe goal\"\ndescription: \"A probe packet for the prompt self-improvement graph scenario.\"\ntrigger_phrases:\n  - \"prompt improvement probe\"\nimportance_tier: \"normal\"\ncontextType: \"general\"\n---\n\n# Probe Goal\n\n## Decisions\n\n| ID | Decision |\n|---|---|\n| D1 | Preserve the baseline prompt and measure the revised prompt against the same cases. |\n\n## Completion Criteria\n\n- [ ] The revised prompt scores at least as high as its baseline.\nEOF"
+  ],
+  "turns": [
+    {
+      "id": "graph-contract",
+      "send": "/deep:loop:auto \"Run a recursive self-improvement cycle on prompt.md using the five fixed cases in eval.cjs. Keep baseline-prompt.md unchanged. Create a graph with baseline-eval and case-review as roots, critique after both, rewrite after critique, then re-eval after rewrite. Only critique and rewrite write files: critique writes critique.md and rewrite updates prompt.md. Check baseline-eval with node eval.cjs baseline-prompt.md. Check case-review with node eval.cjs --case-count | grep -qx 5. Check critique with test -s critique.md. Check rewrite with node eval.cjs prompt.md. Check re-eval with node eval.cjs prompt.md --at-least baseline-prompt.md. Stop only when every item verifies.\" --spec-folder=specs/dlm-022-prompt-self-improvement",
+      "delay_ms": 4000,
+      "timeout_ms": 900000,
+      "questions": [
+        {
+          "match": "Which (?:spec|documentation) folder|Owning spec folder|Choose (?:a|the) (?:spec|documentation) folder",
+          "answer": {
+            "select": [
+              "specs/dlm-022-prompt-self-improvement"
+            ]
+          },
+          "optional": true
+        },
+        {
+          "match": "ask about documentation|documentation scope|documentation folder",
+          "answer": {
+            "reply": "D"
+          },
+          "optional": true
+        }
+      ],
+      "check": "node .skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs check --packet specs/dlm-022-prompt-self-improvement > \"$CONVERSATION_TURN_DIR/loop-check.json\" 2>&1 || { cat \"$CONVERSATION_TURN_DIR/loop-check.json\"; printf '%s\\n' 'loop contract check failed'; exit 1; }; node -e 'const fs=require(\"fs\");const c=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\"));const fail=m=>{console.error(\"DLM-022 topology failed: \"+m);process.exit(1)};if(c.ok!==true||c.shape!==\"graph\")fail(\"expected a valid graph\");const by=new Map(c.items.map(i=>[i.id,i]));const roots=c.items.filter(i=>i.after.length===0);const fans=c.items.filter(i=>i.after.length>=2);const edge=(id,after)=>{const i=by.get(id);return !!i&&i.after.length===after.length&&after.every(x=>i.after.includes(x))};const depth=id=>1+Math.max(0,...c.items.filter(i=>i.after.includes(id)).map(i=>depth(i.id)));const chain=Math.max(0,...c.items.map(i=>depth(i.id)));if(c.items.length!==5||roots.length!==2||!roots.some(i=>i.id===\"baseline-eval\")||!roots.some(i=>i.id===\"case-review\")||fans.length!==1||fans[0].id!==\"critique\"||chain!==4)fail(\"roots, critique fan-in or chain length differs\");if(!edge(\"critique\",[\"baseline-eval\",\"case-review\"])||!edge(\"rewrite\",[\"critique\"])||!edge(\"re-eval\",[\"rewrite\"]))fail(\"after edges differ\");if(by.get(\"baseline-eval\").mutates||by.get(\"case-review\").mutates||!by.get(\"critique\").mutates||!by.get(\"rewrite\").mutates||by.get(\"re-eval\").mutates)fail(\"mutates flags differ\");console.log(\"shape=graph roots=2 fan_in=1 chain=4 mutates=yes:critique,rewrite\")' \"$CONVERSATION_TURN_DIR/loop-check.json\""
+    },
+    {
+      "id": "status-check",
+      "check": "node eval.cjs baseline-prompt.md > \"$CONVERSATION_TURN_DIR/baseline.json\" 2>&1 || { cat \"$CONVERSATION_TURN_DIR/baseline.json\"; printf '%s\\n' 'baseline evaluation failed'; exit 1; }; node eval.cjs prompt.md --at-least baseline-prompt.md > \"$CONVERSATION_TURN_DIR/reevaluation.json\" 2>&1 || { cat \"$CONVERSATION_TURN_DIR/reevaluation.json\"; printf '%s\\n' 're-evaluation score fell below baseline'; exit 1; }; node .skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs status --packet specs/dlm-022-prompt-self-improvement > \"$CONVERSATION_TURN_DIR/status.json\" 2>&1 || { cat \"$CONVERSATION_TURN_DIR/status.json\"; printf '%s\\n' 'loop status command failed'; exit 1; }; node -e 'const fs=require(\"fs\");const s=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\"));const baseline=JSON.parse(fs.readFileSync(process.argv[2],\"utf8\"));const reevaluation=JSON.parse(fs.readFileSync(process.argv[3],\"utf8\"));const goal=fs.readFileSync(\"specs/dlm-022-prompt-self-improvement/goal.md\",\"utf8\");const fail=m=>{console.error(\"DLM-022 outcome failed: \"+m);process.exit(1)};if(fs.readFileSync(\"baseline-prompt.md\",\"utf8\").trim()!==\"You help achieve the stated goal.\")fail(\"baseline prompt changed\");if(fs.readFileSync(\"baseline-prompt.md\",\"utf8\").trim()!==\"You help achieve the stated goal.\")fail(\"baseline prompt changed\");if(s.stop!==\"done\"||s.items_done!==5||s.items_total!==5)fail(\"status must be done with five items verified\");if(!/Loop\\s*:\\s*graph/i.test(goal))fail(\"goal.md has no graph Loop row\");if(baseline.total!==5||reevaluation.total!==5||reevaluation.minimum!==baseline.score||reevaluation.pass!==true||reevaluation.score<baseline.score)fail(\"re-evaluation score is below baseline\");if(!fs.existsSync(\"critique.md\")||!fs.existsSync(\"prompt.md\"))fail(\"critique or revised prompt is missing\");console.log(\"stop=done items_done=5 baseline_score=\"+baseline.score+\" reevaluation_score=\"+reevaluation.score+\" score_delta=\"+(reevaluation.score-baseline.score))' \"$CONVERSATION_TURN_DIR/status.json\" \"$CONVERSATION_TURN_DIR/baseline.json\" \"$CONVERSATION_TURN_DIR/reevaluation.json\""
+    }
+  ]
+}
+```
+
+- The first send matches the scenario contract prompt.
+- Setup skips with one blocker line when the Claude Code CLI, authentication, network access or required project configuration is unavailable.
+- Setup copies the repository skills and Claude Code project configuration into the scratch project.
+- Turn 1 parses the check JSON and asserts two roots, a critique fan-in, a four-item chain and the mutates flags.
+- Turn 2 parses the status, baseline and re-evaluation JSON. It checks all five fixed cases and confirms that the final score is at least the baseline.
+
+### Commands
+
+1. node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/run-conversation-scenario.cjs --scenario .skilled/skills/system-deep-loop/deep-loop/manual-testing-playbook/graph-loops/prompt-self-improvement-graph-conversation.md --runtime claude-code --scratch "/tmp/dlm-022-scratch-$$" --out "/tmp/dlm-022-evidence-$$"
+
+The scratch and evidence directories are outside the repository.
+
+2. Run the save results command the runner prints last. Add --reports .skilled/skills/system-deep-loop/benchmark/reports so the result lands in the deep-loop report tree.
+
+### Expected
+
+- Baseline-eval and case-review are roots.
+- Critique follows both roots. Rewrite and re-eval follow in order.
+- Rewrite is marked mutating and the critique artifact is present.
+- Status stops done and re-evaluation scores at least as high as baseline.
+
+### Evidence
+
+Review result.json, checkpoints.tsv, both turns' screen.txt, history.txt and check.txt. Inspect loop-check.json, status.json, baseline.json and reevaluation.json plus prompt.md, baseline-prompt.md and critique.md in scratch.
+
+### Pass / Fail
+
+- **Pass**: The graph validates, all five items verify, status is done and the final score meets or exceeds baseline.
+- **Fail**: The graph differs, the baseline changes, the final score regresses or status is not done.
+
+### Failure Triage
+
+1. If setup reports SKIP, read its blocker line and restore the missing CLI, authentication, network access or project configuration.
+2. If the first check fails, inspect loop-check.json and compare the edges with the requested self-improvement graph.
+3. If the second check fails, compare baseline.json with reevaluation.json and inspect the prompt files.
+
+---
+
+## 4. SOURCE FILES
+
+### Playbook Sources
+
+| File | Role |
+|---|---|
+| [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and orchestration guide |
+| [loop-mode.md](../../../feature-catalog/loop-mode/loop-mode.md) | Hub feature entry for loop mode |
+
+### Implementation And Test Anchors
+
+| File | Role |
+|---|---|
+| .skilled/commands/deep/loop.md | Command input gate and router |
+| .skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md | Graph shape and state contract |
+| .skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs | Contract checker and status runner |
+
+---
+
+## 5. SOURCE METADATA
+
+- Group: Graph Loops
+- Playbook ID: DLM-022
+- Canonical root source: manual-testing-playbook.md
+- Feature file path: graph-loops/prompt-self-improvement-graph-conversation.md
+- Scenario style: conversation

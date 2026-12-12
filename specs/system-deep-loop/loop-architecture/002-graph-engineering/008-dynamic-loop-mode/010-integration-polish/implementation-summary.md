@@ -164,10 +164,11 @@ Four operator requests landed after the first push.
 
 - The v4.2.2.0 changelog, the root README and the deep-loop hub README and SKILL.md now lead with /deep:loop. The hub's compiled route manifest was re-minted for the edited SKILL.md, and main's newer Bots and style entries in v4.2.2.0 were kept during the rebase.
 - The loop mode packet gained its own feature catalog, deep-loop/feature-catalog/, with 18 documents across command surface, loop contract, runner commands, safety guards and routing.
-- The loop mode packet gained its own manual testing playbook, deep-loop/manual-testing-playbook/, with 12 scenarios: 8 single-prompt testing scenarios for the runner and goal lint and 4 conversation scenarios for the :confirm setup prompt, the :auto missing-situation question, the advisor offer and a resume after restart.
+- The loop mode packet gained its own manual testing playbook, deep-loop/manual-testing-playbook/, with 22 scenarios. Eight are single-prompt tests for the runner and goal lint. Four are command-flow conversations covering setup, the missing-situation question, the advisor offer and a resume after restart. Ten are graph-loop conversations.
+- Ten graph-loop conversation scenarios each drive /deep:loop to plan a different graph type with its own goal, and each turn-1 check was replayed against a prompt-conformant graph packet (all ten pass) and a list packet (all ten refuse).
 - The operator-local alignment surface map now covers the Vibe and DSH runtime trees with four sync checks, and its CI-parity lens names the advisor default suite as a step to run by hand.
 
-Verification: validate_catalog_package.py --strict and validate-playbook-package.cjs --strict both pass for system-deep-loop/deep-loop. Four testing scenarios were replayed against loop.cjs and matched their expected signals. The conversation scenarios were validated but not played live.
+Verification: validate_catalog_package.py --strict and validate-playbook-package.cjs --strict both pass for system-deep-loop/deep-loop. Four runner scenarios were replayed against loop.cjs and matched their expected signals. The four command-flow conversation scenarios were validated but not played live.
 <!-- /ANCHOR:follow-on-headline-placement-playbook-and-catalog -->
 
 ---

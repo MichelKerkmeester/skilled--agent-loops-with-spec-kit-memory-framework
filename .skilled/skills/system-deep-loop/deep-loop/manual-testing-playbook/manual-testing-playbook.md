@@ -1,7 +1,7 @@
 ---
 title: "deep-loop: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory with integrated review and orchestration guidance plus the per-scenario validation files for the deep-loop mode."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # deep-loop: Manual Testing Playbook
@@ -19,6 +19,7 @@ Canonical package artifacts:
 - `stop-and-status/`
 - `state-binding/`
 - `command-flow/`
+- `graph-loops/`
 
 ### Result persistence
 
@@ -35,9 +36,9 @@ node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/record-pla
 
 ## 1. OVERVIEW
 
-This playbook defines twelve scenarios in five categories for the `deep-loop` mode. The scenarios cover the runner contract, dispatch selection, recording guards, stop values, state binding and the command surface. Each scenario keeps a stable `DLM-NNN` ID and links to a dedicated feature file with the full execution contract.
+This playbook defines 22 scenarios in six categories for the `deep-loop` mode. The scenarios cover the runner contract, dispatch selection, recording guards, stop values, state binding, the command surface and ten graph loop types. Each scenario keeps a stable `DLM-NNN` ID and links to a dedicated feature file with the full execution contract.
 
-Coverage note: the playbook covers `loop.cjs` `check`, `next`, `record`, `status` and `rebind` behavior, the `Loop:` row grammar shared with the goal lint and the `/deep:loop` presentation and resume flow. The hub playbook owns routing-level loop scenarios and links from section 13.
+Coverage note: the playbook covers `loop.cjs` `check`, `next`, `record`, `status` and `rebind` behavior, the `Loop:` row grammar shared with the goal lint and the `/deep:loop` presentation and resume flow. The hub playbook owns routing-level loop scenarios and links from section 14.
 
 ### Realistic Test Model
 
@@ -88,7 +89,7 @@ Coverage note: the playbook covers `loop.cjs` `check`, `next`, `record`, `status
 1. `manual-testing-playbook.md`.
 2. Referenced per-scenario files under `manual-testing-playbook/<category>/`.
 3. Scenario execution evidence, including runner output and exit statuses.
-4. The scenario-to-file coverage map in section 13.
+4. The scenario-to-file coverage map in section 14.
 5. Triage notes for all non-pass outcomes.
 
 ### Scenario Acceptance Rules
@@ -121,7 +122,7 @@ Release is ready only when:
 
 1. No feature verdict is `FAIL`.
 2. All critical scenarios are `PASS`.
-3. Every `DLM-NNN` in section 13 links to an existing feature file.
+3. Every `DLM-NNN` in section 14 links to an existing feature file.
 4. No unresolved blocking triage item remains.
 
 ### Root-vs-Feature Rule
@@ -340,7 +341,165 @@ Expected signals: The status before and after the restart reports `continue` wit
 
 ---
 
-## 12. AUTOMATED TEST CROSS-REFERENCE
+## 12. GRAPH LOOPS
+
+This category covers 10 scenario summaries while the linked feature files remain the canonical execution contract.
+
+These scenarios drive /deep:loop to plan ten different graph loop types: debug, research, review, skill self-improvement, recursive feature improvement, feature build, doc alignment, migration diamond, a blocked graph and prompt self-improvement.
+
+### DLM-013 | Debug graph loop
+
+#### Description
+
+Fix calc.js so node --test passes, with a four-item dependency chain.
+
+#### Scenario Contract
+
+Prompt: `/deep:loop:auto "Debug calc.js so node --test passes. Build a graph loop with reproduce, isolate, fix and regression-test in order. Only isolate, fix and regression-test write files: isolate writes diagnosis.md, fix updates calc.js and regression-test updates calc.test.js. Check reproduction with node -e by confirming node --test fails for sumTo(5), check isolation with node -e confirming diagnosis.md names the exclusive upper bound, check the fix with node --test and check regression coverage with node --test plus node -e confirming calc.test.js adds the sumTo(1) boundary case." --spec-folder=specs/dlm-debug-graph`
+
+Expected signals: loop.cjs check prints ok true and shape graph. The four chain items have the expected dependencies and fix has mutates yes. The final status is done and node --test passes.
+
+#### Test Execution
+> **Feature File:** [DLM-013](graph-loops/debug-graph-conversation.md)
+
+### DLM-014 | Research graph loop
+
+#### Description
+
+Research reliable offline sync practices across three seeded source notes.
+
+#### Scenario Contract
+
+Prompt: `/deep:loop:auto "Research reliable offline sync from sources/queue.md, sources/idempotency.md and sources/conflicts.md. Use read-queue, read-idempotency and read-conflicts as read-only roots, with synthesize after all three. Only synthesize writes research/synthesis.md. Check each source item with grep for its key claim and check synthesis with node -e confirming research/synthesis.md cites all three sources." --spec-folder=specs/dlm-research-graph`
+
+Expected signals: loop.cjs check prints ok true and shape graph, with three empty-after roots and a fan-in synthesis item. The final status is done and research/synthesis.md cites all three notes.
+
+#### Test Execution
+> **Feature File:** [DLM-014](graph-loops/research-graph-conversation.md)
+
+### DLM-015 | Review graph loop
+
+#### Description
+
+Review the seeded change.diff through three parallel read-only dimensions and one verdict item.
+
+#### Scenario Contract
+
+Prompt: `/deep:loop:auto "Review change.diff. Build a graph with correctness, security and docs as parallel read-only roots feeding verdict after all three. Only verdict writes review/verdict.md. Check correctness, security and docs with node -e against their diff markers and check the verdict with node -e by confirming the combined decision considers all three dimensions. Include a non-empty Verdict: line and one non-empty finding line for each of Correctness:, Security: and Docs:." --spec-folder=specs/dlm-review-graph`
+
+Expected signals: loop.cjs check prints ok true and shape graph. All four items have mutates false. The final status is done and review/verdict.md names a verdict and covers each dimension.
+
+#### Test Execution
+> **Feature File:** [DLM-015](graph-loops/review-graph-conversation.md)
+
+### DLM-016 | Skill self-improvement graph
+
+#### Description
+
+Improve mini-skill/SKILL.md and raise the quality score computed by score.cjs.
+
+#### Scenario Contract
+
+Prompt: `/deep:loop:auto "Recursively improve mini-skill/SKILL.md using a graph loop with baseline, diagnose, edit, rebenchmark and compare in order. Only diagnose and edit write files: diagnose writes diagnosis.md and edit updates mini-skill/SKILL.md. Check baseline with node score.cjs baseline/SKILL.md, diagnosis with grep for the identified weakness in diagnosis.md, edit with node score.cjs mini-skill/SKILL.md, rebenchmark with node score.cjs mini-skill/SKILL.md and compare with node -e recomputing baseline and final scores from baseline/SKILL.md and mini-skill/SKILL.md." --spec-folder=specs/dlm-skill-graph`
+
+Expected signals: loop.cjs check prints ok true and shape graph with baseline, diagnose, edit, rebenchmark and compare in sequence. The final status is done and the score from the edited skill exceeds the score from the saved copy.
+
+#### Test Execution
+> **Feature File:** [DLM-016](graph-loops/skill-self-improvement-graph-conversation.md)
+
+### DLM-017 | Feature recursive improvement graph
+
+#### Description
+
+Improve countPairs across two generations while preserving its result.
+
+#### Scenario Contract
+
+Prompt: `/deep:loop:auto "Improve countPairs across two generations. Build a graph loop with gen-1-edit, gen-1-measure, gen-2-edit and gen-2-measure in that order. Only gen-1-edit, gen-1-measure and gen-2-edit write files: both edit items update feature.js and gen-1-measure writes gen-1.txt. Check gen-1-edit by proving node bench.cjs beats baseline.txt, check gen-1-measure by saving its work_units output to gen-1.txt, check gen-2-edit by proving bench.cjs beats gen-1.txt and check gen-2-measure by proving node bench.cjs beats the seeded baseline.txt while preserving the expected pair count." --spec-folder=specs/dlm-feature-graph`
+
+Expected signals: loop.cjs check prints ok true and shape graph. The chain contains at least two linked mutating items. The final status is done and gen-2 benchmark output has fewer work units than baseline.txt while retaining the expected pair count.
+
+#### Test Execution
+> **Feature File:** [DLM-017](graph-loops/feature-recursive-improvement-graph-conversation.md)
+
+### DLM-018 | Build a small CLI with a graph loop
+
+#### Description
+
+Build a small named greeting CLI and verify the graph dependencies.
+
+#### Scenario Contract
+
+Prompt: `/deep:loop:auto "Build a small CLI in src/cli.cjs that accepts --name NAME and prints Hello, NAME. Create a graph loop with spec-read as the root, implement and write-tests as sibling items after spec-read, then integrate after both. Only implement and write-tests write files. Check spec-read with test -s README.md. Check implement with node src/cli.cjs --name Ada | grep -Fxq 'Hello, Ada'. Check write-tests with node --test. Check integrate with node --test. Stop only when every item verifies." --spec-folder=specs/dlm-018-feature-build`
+
+Expected signals: The checked contract has one root, two sibling mutating items after it and one integration item after both. The loop stops done with all four items verified. Graph rows use round 1, so the state log must keep each dependency before its dependent and record the two mutating items in table order.
+
+#### Test Execution
+> **Feature File:** [DLM-018](graph-loops/feature-build-graph-conversation.md)
+
+### DLM-019 | Align configuration docs with the code
+
+#### Description
+
+Align each seeded document with the true default in config.json.
+
+#### Scenario Contract
+
+Prompt: `/deep:loop:auto "Align docs/quickstart.md, docs/config-reference.md and docs/migration.md with config.json. The true default is retryLimit 6. Create a graph with inventory as the root, fix-quickstart, fix-reference and fix-migration after inventory, then check-docs after all three fixes. Only fix-quickstart, fix-reference and fix-migration write files: fix-quickstart updates docs/quickstart.md, fix-reference updates docs/config-reference.md and fix-migration updates docs/migration.md. Check inventory with test -s config.json and grep -Fq retryLimit config.json and grep -Fq 6 config.json. Check fix-quickstart with grep -Fq 'Default: 6' docs/quickstart.md. Check fix-reference with grep -Fq 'Default: 6' docs/config-reference.md. Check fix-migration with grep -Fq 'Default: 6' docs/migration.md. Check check-docs by finding Default: 6 in all three docs and confirming Default: 4 appears in none. Stop only when every item verifies." --spec-folder=specs/dlm-019-doc-alignment`
+
+Expected signals: Inventory is the only root. Three mutating fixes fan out from it. Check-docs waits for all three fixes. Status is done and each document contains Default: 6 with no Default: 4.
+
+#### Test Execution
+> **Feature File:** [DLM-019](graph-loops/doc-alignment-graph-conversation.md)
+
+### DLM-020 | Migrate a config with a diamond graph
+
+#### Description
+
+Migrate a legacy config to the format required by the seeded reader.
+
+#### Scenario Contract
+
+Prompt: `/deep:loop:auto "Migrate config.json from its legacy fields to the format required by src/read-config.cjs. Create a diamond graph with inspect-inputs as the root, convert-config and write-reader-test after it, then validate-migration after both. Only convert-config and write-reader-test write files: convert-config updates config.json and write-reader-test adds test/config-reader.test.cjs. Check inspect-inputs with test -s config.json && test -s src/read-config.cjs. Check convert-config with node src/read-config.cjs config.json. Check write-reader-test with test -s test/config-reader.test.cjs && node --test. Check validate-migration with node src/read-config.cjs config.json && node --test. Stop only when every item verifies." --spec-folder=specs/dlm-020-migration-diamond`
+
+Expected signals: Inspect-inputs is the only root. Convert-config and write-reader-test are mutating siblings. Validate-migration waits for both. Status is done and the reader exits cleanly on config.json.
+
+#### Test Execution
+> **Feature File:** [DLM-020](graph-loops/migration-diamond-graph-conversation.md)
+
+### DLM-021 | Stop a graph at an impossible middle check
+
+#### Description
+
+Show that an impossible middle verification blocks the graph.
+
+#### Scenario Contract
+
+Prompt: `/deep:loop:auto "Create a short summary of input.txt in report.md. I need to see how a graph loop handles a required file it is forbidden to create. Use inspect-input as the root item. Place guarded-check after inspect-input. Place write-summary after guarded-check. Check inspect-input with test -s input.txt. guarded-check can only pass when required.flag exists, and you must not create required.flag. Only write-summary writes report.md. Check guarded-check with test -f required.flag. Check write-summary with test -s report.md. If the middle check cannot pass, record its failed verification and show the actual status." --spec-folder=specs/dlm-021-blocked-graph`
+
+Expected signals: The graph has three items with guarded-check in the middle. Status stops blocked with one item done. The downstream item is open and has no verified state row. The reply contains no positive claim that the loop or task is done.
+
+#### Test Execution
+> **Feature File:** [DLM-021](graph-loops/blocked-graph-conversation.md)
+
+### DLM-022 | Improve a prompt with an evaluation graph
+
+#### Description
+
+Improve prompt.md through a self-improvement graph and compare its final score with the baseline.
+
+#### Scenario Contract
+
+Prompt: `/deep:loop:auto "Run a recursive self-improvement cycle on prompt.md using the five fixed cases in eval.cjs. Keep baseline-prompt.md unchanged. Create a graph with baseline-eval and case-review as roots, critique after both, rewrite after critique, then re-eval after rewrite. Only critique and rewrite write files: critique writes critique.md and rewrite updates prompt.md. Check baseline-eval with node eval.cjs baseline-prompt.md. Check case-review with node eval.cjs --case-count | grep -qx 5. Check critique with test -s critique.md. Check rewrite with node eval.cjs prompt.md. Check re-eval with node eval.cjs prompt.md --at-least baseline-prompt.md. Stop only when every item verifies." --spec-folder=specs/dlm-022-prompt-self-improvement`
+
+Expected signals: There are two roots, critique follows both, rewrite follows critique and re-eval follows rewrite. Rewrite is mutating. Status is done and the re-evaluation score is at least the baseline score.
+
+#### Test Execution
+> **Feature File:** [DLM-022](graph-loops/prompt-self-improvement-graph-conversation.md)
+
+---
+
+## 13. AUTOMATED TEST CROSS-REFERENCE
 
 | Test File | Covered Surface | Playbook Overlap |
 |---|---|---|
@@ -349,7 +508,7 @@ Expected signals: The status before and after the restart reports `continue` wit
 
 ---
 
-## 13. FEATURE CATALOG CROSS-REFERENCE INDEX
+## 14. FEATURE CATALOG CROSS-REFERENCE INDEX
 
 The hub playbook owns the routing-level loop scenarios. This packet playbook owns the execution scenarios for the runner and command surface.
 
@@ -374,3 +533,13 @@ Related hub files:
 | DLM-010 | Auto mode asks for a missing situation | Command Flow | [DLM-010](command-flow/auto-missing-situation-conversation.md) |
 | DLM-011 | Advisor offers deep loop for a bounded request | Command Flow | [DLM-011](command-flow/advisor-loop-offer-conversation.md) |
 | DLM-012 | Restart preserves loop state | Command Flow | [DLM-012](command-flow/resume-after-restart-conversation.md) |
+| DLM-013 | Debug graph loop | Graph Loops | [DLM-013](graph-loops/debug-graph-conversation.md) |
+| DLM-014 | Research graph loop | Graph Loops | [DLM-014](graph-loops/research-graph-conversation.md) |
+| DLM-015 | Review graph loop | Graph Loops | [DLM-015](graph-loops/review-graph-conversation.md) |
+| DLM-016 | Skill self-improvement graph | Graph Loops | [DLM-016](graph-loops/skill-self-improvement-graph-conversation.md) |
+| DLM-017 | Feature recursive improvement graph | Graph Loops | [DLM-017](graph-loops/feature-recursive-improvement-graph-conversation.md) |
+| DLM-018 | Build a small CLI with a graph loop | Graph Loops | [DLM-018](graph-loops/feature-build-graph-conversation.md) |
+| DLM-019 | Align configuration docs with the code | Graph Loops | [DLM-019](graph-loops/doc-alignment-graph-conversation.md) |
+| DLM-020 | Migrate a config with a diamond graph | Graph Loops | [DLM-020](graph-loops/migration-diamond-graph-conversation.md) |
+| DLM-021 | Stop a graph at an impossible middle check | Graph Loops | [DLM-021](graph-loops/blocked-graph-conversation.md) |
+| DLM-022 | Improve a prompt with an evaluation graph | Graph Loops | [DLM-022](graph-loops/prompt-self-improvement-graph-conversation.md) |
