@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/005-bots-refinement-research/015-alignment-residuals",
+  "spec_folder": "system-skilled-bots/005-bots-refinement-research/015-alignment-residuals",
+  "parent_id": "system-skilled-bots/005-bots-refinement-research",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "bots alignment residuals",
+      "bots grants list routing",
+      "trailing list verb advisor",
+      "rust surface alignment map",
+      "bots alignment residuals plan",
+      "bots alignment residuals tasks",
+      "bots alignment residuals acceptance criteria",
+      "bots alignment residuals implementation summary"
+    ],
+    "key_topics": [
+      "bots",
+      "alignment",
+      "residuals",
+      "grants",
+      "list",
+      "routing",
+      "trailing",
+      "verb",
+      "advisor",
+      "rust",
+      "surface",
+      "map"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts",
+      ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/fusion.ts",
+      ".skilled/skills/system-skilled-advisor/runtime/tests/scorer/route-gates.vitest.ts",
+      ".skilled/skills/system-skilled-advisor/SKILL.md",
+      "changelog/v2.1.3.0.md",
+      ".skilled/changelog/skilled/v4.2.2.0.md",
+      ".skilled/commands/assets/local-skilled-alignment/surface-map.yaml",
+      ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts",
+      ".skilled/skills/system-skilled-advisor/changelog/v2.1.3.0.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "runner.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+        "source": "derived"
+      },
+      {
+        "name": "answer.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "fusion.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/fusion.ts",
+        "source": "derived"
+      },
+      {
+        "name": "route-gates.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/tests/scorer/route-gates.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-advisor/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "v2.1.3.0.md",
+        "kind": "doc",
+        "path": "changelog/v2.1.3.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "v4.2.2.0.md",
+        "kind": "doc",
+        "path": ".skilled/changelog/skilled/v4.2.2.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "surface-map.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/assets/local-skilled-alignment/surface-map.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "answer.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+        "source": "derived"
+      },
+      {
+        "name": "request-queue.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+        "source": "derived"
+      },
+      {
+        "name": "status-index.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Lane",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Lane A found five small faults in the bots runtime",
+    "created_at": "2026-12-12T06:54:34Z",
+    "last_save_at": "2026-12-12T07:12:40.634Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:a7ac8df5457b59a17958b7d5bacc752ad12636b62a07d772c3bccdd8195f898b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "6858701ef393ad721979f48a9cbf03e894289a47c9e881b9f430b246b7be02dc",
+      "plan.md": "e2bc9499f301237b3d774fe94941389046a81c6012b8b6d2bc4b9f5eaf3f1d34",
+      "tasks.md": "ea2582d829d124b938241c51753afe5d436b88585abf3d1f4ca9c99a64e55b1b",
+      "implementation-summary.md": "62a710e7c125d756eaee9d46a1749a25034386d0f4fed410b29a83ea96677a9b"
+    },
+    "last_active_at": null
+  }
+}

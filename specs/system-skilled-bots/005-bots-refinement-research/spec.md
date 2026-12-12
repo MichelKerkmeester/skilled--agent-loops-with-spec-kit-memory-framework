@@ -159,6 +159,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | 12 | 012-tui-style-trials/ | Six design-system styles tried on the real terminal screen, five pictures each, for the operator to pick from | Complete |
 | 13 | 013-claude-dark-theme/ | The chosen style built in: Claude Code's dark theme and Claude's light palette in the sheet, every screenshot retaken | Complete |
 | 14 | 014-alignment-remediation/ | The doc and skilled alignment findings on the merged bots work fixed or recorded, with grant, stop, channel link and listener requests routed | Complete |
+| 15 | 015-alignment-residuals/ | The five lane A runtime findings fixed with tests, `bots grants list` routed through a scorer fix, and Rust changes checked by the local alignment battery | Complete |
 
 ### Phase Transition Rules
 
@@ -184,4 +185,5 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | 011-open-work-loop | 012-tui-style-trials | None: the trials draw the current screen and change no shipped file | The trial pictures exist and `validate.sh --strict` prints `RESULT: PASSED` |
 | 012-tui-style-trials | 013-claude-dark-theme | The operator picked a style from the trials | `cargo test` passes, the screenshots are retaken and `validate.sh --strict` prints `RESULT: PASSED` |
 | 013-claude-dark-theme | 014-alignment-remediation | The bots work merged into main and both alignment runs reported | The four documents pass `validate_document.py`, `cargo test` and the runtime vitest suite pass, and `validate.sh --strict` prints `RESULT: PASSED` |
+| 014-alignment-remediation | 015-alignment-residuals | The operator asked to fix the three items 014 recorded with a reason | The bots and advisor suites pass, no routing metric falls below its baseline, and `validate.sh --strict` prints `RESULT: PASSED` |
 <!-- /ANCHOR:phase-map -->

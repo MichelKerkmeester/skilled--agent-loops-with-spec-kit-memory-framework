@@ -1,0 +1,18 @@
+{
+  "specFolder": "system-skilled-bots/005-bots-refinement-research/015-alignment-residuals",
+  "description": "Phase 15: alignment-residuals",
+  "keywords": [
+    "phase",
+    "alignment-residuals"
+  ],
+  "lastUpdated": "2026-12-12T06:54:35.150Z",
+  "specId": "015",
+  "folderSlug": "alignment-residuals",
+  "parentChain": [
+    "system-skilled-bots",
+    "005-bots-refinement-research"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

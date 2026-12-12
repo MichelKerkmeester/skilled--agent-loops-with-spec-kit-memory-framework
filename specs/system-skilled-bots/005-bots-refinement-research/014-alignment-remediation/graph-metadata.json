@@ -196,7 +196,7 @@
     ],
     "causal_summary": "The bots work merged on 2026-12-11 changed the terminal screen's palette and refreshed its docs, but several docs still describe the old screen",
     "created_at": "2026-12-11T23:05:34Z",
-    "last_save_at": "2026-12-12T02:43:30.977Z",
+    "last_save_at": "2026-12-12T07:12:40.634Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,10 +206,10 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e228c8b792937a1c836c8c6a2c272794e3f22869bf10600000fcf832c0069917",
+    "source_fingerprint": "sha256:e5a1302884d0236d09071876a9cbccac5a52432419bf4b8a60b06ba338c0c4b1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e76ef6e62bd890054ec3d6e293f6a679d6f49a95de7ac69c3ecaade82a54a04a",
+      "spec.md": "9c336269e25c986907afcd6554424042cf2cac6dd3de6892581877c1829ce5b2",
       "plan.md": "865999741fd3ee16f0a613f161a2d9b6e2bea87513cea5cd5e52b5e23ace5f2b",
       "tasks.md": "0f36105b4b69e18efe298df3a3f3f7e75fcaff77753dde8250021ea1f3d40e76",
       "implementation-summary.md": "35307ecdeed8f2cb22cb166d33f39654a85d190c653c4572c2098ab5b3b52132"

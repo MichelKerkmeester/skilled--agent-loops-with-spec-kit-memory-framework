@@ -25,9 +25,9 @@ contextType: "general"
 | **Created** | 2026-12-11 |
 | **Branch** | `worktrees/676-bots-alignment-remediation` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 14 of 14 |
+| **Phase** | 14 of 15 |
 | **Predecessor** | 013-claude-dark-theme |
-| **Successor** | None |
+| **Successor** | 015-alignment-residuals |
 | **Handoff Criteria** | Every finding from both runs is fixed or has a recorded reason in `implementation-summary.md`, and the gates in `tasks.md` pass |
 <!-- /ANCHOR:metadata -->
 
