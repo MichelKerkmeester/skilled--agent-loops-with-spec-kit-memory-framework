@@ -1,5 +1,5 @@
 {
-  "manifestHash": "5696ea5de71d68569f21a7cff3996fcdc6cf77df6d46a9403ea8c72ad8eb7550",
+  "manifestHash": "be17fb8fb6e77ad8d6a1c6f214245b4719eb3880087a8a895fb2a75c08bc80f9",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -16216,6 +16216,9 @@
     "benchmark format to sk doc": [
       "benchmark format to sk-doc"
     ],
+    "benchmark hub reports keep their renderer shape instead": [
+      "benchmark hub reports keep their renderer shape instead"
+    ],
     "benchmark keyword triggers": [
       "benchmark keyword triggers"
     ],
@@ -16260,6 +16263,18 @@
     ],
     "benchmark report automation": [
       "benchmark report automation"
+    ],
+    "benchmark report doc type": [
+      "benchmark report doc type"
+    ],
+    "benchmark report doc type implementation summary": [
+      "benchmark report doc type implementation summary"
+    ],
+    "benchmark report doc type plan": [
+      "benchmark report doc type plan"
+    ],
+    "benchmark report doc type tasks": [
+      "benchmark report doc type tasks"
     ],
     "benchmark report headline block": [
       "benchmark report headline block"

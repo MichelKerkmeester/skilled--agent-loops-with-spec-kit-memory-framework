@@ -64,6 +64,17 @@ def test_generated_companion_shape_has_no_blocking_errors(tmp_path: Path) -> Non
     assert not any(w["type"] == "document_type_fallback" for w in result["warnings"])
 
 
+def test_hub_reports_in_a_run_folder_get_the_companion_type() -> None:
+    rules = load_rules()
+    grouped = ".skilled/skills/example-skill/benchmark/reports/compiled-routing/2026-07-21--benchmark-sweep--r3"
+    assert detect_document_type(f"{grouped}/hub-reports/sk-code.md", "", rules) == "benchmark_companion"
+    assert detect_document_type(f"{RUN}/hub-reports/sk-code.md", "", rules) == "benchmark_companion"
+    # A hub-reports folder outside a benchmark run, such as a playbook run record, keeps its type.
+    playbook = ".skilled/skills/example-skill/manual-testing-playbook/hub-reports/2026-07-29-run.md"
+    assert detect_document_type(playbook, "", rules) != "benchmark_companion"
+    assert detect_document_type(".skilled/skills/example-skill/benchmark/reports/hub-reports/sk-code.md", "", rules) != "benchmark_companion"
+
+
 def test_singular_fixture_folder_is_skipped_but_a_numbered_packet_is_not() -> None:
     assert should_exclude_path(".skilled/skills/sk-x/scripts/review-output-fixture/heading-shape-valid.md")[0] is True
     assert should_exclude_path("specs/track/002-baseline-fixture/spec.md") == (False, None)

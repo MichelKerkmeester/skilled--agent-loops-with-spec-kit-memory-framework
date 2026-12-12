@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 50,
     "missing-frontmatter": 7713,
-    "ok": 21372,
+    "ok": 21376,
     "valid-empty-list": 1582
   },
-  "documentsScanned": 30717,
+  "documentsScanned": 30721,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -17,7 +17,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "5696ea5de71d68569f21a7cff3996fcdc6cf77df6d46a9403ea8c72ad8eb7550",
+  "manifestHash": "be17fb8fb6e77ad8d6a1c6f214245b4719eb3880087a8a895fb2a75c08bc80f9",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -35,7 +35,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 47355,
+      "ok": 47360,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -63077,6 +63077,10 @@
     },
     {
       "path": "specs/sk-doc/doc-validation-tooling/005-router-empty-block-capture/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/sk-doc/doc-validation-tooling/006-benchmark-report-doc-type/scratch",
       "reason": "excluded directory"
     },
     {
