@@ -129,6 +129,7 @@ Each worker changed only its own files and ran its own checks. The orchestrator 
 | "autonomous research" alias dropped | Its out-of-domain replay pulled a slide-deck prompt to the hub |
 | Three holdout rows replaced by a worker that never saw the tuned probes | The analysis had read the old ones |
 | The Python fallback keeps a deep-loop row only when its command is typed (ADR-011) | Its copy of the gate served only when the native advisor was down, and every gate change landed twice |
+| Give the two review probe scripts a `MODULE:` header, and run the sk-code Rust panic check only for crates that cross a JS/WASM boundary | The probes were the only two errors failing the sk-code drift gate. The panic check flagged 95 lines in the bots terminal app, which builds no cdylib and has no binding, so a panic there never reaches a host |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -205,6 +206,7 @@ Each worker changed only its own files and ran its own checks. The orchestrator 
 | Thirteenth round: Python suite and probes | `PY` printed `cases=368` and `pass=138, fail=0`, and the probe compare printed `changes=0 guarded_failures=0`, in that round |
 | Thirteenth round: deep-loop runtime | `npx vitest run tests/unit` reported 192 files, 3,637 passed, 2 skipped, 0 failed in that round |
 | Python fallback cut: advisor runtime | At `73d98332fff`, `npm run build` exit 0, `npx vitest run` 193 files, 3,530 passed, 4 skipped, 0 failed, and `PY` pass=134, fail=0. The baseline before the cut was 3,637 passed and pass=140; the drop is the drift guard's Python cases and the six retired Python gate cases |
+| Drift gate follow-up: probe headers and Rust boundary scope | `run-all-drift-guards.sh` went from 2 errors and 219 warnings (exit 1) to 0 errors and 124 warnings (exit 0). The 95 removed warnings are all `RUST-PANIC-BOUNDARY` in the bots terminal app. `test_verify_alignment_drift.py` 41 passed (baseline 39) |
 <!-- /ANCHOR:verification -->
 
 ---

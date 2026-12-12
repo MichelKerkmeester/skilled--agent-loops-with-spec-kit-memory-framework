@@ -20,7 +20,9 @@ Coverage:
 Rust checks stay mechanical and behavior-neutral like the rest of this file:
 they detect the two boundary-contract violations that are visible from text
 alone -- `unsafe` without a documented `// SAFETY:` invariant, and
-panic-prone calls that must not cross the napi-rs/WASM boundary. Deeper
+panic-prone calls that must not cross the napi-rs/WASM boundary. The panic
+check runs only for a crate whose Cargo.toml builds a cdylib or depends on a
+binding crate, or for a file with no Cargo.toml above it. Deeper
 guarantees (borrow/ownership, deterministic sort/hash iteration) need real
 compilation and belong to clippy and the quality gate, not this verifier.
 """
@@ -34,7 +36,7 @@ import re
 import subprocess
 import sys
 from dataclasses import dataclass
-from typing import Dict, Iterable, List, Set
+from typing import Dict, Iterable, List, Optional, Set
 
 
 SUPPORTED_EXTENSIONS: Dict[str, str] = {
@@ -694,6 +696,50 @@ def check_shell(path: str, lines: List[str]) -> List[Finding]:
     return findings
 
 
+# A crate crosses the JS/WASM boundary when it builds a cdylib or depends on a
+# binding crate. Only such a crate can let a panic abort into a JS or WASM host.
+RUST_BOUNDARY_MARKERS = re.compile(
+    r"""cdylib|^\s*["']?(?:napi|napi-derive|wasm-bindgen|neon)["']?\s*=""",
+    re.MULTILINE,
+)
+
+
+def _nearest_cargo_manifest(path: str) -> Optional[str]:
+    """Return the Cargo.toml of the crate that owns `path`, or None when there is none."""
+    directory = os.path.dirname(os.path.abspath(path))
+    while True:
+        candidate = os.path.join(directory, "Cargo.toml")
+        if os.path.isfile(candidate):
+            return candidate
+        parent = os.path.dirname(directory)
+        if parent == directory:
+            return None
+        directory = parent
+
+
+_BOUNDARY_CRATE_CACHE: Dict[str, bool] = {}
+
+
+def rust_crate_crosses_boundary(path: str) -> bool:
+    """Return whether the file's crate can hand a panic to a JS or WASM host.
+
+    A file with no Cargo.toml above it stays in scope, because nothing shows it is
+    safe. An app-style crate with no binding owns its own output and exit code, so
+    a panic there is the binary's own behavior rather than an abort in a host.
+    """
+    manifest = _nearest_cargo_manifest(path)
+    if manifest is None:
+        return True
+    if manifest not in _BOUNDARY_CRATE_CACHE:
+        try:
+            with open(manifest, "r", encoding="utf-8") as handle:
+                text = handle.read()
+        except OSError:
+            text = "cdylib"
+        _BOUNDARY_CRATE_CACHE[manifest] = bool(RUST_BOUNDARY_MARKERS.search(text))
+    return _BOUNDARY_CRATE_CACHE[manifest]
+
+
 def check_rust(path: str, lines: List[str], content: str) -> List[Finding]:
     findings: List[Finding] = []
 
@@ -714,8 +760,9 @@ def check_rust(path: str, lines: List[str], content: str) -> List[Finding]:
 
     # Panics must never cross the napi-rs/WASM boundary as raw aborts; flag
     # panic-prone calls so they are translated to Result at the boundary. This
-    # is advisory (WARN) and downgraded further on test/fixture paths.
-    panic_line = find_line(
+    # is advisory (WARN) and downgraded further on test/fixture paths. A crate
+    # with no binding has no boundary for a panic to cross, so it is skipped.
+    panic_line = rust_crate_crosses_boundary(path) and find_line(
         lines,
         r"\.unwrap\(\)|\.expect\(|(?:^|\s)panic!\(|(?:^|\s)unreachable!\(|(?:^|\s)todo!\(|(?:^|\s)unimplemented!\(",
     )
