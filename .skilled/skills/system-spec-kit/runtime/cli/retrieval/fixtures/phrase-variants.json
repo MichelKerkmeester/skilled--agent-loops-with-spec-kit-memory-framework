@@ -1,5 +1,5 @@
 {
-  "manifestHash": "4a42b49ebac6094ba30731a34d793a544428d0631ee8d57f00cbb2a91b9f28ec",
+  "manifestHash": "5696ea5de71d68569f21a7cff3996fcdc6cf77df6d46a9403ea8c72ad8eb7550",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -2248,6 +2248,9 @@
     "008 doctor host hook acceptance operator decisions": [
       "008-doctor-host-hook-acceptance operator decisions"
     ],
+    "008 dynamic loop mode operator decisions": [
+      "008-dynamic-loop-mode operator decisions"
+    ],
     "008 feedback reducers": [
       "008 feedback reducers"
     ],
@@ -2690,6 +2693,9 @@
     "009 retention reducer tasks": [
       "009 retention reducer tasks"
     ],
+    "009 review remediation operator decisions": [
+      "009-review-remediation operator decisions"
+    ],
     "009 skilled alignment and docs operator decisions": [
       "009-skilled-alignment-and-docs operator decisions"
     ],
@@ -2824,6 +2830,9 @@
     ],
     "010 implementation summary": [
       "010 implementation summary"
+    ],
+    "010 integration polish operator decisions": [
+      "010-integration-polish operator decisions"
     ],
     "010 memory implications": [
       "010 memory implications"
@@ -17928,6 +17937,12 @@
     "bounded jsonl atomic trim": [
       "bounded jsonl atomic trim"
     ],
+    "bounded loop mode": [
+      "bounded loop mode"
+    ],
+    "bounded loop routing": [
+      "bounded loop routing"
+    ],
     "bounded re review": [
       "bounded re-review"
     ],
@@ -17972,6 +17987,9 @@
     ],
     "bounded startup restore panel changelog": [
       "bounded startup restore panel changelog"
+    ],
+    "bounded verified loop": [
+      "bounded verified loop"
     ],
     "boundedmap ttlmap audit rotation": [
       "BoundedMap TtlMap audit rotation"
@@ -32894,6 +32912,9 @@
     "contract grep verification plan": [
       "contract grep verification plan"
     ],
+    "contract implementation summary": [
+      "contract implementation summary"
+    ],
     "contract leakage": [
       "contract leakage"
     ],
@@ -37999,6 +38020,10 @@
     "deep improvement upcaster tasks": [
       "deep improvement upcaster tasks"
     ],
+    "deep loop": [
+      "/deep:loop",
+      "deep loop"
+    ],
     "deep loop 003 cutover certificate build": [
       "deep-loop 003 cutover certificate build"
     ],
@@ -38059,8 +38084,14 @@
     "deep loop 036 037 summary": [
       "deep-loop 036 037 summary"
     ],
+    "deep loop 1 0 0 0": [
+      "deep-loop 1.0.0.0"
+    ],
     "deep loop agent state jsonl bypass": [
       "deep-loop agent state jsonl bypass"
+    ],
+    "deep loop alias": [
+      "deep-loop alias"
     ],
     "deep loop alignment review": [
       "deep-loop alignment review"
@@ -38185,6 +38216,9 @@
     "deep loop command offers timeline": [
       "deep loop command offers timeline"
     ],
+    "deep loop command row": [
+      "deep loop command row"
+    ],
     "deep loop commands agents review": [
       "deep-loop commands agents review"
     ],
@@ -38241,6 +38275,12 @@
     ],
     "deep loop drift and bugs review": [
       "deep-loop drift and bugs review"
+    ],
+    "deep loop dynamic loop mode": [
+      "/deep:loop dynamic loop mode"
+    ],
+    "deep loop dynamic mode": [
+      "deep loop dynamic mode"
     ],
     "deep loop earliest fire arbiter": [
       "deep-loop earliest-fire arbiter"
@@ -38347,6 +38387,9 @@
     "deep loop five modes": [
       "deep-loop five modes"
     ],
+    "deep loop fixes closure": [
+      "deep loop fixes closure"
+    ],
     "deep loop fixtures readme": [
       "deep-loop fixtures readme"
     ],
@@ -38434,6 +38477,12 @@
     "deep loop implementation summary": [
       "deep loop implementation summary"
     ],
+    "deep loop improvement findings": [
+      "deep loop improvement findings"
+    ],
+    "deep loop improvement research": [
+      "deep loop improvement research"
+    ],
     "deep loop indexer surface": [
       "deep loop indexer surface"
     ],
@@ -38454,6 +38503,9 @@
     ],
     "deep loop innovation weak model loop adherence changelog": [
       "deep loop innovation weak model loop adherence changelog"
+    ],
+    "deep loop integration gaps": [
+      "deep loop integration gaps"
     ],
     "deep loop integration suite": [
       "deep-loop integration suite"
@@ -38746,6 +38798,9 @@
     "deep loop revalidation plan": [
       "deep-loop revalidation plan"
     ],
+    "deep loop review fixes": [
+      "deep loop review fixes"
+    ],
     "deep loop review gateway": [
       "deep loop review gateway"
     ],
@@ -38760,6 +38815,12 @@
     ],
     "deep loop rollback rehearsal runner": [
       "deep-loop rollback rehearsal runner"
+    ],
+    "deep loop router": [
+      "deep-loop router"
+    ],
+    "deep loop routing": [
+      "deep-loop routing"
     ],
     "deep loop runs three modes": [
       "deep loop runs three modes"
@@ -39129,6 +39190,9 @@
     ],
     "deep loop upcasters and dual read adapters": [
       "deep-loop upcasters and dual-read adapters"
+    ],
+    "deep loop v1 0 0 0": [
+      "deep-loop v1.0.0.0"
     ],
     "deep loop version drift fixture plan": [
       "deep-loop version drift fixture plan"
@@ -44951,6 +45015,9 @@
     "docs pictures and merge tasks": [
       "docs pictures and merge tasks"
     ],
+    "docs playbook implementation summary": [
+      "docs playbook implementation summary"
+    ],
     "docs playbooks alignment": [
       "docs playbooks alignment"
     ],
@@ -48230,6 +48297,66 @@
     ],
     "dynamic load hook pattern": [
       "dynamic load hook pattern"
+    ],
+    "dynamic loop contract": [
+      "dynamic loop contract"
+    ],
+    "dynamic loop contract plan": [
+      "dynamic loop contract plan"
+    ],
+    "dynamic loop contract tasks": [
+      "dynamic loop contract tasks"
+    ],
+    "dynamic loop docs playbook": [
+      "dynamic loop docs-playbook"
+    ],
+    "dynamic loop docs playbook plan": [
+      "dynamic loop docs-playbook plan"
+    ],
+    "dynamic loop docs playbook tasks": [
+      "dynamic loop docs-playbook tasks"
+    ],
+    "dynamic loop live trials": [
+      "dynamic loop live-trials"
+    ],
+    "dynamic loop live trials plan": [
+      "dynamic loop live-trials plan"
+    ],
+    "dynamic loop live trials tasks": [
+      "dynamic loop live-trials tasks"
+    ],
+    "dynamic loop mode": [
+      "dynamic loop mode"
+    ],
+    "dynamic loop mode research": [
+      "dynamic loop mode research"
+    ],
+    "dynamic loop mode research plan": [
+      "dynamic loop mode research plan"
+    ],
+    "dynamic loop mode research summary": [
+      "dynamic loop mode research summary"
+    ],
+    "dynamic loop mode research tasks": [
+      "dynamic loop mode research tasks"
+    ],
+    "dynamic loop runner": [
+      "dynamic loop runner"
+    ],
+    "dynamic loop runner plan": [
+      "dynamic loop runner plan"
+    ],
+    "dynamic loop runner tasks": [
+      "dynamic loop runner tasks"
+    ],
+    "dynamic loop wiring": [
+      "dynamic loop wiring"
+    ],
+    "dynamic loop wiring plan": [
+      "dynamic loop wiring plan"
+    ],
+    "dynamic loop wiring tasks": [
+      "dynamic loop wiring tasks"
     ],
     "e lineage fix": [
       "E_LINEAGE fix",
@@ -58943,6 +59070,9 @@
     "goal line length standard": [
       "goal line length standard"
     ],
+    "goal lint loop rows": [
+      "goal lint loop rows"
+    ],
     "goal log": [
       "goal log"
     ],
@@ -60291,6 +60421,27 @@
     ],
     "graph status repair": [
       "graph status repair"
+    ],
+    "graph teachings final synthesis": [
+      "graph teachings final synthesis"
+    ],
+    "graph teachings research": [
+      "graph teachings research"
+    ],
+    "graph teachings research goal": [
+      "graph teachings research goal"
+    ],
+    "graph teachings research implementation summary": [
+      "graph teachings research implementation summary"
+    ],
+    "graph teachings research plan": [
+      "graph teachings research plan"
+    ],
+    "graph teachings research tasks": [
+      "graph teachings research tasks"
+    ],
+    "graph teachings synthesis": [
+      "graph teachings synthesis"
     ],
     "graph traversal index regression": [
       "graph traversal index regression"
@@ -64629,6 +64780,9 @@
     "initial doctor command set": [
       "initial doctor command set"
     ],
+    "initial loop mode packet": [
+      "initial loop mode packet"
+    ],
     "initialization": [
       "initialization"
     ],
@@ -65006,6 +65160,24 @@
     ],
     "integration plan": [
       "integration plan"
+    ],
+    "integration polish": [
+      "integration polish"
+    ],
+    "integration polish acceptance criteria": [
+      "integration polish acceptance criteria"
+    ],
+    "integration polish goal": [
+      "integration polish goal"
+    ],
+    "integration polish implementation summary": [
+      "integration polish implementation summary"
+    ],
+    "integration polish plan": [
+      "integration polish plan"
+    ],
+    "integration polish tasks": [
+      "integration polish tasks"
     ],
     "integration protocol wires": [
       "integration protocol wires"
@@ -68694,6 +68866,9 @@
     "live sync rebase abort": [
       "live-sync rebase abort"
     ],
+    "live trials implementation summary": [
+      "live trials implementation summary"
+    ],
     "live two launcher integration test flag flip": [
       "live two-launcher integration test flag flip"
     ],
@@ -69318,6 +69493,12 @@
     "loop cap lint rule": [
       "loop_cap lint rule"
     ],
+    "loop contract and runner": [
+      "loop contract and runner"
+    ],
+    "loop decision row": [
+      "Loop decision row"
+    ],
     "loop dispatch warnings": [
       "loop dispatch warnings"
     ],
@@ -69326,6 +69507,9 @@
     ],
     "loop engineering landscape": [
       "loop engineering landscape"
+    ],
+    "loop files in a packet": [
+      "loop files in a packet"
     ],
     "loop guard archive": [
       "loop guard archive"
@@ -69393,8 +69577,26 @@
     "loop lock two winners": [
       "loop lock two winners"
     ],
+    "loop md format": [
+      "loop.md format"
+    ],
+    "loop md frontmatter": [
+      "loop.md frontmatter"
+    ],
+    "loop mode": [
+      "loop mode"
+    ],
+    "loop mode deep loop": [
+      "Loop Mode (/deep:loop)"
+    ],
     "loop repeat state": [
       "loop repeat state"
+    ],
+    "loop spec contract": [
+      "loop spec contract"
+    ],
+    "loop spec contract research": [
+      "loop spec contract research"
     ],
     "loop start record cleanup": [
       "loop start record cleanup"
@@ -69414,6 +69616,9 @@
     "loop start record cleanup tasks": [
       "loop start record cleanup tasks"
     ],
+    "loop state jsonl": [
+      "loop state JSONL"
+    ],
     "loop state tracking decision": [
       "loop state tracking decision"
     ],
@@ -69422,6 +69627,9 @@
     ],
     "loop until dry review method": [
       "loop-until-dry review method"
+    ],
+    "loop verify rule": [
+      "loop verify rule"
     ],
     "loop wide dry run": [
       "loop-wide dry-run"
@@ -80490,6 +80698,9 @@
     "on demand path exemption": [
       "on demand path exemption"
     ],
+    "on the fly graph loop": [
+      "on the fly graph loop"
+    ],
     "on write quality": [
       "on write quality"
     ],
@@ -86046,6 +86257,9 @@
     "phase 10 hub registration and routing": [
       "phase 10 hub registration and routing"
     ],
+    "phase 10 integration polish": [
+      "phase 10 integration polish"
+    ],
     "phase 10 mcp tooling browser pointers": [
       "phase 10 mcp tooling browser pointers"
     ],
@@ -86991,6 +87205,9 @@
     "phase 2 consume locked withdraw": [
       "phase 2 consume locked withdraw"
     ],
+    "phase 2 contract": [
+      "phase 2 contract"
+    ],
     "phase 2 conversation runner": [
       "phase 2 conversation runner"
     ],
@@ -87864,6 +88081,9 @@
     "phase 3 router retirement": [
       "phase 3 router retirement"
     ],
+    "phase 3 runner": [
+      "phase 3 runner"
+    ],
     "phase 3 runtime council removal": [
       "phase 3 runtime council removal"
     ],
@@ -88335,6 +88555,9 @@
     "phase 4 webflow checker fix": [
       "phase 4 webflow checker fix"
     ],
+    "phase 4 wiring": [
+      "phase 4 wiring"
+    ],
     "phase 4 workflow single source and drift guard": [
       "phase 4 workflow single source and drift guard"
     ],
@@ -88463,6 +88686,9 @@
     ],
     "phase 5 docs and tests": [
       "phase 5 docs and tests"
+    ],
+    "phase 5 docs playbook": [
+      "phase 5 docs-playbook"
     ],
     "phase 5 doctor git ci runtime": [
       "phase 5 doctor git ci runtime"
@@ -88830,6 +89056,9 @@
     "phase 6 live conversation test": [
       "phase 6 live conversation test"
     ],
+    "phase 6 live trials": [
+      "phase 6 live-trials"
+    ],
     "phase 6 mcp mobbin": [
       "phase 6 mcp mobbin"
     ],
@@ -89087,6 +89316,9 @@
     ],
     "phase 7 goal handover docs": [
       "phase 7 goal handover docs"
+    ],
+    "phase 7 graph teachings research": [
+      "phase 7 graph teachings research"
     ],
     "phase 7 handoff gate exemptions": [
       "phase 7 handoff gate exemptions"
@@ -89390,6 +89622,9 @@
     ],
     "phase 8 system deep loop changelogs": [
       "phase 8 system deep loop changelogs"
+    ],
+    "phase 8 teachings build": [
+      "phase 8 teachings build"
     ],
     "phase 8 track subtrack regrouping": [
       "phase 8 track subtrack regrouping"
@@ -107537,6 +107772,9 @@
     "runner guard boundary": [
       "runner guard boundary"
     ],
+    "runner implementation summary": [
+      "runner implementation summary"
+    ],
     "runner limit closeout": [
       "runner limit closeout"
     ],
@@ -116773,6 +117011,9 @@
     "sk create goal 1 4 7 0": [
       "sk-create-goal 1.4.7.0"
     ],
+    "sk create goal 1 4 8 0": [
+      "sk-create-goal 1.4.8.0"
+    ],
     "sk create goal acceptance criteria": [
       "sk-create-goal acceptance criteria"
     ],
@@ -116889,6 +117130,9 @@
     ],
     "sk create goal v1 4 7 0": [
       "sk-create-goal v1.4.7.0"
+    ],
+    "sk create goal v1 4 8 0": [
+      "sk-create-goal v1.4.8.0"
     ],
     "sk create manual testing playbook": [
       "sk create manual testing playbook"
@@ -129954,6 +130198,18 @@
     "system deep loop 2 2 2 0": [
       "system-deep-loop 2.2.2.0"
     ],
+    "system deep loop 2 3 0 0": [
+      "system-deep-loop 2.3.0.0"
+    ],
+    "system deep loop 2 3 0 1": [
+      "system-deep-loop 2.3.0.1"
+    ],
+    "system deep loop 2 3 0 2": [
+      "system-deep-loop 2.3.0.2"
+    ],
+    "system deep loop 2 3 0 3": [
+      "system-deep-loop 2.3.0.3"
+    ],
     "system deep loop architecture": [
       "system-deep-loop architecture"
     ],
@@ -130226,6 +130482,18 @@
     ],
     "system deep loop v2 2 2 0": [
       "system-deep-loop v2.2.2.0"
+    ],
+    "system deep loop v2 3 0 0": [
+      "system-deep-loop v2.3.0.0"
+    ],
+    "system deep loop v2 3 0 1": [
+      "system-deep-loop v2.3.0.1"
+    ],
+    "system deep loop v2 3 0 2": [
+      "system-deep-loop v2.3.0.2"
+    ],
+    "system deep loop v2 3 0 3": [
+      "system-deep-loop v2.3.0.3"
     ],
     "system deep research bugs": [
       "system deep research bugs"
@@ -130875,6 +131143,9 @@
     "system skilled advisor 2 1 1 0": [
       "system-skilled-advisor 2.1.1.0"
     ],
+    "system skilled advisor 2 1 2 0": [
+      "system-skilled-advisor 2.1.2.0"
+    ],
     "system skilled advisor cli trusted": [
       "SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED"
     ],
@@ -130913,6 +131184,9 @@
     ],
     "system skilled advisor v2 1 1 0": [
       "system-skilled-advisor v2.1.1.0"
+    ],
+    "system skilled advisor v2 1 2 0": [
+      "system-skilled-advisor v2.1.2.0"
     ],
     "system skilled bots": [
       "system-skilled-bots"
@@ -131528,6 +131802,9 @@
     ],
     "system spec kit 2 18 0 0": [
       "system-spec-kit 2.18.0.0"
+    ],
+    "system spec kit 2 18 0 1": [
+      "system-spec-kit 2.18.0.1"
     ],
     "system spec kit 2 6 1 0": [
       "system-spec-kit 2.6.1.0"
@@ -132213,6 +132490,9 @@
     "system spec kit v2 18 0 0": [
       "system-spec-kit v2.18.0.0"
     ],
+    "system spec kit v2 18 0 1": [
+      "system-spec-kit v2.18.0.1"
+    ],
     "system spec kit v2 2 0 0": [
       "system-spec-kit v2.2.0.0"
     ],
@@ -132635,6 +132915,21 @@
     ],
     "taxonomy tree": [
       "taxonomy tree"
+    ],
+    "teachings build": [
+      "teachings build"
+    ],
+    "teachings build goal": [
+      "teachings build goal"
+    ],
+    "teachings build implementation summary": [
+      "teachings build implementation summary"
+    ],
+    "teachings build plan": [
+      "teachings build plan"
+    ],
+    "teachings build tasks": [
+      "teachings build tasks"
     ],
     "team filter slow": [
       "team filter slow"
@@ -141465,6 +141760,9 @@
     ],
     "wire the bitemporal writer": [
       "wire the bitemporal writer"
+    ],
+    "wiring implementation summary": [
+      "wiring implementation summary"
     ],
     "with goal flag": [
       "with goal flag"
