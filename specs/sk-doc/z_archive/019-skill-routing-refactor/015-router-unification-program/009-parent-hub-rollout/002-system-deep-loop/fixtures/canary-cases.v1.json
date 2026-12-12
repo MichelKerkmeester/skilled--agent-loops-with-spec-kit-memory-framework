@@ -41,6 +41,35 @@
       }
     },
     {
+      "id": "loop-single-route",
+      "prompt": "build a dynamic loop for the open bots work in this packet",
+      "expectedAction": "route",
+      "expectedSelectionKind": "single",
+      "expectedModes": [
+        "loop"
+      ],
+      "gold": {
+        "expectedIntents": [
+          "loop"
+        ],
+        "expectedResources": [
+          "deep-loop/references/loop-contract.md"
+        ]
+      }
+    },
+    {
+      "id": "hub-identity-defer",
+      "prompt": "use the system-deep-loop skill",
+      "expectedAction": "defer",
+      "expectedReason": "no-match",
+      "gold": {
+        "expectedIntents": [
+          "defer"
+        ],
+        "expectedResources": []
+      }
+    },
+    {
       "id": "one-turn-clarify",
       "prompt": "deep review of this research loop",
       "expectedAction": "clarify",

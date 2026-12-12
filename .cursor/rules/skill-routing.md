@@ -12,7 +12,7 @@ Use the repository's top-level skill packet before acting; these are routing poi
 - Documentation, specs, or artifact authoring: `.skilled/skills/sk-doc/SKILL.md`; use `.skilled/skills/system-spec-kit/SKILL.md` for spec packets, continuity, and validation.
 - Git, worktrees, commits, or pull requests: `.skilled/skills/sk-git/SKILL.md`.
 - Prompt construction or model selection: `.skilled/skills/sk-prompt/SKILL.md`.
-- Deep research, deep review, iteration, or convergence workflows: `.skilled/skills/system-deep-loop/SKILL.md` and its selected mode packet.
+- Deep research, deep review, bounded loop (`/deep:loop`), iteration, or convergence workflows: `.skilled/skills/system-deep-loop/SKILL.md` and its selected mode packet.
 - Cursor delegation itself: `.skilled/skills/system-cli-orchestration/cli-cursor/SKILL.md`.
 
 Load only the packets relevant to the request, follow their verification commands, and keep scope tied to the user’s task. This file is static session context. Cursor’s `beforeSubmitPrompt` adapter is registered to call the shared advisor, but its dynamic per-turn delivery is dormant under the tested CLI build; this rule is a static complement, not a substitute for that brief.

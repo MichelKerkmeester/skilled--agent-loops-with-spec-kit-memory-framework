@@ -153,7 +153,7 @@
     "command": "/bots:status",
     "ownerMode": "skilled-bot-status",
     "description": "Read installed bots, last runs, deliveries, activity, routines and needs-you items. Read-only. :auto/:confirm.",
-    "argumentHint": "[status|activity|inbox|routines] [--json] [--all] [--explain <bot>] [--repo <path>] [:auto|:confirm]",
+    "argumentHint": "[status|inbox] [--json] [--all] | [activity|routines] [--json] [--explain <bot>] [--repo <path>] [:auto|:confirm]",
     "mutating": "read-only",
     "gate3_location": "n/a: reads only; --rebuild rewrites the status index under the user-level state root",
     "userIntent": {

@@ -130,7 +130,7 @@ ILLEGAL: Orch(0) → @review(1) → @general-purpose(2)
 ILLEGAL: Orch(0) → Sub-Orch(1) → @leaf(2)
 ```
 
-**For `/deep:*` requests, run the command (`/deep:research` or `/deep:review`) and never dispatch a deep-loop leaf yourself.** The command creates the loop state and dispatches its leaf at depth 1 with a `Deep Route:` line. Do not route a `/deep:*` request through any intermediary primary agent — dispatching a router at depth 1 that then dispatches the leaf at depth 2 would create an illegal `Orch(0) → intermediary(1) → @leaf(2)` chain.
+**For `/deep:*` requests, run the command (`/deep:research`, `/deep:review` or `/deep:loop`) and never dispatch a deep-loop leaf yourself.** `/deep:research` and `/deep:review` create the loop state and dispatch their leaf at depth 1 with a `Deep Route:` line. `/deep:loop` has no leaf agent: it runs the packet's loop and dispatches each item's executor itself. Do not route a `/deep:*` request through any intermediary primary agent — dispatching a router at depth 1 that then dispatches the leaf at depth 2 would create an illegal `Orch(0) → intermediary(1) → @leaf(2)` chain.
 
 #### 🔒 LEAF Enforcement Instruction
 
@@ -223,7 +223,7 @@ TASK #N: [Descriptive Title]
 └─ Est. Tool Calls: [N] ([breakdown]) → [Single agent | Split: M agents × ~K calls] (TCB, `orchestrator-dispatch.md` §6)
 ```
 
-**`Deep Route:` resolution rule (registry-backed, not judgment):** You MUST resolve `mode` and `target_agent` directly from the matching entry in `.skilled/skills/system-deep-loop/mode-registry.json`, which holds two modes: `research` (`@deep-research`) and `review` (`@deep-review`). The council is not a mode: dispatch `@ai-council` directly or run `/speckit:ai-council`.
+**`Deep Route:` resolution rule (registry-backed, not judgment):** You MUST resolve `mode` and `target_agent` directly from the matching entry in `.skilled/skills/system-deep-loop/mode-registry.json`, which holds three modes: `research` (`@deep-research`), `review` (`@deep-review`) and `loop` (`/deep:loop`, no agent, so it never takes a `Deep Route:` line). The council is not a mode: dispatch `@ai-council` directly or run `/speckit:ai-council`.
 The entry supplies `workflowMode` and `agent` — never infer or guess them.
 A reviewer must be able to verify correctness by diffing the emitted `Deep Route:` line against the registry entry.
 If the registry has no matching entry for the requested mode, stop before dispatch rather than fabricating a route.

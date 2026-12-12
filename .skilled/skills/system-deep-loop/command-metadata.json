@@ -51,7 +51,7 @@
     "command": "/deep:review",
     "ownerMode": "review",
     "description": "Autonomous deep-review loop: iterative code audit with convergence detection. Modes :auto, :confirm.",
-    "argumentHint": "<target> [:auto|:confirm] [--spec-folder=PATH] [--review-focus=TEXT] [--max-iterations=N] [--stop-policy=convergence|max-iterations] [--depth-mode=default|expansive] [--frontier-max-depth=N] [--frontier-max-nodes=N] [--executor=TYPE [--model=X] [--reasoning-effort=LEVEL] [--count=N]] [--concurrency=N] [--dry-run] [--restart|--lineage-mode=auto|resume|restart] [--extend=N [--extend-minutes=M]]",
+    "argumentHint": "<target> [:auto|:confirm] [--spec-folder=PATH] [--review-focus=TEXT] [--max-iterations=N] [--stop-policy=convergence|max-iterations] [--depth-mode=default|expansive] [--frontier-max-depth=N] [--frontier-max-nodes=N] [--executor=TYPE [--model=X] [--reasoning-effort=LEVEL] [--count=N]] [--concurrency=N] [--dry-run] [--restart|--lineage-mode=auto|resume|restart] [--rereview [--rereview-cap=N] [--rereview-after-stall]] [--extend=N [--extend-minutes=M]]",
     "mutating": "mutates",
     "gate3_location": "a review packet under the resolved spec folder's review/ directory",
     "ask_first": [
@@ -91,6 +91,61 @@
         {
           "sibling": "/deep:research",
           "when": "Prefer research when the target needs open-ended investigation rather than an audit verdict."
+        }
+      ]
+    }
+  },
+  {
+    "command": "/deep:loop",
+    "ownerMode": "loop",
+    "description": "Build and run a bounded, verified loop nested in its packet: list, rotation or graph. Modes :auto, :confirm.",
+    "argumentHint": "<situation> [:auto|:confirm] [--spec-folder=PATH]",
+    "mutating": "mutates",
+    "gate3_location": "goal.md, loop.md and loop-state.jsonl in the owning packet",
+    "ask_first": [
+      "spend"
+    ],
+    "userIntent": {
+      "job": "I want to run a bounded, verified loop in a packet to complete work through list, rotation or graph steps.",
+      "ownedSignals": [
+        "run a bounded loop nested in a packet",
+        "execute list, rotation or graph work",
+        "verify each loop item before recording it"
+      ]
+    },
+    "choreography": [
+      {
+        "order": 1,
+        "skill": "system-deep-loop",
+        "resource": ".skilled/skills/system-deep-loop/SKILL.md",
+        "action": "load the system-deep-loop parent hub routing table"
+      },
+      {
+        "order": 2,
+        "skill": "deep-loop",
+        "resource": ".skilled/skills/system-deep-loop/deep-loop/SKILL.md",
+        "action": "load the bounded packet loop contract, then apply its mode instructions to $ARGUMENTS"
+      },
+      {
+        "order": 3,
+        "skill": "deep-loop",
+        "resource": ".skilled/commands/deep/assets/deep-loop.yaml",
+        "action": "run the loop workflow after setup is resolved"
+      }
+    ],
+    "discriminator": {
+      "workflowMode": "loop",
+      "runtimeLoopType": null,
+      "backendKind": "custom",
+      "whenToUse": "Use this command for bounded, verified work declared as a list, rotation or graph inside its owning packet.",
+      "preferSiblingWhen": [
+        {
+          "sibling": "/deep:research",
+          "when": "Prefer research when the request needs open-ended investigation rather than packet-bounded work."
+        },
+        {
+          "sibling": "/deep:review",
+          "when": "Prefer review when the request is a code or documentation audit with severity-weighted findings."
         }
       ]
     }

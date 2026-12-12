@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/004-wiring",
+  "spec_folder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/004-wiring",
+  "parent_id": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "dynamic loop wiring",
+      "phase 4 wiring",
+      "dynamic loop wiring plan",
+      "dynamic loop wiring tasks",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "wiring implementation summary"
+    ],
+    "key_topics": [
+      "dynamic",
+      "loop",
+      "wiring",
+      "phase",
+      "plan",
+      "tasks",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-deep-loop/mode-registry.json",
+      ".skilled/skills/system-deep-loop/hub-router.json",
+      ".skilled/skills/system-deep-loop/ROUTER.md",
+      ".skilled/skills/system-deep-loop/SKILL.md",
+      ".skilled/skills/system-deep-loop/changelog/v2.3.0.0.md",
+      ".skilled/skills/system-deep-loop/command-metadata.json",
+      ".skilled/skills/system-deep-loop/leaf-manifest.json",
+      ".skilled/skills/system-deep-loop/deep-loop/SKILL.md",
+      ".skilled/commands/deep/loop.md",
+      ".claude/commands/deep/loop.md",
+      ".cursor/commands/deep-loop.md",
+      ".codex/prompts/deep-loop.md",
+      ".pi/prompts/deep-loop.md",
+      ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-deep-loop/manifest.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "mode-registry.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-deep-loop/mode-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "hub-router.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-deep-loop/hub-router.json",
+        "source": "derived"
+      },
+      {
+        "name": "ROUTER.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/ROUTER.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "v2.3.0.0.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/changelog/v2.3.0.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "command-metadata.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-deep-loop/command-metadata.json",
+        "source": "derived"
+      },
+      {
+        "name": "leaf-manifest.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-deep-loop/leaf-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "loop.md",
+        "kind": "doc",
+        "path": ".skilled/commands/deep/loop.md",
+        "source": "derived"
+      },
+      {
+        "name": "deep-loop.md",
+        "kind": "doc",
+        "path": ".cursor/commands/deep-loop.md",
+        "source": "derived"
+      },
+      {
+        "name": "canary-cases.v1.json",
+        "kind": "config",
+        "path": ".skilled/bin/lib/compiled-routing/009-parent-hub-rollout/002-system-deep-loop/fixtures/canary-cases.v1.json",
+        "source": "derived"
+      },
+      {
+        "name": "manifest.json",
+        "kind": "config",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-deep-loop/manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The runner exists but no request or command can reach it",
+    "created_at": "2026-12-10T18:14:58Z",
+    "last_save_at": "2026-12-11T09:26:07.244Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:6a6dea72d02a32ead7162ac2c8e52c6fb064aaf88c68a4c57d3105fb888f6e2b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "4862baef3c7834fcc954e927e5eda44cee1645381efe12e2d83619bf8e81eb51",
+      "plan.md": "62e26dbd05be17131bd9ee0f21ae4d1081ef4647718d3fde5cbb38e26458fbbc",
+      "tasks.md": "f4bd3ced1c4fd90783251d65630171507a1c3d59280c42b2cf1037f8723247ad",
+      "implementation-summary.md": "8750fb2741a2aaeab3b8e46b5c04810faaee13389609b4a6d3fedeac3ceba126"
+    },
+    "last_active_at": null
+  }
+}

@@ -4,10 +4,11 @@
 //
 // Proves the facts check compares the scanned docs against the repository
 // facts they describe: the executor-kind count, named files that must exist,
-// and the routing flags against the workflow flag surface table. Each case
-// builds a fixture root and spawns the real script with --facts, so the tested
-// surface is the CLI the operator runs. The live-tree case records the state
-// the later documentation fixes must reach.
+// and the routing flags against the workflow flag surface table. Facts cases
+// build a fixture root and spawn the real script with --facts, so the tested
+// surface is the CLI the operator runs. The packet-count case spawns the same
+// CLI with --mismatch, and the live-tree case records the state the later
+// documentation fixes must reach.
 
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -46,6 +47,11 @@ type FactsPayload = {
   errors: string[];
 };
 
+type ChecksPayload = {
+  counts: { families: number };
+  errors: string[];
+};
+
 // Spawn with an argv array, so a flag reaches the process as data rather than
 // shell syntax.
 function spawnScript(args: string[], env: NodeJS.ProcessEnv = process.env): SpawnResult {
@@ -73,6 +79,10 @@ function runFactsOnLiveTree(): SpawnResult {
 function factsErrors(result: SpawnResult): string[] {
   const payload = JSON.parse(result.stdout.trim()) as FactsPayload;
   return payload.errors;
+}
+
+function checksPayload(result: SpawnResult): ChecksPayload {
+  return JSON.parse(result.stdout.trim()) as ChecksPayload;
 }
 
 function writeFixture(root: string, files: Record<string, string>): void {
@@ -270,5 +280,17 @@ describe('check-documentation-drift.cjs --facts', () => {
     const result = runFactsOnLiveTree();
     expect(factsErrors(result)).toEqual([]);
     expect(result.status).toBe(0);
+  });
+});
+
+describe('check-documentation-drift.cjs packet count', () => {
+  it('reports a registry packet set that differs from the packet folders on disk', () => {
+    const result = spawnScript(['--mismatch']);
+    expect(result.status).toBe(1);
+    const payload = checksPayload(result);
+    // --mismatch adds one synthetic packet, so the registry names one more packet than the disk holds.
+    expect(payload.errors).toContain(
+      `family count mismatch: registry ${payload.counts.families}, packets on disk ${payload.counts.families - 1}`,
+    );
   });
 });

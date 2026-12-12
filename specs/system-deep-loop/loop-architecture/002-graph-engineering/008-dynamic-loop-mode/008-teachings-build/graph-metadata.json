@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/008-teachings-build",
+  "spec_folder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/008-teachings-build",
+  "parent_id": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "teachings build",
+      "phase 8 teachings build",
+      "teachings build plan",
+      "teachings build tasks",
+      "teachings build goal",
+      "teachings build implementation summary"
+    ],
+    "key_topics": [
+      "teachings",
+      "phase",
+      "plan",
+      "tasks",
+      "goal",
+      "implementation",
+      "summary",
+      "live",
+      "trials",
+      "showed",
+      "loop",
+      "close"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md",
+      ".skilled/commands/deep/assets/deep-loop.yaml",
+      ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+      ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs",
+      ".skilled/skills/system-deep-loop/manual-testing-playbook/loop-mode/check-contract-shape.md",
+      ".skilled/skills/system-deep-loop/manual-testing-playbook/loop-mode/rotation-stop-status.md",
+      ".skilled/skills/system-deep-loop/manual-testing-playbook/manual-testing-playbook.md",
+      ".skilled/skills/system-deep-loop/changelog/v2.3.0.1.md",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-deep-loop/manifest.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "loop-contract.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md",
+        "source": "derived"
+      },
+      {
+        "name": "deep-loop.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/deep/assets/deep-loop.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "loop.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "loop.test.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "check-contract-shape.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/manual-testing-playbook/loop-mode/check-contract-shape.md",
+        "source": "derived"
+      },
+      {
+        "name": "rotation-stop-status.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/manual-testing-playbook/loop-mode/rotation-stop-status.md",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "v2.3.0.1.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/changelog/v2.3.0.1.md",
+        "source": "derived"
+      },
+      {
+        "name": "manifest.json",
+        "kind": "config",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-deep-loop/manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Draft",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Build",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Serial",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The live trials showed the loop could close a fix row as `verified` while the work was not done, because the verify cell was a test suite that passes either way",
+    "created_at": "2026-12-10T22:46:50Z",
+    "last_save_at": "2026-12-11T05:13:15.322Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:c8ff84ada36986d4f6005424d594c60b4442dd5c771bc5c039b35b43a81b8a8f",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "7443948979f0ac491c012aba5de3783105f13408ca38b6fecfca1e8d30e9adb0",
+      "plan.md": "1088ff1f6661e3bed1de32546572450569aedb319ab131f758e21846596cb745",
+      "tasks.md": "a42db586b337644591b5ac1865ef7cba2f8526ba464f4b0e4504ade91c92454e",
+      "implementation-summary.md": "ec0c2d08ab0fc193adca9dee4bddaeea49bac05b8bb99a818157d1f65302f0c4"
+    },
+    "last_active_at": null
+  }
+}

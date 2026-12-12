@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/010-integration-polish",
+  "spec_folder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/010-integration-polish",
+  "parent_id": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "integration polish",
+      "phase 10 integration polish",
+      "deep loop integration gaps",
+      "integration polish plan",
+      "integration polish tasks",
+      "integration polish acceptance criteria",
+      "integration polish goal",
+      "010-integration-polish operator decisions",
+      "integration polish implementation summary"
+    ],
+    "key_topics": [
+      "integration",
+      "polish",
+      "phase",
+      "deep",
+      "loop",
+      "gaps",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "010-integration-polish"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/commands/deep/assets/deep-loop-presentation.txt",
+      ".skilled/commands/deep/loop.md",
+      ".skilled/commands/deep/assets/deep-loop.yaml",
+      ".skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md",
+      ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs",
+      ".skilled/skills/system-deep-loop/deep-loop/changelog/v1.0.0.0.md",
+      ".skilled/skills/system-deep-loop/changelog/v2.3.0.0.md",
+      ".skilled/skills/system-deep-loop/SKILL.md",
+      ".skilled/skills/system-spec-kit/references/structure/folder-structure.md",
+      ".skilled/skills/system-spec-kit/SKILL.md",
+      ".skilled/skills/system-spec-kit/changelog/v2.18.0.1.md",
+      "checks/probe-loop-frontmatter.sh",
+      ".skilled/skills/system-deep-loop/changelog/v2.3.0.3.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "deep-loop-presentation.txt",
+        "kind": "file",
+        "path": ".skilled/commands/deep/assets/deep-loop-presentation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "loop.md",
+        "kind": "doc",
+        "path": ".skilled/commands/deep/loop.md",
+        "source": "derived"
+      },
+      {
+        "name": "deep-loop.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/deep/assets/deep-loop.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "loop-contract.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md",
+        "source": "derived"
+      },
+      {
+        "name": "loop.test.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "v1.0.0.0.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/deep-loop/changelog/v1.0.0.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "v2.3.0.0.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/changelog/v2.3.0.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "folder-structure.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-spec-kit/references/structure/folder-structure.md",
+        "source": "derived"
+      },
+      {
+        "name": "v2.18.0.1.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-spec-kit/changelog/v2.18.0.1.md",
+        "source": "derived"
+      },
+      {
+        "name": "probe-loop-frontmatter.sh",
+        "kind": "script",
+        "path": "checks/probe-loop-frontmatter.sh",
+        "source": "derived"
+      },
+      {
+        "name": "v2.3.0.3.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/changelog/v2.3.0.3.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`/deep:loop` routes and runs, but three standards still fail on it",
+    "created_at": "2026-12-11T15:00:52Z",
+    "last_save_at": "2026-12-11T23:49:31.387Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:b6ac2710062df9270bf69d59cef1e402cb0c6d1e2f37da134eccae01ca67d2fb",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "edd4e9aff6071e380e860f57cf748480b9fb65771796a19a410611b63de56e22",
+      "plan.md": "60281ea86a36dcebbb584aae24cf610bdc5756a3ba88a9328e54d056a8a8df81",
+      "tasks.md": "9fb748e2843470b2aecd640694ee12619eb4bd175b788df4f033223e11296ac6",
+      "decision-record.md": "5e4b146f956fb195a3d341e2a5f122c4a01c020610c90c3468dc7ad4aaf82420",
+      "implementation-summary.md": "6f53a378caeaa57456ca5eacbef52df99160c98f8ceac17e4ad002e217b1b87a"
+    },
+    "last_active_at": null
+  }
+}

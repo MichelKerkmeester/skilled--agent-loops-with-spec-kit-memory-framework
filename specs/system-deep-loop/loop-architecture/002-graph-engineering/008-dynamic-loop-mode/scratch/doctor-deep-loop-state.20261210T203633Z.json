@@ -1,0 +1,31 @@
+{
+  "command": "/doctor:deep-loop",
+  "mode": "INTERACTIVE",
+  "intent": "DIAGNOSE",
+  "timestamp": "2026-12-10T20:36:33Z",
+  "duration_seconds": 1,
+  "status": "OK",
+  "scope": "all",
+  "drift_classes": {
+    "graph_present": false,
+    "empty_graph": false,
+    "stale_graph": false,
+    "orphan_nodes": 0,
+    "missing_convergence_signal": 0,
+    "coverage_gaps": 0,
+    "iteration_folder_count": 0,
+    "convergence_samples": 0,
+    "unresolved_source_tags": {
+      "checked": 0,
+      "gone": 0,
+      "moved": 0,
+      "past_end": 0,
+      "guessed": 0
+    }
+  },
+  "lazy_init": {
+    "available": false,
+    "reason": "No research or review iteration folders were found."
+  },
+  "recommendation": "No action needed."
+}

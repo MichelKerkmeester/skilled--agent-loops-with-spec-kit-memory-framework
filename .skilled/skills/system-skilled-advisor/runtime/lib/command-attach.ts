@@ -39,6 +39,7 @@ export const MODE_COMMANDS: Readonly<Record<string, Readonly<Record<string, stri
     'sk-create-with-human-voice': '/create:with-human-voice',
   },
   'system-deep-loop': {
+    'loop': '/deep:loop',
     'research': '/deep:research',
     'review': '/deep:review',
   },
@@ -153,6 +154,7 @@ export const TRACKED_COMMANDS: Readonly<Record<string, TrackedCommand>> = {
   '/create:sk-skill': { policy: 'start', ownerSkillId: 'sk-doc', scorerRow: false },
   '/create:skill-parent': { policy: 'start', ownerSkillId: 'sk-doc', scorerRow: false },
   '/create:with-human-voice': { policy: 'start', ownerSkillId: 'sk-doc', scorerRow: false },
+  '/deep:loop': { policy: 'ask', ownerSkillId: 'system-deep-loop', scorerRow: false },
   '/deep:research': { policy: 'ask', ownerSkillId: 'system-deep-loop', scorerRow: false },
   '/deep:review': { policy: 'ask', ownerSkillId: 'system-deep-loop', scorerRow: false },
   '/design:chart': { policy: 'start', ownerSkillId: 'sk-design', scorerRow: false },
@@ -479,10 +481,21 @@ export const LOOP_COUNT = new RegExp(
 // A loop's own name is how a reader asks about the loop as often as how they ask
 // to run one, so "how does the research loop decide when it has enough" stays a
 // question. The name counts as asking for the run only behind a use verb, as in
-// "start a research loop". The plural names the same loop, as in "run two
-// research loops", so both spellings are listed.
+// "start a research loop". Each mode is named by a phrase that spells only that
+// mode, and the generic loop also answers to the bounded loop it builds.
 export const LOOP_NAMES: readonly string[] = [
+  'iterative research',
+  'iterative review',
   'deep loop',
+  'bounded loop',
+];
+
+// The friendlier names a reader types still ask for the run, but they share a
+// word with another mode or carry a plural the mode-surfaces read cannot use as
+// one mode's own name: "research loop" spells both the activity and the generic
+// loop, and "deep loops" is not the singular name those surfaces compare. They
+// are read beside LOOP_NAMES by the run ask and never exported as a mode name.
+const ASK_LOOP_NAMES: readonly string[] = [
   'deep loops',
   'research loop',
   'research loops',
@@ -573,6 +586,7 @@ export const DEFECT_CHECK = new RegExp(
 export const MODE_CUE_WORDS: Readonly<Record<string, readonly string[]>> = {
   research: ['research', 'researching', 'investigate', 'investigates', 'investigating', 'investigation', 'look into', 'find out'],
   review: ['review', 'reviewing', 'audit', 'auditing'],
+  loop: ['loop', 'loops', 'looping'],
 };
 
 function modeCue(words: readonly string[]): RegExp {
@@ -582,6 +596,7 @@ function modeCue(words: readonly string[]): RegExp {
 export const MODE_CUES: Readonly<Record<string, RegExp>> = {
   research: modeCue(MODE_CUE_WORDS.research),
   review: new RegExp(`${modeCue(MODE_CUE_WORDS.review).source}|${DEFECT_CHECK.source}`),
+  loop: modeCue(MODE_CUE_WORDS.loop),
 };
 
 // A loop run reads the code and reports on it, and the report it writes is its
@@ -1042,7 +1057,7 @@ export const LOOP_OBJECT_GAP = "(?:(?!(?:until|while|when|whenever|unless|if|onc
 // iteration count, more than one pass, and a loop name behind a use, continue
 // or want verb each ask for the loop, so they are appended raw as patterns
 // beside the escaped vocabulary.
-const LOOP_NAME_PATTERN = `(?:${LOOP_NAMES.map(escapePhrase).join('|')})`;
+const LOOP_NAME_PATTERN = `(?:${[...LOOP_NAMES, ...ASK_LOOP_NAMES].map(escapePhrase).join('|')})`;
 export const LOOP_REQUEST = new RegExp(
   `(?<![\\w/.-])(?:${LOOP_WORDING.map(escapePhrase).join('|')})(?![\\w-]|[./]\\w)`
   + `|\\b(?:(?:${COMMAND_USE_VERB}|${LOOP_CONTINUE_VERB}) ${LOOP_OBJECT_GAP}${LOOP_NAME_PATTERN}`
@@ -1798,21 +1813,28 @@ function loopAskCues(lowered: string): LoopAskCues {
       text = text.slice(0, index) + ' '.repeat(match[0].length) + text.slice(index + match[0].length);
       continue;
     }
-    named.add((match[1] ?? match[2]) === 'research' ? 'research' : 'review');
+    const namedMode = match[1] ?? match[2];
+    if (namedMode !== undefined) named.add(namedMode === 'audit' ? 'review' : namedMode);
   }
   return { text, named };
 }
 
 // The single mode the ask names, or undefined when it names both or neither. A
 // name that qualifies the loop's own unit settles the mode; the looser topic
-// words are counted only when no such name was read.
+// words are counted only when no such name was read. The generic loop has no
+// activity of its own, so when it is counted beside research or review, the
+// activity is the mode the reader named: "run a deep loop to review the parser"
+// serves the review loop, while a deep loop with no activity word serves the
+// bounded loop itself.
 function askedLoopMode(cues: LoopAskCues, commands: Readonly<Record<string, string>>): string | undefined {
   const cued = cues.named.size === 1
     ? [...cues.named].filter((mode) => Object.prototype.hasOwnProperty.call(commands, mode))
     : Object.keys(MODE_CUES).filter((mode) => (
       MODE_CUES[mode].test(cues.text) && Object.prototype.hasOwnProperty.call(commands, mode)
     ));
-  return cued.length === 1 ? cued[0] : undefined;
+  if (cued.length <= 1) return cued[0];
+  const activity = cued.filter((mode) => mode !== 'loop');
+  return activity.length === 1 ? activity[0] : undefined;
 }
 
 // Whether the ask names this mode at all, which a routed mode has to answer to
@@ -1826,11 +1848,14 @@ function askNamesMode(cues: LoopAskCues, mode: string): boolean {
 // A mode word that qualifies the loop's own unit names the mode outright, as in
 // "run 5 research iterations on review tooling", where "review" is the topic.
 // One such name settles the mode before the looser topic cues are counted. The
-// deep name is read in both numbers, because the wording list carries the plural
-// ask and the cue read cannot see it: its word boundary stops inside "reviews".
-// The pattern is exported so the drift guard can compare its grammar with the
-// fallback's transcription of it, which no word list would cover.
-export const NAMED_LOOP_MODE = /\b(?:deep[- ](research|review)(?:s|es)?|(research|review|audit)[- ](?:loop|iterations?|passes|rounds?|runs?))\b/g;
+// bounded loop names its unit the same way, as in "run 5 loop iterations"; the
+// bare "deep loop" is left to the cue read instead, so a deep loop asked to
+// review or research still serves that activity's mode. The deep name is read in
+// both numbers, because the wording list carries the plural ask and the cue read
+// cannot see it: its word boundary stops inside "reviews". The pattern is
+// exported so the drift guard can compare its grammar with the fallback's
+// transcription of it, which no word list would cover.
+export const NAMED_LOOP_MODE = /\b(?:deep[- ](research|review)(?:s|es)?|(research|review|audit|loop)[- ](?:loop|iterations?|passes|rounds?|runs?))\b/g;
 
 // A hub that withholds its command because the prompt names no single mode must
 // still tell the reader why no command came with it, and only a hub whose modes

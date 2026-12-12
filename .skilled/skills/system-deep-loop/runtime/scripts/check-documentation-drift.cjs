@@ -96,6 +96,13 @@ function registryCounts(registry) {
   };
 }
 
+/** Counts the immediate subfolders of the skill root that carry a `SKILL.md`. */
+function packetFolderCount() {
+  return fs.readdirSync(SKILL_ROOT, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(SKILL_ROOT, entry.name, 'SKILL.md')))
+    .length;
+}
+
 /** Lists, sorted and relative to the report root, every folder up to two levels deep that holds a `source.md`. */
 function reportFolders() {
   const folders = [];
@@ -369,7 +376,10 @@ function runChecks(args) {
     if (!fs.existsSync(path.join(SKILL_ROOT, packet))) errors.push(`registry packet missing: ${packet}`);
     if (!read(HUB_README).includes(`${packet}/`)) errors.push(`registry packet absent from hub index: ${packet}`);
   }
-  if (counts.families !== 2) errors.push(`family count mismatch: ${counts.families}`);
+  const packetsOnDisk = packetFolderCount();
+  if (counts.families !== packetsOnDisk) {
+    errors.push(`family count mismatch: registry ${counts.families}, packets on disk ${packetsOnDisk}`);
+  }
   if (!args.linksOnly) {
     const folders = reportFolders();
     let indexed = indexedReportFolders();

@@ -83,6 +83,7 @@ This document is a routing and reference surface only. Run the command entrypoin
 | **implement** | `/speckit:implement <spec-folder> [:auto\|:confirm\|:autopilot\|:unattended\|--unattended] [--phase-folder=PATH]` | 9 | Execute pre-planned work (requires existing plan.md) |
 | **deep-research** | `/deep:research <topic> [:auto\|:confirm\|:review\|:review:auto\|:review:confirm]` | iterative | Autonomous deep research loop with convergence detection |
 | **deep-review** | `/deep:review <target> [:auto\|:confirm]` | iterative | Autonomous code review loop with severity-weighted findings |
+| **deep-loop** | `/deep:loop <request> [:auto\|:confirm]` | loop | Bounded, verified workflow loop nested in its owning packet |
 | **resume** | `/speckit:resume [spec-folder-path] [:auto\|:confirm] [--phase-folder=<path>] [--no-redirect]` | 5 | Resume or recover work on an existing spec folder |
 | **plan --intake-only** | `/speckit:plan --intake-only [description] [:auto\|:confirm]` | intake-only | Standalone intake that publishes `spec.md`, `description.json`, and `graph-metadata.json` |
 | **complete** | `/speckit:complete <feature-description> [:auto\|:confirm\|:autopilot\|:unattended\|--unattended] [:with-research] [:with-context] [:with-phases]` | 13 | Full end-to-end workflow combining all phases. `:with-phases` adds phase decomposition pre-workflow |
@@ -156,10 +157,12 @@ speckit/
     ├── save-presentation.txt
     └── search-presentation.txt
 
-deep/                 # Deep workflows (research, review)
+deep/                 # Deep workflows (research, review, loop)
+├── loop.md                   # /deep:loop - Bounded, verified workflow loop
 ├── research.md               # /deep:research - Autonomous deep research loop
 ├── review.md                 # /deep:review - Autonomous code review loop
 └── assets/
+    ├── deep-loop.yaml
     ├── deep-research.yaml
     └── deep-review.yaml
 
@@ -222,6 +225,7 @@ The `complete` command combines research, plan and implement into a single invoc
 | implement | @general (code changes), distributed governance for packet docs |
 | deep-research | /deep:research (iterative investigation) |
 | deep-review | /deep:review (iterative code audit) |
+| deep-loop | /deep:loop (bounded, verified loop) |
 | resume | Loads memory context, continues from last state |
 | phase | Main agent creates packet folders, @general runs scripts as needed |
 | complete | /deep:research and @general as needed, with the shared intake contract (`../../skills/system-spec-kit/references/workflows/intake-contract.md`) when packet state requires repair |

@@ -308,7 +308,7 @@
     "command": "/create:changelog",
     "ownerMode": "sk-create-changelog",
     "description": "Create a global changelog entry. Topology-aware, optional GitHub release. :auto/:confirm.",
-    "argumentHint": "<spec-folder-or-component> [--bump <major|minor|patch|build>] [--release] [:auto|:confirm]",
+    "argumentHint": "<spec-folder-or-component> [--bump <major|minor|patch|build|auto>] [--release] [:auto|:confirm]",
     "mutating": "mutates",
     "gate3_location": "a changelog entry under .skilled/changelog/, plus a pushed tag and a published GitHub release when --release is passed",
     "ask_first": ["outside-repo"],

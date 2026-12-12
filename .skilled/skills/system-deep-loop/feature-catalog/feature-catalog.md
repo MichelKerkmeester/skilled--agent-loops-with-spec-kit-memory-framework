@@ -1,18 +1,20 @@
 ---
 title: "system-deep-loop: Feature Catalog"
-description: "Current-state inventory for the system-deep-loop hub, covering its registry-driven deep-loop mode classification and the default-on compiled-routing fast path that resolves ahead of it."
+description: "Current-state inventory for the system-deep-loop hub, covering its three registry-driven workflow modes and the default-on compiled-routing fast path that resolves ahead of them."
 trigger_phrases:
   - "system-deep-loop feature catalog"
   - "system-deep-loop hub capabilities"
   - "deep-loop mode classification"
+  - "bounded loop mode"
+  - "/deep:loop"
   - "system-deep-loop compiled routing"
-last_updated: "2026-11-18"
-version: 1.0.10.0
+last_updated: "2026-12-10"
+version: 1.0.11.0
 ---
 
 # system-deep-loop: Feature Catalog
 
-This catalog inventories the live `system-deep-loop` hub surface. The hub classifies a request into one of two `workflowMode` packets (`research`, `review`) through a three-tier discriminator, holding no per-mode logic itself. A default-on, flag-gated compiled-routing fast path can resolve the same decision ahead of this registry-driven classification without changing what it resolves to.
+This catalog inventories the live `system-deep-loop` hub surface. The hub classifies a request into one of three `workflowMode` packets (`research`, `review`, `loop`) through a three-tier discriminator, holding no per-mode logic itself. A default-on, flag-gated compiled-routing fast path can resolve the same decision ahead of this registry-driven classification without changing what it resolves to.
 
 ---
 
@@ -28,15 +30,31 @@ Use this catalog as the current-state inventory for the `system-deep-loop` hub. 
 
 #### Description
 
-`mode-registry.json` is the single source of truth for the hub's two `workflowMode` packets, each carrying a `workflowMode`/`runtimeLoopType`/`backendKind` three-tier discriminator.
+`mode-registry.json` is the single source of truth for the hub's three `workflowMode` packets, each carrying a `workflowMode`/`runtimeLoopType`/`backendKind` three-tier discriminator.
 
 #### Current Reality
 
-`runtimeLoopType` is the graph-backed convergence key consumed by `runtime/scripts/convergence.cjs`; `backendKind` is `runtime-loop-type` (research/review). A second-layer surface router at the root `ROUTER.md` supports router-replay benchmarking without re-deciding the mode.
+`runtimeLoopType` is the graph-backed convergence key consumed by `runtime/scripts/convergence.cjs`. Research and review use `backendKind: runtime-loop-type`, and the loop mode uses `backendKind: custom` with `runtimeLoopType: null`, because its packet-owned `loop.cjs` runner does the work instead of `runtime/`. A second-layer surface router at the root `ROUTER.md` supports router-replay benchmarking without re-deciding the mode.
 
 #### Source Files
 
 See [`deep-loop-mode-classification/deep-loop-mode-classification.md`](deep-loop-mode-classification/deep-loop-mode-classification.md) for the full discriminator and source anchors.
+
+---
+
+### Loop Mode (/deep:loop)
+
+#### Description
+
+The /deep:loop command routes bounded, verified workflow loops to a packet-owned contract and runner.
+
+#### Current Reality
+
+The `deep-loop/` packet keeps the Loop decision in `goal.md`, the item table in `loop.md` and the append-only `loop-state.jsonl` log together. Its contract supports list, rotation and graph shapes. The `loop.cjs` runner validates the contract, returns ready work, records results and reports stop status. The assistant dispatches work and runs the declared verification commands.
+
+#### Source Files
+
+See [`loop-mode/loop-mode.md`](loop-mode/loop-mode.md) for the contract, command and runner details.
 
 ---
 

@@ -1,0 +1,22 @@
+{
+  "level": "1",
+  "specFolder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/008-teachings-build",
+  "description": "Phase 8: teachings-build",
+  "keywords": [
+    "phase",
+    "teachings-build"
+  ],
+  "lastUpdated": "2026-12-11T00:05:30.462Z",
+  "specId": "008",
+  "folderSlug": "teachings-build",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "002-graph-engineering",
+    "008-dynamic-loop-mode"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "11-12-26_01-05__claimed-the-007-008-handoff-a-fresh-opus-high.md"
+  ]
+}

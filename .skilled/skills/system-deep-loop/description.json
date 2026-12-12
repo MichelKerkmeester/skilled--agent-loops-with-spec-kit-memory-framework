@@ -1,12 +1,14 @@
 {
   "name": "system-deep-loop",
-  "description": "Unified deep-loop parent hub: the single advisor-routable home for active deep-loop personas, routing to two modes across two workflow families over a nested runtime/ infrastructure layer (formerly the separate deep-loop-runtime skill, merged 2026-07-08). research (outward web+code iterative investigation \u2192 research/ artifacts), review (iterative review loop \u2192 P0/P1/P2 findings + verdict). The hub holds no per-mode convergence, state, or synthesis logic; each mode keeps its own contract in its packet and is reachable via its /deep:* command and native agent.",
-  "version": "2.2.2.0",
+  "description": "Unified deep-loop parent hub: the single advisor-routable home for active workflows, routing to three modes: research (outward web+code iterative investigation \u2192 research/ artifacts), review (iterative review loop \u2192 P0/P1/P2 findings + verdict), and loop (bounded, verified goal-driven workflow execution). Research and review use nested runtime/ infrastructure; each mode keeps its own contract in its packet and is reachable through its /deep:* command where one is declared.",
+  "version": "2.3.0.3",
   "importance_tier": "high",
   "keywords": [
     "system-deep-loop",
     "deep-loop-workflows",
     "deep-loop",
+    "dynamic-loop",
+    "loop-contract",
     "deep-research",
     "deep-review",
     "autoresearch",

@@ -1,0 +1,119 @@
+# Deep Loop Presentation Contract
+
+Presentation source of truth for `/deep:loop`. The router `loop.md` owns mode selection and asset loading. `deep-loop.yaml` owns execution. This file owns the visible prompts, the approval display and the result displays.
+
+## 1. STARTUP PRESENTATION
+
+For `:confirm` or no suffix, the consolidated prompt below is the first visible response. Ask every applicable question once, then wait.
+
+For `:auto`, show no prompt. Resolve setup from the table below. Ask a targeted question only for a field the table cannot fill.
+
+### Auto Resolution Table
+
+| Field | Required | Default | Targeted-ask when |
+|-------|----------|---------|-------------------|
+| situation | Yes | none | `$ARGUMENTS` holds nothing besides the mode suffix and flags |
+| spec_folder | Yes | the `--spec-folder` value, else the Gate 3 answer | neither is present |
+| execution_mode | Yes | the attached suffix | never in `:auto` |
+
+### Consolidated Prompt Template
+
+```text
+Deep loop setup
+1. Situation: what should this loop finish? One sentence.
+2. Owning spec folder: A) <detected folder>  B) another folder: <path>  C) a new packet
+3. Execution mode: A) :confirm, show the drafted loop and wait  B) :auto, start after the contract check passes
+Reply: "<situation>; A; A"
+```
+
+A loop lives in a packet, so the folder question has no skip option. Omit question 1 when the gate already bound the situation, and question 3 when a suffix is attached.
+
+### Auto Fail-Fast Display
+
+```text
+Deep loop cannot start: <field> is not resolved.
+STATUS=FAIL ERROR="<field> missing"
+```
+
+## 2. DASHBOARD / CHECKPOINT LAYOUT
+
+### Approval Display
+
+In `:confirm`, show the drafted `Loop:` row from `goal.md`, then the complete `loop.md`, then ask:
+
+```text
+Start round one of this loop? A) approve  B) edit the loop first  C) cancel
+```
+
+### Round Line
+
+After each `loop.cjs next`, print one line with the values it returned:
+
+```text
+Round <round>: <count of ready items> ready, stop=<stop>
+```
+
+## 3. RESULTS DISPLAY
+
+Print the values `loop.cjs status` returned. Never derive or round them.
+
+### Success
+
+Use this when `stop` is `done`.
+
+```text
+Deep loop finished
+Stop: <stop>  Reason: <reason>
+Round: <round>  Cap: <cap>  Items: <items_done>/<items_total>
+Findings: <findings>
+STATUS=OK STOP=<stop>
+```
+
+### Stopped With Open Findings
+
+Use this when `stop` is `no_progress` or `capped` and `findings` shows open P0 or P1.
+
+```text
+Deep loop stopped before it finished
+Stop: <stop>  Reason: <reason>
+Open items: <open_items>
+Open findings, kept as follow-ups: <findings>
+No-progress exit taken: <the action the goal.md Loop row declares>
+STATUS=FAIL ERROR="stopped at <stop> with open findings"
+```
+
+### Failure
+
+Use this when a runner command exits 1 or `stop` is `blocked`.
+
+```text
+Deep loop blocked
+Refusal: <errors array, or the failed item and its note>
+Repair: <the contract or binding to fix; after the operator approves an edited contract, loop.cjs rebind>
+STATUS=FAIL ERROR="<first error>"
+```
+
+### Cancelled
+
+```text
+Deep loop cancelled before round one.
+STATUS=CANCELLED ACTION=cancelled
+```
+
+## 4. EXAMPLES
+
+```text
+/deep:loop:confirm "fix the open review findings, one worker per finding" --spec-folder=specs/<track>/<packet>
+/deep:loop:auto "rotate a read-only review over the runner, the docs and the routing until a round finds no P0 or P1"
+/deep:loop "build the three migration steps in order, each checked by its own test"
+```
+
+## 5. NEXT-STEP SUGGESTIONS
+
+| Condition | Suggested Command | Reason |
+|-----------|-------------------|--------|
+| `stop` is `done` | `/speckit:save` | Record the loop result in the packet's continuity |
+| Stopped with open findings | `/deep:loop:confirm` with the follow-ups as the situation | The open findings need their own bounded loop |
+| The runner refused the contract | `/deep:loop:confirm` | Review the repaired loop before round one |
+
+End an interactive run with one next-step prompt.

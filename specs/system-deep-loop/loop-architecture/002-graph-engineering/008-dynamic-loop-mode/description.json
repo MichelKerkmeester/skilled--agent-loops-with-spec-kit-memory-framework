@@ -1,0 +1,30 @@
+{
+  "level": "2",
+  "specFolder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode",
+  "description": "`system-deep-loop` offers two fixed loop modes, `research` and `review`, each with a large pre-defined workflow",
+  "keywords": [
+    "system-deep-loop",
+    "offers",
+    "two",
+    "loop",
+    "modes",
+    "research",
+    "review",
+    "large",
+    "pre-defined",
+    "workflow"
+  ],
+  "lastUpdated": "2026-12-11T17:50:43.691Z",
+  "specId": "008",
+  "folderSlug": "dynamic-loop-mode",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "002-graph-engineering"
+  ],
+  "memorySequence": 2,
+  "memoryNameHistory": [
+    "10-12-26_23-56__manual-context-save.md",
+    "11-12-26_06-13__running-a-10-iteration-deep-review-of-the-whole.md"
+  ]
+}

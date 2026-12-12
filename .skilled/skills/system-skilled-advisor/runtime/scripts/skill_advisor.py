@@ -2952,6 +2952,15 @@ GENERATED_COMMAND_BRIDGES = {
         "owner_mode": "sk-create-with-human-voice",
         "routing_enabled": False,
     },
+    "command-deep-loop": {
+        "description": "",
+        "slash_markers": ["/deep:loop"],
+        "inventory_id": "command-deep-loop",
+        "command": "/deep:loop",
+        "skill_id": "system-deep-loop",
+        "owner_mode": "loop",
+        "routing_enabled": False,
+    },
     "command-design-chart": {
         "description": "",
         "slash_markers": ["/design:chart"],

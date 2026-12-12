@@ -54,7 +54,7 @@ interface OfferCase {
   readonly servedReviewKept?: boolean;
   readonly typedRunsKept?: readonly string[];
   readonly readOnlyRunKept?: 'review' | 'research';
-  readonly servedRun?: 'review' | 'research' | 'none';
+  readonly servedRun?: 'review' | 'research' | 'loop' | 'none';
   readonly doctorWithheld?: boolean;
 }
 
@@ -86,7 +86,7 @@ function followsLoopName(prompt: string, word: string): boolean {
 const REVIEW_ROUTE = { action: 'route', selectionKind: 'single', targets: [{ workflowMode: 'review' }] };
 const typedCases = cases.filter((entry) => entry.typedReviewKept !== undefined);
 const multiTypedCases = cases.filter((entry) => entry.typedRunsKept !== undefined);
-const LOOP_COMMANDS = { review: '/deep:review', research: '/deep:research' } as const;
+const LOOP_COMMANDS = { review: '/deep:review', research: '/deep:research', loop: '/deep:loop' } as const;
 const doctorCases = cases.filter((entry) => entry.doctorWithheld !== undefined);
 const readOnlyCases = cases.filter((entry) => entry.readOnlyRunKept !== undefined);
 const servedCases = cases.filter((entry) => entry.servedRun !== undefined);
@@ -215,7 +215,7 @@ describe('deep-loop offer cases', () => {
   it('answers the served column explicitly', () => {
     const answered = cases.filter((entry) => 'servedRun' in entry);
     expect(answered.length).toBeGreaterThan(0);
-    for (const entry of answered) expect(['review', 'research', 'none'], entry.id).toContain(entry.servedRun);
+    for (const entry of answered) expect(['review', 'research', 'loop', 'none'], entry.id).toContain(entry.servedRun);
   });
 
   // A plural loop name is an ask for the run as well as for the loop, so the

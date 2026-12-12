@@ -82,7 +82,20 @@
     "review target",
     "this research run",
     "multi-round research",
-    "iterative research"
+    "iterative research",
+    "deep-loop",
+    "deep loop mode",
+    "/deep:loop",
+    "dynamic loop",
+    "loop mode",
+    "bounded loop",
+    "loop contract",
+    "loop.md",
+    "build a loop",
+    "on the fly loop",
+    "rotation loop",
+    "graph loop",
+    "verified loop"
   ],
   "derived": {
     "trigger_phrases": [
@@ -101,7 +114,20 @@
       "deep-review",
       "convergence review",
       "deep-review wave",
-      "release readiness"
+      "release readiness",
+      "deep-loop",
+      "deep loop mode",
+      "/deep:loop",
+      "dynamic loop",
+      "loop mode",
+      "bounded loop",
+      "loop contract",
+      "loop.md",
+      "build a loop",
+      "on the fly loop",
+      "rotation loop",
+      "graph loop",
+      "verified loop"
     ],
     "key_topics": [
       "system-deep-loop",

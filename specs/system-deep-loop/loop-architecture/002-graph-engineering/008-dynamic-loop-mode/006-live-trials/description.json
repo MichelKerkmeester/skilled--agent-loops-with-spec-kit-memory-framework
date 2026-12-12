@@ -1,0 +1,30 @@
+{
+  "level": "1",
+  "specFolder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/006-live-trials",
+  "description": "A contract that has only seen synthetic fixtures may not fit real loops, which is the failure the research warned about",
+  "keywords": [
+    "contract",
+    "only",
+    "seen",
+    "synthetic",
+    "fixtures",
+    "fit",
+    "real",
+    "loops",
+    "failure",
+    "research",
+    "warned",
+    "about"
+  ],
+  "lastUpdated": "2026-12-11T09:25:36.574Z",
+  "specId": "006",
+  "folderSlug": "live-trials",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "002-graph-engineering",
+    "008-dynamic-loop-mode"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

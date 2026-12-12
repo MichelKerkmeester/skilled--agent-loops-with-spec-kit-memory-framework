@@ -313,7 +313,11 @@ function attachedFamilyTally(byFamily, command) {
 }
 
 function readHeadSha(workspaceRoot) {
-  const spawned = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: workspaceRoot, encoding: 'utf8' });
+  const spawned = spawnSync(
+    'git',
+    ['-c', 'core.fsmonitor=false', 'rev-parse', '--short', 'HEAD'],
+    { cwd: workspaceRoot, encoding: 'utf8' },
+  );
   return spawned.status === 0 ? spawned.stdout.trim() : 'unknown';
 }
 

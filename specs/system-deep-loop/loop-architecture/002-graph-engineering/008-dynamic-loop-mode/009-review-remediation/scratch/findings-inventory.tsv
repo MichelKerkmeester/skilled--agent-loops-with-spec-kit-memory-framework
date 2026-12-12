@@ -1,0 +1,106 @@
+DR	R1-P1-001	P1	.skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:625	Rotation stop ignores non-repeat items that depend on a repeat item; status reports done while a declared item never ran
+DR	R2-P1-001	P1	.skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:70	Runner and goal lint accept different Loop-row cap wording in both directions
+DR	R5-P1-001	P1	.dsh/SYNC.md:38	/deep:loop has no prompt stub in the dsh and Vibe runtime mirrors; both mirror drift checks fail
+DR	R9-P1-001	P1	.skilled/skills/system-deep-loop/hub-router.json:45	loop-aliases keyword deep-loop matches the hub's own name; hub-only prompts route to loop instead of defer
+DR	R1-P2-001	P2	.skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:180	check accepts duplicate repeat ids and areas the contract says must appear once
+DR	R1-P2-002	P2	.skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md:80	Contract field table says findings on every rotation record; runner writes null for failed, repaired and non-repeat rows
+DR	R1-P2-003	P2	.skilled/skills/system-deep-loop/deep-loop/SKILL.md:52	deep-loop SKILL.md states old per-shape after rules removed by the shape-rule consolidation
+DR	R2-P2-001	P2	.skilled/commands/deep/assets/deep-loop.yaml:52	finding_counts asks for a failed row with a note but record template has no --note slot and failed rule covers only nonzero verify
+DR	R3-P2-001	P2	.skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:739	record --status verified accepts any --verify-cmd; item closes on a command other than its declared or repaired verify
+DR	R3-P2-002	P2	.skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:752	approved loop.md/goal.md not pinned; every runner call re-reads them so an executor can rewrite verify or cap mid-loop
+DR	R3-P2-003	P2	.skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:813	dangling symlinked loop-state.jsonl creates the target outside the packet
+DR	R3-P2-004	P2	.skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:478	git-fallback binding uses unresolved path while git branch uses realpath; same packet via two paths refused
+DR	R3-P2-005	P2	.skilled/commands/deep/assets/deep-loop.yaml:53	{spec_folder} interpolated unquoted into all four runner commands; quoting_rule omits it
+DR	R4-P2-001	P2	specs/system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/spec.md:94	Parent phase map and child spec status still read Pending/Draft for shipped phases
+DR	R4-P2-002	P2	.skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md:96	Contract record synopsis omits --p0/--p1/--fixed the runner requires for verified rotation repeat records
+DR	R4-P2-003	P2	.skilled/skills/system-deep-loop/manual-testing-playbook/manual-testing-playbook.md:36	Playbook coverage note names hub version 2.3.0.0 after 2.3.0.1 scenario changes
+DR	R5-P2-001	P2	.skilled/skills/system-deep-loop/manual-testing-playbook/loop-mode/rotation-stop-status.md:88	LM-004 closes inspect with --verify-cmd true instead of its declared verify, encoding R3-P2-001 behavior as expected
+DR	R5-P2-002	P2	.skilled/skills/system-deep-loop/feature-catalog/loop-mode/loop-mode.md:34	Loop-mode catalog entry omits deep-loop.yaml, the workflow that owns dispatch and verification rules
+DR	R6-P2-001	P2	.skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:813	Runner catch-all discards the error; I/O failures and code bugs read as a contract refusal (exit 1)
+DR	R6-P2-002	P2	.skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:828	check has its own hand-rolled arg parser and error mapping beside parseRunnerArgs
+DR	R6-P2-003	P2	.skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:651	getStatus progress count has two branches computing the same value
+DR	R6-P2-004	P2	.skilled/skills/system-deep-loop/deep-loop/scripts/tests/loop.test.cjs:59	Runner tests never exercise error paths (invalid JSON, integer validation, catch-all) or the non-git binding
+DR	R6-P2-005	P2	.skilled/commands/deep/assets/deep-loop.yaml:75	step_report asks the AI to derive open items status never prints; prose rule diverges from runner per-area rule
+DR	R6-P2-006	P2	.skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:13	Loop-row patterns copied between runner and goal lint with comment-only coupling; shape token already diverged
+DR	R6-P2-007	P2	.skilled/skills/system-deep-loop/deep-loop/SKILL.md:59	deep-loop SKILL.md run cycle (status after every record) differs from deep-loop.yaml (loop on next.stop)
+DR	R7-P2-001	P2	.skilled/commands/deep/assets/deep-loop.yaml:38	State-binding refusal has no documented repair; a moved or re-created worktree blocks the loop permanently
+DR	R8-P2-001	P2	.skilled/commands/deep/assets/deep-loop.yaml:75	No workflow step carries out the declared no-progress exit and status prints no finding counts; capped or no_progress close reports zero ope
+SA	BAT-07	P0	:	S15-ci-contract-drift failed (exit 2).
+SA	BAT-08	P0	:	S15-ci-divergence-ratchet failed (exit 1).
+SA	BAT-09	P0	:	S15-ci-deep-loop-admission failed (exit 1).
+SA	BAT-03	P0	:	S7-skill-graph-freshness failed (exit 1).
+SA	BAT-04	P0	:	S7-compiled-route-guard failed (exit 1).
+SA	BAT-05	P0	:	S7-compiled-route-admission failed (exit 1).
+SA	BAT-06	P0	:	S9-command-catalog failed (exit 1).
+SA	A-1	P1	.skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:625	In a rotation, a non-repeat item that depends on the last repeat item never runs and status still reports done: getReadyItems (699) checks t
+SA	D-4	P1	.vibe/prompts/deep-loop.md:1	The new command has no Mistral Vibe pointer stub; sync-prompts-vibe.cjs --check runs in CI. Fix: run sync-prompts-vibe.cjs.
+SA	D-5	P1	.dsh/prompts/deep-loop.md:1	The new command has no DeepSeek Harness pointer stub; sync-prompts-dsh.cjs --check runs in CI. Fix: run sync-prompts-dsh.cjs.
+SA	K-1	P1	.dsh/skills/deep-loop:1	The new deep-loop packet has no per-leaf skill link in the DeepSeek Harness or Mistral Vibe skill mirrors. Both mirrors carry deep-research 
+SA	A-2	P1	.skilled/commands/deep/assets/compiled/deep-review.contract.markdown:1	S15-ci-contract-drift was caused by this change: compiled deep-review and deep-research contracts record source digests for mode-registry.js
+SA	A-3	P1	.skilled/skills/system-deep-loop/hub-router.json:45	The loop-aliases keyword deep-loop matches inside the hub name, so SC-004 drifts to clarify and rr-iter3-132 routes to system-deep-loop. Rem
+SA	A-4	P1	.skilled/skills/system-skilled-advisor/runtime/tests/parity/fixtures/local-native-approved-divergences.json:455	S15-ci-divergence-ratchet fails because ledger entry rr-iter3-132 no longer diverges: the new deep-loop trigger routes 'Review the deep-loop
+SA	A-5	P1	.skilled/skills/system-deep-loop/manual-testing-playbook/loop-mode/single-writer-next.md:27	LM-002, LM-003 and LM-004 prompts match no loop-aliases keyword and silently defer, failing S15-ci-deep-loop-admission. Fix: reword the prom
+SA	K-3	P1	.skilled/skills/system-deep-loop/runtime/scripts/check-documentation-drift.cjs:372	runChecks hardcodes 'if (counts.families !== 2)'. The registry now has three packets (deep-research, deep-review, deep-loop), so the checker
+SA	B-1	P1	.skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md:14	Battery failure confirmed and caused by this change: the new reference has no OVERVIEW section and none of its H2s are numbered, unlike the 
+SA	B-3	P1	.skilled/skills/system-deep-loop/deep-loop/SKILL.md:52	The packet SKILL.md still teaches the removed shape rule (list has no dependencies, graph needs one). loop-contract.md:34 and checkPacket al
+SA	C-1	P1	.skilled/skills/system-deep-loop/README.md:178	This change caused the S5-readme-references failure. It added three allow-ref markers to the readme-check block, and none of them suppresses
+SA	D-3	P1	.skilled/skills/system-skilled-advisor/runtime/lib/command-attach.ts:41	The change adds /deep:loop to command-metadata.json and mode-registry.json but never regenerated the command-bridge projection: MODE_COMMAND
+SA	K-2	P1	.skilled/skills/system-spec-kit/shared/gate-3-classifier.ts:197	The classifier lists /deep:research and /deep:review in RESUME_TRIGGERS but has no /deep:loop entry. The existing 'deep-loop' phrase does no
+SA	PRB-01	P1	:	Probe P01 "Build a bounded work loop for this packet that runs each fix in order and verifies it before moving on" expected system-deep-loop
+SA	PRB-02	P1	:	Probe P04 "Run loop.cjs next on my packet and dispatch the ready items to assistants one writer at a time" expected system-deep-loop/loop; t
+SA	D-6	P1	.skilled/commands/README.txt:27	The commands index group row still says deep holds 2 commands; the folder holds 3 (S9-command-catalog CI failure).
+SA	D-7	P1	.skilled/commands/README.txt:178	The Deep Commands table lists only /deep:research and /deep:review, so the catalog check reports /deep:loop not listed.
+SA	A-6	P2	.skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs:180	parseRepeatLine never rejects duplicate items or areas though the contract says each must appear once; 'repeat: inspect over x, x' passes ch
+SA	A-7	P2	.skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:316	Lint accepts the cap on any Decisions or Completion line in 'at most N' style; loop.cjs requires it on the Loop row in 'N <unit>' style. Key
+SA	A-8	P2	.skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:284	The readLoopCapFindings doc comment still says it flags only zero-P0/P1 loops; it now also flags Loop: list|rotation|graph rows.
+SA	D-12	P2	AGENTS.md:90	Inferred: the Gate 4 tiebreaker names only /deep:research and /deep:review; /deep:loop is a new iterating /deep:* command that may tie with 
+SA	K-4	P2	specs/system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/spec.md:93	The parent phase map and the child specs disagree on status, and neither matches the shipped code. The map marks 001 Complete and 002-008 Pe
+SA	B-4	P2	.skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md:56	The Loop-row paragraph describes the runner's cap grammar, not the lint's: 'Cap: 3 rotations' passes loop.cjs check but gets a blocking loop
+SA	B-5	P2	.skilled/skills/sk-doc/sk-create-goal/SKILL.md:74	SKILL.md, README.md:156 and scripts/README.md:20,54 still say loop_cap means only a zero-P0/P1 review loop; the lint now also blocks Loop: l
+SA	B-6	P2	.skilled/skills/system-deep-loop/SKILL.md:65	Lines 65, 124 and 150 still say every mode consumes runtime/; the Backend section and loop.cjs (node built-ins only) say only research and r
+SA	B-7	P2	.skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md:96	The record synopsis leaves out --p0, --p1 and --fixed, which the next sentence requires for a verified rotation repeat-item row.
+SA	B-8	P2	.skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md:80	The state-field table says findings is an object on every rotation record; the runner writes it only when a count flag is passed (loop.cjs:7
+SA	B-9	P2	.skilled/skills/system-deep-loop/README.md:81	The redrawn How It Works diagram is misaligned: the deep-research cell is one column wider than the other 12-wide boxes.
+SA	BAT-01	P2	.skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md:	S2-validate-document failed for .skilled/skills/system-deep-loop/deep-loop/references/loop-contract.md (exit 1).
+SA	B-10	P2	.skilled/skills/system-deep-loop/feature-catalog/feature-catalog.md:37	Current Reality gives only the research/review backend; the loop mode is custom with runtimeLoopType null.
+SA	B-11	P2	.skilled/skills/system-deep-loop/feature-catalog/loop-mode/loop-mode.md:36	The implementation source table leaves out the workflow asset deep-loop.yaml (and deep-loop/ROUTER.md).
+SA	B-12	P2	.skilled/skills/system-deep-loop/manual-testing-playbook/manual-testing-playbook.md:36	Coverage note pins 2.3.0.0; the hub is 2.3.0.1.
+SA	B-13	P2	.skilled/skills/system-deep-loop/manual-testing-playbook/manual-testing-playbook.md:232	Category count is 7 but sections 6 and 8 list 6.
+SA	B-14	P2	.skilled/skills/system-deep-loop/manual-testing-playbook/manual-testing-playbook.md:204	Section 7 still says 11 manual scenarios; the total is 16 including 4 runner scenarios.
+SA	B-15	P2	.skilled/skills/system-deep-loop/manual-testing-playbook/manual-testing-playbook.md:28	Canonical package artifacts list gained loop-mode/ but still omits write-containment/ (pre-existing gap left in place).
+SA	B-16	P2	.skilled/skills/system-deep-loop/manual-testing-playbook/loop-mode/check-contract-shape.md:68	LM-001, LM-002 and LM-004 fixtures still use git diff --check as verify (check-contract-shape.md:68,84; single-writer-next.md:64-65; rotatio
+SA	BAT-02	P2	:	S5-readme-references failed (exit 1).
+SA	C-2	P2	README.md:606	Root command count stale: 50 commands ship, README says forty-nine.
+SA	C-3	P2	README.md:612	The Deep command group still lists two commands and leaves out /deep:loop.
+SA	C-4	P2	README.md:290	Root skill entry gives system-deep-loop two modes over one shared runtime; the hub now has three and loop does not use runtime/.
+SA	C-5	P2	README.md:258	The Deep Research And Deep Review section says the hub README describes both modes; it now describes three.
+SA	C-6	P2	README.md:772	The Core systems link for the Deep Loop README leaves out the loop mode.
+SA	C-10	P2	.skilled/skills/system-deep-loop/deep-loop/changelog/v1.0.0.0.md:34	check_changelog_shape.py fails all three new entries: deep-loop v1.0.0.0 glance tag names no section and lacks How It Was Checked and the sp
+SA	C-11	P2	.skilled/changelog/skilled/v4.2.1.0.md:1	No root release note mentions /deep:loop; v4.2.1.0 is already tagged, so the next release notes need a Deep Loop entry.
+SA	C-8	P2	.skilled/skills/sk-doc/sk-create-goal/changelog/v1.4.7.0.md:1	sk-create-goal changes user-visible lint behavior but stays at 1.4.7.0 with no new changelog entry; needs v1.4.8.0.
+SA	C-9	P2	.skilled/changelog/system-deep-loop:1	The hub changelog folder has no link for the new deep-loop packet; add deep-loop -> ../../skills/system-deep-loop/deep-loop/changelog.
+SA	D-10	P2	.skilled/skills/system-deep-loop/graph-metadata.json:86	13 new loop trigger phrases were added without recompiling skill-graph.json, so SIGNAL DRIFT lists system-deep-loop (the cli-external-orches
+SA	D-9	P2	.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-deep-loop/manifest.json:1	The runtime manifest was re-minted but the authored copy under specs/sk-doc/z_archive/.../013-live-activation/activation/system-deep-loop/ma
+SA	D-11	P2	.skilled/skills/system-deep-loop/graph-metadata.json:86	3 of 7 pre-metadata probes miss system-deep-loop as top-1: 'bounded work loop' and 'Run loop.cjs next' go to system-spec-kit, and 'Record th
+SA	D-8	P2	.skilled/commands/README.txt:76	The directory tree under deep/ lists research.md and review.md but not loop.md.
+SA	K-5	P2	.skilled/agents/orchestrate.md:140	These files sit outside the surface map and no lane reviewed them, but they still enumerate the deep commands as exactly two. orchestrate.md
+DA	L2-1	P1	.skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md:56	The doc says the Loop row's round cap is 'a number before `rounds`, `rotations`, `cycles`, `passes` or `generations`', and that goal lint bl
+DA	L3-1	P1	.skilled/skills/system-deep-loop/manual-testing-playbook/runtime-and-backend/external-adapter.md:17	RB-004 says the backendKind discriminator currently enumerates exactly one value, runtime-loop-type, expects the distinct set {runtime-loop-
+DA	L3-2	P1	.skilled/skills/system-deep-loop/ROUTER.md:45	ROUTER.md says the unqualified phrase deep loop names no mode and falls back to the hub default (disambiguation). hub-router.json:45 lists d
+DA	L4-1	P1	README.md:290	The README says system-deep-loop has two modes, deep research and deep review. The mode registry lists a third mode, loop, with packet deep-
+DA	L4-2	P1	README.md:612	The Deep command group lists only /deep:research and /deep:review. It leaves out /deep:loop, which ships as .skilled/commands/deep/loop.md w
+DA	BAT-01	P1	:	D2-contract-drift failed (exit 2).
+DA	C-1	P2	README.md:280	The skills section still says the nine parent hubs hold '47 modes in all'. The registries now hold 48, because system-deep-loop/mode-registr
+DA	L1-1	P2	.cursor/rules/skill-routing.md:15	This is the only line that routes to the system-deep-loop hub, and its trigger list is out of date. It names "Deep research, deep review, it
+DA	L2-2	P2	.skilled/skills/system-deep-loop/feature-catalog/feature-catalog.md:37	Current Reality gives backendKind only as `runtime-loop-type` (research/review) and describes runtimeLoopType only as the convergence key. T
+DA	L2-3	P2	.skilled/skills/.state/loop-guard/README.md:60	The Related Skill Workflow section says system-deep-loop routes deep research and deep review workflows, and that the research and review mo
+DA	L3-3	P2	.skilled/skills/system-deep-loop/SKILL.md:65	SKILL.md lines 65, 124 and 150 say runtime/ is consumed by every mode. The loop runner loop.cjs loads only node:fs, node:path and node:child
+DA	L3-4	P2	.skilled/skills/system-deep-loop/manual-testing-playbook/manual-testing-playbook.md:36	The coverage note says version 2.3.0.0; mode-registry.json:3, hub-router.json:3 and SKILL.md carry 2.3.0.1.
+DA	L3-5	P2	.skilled/skills/system-deep-loop/manual-testing-playbook/manual-testing-playbook.md:37	The coverage note says the playbook exercises routing for the metadata-selected loop mode, but no scenario tests loop routing. LM-001..LM-00
+DA	L3-6	P2	.skilled/skills/system-deep-loop/manual-testing-playbook/manual-testing-playbook.md:92	The loop runner probe `loop.cjs <check|next|record|status> --packet <dir>` fails for record, which requires --item and --status (loop.cjs:40
+DA	L3-7	P2	.skilled/skills/system-deep-loop/manual-testing-playbook/manual-testing-playbook.md:204	The automation gap names 11 manual scenarios; line 230 totals 16 including 4 runner scenarios, so 11 matches neither count.
+DA	L3-8	P2	.skilled/skills/system-deep-loop/manual-testing-playbook/manual-testing-playbook.md:232	The directory gives Categories: 7, but sections 6 and 8 list six categories.
+DA	L4-3	P2	README.md:606	The command total of 49 counts Deep as 2. The current tree has 50 commands: speckit 8, create 13, deep 3, design 3, prompt 1, bots 4 and doc
+DA	L4-4	P2	README.md:33	The README counts 47 modes across the nine parent hubs. The mode registries now hold 48 (1+8+3+6+5+3+15+3+4), because system-deep-loop/mode-
+DA	L4-5	P2	README.md:258	The Deep Research And Deep Review section (lines 250-258) and the link text at line 772 ('deep research, deep review and the shared runtime'
+DA	L4-6	P2	.skilled/skills/system-spec-kit/README.md:153	The related-skills row says system-deep-loop 'Anchors research and review loops in a packet'. The hub's loop mode (/deep:loop, mode-registry

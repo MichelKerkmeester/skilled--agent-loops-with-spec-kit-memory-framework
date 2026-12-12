@@ -2,7 +2,7 @@
 name: system-spec-kit
 description: "Spec-folder workflow + context preservation: Levels 1-3+, validation, trigger-index, ripgrep retrieval. Required for file changes."
 allowed-tools: [Bash, Edit, Glob, Grep, Read, Task, Write]
-version: 2.18.0.0
+version: 2.18.0.1
 ---
 
 <!-- Keywords: spec-kit, speckit, documentation-workflow, spec-folder, template-enforcement, context-preservation, progressive-documentation, validation, trigger-index, retrieval-conventions, ripgrep-retrieval, continuity-writer, handover, opencode-goal, goal-plugin, active_goal, session-goal, importance-tiers -->
@@ -69,6 +69,7 @@ Each /speckit workflow runs its own strict gate after each doc-writing step.
 Then route continuity updates through `/speckit:save`.
 The template rule exempts workflow-owned deep-research packet markdown: `research/iterations/*.md`, `research/deep-research-*.md` and progressive `research/research.md` loop updates.
 `/deep:research` must run targeted strict validation after every `spec.md` mutation it performs.
+`/deep:loop` keeps `loop.md` and `loop-state.jsonl` beside `goal.md`. `loop.md` carries the standard frontmatter block so strict validation passes, and only `loop.cjs` writes `loop-state.jsonl`.
 @deep-research exclusively writes `research/research.md`. @debug exclusively writes `debug-delegation.md`.
 
 - `handover.md` stays in the canonical recovery ladder and is maintained through `/speckit:save` handover_state routing using the handover template for initial creation.

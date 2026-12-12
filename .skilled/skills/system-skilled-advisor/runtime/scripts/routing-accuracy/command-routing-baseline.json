@@ -1,42 +1,42 @@
 {
   "schemaVersion": 1,
   "capturedAt": "2026-10-11",
-  "capturedAtSha": "b080d8e0f69",
-  "corpusSha256": "sha256:51a9dec86cdbdffb49fdb5dfdd8f16cf4843edb4c5c03cca788c6ce22d52a478",
+  "capturedAtSha": "06dc6a4f585",
+  "corpusSha256": "sha256:114c5a8512e5dc121d011eb899a45aac4fe78c226e271caa7e4e64de810a5e1a",
   "bridgeCounts": {
-    "commandMetadata": 31,
+    "commandMetadata": 32,
     "doctorRoutes": 36,
-    "generated": 67,
+    "generated": 68,
     "typescriptActive": 51,
     "pythonActive": 57
   },
   "metrics": {
     "typed_recall_at_1": {
       "correct": 29,
-      "total": 49
+      "total": 50
     },
     "typed_reach_top3": {
       "correct": 33,
-      "total": 49
+      "total": 50
     },
     "plain_recall_at_1": {
       "tune": {
         "correct": 16,
-        "total": 52
+        "total": 53
       },
       "holdout": {
         "correct": 3,
-        "total": 49
+        "total": 50
       }
     },
     "plain_reach_top3": {
       "tune": {
         "correct": 19,
-        "total": 52
+        "total": 53
       },
       "holdout": {
         "correct": 4,
-        "total": 49
+        "total": 50
       }
     },
     "false_offer": {
@@ -66,6 +66,7 @@
     "/create:sk-skill",
     "/create:skill-parent",
     "/create:with-human-voice",
+    "/deep:loop",
     "/deep:research",
     "/deep:review",
     "/design:chart",
@@ -378,6 +379,25 @@
       }
     },
     "/create:with-human-voice": {
+      "typed": {
+        "rows": 1,
+        "top1": 0,
+        "top3": 0
+      },
+      "plain": {
+        "tune": {
+          "rows": 1,
+          "top1": 0,
+          "top3": 0
+        },
+        "holdout": {
+          "rows": 1,
+          "top1": 0,
+          "top3": 0
+        }
+      }
+    },
+    "/deep:loop": {
       "typed": {
         "rows": 1,
         "top1": 0,
@@ -1538,6 +1558,20 @@
       "top3": false,
       "offered": false
     },
+    "cmd-deep-loop-typed-01": {
+      "expected_command": "/deep:loop",
+      "top": "system-deep-loop",
+      "top1": false,
+      "top3": false,
+      "offered": false
+    },
+    "cmd-deep-loop-plain-tune-01": {
+      "expected_command": "/deep:loop",
+      "top": "system-deep-loop",
+      "top1": false,
+      "top3": false,
+      "offered": false
+    },
     "cmd-design-chart-typed-01": {
       "expected_command": "/design:chart",
       "top": "sk-design",
@@ -2173,32 +2207,32 @@
     "plain": {
       "tune": {
         "own": 16,
-        "attached": 16,
-        "combined": 32,
-        "total": 52
+        "attached": 17,
+        "combined": 33,
+        "total": 53
       },
       "holdout": {
         "own": 3,
         "attached": 2,
         "combined": 5,
-        "total": 49
+        "total": 50
       }
     },
     "plain_stages": {
       "tune": {
-        "total": 52,
+        "total": 53,
         "own": 16,
-        "ownerLed": 21,
-        "routed": 21,
-        "withCommand": 16,
-        "attached": 16,
+        "ownerLed": 22,
+        "routed": 22,
+        "withCommand": 17,
+        "attached": 17,
         "neither": 15
       },
       "holdout": {
-        "total": 49,
+        "total": 50,
         "own": 3,
-        "ownerLed": 6,
-        "routed": 3,
+        "ownerLed": 7,
+        "routed": 4,
         "withCommand": 2,
         "attached": 2,
         "neither": 40
@@ -2236,15 +2270,15 @@
       "deep": {
         "tune": {
           "own": 0,
-          "attached": 1,
-          "combined": 1,
-          "total": 2
+          "attached": 2,
+          "combined": 2,
+          "total": 3
         },
         "holdout": {
           "own": 0,
           "attached": 1,
           "combined": 1,
-          "total": 2
+          "total": 3
         }
       },
       "design": {
@@ -2338,9 +2372,9 @@
     },
     "typed": {
       "own": 29,
-      "attached": 19,
-      "combined": 48,
-      "total": 49
+      "attached": 20,
+      "combined": 49,
+      "total": 50
     },
     "typedRows": {
       "cmd-bots-create-typed-01": {
@@ -2461,6 +2495,13 @@
         "carried": "attached",
         "command": "/create:with-human-voice",
         "policy": "start"
+      },
+      "cmd-deep-loop-typed-01": {
+        "expected_command": "/deep:loop",
+        "top": "system-deep-loop",
+        "carried": "attached",
+        "command": "/deep:loop",
+        "policy": "ask"
       },
       "cmd-deep-research-typed-01": {
         "expected_command": "/deep:research",
@@ -2712,6 +2753,8 @@
       "cmd-create-with-human-voice-typed-01": "/create:with-human-voice",
       "cmd-doctor-deep-loop-plain-tune-01": "/doctor:deep-loop",
       "cmd-deep-review-plain-tune-01": "/deep:review",
+      "cmd-deep-loop-typed-01": "/deep:loop",
+      "cmd-deep-loop-plain-tune-01": "/deep:loop",
       "cmd-design-chart-typed-01": "/design:chart",
       "cmd-design-chart-plain-tune-01": "/design:chart",
       "cmd-design-diagram-typed-01": "/design:diagram",

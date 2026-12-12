@@ -30,7 +30,7 @@ Built for Claude Code, Codex, OpenCode, Pi Agent, Devin, Cursor CLI, DeepSeek Ha
 - **Session Handover** - endless sessions: near the context limit, the work moves to a fresh session in the same terminal, which keeps the goal, the session name, the running command, the launch flags and, except on Vibe, the model
 - **Autonomous Deep Loops** - research and review loops that run unattended and stop only when their own evidence says done
 - **CLI Orchestration** - hand work to another AI CLI on its own subscription, with any provider and model you have set up
-- **14 On-Demand Skills** - eight parent hubs with 46 modes, plus standalone skills for specs, git and prompts
+- **14 On-Demand Skills** - eight parent hubs with 47 modes, plus standalone skills for specs, git and prompts
 - **25 Shared Hooks** - session handover, goals, routing, quality checks, git and secret guards, running in all eight runtimes through one thin adapter each
 - **11 Specialized Agents** - focused roles for implementation, review, research, docs, design and orchestration
 - **17 Doctor Commands** - install Skilled in your own project, check the setup and keep it current
@@ -255,7 +255,9 @@ Each pass runs in a fresh context against state kept on disk. A script, not the 
 
 Two opt-in flags let a loop reach further. `--depth-mode=expansive` keeps a frontier of sub-questions or sub-targets and turns a stop into another pass while one stays open, though never past the iteration cap or the run's duration budget. `--extend=N` reopens a finished single-executor run in the same session with room for N more passes, and `--extend-minutes=M` adds time. It keeps the stop policy the run was created with, so under the default policy it can re-stop at once: create a run you mean to extend with `--convergence-mode=off`, or add research inbox questions before you extend. A single-executor review can also track custom dimensions beside its four defaults, and a fan-out review lineage always reviews the four.
 
-A loop can also spread across several AI CLIs at once. Each executor runs its own lineage, and for a review the strictest verdict wins the merge. A pool caps how many lineages run at once. A stall watchdog stops a lineage that stops making progress, and a cost cap bounds what each one spends. The [Deep Loop README](.skilled/skills/system-deep-loop/README.md) describes both modes and the shared runtime.
+A loop can also spread across several AI CLIs at once. Each executor runs its own lineage, and for a review the strictest verdict wins the merge. A pool caps how many lineages run at once. A stall watchdog stops a lineage that stops making progress, and a cost cap bounds what each one spends. The [Deep Loop README](.skilled/skills/system-deep-loop/README.md) describes all three modes and the shared runtime.
+
+`/deep:loop` builds a smaller loop on the spot for the packet that owns the work. It writes a `Loop:` row in that packet's `goal.md` and an item table in `loop.md`. Its `loop.cjs` runner checks the contract, returns ready work and appends each result to `loop-state.jsonl`, and it does not use the shared runtime.
 
 ### CLI Orchestration
 
@@ -277,7 +279,7 @@ Updating works the same way as creating. Name the component and the change, and 
 
 ## 6. 🧰 SKILLS
 
-Fourteen skills ship with Skilled. Gate 2 loads one when the advisor matches it to a task. Eight of them are parent hubs. A hub holds several modes and routes each request to the mode that fits, 46 modes in all. The other six skills work on their own.
+Fourteen skills ship with Skilled. Gate 2 loads one when the advisor matches it to a task. Eight of them are parent hubs. A hub holds several modes and routes each request to the mode that fits, 47 modes in all. The other six skills work on their own.
 
 ### Parent Hubs
 
@@ -287,7 +289,7 @@ Fourteen skills ship with Skilled. Gate 2 loads one when the advisor matches it 
 
 **[sk-design](.skilled/skills/sk-design/SKILL.md)** turns one design identity into an artifact. Its three modes extract a measured style reference from a live site, draw a diagram and build a chart.
 
-**[system-deep-loop](.skilled/skills/system-deep-loop/README.md)** runs the autonomous loops over one shared runtime. Its two modes are deep research and deep review.
+**[system-deep-loop](.skilled/skills/system-deep-loop/README.md)** runs the autonomous loops. Its three modes are deep research and deep review, which share one runtime, and loop, which builds a bounded, verified loop with its own runner.
 
 **[system-cli-orchestration](.skilled/skills/system-cli-orchestration/README.md)** hands work to another AI CLI. Its eight modes are bridges to OpenCode, Claude Code, Codex, Cursor, Devin, Pi, DeepSeek Harness and Mistral Vibe.
 
@@ -595,13 +597,13 @@ Eleven agents own focused roles. Their source lives in the shared agents folder,
 
 ## 9. 💻 COMMANDS
 
-Forty-nine commands ship in seven groups in the [commands folder](.skilled/commands/). Each one is a Markdown file, and most hand their steps to a YAML workflow beside it.
+Fifty commands ship in seven groups in the [commands folder](.skilled/commands/). Each one is a Markdown file, and most hand their steps to a YAML workflow beside it.
 
 **Spec Kit (8).** `/speckit:complete`, `/speckit:plan`, `/speckit:implement`, `/speckit:resume`, `/speckit:save`, `/speckit:search`, `/speckit:handoff` and `/speckit:ai-council`. These run the spec workflow and its continuity, as [Everyday Workflows](#5--everyday-workflows) describes.
 
 **Create (13).** `/create:sk-skill`, `/create:skill-parent`, `/create:agent`, `/create:command`, `/create:readme`, `/create:changelog`, `/create:feature-catalog`, `/create:manual-testing-playbook`, `/create:goal`, `/create:benchmark`, `/create:diff`, `/create:repo-rule` and `/create:with-human-voice`. These scaffold or revise one kind of artifact to the sk-doc standards.
 
-**Deep (2).** `/deep:research` and `/deep:review` run the autonomous loops.
+**Deep (3).** `/deep:research` and `/deep:review` run the autonomous loops, and `/deep:loop` builds a bounded, verified loop for the packet that owns the work.
 
 **Design (3).** `/design:extract` measures a live site into a style reference. `/design:chart` builds a standalone HTML chart, and `/design:diagram` draws an HTML and SVG diagram.
 
@@ -761,7 +763,7 @@ It runs as a resident daemon behind one command-line front door, so every runtim
 
 - **[Spec Kit README](.skilled/skills/system-spec-kit/README.md)** - spec folders, templates, the validator and continuity
 - **[Skill Advisor README](.skilled/skills/system-skilled-advisor/README.md)** - the daemon-backed CLI and how routing scores a prompt
-- **[Deep Loop README](.skilled/skills/system-deep-loop/README.md)** - deep research, deep review and the shared runtime
+- **[Deep Loop README](.skilled/skills/system-deep-loop/README.md)** - deep research, deep review, the loop mode and the shared runtime
 - **[Doctor README](.skilled/skills/system-skilled-doctor/README.md)** - the setup commands and overlays for a vendored copy
 - **[Code Mode README](.skilled/skills/mcp-code-mode/README.md)** - external tools through one TypeScript interface
 

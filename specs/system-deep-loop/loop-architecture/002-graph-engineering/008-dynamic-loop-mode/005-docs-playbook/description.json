@@ -1,0 +1,29 @@
+{
+  "level": "1",
+  "specFolder": "system-deep-loop/loop-architecture/002-graph-engineering/008-dynamic-loop-mode/005-docs-playbook",
+  "description": "A wired mode with no catalog entry or playbook scenario cannot be tested by hand or found by a reader",
+  "keywords": [
+    "wired",
+    "mode",
+    "catalog",
+    "entry",
+    "playbook",
+    "scenario",
+    "cannot",
+    "tested",
+    "hand",
+    "found",
+    "reader"
+  ],
+  "lastUpdated": "2026-12-11T09:25:36.574Z",
+  "specId": "005",
+  "folderSlug": "docs-playbook",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "002-graph-engineering",
+    "008-dynamic-loop-mode"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}
