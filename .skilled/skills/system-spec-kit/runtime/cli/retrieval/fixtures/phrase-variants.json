@@ -1,5 +1,5 @@
 {
-  "manifestHash": "31a320da30bebe46e2d79fbdf624a9d391c8c46e57a9ae3dec7ce17069acc631",
+  "manifestHash": "e692d4df8cbff1839f9e7ae1493fb9cf62e889121b383188a2c6740a820fce77",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -48342,6 +48342,9 @@
     ],
     "durable write boundaries implementation": [
       "durable write boundaries implementation"
+    ],
+    "dynamic deep loops": [
+      "dynamic deep loops"
     ],
     "dynamic fan in implementation plan": [
       "dynamic fan-in implementation plan"

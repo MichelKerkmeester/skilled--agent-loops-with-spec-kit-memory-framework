@@ -8,7 +8,7 @@ trigger_phrases:
   - "loop mode"
   - "/deep:loop"
   - "deep-loop hub routing"
-version: 1.6.15.0
+version: 1.6.16.0
 ---
 
 # system-deep-loop
@@ -23,40 +23,52 @@ version: 1.6.15.0
 
 | Aspect | What it delivers |
 |---|---|
-| **Use it for** | Iterative research, iterative review or a bounded goal-driven workflow |
-| **Invoke with** | `Skill(system-deep-loop)` with a mode hint or `/deep:research`, `/deep:review` and `/deep:loop` |
-| **Works on** | Research topics, review targets and packet-owned workflow items |
-| **Produces** | Mode artifacts and state under the target spec folder, including loop contract and state files |
-
-### What It Does
-
-`system-deep-loop` routes three active workflow modes. A request for iterative investigation goes to the `deep-research/` packet, which writes `research/research.md` under the target spec folder. An iterative audit or release-readiness request goes to `deep-review/`, which writes `review/review-report.md` and returns a verdict. A bounded goal-driven workflow goes to `deep-loop/`, which keeps its contract and state beside the goal that owns the work. The research and review packets use the shared `runtime/` for executor config, prompt rendering, atomic state, the coverage graph and the frontier node store behind `--depth-mode=expansive`.
+| **Use it for** | A bounded, verified workflow loop, plus iterative research and iterative review |
+| **Invoke with** | `/deep:loop`, `/deep:research` and `/deep:review`, or `Skill(system-deep-loop)` with a mode hint |
+| **Works on** | Packet-owned workflow items with a verification command, research topics and review targets |
+| **Produces** | A checked loop contract and state log beside the owning goal, plus research and review artifacts under the target spec folder |
 
 ### The Loop Mode
 
-`/deep:loop` builds a bounded workflow from a `Loop:` decision in `goal.md` and an item table in `loop.md`. Its [contract](./deep-loop/references/loop-contract.md) defines list, rotation and graph shapes. The [runner](./deep-loop/scripts/loop.cjs) checks the contract, returns ready work, records results in `loop-state.jsonl` and reports stop status. The assistant dispatches work and runs each item's verification command.
+The dynamic loop mode is the hub's lead workflow. `/deep:loop` turns a situation into a bounded, verified loop beside the goal that owns the work. The command is a thin router that resolves the owning packet, loads the loop contract and follows the workflow. A `Loop:` row in the `goal.md` Decisions table declares the shape, the cap and the no-progress exit. A `loop.md` table beside it declares every item with six columns: `id`, `after`, `executor`, `mutates`, `evidence bar` and `verify`.
+
+A `list` runs each item once in dependency order and completes when every item is verified. A `rotation` repeats a set of items over named areas, round by round. It reports `done` when the last completed rotation has no P0 or P1 findings and every non-repeat item is verified. It reports `no_progress` when the last completed rotation fixed nothing and P0 or P1 findings remain, and `capped` when completed rotations reach the cap. A `graph` runs items with `after` dependencies and completes when every item is verified. Every shape may use `after` edges. A rotation adds a repeat line naming its items and areas, and a list or graph must not carry one.
+
+The [runner](./deep-loop/scripts/loop.cjs) owns the loop mechanics:
+
+- `check` validates the goal row and the table before any work runs.
+- `next` returns the round, the ready items and the stop value. It returns at most one ready item that mutates files, so one writer changes the worktree at a time.
+- `record` appends each result to `loop-state.jsonl`. A verified row must carry the verification command that ran and exit code 0.
+- `status` reports the shape, the cap, the round, completed and open items, findings and one stop value. It reports `continue` while work remains and `done`, `blocked`, `no_progress` or `capped` when the loop ends.
+- `rebind` re-approves an edited contract or a moved packet after operator approval.
+
+The assistant does the work. It dispatches ready items, runs each item's verify command and inspects the evidence, and the runner never dispatches an assistant or runs a verification command. Every state row stays bound to its packet and worktree. `/deep:loop` runs in `:auto` or `:confirm`. When its arguments name no situation, it asks for one instead of inferring it from context.
 
 One-shot retrieval belongs to `@context`. Implementation planning belongs to `/speckit:plan`. A single-pass review belongs to the code-review mode in `sk-code`.
 
+### What It Does
+
+`system-deep-loop` routes three active workflow modes and leads with the dynamic loop mode above. A request for iterative investigation goes to the `deep-research/` packet, which writes `research/research.md` under the target spec folder. An iterative audit or release-readiness request goes to `deep-review/`, which writes `review/review-report.md` and returns a verdict. The research and review packets use the shared `runtime/` for executor config, prompt rendering, atomic state, the coverage graph and the frontier node store behind `--depth-mode=expansive`.
+
 ### Why This Skill Exists
 
-Research discovers sources. Review converges findings. A workflow loop orders tasks and checks progress. The three mode packets keep those contracts separate under one entry point.
+A workflow loop orders tasks and checks progress. Research discovers sources. Review converges findings. The three mode packets keep those contracts separate under one entry point.
 
 ---
 
 ## 2. QUICK START
 
-**Step 1: Invoke it.** Run `Skill(system-deep-loop)` with a mode hint such as `research: <request>` or `loop: <request>`. You can also call `/deep:research`, `/deep:review` or `/deep:loop`. Each surface reaches the packet that owns the selected mode.
+**Step 1: Invoke it.** Run `/deep:loop` for a bounded, verified workflow loop. You can also call `Skill(system-deep-loop)` with a mode hint such as `loop: <request>`, `research: <request>` or `review: <request>`. The other commands are `/deep:research` and `/deep:review`. Each surface reaches the packet that owns the selected mode.
 
-**Step 2: Check where a request routes.**
+**Step 2: Check where a loop request routes.**
 
 ```bash
-node .skilled/bin/compiled-route.cjs --hub system-deep-loop --prompt "deep review of the checklist changes"
+node .skilled/bin/compiled-route.cjs --hub system-deep-loop --prompt "bounded loop for the checklist changes"
 ```
 
-Expected output: one JSON decision with `"action":"route"` and a target where `"workflowMode":"review"`. Exit code 0. Swap the prompt to `deep research on the routing drift` to see the research route.
+Expected output: one JSON decision with `"action":"route"` and a target where `"workflowMode":"loop"`. Exit code 0. Swap the prompt to `deep review of the checklist changes` to see the review route.
 
-**Step 3: Run the mode.** Pass the request to `/deep:review:auto "skill deep-review"`. The command workflow initializes `{spec_folder}/review/`, dispatches one review iteration per pass and synthesizes the report. The run produces `review-report.md` with a verdict, a findings registry, remediation workstreams and an audit appendix, plus the iteration files under `{spec_folder}/review/iterations/`.
+**Step 3: Run the loop.** Pass the situation to `/deep:loop:auto "<situation>"`. The command resolves the owning packet, drafts and checks the loop row and table, dispatches ready items through the assistant and records each verification result. At the close it reports the runner's `stop` value, reason, open items and findings as printed. Add `--spec-folder=<path>` to name the owning packet. Research and review follow their own commands, `/deep:research:auto` and `/deep:review:auto`.
 
 ---
 

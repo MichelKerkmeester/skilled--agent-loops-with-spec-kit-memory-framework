@@ -9,27 +9,28 @@ allowed-tools: [Read, Write, Edit, Bash, Grep, Glob, Task, WebFetch]
 
 # System Deep Loop
 
-One skill has three active workflow modes and one nested runtime layer.
+One skill carries three active workflow modes and one nested runtime layer. The dynamic loop mode leads the three.
 `system-deep-loop` is the public, advisor-routable home for active deep-loop workflows.
-`runtime/` is the frozen, MCP-free infrastructure layer consumed by research and review.
+`/deep:loop` builds a bounded, verified workflow loop beside the goal that owns the work.
+Research and review sit beside it, and `runtime/` is the frozen, MCP-free infrastructure layer they consume.
 This hub holds NO per-mode convergence, state or synthesis logic.
 Each active mode keeps its own contract in its packet. The hub only routes by `workflowMode` through `mode-registry.json`.
 
 **Version authority.** This file's `version` frontmatter is the hub's release version and matches the newest entry under `changelog/`; `description.json`, `mode-registry.json` and `hub-router.json` carry the same value, so every hub-root JSON routing file states the same release; `ROUTER.md` keeps its own document version.
 
-Use `@context` for one-shot retrieval, `/deep:research` for iterative investigation with a bounded context snapshot, `/deep:review` for iterative audit with a bounded review snapshot, `/deep:loop` for a bounded goal-driven workflow loop, or `/speckit:plan` for implementation planning. Use `/doctor:deep-loop` to diagnose a run whose coverage graph or convergence looks wrong.
+Use `/deep:loop` for a bounded, verified workflow loop. Use `@context` for one-shot retrieval. Use `/deep:research` for iterative investigation with a bounded context snapshot and `/deep:review` for iterative audit with a bounded review snapshot. Use `/speckit:plan` for implementation planning. Use `/doctor:deep-loop` to diagnose a run whose coverage graph or convergence looks wrong.
 
 ---
 
 ## 1. WHEN TO USE
 
-Use this skill (through the hub) for any active deep-loop workflow. Invoke it as `Skill(system-deep-loop)` (optionally with a mode hint such as `research: <request>` or `loop: <request>`); the hub classifies the request, resolves a `workflowMode`, and loads the matching nested mode packet. Active `/deep:*` commands and native agent types remain as complementary surfaces over the same packets.
+Use this skill (through the hub) for any active deep-loop workflow. The dynamic loop mode leads. `/deep:loop` builds a bounded, verified workflow loop from a situation beside the goal that owns the work. Invoke the hub as `Skill(system-deep-loop)` with an optional mode hint such as `loop: <request>` or `research: <request>`. The hub classifies the request, resolves a `workflowMode` and loads the matching nested mode packet. Active `/deep:*` commands and native agent types remain as complementary surfaces over the same packets.
 
 | Mode | Use it for | Packet | Command | Agent |
 |------|-----------|--------|---------|-------|
+| **loop** | Bounded, goal-driven workflow loop with verified progress | `system-deep-loop/deep-loop/` | `/deep:loop` | none |
 | **research** | Outward, web + code iterative investigation → `research/research.md` | `system-deep-loop/deep-research/` | `/deep:research` | `deep-research` |
 | **review** | Iterative review loop → P0/P1/P2 findings + verdict | `system-deep-loop/deep-review/` | `/deep:review` | `deep-review` |
-| **loop** | Bounded, goal-driven workflow loop with verified progress | `system-deep-loop/deep-loop/` | `/deep:loop` | none |
 
 A planning council is not a mode of this hub. It runs as the standalone `@ai-council` agent, reached through `/speckit:ai-council`.
 
@@ -140,9 +141,9 @@ It provides executor config, prompt-pack, validation, atomic state, coverage-gra
 ## 7. INTEGRATION POINTS
 
 ### Modes
+- `loop` — bounded goal-driven workflow loop with verified progress.
 - `research` — outward web + code iterative investigation (`research/research.md`).
 - `review` — iterative review loop, P0/P1/P2 findings + verdict.
-- `loop` — bounded goal-driven workflow loop with verified progress.
 
 ### Surfaces and Consumers
 - `Skill(system-deep-loop)` is the invokable hub; active `/deep:*` commands and the agent types (`deep-research`, `deep-review`) are complementary surfaces over the same packets.

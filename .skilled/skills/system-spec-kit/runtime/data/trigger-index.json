@@ -1,5 +1,5 @@
 {
-  "manifestHash": "31a320da30bebe46e2d79fbdf624a9d391c8c46e57a9ae3dec7ce17069acc631",
+  "manifestHash": "e692d4df8cbff1839f9e7ae1493fb9cf62e889121b383188a2c6740a820fce77",
   "normalization": {
     "case": "lower",
     "maxPhraseLength": 120,
@@ -73000,6 +73000,9 @@
     ],
     "durable write boundaries implementation": [
       11069
+    ],
+    "dynamic deep loops": [
+      65
     ],
     "dynamic fan in implementation plan": [
       10667

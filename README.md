@@ -28,7 +28,7 @@ Built for Claude Code, Codex, OpenCode, Pi Agent, Devin, Cursor CLI, DeepSeek Ha
 - **Skill Advisor** - routes every prompt to the right skill and workflow using lane fusion and a live skill graph, so you never need to remember a command
 - **Spec Kit Framework** - spec folders with plans, tasks and a 43-rule validator, grouped into tracks, sub-tracks and phases, with progress saved into each folder and found again by keyword search after any reset or compaction
 - **Session Handover** - endless sessions: near the context limit, the work moves to a fresh session in the same terminal, which keeps the goal, the session name, the running command, the launch flags and, except on Vibe, the model
-- **Autonomous Deep Loops** - research and review loops that run unattended and stop only when their own evidence says done
+- **Autonomous Deep Loops** - dynamic loops that `/deep:loop` builds on demand for the packet that owns the work, then research and review loops that run unattended and stop only when their own evidence says done
 - **CLI Orchestration** - hand work to another AI CLI on its own subscription, with any provider and model you have set up
 - **14 On-Demand Skills** - eight parent hubs with 47 modes, plus standalone skills for specs, git and prompts
 - **25 Shared Hooks** - session handover, goals, routing, quality checks, git and secret guards, running in all eight runtimes through one thin adapter each
@@ -247,17 +247,17 @@ The commands below are what runs underneath. Type one yourself only when you wan
 
 `/speckit:save` and `/speckit:resume` carry the work across sessions, as [Continuity](#continuity) describes. `/speckit:search` runs the trigger index and the ripgrep recipes over spec docs and skill docs. `/speckit:handoff` hands the work to a fresh session now, instead of waiting for the context limit.
 
-### Deep Research And Deep Review
+### Deep Loops
 
-The deep loops run unattended and stop only when their own evidence says the work is done. `/deep:research` investigates a question one focused pass at a time. Results grow in one research document inside the spec folder. `/deep:review` audits code in passes, ranks every finding P0, P1 or P2 and never edits the code it reviews.
+`/deep:loop` is the dynamic loop mode. It builds a bounded, verified list, rotation or graph loop on demand inside the packet that owns the work. A `Loop:` row in that packet's `goal.md` declares the shape, an explicit cap and a no-progress exit. `loop.md` holds a six-column item table carrying each item's id, dependencies, executor, whether it mutates files, evidence bar and verify command. Its `loop.cjs` runner checks that contract, returns ready work, records each result in `loop-state.jsonl` and reports the stop status, while the assistant dispatches the items and runs their verification. A loop ends on `done`, `blocked`, `no_progress` or `capped`, and it keeps its own runner instead of the shared runtime.
+
+Research and review are the other two deep loops. `/deep:research` investigates a question one focused pass at a time. Results grow in one research document inside the spec folder. `/deep:review` audits code in passes, ranks every finding P0, P1 or P2 and never edits the code it reviews.
 
 Each pass runs in a fresh context against state kept on disk. A script, not the agent, decides when to stop. A review stays open below its minimum iteration count, while a P0 is active or while a required check still fails, and it ends in a PASS, CONDITIONAL or FAIL verdict. A loop survives crashes and new sessions, because its progress lives in files.
 
 Two opt-in flags let a loop reach further. `--depth-mode=expansive` keeps a frontier of sub-questions or sub-targets and turns a stop into another pass while one stays open, though never past the iteration cap or the run's duration budget. `--extend=N` reopens a finished single-executor run in the same session with room for N more passes, and `--extend-minutes=M` adds time. It keeps the stop policy the run was created with, so under the default policy it can re-stop at once: create a run you mean to extend with `--convergence-mode=off`, or add research inbox questions before you extend. A single-executor review can also track custom dimensions beside its four defaults, and a fan-out review lineage always reviews the four.
 
 A loop can also spread across several AI CLIs at once. Each executor runs its own lineage, and for a review the strictest verdict wins the merge. A pool caps how many lineages run at once. A stall watchdog stops a lineage that stops making progress, and a cost cap bounds what each one spends. The [Deep Loop README](.skilled/skills/system-deep-loop/README.md) describes all three modes and the shared runtime.
-
-`/deep:loop` builds a smaller loop on the spot for the packet that owns the work. It writes a `Loop:` row in that packet's `goal.md` and an item table in `loop.md`. Its `loop.cjs` runner checks the contract, returns ready work and appends each result to `loop-state.jsonl`, and it does not use the shared runtime.
 
 ### CLI Orchestration
 
@@ -289,7 +289,7 @@ Fourteen skills ship with Skilled. Gate 2 loads one when the advisor matches it 
 
 **[sk-design](.skilled/skills/sk-design/SKILL.md)** turns one design identity into an artifact. Its three modes extract a measured style reference from a live site, draw a diagram and build a chart.
 
-**[system-deep-loop](.skilled/skills/system-deep-loop/README.md)** runs the autonomous loops. Its three modes are deep research and deep review, which share one runtime, and loop, which builds a bounded, verified loop with its own runner.
+**[system-deep-loop](.skilled/skills/system-deep-loop/README.md)** runs the autonomous loops. Its three modes lead with the dynamic loop that `/deep:loop` builds on demand in the packet that owns the work, as a bounded, verified list, rotation or graph loop with its own runner. Deep research and deep review follow, and those two share one runtime.
 
 **[system-cli-orchestration](.skilled/skills/system-cli-orchestration/README.md)** hands work to another AI CLI. Its eight modes are bridges to OpenCode, Claude Code, Codex, Cursor, Devin, Pi, DeepSeek Harness and Mistral Vibe.
 
@@ -603,7 +603,7 @@ Fifty commands ship in seven groups in the [commands folder](.skilled/commands/)
 
 **Create (13).** `/create:sk-skill`, `/create:skill-parent`, `/create:agent`, `/create:command`, `/create:readme`, `/create:changelog`, `/create:feature-catalog`, `/create:manual-testing-playbook`, `/create:goal`, `/create:benchmark`, `/create:diff`, `/create:repo-rule` and `/create:with-human-voice`. These scaffold or revise one kind of artifact to the sk-doc standards.
 
-**Deep (3).** `/deep:research` and `/deep:review` run the autonomous loops, and `/deep:loop` builds a bounded, verified loop for the packet that owns the work.
+**Deep (3).** `/deep:loop` builds a bounded, verified loop on demand for the packet that owns the work. `/deep:research` and `/deep:review` run the autonomous research and review loops.
 
 **Design (3).** `/design:extract` measures a live site into a style reference. `/design:chart` builds a standalone HTML chart, and `/design:diagram` draws an HTML and SVG diagram.
 
@@ -763,7 +763,7 @@ It runs as a resident daemon behind one command-line front door, so every runtim
 
 - **[Spec Kit README](.skilled/skills/system-spec-kit/README.md)** - spec folders, templates, the validator and continuity
 - **[Skill Advisor README](.skilled/skills/system-skilled-advisor/README.md)** - the daemon-backed CLI and how routing scores a prompt
-- **[Deep Loop README](.skilled/skills/system-deep-loop/README.md)** - deep research, deep review, the loop mode and the shared runtime
+- **[Deep Loop README](.skilled/skills/system-deep-loop/README.md)** - the dynamic loop mode and `/deep:loop`, then deep research, deep review and the shared runtime
 - **[Doctor README](.skilled/skills/system-skilled-doctor/README.md)** - the setup commands and overlays for a vendored copy
 - **[Code Mode README](.skilled/skills/mcp-code-mode/README.md)** - external tools through one TypeScript interface
 
