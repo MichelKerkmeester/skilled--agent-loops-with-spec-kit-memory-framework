@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # ───────────────────────────────────────────────────────────────
 # COMPONENT: Post-Agent Capture Fixture
 # ───────────────────────────────────────────────────────────────
@@ -7,7 +7,7 @@
 # starts. The journal is snapshotted before anything else is read, because the
 # engine keeps writing while the hook runs; a later read would answer the wrong
 # question. DENY_MODE=once denies the first invocation only; always denies all.
-set -u
+set -uo pipefail
 
 CAPTURE_LOG=${CAPTURE_LOG:-${TMPDIR:-/tmp}/vibe-post-agent-capture.log}
 payload=$(cat)

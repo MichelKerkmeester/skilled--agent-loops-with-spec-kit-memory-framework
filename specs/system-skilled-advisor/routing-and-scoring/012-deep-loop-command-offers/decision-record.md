@@ -1140,6 +1140,8 @@ Built in worktree 543 at `73d98332fff`. REQ-060 and AC-068 carry it.
 | Q053 | Reopen this packet for the Python fallback cut. | Not stated. | None | ADR-011, REQ-060 |
 | Q054 | Build the cut in a new git worktree. | Not stated. | None | ADR-011 |
 | Q055 | Build and verify the cut in this session, with no subagents. | Not stated. | None | ADR-011 |
+| Q056 | Fix the two drift-gate errors and the Rust panic-boundary false positives, and leave the other warnings. | Not stated. The question offered it as clearing the gate plus the 95 warnings that sk-code's Rust rule says do not apply to an app binary. | None | Drift gate follow-up in implementation-summary.md |
+| Q057 | Fix the remaining drift-guard warnings at source: skip run lineages, ES-module `.js` files and router test fixtures in the guard, then edit the remaining scripts with DeepSeek Flash max on OpenScale. Record it in this packet. | Not stated. The question offered it because the guard already skips archived run scripts so a run record is not rewritten. | None | Drift gate warnings cleared in implementation-summary.md |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -2151,6 +2153,45 @@ DeepSeek Flash max via pi
 Answer:
 ```text
 This session (Recommended)
+```
+
+### Q056
+<!-- source: claude:77dbbdd1-9969-4688-8ff4-144cc9355a12:toolu_01MsiEJvGMzQVYfR4KDc3Hsx:1 -->
+
+Question:
+```text
+How far should the open-ends cleanup go? The gate fails only on the 2 errors. The 219 warnings don't fail it: 100 JS use-strict, 95 Rust panic-boundary in the bots terminal app (sk-code's Rust rule exempts app binaries, so these look like false positives), 20 shell shebang or strict-mode, plus a few one-offs.
+```
+
+Options:
+```text
+Errors only (Recommended)
+Errors + false positives
+Everything
+```
+
+Answer:
+```text
+Errors + false positives
+```
+
+### Q057
+
+Question:
+```text
+How should the 124 drift-guard warnings be fixed? 110 are in scripts that deep-loop runs recorded under specs/**/research|review/lineages/. The guard's own policy says not to rewrite recorded run scripts, and it already skips the archived copies of those runs.
+```
+
+Options:
+```text
+Fix at source (Recommended)
+Edit every file
+Guard fixes only
+```
+
+Answer:
+```text
+Fix at source (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

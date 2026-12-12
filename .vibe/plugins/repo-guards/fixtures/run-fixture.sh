@@ -1,12 +1,18 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Runs one guard fixture: a throwaway trusted project whose .vibe/hooks.toml is the given file,
 # the repository's model config (or a fixture config) copied into a fresh VIBE_HOME, and one keyed
 # print-mode turn. Prints the export verdict, then DENIED or NOT-DENIED from the session journal,
 # where Vibe records a pre_tool deny as hook_completed with output type "skip". export.json never
 # shows it.
 # usage: run-fixture.sh <hooks.toml> <prompt> [model-alias] [config.toml]
-set -u
-HOOKS=$1; PROMPT=$2; MODEL=${3:-deepseek-flash}; CONFIG=${4:-}
+set -uo pipefail
+HOOKS=${1:-}; PROMPT=${2:-}; MODEL=${3:-deepseek-flash}; CONFIG=${4:-}
+# A missing argument would otherwise degrade silently into an empty hooks.toml,
+# which reads as NOT-DENIED and hides every deny fixture behind a false pass.
+if [ -z "$HOOKS" ] || [ -z "$PROMPT" ]; then
+  echo "usage: run-fixture.sh <hooks.toml> <prompt> [model-alias] [config.toml]" >&2
+  exit 2
+fi
 REPO=$(cd "$(dirname "$0")/../../../.." && pwd -P)
 # Trust is matched on the resolved path, so /var/folders must be spelled /private/var/folders.
 PROJ=$(cd "$(mktemp -d)" && pwd -P); HOME_DIR=$(mktemp -d); OUT=$(cd "$(mktemp -d)" && pwd -P)

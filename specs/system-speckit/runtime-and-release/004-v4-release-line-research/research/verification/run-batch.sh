@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs one verification batch through cli-codex, read-only sandbox, GPT-6 Luna xhigh fast.
-set -u
-n="$1"
+set -uo pipefail
+n="${1:-}"
 here="$(cd "$(dirname "$0")" && pwd)"
 root=/Users/michelkerkmeester/MEGA/Development/Skilled
 cd "$root"

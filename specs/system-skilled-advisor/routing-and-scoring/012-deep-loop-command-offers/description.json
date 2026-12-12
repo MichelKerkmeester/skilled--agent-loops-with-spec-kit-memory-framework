@@ -12,16 +12,15 @@
     "loop",
     "wording"
   ],
-  "lastUpdated": "2026-11-25T07:36:54.534Z",
+  "lastUpdated": "2026-12-12T07:25:05.498Z",
   "specId": "012",
   "folderSlug": "deep-loop-command-offers",
   "parentChain": [
     "system-skilled-advisor",
     "routing-and-scoring"
   ],
-  "memorySequence": 27,
+  "memorySequence": 28,
   "memoryNameHistory": [
-    "23-11-26_12-13__manual-context-save.md",
     "23-11-26_12-20__manual-context-save.md",
     "23-11-26_14-20__manual-context-save.md",
     "23-11-26_15-10__manual-context-save.md",
@@ -40,6 +39,7 @@
     "24-11-26_12-14__eighth-fix-round-plural-loop-names-how-do.md",
     "24-11-26_21-27__manual-context-save.md",
     "25-11-26_00-12__manual-context-save.md",
-    "25-11-26_08-36__manual-context-save.md"
+    "25-11-26_08-36__manual-context-save.md",
+    "12-12-26_08-25__drift-gate-cleared-guard-skips-run-lineages-esm.md"
   ]
 }

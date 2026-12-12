@@ -205,7 +205,7 @@
     ],
     "causal_summary": "The advisor attaches `/deep:research` or `/deep:review` only when a prompt carries depth wording, so a request that asks for the loop in plain words gets no command row",
     "created_at": "2026-11-22T11:08:37Z",
-    "last_save_at": "2026-12-12T06:51:29.864Z",
+    "last_save_at": "2026-12-12T07:25:29.992Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,14 +216,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8a860e217649f6cb192db21dd9e7c96f91ad48545c4b976f792720160ea40aa3",
+    "source_fingerprint": "sha256:6cc79541c479b362d329fe5e20a224310da6d87578d6d5996118e8d3aa847fdd",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "454871fe0188e1380d6110dd8dbb40b818921081d17bfe27316e92f060e0c584",
       "plan.md": "5a7198e12814c1af10049669e7f0b63fa5f9dcc16d905525b9c34abddf7ea45c",
       "tasks.md": "4f6fafb430032e577ba7bbee3a1bb7a40aa26ff2f083cb65538b3d7c03db77ba",
-      "decision-record.md": "9726fd913c60242db096bafa2b3ec609a3b6db79b3d6583007d0134dce9b3814",
-      "implementation-summary.md": "ae4d3de1bfbcd1476abd2fb67002e87c44e0ebbc03cd6e2e26ea198fbc98240b"
+      "decision-record.md": "d9bccf56d7830060107f44d450bad146da8bf12da9e1bace3733d58868983cbe",
+      "implementation-summary.md": "b12d9c7124c68be33d862f44317fbe52700b349de978ba7e1ad4c3c805601eab"
     },
     "last_active_at": null
   }

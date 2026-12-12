@@ -74,6 +74,7 @@ SPEC_RECORD_DIRS = (
     "research_archive",
     "review_archive",
     "review-archive",
+    "lineages",
 )
 
 
@@ -87,7 +88,9 @@ def is_unscanned_record_path(path: str) -> bool:
     retired packets, so its files are not shipped source. A deep-loop run
     archive (`research_archive`, `review_archive` or `review-archive`) holds the
     scripts a finished research or review run wrote for itself, kept as the run
-    record rather than as shipped source. A directory named
+    record rather than as shipped source. A live run keeps the same scripts in
+    its `research/lineages/` or `review/lineages/` folder before it is archived,
+    so a `lineages` folder is the same record. A directory named
     `fixture` or ending in `-fixture` holds deliberately shaped input for
     experiments. Only directory names count, never the file name. Outside
     `specs/`, these folder names are shipped source that
@@ -102,6 +105,12 @@ def is_unscanned_record_path(path: str) -> bool:
         if any(name in after_specs for name in SPEC_RECORD_DIRS):
             return True
     return False
+
+
+def is_test_fixture_path(path: str) -> bool:
+    """Whether `path` sits in a `fixtures` folder inside a `tests` folder."""
+    dirs = [part.lower() for part in path.replace("\\", "/").split("/") if part][:-1]
+    return any(name == "fixtures" and "tests" in dirs[:index] for index, name in enumerate(dirs))
 
 
 INTEGRITY_RULE_PREFIXES = (
@@ -558,9 +567,37 @@ def classify_severity(path: str, rule_id: str) -> str:
     return base_severity
 
 
+_ESM_PACKAGE_CACHE: Dict[str, bool] = {}
+
+
+def is_esm_package_file(path: str) -> bool:
+    """Return whether the nearest package.json marks `path` as an ES module.
+
+    Node loads a `.js` file as an ES module when its nearest package.json sets
+    `"type": "module"`, and an ES module is always strict, so the directive would
+    change nothing.
+    """
+    directory = os.path.dirname(os.path.abspath(path))
+    while True:
+        manifest = os.path.join(directory, "package.json")
+        if os.path.isfile(manifest):
+            if manifest not in _ESM_PACKAGE_CACHE:
+                try:
+                    with open(manifest, "r", encoding="utf-8") as handle:
+                        package_type = json.load(handle).get("type")
+                except (OSError, ValueError, AttributeError):
+                    package_type = None
+                _ESM_PACKAGE_CACHE[manifest] = package_type == "module"
+            return _ESM_PACKAGE_CACHE[manifest]
+        parent = os.path.dirname(directory)
+        if parent == directory:
+            return False
+        directory = parent
+
+
 def check_javascript(path: str, lines: List[str], extension: str) -> List[Finding]:
     findings: List[Finding] = []
-    if extension == ".mjs":
+    if extension == ".mjs" or (extension == ".js" and is_esm_package_file(path)):
         return findings
 
     strict_line = find_line(lines[:40], r"^\s*['\"]use strict['\"];\s*$")
@@ -1032,6 +1069,10 @@ def check_router_paths(roots: Iterable[str]) -> List[Finding]:
             if is_unscanned_record_path(os.path.relpath(real, abs_root)):
                 # A SKILL.md copied into spec evidence records what a run saw, so its
                 # routes are not live and rewriting it would falsify the record.
+                continue
+            if is_test_fixture_path(os.path.relpath(real, abs_root)):
+                # A test fixture SKILL.md is shaped to trip a router check on purpose,
+                # so it has no live routes to guard.
                 continue
             if real in seen:
                 continue

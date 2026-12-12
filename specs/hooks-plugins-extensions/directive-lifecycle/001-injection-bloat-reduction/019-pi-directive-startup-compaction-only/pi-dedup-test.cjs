@@ -1,3 +1,4 @@
+'use strict';
 // Reproduce the exact decidePiDirectiveDelivery logic from prompt-advisor.ts
 const SEP = "\nDirectives:";
 function splitPiDirectiveBrief(context) {
