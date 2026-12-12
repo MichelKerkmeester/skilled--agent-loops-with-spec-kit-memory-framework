@@ -513,6 +513,32 @@ describe('bots answer', () => {
     });
     expect(result).toMatchObject({ ok: true, value: { status: 'enqueued' } });
     expect(entries(queueOf(world).inbox)).toHaveLength(1);
+    // The resumed run reads the item, so the person's words replace the grant's before the resume is queued.
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, item.id);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer).toMatchObject({ text: 'continue', by: 'ada', scope: 'once', surface: 'terminal' });
+    expect(stored.value.answer?.grantId).toBeUndefined();
+    expect(stored.value.resumeRequestId).not.toBeNull();
+  }, 60_000);
+
+  it('keeps the grant answer when the same words re-queue its missing resume', () => {
+    const world = botWorld();
+    const item = questionItem(world);
+    const answeredAt = new Date().toISOString();
+    if (item.grants === null || item.grants === undefined) throw new Error('expected grant metadata');
+    const written = writeNeedsYouItem(world.stateRoot, {
+      ...item,
+      answer: { text: 'approve', answeredAt, by: 'ada', scope: 'once', grantId: 'grant-recovery' },
+      resumeRequestId: null,
+      grants: { ...item.grants, scope: 'once', grantedBy: 'ada', grantedAt: answeredAt },
+    });
+    if (!written.ok) throw new Error(written.reason);
+
+    const result = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'approve', env: world.env, surface: 'terminal', actor: 'ada' });
+    expect(result).toMatchObject({ ok: true, value: { status: 'enqueued' } });
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, item.id);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer).toMatchObject({ text: 'approve', by: 'ada', grantId: 'grant-recovery', answeredAt });
   }, 60_000);
 
   it('answers with no resume', async () => {

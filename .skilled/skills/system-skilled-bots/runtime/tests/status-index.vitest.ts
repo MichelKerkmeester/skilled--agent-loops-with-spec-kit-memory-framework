@@ -18,7 +18,7 @@ import { identityKey } from '../lib/identity.js';
 import { writeRunRecord } from '../lib/run-record.js';
 import { identityStatePaths, runRoot, statusIndexFile, writeGenerationStamp } from '../lib/state-root.js';
 import { formatStatus, statusReport } from '../lib/status.js';
-import { applyRetention, identityRowCount, indexRunRecord, openIndex, readIndex, rebuildIndex, recordUpdatedAt, retireIdentity, summarizeRecord } from '../lib/status-index.js';
+import { applyRetention, executeRetention, identityRowCount, indexRunRecord, openIndex, readIndex, rebuildIndex, recordUpdatedAt, retireIdentity, summarizeRecord } from '../lib/status-index.js';
 import { statusCheckout, statusWorld, writeRecord, writeStatusItem } from './status-support.js';
 import { cleanupTemp, tempDir } from './support.js';
 
@@ -332,6 +332,30 @@ describe('retention', () => {
     expect(readdirSync(requests.claimed)).toEqual(['rq-claimed.json']);
     expect(readdirSync(requests.seen)).toEqual(['marker.txt']);
     expect(readdirSync(requests.quarantine)).toEqual(['rq-stop.json']);
+  });
+
+  it('removes a planned done request only from its own identity\'s done folder, never another\'s or through a link', () => {
+    const world = statusWorld();
+    const own = identityStatePaths(world.stateRoot, IDENTITY).requests;
+    const other = identityStatePaths(world.stateRoot, 'acme/other').requests;
+    for (const folder of [own.done, other.done]) mkdirSync(folder, { recursive: true });
+    writeFileSync(join(own.done, 'rq-own.json'), '{}');
+    writeFileSync(join(other.done, 'rq-other.json'), '{}');
+    symlinkSync(join(other.done, 'rq-other.json'), join(own.done, 'rq-link.json'));
+
+    const report = executeRetention({
+      rowsDeleted: 0,
+      runFolders: [],
+      itemFiles: [],
+      doneFiles: [
+        { path: join(own.done, 'rq-own.json'), identity: IDENTITY },
+        { path: join(other.done, 'rq-other.json'), identity: IDENTITY },
+        { path: join(own.done, 'rq-link.json'), identity: IDENTITY },
+      ],
+    });
+    expect(report.doneRequestsDeleted).toEqual([join(own.done, 'rq-own.json')]);
+    expect(readdirSync(own.done)).toEqual(['rq-link.json']);
+    expect(readdirSync(other.done)).toEqual(['rq-other.json']);
   });
 });
 

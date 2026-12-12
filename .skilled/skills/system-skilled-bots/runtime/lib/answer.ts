@@ -465,6 +465,28 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
 
   let changed = false;
   let granted: StandingGrant | null = null;
+  // A standing grant answered this item and its resume was never queued, so the run has not read the grant's
+  // words yet. New words from a person replace them, so the resume queued below carries what the person sent.
+  if (
+    state === 'answered' &&
+    item.answer !== null &&
+    !noResume &&
+    item.resumeRequestId === null &&
+    item.answer.grantId !== undefined
+  ) {
+    const stored = normalizeAnswer(item.answer);
+    if (stored.text !== input.text || stored.scope !== answerScope) {
+      const answeredAt = now.toISOString();
+      item = {
+        ...item,
+        answer: { text: input.text, answeredAt, by: ctx.actor, scope: answerScope, ...(origin !== null ? { surface: origin } : {}) },
+        grants: answeredGrant(item, answerScope, ctx.actor ?? 'unknown', answeredAt),
+      };
+      const written = writeNeedsYouItem(stateRoot, item);
+      if (!written.ok) return written;
+      changed = true;
+    }
+  }
   if (state === 'open') {
     if (standing !== null) {
       // The grant is written before the answer, so a refused grant leaves the item open and the answer can be sent again.

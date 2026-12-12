@@ -392,8 +392,11 @@ export function pruneSeenMarkers(
  */
 export function doneRequestsPastBound(folders: QueueFolders, keep: number): string[] {
   if (!Number.isInteger(keep) || keep <= 0) return [];
+  const names = listFolder(folders.done);
+  // A folder at or under its bound lists nothing whatever its files hold, so it is not read.
+  if (names.length <= keep) return [];
   const stamped: Array<{ name: string; at: string }> = [];
-  for (const name of listFolder(folders.done)) {
+  for (const name of names) {
     let at: string;
     try {
       const parsed: unknown = JSON.parse(readFileSync(join(folders.done, name), 'utf8'));
@@ -790,9 +793,13 @@ export function quarantineByReason(folders: QueueFolders): QuarantineGroup[] {
   const groups = new Map<string, string[]>();
   const quarantineFiles = listFolder(folders.quarantine);
   const quarantineFileNames = new Set(quarantineFiles);
+  // A quarantined file outlives the copy queued again from it until that copy finishes, so a request whose
+  // name is in a live folder is already being handled there and is not listed as quarantined as well.
+  const live = new Set([...listFolder(folders.inbox), ...listFolder(folders.claimed), ...listFolder(folders.done)]);
   for (const name of quarantineFiles.filter((entry) => entry.endsWith(REASON_SUFFIX))) {
     const requestName = name.slice(0, -REASON_SUFFIX.length);
     if (!quarantineFileNames.has(requestName)) continue;
+    if (live.has(requestName)) continue;
     const fallbackId = requestName.replace(/\.json$/, '');
     let parsed: unknown;
     try {

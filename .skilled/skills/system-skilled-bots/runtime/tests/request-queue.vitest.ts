@@ -218,6 +218,20 @@ describe('WF-11 quarantined requests are grouped by reason', () => {
     ]);
   });
 
+  it('leaves out a quarantined request whose copy was queued again and is still live', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const requeued = request('evt-requeued');
+    const held = request('evt-still-held');
+    for (const sent of [requeued, held]) {
+      const name = `${sent.id}.json`;
+      writeFileSync(join(folders.quarantine, name), JSON.stringify(sent));
+      writeFileSync(join(folders.quarantine, `${name}${REASON_SUFFIX}`), JSON.stringify({ name, requestId: sent.id, reason: 'paused', detail: null, quarantinedAt: '2026-11-30T00:00:00.000Z' }));
+    }
+    writeFileSync(join(folders.inbox, `${requeued.id}.json`), JSON.stringify(requeued));
+    expect(quarantineByReason(folders)).toEqual([{ reason: 'paused', count: 1, requestIds: [held.id] }]);
+  });
+
   it('reads a quarantine folder that does not exist as empty and leaves it absent', () => {
     const stateRoot = tempDir();
     const folders = queuePaths(stateRoot, IDENTITY);

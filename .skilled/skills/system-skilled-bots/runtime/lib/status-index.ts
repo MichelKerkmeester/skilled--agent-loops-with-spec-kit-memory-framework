@@ -534,6 +534,31 @@ export function pruneRunFolder(runFolder: string, identity: string): PruneOutcom
   return 'deleted';
 }
 
+/**
+ * Remove one finished request, only when it is a plain file directly inside
+ * its own identity's done folder, the same check a run folder passes before it
+ * is pruned. A path a plan named anywhere else, a link, or a folder that
+ * resolves outside that identity is left in place.
+ *
+ * @returns True when the file was removed.
+ */
+function pruneDoneFile(file: string, identity: string): boolean {
+  const doneDir = dirname(file);
+  const expectedTail = join(identityKey(identity), REQUESTS_FOLDER, DONE_FOLDER);
+  if (!doneDir.endsWith(`${sep}${expectedTail}`)) return false;
+  try {
+    const stat = lstatSync(file);
+    if (!stat.isFile() || stat.isSymbolicLink()) return false;
+    const realDone = realpathSync(doneDir);
+    if (!realDone.endsWith(`${sep}${expectedTail}`)) return false;
+    if (realpathSync(file) !== join(realDone, basename(file))) return false;
+  } catch {
+    return false;
+  }
+  rmSync(file, { force: true });
+  return true;
+}
+
 /** The identity the index holds for one key, or null while it holds no row of that key. */
 function identityOfKey(db: Db, key: string): string | null {
   const run = db.prepare('SELECT identity FROM runs WHERE identity_key = ? LIMIT 1').get(key) as { identity: string } | undefined;
@@ -547,7 +572,7 @@ export interface RetentionPlan {
   rowsDeleted: number;
   runFolders: Array<{ path: string; identity: string }>;
   itemFiles: Array<{ itemId: string; path: string }>;
-  doneFiles: Array<{ path: string }>;
+  doneFiles: Array<{ path: string; identity: string }>;
 }
 
 /**
@@ -612,7 +637,7 @@ export function planRetention(
   const holder = identityOfKey(db, key) ?? decodeURIComponent(key);
   if (identityKey(holder) === key) {
     const folders = queuePaths(stateRoot, holder);
-    for (const name of doneRequestsPastBound(folders, retention.doneRequestsPerIdentity)) plan.doneFiles.push({ path: join(folders.done, name) });
+    for (const name of doneRequestsPastBound(folders, retention.doneRequestsPerIdentity)) plan.doneFiles.push({ path: join(folders.done, name), identity: holder });
   }
   return plan;
 }
@@ -630,9 +655,7 @@ export function executeRetention(plan: RetentionPlan): RetentionReport {
     report.itemsDeleted.push(target.itemId);
   }
   for (const target of plan.doneFiles) {
-    // Only a file that sits directly in a request queue's done folder is removed, never one a plan named elsewhere.
-    if (basename(dirname(target.path)) !== DONE_FOLDER || basename(dirname(dirname(target.path))) !== REQUESTS_FOLDER) continue;
-    rmSync(target.path, { force: true });
+    if (!pruneDoneFile(target.path, target.identity)) continue;
     report.doneRequestsDeleted.push(target.path);
   }
   return report;

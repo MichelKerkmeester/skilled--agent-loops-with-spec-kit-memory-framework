@@ -1153,10 +1153,10 @@ export async function runBot(input: RunBotInput): Promise<RunOutcome> {
   const minuteMs = input.minuteMs ?? MINUTE_MS;
 
   const resolved = resolveBotContext({ checkoutRoot: input.checkoutRoot, skilledTree: input.skilledTree, env: input.resolveEnv ?? env });
+  // A job honours its installed pin rather than comparing it, so context resolution never reports a
+  // mismatch here: that refusal belongs to the shell guard the CLI runs before it calls the runner.
   if (!resolved.ok) {
-    const cause = resolved.reason === 'identity-mismatch' ? 'identity-mismatch' : 'identity-unknown';
-    const detail = resolved.reason === 'identity-mismatch' ? resolved.detail ?? null : resolved.reason;
-    return { kind: 'refused', cause, detail, runId: null, recordPath: null, itemId: null };
+    return { kind: 'refused', cause: 'identity-unknown', detail: resolved.reason, runId: null, recordPath: null, itemId: null };
   }
   const context = resolved.value;
   if (!isSafeSegment(input.botId)) {
