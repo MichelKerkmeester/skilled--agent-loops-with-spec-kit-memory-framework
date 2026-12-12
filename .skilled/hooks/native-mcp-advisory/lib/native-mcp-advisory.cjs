@@ -60,8 +60,9 @@ const RUNTIME_CONFIGS = Object.freeze({
   },
   devin: {
     project: [
-      { relativePath: path.join('.devin', 'mcp_config.json'), key: 'mcpServers', format: 'json' },
+      // The uncommitted local file overrides the shared one, and the first file to name a server wins here.
       { relativePath: path.join('.devin', 'mcp_config.local.json'), key: 'mcpServers', format: 'json' },
+      { relativePath: path.join('.devin', 'mcp_config.json'), key: 'mcpServers', format: 'json' },
     ],
     user: [{ relativePath: path.join('.config', 'devin', 'mcp_config.json'), key: 'mcpServers', format: 'json' }],
   },
@@ -307,6 +308,18 @@ function tomlScalarToken(value) {
   return null;
 }
 
+function tomlKeyName(rawKey) {
+  const key = rawKey.trim();
+  if (key.startsWith('"')) {
+    try {
+      return JSON.parse(key);
+    } catch (_) {
+      return null;
+    }
+  }
+  return key.startsWith("'") ? key.slice(1, -1) : key;
+}
+
 function parseTomlValue(value) {
   const text = value.trim();
   if (!text) return null;
@@ -385,11 +398,13 @@ function parseTomlServers(content) {
       }
       if (!line.endsWith(']')) return null;
 
-      const match = line.match(new RegExp(`^\\[mcp_servers\\.(${TOML_KEY_PART})\\]$`));
+      // TOML allows whitespace around the key and its dots inside the brackets.
+      const inner = line.slice(1, -1).trim();
+      const match = inner.match(new RegExp(`^mcp_servers\\s*\\.\\s*(${TOML_KEY_PART})$`));
       if (!match) {
-        const validSubtable = new RegExp(`^\\[mcp_servers\\.${TOML_KEY_PART}(?:\\.${TOML_KEY_PART})+\\]$`).test(line);
-        if (line.startsWith('[mcp_servers.') && !validSubtable) return null;
-        if (line.slice(1, -1).includes(']') || line.slice(1, -1).includes('[')) return null;
+        const validSubtable = new RegExp(`^mcp_servers\\s*\\.\\s*${TOML_KEY_PART}(?:\\s*\\.\\s*${TOML_KEY_PART})+$`).test(inner);
+        if (/^mcp_servers\s*\./.test(inner) && !validSubtable) return null;
+        if (inner.includes(']') || inner.includes('[')) return null;
         currentServer = null;
         inMcpServerTable = validSubtable;
         continue;
@@ -421,7 +436,7 @@ function parseTomlServers(content) {
     // malformed line anywhere in the file skips the whole file.
     const parsedValue = parseTomlValue(assignment[2]);
     if (!parsedValue) return null;
-    if (currentServer && /^url\s*=/.test(line)) currentServer.remote = true;
+    if (currentServer && tomlKeyName(assignment[1]) === 'url') currentServer.remote = true;
     if (parsedValue.multiline) multilineString = parsedValue.multiline;
     if (parsedValue.containerDepth) {
       containerDepth = parsedValue.containerDepth;
@@ -472,7 +487,8 @@ function entriesFromSource(source, repoRoot) {
     const topLevel = entriesFromMap(document.mcpServers);
     const projects = isObjectRecord(document.projects) ? document.projects : {};
     const project = isObjectRecord(projects[repoRoot]) ? projects[repoRoot] : {};
-    return topLevel.concat(entriesFromMap(project.mcpServers));
+    // A current-project entry overrides a top-level one of the same name.
+    return entriesFromMap(project.mcpServers).concat(topLevel);
   }
 
   return entriesFromMap(document[source.key]);
@@ -510,10 +526,14 @@ function sourceFiles(runtimeConfig, repoRoot, homeDir) {
 function findManualFamily(normalized, families) {
   if (!normalized) return null;
   if (families.has(normalized)) return families.get(normalized);
+  // The longest matching manual is the most specific one, so the answer does
+  // not depend on the order manuals are declared in.
+  let best = null;
   for (const [family, rawName] of families) {
-    if (family && normalized.startsWith(`${family}_`)) return rawName;
+    if (!family || !normalized.startsWith(`${family}_`)) continue;
+    if (!best || family.length > best.family.length) best = { family, rawName };
   }
-  return null;
+  return best ? best.rawName : null;
 }
 
 function isWithinPath(root, candidate) {

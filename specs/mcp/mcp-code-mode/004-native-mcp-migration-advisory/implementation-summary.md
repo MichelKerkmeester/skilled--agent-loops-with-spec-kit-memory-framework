@@ -69,7 +69,7 @@ One scanner reads the current runtime's native MCP config at project and user sc
 | File | Action | Purpose |
 |------|--------|---------|
 | `.skilled/hooks/native-mcp-advisory/lib/native-mcp-advisory.cjs` | Created | Scanner, labels, declined list, advisory text |
-| `.skilled/hooks/native-mcp-advisory/lib/native-mcp-advisory.test.cjs` | Created | 21 `node --test` cases |
+| `.skilled/hooks/native-mcp-advisory/lib/native-mcp-advisory.test.cjs` | Created | 24 `node --test` cases |
 | `.skilled/hooks/native-mcp-advisory/cli/native-mcp-advisory.cjs` | Created | Runner and per-runtime envelopes for the four shell runtimes |
 | `.skilled/hooks/native-mcp-advisory/pi/native-mcp-advisory.ts`, `.pi/extensions/native-mcp-advisory.ts` | Created | Pi `session_start` delivery with `display: false` |
 | `.opencode/plugins/native-mcp-advisory.js`, `.skilled/hooks/native-mcp-advisory/opencode/native-mcp-advisory.js` (link) | Created | OpenCode system-prompt delivery, once per session |
@@ -86,11 +86,13 @@ One scanner reads the current runtime's native MCP config at project and user sc
 ## How It Was Delivered
 <!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
-Luna xhigh fast through cli-codex wrote the code in five dispatches, and every result was rerun in this session before it counted. The suite passes 22 of 22 unsandboxed. Live runs name `figma-remote` (Claude Code) and `node_repl` and `computer-use` (Codex, parsed from the real 3200-line `~/.codex/config.toml`). Fixture runs proved the Cursor `agent_message` and Devin `hookSpecificOutput` envelopes, a fake Pi proved one hidden message on startup and none on resume, and the OpenCode v2 bridge pushed one system entry on a session's first event only. `sync-hook-registrations.cjs --check` passes, the sk-code quality gate reports `NO_BLOCKER_FOUND`, and `git diff --quiet` over every native MCP config and `.utcp_config.json` exits 0.
+Luna xhigh fast through cli-codex wrote the code in five dispatches, and every result was rerun in this session before it counted. The suite passes 24 of 24 unsandboxed. Live runs name `figma-remote` (Claude Code) and `node_repl` and `computer-use` (Codex, parsed from the real 3200-line `~/.codex/config.toml`). Fixture runs proved the Cursor `agent_message` and Devin `hookSpecificOutput` envelopes, a fake Pi proved one hidden message on startup and none on resume, and the OpenCode v2 bridge pushed one system entry on a session's first event only. `sync-hook-registrations.cjs --check` passes, the sk-code quality gate reports `NO_BLOCKER_FOUND`, and `git diff --quiet` over every native MCP config and `.utcp_config.json` exits 0.
 
 Three read-only Luna reviews ran in place of a native `@review` agent, which the operator ruled out. They returned 6, then 3, then 2 P1s, all fixed: TOML literal-string names, malformed TOML anywhere in the file, the persisted `hook-flags.env` kill switch ignored by the runner, untrusted names in model context, the Cursor envelope wording in AC-004 and stale acceptance evidence. The last review's two P1s were fixed and verified here without a fourth review.
 
 A follow-up pass closed the two known limits. Prefix matching now labels `figma-remote` a duplicate of the `figma` manual, and the Devin scanner reads `~/.config/devin/mcp_config.json`, the path the installed Devin CLI binary names as "User-level config", plus the uncommitted `.devin/mcp_config.local.json` the same binary lists.
+
+A final read-only review ran on DeepSeek Flash max through cli-mistral-vibe, because codex's helper binaries hang at launch on this machine. It found no P0 or P1 and seven P2s. Five were fixed with a test each: the longest matching manual is named, the Devin local file and Claude's current-project entries override their shared counterparts, a quoted `url` key marks a server remote, and a spaced TOML table header is read. The README test count and REQ-010's candidate-only remote note were corrected. The seventh, a multiline string inside a TOML array, stays under Known Limitation 3.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -118,7 +120,7 @@ A follow-up pass closed the two known limits. Prefix matching now labels `figma-
 
 | Check | Result |
 |-------|--------|
-| `node --test .skilled/hooks/native-mcp-advisory/lib/` | 22 pass, 0 fail |
+| `node --test .skilled/hooks/native-mcp-advisory/lib/` | 24 pass, 0 fail |
 | `sync-hook-registrations.cjs --check` | PASS: 4 registration files match the 37-hook registry |
 | Live scan, Claude Code | `figma-remote` from `~/.claude.json`, labeled duplicate of the `figma` manual |
 | Live scan, Devin | `figma` from `~/.config/devin/mcp_config.json`, labeled duplicate |

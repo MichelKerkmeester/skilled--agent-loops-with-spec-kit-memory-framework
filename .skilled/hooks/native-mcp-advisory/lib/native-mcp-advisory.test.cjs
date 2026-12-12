@@ -156,7 +156,7 @@ test('reads Claude top-level and current-project user servers', (t) => {
   });
 
   const findings = scan('claude', fixture);
-  assert.deepEqual(findings.map((finding) => finding.server), ['claude_user_top', 'claude_user_project']);
+  assert.deepEqual(findings.map((finding) => finding.server), ['claude_user_project', 'claude_user_top']);
   assert.deepEqual(findings.map((finding) => finding.file), ['~/.claude.json', '~/.claude.json']);
   assert.ok(findings.every((finding) => finding.scope === 'user'));
 });
@@ -186,17 +186,45 @@ test('reads documented user files, including the Devin user file', (t) => {
   assert.equal(devin.remote, true);
 });
 
-test('reads the uncommitted Devin project-local file after the shared one', (t) => {
+test('lets the uncommitted Devin local file override the shared one', (t) => {
   const fixture = makeFixture(t);
-  writeJson(fixture.repoRoot, '.devin/mcp_config.json', { mcpServers: { shared: { command: 'node' } } });
+  writeJson(fixture.repoRoot, '.devin/mcp_config.json', {
+    mcpServers: { shared: { command: 'node' }, shared_only: { command: 'node' } },
+  });
   writeJson(fixture.repoRoot, '.devin/mcp_config.local.json', {
-    mcpServers: { shared: { command: 'node' }, local_only: { command: 'node' } },
+    mcpServers: { shared: { url: 'https://example.test/mcp' } },
   });
 
   const findings = scan('devin', fixture);
-  assert.deepEqual(findings.map(({ server, file }) => ({ server, file })), [
-    { server: 'shared', file: '.devin/mcp_config.json' },
-    { server: 'local_only', file: '.devin/mcp_config.local.json' },
+  assert.deepEqual(findings.map(({ server, file, remote }) => ({ server, file, remote })), [
+    { server: 'shared', file: '.devin/mcp_config.local.json', remote: true },
+    { server: 'shared_only', file: '.devin/mcp_config.json', remote: false },
+  ]);
+});
+
+test('names the most specific manual when several manual names prefix a server', (t) => {
+  const fixture = makeFixture(t);
+  writeJson(fixture.repoRoot, '.mcp.json', { mcpServers: { 'linear-admin-legacy': { command: 'node' } } });
+  writeJson(fixture.repoRoot, '.utcp_config.json', {
+    manual_call_templates: [{ name: 'linear' }, { name: 'linear_admin' }],
+  });
+
+  assert.equal(scan('claude', fixture)[0].manual, 'linear_admin');
+});
+
+test('reads quoted url keys and spaced table headers in TOML', (t) => {
+  const fixture = makeFixture(t);
+  writeText(
+    fixture.repoRoot,
+    '.codex/config.toml',
+    '[mcp_servers.quoted_url]\n"url" = "https://example.test/mcp"\n[ mcp_servers . spaced ]\ncommand = "node"\n[mcp_servers."a . b"]\ncommand = "node"\n',
+  );
+
+  const findings = scan('codex', fixture);
+  assert.deepEqual(findings.map(({ server, remote }) => ({ server, remote })), [
+    { server: 'quoted_url', remote: true },
+    { server: 'spaced', remote: false },
+    { server: 'a . b', remote: false },
   ]);
 });
 

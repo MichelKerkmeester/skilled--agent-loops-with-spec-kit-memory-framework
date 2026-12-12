@@ -206,7 +206,7 @@
     ],
     "causal_summary": "Code Mode keeps one native MCP server, `codemode`, and reaches every other server through `.utcpconfig.json` manuals, so their tool schemas stay out of the context window",
     "created_at": "2026-12-11T17:29:33Z",
-    "last_save_at": "2026-12-12T07:00:09.534Z",
+    "last_save_at": "2026-12-12T08:30:15.469Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +216,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5453a58ae9c4a81d3d2c1ced4b454fe193fda54e14255aefaecef8666bb673ae",
+    "source_fingerprint": "sha256:89de6da4549dac3805991f89d26e066e2ad961e64f790967845e004f38188cfc",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "db6a89a7e2b2234453c1b9c9554fccc09246ee6b459f9187d163d4f66f8dc41d",
+      "spec.md": "bac95527d50afb1a0233ed3bd4c1d888af352f7bb82ca48cb4b9c66b65f48a9d",
       "plan.md": "85ca14aaa227bbbbc15412e901482c6364535ca994651dd1597e1e6ca69cc943",
       "tasks.md": "7ebabb1c8477bc27f2f6e275a0687812c292343d1eebc006e7714edf078984ac",
-      "implementation-summary.md": "a3a83fc78bd88ababf7299ec55edd7dcf6cafdefd0216dff904a2d151139c884"
+      "implementation-summary.md": "47e62103dd6d3a3f46292097d613a57b168d2f43bd2127a7783d8c1628ff9b0b"
     },
     "last_active_at": null
   }

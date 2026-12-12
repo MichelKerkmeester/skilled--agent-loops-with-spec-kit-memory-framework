@@ -117,7 +117,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-007 | `native-mcp-advisory.cjs --decline <server>` records the server in a declined list under `.skilled/skills/.state/`, and a declined server is left out of later advisories. The advisory names that command. |
 | REQ-008 | `SYSTEM_NATIVE_MCP_ADVISORY_DISABLED=1`, read through hook-flags, and `SYSTEM_HOOKS_DISABLED=1` each turn the advisory off on all six runtimes. |
 | REQ-009 | The four shell bindings live in `hook-registry.json` and `sync-hook-registrations.cjs --check` passes after the sync writes them. |
-| REQ-010 | A server whose config is a remote URL is labeled with a note that moving it means wrapping the URL in a stdio `mcp-remote` manual, as `mcp-code-mode/references/configuration.md` documents. |
+| REQ-010 | A candidate server whose config is a remote URL is labeled with a note that moving it means wrapping the URL in a stdio `mcp-remote` manual, as `mcp-code-mode/references/configuration.md` documents. |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.
