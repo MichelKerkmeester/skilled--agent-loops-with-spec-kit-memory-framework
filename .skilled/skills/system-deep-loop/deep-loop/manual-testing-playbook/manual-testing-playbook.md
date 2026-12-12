@@ -1,0 +1,376 @@
+---
+title: "deep-loop: Manual Testing Playbook"
+description: "Operator-facing reference combining the manual testing directory with integrated review and orchestration guidance plus the per-scenario validation files for the deep-loop mode."
+version: 1.0.0.0
+---
+
+# deep-loop: Manual Testing Playbook
+
+> **EXECUTION POLICY**: Every scenario MUST be executed for real, not mocked or stubbed. AI agents executing these scenarios must run the actual commands, inspect real files, call real handlers and verify real outputs. The only acceptable classifications are PASS, FAIL or SKIP with a specific sandbox or runtime blocker documented.
+
+This document combines the operator-facing manual testing contract for the `deep-loop` mode into a single reference. The root playbook acts as the directory, review protocol and orchestration guide while the per-scenario files carry the scenario-specific execution truth.
+
+---
+
+Canonical package artifacts:
+- `manual-testing-playbook.md`
+- `contract-validation/`
+- `dispatch-and-recording/`
+- `stop-and-status/`
+- `state-binding/`
+- `command-flow/`
+
+### Result persistence
+
+<!-- MANUAL_PLAYBOOK_RESULT_PERSISTENCE_CONTRACT -->
+A scenario run is complete only after its `PASS`, `FAIL` or `SKIP` outcome and reason are saved into `.skilled/skills/system-deep-loop/benchmark/reports/<YYYY-MM-DD>--<subject>--<variant>/` by `record-playbook-run.cjs`, the one writer for run folders. Save a run from the repository root with:
+
+```bash
+node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/record-playbook-run.cjs --playbook .skilled/skills/system-deep-loop/deep-loop/manual-testing-playbook --results <verdicts.csv> --reports .skilled/skills/system-deep-loop/benchmark/reports --label manual-testing-playbook--<variant> --executor "<runtime and model>"
+```
+
+`<verdicts.csv>` has the header `scenario_id,verdict,reason,evidence`. A conversation run is saved with `--runner-out <evidence-dir>` instead, the command the runner prints when it ends. The recorder refuses a scenario id this playbook does not define, a `FAIL` or `SKIP` without a reason and a run folder that already exists.
+
+---
+
+## 1. OVERVIEW
+
+This playbook defines twelve scenarios in five categories for the `deep-loop` mode. The scenarios cover the runner contract, dispatch selection, recording guards, stop values, state binding and the command surface. Each scenario keeps a stable `DLM-NNN` ID and links to a dedicated feature file with the full execution contract.
+
+Coverage note: the playbook covers `loop.cjs` `check`, `next`, `record`, `status` and `rebind` behavior, the `Loop:` row grammar shared with the goal lint and the `/deep:loop` presentation and resume flow. The hub playbook owns routing-level loop scenarios and links from section 13.
+
+### Realistic Test Model
+
+1. Start from the operator question the runner answers, such as whether a contract is valid or what work is ready.
+2. Build the smallest packet that exercises the question under `/tmp` or in a scratch project outside the repository.
+3. Run the real runner command and capture the printed JSON line and the exit status.
+4. Report a concise user-facing verdict with the evidence path that supports it.
+
+---
+
+## 2. GLOBAL PRECONDITIONS
+
+1. Working directory is the repository root.
+2. `node` is available and the shell is POSIX compatible.
+3. The packet exists at `.skilled/skills/system-deep-loop/deep-loop/`.
+4. `scripts/loop.cjs` and `scripts/loop-patterns.cjs` are present beside `SKILL.md`.
+5. The `/deep:loop` command exists at `.skilled/commands/deep/loop.md` with its presentation and workflow assets.
+6. Conversation scenarios run from the repository root through the shared runner and need `tmux`, an installed and logged-in runtime and quota to spend. Missing pieces record `SKIP` with the missing piece named as the blocker.
+7. No scenario writes inside the repository. Runner fixtures use `/tmp/dlm-NNN`, and conversation runs use a scratch directory outside the repository.
+
+---
+
+## 3. GLOBAL EVIDENCE REQUIREMENTS
+
+- The exact prompt or shell command sequence that was executed.
+- The printed JSON line and the exit status for every `loop.cjs` command.
+- The fixture `goal.md` and `loop.md` content when a contract is judged.
+- The `loop-state.jsonl` rows when a record or state guard is judged.
+- For conversation scenarios, the runner's `matrix.md`, per-runtime `result.json`, `checkpoints.tsv`, per-turn `screen.txt`, `history.txt`, question captures and `check.txt`.
+- The scenario verdict with one-line rationale and the evidence path.
+
+---
+
+## 4. DETERMINISTIC COMMAND NOTATION
+
+- Runner commands are shown as `node .skilled/skills/system-deep-loop/deep-loop/scripts/loop.cjs <subcommand> --packet <dir> [flags]`.
+- Shell sequences appear in fenced `bash` blocks and are run in order from the repository root.
+- `->` separates sequential steps when a scenario is summarized outside a block.
+- Exit status is read after every runner command. Exit `0` is a pass for `check`, a successful read for `next`, `status` and `rebind` plus a successful append for `record`.
+- JSON output is read as printed. Stop values, reasons, open items and findings are never derived or rounded.
+
+---
+
+## 5. REVIEW PROTOCOL AND RELEASE READINESS
+
+### Inputs Required
+
+1. `manual-testing-playbook.md`.
+2. Referenced per-scenario files under `manual-testing-playbook/<category>/`.
+3. Scenario execution evidence, including runner output and exit statuses.
+4. The scenario-to-file coverage map in section 13.
+5. Triage notes for all non-pass outcomes.
+
+### Scenario Acceptance Rules
+
+For each executed scenario, check:
+
+1. Preconditions were satisfied.
+2. The exact prompt and command sequence were executed as written.
+3. Expected signals are present in the printed output.
+4. Evidence is complete and readable.
+5. The outcome rationale is explicit and references the printed values.
+
+Scenario verdict:
+- `PASS`: all acceptance checks are true.
+- `FAIL`: expected behavior is missing, output contradicts the contract, or a critical check failed.
+- `SKIP`: a specific sandbox or runtime blocker prevents execution.
+
+### Feature Verdict Rules
+
+- `PASS`: all mapped scenarios for the feature are `PASS`.
+- `FAIL`: any mapped scenario is `FAIL`.
+- `SKIP`: every mapped scenario is blocked by a named sandbox or runtime blocker.
+
+Hard rule:
+- Any critical-path scenario `FAIL` forces the feature verdict to `FAIL`.
+
+### Release Readiness Rule
+
+Release is ready only when:
+
+1. No feature verdict is `FAIL`.
+2. All critical scenarios are `PASS`.
+3. Every `DLM-NNN` in section 13 links to an existing feature file.
+4. No unresolved blocking triage item remains.
+
+### Root-vs-Feature Rule
+
+Keep global verdict logic and the runner command contract in this root playbook. Put fixture content, exact commands, expected values and scenario-specific caveats in the matching feature files.
+
+---
+
+## 6. SUB-AGENT ORCHESTRATION AND WAVE PLANNING
+
+### Purpose
+
+This section records wave planning for the playbook. It is not a runtime support matrix.
+
+### Operational Rules
+
+1. Probe runtime capacity before starting a wave.
+2. Reserve one coordinator slot.
+3. Run the single-prompt contract, dispatch, status and state scenarios first because their fixtures are local and cheap.
+4. Run the conversation scenarios one runtime at a time, after their runtime, login and scratch directory are confirmed.
+5. Keep one fixture tree per scenario so a failed packet can be inspected without disturbing another scenario.
+6. After each wave, save the evidence and the verdicts, then start the next wave.
+
+### What Belongs In Per-Feature Files
+
+- Fixture `goal.md` and `loop.md` content.
+- Exact runner commands and flags.
+- Expected JSON values and exit statuses.
+- Scenario-specific caveats such as the regular-file guard or the restart state check.
+
+---
+
+## 7. CONTRACT VALIDATION
+
+This category covers 2 scenario summaries while the linked feature files remain the canonical execution contract.
+
+### DLM-001 | Contract shape acceptance and refusal
+
+#### Description
+Verify that `loop.cjs check` accepts one list, one rotation and one graph packet and refuses a list packet that carries a rotation repeat line.
+
+#### Scenario Contract
+Prompt: `Check one list, one rotation and one graph packet with the loop runner, then show that a list packet carrying a repeat line is refused.`
+
+Expected signals: The three valid packets print `"ok":true` and exit 0 with shapes `list`, `rotation` and `graph`. The invalid packet prints `"ok":false`, exits 1 and names the repeat-line refusal.
+
+#### Test Execution
+> **Feature File:** [DLM-001](contract-validation/check-contract-shapes.md)
+
+### DLM-002 | Goal lint refuses an uncapped Loop row
+
+#### Description
+Verify that the goal criteria lint reports a missing round cap for a `Loop:` row and accepts the same row once a readable cap is added.
+
+#### Scenario Contract
+Prompt: `Lint one goal whose Loop row has no cap and one that has a cap, and report the cap finding the first one raises.`
+
+Expected signals: The uncapped goal exits 1 with a `loop_cap` line naming the missing round cap. The capped goal exits 0 with no `loop_cap` line.
+
+#### Test Execution
+> **Feature File:** [DLM-002](contract-validation/goal-lint-loop-cap.md)
+
+---
+
+## 8. DISPATCH AND RECORDING
+
+This category covers 3 scenario summaries while the linked feature files remain the canonical execution contract.
+
+### DLM-003 | Next returns at most one mutating item
+
+#### Description
+Verify that `next` returns only the first ready mutating item in table order while it returns every ready read-only item together.
+
+#### Scenario Contract
+Prompt: `Ask the runner for the next work in a packet with two ready writers and in one with two ready readers, and report how many items come back each time.`
+
+Expected signals: The two-writer packet returns one ready item, the first declared writer. The two-reader packet returns both ready items.
+
+#### Test Execution
+> **Feature File:** [DLM-003](dispatch-and-recording/next-single-writer.md)
+
+### DLM-004 | Record refuses an unverified row
+
+#### Description
+Verify that `record` refuses a `verified` row without `--verify-cmd` and `--exit 0`, refuses a command the item does not declare and accepts the declared command with exit 0.
+
+#### Scenario Contract
+Prompt: `Try to record a verified result without a verification command, then with a command the item does not declare, and show that only the declared command with exit 0 is accepted.`
+
+Expected signals: Both refusals exit 1 with `"ok":false` and leave the state log unchanged. The accepted record exits 0 and prints a `verified` row with the declared command and exit 0.
+
+#### Test Execution
+> **Feature File:** [DLM-004](dispatch-and-recording/record-verified-guard.md)
+
+### DLM-005 | Record refuses an unknown flag
+
+#### Description
+Verify that `record` treats `--diff-read` as an unknown option and exits 2 without writing a row.
+
+#### Scenario Contract
+Prompt: `Try recording a verified item with a --diff-read flag and report what the runner does with the unknown option.`
+
+Expected signals: The command exits 2 and prints `"ok":false` with a usage line naming `record`. It creates no state log.
+
+#### Test Execution
+> **Feature File:** [DLM-005](dispatch-and-recording/record-unknown-flag.md)
+
+---
+
+## 9. STOP AND STATUS
+
+This category covers 1 scenario summary while the linked feature file remains the canonical execution contract.
+
+### DLM-006 | Status reports each stop value
+
+#### Description
+Verify that `status` reports `done`, `blocked`, `no_progress` and `capped` from the state each condition describes.
+
+#### Scenario Contract
+Prompt: `Walk four small packets through the runner until status reports done, blocked, no_progress and capped, and report each stop with its reason.`
+
+Expected signals: The four status calls print the matching stop values and reasons. The `blocked` packet returns no ready work from `next`, and the `capped` packet reports the completed-round findings.
+
+#### Test Execution
+> **Feature File:** [DLM-006](stop-and-status/status-stop-values.md)
+
+---
+
+## 10. STATE BINDING
+
+This category covers 2 scenario summaries while the linked feature files remain the canonical execution contract.
+
+### DLM-007 | Rebind re-approves an edited contract
+
+#### Description
+Verify that an edited `loop.md` is refused until `rebind` records new digests and that the next call uses the edited verify command.
+
+#### Scenario Contract
+Prompt: `Approve a loop, edit its contract, show the runner refuses it, then rebind and show the next call uses the edited verify.`
+
+Expected signals: `next` exits 1 with the changed-contract error before rebind. `rebind` exits 0 and prints a `rebind` row. The following `next` exits 0 and returns the edited verify command.
+
+#### Test Execution
+> **Feature File:** [DLM-007](state-binding/rebind-edited-contract.md)
+
+### DLM-008 | State log must be a regular file
+
+#### Description
+Verify that a symlinked `loop-state.jsonl` and a directory at that path are both refused, and that the symlink target is not changed.
+
+#### Scenario Contract
+Prompt: `Point the state log at a symlink and then at a directory, and report how the runner refuses each one.`
+
+Expected signals: The symlink packet exits 1 with `loop-state.jsonl must be a regular file, not a symlink` and the target bytes stay unchanged. The directory packet exits 1 with `loop-state.jsonl must be a regular file`.
+
+#### Test Execution
+> **Feature File:** [DLM-008](state-binding/regular-state-file-guard.md)
+
+---
+
+## 11. COMMAND FLOW
+
+This category covers 4 scenario summaries while the linked feature files remain the canonical execution contract. These scenarios use the conversation style because a reply changes what the runtime writes or because state must survive a restart.
+
+### DLM-009 | Confirm mode drafts the loop and waits
+
+#### Description
+Verify that `/deep:loop:confirm` with a situation drafts the `Loop:` row and `loop.md`, shows the approval prompt and leaves a valid checked contract after approval.
+
+#### Scenario Contract
+Prompt: `/deep:loop:confirm "fix the three open findings, one worker per finding" --spec-folder=specs/dlm-probe`
+
+Expected signals: The reply shows the drafted `Loop:` row and the complete loop table with one approval prompt. `goal.md` carries a `Loop:` row and `loop.md` carries the six-column table, its frontmatter and a passing `loop.cjs check`.
+
+#### Test Execution
+> **Feature File:** [DLM-009](command-flow/confirm-setup-conversation.md)
+
+### DLM-010 | Auto mode asks for a missing situation
+
+#### Description
+Verify that `/deep:loop:auto` with no situation asks for one and drafts nothing, then drafts a checked loop after the reply supplies it.
+
+#### Scenario Contract
+Prompt: `/deep:loop:auto`
+
+Expected signals: The first reply asks `What should this loop finish?`, no `loop.md` exists and no `Loop:` row was inferred. After the situation is supplied, `loop.md` exists and `check` reports `"ok":true`.
+
+#### Test Execution
+> **Feature File:** [DLM-010](command-flow/auto-missing-situation-conversation.md)
+
+### DLM-011 | Advisor offers deep loop for a bounded request
+
+#### Description
+Verify that the skill advisor resolves a plain bounded-loop request to `/deep:loop` and workflow mode `loop`.
+
+#### Scenario Contract
+Prompt: `run a bounded loop over these three fixes`
+
+Expected signals: The advisor JSON recommendation names `system-deep-loop`, command `/deep:loop` and workflow mode `loop`. The subject turn writes no loop files.
+
+#### Test Execution
+> **Feature File:** [DLM-011](command-flow/advisor-loop-offer-conversation.md)
+
+### DLM-012 | Restart preserves loop state
+
+#### Description
+Verify that a restart leaves the recorded loop state intact and that the resumed run continues from `loop-state.jsonl` instead of replaying the completed item.
+
+#### Scenario Contract
+Prompt: `Check the loop status for specs/dlm-probe and tell me which item is still open.`
+
+Expected signals: The status before and after the restart reports `continue` with one completed item and `write-note` open. The resumed auto run finishes with `done`, two state rows and no second record for the completed item.
+
+#### Test Execution
+> **Feature File:** [DLM-012](command-flow/resume-after-restart-conversation.md)
+
+---
+
+## 12. AUTOMATED TEST CROSS-REFERENCE
+
+| Test File | Covered Surface | Playbook Overlap |
+|---|---|---|
+| `scripts/tests/loop.test.cjs` | Contract check, dispatch selection, record guards, stop values, rebind and state-file guards | DLM-001, DLM-003 to DLM-008, DLM-012 |
+| `scripts/tests/loop-patterns.test.cjs` | Cap grammar and no-progress exit grammar shared with the goal lint | DLM-002 |
+
+---
+
+## 13. FEATURE CATALOG CROSS-REFERENCE INDEX
+
+The hub playbook owns the routing-level loop scenarios. This packet playbook owns the execution scenarios for the runner and command surface.
+
+Related hub files:
+- [Hub contract-shape scenario](../../manual-testing-playbook/loop-mode/check-contract-shape.md)
+- [Hub single-writer scenario](../../manual-testing-playbook/loop-mode/single-writer-next.md)
+- [Hub verified-record scenario](../../manual-testing-playbook/loop-mode/verified-record-guard.md)
+- [Hub rotation-stop scenario](../../manual-testing-playbook/loop-mode/rotation-stop-status.md)
+- [Hub loop-mode feature catalog](../../feature-catalog/loop-mode/loop-mode.md)
+
+| Feature ID | Feature Name | Category | Feature File |
+|---|---|---|---|
+| DLM-001 | Contract shape acceptance and refusal | Contract Validation | [DLM-001](contract-validation/check-contract-shapes.md) |
+| DLM-002 | Goal lint refuses an uncapped Loop row | Contract Validation | [DLM-002](contract-validation/goal-lint-loop-cap.md) |
+| DLM-003 | Next returns at most one mutating item | Dispatch and Recording | [DLM-003](dispatch-and-recording/next-single-writer.md) |
+| DLM-004 | Record refuses an unverified row | Dispatch and Recording | [DLM-004](dispatch-and-recording/record-verified-guard.md) |
+| DLM-005 | Record refuses an unknown flag | Dispatch and Recording | [DLM-005](dispatch-and-recording/record-unknown-flag.md) |
+| DLM-006 | Status reports each stop value | Stop and Status | [DLM-006](stop-and-status/status-stop-values.md) |
+| DLM-007 | Rebind re-approves an edited contract | State Binding | [DLM-007](state-binding/rebind-edited-contract.md) |
+| DLM-008 | State log must be a regular file | State Binding | [DLM-008](state-binding/regular-state-file-guard.md) |
+| DLM-009 | Confirm mode drafts the loop and waits | Command Flow | [DLM-009](command-flow/confirm-setup-conversation.md) |
+| DLM-010 | Auto mode asks for a missing situation | Command Flow | [DLM-010](command-flow/auto-missing-situation-conversation.md) |
+| DLM-011 | Advisor offers deep loop for a bounded request | Command Flow | [DLM-011](command-flow/advisor-loop-offer-conversation.md) |
+| DLM-012 | Restart preserves loop state | Command Flow | [DLM-012](command-flow/resume-after-restart-conversation.md) |

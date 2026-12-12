@@ -1,5 +1,5 @@
 {
-  "manifestHash": "e692d4df8cbff1839f9e7ae1493fb9cf62e889121b383188a2c6740a820fce77",
+  "manifestHash": "49f6785c31667c77aaa881e5319e7b9b5c3e933e46c437e390674526e05dcc68",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -10166,6 +10166,9 @@
     "advisor resolver task": [
       "advisor resolver task"
     ],
+    "advisor routing": [
+      "Advisor routing"
+    ],
     "advisor routing and local install": [
       "advisor routing and local install"
     ],
@@ -13123,6 +13126,9 @@
     "applytreethinning": [
       "applyTreeThinning"
     ],
+    "approval gate": [
+      "approval gate"
+    ],
     "approval grants": [
       "approval grants"
     ],
@@ -15033,6 +15039,9 @@
     ],
     "auto migration start": [
       "AUTO_MIGRATION_START"
+    ],
+    "auto mode": [
+      "auto mode"
     ],
     "auto mode contract": [
       "auto mode contract"
@@ -17994,6 +18003,9 @@
     "bounded loop mode": [
       "bounded loop mode"
     ],
+    "bounded loop request": [
+      "bounded loop request"
+    ],
     "bounded loop routing": [
       "bounded loop routing"
     ],
@@ -19335,6 +19347,9 @@
     ],
     "capability report": [
       "capability report"
+    ],
+    "capped loop": [
+      "capped loop"
     ],
     "capstone integration plan": [
       "capstone integration plan"
@@ -21716,6 +21731,9 @@
     ],
     "check browser session state": [
       "check browser session state"
+    ],
+    "check command": [
+      "Check command"
     ],
     "check completion sh": [
       "check-completion.sh"
@@ -31870,6 +31888,9 @@
     "confirm invariance": [
       "confirm invariance"
     ],
+    "confirm mode": [
+      "confirm mode"
+    ],
     "confirm reject sequence": [
       "confirm reject sequence"
     ],
@@ -38252,6 +38273,9 @@
     "deep loop code readme repairs": [
       "deep-loop code README repairs"
     ],
+    "deep loop command": [
+      "Deep loop command"
+    ],
     "deep loop command offers": [
       "deep loop command offers"
     ],
@@ -38413,6 +38437,9 @@
     ],
     "deep loop fanout reliability findings": [
       "deep-loop fanout reliability findings"
+    ],
+    "deep loop feature catalog": [
+      "deep-loop feature catalog"
     ],
     "deep loop fenced writer plan": [
       "deep-loop fenced writer plan"
@@ -38687,6 +38714,9 @@
     "deep loop package topology": [
       "deep-loop package topology"
     ],
+    "deep loop packet": [
+      "deep-loop packet"
+    ],
     "deep loop packet migration": [
       "deep loop packet migration"
     ],
@@ -38849,6 +38879,9 @@
     "deep loop resource map plan": [
       "deep loop resource map plan"
     ],
+    "deep loop result display": [
+      "deep loop result display"
+    ],
     "deep loop results display": [
       "deep loop results display"
     ],
@@ -38874,6 +38907,7 @@
       "deep-loop rollback rehearsal runner"
     ],
     "deep loop router": [
+      "deep loop router",
       "deep-loop router"
     ],
     "deep loop routing": [
@@ -39106,6 +39140,9 @@
     ],
     "deep loop scenario contract": [
       "deep-loop scenario contract"
+    ],
+    "deep loop setup prompt": [
+      "deep loop setup prompt"
     ],
     "deep loop shadow compatibility implementation": [
       "deep-loop shadow compatibility implementation"
@@ -50914,6 +50951,9 @@
     "execution mode branch technical approach": [
       "execution mode branch technical approach"
     ],
+    "execution modes": [
+      "Execution modes"
+    ],
     "execution path yaml": [
       "execution path yaml"
     ],
@@ -51198,6 +51238,9 @@
     ],
     "existing issue fixes tasks": [
       "existing issue fixes tasks"
+    ],
+    "exit 0 guard": [
+      "exit 0 guard"
     ],
     "exit 0 with no output": [
       "exit 0 with no output"
@@ -59139,6 +59182,9 @@
     "goal log and voice": [
       "goal log and voice"
     ],
+    "goal loop decision": [
+      "Goal Loop decision"
+    ],
     "goal machine checks": [
       "goal machine checks"
     ],
@@ -60304,6 +60350,9 @@
     ],
     "graph impact and affordance skill advisor affordance evidence changelog": [
       "graph impact and affordance skill advisor affordance evidence changelog"
+    ],
+    "graph loop": [
+      "graph loop"
     ],
     "graph metadata": [
       "graph metadata"
@@ -63216,6 +63265,9 @@
     ],
     "hub and fundamentals tasks": [
       "hub and fundamentals tasks"
+    ],
+    "hub and mode routing": [
+      "Hub and mode routing"
     ],
     "hub and shared": [
       "hub and shared"
@@ -68622,6 +68674,9 @@
     "list location": [
       "list location"
     ],
+    "list loop": [
+      "list loop"
+    ],
     "list my tasks": [
       "list my tasks"
     ],
@@ -69547,17 +69602,44 @@
     "loop adherence": [
       "loop adherence"
     ],
+    "loop advisor identity": [
+      "loop advisor identity"
+    ],
     "loop body execution": [
       "loop body execution"
     ],
+    "loop cap grammar": [
+      "loop cap grammar"
+    ],
     "loop cap lint rule": [
       "loop_cap lint rule"
+    ],
+    "loop check json": [
+      "loop check JSON"
+    ],
+    "loop cjs check": [
+      "loop.cjs check"
+    ],
+    "loop cjs next": [
+      "loop.cjs next"
+    ],
+    "loop cjs rebind": [
+      "loop.cjs rebind"
+    ],
+    "loop cjs record": [
+      "loop.cjs record"
+    ],
+    "loop cjs status": [
+      "loop.cjs status"
     ],
     "loop contract and runner": [
       "loop contract and runner"
     ],
     "loop decision row": [
       "Loop decision row"
+    ],
+    "loop dispatch safety": [
+      "loop dispatch safety"
     ],
     "loop dispatch warnings": [
       "loop dispatch warnings"
@@ -69591,6 +69673,9 @@
     ],
     "loop harness layer system deep loop": [
       "loop harness layer system-deep-loop"
+    ],
+    "loop item table": [
+      "loop item table"
     ],
     "loop like repeated dispatch detection": [
       "loop-like repeated dispatch detection"
@@ -69649,8 +69734,14 @@
     "loop mode deep loop": [
       "Loop Mode (/deep:loop)"
     ],
+    "loop progress": [
+      "loop progress"
+    ],
     "loop repeat state": [
       "loop repeat state"
+    ],
+    "loop shapes": [
+      "Loop shapes"
     ],
     "loop spec contract": [
       "loop spec contract"
@@ -69676,11 +69767,23 @@
     "loop start record cleanup tasks": [
       "loop start record cleanup tasks"
     ],
+    "loop state binding": [
+      "loop state binding"
+    ],
     "loop state jsonl": [
       "loop state JSONL"
     ],
+    "loop state jsonl guard": [
+      "loop-state.jsonl guard"
+    ],
     "loop state tracking decision": [
       "loop state tracking decision"
+    ],
+    "loop stop condition": [
+      "loop stop condition"
+    ],
+    "loop table": [
+      "Loop table"
     ],
     "loop termination cause event": [
       "loop termination cause event"
@@ -69693,6 +69796,9 @@
     ],
     "loop wide dry run": [
       "loop-wide dry-run"
+    ],
+    "loop workflow mode": [
+      "loop workflow mode"
     ],
     "loopback event intake listener": [
       "loopback event intake listener"
@@ -76163,6 +76269,9 @@
     "metadata rollup": [
       "metadata rollup"
     ],
+    "metadata routing class": [
+      "metadata routing class"
+    ],
     "metadata signal vector": [
       "metadata signal vector"
     ],
@@ -78896,6 +79005,9 @@
     "next action verb list": [
       "next action verb list"
     ],
+    "next command": [
+      "Next command"
+    ],
     "next focus anchor": [
       "next focus anchor"
     ],
@@ -78940,6 +79052,9 @@
     ],
     "next waiting key acceptance": [
       "next waiting key acceptance"
+    ],
+    "next work selection": [
+      "next work selection"
     ],
     "nfkc unification hardening": [
       "nfkc unification hardening"
@@ -79065,8 +79180,14 @@
     "no packet takes exemption": [
       "no packet takes exemption"
     ],
+    "no progress exit": [
+      "no-progress exit"
+    ],
     "no progress recovery": [
       "no-progress recovery"
+    ],
+    "no progress stop": [
+      "no_progress stop"
     ],
     "no redispatch landed iteration": [
       "no redispatch landed iteration"
@@ -80866,6 +80987,9 @@
     "one model is one opinion": [
       "one model is one opinion"
     ],
+    "one mutating writer": [
+      "one mutating writer"
+    ],
     "one page carrying every chart form twice once": [
       "one page carrying every chart form twice once"
     ],
@@ -81108,6 +81232,9 @@
     ],
     "open knowledge format": [
       "open knowledge format"
+    ],
+    "open loop items": [
+      "open loop items"
     ],
     "open the obsidian daily note headlessly": [
       "open the Obsidian daily note headlessly"
@@ -84054,6 +84181,9 @@
     ],
     "packet local nested entries": [
       "packet-local nested entries"
+    ],
+    "packet moved": [
+      "packet moved"
     ],
     "packet numbering without track": [
       "packet numbering without track"
@@ -96321,6 +96451,9 @@
     "rcaf yaml structure": [
       "rcaf yaml structure"
     ],
+    "re approve loop contract": [
+      "re-approve loop contract"
+    ],
     "re baseline 4 candidates": [
       "re-baseline 4 candidates"
     ],
@@ -97233,6 +97366,9 @@
     "readrelaunchfile corrupt relaunch file": [
       "readRelaunchFile corrupt relaunch file"
     ],
+    "ready loop items": [
+      "ready loop items"
+    ],
     "ready once latch cache into reindex": [
       "ready-once latch cache-into-reindex"
     ],
@@ -97418,6 +97554,9 @@
     ],
     "rebase spike": [
       "rebase spike"
+    ],
+    "rebind command": [
+      "Rebind command"
     ],
     "rebuild advisor index": [
       "rebuild advisor index"
@@ -97807,8 +97946,14 @@
     "record base pin fetch head": [
       "record-base pin fetch head"
     ],
+    "record command": [
+      "Record command"
+    ],
     "record executor audit gateway": [
       "record executor audit gateway"
+    ],
+    "record loop result": [
+      "record loop result"
     ],
     "record my chat reply as a decision routing": [
       "record my chat reply as a decision routing"
@@ -98971,6 +99116,9 @@
     ],
     "regression tests": [
       "regression tests"
+    ],
+    "regular file guard": [
+      "regular file guard"
     ],
     "rehome constitutional rules": [
       "rehome constitutional rules"
@@ -106358,6 +106506,9 @@
     "roster rename task breakdown": [
       "roster rename task breakdown"
     ],
+    "rotation loop": [
+      "rotation loop"
+    ],
     "round 4 complete": [
       "round 4 complete"
     ],
@@ -106378,6 +106529,9 @@
     ],
     "round four remediation": [
       "round four remediation"
+    ],
+    "round line": [
+      "round line"
     ],
     "round record exclusion": [
       "round record exclusion"
@@ -111745,6 +111899,9 @@
     "setup a vec store rebuild": [
       "Setup A vec store rebuild"
     ],
+    "setup and result presentation": [
+      "Setup and result presentation"
+    ],
     "setup caching provisioning": [
       "setup caching provisioning"
     ],
@@ -113519,6 +113676,9 @@
     ],
     "single writer lock summary": [
       "single writer lock summary"
+    ],
+    "single writer rule": [
+      "Single-writer rule"
     ],
     "singleton packet grouping default": [
       "singleton packet grouping default"
@@ -127536,6 +127696,9 @@
     "state a session hop drops": [
       "state a session hop drops"
     ],
+    "state binding and refusals": [
+      "State binding and refusals"
+    ],
     "state change logging": [
       "state change logging"
     ],
@@ -127742,6 +127905,9 @@
     ],
     "status classifier tasks": [
       "status classifier tasks"
+    ],
+    "status command": [
+      "Status command"
     ],
     "status compatibility": [
       "status compatibility"
@@ -128109,6 +128275,9 @@
     ],
     "stop timer mcp": [
       "stop timer mcp"
+    ],
+    "stop values": [
+      "Stop values"
     ],
     "stop vote signals": [
       "stop vote signals"
@@ -130273,6 +130442,9 @@
     "system deep loop 2 3 0 3": [
       "system-deep-loop 2.3.0.3"
     ],
+    "system deep loop advisor": [
+      "system-deep-loop advisor"
+    ],
     "system deep loop architecture": [
       "system-deep-loop architecture"
     ],
@@ -130332,6 +130504,9 @@
     ],
     "system deep loop guard": [
       "system-deep-loop-guard"
+    ],
+    "system deep loop hub": [
+      "system-deep-loop hub"
     ],
     "system deep loop hub capabilities": [
       "system-deep-loop hub capabilities"
@@ -138682,6 +138857,9 @@
     "validate help lists every rule": [
       "validate help lists every rule"
     ],
+    "validate loop contract": [
+      "validate loop contract"
+    ],
     "validate memory quality dominance threshold": [
       "validate-memory-quality dominance threshold"
     ],
@@ -139501,6 +139679,9 @@
     "verification class blind to failure class": [
       "verification class blind to failure class"
     ],
+    "verification command": [
+      "verification command"
+    ],
     "verification confidence scoring": [
       "verification confidence scoring"
     ],
@@ -139558,6 +139739,15 @@
     "verified events cache": [
       "verified events cache"
     ],
+    "verified record": [
+      "verified record"
+    ],
+    "verified record guard": [
+      "Verified record guard"
+    ],
+    "verified status requirement": [
+      "verified status requirement"
+    ],
     "verify advisor ollama changes": [
       "verify advisor ollama changes"
     ],
@@ -139590,6 +139780,9 @@
     ],
     "verify before claiming done": [
       "verify before claiming done"
+    ],
+    "verify command column": [
+      "verify command column"
     ],
     "verify command rules": [
       "verify command rules"
@@ -142532,6 +142725,9 @@
     ],
     "worktree utcp config lifecycle": [
       "worktree utcp config lifecycle"
+    ],
+    "worktree writer": [
+      "worktree writer"
     ],
     "worktrees directory naming": [
       ".worktrees directory naming"
