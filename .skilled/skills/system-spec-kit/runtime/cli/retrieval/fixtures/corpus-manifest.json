@@ -1,5 +1,5 @@
 {
-  "corpusHash": "471ae7902dd67cbe83d4d248a4c485f68875cf5c48d25b69cc40f9199426f00d",
+  "corpusHash": "9e1993d176f0ab5ae7bb35ad426581ef82a8ea3426e1eaae557cd09eb9432bd1",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -20,7 +20,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30722,
+  "includedPathCount": 30726,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -15425,6 +15425,10 @@
     "specs/sk-doc/doc-validation-tooling/005-router-empty-block-capture/plan.md",
     "specs/sk-doc/doc-validation-tooling/005-router-empty-block-capture/spec.md",
     "specs/sk-doc/doc-validation-tooling/005-router-empty-block-capture/tasks.md",
+    "specs/sk-doc/doc-validation-tooling/006-benchmark-report-doc-type/implementation-summary.md",
+    "specs/sk-doc/doc-validation-tooling/006-benchmark-report-doc-type/plan.md",
+    "specs/sk-doc/doc-validation-tooling/006-benchmark-report-doc-type/spec.md",
+    "specs/sk-doc/doc-validation-tooling/006-benchmark-report-doc-type/tasks.md",
     "specs/sk-doc/document-standards/001-frontmatter-and-description-budget/001-sk-create-frontmatter/001-inventory-and-contract/acceptance-criteria.md",
     "specs/sk-doc/document-standards/001-frontmatter-and-description-budget/001-sk-create-frontmatter/001-inventory-and-contract/implementation-summary.md",
     "specs/sk-doc/document-standards/001-frontmatter-and-description-budget/001-sk-create-frontmatter/001-inventory-and-contract/inventory/consumer-inventory.md",
@@ -30746,7 +30750,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "7a84232eb351c38924c08f5356d401776d7c01370b6dd0f198a8a7a00cde2856",
+  "manifestHash": "58d540b845f33c6c0c1afffdeaf9ef490b83a698ebcd6b714541db57817dcdde",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -36086,6 +36090,10 @@
     },
     {
       "path": "specs/sk-doc/doc-validation-tooling/005-router-empty-block-capture/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/sk-doc/doc-validation-tooling/006-benchmark-report-doc-type/scratch",
       "reason": "excluded directory"
     },
     {

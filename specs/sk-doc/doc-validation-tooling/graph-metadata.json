@@ -8,7 +8,8 @@
     "sk-doc/doc-validation-tooling/002-readme-validation-debt",
     "sk-doc/doc-validation-tooling/003-reference-template-debt",
     "sk-doc/doc-validation-tooling/004-doc-tooling-prose-and-release-amend",
-    "sk-doc/doc-validation-tooling/005-router-empty-block-capture"
+    "sk-doc/doc-validation-tooling/005-router-empty-block-capture",
+    "sk-doc/doc-validation-tooling/006-benchmark-report-doc-type"
   ],
   "manual": {
     "depends_on": [],

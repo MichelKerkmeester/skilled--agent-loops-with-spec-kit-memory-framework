@@ -1,0 +1,29 @@
+{
+  "level": "1",
+  "specFolder": "sk-doc/doc-validation-tooling/006-benchmark-report-doc-type",
+  "description": "Benchmark hub reports keep their renderer shape instead of failing README rules",
+  "keywords": [
+    "benchmark",
+    "hub",
+    "reports",
+    "keep",
+    "renderer",
+    "shape",
+    "instead",
+    "failing",
+    "readme",
+    "rules"
+  ],
+  "lastUpdated": "2026-12-12T06:37:37.826Z",
+  "specId": "006",
+  "folderSlug": "benchmark-report-doc-type",
+  "parentChain": [
+    "sk-doc",
+    "doc-validation-tooling"
+  ],
+  "memorySequence": 2,
+  "memoryNameHistory": [
+    "12-12-26_07-37__benchmark-hub-reports-in-run-hub-reports-now-type.md",
+    "12-12-26_07-37__benchmark-hub-reports-in-run-hub-reports-now-type.md"
+  ]
+}

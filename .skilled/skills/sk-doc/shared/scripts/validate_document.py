@@ -324,6 +324,13 @@ def _detect_document_type_with_source(file_path: str, content: str, rules: Dict[
     if (portable_path.name in BENCHMARK_COMPANION_NAMES
             and '/benchmark/reports/' in f'/{portable_path.parent.parent.as_posix()}/'):
         return 'benchmark_companion', 'rule'
+    # The compiled-routing renderer also writes one report per hub into a hub-reports/
+    # folder inside the run folder. The benchmark/reports/ ancestor keeps the playbook
+    # run recorder's own hub-reports/ folders out of this rule.
+    if (portable_path.suffix == '.md'
+            and portable_path.parent.name == 'hub-reports'
+            and '/benchmark/reports/' in f'/{portable_path.parent.parent.parent.as_posix()}/'):
+        return 'benchmark_companion', 'rule'
     if path_lower.endswith('readme.md'):
         return 'readme', 'rule'
     if path_lower.endswith('skill.md'):
