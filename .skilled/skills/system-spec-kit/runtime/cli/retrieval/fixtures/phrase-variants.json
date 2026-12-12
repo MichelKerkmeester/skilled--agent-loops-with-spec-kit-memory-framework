@@ -1,5 +1,5 @@
 {
-  "manifestHash": "5696ea5de71d68569f21a7cff3996fcdc6cf77df6d46a9403ea8c72ad8eb7550",
+  "manifestHash": "7a84232eb351c38924c08f5356d401776d7c01370b6dd0f198a8a7a00cde2856",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -17344,6 +17344,21 @@
     "bots activity": [
       "bots activity"
     ],
+    "bots alignment remediation": [
+      "bots alignment remediation"
+    ],
+    "bots alignment remediation acceptance criteria": [
+      "bots alignment remediation acceptance criteria"
+    ],
+    "bots alignment remediation implementation summary": [
+      "bots alignment remediation implementation summary"
+    ],
+    "bots alignment remediation plan": [
+      "bots alignment remediation plan"
+    ],
+    "bots alignment remediation tasks": [
+      "bots alignment remediation tasks"
+    ],
     "bots answer": [
       "bots answer"
     ],
@@ -17436,6 +17451,9 @@
     ],
     "bots delivery channels": [
       "bots delivery channels"
+    ],
+    "bots doc alignment findings": [
+      "bots doc alignment findings"
     ],
     "bots drain": [
       "bots drain"
@@ -17595,6 +17613,9 @@
     ],
     "bots skill propose": [
       "bots skill propose"
+    ],
+    "bots skilled alignment findings": [
+      "bots skilled alignment findings"
     ],
     "bots state root": [
       "bots state root"

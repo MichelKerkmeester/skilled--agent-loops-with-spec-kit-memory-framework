@@ -1,5 +1,5 @@
 {
-  "corpusHash": "c96d7ea1c887d0b8a272e01736f03d795117f23dc44d2e47e9528cba2e5fb4d8",
+  "corpusHash": "471ae7902dd67cbe83d4d248a4c485f68875cf5c48d25b69cc40f9199426f00d",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -20,7 +20,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30717,
+  "includedPathCount": 30722,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -21734,6 +21734,11 @@
     "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/plan.md",
     "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/spec.md",
     "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/014-alignment-remediation/acceptance-criteria.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/014-alignment-remediation/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/014-alignment-remediation/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/014-alignment-remediation/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/014-alignment-remediation/tasks.md",
     "specs/system-skilled-bots/005-bots-refinement-research/decision-record.md",
     "specs/system-skilled-bots/005-bots-refinement-research/implementation-summary.md",
     "specs/system-skilled-bots/005-bots-refinement-research/plan.md",
@@ -30741,7 +30746,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "5696ea5de71d68569f21a7cff3996fcdc6cf77df6d46a9403ea8c72ad8eb7550",
+  "manifestHash": "7a84232eb351c38924c08f5356d401776d7c01370b6dd0f198a8a7a00cde2856",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -40505,6 +40510,10 @@
     },
     {
       "path": "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/014-alignment-remediation/scratch",
       "reason": "excluded directory"
     },
     {
